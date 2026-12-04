@@ -1,0 +1,396 @@
+-- Module: Drive.Ready
+-- Purpose: Guild, blocklist, ready-to-drive checks (DR.Readiness), provider hand-off, the once-a-second
+--   DR.Tick.
+-- API: DR.NONPAY_REASON, DR.BlockEntry, DR.Blacklist, DR.Unblacklist, DR.BlockedList, DR.NonPayer,
+--   DR.Refuse, DR.BlockedAskToast, DR.Readiness, DR.Ready, DR.Tick
+-- Internals: (none)
+-- Uses: Drive.Service
+-- Later: Drive.Danger, Drive.Cut, Drive.Raincheck (DR.DangerTick, DR.CutTick, DR.RaincheckTick from DR.Tick),
+--   Drive.Mail (DR.MailOwes from DR.NonPayer: the rider is listed as owing and may be told "you can still pay by mail")
+-- Events: listens Listen PROVIDER; fires DRIVE_BLOCKED, SETTINGS
+-- Standalone: no
+-- Test: tests/drive/ready_test.lua
+-- From: Drive_Service.lua 603-939 (Wappi 2.2.1)
+--
+local _, W = ...
+local Mod = W.Module("Drive.Ready", { "Drive.Service" })
+local ServiceMod = W.Mod("Drive.Service")
+local myKey, o = ServiceMod.myKey, ServiceMod.o
+local DR = W.Drive
+
+---------------------------------------------------------------------------
+-- The guild ({guild} in messages)
+---------------------------------------------------------------------------
+
+-- (DR.Guild lives in Drive_Chat only: review #25 - this copy added brackets)
+
+---------------------------------------------------------------------------
+-- Blocked players
+---------------------------------------------------------------------------
+-- W.db.drive.blocklist[key] = { reason, at }. Account-wide, shared by the crew.
+
+DR.NONPAY_REASON = "you left without paying last time"
+local askedToastAt = {} -- [key] = GetTime() of last blocked-for-not-paying toast
+
+local function stamp()
+	local ok, d = pcall(date, "%d %b")
+	return ok and type(d) == "string" and d or ""
+end
+
+function DR.BlockEntry(key)
+	local list = DR.db and DR.db.blocklist
+	local v = key and list and list[key]
+	if not v then return nil end
+	if type(v) == "table" then
+		if type(v.reason) ~= "string" then v.reason = "" end
+		if type(v.at) ~= "string" then v.at = "" end
+		return v
+	end
+	local e = { reason = type(v) == "string" and v or "", at = "" }
+	list[key] = e
+	return e
+end
+
+-- Blocks a player (or changes the reason). `remote`: a crew window said. Returns key, new.
+function DR.Blacklist(name, reason, remote, at, auto)
+	local key = W.Key(name)
+	if not key or DR.IsCrewKey(key) or not DR.db then return nil end
+	local c = DR.customers[key]
+	if c then key = c.key end
+	local had = DR.BlockEntry(key)
+	reason = W.Clean((reason and reason ~= "") and reason or (had and had.reason) or "", 80)
+	DR.db.blocklist[key] = { reason = reason, at = W.Clean(at or (had and had.at) or stamp(), 20) }
+	if c and DR.customers[key] == c then
+		if DR.units[key] then DR.ignored[key] = true end
+		DR.Remove(c, "blocked")
+	end
+	if not remote then DR.Send("BLK", key, reason, DR.db.blocklist[key].at) end
+	if not had then W.Fire("DRIVE_BLOCKED", (c and c.name) or name, reason, auto == true, remote == true) end
+	DR.Changed()
+	return key, not had
+end
+
+-- Unblocks a player (a first name unblocks every blocked name that starts with it).
+function DR.Unblacklist(name, remote)
+	local key = W.Key(name)
+	if not key or not DR.db then return 0 end
+	local n = 0
+	for k in pairs(DR.db.blocklist) do
+		if k == key or k:match("^(%S+)") == key then
+			DR.db.blocklist[k] = nil
+			DR.refusals[k] = nil
+			askedToastAt[k] = nil
+			n = n + 1
+			if not remote then DR.Send("UBL", k) end
+		end
+	end
+	DR.Changed()
+	return n
+end
+
+function DR.BlockedList()
+	local out = {}
+	if not DR.db then return out end
+	for k in pairs(DR.db.blocklist) do
+		local e = DR.BlockEntry(k)
+		out[#out + 1] = { key = k, reason = e.reason or "", at = e.at or "" }
+	end
+	table.sort(out, function(a, b) return a.key < b.key end)
+	return out
+end
+
+-- A rider who was summoned and left with money owed. Never blocked when the payee has no
+-- Wappi (nobody could watch them pay): the runner is told instead. Blocked or not, the rider can still
+-- pay by mail (Drive.Mail): they go on its list, and the driver's next click may tell them how.
+function DR.NonPayer(c)
+	local due = DR.Due(c)
+	if due <= 0 then return end
+	if DR.MailOwes then DR.MailOwes(c, due) end
+	local blind = c.payeeBlind or (c.caster and not DR.SummonerHasApp(c.caster))
+	if o().autoBlock and not blind then
+		DR.Blacklist(c.name, DR.NONPAY_REASON .. " (" .. W.Money(due) .. ")", false, nil, true)
+	else
+		local ask = blind and c.caster and (" " .. W.Lf("Ask %s if they paid.", DR.WhoIs(c.caster))) or ""
+		DR.Alert(W.Lf("%s left without paying %s.", W.Short(c.name), W.Money(due)) .. ask, "nonpayer")
+	end
+end
+
+-- A blocked player who asks again is told why not, once in ten minutes.
+function DR.Refuse(name, text)
+	local key = W.Key(name)
+	local e = key and DR.BlockEntry(key)
+	if not e or not o().tellBlocked then return end
+	if DR.Classify(text or "") ~= "request" then return end
+	local r = DR.refusals[key]
+	local now = GetTime()
+	if r and now - r.at < 600 then return end
+	-- (a block without a reason: Wappi's own words are put in when the whisper is made, in the language other players are written
+	-- to, Drive.Chat's DR.Text; nothing translated is kept here)
+	DR.refusals[key] = { name = DR.CleanName(name) or name, key = key, reason = e.reason, noReason = e.reason == "" or nil, at = now }
+	DR.Changed()
+end
+
+-- (2.4.4) A rider blocked for not paying who asks for a summon again: toast the driver at most once a minute.
+function DR.BlockedAskToast(name)
+	local key = W.Key(name)
+	local e = key and DR.BlockEntry(key)
+	if type(e) ~= "table" or type(e.reason) ~= "string" then return false end
+	if not e.reason:find(DR.NONPAY_REASON, 1, true) then return false end
+	local now = (type(GetTime) == "function" and GetTime()) or 0
+	local last = askedToastAt[key]
+	if last and now - last < 60 then return false end
+	askedToastAt[key] = now
+	local who = W.Short(DR.CleanName(name) or name)
+	if not who or who == "" then return false end
+	DR.Alert(W.Lf("%s asked again: blocked for not paying.", who), "nonpayer")
+	return true
+end
+
+---------------------------------------------------------------------------
+-- Ready to drive
+---------------------------------------------------------------------------
+
+local function showWizard()
+	local UI = W.UI
+	if UI and UI.ShowDrive then UI.ShowDrive("wizard") end
+end
+
+-- { { ok = true|false|nil (information), text, fix = { label, run } } }
+function DR.Readiness()
+	local out = {}
+	local function add(ok, text, fix) out[#out + 1] = { ok = ok, text = text, fix = fix } end
+	local ch = DR.char()
+	local lock = DR.Lock()
+	if lock == "rr" then add(false, W.L["Your old summoning addon is still on: it drives until you switch it off."]) end
+	if lock == "provider" then add(false, W.L["Another addon drives for Wappi now."]) end
+	local runner = DR.Role() == "driver" and ch.captain == ""
+	if not DR.IsWarlock() and not runner then
+		add(ch.captain ~= "", ch.captain ~= "" and W.Lf("In %s's crew: you click the portal.", W.Short(ch.captain))
+			or W.L["Set up driving to run a summoning service with a Warlock friend."])
+		local _, to = DR.LeadTarget()
+		if to then
+			add(false, W.L["You lead the group: only the leader can invite riders."],
+				{ W.Lf("Make %s leader", W.Short(to)), function() DR.HandLead(true) end })
+		end
+		return out
+	end
+
+	-- who summons: a runner who is no Warlock must pick a Warlock
+	local chosen = DR.Summoners()
+	if runner and not DR.IsWarlock() and #chosen == 0 then
+		add(false, W.L["Choose who summons"], { W.L["Choose"], function()
+			local UI = W.UI
+			if UI and UI.ShowDrive then UI.ShowDrive("wizard", 3) end
+		end })
+	end
+	if DR.Mode() == "raid" and runner then
+		local okRaid, why = DR.CanRunRaid()
+		if not okRaid then add(false, why) end
+	end
+	if #chosen > 0 and runner then
+		local parts = {}
+		for _, k in ipairs(chosen) do
+			local s = DR.WhoIs(k)
+			local peer = DR.peers[k]
+			if k == myKey() then
+				local n = DR.Shards()
+				s = s .. " " .. tostring(n or "?")
+			elseif not DR.SummonerHasApp(k) then
+				s = W.Lf("%s (no Wappi)", s)
+			elseif peer and (peer.shards or -1) >= 0 then
+				s = s .. " " .. peer.shards
+			end
+			if k ~= myKey() and not DR.units[k] then s = W.Lf("%s - not in your group", s) end
+			parts[#parts + 1] = s
+		end
+		add(nil, W.Lf("Summoners: %s.", table.concat(parts, ", ")))
+	end
+
+	-- the crew
+	local crew = DR.Crew()
+	local here, heard, members = 0, 0, #crew - 1
+	local now = GetTime()
+	for i = 2, #crew do
+		local m = crew[i]
+		if m.here and not DR.CrewOffline(m.key) then here = here + 1 end -- (2.4.8) an offline member cannot click: not counted, as for Open
+		if m.app and DR.peers[m.key] and now - (DR.peers[m.key].at or 0) <= 45 then heard = heard + 1 end
+	end
+	if not ch.wizard and members == 0 then
+		-- Raid mode picks its Warlocks with the Warlocks pill, not the crew wizard
+		if DR.Mode() ~= "raid" then
+			add(false, W.L["Crew not set up yet: who summons with you?"], { W.L["Set up my crew"], showWizard })
+		end
+	elseif members == 0 then
+		-- (2.4.8) no "Driving alone" any more: Open needs the crew (the line below)
+	else
+		add(here >= members, here >= members and W.Lf("Crew: all %s in your group.", members)
+			or W.Lf("Crew: %s of %s in your group - invite them.", here, members), here < members and { W.L["Crew"], function()
+				local UI = W.UI
+				if UI and UI.ShowDrive then UI.ShowDrive("crew") end
+			end } or nil)
+		local apps = 0
+		for i = 2, #crew do if crew[i].app and crew[i].here then apps = apps + 1 end end
+		if apps > 0 then
+			add(heard >= apps, heard >= apps and W.L["Hearing Wappi from all of them."]
+				or W.Lf("Heard Wappi from %s of %s: is it on there?", heard, apps))
+		end
+	end
+
+	-- (2.4.8) Open needs 2 others in the group to click the portal (sell mode, the runner)
+	if runner and DR.Mode() ~= "raid" and DR.CrewShort() then
+		add(false, DR.CREW_LINE, { W.L["Crew"], function()
+			local UI = W.UI
+			if UI and UI.ShowDrive then UI.ShowDrive("crew") end
+		end })
+	end
+
+	-- the spell and the shards (a Warlock who summons)
+	local summons = DR.IsWarlock() and #chosen == 0
+	for _, k in ipairs(chosen) do if k == myKey() then summons = true end end
+	if summons then
+		local spell, known, early = DR.Ritual()
+		if known or not early then -- (early: the spellbook may not be loaded yet: say nothing)
+			add(known, known and W.L["Knows the summoning spell."] or W.L["The summoning spell isn't known yet: a Warlock trainer teaches it at level 20."])
+		end
+		local shards = DR.Shards()
+		if o().needShards then
+			add(shards ~= nil and shards > 0, shards == nil and W.L["The Soul Shard count can't be read."]
+				or (shards > 0 and W.Plural(shards, "%d Soul Shard (one per summon).", "%d Soul Shards (one per summon).")
+				or W.L["No Soul Shards: Drain Soul a mob as it dies to make one."]))
+		end
+	end
+
+	-- several stations
+	local stations = DR.Stations and DR.Stations() or {}
+	if #stations >= 2 then
+		local parts = {}
+		for _, st in ipairs(stations) do
+			local item = st.place
+			if not st.open then item = W.Lf("%s (off)", item) end
+			if not st.ready then item = W.Lf("%s - riders bring a friend", item) end
+			parts[#parts + 1] = item
+		end
+		add(nil, W.Lf("Stations: %s.", table.concat(parts, ", ")))
+	end
+
+	-- who casts
+	local order = DR.CastOrder()
+	if #order > 1 and DR.IsWarlock() then
+		local main = DR.MainCaster()
+		if main then
+			local _, turn = DR.MayCast()
+			local okMain, why = DR.CanCast(main)
+			if okMain then
+				add(true, W.Lf("Main caster: %s. The others click the portal.", DR.WhoIs(main)))
+			elseif turn and DR.CanCast(turn) then
+				add(true, W.Lf("%s %s: %s summons instead.", DR.WhoIs(main), why, DR.WhoIs(turn)))
+			else
+				add(false, W.Lf("Nobody can summon now (%s %s).", DR.WhoIs(main), tostring(why)))
+			end
+		else
+			add(nil, W.L["Whoever clicks casts."], { W.L["Me as caster"], function() DR.SetCaster(W.myName or "") end })
+		end
+	end
+
+	if W.InGroup() then
+		if DR.CanInvite() then
+			add(nil, DR.IsLeader() and W.L["You lead the group: this window invites riders."]
+				or W.L["Another window leads and invites; this one helps."])
+		elseif DR.Mode() ~= "raid" then -- raid summons never invite, so the lead does not matter
+			local lk, lname = DR.LeaderOf()
+			local who = lname and W.Short(lname) or W.L["Someone else"]
+			add(false, W.Lf("%s leads the group: only the leader can invite. Ask %s to make you leader.", who, who))
+		end
+	end
+	local mode = DR.ChatMode and DR.ChatMode() or o().whisperMode
+	local how = ({
+		macro = W.L["Whispers go out when you click the big button."],
+		box = W.L["Whispers go in the chat box: Enter sends each one."],
+		off = W.L["Whispers are off: riders are told nothing."],
+	})[mode] or W.L["Whispers go out when you click the big button."]
+	if mode == "off" then add(false, how) else add(nil, how) end
+	return out
+end
+
+function DR.Ready()
+	for _, line in ipairs(DR.Readiness()) do
+		if line.ok == false then return false end
+	end
+	return true
+end
+
+---------------------------------------------------------------------------
+-- A third-party provider: the engine steps aside
+---------------------------------------------------------------------------
+
+W.Listen("PROVIDER", function(provider)
+	if type(provider) ~= "table" and type(W.provider) ~= "table" then return end
+	if DR.char().drive and DR.Role() == "driver" and DR.on then
+		DR.char().drive = false
+		DR.SendConfig()
+		W.Fire("SETTINGS", "drive")
+		if not DR.providerTold then
+			DR.providerTold = true
+			DR.Alert(W.L["Another addon now drives for Wappi: your driving is closed."], "info")
+		end
+		DR.Changed()
+	end
+end)
+
+---------------------------------------------------------------------------
+-- Once a second
+---------------------------------------------------------------------------
+
+local function call(name, ...)
+	local f = DR[name]
+	if type(f) == "function" then W.Safe("drive " .. name, f, ...) end
+end
+
+function DR.Tick()
+	if not DR.on or not DR.db then return end
+	local now = GetTime()
+	if DR.FlushComm then DR.FlushComm() end
+	if DR.OfferTick then DR.OfferTick() end
+	if not DR.Active() then return end
+	if DR.OwingTick then DR.OwingTick(now) end
+	-- HI every 15 s; every 20 s with five or more crew windows (SPEC4 2.3: the WAPPIT budget)
+	local hiEvery = (#DR.char().crew + 1 >= 5) and 20 or 15
+	if W.InGroup() and now - (DR.lastHi or -100) >= hiEvery then DR.Hello() end
+	DR.SyncRoster()
+	-- (no DR.HandLead from this timer; PromoteToLeader only from a click, see
+	-- DR.LeadFix)
+	call("CastWatch", now)
+	call("LogTick")
+	-- 2.3.0: PvP danger, the cut ledger's shift, the raincheck book's clocks
+	call("DangerTick", now)
+	call("CutTick", now)
+	call("RaincheckTick", now)
+	-- round 9: the customer book's sync to my own crew windows (Drive.Book)
+	call("BookTick", now)
+	if DR.IsWarlock() then
+		local cd = DR.RitualCooldown() > 0
+		if W.InGroup() and cd ~= (DR.lastCd or false) then DR.Hello() end
+		DR.ShardsChanged()
+	end
+	if DR.Mode() == "raid" and DR.RaidOn() then
+		-- raid summons: no invites, adverts, trades or riders' clocks
+		call("RaidTick", now)
+		call("PumpChat")
+		DR.Changed()
+		return
+	end
+	if not DR.Selling() then
+		-- closed: the console only needs the odd redraw (crew going silent, shards)
+		if now - (DR.lastIdleDraw or -100) >= 5 then
+			DR.lastIdleDraw = now
+			DR.Changed()
+		end
+		return
+	end
+	if DR.QueueTick then DR.QueueTick(now) end
+	DR.CheckAdvert()
+	DR.PumpInvites()
+	call("PumpChat")
+	call("PumpTrade")
+	DR.Changed()
+end
