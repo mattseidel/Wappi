@@ -1,0 +1,710 @@
+-- Module: Drive.AutoReply
+-- Purpose: Auto-reply whisper for clear public summon requests (Wappi 2.4).
+-- API: W.Drive, DR.REPLY_EVERY, DR.REPLY_MAX, DR.PORTAL_REPLY_HOURLY, DR.ReplyText, DR.DealText,
+--   DR.ReplyPlace, DR.PortalAsk, DR.CanReply, DR.ReplyTurn, DR.TryReply, DR.LastReply, DR.ReplyHeard
+-- Internals: (none)
+-- Uses: Drive.Places, Drive.Careful (nothing bound at load: DR.AskedPlaces, DR.PlaceEntry, DR.Norm, DR.DestIn,
+--   DR.MultiStation and DR.Careful are called at run time; the list keeps this file after them in the TOC)
+-- Later: Drive.Core and Drive.Team (DR.char, DR.units, DR.KeyHasApp, DR.UnitClassKey, DR.Send at run time), Drive.Queue (DR.Busy, DR.NeverRider, DR.ServedPlaces, DR.AskedFor, DR.CanInvite, DR.Travelling, DR.Classify,
+--   DR.Count, DR.FreeSeats, DR.customers, DR.units at run time), Drive.Service (DR.Selling at run time), Drive.Book (DR.ServeHold at run time)
+-- Events: (none)
+-- Standalone: no
+-- Test: tests/v24/autoreply_test.lua
+-- From: (new, Wappi 2.4)
+--
+-- Drive.AutoReply: sends at most one whisper per player per hour when a clear public request
+-- names one place this driver serves. Strict on purpose: when in doubt, no whisper.
+--
+-- THE ONE EXCEPTION TO "no chat from addon code" (the author's rule of 21 Nov 2026; CLAUDE.md, "Secure and
+-- hardware-click rules"). sendWhisper below is the only call in Wappi that sends a chat line by itself.
+-- tools/check.lua (check 8) and the fake game (tests/harness.lua, H.replyRule) fail any other. The limits are
+-- hard rules: one whisper, to one player whose public line the careful gate called a clear request for one
+-- place this driver serves, to their full two-part name, at most once per person per hour (remembered in the
+-- saved table), never in combat, in a raid, in an instance or while a ride is in progress, never to anyone in
+-- the group. Never add a second call and never loosen a limit without the author's yes.
+
+local _, W = ...
+local Mod = W.Module("Drive.AutoReply", { "Drive.Places", "Drive.Careful" })
+
+W.Drive = W.Drive or {}
+local DR = W.Drive
+
+DR.REPLY_EVERY = 3600
+DR.REPLY_MAX = 200
+-- (r51 SEC-M2) An overall limit on top of "once an hour per asker": Wappi's own whisper-backs leave at least
+-- 8 s apart and at most 30 an hour in all, so a busy channel can never trip the game's spam limit on the driver.
+-- 8 s x 30 = 4 minutes of whispering at the full rate; 30 an hour is one stranger every two minutes on average.
+DR.REPLY_GAP = 8
+DR.REPLY_HOURLY = 30
+DR.PORTAL_REPLY_HOURLY = 10
+
+local sentAt = {} -- W.Now() of each whisper-back sent, oldest first (this session only)
+local portalSentAt = {} -- W.Now() of each portal whisper-back sent in the last hour
+
+local sessionReplied = {}
+local lastReply = nil
+
+local function wallNow()
+	local t = type(time) == "function" and time() or 0
+	return W.Num(t) or 0
+end
+
+local function validRecent(stamp, now)
+	local s = W.Num(stamp)
+	if not s then return false end
+	return math.abs(now - s) < DR.REPLY_EVERY
+end
+
+local function repliedDB(create)
+	local db = type(DR.db) == "table" and DR.db
+		or (type(W.db) == "table" and type(W.db.drive) == "table" and W.db.drive) or nil
+	if not db then return nil end
+	local r = db.replied
+	if type(r) ~= "table" then
+		if not create then return nil end
+		r = {}
+		db.replied = r
+	end
+	return r
+end
+
+local function alreadyReplied(key, now)
+	local r = repliedDB(false)
+	local stamp = r and r[key]
+	if stamp == nil then return false end
+	if validRecent(stamp, now) then return true end
+	local sess = sessionReplied[key]
+	if sess and sess.wall == stamp and W.Now and W.Now() - sess.mono < DR.REPLY_EVERY then
+		return true
+	end
+	return false
+end
+
+-- Remembers that key was whispered at now. False when there is nowhere to remember it (then nothing is sent).
+local function recordReply(key, now)
+	local r = repliedDB(true)
+	if not r then return false end
+	local count = 0
+	for k, v in pairs(r) do
+		if not validRecent(v, now) then
+			r[k] = nil
+		else
+			count = count + 1
+		end
+	end
+	if r[key] == nil then
+		while count >= DR.REPLY_MAX do
+			local oldK, oldT
+			for k, v in pairs(r) do
+				local tv = W.Num(v) or 0
+				if not oldK or tv < oldT or (tv == oldT and tostring(k) < tostring(oldK)) then
+					oldK, oldT = k, tv
+				end
+			end
+			if not oldK then break end
+			r[oldK] = nil
+			count = count - 1
+		end
+	end
+	r[key] = now
+	sessionReplied[key] = { wall = now, mono = (W.Now and W.Now()) or 0 }
+	return true
+end
+
+-- (#72, multibox) A crew window told us it whispered this asker: the same hour holds here, so a sister window never
+-- answers the same stranger again, whatever happens to the first one. Nothing is sent. Only the crew's own windows
+-- reach this (Drive.Team believes a group fact from a crew member alone).
+function DR.ReplyHeard(askerKey)
+	local key = W.Str(askerKey)
+	if not key or key == "" or #key > 80 then return false end
+	return recordReply(key, wallNow())
+end
+
+-- Tells the crew's windows that key was whispered, so none of them whispers it again within the hour. Not sent
+-- without a crew (a window on its own, or a party of strangers, hears nothing).
+local function tellCrew(key)
+	if not (DR.Send and DR.char and DR.char().captain ~= nil) then return end
+	local ch = DR.char()
+	if ch.captain == "" and #(ch.crew or {}) == 0 then return end
+	DR.Send("RPL", key)
+end
+
+local function replyTarget(sender)
+	local clean = W.SplitName and W.SplitName(sender) or W.Str(sender)
+	if not clean or clean == "" then return nil, nil end
+	local target = W.Tell and W.Tell(clean) or nil
+	if type(target) ~= "string" or not target:match("^[^%s%-]+%-[^%s%-]+$") then
+		return nil, nil
+	end
+	return target, clean
+end
+
+local function sameKnown(a, b)
+	if W.SamePlace and W.SamePlace(a, b) then return true end
+	local ea = DR.PlaceEntry and DR.PlaceEntry(a)
+	local eb = DR.PlaceEntry and DR.PlaceEntry(b)
+	if ea and eb then return ea == eb end
+	if DR.Norm then return DR.Norm(a) == DR.Norm(b) end
+	return a == b
+end
+
+local function servedList()
+	if type(DR.ServedPlaces) == "function" then
+		local list = DR.ServedPlaces()
+		if type(list) == "table" and #list > 0 then return list end
+	end
+	local d = W.Str(DR.Dest and DR.Dest())
+	if d and d ~= "" and d ~= "Unknown" and (not W.ExactPlace or W.ExactPlace(d)) then
+		return { d }
+	end
+	return nil
+end
+
+local function sendWhisper(line, target)
+	local ci = rawget(_G, "C_ChatInfo")
+	if type(ci) ~= "table" then return false end
+	ci.SendChatMessage(line, "WHISPER", nil, target)
+	return true
+end
+
+local function shortPlace(place)
+	local p = W.ExactPlace and W.ExactPlace(place)
+	return (p and p.short) or place
+end
+
+-- (localisation) A sentence of the whisper back, in the language other players are written to (Drive.Chat's
+-- DR.SaidLf: the driver's client language unless "Write to other players in English" is on; English when the
+-- translation is missing, broken or over 255 bytes). The asker whispers back the request word and the place, which
+-- the whisper reader takes only in these words: a translation that lost "summon <short>" gives the English too.
+local function saidLf(key, short, ...)
+	if type(DR.SaidLf) ~= "function" then return W.Format(key, ...) end
+	local line, english = DR.SaidLf(key, ...)
+	if line ~= english and not line:find('"summon ' .. short .. '"', 1, true) then return english end
+	return line
+end
+
+function DR.ReplyText(place)
+	place = W.Str(place)
+	if not place or place == "" then return nil end
+	local short = shortPlace(place)
+	return saidLf('I\'m in %s and can summon you here. Whisper me "summon %s".', short, place, short)
+end
+
+-- (accept lower price) The same one whisper for an asker whose own price the driver accepts: it names THEIR price
+-- (never the driver's own) and how to go on, in the same words as the normal one.
+function DR.DealText(place, copper)
+	place = W.Str(place)
+	copper = tonumber(copper)
+	if not place or place == "" or not copper or copper <= 0 then return nil end
+	local short = shortPlace(place)
+	return saidLf('Deal: I\'m in %s and can summon you here for %s. Whisper me "summon %s".', short, place, W.Money(copper), short)
+end
+
+local PORTAL_WORDS = { portal = true, portals = true, poral = true, porals = true, protal = true, portl = true, tele = true, teleport = true }
+local PORTAL_WANT = {
+	wtb = true, lf = true, lfs = true, lfg = true, looking = true, lookin = true,
+	need = true, needs = true, needing = true, any = true, anyone = true, anybody = true,
+	someone = true, somebody = true, buying = true, buy = true, paying = true, pay = true,
+	want = true, wanting = true, wanted = true, pls = true, plz = true, please = true, iso = true,
+}
+local PORTAL_SOFT_SELL = { whisper = true, whisp = true, wisp = true, ready = true }
+
+local function edit1(a, b)
+	local la, lb = #a, #b
+	if math.abs(la - lb) > 1 then return false end
+	if la == lb then
+		local d = 0
+		for i = 1, la do
+			if a:byte(i) ~= b:byte(i) then
+				d = d + 1
+				if d > 1 then return false end
+			end
+		end
+		return d == 1
+	end
+	if la > lb then a, b, la, lb = b, a, lb, la end
+	local i, j, d = 1, 1, 0
+	while i <= la and j <= lb do
+		if a:byte(i) ~= b:byte(j) then
+			d = d + 1
+			if d > 1 then return false end
+			j = j + 1
+		else
+			i, j = i + 1, j + 1
+		end
+	end
+	return true
+end
+
+local function isPortalTypo(w)
+	if PORTAL_WORDS[w] then return true end
+	if #w >= 5 and #w <= 9 then
+		return edit1(w, "portal") or edit1(w, "teleport")
+	end
+	return false
+end
+
+local function hasPhrase(norm, p)
+	return (" " .. norm .. " "):find(" " .. p .. " ", 1, true) ~= nil
+end
+
+function DR.PortalAsk(text)
+	text = W.Str(text)
+	if not text or text == "" or #text > 160 then return nil, "no text" end
+	if DR.HasGameLink and DR.HasGameLink(text) then return nil, "game link" end
+	if text:lower():find("[wappi]", 1, true) then return nil, "wappi tag" end
+	local norm = DR.Norm and DR.Norm((text:gsub(">+", " to "))) or text:lower()
+	local padded = " " .. norm .. " "
+	if padded:find(" %d+ ?[gsc] ") or padded:find(" %d+ ?gold ") or padded:find(" %d+ ?silver ") or padded:find(" %d+ ?copper ") then
+		return nil, "price"
+	end
+	local words = {}
+	for w in norm:gmatch("%S+") do words[#words + 1] = w end
+	local buyer, want, sellish = false, text:find("?", 1, true) ~= nil, false
+	for _, w in ipairs(words) do
+		if w == "wtb" or w == "lf" or w == "lfs" or w == "lfg" then buyer = true end
+		if PORTAL_WANT[w] then want = true end
+	end
+	local placesMod = W.Mod and W.Mod("Drive.Places") or {}
+	local sellTbl = type(placesMod.SELL) == "table" and placesMod.SELL or {}
+	local sellishTbl = type(placesMod.SELLISH) == "table" and placesMod.SELLISH or {}
+	local advPhrases = type(placesMod.ADVERT_PHRASES) == "table" and placesMod.ADVERT_PHRASES or {}
+	local hasPortal, startsPortal = false, false
+	for i, w in ipairs(words) do
+		if sellTbl[w] and not (buyer and PORTAL_SOFT_SELL[w]) then return nil, "seller word" end
+		if sellishTbl[w] then sellish = true end
+		if isPortalTypo(w) then
+			hasPortal = true
+			if i == 1 then startsPortal = true end
+		elseif w == "port" or w == "ports" then
+			local nxt, prv = words[i + 1], words[i - 1]
+			if nxt == "to" or nxt == "2" or nxt == "me" or prv == "mage" or (nxt and DR.PlaceEntry and DR.PlaceEntry(nxt) ~= nil) then
+				hasPortal = true
+				if i == 1 and (nxt == "to" or nxt == "from" or nxt == "me") then startsPortal = true end
+			end
+		elseif w == "tp" then
+			local nxt = words[i + 1]
+			if nxt == "to" or nxt == "2" or nxt == "me" then
+				hasPortal = true
+			end
+		end
+	end
+	if not hasPortal then return nil, "no portal word" end
+	if hasPhrase(norm, "port me") or hasPhrase(norm, "tp me") or startsPortal then want = true end
+	if not want then return nil, "no asking shape" end
+	for _, p in ipairs(advPhrases) do
+		if hasPhrase(norm, p) then return nil, "advert phrase" end
+	end
+	if sellish and not buyer and not text:find("?", 1, true) then return nil, "seller word" end
+	if DR.PublicWant and DR.PublicWant(text) == "elsewhere" then return nil, "elsewhere" end
+	local served = servedList()
+	if not served then return nil, "no served place" end
+	local asked = DR.AskedPlaces and DR.AskedPlaces(text) or {}
+	if #asked == 0 then return nil, "no place named" end
+	local toOnly = {}
+	for _, p in ipairs(asked) do
+		if p.to then toOnly[#toOnly + 1] = p end
+	end
+	if #toOnly > 0 then
+		if #asked > #toOnly then
+			local inTo = false
+			for _, w in ipairs(words) do
+				if w == "to" or w == "2" then inTo = true
+				elseif w == "from" or w == "in" or w == "at" then inTo = false
+				elseif inTo and (w == "and" or w == "or") then
+					return nil, "more than one place"
+				end
+			end
+		end
+		asked = toOnly
+	end
+	local distinct = {}
+	for _, p in ipairs(asked) do
+		local name = W.Str(p and p.name)
+		if name and name ~= "" then
+			local seen = false
+			for _, d in ipairs(distinct) do
+				if sameKnown(d, name) then seen = true break end
+			end
+			if not seen then distinct[#distinct + 1] = name end
+		end
+	end
+	if #distinct ~= 1 then return nil, #distinct == 0 and "no place named" or "more than one place" end
+	local wantPlace, match = distinct[1], nil
+	for _, s in ipairs(served) do
+		local name = W.Str(s)
+		if name and name ~= "" and sameKnown(wantPlace, name) then
+			if match and not sameKnown(match, name) then return nil, "more than one place" end
+			match = match or name
+		end
+	end
+	if not match then return nil, "place not served" end
+	local t1 = DR.ReplyText(match)
+	if not t1 or #t1 > 255 then return nil, "reply too long" end
+	return match
+end
+
+function DR.ReplyPlace(text)
+	text = W.Str(text)
+	if not text or text == "" then return nil, "no text" end
+	local served = servedList()
+	if not served then return nil, "no served place" end
+	local asked = DR.AskedPlaces and DR.AskedPlaces(text) or {}
+	if #asked == 0 then return nil, "no place named" end
+	local distinct = {}
+	for _, p in ipairs(asked) do
+		local name = W.Str(p and p.name)
+		if name and name ~= "" then
+			local seen = false
+			for _, d in ipairs(distinct) do
+				if sameKnown(d, name) then
+					seen = true
+					break
+				end
+			end
+			if not seen then distinct[#distinct + 1] = name end
+		end
+	end
+	if #distinct == 0 then return nil, "no place named" end
+	if #distinct > 1 then return nil, "more than one place" end
+	local want, match = distinct[1], nil
+	for _, s in ipairs(served) do
+		local name = W.Str(s)
+		if name and name ~= "" and sameKnown(want, name) then
+			if match and not sameKnown(match, name) then
+				return nil, "more than one place"
+			end
+			match = match or name
+		end
+	end
+	if not match then return nil, "place not served" end
+	local back = "summon " .. match
+	if not (DR.Careful and DR.Careful(back, "whisper") == "invite") then
+		return nil, "whisper back would not invite"
+	end
+	if DR.Classify and DR.Classify(back) ~= "request" then
+		return nil, "whisper back is not a request"
+	end
+	if DR.AskedFor and DR.AskedFor(back) ~= "match" then
+		return nil, "whisper back place check failed"
+	end
+	if DR.MultiStation and DR.MultiStation() then
+		local routed = DR.DestIn and DR.DestIn(back)
+		if not (routed and sameKnown(routed, match)) then
+			return nil, "whisper back would not route here"
+		end
+	end
+	local line = DR.ReplyText(match)
+	if not line or #line > 255 then
+		return nil, "reply too long"
+	end
+	return match
+end
+
+-- Is there room under the overall limit right now? (Not recorded against any asker.)
+local function underCap(isPortal)
+	local now = W.Now and W.Now() or 0
+	local fresh = {}
+	for _, t in ipairs(sentAt) do
+		if now - t < 3600 then fresh[#fresh + 1] = t end
+	end
+	sentAt = fresh
+	local last = sentAt[#sentAt]
+	if last and now - last < DR.REPLY_GAP then
+		return false, "too soon after the last whisper back"
+	end
+	if #sentAt >= DR.REPLY_HOURLY then
+		return false, "whisper back limit for the hour reached"
+	end
+	if isPortal then
+		local pFresh = {}
+		for _, t in ipairs(portalSentAt) do
+			if now - t < 3600 then pFresh[#pFresh + 1] = t end
+		end
+		portalSentAt = pFresh
+		if #portalSentAt >= DR.PORTAL_REPLY_HOURLY then
+			return false, "portal whisper back limit for the hour reached"
+		end
+	end
+	return true
+end
+
+function DR.CanReply(sender, isPortal, justRequested)
+	if not DR.on or not DR.Role or DR.Role() ~= "driver" then
+		return false, "not a driver"
+	end
+	if not (DR.Selling and DR.Selling()) then
+		return false, "not open"
+	end
+	if DR.LastRide and DR.LastRide() then
+		return false, "last ride"
+	end
+	local opts = DR.opts and DR.opts() or {}
+	if opts.autoInvite ~= true then
+		return false, "Inviting riders who whisper you or ask in the app is off"
+	end
+	if opts.watchPublic ~= true then
+		return false, "Listing people who ask for a summon in public chat is off"
+	end
+	if opts.autoReply == false then
+		return false, "Whisper back to public requests is off"
+	end
+	-- "How whispers leave": only the mode that whispers (macro, which "auto" is) replies by itself. Off sends
+	-- nothing; Chat box needs the player's own Enter, so an auto-reply sends nothing there.
+	if DR.ChatMode and DR.ChatMode() ~= "macro" then
+		return false, "whispers are not set to go by themselves"
+	end
+	if W.IsBlocked and W.IsBlocked("chat") then
+		return false, "the game refuses addon chat"
+	end
+	if W.IsBlocked and W.IsBlocked("invite") then
+		return false, "the game refuses addon invites"
+	end
+	if DR.IsPaused and DR.IsPaused() then
+		return false, "paused"
+	end
+	if DR.Travelling and DR.Travelling() then
+		return false, "travelling"
+	end
+	if DR.CanInvite and not DR.CanInvite() then
+		return false, "cannot invite"
+	end
+	if W.InCombat and W.InCombat() then
+		return false, "in combat"
+	end
+	if DR.InRaid and DR.InRaid() then
+		return false, "in a raid"
+	end
+	if W.InInstance and W.InInstance() then
+		return false, "in an instance"
+	end
+	-- (driver auto pause) away or on a flight (an instance is named above)
+	if DR.AutoPauseReason and DR.AutoPauseReason() then
+		return false, "paused (away or on a flight)"
+	end
+	-- (2.5.1) "Keep driving with clickers offline": the reply's words promise a summon right away, so none goes out
+	if DR.CrewParked and DR.CrewParked() then
+		return false, "clickers offline"
+	end
+	if not justRequested and DR.Busy and DR.Busy() then
+		return false, "a ride is in progress"
+	end
+	if DR.inviteHold and W.Now and W.Now() < DR.inviteHold then
+		return false, "invites paused"
+	end
+	if DR.GroupSize and DR.MaxGroup and DR.Count and DR.FreeSeats then
+		if DR.FreeSeats() <= 0 then
+			return false, "group is full"
+		end
+	end
+	local target, clean = replyTarget(sender)
+	if not target then
+		return false, "not a full name"
+	end
+	local key = W.Key(clean)
+	if not key then
+		return false, "not a full name"
+	end
+	if W.myKey and key == W.myKey then
+		return false, "yourself"
+	end
+	if (type(W.InGroupWith) == "function" and W.InGroupWith(key))
+		or (type(DR.units) == "table" and DR.units[key] ~= nil) then
+		return false, "in your group"
+	end
+	if type(W.drivers) == "table" and W.drivers[key] then
+		return false, "another driver"
+	end
+	local db = DR.db
+	if type(db) == "table" and type(db.blocklist) == "table" and db.blocklist[key] then
+		return false, "blocked"
+	end
+	if type(DR.NeverRider) == "function" and DR.NeverRider(key) then
+		return false, "never a rider"
+	end
+	if type(DR.ServeHold) == "function" and DR.ServeHold(key) then
+		return false, "not served again yet" -- the driver's own "don't serve again until" (Drive.Book)
+	end
+	local c = type(DR.customers) == "table" and DR.customers[key] or nil
+	if c and c.state ~= "lead" and c.state ~= "done" and not justRequested then
+		return false, "already a rider"
+	end
+	if alreadyReplied(key, wallNow()) then
+		return false, "already whispered within the hour"
+	end
+	local room, roomWhy = underCap(isPortal)
+	if not room then
+		return false, roomWhy
+	end
+	return true
+end
+
+-- (the lead's review) One whisper per asker, however many Wappi drivers hear the line: five drivers open in one
+-- city would otherwise each whisper the same person. Every driver works out the same answer by itself from the
+-- beacons it already has (no new message): among the open Wappi drivers for this place on 2.4.0 or newer (older
+-- ones have no auto-reply and would never answer), the lowest number made from the asker's and the driver's keys
+-- has the turn, so askers are spread over the drivers. A driver of the other faction is never in W.drivers. If
+-- the driver whose turn it is cannot answer (busy, in combat, switched off), nobody whispers and the asker is a
+-- lead for everyone, as before 2.4: when in doubt, no whisper.
+local function replyTurnScore(askerKey, driverKey)
+	local s = askerKey .. "|" .. driverKey
+	local h = 7
+	for i = 1, #s do
+		h = (h * 31 + s:byte(i)) % 2147483647
+	end
+	return h
+end
+
+-- Keys of the player's own crew Warlocks who run Wappi and stand in my group (Drive.Team and Drive.Core, at run time).
+-- Like the beacon drivers above they must be on 2.4.0 or newer (older ones never answer). A crew follows its captain's
+-- one place, so no place is compared. A window whose hello has not arrived (DR.apps) is not counted, so it can never
+-- hold the turn without being known.
+local function crewDrivers()
+	local out = {}
+	local ch = type(DR.char) == "function" and DR.char() or nil
+	if type(ch) ~= "table" or type(DR.units) ~= "table" or type(DR.KeyHasApp) ~= "function" then return out end
+	local names = {}
+	if type(ch.captain) == "string" and ch.captain ~= "" then names[#names + 1] = ch.captain end
+	for _, m in ipairs(type(ch.crew) == "table" and ch.crew or {}) do
+		if type(m) == "table" and m.app ~= false and m.name then names[#names + 1] = m.name end
+	end
+	for _, n in ipairs(names) do
+		local k = W.Key(n)
+		local app = type(DR.apps) == "table" and k and DR.apps[k] or nil
+		if app and k ~= W.myKey and DR.units[k] ~= nil and DR.KeyHasApp(k) and app.role == "L"
+			and type(DR.UnitClassKey) == "function" and DR.UnitClassKey(k) == "WARLOCK" then
+			-- (a "2.4.2-dev" build counts as 2.4.2)
+			local v = tostring(app.version or ""):match("^%d+%.%d+%.%d+")
+			local cmp = v and W.CompareVersions and W.CompareVersions(v, "2.4.0")
+			if cmp == 0 or cmp == 1 then
+				out[#out + 1] = k
+			end
+		end
+	end
+	return out
+end
+
+function DR.ReplyTurn(askerKey, place, isRelay)
+	local myKey = W.Str(W.myKey)
+	if not myKey or myKey == "" then
+		return true
+	end
+	local targetPlace = W.Str(place)
+	if not targetPlace or targetPlace == "" then
+		return true
+	end
+	local drivers = W.drivers
+	if type(drivers) ~= "table" then
+		return true
+	end
+	local ask = W.Str(askerKey) or ""
+	local bestKey = myKey
+	local bestScore = replyTurnScore(ask, myKey)
+	for k, d in pairs(drivers) do
+		local dk = W.Str(k)
+		if dk and dk ~= "" and dk ~= myKey and type(d) == "table" and d.state == "open" then
+			local dest = W.Str(d.dest)
+			local cmp = W.CompareVersions and W.CompareVersions(d.ver, "2.4.0")
+			if dest and dest ~= "" and sameKnown(dest, targetPlace) and (cmp == 0 or cmp == 1) then
+				local score = replyTurnScore(ask, dk)
+				if score < bestScore or (score == bestScore and dk < bestKey) then
+					bestScore = score
+					bestKey = dk
+				end
+			end
+		end
+	end
+	-- (#72, multibox) the player's own crew windows in my group are drivers too, whether or not their beacons reached me
+	-- (a crew's windows follow the captain's one beacon): the same turn for all of them, so exactly one answers
+	if not isRelay then
+		for _, dk in ipairs(crewDrivers()) do
+			local score = replyTurnScore(ask, dk)
+			if score < bestScore or (score == bestScore and dk < bestKey) then
+				bestScore = score
+				bestKey = dk
+			end
+		end
+	end
+	if bestKey ~= myKey then
+		return false, "another driver's turn"
+	end
+	return true
+end
+
+-- dealPrice (accept lower price): the asker's own price the driver accepts; the whisper names it (DR.DealText).
+function DR.TryReply(sender, text, verdict, invited, justRequested, relayPlace, dealPrice)
+	local isPortal = (verdict == "portal")
+	if verdict ~= "invite" and not isPortal then
+		return false, "not a clear request"
+	end
+	if isPortal and DR.opts and DR.opts().answerPortals == false then
+		return false, "Also answer portal requests is off"
+	end
+	if text and DR.HasGameLink and DR.HasGameLink(text) then
+		return false, "game link"
+	end
+	local place, why
+	if isPortal and not text and relayPlace then
+		local served = servedList()
+		if served then
+			for _, s in ipairs(served) do
+				if sameKnown(relayPlace, s) then place = s break end
+			end
+		end
+		if not place then why = "place not served" end
+	elseif isPortal then
+		place, why = DR.PortalAsk(text)
+	else
+		place, why = DR.ReplyPlace(text)
+	end
+	if not place then
+		return false, why
+	end
+	local can, canWhy = DR.CanReply(sender, isPortal, justRequested)
+	if not can then
+		return false, canWhy
+	end
+	local target, clean = replyTarget(sender)
+	if not target then
+		return false, "not a full name"
+	end
+	local key = W.Key(clean)
+	if not key then
+		return false, "not a full name"
+	end
+	local turn, turnWhy = DR.ReplyTurn(key, place, isPortal and not text and relayPlace ~= nil)
+	if not turn then
+		return false, turnWhy
+	end
+	local line = (dealPrice and DR.DealText(place, dealPrice)) or DR.ReplyText(place)
+	if not line or #line > 255 then
+		return false, "reply too long"
+	end
+	local now = wallNow()
+	-- (lead review) remembered BEFORE the call, so an error can never whisper the same player twice; a whisper
+	-- that cannot be remembered is not sent
+	local rdb = repliedDB(false)
+	local beforeStamp, beforeSess = rdb and rdb[key], sessionReplied[key]
+	if not recordReply(key, now) then
+		return false, "nowhere to remember the whisper"
+	end
+	local ok, sent = W.Try("chat", sendWhisper, line, target)
+	if not (ok and sent) then
+		-- (prep-242 AU24-11) the game refused: forget it, so the asker is answered next time
+		local r = repliedDB(false)
+		if r then r[key] = beforeStamp end
+		sessionReplied[key] = beforeSess
+		return false, (W.IsBlocked and W.IsBlocked("chat")) and "the game refuses addon chat" or "could not send"
+	end
+	local monoNow = W.Now and W.Now() or 0
+	sentAt[#sentAt + 1] = monoNow
+	if isPortal then portalSentAt[#portalSentAt + 1] = monoNow end
+	tellCrew(key)
+	lastReply = { to = clean, place = place, at = now }
+	return true
+end
+
+function DR.LastReply()
+	if not lastReply then return nil end
+	return { to = lastReply.to, place = lastReply.place, at = lastReply.at }
+end
