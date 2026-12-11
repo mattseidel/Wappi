@@ -1,0 +1,681 @@
+-- Module: Core.Base
+-- Purpose: identity and constants (W.VERSION, PREFIX, CHANNEL, CREATOR), rulesets and seed drivers (the
+--   W.SEEDS block tools/build-seeds.js rewrites), secret-value guards (W.Plain/Str/Num), saved-settings
+--   defaults and W.InitDB / W.Char.
+-- API: W.ADDON, Wappi, W.VERSION, W.PREFIX, W.CHANNEL, W.PROTO, W.CREATOR, W.IsCreator, W.IsVig, W.VigGold,
+--   W.CheckVigCode, W.UnlockVig, W.VigFlag, W.VigHeard, W.MIN_PRICE,
+--   W.SCROLL_HOP_ON, W.FOUNDER_RULESET, W.RulesetOf, W.Ruleset, W.OnFounderRuleset, W.SEEDS, W.SEED_FOUNDERS, W.SeedList,
+--   W.IsSeed, W.PIONEERS, W.PioneerKind, W.IsPioneer, W.PioneerNames, W.Plain, W.Str, W.Num, W.DEFAULTS,
+--   W.CHAR_DEFAULTS, W.InitDB, W.Char, W.Advanced, W.SetAdvanced
+-- Internals: (none)
+-- Uses: (none)
+-- Later: (none)
+-- Events: listens (none); fires SETTINGS (advanced, from W.SetAdvanced)
+-- Standalone: no
+-- Test: tests/core/base_test.lua
+-- From: Core.lua 1-274 (Wappi 2.2.1)
+--
+-- Rule for new code: read the game before logout, never at PLAYER_LOGOUT (the game answers wrongly then: no gold, no
+-- map, not resting). Saved data can also load empty while the file is intact: keep only preferences in it and work
+-- the rest out from the live game (W.Ruleset does; an empty WappiDB is today taken for a new install).
+--
+-- Wappi: a "call a summon" network for WoW Forever.
+-- Core: the namespace every file shares, saved settings, events, timers, and the small
+-- helpers for values the 1.60.1 client may keep secret. Nothing here draws or talks.
+
+local ADDON, W = ...
+-- (localisation) a /reload right after an update runs the old file list (a new file needs a game restart), so
+-- Core/Locale.lua may be missing: the words then read their English keys instead of stopping with a Lua error.
+if not W.L then
+	W.L = setmetatable({}, { __index = function(_, k) return k end })
+	W.LC = function(_, text) return text end
+	W.Lf = function(fmt, ...)
+		local ok, text = pcall(string.format, fmt, ...)
+		return ok and text or tostring(fmt)
+	end
+	W.Plural = function(n, one, many, ...)
+		local ok, text = pcall(string.format, n == 1 and one or many, n, ...)
+		return ok and text or tostring(many)
+	end
+	W.LWords = function(build)
+		local t = {}
+		local src = build(t)
+		if type(src) == "table" and src ~= t then
+			for k, v in pairs(src) do t[k] = v end
+		end
+		return t
+	end
+end
+local Mod = W.Module("Core.Base", {})
+W.ADDON = ADDON
+Wappi = W -- the one global (also read by tests and by /dump)
+
+-- Internal builds say "a.b.c-dev" (PLAN-2.3.2 release rule): the update notice's strict a.b.c
+-- parse ignores it, every version gate (W.VerAtLeast) reads it as a.b.c. Only the CurseForge build
+-- says the plain number.
+W.VERSION = "2.6.3"
+W.PREFIX = "WAPPI"      -- addon message prefix (registered at login)
+W.CHANNEL = "WappiNet"  -- the hidden chat channel the network runs on
+W.PROTO = 1             -- protocol version carried in every message
+-- The founder's characters (keys as W.Key): crowned, brightest glow. Checked locally against
+-- the names the game reports, so nobody can claim it over the network. Another player's name
+-- only counts on the founders' ruleset (review 2.2 #12: anywhere else those names may be
+-- anyone's); the player's own character always does.
+W.CREATOR = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wappi rocks"] = true }
+function W.IsCreator(nameOrKey)
+	local k = W.Key and W.Key(nameOrKey)
+	if k == nil or W.CREATOR[k] ~= true then return false end
+	local me = W.myKey
+	if not me and W.UnitName and W.Key then me = W.Key(W.UnitName("player")) end
+	if k == me then return true end
+	return type(W.OnFounderRuleset) == "function" and W.OnFounderRuleset() == true
+end
+-- VIG (cosmetic gold look, unlocked account-wide by a secret code; never affects price, order, trust or counts).
+local vigHeard = {}
+local VIG_H1, VIG_H2 = 263776935, 472934790
+function W.CheckVigCode(code, t1, t2)
+	if type(code) ~= "string" then return false end
+	local norm = code:upper():gsub("[^A-Z0-9]", "")
+	if norm == "" then return false end
+	local s = "wappi-vig:" .. norm
+	local h1, h2 = 0, 0
+	for i = 1, #s do
+		local b = s:byte(i)
+		h1 = (h1 * 131 + b) % 2147483647
+		h2 = (h2 * 137 + b) % 2147483629
+	end
+	return h1 == (t1 or VIG_H1) and h2 == (t2 or VIG_H2)
+end
+function W.IsVig(nameOrKey)
+	local k = W.Key and W.Key(nameOrKey)
+	if k == nil then return false end
+	local me = W.myKey
+	if not me and W.UnitName and W.Key then me = W.Key(W.UnitName("player")) end
+	if k == me and type(W.db) == "table" and W.db.vig == true then return true end
+	return vigHeard[k] == true
+end
+function W.VigGold(nameOrKey)
+	return W.IsVig(nameOrKey) and not W.IsCreator(nameOrKey)
+end
+function W.VigFlag()
+	return (type(W.db) == "table" and W.db.vig == true) and "1" or nil
+end
+function W.VigHeard(nameOrKey, flag)
+	local k = W.Key and W.Key(nameOrKey)
+	if not k then return end
+	if flag == "1" then vigHeard[k] = true end
+end
+function W.UnlockVig(code, t1, t2)
+	if not W.CheckVigCode(code, t1, t2) then return false end
+	local db = W.db or (W.InitDB and W.InitDB())
+	if type(db) ~= "table" then return false end
+	db.vig = true
+	local inFight = type(W.InCombat) == "function" and W.InCombat() == true
+	if W.Plates and type(W.Plates.EnsureSelf) == "function" then
+		if not inFight then
+			pcall(W.Plates.EnsureSelf)
+		elseif type(W.AfterCombat) == "function" then
+			W.AfterCombat(function()
+				if W.Plates and type(W.Plates.EnsureSelf) == "function" then pcall(W.Plates.EnsureSelf) end
+			end)
+		end
+	end
+	if type(W.SendBeacon) == "function" then pcall(W.SendBeacon) end
+	if W.FX and type(W.FX.OnVig) == "function" then pcall(W.FX.OnVig) end
+	return true
+end
+W.MIN_PRICE = 5000      -- 50s: the lowest fare on the network (drivers' time is worth it).
+                        -- Riders never see a driver beaconing less; drivers can't set less.
+W.SCROLL_HOP_ON = false -- 2.6.1: Scroll of Liminal Passage hop route switch (anti-abuse protection is on by default)
+
+---------------------------------------------------------------------------
+-- Rulesets and seed drivers
+---------------------------------------------------------------------------
+-- Forever runs separate worlds per region and ruleset (EU / US; Normal = PvE, PvP, RP,
+-- Hardcore): whispers don't cross them. The founders play on EU Normal, so only clients on
+-- W.FOUNDER_RULESET ever whisper them (seed pings, driver announces) or crown them; anywhere
+-- else their names may belong to other people.
+W.FOUNDER_RULESET = "EU-PvE"
+-- Server ids of the EU-PvE characters, as the middle part of a player GUID "Player-<id>-<hex>". Build 71037 names
+-- no realm at all (GetRealmName "", UnitFullName no realm: the in-game realm census, recorded fact realm.name.empty71037), so W.Ruleset
+-- falls back on this, only then. Evidence: the founders' own characters' GUIDs in the author's saved data show 6939
+-- (Farra Way, Hayley Cab), 6941 (Wappi Rocks), 6947 (Anita Lift); chat on the same ruleset (channels never cross
+-- rulesets) also shows 6841, 6855, 6937, 6945, 6949.
+W.FOUNDER_SERVERS = { [6841] = true, [6855] = true, [6937] = true, [6939] = true, [6941] = true, [6945] = true,
+	[6947] = true, [6949] = true }
+
+-- "CAMWOW EU5 Realm 5 PvE" -> "EU-PvE"; "... US2 Realm 1 PvP" -> "US-PvP"; also RP, RPPvP
+-- and HC (Hardcore). The internal realm numbers are ignored. nil when the name carries no
+-- region or no ruleset.
+local RULE_WORDS = { pve = "PvE", normal = "PvE", pvp = "PvP", rp = "RP", rppvp = "RPPvP", ["rp-pvp"] = "RPPvP",
+	hardcore = "HC", hc = "HC" }
+function W.RulesetOf(realm)
+	if type(realm) ~= "string" or realm == "" then return nil end
+	-- "Roleplay" is RP; "RP PvP" and "RP-PvP" are one ruleset, not the last word's
+	local low = realm:lower():gsub("roleplay", "rp"):gsub("%f[%a]rp[%s%-]+pvp", "rppvp")
+	local region, rule
+	for token in low:gmatch("[%w%-]+") do
+		local t = token:gsub("%-$", "")
+		if not region then
+			local r = t:match("^(eu)%d*$") or t:match("^(us)%d*$")
+			if r then region = r:upper() end
+		end
+		if RULE_WORDS[t] then rule = RULE_WORDS[t] end
+	end
+	if not (region and rule) and not low:find("%s") then
+		-- a normalised name ("CAMWOWEU5Realm5PvE")
+		region = region or ((low:find("eu%d") and "EU") or (low:find("us%d") and "US") or nil)
+		for _, w in ipairs({ "rppvp", "hardcore", "normal", "pve", "pvp", "rp", "hc" }) do
+			if low:sub(-#w) == w then
+				rule = rule or RULE_WORDS[w]
+				break
+			end
+		end
+	end
+	if region and rule then return region .. "-" .. rule end
+	return nil
+end
+
+-- A ruleset W.RulesetOf can give (an edited saved value of another shape counts for nothing).
+local RULESETS = { ["EU-PvE"] = true, ["EU-PvP"] = true, ["EU-RP"] = true, ["EU-RPPvP"] = true, ["EU-HC"] = true,
+	["US-PvE"] = true, ["US-PvP"] = true, ["US-RP"] = true, ["US-RPPvP"] = true, ["US-HC"] = true }
+
+-- This client's ruleset ("EU-PvE"), or nil when the realm name doesn't say. A ruleset the game
+-- names is remembered for this character (W.db.chars[W.myKey].ruleset); only while the game
+-- names no realm at all (build 71037 gives nil) is that memory used. A named realm always wins.
+function W.Ruleset()
+	local r, n
+	if type(GetRealmName) == "function" then
+		local ok, v = pcall(GetRealmName)
+		r = ok and W.Str(v) or nil
+	end
+	local rs = W.RulesetOf(r)
+	if not rs and type(GetNormalizedRealmName) == "function" then
+		local ok, v = pcall(GetNormalizedRealmName)
+		n = ok and W.Str(v) or nil
+		rs = W.RulesetOf(n)
+	end
+	if not rs and type(UnitFullName) == "function" then
+		-- build 71037 gives GetRealmName "" ; the realm part of the player's full name may still name it.
+		-- Only a name that reads as a real realm (region and ruleset in it) counts; nothing is assumed.
+		local ok, _, v = pcall(UnitFullName, "player")
+		local u = ok and W.Str(v) or nil
+		rs = W.RulesetOf(u)
+	end
+	local db, me = W.db, W.myKey
+	local chars = type(db) == "table" and type(db.chars) == "table" and type(me) == "string" and me ~= "?" and me ~= ""
+		and db.chars or nil
+	if rs then
+		if chars and RULESETS[rs] then
+			local c = chars[me]
+			if type(c) ~= "table" then
+				c = {}
+				chars[me] = c
+			end
+			if c.ruleset ~= rs then c.ruleset = rs end
+		end
+		return rs
+	end
+	if (r and r ~= "") or (n and n ~= "") or not chars then return nil end -- named: the name decides
+	local c = chars[me]
+	local m = type(c) == "table" and c.ruleset or nil
+	if type(m) == "string" and RULESETS[m] then return m end
+	-- nothing named, nothing remembered: the player's GUID still names its server
+	local unitGuid = rawget(_G, "UnitGUID")
+	if type(unitGuid) == "function" then
+		local ok, g = pcall(unitGuid, "player")
+		g = ok and W.Str(g) or nil
+		local id = g and g:match("^Player%-(%d+)%-%x+$")
+		if id and W.FOUNDER_SERVERS[tonumber(id)] then
+			if type(c) ~= "table" then
+				c = {}
+				chars[me] = c
+			end
+			c.ruleset = W.FOUNDER_RULESET
+			return W.FOUNDER_RULESET
+		end
+	end
+	return nil
+end
+
+-- Whether this client may whisper the founders (it plays on their ruleset).
+function W.OnFounderRuleset()
+	return W.Ruleset() == W.FOUNDER_RULESET
+end
+
+-- Seed drivers per ruleset: asked by whisper at login like the founders (and with the same
+-- 30-min back-off when they are offline), so a brand-new rider with no contacts still finds
+-- someone to ask; the gossip mesh does the rest. The founders are added to their own ruleset
+-- below. To add a driver by hand: put "First Surname" in the list of his ruleset (keep the
+-- markers: tools/build-seeds.js rewrites what is between them from the author's saved variables,
+-- with every driver seen in the last 14 days who didn't opt out in Settings).
+-- BEGIN SEEDS (tools/build-seeds.js)
+W.SEEDS = {
+	["EU-PvE"] = { "Kane Blackdeath", "Craito Go", "Doc Porter", "Apotheker Deadhawk", "Rippsaw Lock", "Nakitu Mijasi", "Lunter Hugin", "Kage Oniyama", "Bungus Enjoyer", "Luna Soulshatter", "Twinkdeath Moansoul", "Summgolf Four", "Morpheus Thul", "Zulmarx Manifesto", "Slovved Warlock", "Tyrine Arlesia", "Nestum Noir", "Drazhul Iceskull", "Assi Osborn", "Nekrissa Morthera", "Granz Bert", "Enzo Pirelli", "Winston Gravecourt", "Kyscha Velkrath", "Zeus Keinplan", "Lootwig Mcgreed", "Mikesch Schwarzmaler", "Barrie Cinque", "Lynara Pinias", "Vexia Forg" },
+	["EU-PvP"] = {},
+	["EU-RP"] = {},
+	["EU-HC"] = {},
+	["US-PvE"] = {},
+	["US-PvP"] = {},
+	["US-RP"] = {},
+	["US-HC"] = {},
+}
+-- END SEEDS
+W.SEED_FOUNDERS = { "Anita Lift", "Farra Way", "Hayley Cab", "Wappi Rocks" } -- = W.CREATOR, as names
+do
+	local list = W.SEEDS[W.FOUNDER_RULESET] or {}
+	W.SEEDS[W.FOUNDER_RULESET] = list
+	for i = #W.SEED_FOUNDERS, 1, -1 do table.insert(list, 1, W.SEED_FOUNDERS[i]) end
+end
+
+-- The seed names for a ruleset (default: ours), founders first; {} when unknown.
+function W.SeedList(ruleset)
+	if ruleset == nil then ruleset = W.Ruleset() end
+	local list = ruleset and W.SEEDS[ruleset]
+	return type(list) == "table" and list or {}
+end
+
+-- Whether this key is a seed driver of our ruleset (founders included there).
+function W.IsSeed(nameOrKey)
+	local k = W.Key and W.Key(nameOrKey)
+	if not k then return false end
+	for _, n in ipairs(W.SeedList()) do
+		if W.Key(n) == k then return true end
+	end
+	return false
+end
+
+---------------------------------------------------------------------------
+-- Pioneers: Wappi's first riders and drivers (cosmetic badges and the credits)
+---------------------------------------------------------------------------
+-- Shipped by hand, per ruleset like W.SEEDS: { ["EU-PvE"] = { "Name-Realm" or "First Surname", ... } }.
+-- Unforgeable: a badge comes ONLY from these lists, never from a network field, saved data or
+-- another player's claim. A name only counts on this client's ruleset's list (anywhere else it
+-- may be someone else's), the player's own character too; only when the realm names no ruleset
+-- (W.Ruleset() nil) does the player's own character count on any list. Empty lists:
+-- nothing shows anywhere. The founders' look (W.IsCreator) is separate and wins where both apply.
+W.PIONEERS = { riders = {}, drivers = {} }
+
+local pCache = nil
+
+local function pioneerCache()
+	local P = W.PIONEERS
+	if type(P) ~= "table" then return nil end
+	local rs = W.Ruleset()
+	local dList = type(P.drivers) == "table" and P.drivers or nil
+	local rList = type(P.riders) == "table" and P.riders or nil
+	local dRs = rs and dList and dList[rs] or nil
+	local rRs = rs and rList and rList[rs] or nil
+	local c = pCache
+	if c and c.p == P and c.rs == rs and c.dList == dList and c.rList == rList and c.dRs == dRs and c.rRs == rRs then
+		return c
+	end
+	local drivers, riders, empty = {}, {}, true
+	for i = 1, 2 do
+		local list, set = i == 1 and dList or rList, i == 1 and drivers or riders
+		if list then
+			if rs ~= nil then
+				local names = list[rs]
+				if type(names) == "table" then
+					for _, n in ipairs(names) do
+						local k = W.Key and W.Key(n)
+						if k then set[k] = true empty = false end
+					end
+				end
+			else
+				for _, names in pairs(list) do
+					if type(names) == "table" then
+						for _, n in ipairs(names) do
+							local k = W.Key and W.Key(n)
+							if k then set[k] = true empty = false end
+						end
+					end
+				end
+			end
+		end
+	end
+	c = { p = P, rs = rs, dList = dList, rList = rList, dRs = dRs, rRs = rRs, drivers = drivers, riders = riders, empty = empty }
+	pCache = c
+	return c
+end
+
+-- "driver", "rider" or nil (driver wins when a name is on both lists).
+function W.PioneerKind(nameOrKey)
+	local c = pioneerCache()
+	if not c or c.empty then return nil end
+	local k = W.Key and W.Key(nameOrKey)
+	if not k then return nil end
+	if c.rs == nil then
+		local me = W.myKey or (W.UnitName and W.Key(W.UnitName("player")))
+		if k ~= me then return nil end
+	end
+	if c.drivers[k] then return "driver" end
+	if c.riders[k] then return "rider" end
+	return nil
+end
+
+-- Whether the name is a Pioneer (kind "rider" or "driver": of that kind; a Pioneer Driver also
+-- counts as a rider Pioneer only when his name is on the riders' list too).
+function W.IsPioneer(nameOrKey, kind)
+	if kind == nil then return W.PioneerKind(nameOrKey) ~= nil end
+	if kind ~= "rider" and kind ~= "driver" then return false end
+	local c = pioneerCache()
+	if not c or c.empty then return false end
+	local k = W.Key and W.Key(nameOrKey)
+	if not k then return false end
+	if c.rs == nil then
+		local me = W.myKey or (W.UnitName and W.Key(W.UnitName("player")))
+		if k ~= me then return false end
+	end
+	if kind == "driver" then return c.drivers[k] == true end
+	return c.riders[k] == true
+end
+
+-- The credits: this ruleset's Pioneers as short names, sorted, each once; a name on both lists
+-- is a driver. { riders = {}, drivers = {} } when the lists are empty.
+function W.PioneerNames()
+	local out = { riders = {}, drivers = {} }
+	local P = W.PIONEERS
+	local rs = W.Ruleset()
+	if type(P) ~= "table" or rs == nil then return out end
+	local seen, keys = {}, {}
+	for _, kind in ipairs({ "drivers", "riders" }) do
+		local names = type(P[kind]) == "table" and P[kind][rs]
+		if type(names) == "table" then
+			for _, n in ipairs(names) do
+				local k = W.Key(n)
+				if k and not keys[k] then
+					keys[k] = true
+					local s = W.Short(n)
+					local sk = kind .. "|" .. s:lower()
+					if not seen[sk] then
+						seen[sk] = true
+						local t = out[kind]
+						t[#t + 1] = s
+					end
+				end
+			end
+		end
+	end
+	table.sort(out.riders, function(a, b) return a:lower() < b:lower() end)
+	table.sort(out.drivers, function(a, b) return a:lower() < b:lower() end)
+	return out
+end
+
+---------------------------------------------------------------------------
+-- Values the client may keep secret
+---------------------------------------------------------------------------
+-- Asked before anything else is done with a value: even comparing a secret is an error.
+
+local function secret(v)
+	if not issecretvalue then return false end
+	local ok, is = pcall(issecretvalue, v)
+	return not ok or is == true
+end
+
+function W.Plain(v)
+	if secret(v) then return nil end
+	return v
+end
+
+function W.Str(v)
+	v = W.Plain(v)
+	if type(v) == "string" and v ~= "" then return v end
+	return nil
+end
+
+function W.Num(v)
+	v = W.Plain(v)
+	if type(v) == "number" and v == v then return v end
+	return nil
+end
+
+---------------------------------------------------------------------------
+-- Saved settings
+---------------------------------------------------------------------------
+
+W.DEFAULTS = {
+	-- buyer
+	minimapAngle = 215,
+	minimapHidden = false,
+	pos = nil,              -- the window's place: { point, relPoint, x, y }
+	scale = nil,            -- nil: fits the screen (W.AutoScale)
+	sound = true,
+	soundMaster = false,    -- true: Wappi's sounds play on the Master channel
+	leadSound = true,       -- the sound for a new chat request
+	driverSounds = "all",   -- driver sounds: "all", "fares" (fares only), or "off"
+	mapPins = true,         -- drivers on the world map
+	lastDest = nil,         -- the destination picked last time
+	rides = {},             -- the rider's trip history, newest last, at most 100 (W.AddTrip)
+	chars = {},             -- per character (W.Char()): driver settings
+	-- round two (every change fires "SETTINGS" with the key)
+	fx = "full",            -- effects: "full", "light" or "off"
+	plates = true,          -- crowns and badges over heads (nameplates)
+	timeValue = 100000,     -- "My time is worth": copper per hour (10g/h; slider 1g..100g)
+	bookMaxGold = 10,       -- "Most I'll pay for a one-tap ride": gold (1g..20g, default 10g)
+	favs = {},              -- favourite drivers: favs[driverKey] = true (W.ToggleFav)
+	watch = {},             -- "tell me when a driver to X comes online": watch[destKey] = true
+	hidden = {},            -- hidden drivers: hidden[driverKey] = true (W.HideDriver)
+	milestones = {},        -- earned milestones: milestones[id] = time() (0 when backfilled) (W.CheckMilestones)
+	milestonesFor = nil,    -- (2.6.0) "2.6.0" once the milestones old trips earned were marked silently (W.InitDB)
+	milestonesRepaired = nil, -- (2.6.1) "2.6.1" once 2.6.0 login-stamped medals were repaired (W.InitDB)
+	clicker = nil,          -- (2.6.0) { n = portal clicks, via = { [warlockKey] = time() } }: the Clicker medals (W.AddClick)
+	toastAt = {},           -- toast rate limits: toastAt[what] = time() of the last one
+	coach = false,          -- true once the first-open coach marks were seen or skipped
+	autoAccept = true,      -- accept the booked driver's group invite for you (W.Try "accept")
+	autoLeave = true,       -- leave the driver's group 3 s after a paid ride
+	thankWhisper = true,    -- whisper the driver a thank-you after a paid or free ride (thankText filled in InitDB)
+	blockedBuild = {},      -- what the game refused, per client build: [build][cap] = true (W.Try)
+	totals = nil,           -- lifetime trip totals (W.AddTrip; built from rides on first load)
+	-- adverts in public chat (driver)
+	advertOnline = true,    -- GO ONLINE also posts one advert line (W.AdvertPlan), by the same click
+	advertAt = nil,         -- time() of our last advert (at most one per W.ADVERT_GAP)
+	directory = {},         -- founder clients: drivers confirmed directly, [key] = { name, lastSeen, dest, ruleset }
+	ruleset = nil,          -- the ruleset at the last login (tools/build-seeds.js reads it)
+	openMapHint = false,    -- true once Home showed the "Get OpenMap" hint (shown once, never with OpenMap)
+	tipsOn = true,          -- login tips (UI.Tips): one tip card on the first open after a login
+	tipsSeen = {},          -- the login tips already shown: tipsSeen[id] = true
+	reduceMotion = false,   -- "Reduce motion": pages and sheets fade in place, nothing travels (T.ReduceMotion)
+	advanced = nil,         -- Simple or Advanced (W.Advanced): W.InitDB makes it false the first time; never filled from here
+	groupShare = true,      -- "Share drivers with my guild and group" (Net.GroupRoute): on, a hidden Q or K asks the guild and group about drivers; off, none sent or answered
+	heardSellers = true,    -- the "Heard in chat" block (Net.Heard): on by default; sellers heard in public chat are listed when no Wappi driver is open (never as drivers)
+	groupFinder = false,    -- the Group Finder preview (draft, Net.GroupFinder): off by default; on, Wappi may search and delist from clicks
+	simpleNote = nil,       -- true while a player whose saved data is older than Simple mode has not been told yet
+	showNotes = true,       -- "Show my notes on players" (Net.Notes): marks and lines from the player's own private notes; they never leave the PC
+	suggestions = true,     -- "Suggestions" (UI.Rider.Home / Cards): "For you" suggestions on Ride home
+	askRemoved = true,      -- "Ask to keep a note when I am removed after a summon" (Warlocks only; a later step)
+	theme = "classic",      -- window theme: "classic", "daylight", "night", "fel", "ember", "contrast", "parchment", "ocean" or "rose" (Theme.Tokens)
+}
+
+-- Driver mode settings belong to one character (logging in on another Warlock must not
+-- put it online by itself).
+W.CHAR_DEFAULTS = {
+	drive = false,          -- online as a driver
+	price = 5000,           -- copper
+	service = "",           -- the name riders see; "" = the character's name
+	team = 1,               -- Warlocks summoning together (1..3); riders bring 3 - team helpers
+	badge = "",             -- the driver's badge (an id from W.BADGES), beaconed; "" none
+	starter = true,         -- "List me in Wappi's starter list": false is sent as D's last field "0"
+	-- 2.0: the built-in driver engine (W.Drive, Drive_*.lua). team above is no
+	-- longer read (the beacon's team is counted from the crew in the group).
+	paused = false,         -- no new invites; rides under way carry on
+	dest = "",              -- where I summon to, typed by hand ("" = where I stand)
+	destWords = "",         -- more names riders use for it ("Also called")
+	caster = "",            -- the main caster's name ("" = whoever clicks)
+	crew = {},              -- { { name = "Farra Way", role = "lock"|"helper", app = true|false } }
+	captain = "",           -- "" = I am the captain (or solo); else the captain's name
+	wizard = false,         -- the crew wizard was finished once
+	alertWindow = false,    -- true: first crew hello accepted only from own driver (Drive.Bell)
+	queue = nil,            -- { at = time(), list = {...} }: the queue saved on PLAYER_LOGOUT
+	ruleset = nil,          -- the ruleset the game last named for this character (W.Ruleset; used only with no realm name)
+	rank = nil,             -- { n = verified summons, seen = { [riderKey] = day } }: made by Drive.Rank on first use
+	shiftMinutes = 0,       -- 2.6.3 part-time clock: 0 = until I close, else 15 / 30 / 60
+	shiftEndsAt = 0,        -- 2.6.3 part-time clock: wall-clock time() when the timed shift ends (0 = none)
+	raidCardDay = "",       -- 2.6.3 raid end card: server day ("%Y%m%d") the card last showed
+	forYouDismissed = {},   -- 2.6.3 05a: { ["kind:place"] = "YYYYMMDD" } hidden until next server day
+}
+
+local function fill(db, defaults)
+	for k, v in pairs(defaults) do
+		if db[k] == nil then
+			if type(v) == "table" then
+				local copy = {}
+				for kk, vv in pairs(v) do copy[kk] = vv end
+				db[k] = copy
+			else
+				db[k] = v
+			end
+		end
+	end
+end
+
+local FX_LEVELS = { full = true, light = true, off = true }
+local THEME_IDS = { classic = true, daylight = true, night = true, fel = true, ember = true, contrast = true, parchment = true, ocean = true, rose = true }
+
+-- saved lifetime totals that W.Stats and W.AddTrip can use: the table with its drivers and places tables
+local function totalsUsable(t)
+	return type(t) == "table" and type(t.drivers) == "table" and type(t.places) == "table"
+end
+
+-- (2.6.1) One-time repair for profiles that ran 2.6.0's catch-up (which stamped old medals with the login clock):
+-- a medal's date becomes 0 (earned, date unknown) when no saved paid ride ended shortly before it. Clicker medals
+-- (earned by portal clicks, not rides) and medals older than the 100-ride history cap are left untouched.
+local CLICK_MEDALS = { click1 = true, click10 = true, click50 = true }
+local function repairMilestoneStamps(db)
+	local rides = type(db.rides) == "table" and db.rides or {}
+	local capped, oldestAt = #rides >= 100, nil
+	for i = 1, #rides do
+		local at = type(rides[i]) == "table" and tonumber(rides[i].at) or nil
+		if at and (not oldestAt or at < oldestAt) then oldestAt = at end
+	end
+	for id, stamp in pairs(db.milestones) do
+		if type(stamp) == "number" and stamp > 0 and not CLICK_MEDALS[id] then
+			if not (capped and oldestAt and stamp < oldestAt) then
+				local nearRide = false
+				for i = 1, #rides do
+					local t = rides[i]
+					if type(t) == "table" and not t.unpaid then
+						local at = tonumber(t.at)
+						if at and stamp >= at - 60 and stamp <= at + 300 then
+							nearRide = true
+							break
+						end
+					end
+				end
+				if not nearRide then db.milestones[id] = 0 end
+			end
+		end
+	end
+end
+
+function W.InitDB()
+	if type(WappiDB) ~= "table" then WappiDB = {} end
+	local db = WappiDB
+	local had = next(db) ~= nil -- saved data from before this load
+	fill(db, W.DEFAULTS)
+	for _, k in ipairs({ "chars", "rides", "favs", "watch", "hidden", "milestones", "toastAt", "blockedBuild", "directory", "tipsSeen" }) do
+		if type(db[k]) ~= "table" then db[k] = {} end
+	end
+	if type(db.advertOnline) ~= "boolean" then db.advertOnline = true end
+	if not FX_LEVELS[db.fx] then db.fx = "full" end
+	if not THEME_IDS[db.theme] then db.theme = "classic" end
+	if type(db.plates) ~= "boolean" then db.plates = true end
+	if not had then
+		db.coach = true
+		W.freshInstall = true
+	else
+		W.freshInstall = false
+	end
+	if type(db.coach) ~= "boolean" then db.coach = false end
+	if type(db.tipsOn) ~= "boolean" then db.tipsOn = true end
+	if type(db.autoAccept) ~= "boolean" then db.autoAccept = true end
+	if type(db.autoLeave) ~= "boolean" then db.autoLeave = true end
+	if type(db.thankWhisper) ~= "boolean" then db.thankWhisper = true end
+	if type(db.thankText) ~= "string" then db.thankText = W.L["Thank you, {driver}! o/"] end
+	-- Simple or Advanced: everyone starts in Simple with this version. A player whose saved data is from
+	-- before is told once (db.simpleNote: the UI shows the line and clears it). No other value changes.
+	if type(db.advanced) ~= "boolean" then
+		db.advanced = false
+		if had then db.simpleNote = true end
+	end
+	local tv = tonumber(db.timeValue)
+	if not tv or tv ~= tv then tv = 100000 end
+	db.timeValue = math.max(10000, math.min(1000000, math.floor(tv + 0.5)))
+	local bg = tonumber(db.bookMaxGold)
+	if not bg or bg ~= bg then bg = 10 end
+	db.bookMaxGold = math.max(1, math.min(20, math.floor(bg + 0.5)))
+	W.db = db
+	-- first load with this version: lifetime totals from the saved trips, and the
+	-- milestones those trips already earned, marked without any celebration
+	if not db.progressReady then
+		db.progressReady = true
+		if not totalsUsable(db.totals) then W.RebuildTotals() end
+		if W.CheckMilestones then W.CheckMilestones(true) end
+	elseif not totalsUsable(db.totals) then
+		W.RebuildTotals()
+	elseif not db.totals.paidOnly and #db.rides < 100 then
+		-- totals from an older version counted unpaid rides; every trip is still saved (fewer than 100), so count again
+		if db.totalsOld == nil then db.totalsOld = db.totals end -- kept so the owner can restore the old counts in one line
+		W.RebuildTotals()
+	end
+	-- (2.6.0) the first load with the streak, place and clicker milestones: the ones old trips already earned are
+	-- marked once, silently (no card, no toast, no sound), so an update never brings a flood of celebrations; a
+	-- milestone earned after this is celebrated as usual. Nothing else in the saved data changes.
+	local had260 = db.milestonesFor == "2.6.0"
+	if not had260 then
+		db.milestonesFor = "2.6.0"
+		if W.CheckMilestones then W.CheckMilestones(true) end
+	end
+	if db.milestonesRepaired ~= "2.6.1" then
+		if had260 then repairMilestoneStamps(db) end
+		db.milestonesRepaired = "2.6.1"
+	end
+	-- (2.6.3) "Heard in chat" sellers shown by default when no Wappi driver is open: switch on once for everyone.
+	if db.heardSellersFor ~= "2.6.3" then
+		db.heardSellersFor = "2.6.3"
+		db.heardSellers = true
+	end
+	return db
+end
+
+-- Simple or Advanced (2.4). Simple shows what one ride or one summon needs on a normal day; Advanced also
+-- shows the tuning, statistics, crews, raids and extra facts. One saved switch (db.advanced). Switching it
+-- changes no other saved value, ends no ride and closes no driver: the UI only asks W.Advanced() when it
+-- draws a power-user control, and draws again on SETTINGS "advanced".
+function W.Advanced()
+	local db = W.db
+	return type(db) == "table" and db.advanced == true
+end
+
+function W.SetAdvanced(on)
+	local db = W.db or W.InitDB()
+	on = on and true or false
+	if db.advanced == on then return end
+	db.advanced = on
+	if W.Fire then W.Fire("SETTINGS", "advanced") end
+end
+
+-- This character's driver settings (W.CHAR_DEFAULTS), created on first use.
+function W.Char()
+	local db = W.db or W.InitDB()
+	local key = W.myKey
+	if (not key or key == "?") and W.UnitName then
+		-- the name was unknown at login: ask again, so the saved entry is found
+		local me = W.UnitName("player")
+		key = me and W.Key(me) or nil
+		if key then W.myName, W.myKey = me, key end
+	end
+	if not key or key == "?" then
+		-- still unknown: settings for now, but no "?" entry is saved
+		local tmp = {}
+		fill(tmp, W.CHAR_DEFAULTS)
+		return tmp
+	end
+	local c = db.chars[key]
+	if type(c) ~= "table" then
+		c = {}
+		db.chars[key] = c
+	end
+	fill(c, W.CHAR_DEFAULTS)
+	return c
+end

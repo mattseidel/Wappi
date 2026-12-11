@@ -1,0 +1,809 @@
+-- Module: Net.Heading
+-- Purpose: local-only "Next stop" heading layer (2.6.3): holds reader precedence, safety rules,
+--   short-hop filtering, and change throttling for up to six destination readers. Never sends or stores anything.
+-- API: W.Heading
+-- Internals: ORDER, ORDERED_IDS, READ_TTL, MIN_READ_GAP, LIVE_PIN_TTL, WORTH_SECONDS,
+--   now, readReader, startWatch, flushListeners, onSignal
+-- Uses: Core.Base, Core.Runtime, Core.Places
+-- Later: reader steps 04c/04d/04f/04g/04h/04i, UI.Rider.Home card (05d)
+-- Events: listens PLAYER_REGEN_ENABLED; fires (none)
+-- Standalone: no
+-- Test: tests/net/heading_layer_test.lua
+-- From: new in Wappi 2.6.3
+
+local _, W = ...
+local Mod = W.Module("Net.Heading", { "Core.Base", "Core.Runtime", "Core.Places" })
+
+local plain, num = W.Plain, W.Num
+
+-- Fixed reader precedence (only place this order lives).
+-- Why this order: a guide step the player is on right now comes before a saved arrow or pin,
+-- because arrows and pins stay where they were put and go stale (so an arrow or pin older than
+-- ten minutes never outranks a guide step, not even with a driver open there); among guides,
+-- the ones with a promised, versioned call (Polestar, Shortest Path Forever) come before the
+-- ones read from an addon's own arrow frame (RestedXP, Guidelime); Polestar is first because
+-- its answer also says "this is a hand-in" and "a flight or boat is ahead"; TomTom's arrow
+-- comes before the map pin because an arrow is being followed, a pin may only mark a spot.
+local ORDER = {
+	polestar = 10,
+	spf = 20,
+	rxp = 30,
+	guidelime = 40,
+	tomtom = 50,
+	pin = 60,
+}
+local ORDERED_IDS = { "polestar", "spf", "rxp", "guidelime", "tomtom", "pin" }
+
+local READ_TTL = 10
+local MIN_READ_GAP = 2
+local LIVE_PIN_TTL = 600
+local WORTH_SECONDS = 120
+
+local readers = {}
+local listeners = {}
+local watchArmed = false
+local loggedIn = false
+local notifyScheduled = false
+local pendingCombatNotify = false
+local lastNotifyAt = -1000
+
+W.Heading = {}
+
+local function now()
+	if type(GetTime) == "function" then
+		return num(GetTime()) or 0
+	end
+	return 0
+end
+
+local function flushListeners()
+	notifyScheduled = false
+	if W.InCombat() then
+		pendingCombatNotify = true
+		return
+	end
+	local t = now()
+	lastNotifyAt = t
+	pendingCombatNotify = false
+	if type(W.ForYouInvalidate) == "function" then
+		pcall(W.ForYouInvalidate)
+	end
+	for i = 1, #listeners do
+		pcall(listeners[i])
+	end
+	if not notifyScheduled then
+		local maxWait = 0
+		for _, id in ipairs(ORDERED_IDS) do
+			local e = readers[id]
+			if e and e.stale and not e.disabled and (t - e.lastReadAt) < MIN_READ_GAP then
+				local rem = e.lastReadAt + MIN_READ_GAP - t
+				if rem > maxWait then maxWait = rem end
+			end
+		end
+		if maxWait > 0 then
+			notifyScheduled = true
+			W.After(math.max(MIN_READ_GAP, maxWait), flushListeners)
+		end
+	end
+end
+
+local function onSignal(entry)
+	entry.stale = true
+	entry.sawSignal = true
+	if W.InCombat() then
+		pendingCombatNotify = true
+		return
+	end
+	if not notifyScheduled then
+		notifyScheduled = true
+		local t = now()
+		local wait = math.max(0, lastNotifyAt + MIN_READ_GAP - t, entry.lastReadAt + MIN_READ_GAP - t)
+		W.After(wait, flushListeners)
+	end
+end
+
+local function startWatch(entry)
+	if entry.watched or entry.watchDisabled or type(entry.watch) ~= "function" then return end
+	entry.watched = true
+	local ok, err = pcall(entry.watch, function()
+		onSignal(entry)
+	end)
+	if not ok then
+		entry.watchDisabled = true
+		W.Debug("heading", "watch " .. entry.id .. " error: " .. tostring(err))
+	end
+end
+
+local function startAllWatches()
+	watchArmed = true
+	for _, id in ipairs(ORDERED_IDS) do
+		local entry = readers[id]
+		if entry then startWatch(entry) end
+	end
+end
+
+W.OnLogin(function()
+	loggedIn = true
+	if #listeners > 0 then
+		startAllWatches()
+	end
+end)
+
+W.On("PLAYER_REGEN_ENABLED", function()
+	if pendingCombatNotify then
+		pendingCombatNotify = false
+		flushListeners()
+	end
+end)
+
+function W.Heading.Register(reader)
+	if type(reader) ~= "table" or type(reader.id) ~= "string" or not ORDER[reader.id] then
+		W.Debug("heading", "register refused: unknown id")
+		return false
+	end
+	if readers[reader.id] then
+		W.Debug("heading", "register refused: duplicate id " .. reader.id)
+		return false
+	end
+	if type(reader.read) ~= "function" then
+		W.Debug("heading", "register refused: missing read for " .. reader.id)
+		return false
+	end
+	local entry = {
+		id = reader.id,
+		rank = ORDER[reader.id],
+		read = reader.read,
+		watch = type(reader.watch) == "function" and reader.watch or nil,
+		disabled = false,
+		watchDisabled = false,
+		watched = false,
+		hasRead = false,
+		lastReadAt = -1000,
+		stale = true,
+		cached = nil,
+		lastPlace = nil,
+		since = nil,
+		sawSignal = false,
+	}
+	readers[reader.id] = entry
+	if watchArmed then
+		startWatch(entry)
+	end
+	return true
+end
+
+local function readReader(entry, t)
+	if entry.disabled then return nil end
+	local needRead = not entry.hasRead
+		or (entry.stale and (t - entry.lastReadAt) >= MIN_READ_GAP)
+		or ((t - entry.lastReadAt) >= READ_TTL)
+	if not needRead then
+		return entry.cached
+	end
+
+	local isFirstRead = not entry.hasRead
+	local ok, res = pcall(entry.read)
+	entry.hasRead = true
+	entry.lastReadAt = t
+	entry.stale = false
+
+	if not ok then
+		entry.disabled = true
+		entry.cached = nil
+		entry.lastPlace = nil
+		entry.since = nil
+		W.Debug("heading", "reader " .. entry.id .. " error: " .. tostring(res))
+		return nil
+	end
+
+	if res == nil then
+		entry.cached = nil
+		entry.lastPlace = nil
+		entry.since = nil
+		entry.sawSignal = false
+		return nil
+	end
+
+	if type(res) ~= "table" then
+		entry.disabled = true
+		entry.cached = nil
+		entry.lastPlace = nil
+		entry.since = nil
+		W.Debug("heading", "reader " .. entry.id .. " returned non-table")
+		return nil
+	end
+
+	local rawMap, rawX, rawY = plain(res.map), plain(res.x), plain(res.y)
+	if type(rawMap) ~= "number" or type(rawX) ~= "number" or type(rawY) ~= "number" then
+		entry.disabled = true
+		entry.cached = nil
+		entry.lastPlace = nil
+		entry.since = nil
+		W.Debug("heading", "reader " .. entry.id .. " non-numeric coords")
+		return nil
+	end
+
+	local validMap = rawMap == rawMap and rawMap > 0 and math.floor(rawMap) == rawMap
+	local validX = rawX == rawX and rawX >= 0 and rawX <= 1
+	local validY = rawY == rawY and rawY >= 0 and rawY <= 1
+	if not (validMap and validX and validY) then
+		entry.cached = nil
+		entry.lastPlace = nil
+		entry.since = nil
+		entry.sawSignal = false
+		return nil
+	end
+
+	local place = W.PlaceAt(rawMap, rawX, rawY)
+	if not place then
+		entry.cached = nil
+		entry.lastPlace = nil
+		entry.since = nil
+		entry.sawSignal = false
+		return nil
+	end
+
+	local handin = plain(res.handin) == true
+	local far = plain(res.far) == true
+	local seconds = num(res.seconds)
+	local mark = plain(res.mark) == true
+	local old = plain(res.old) == true
+
+	if old then
+		entry.since = nil
+	elseif isFirstRead and not entry.sawSignal then
+		entry.since = nil
+	elseif isFirstRead and entry.sawSignal then
+		entry.since = t
+	elseif entry.lastPlace ~= place.name then
+		entry.since = t
+	end
+	entry.lastPlace = place.name
+	entry.sawSignal = false
+
+	entry.cached = {
+		id = entry.id,
+		place = place,
+		handin = handin,
+		far = far,
+		seconds = seconds,
+		mark = mark,
+		since = entry.since,
+	}
+	return entry.cached
+end
+
+local function isWorthIt(group, placeName)
+	for i = 1, #group do
+		local c = group[i]
+		if c.far then return true end
+		if c.seconds ~= nil then
+			return c.seconds >= WORTH_SECONDS
+		end
+	end
+	local saved = num(W.TravelSaved(placeName))
+	return saved ~= nil and saved >= WORTH_SECONDS
+end
+
+function W.Heading.Targets()
+	if W.InCombat() or W.InInstance() then return {} end
+	local pm, px, py = W.MyPosition()
+	pm, px, py = num(pm), num(px), num(py)
+	if not pm then return {} end
+
+	local myPlace = (px and py) and W.PlaceAt(pm, px, py) or nil
+	local t = now()
+
+	local placeOrder = {}
+	local byPlace = {}
+
+	for _, id in ipairs(ORDERED_IDS) do
+		local entry = readers[id]
+		if entry then
+			local c = readReader(entry, t)
+			if c then
+				local place = c.place
+				local samePlace = myPlace and myPlace.name == place.name
+				local sameMap = place.mapID == pm
+				if not samePlace and not sameMap then
+					local group = byPlace[place.name]
+					if not group then
+						group = {}
+						byPlace[place.name] = group
+						placeOrder[#placeOrder + 1] = place.name
+					end
+					group[#group + 1] = c
+				end
+			end
+		end
+	end
+
+	local out = {}
+	for i = 1, #placeOrder do
+		local name = placeOrder[i]
+		local group = byPlace[name]
+		if isWorthIt(group, name) then
+			local handin = false
+			local mark = true
+			local newestSince = nil
+			for j = 1, #group do
+				local c = group[j]
+				if c.handin then handin = true end
+				if not c.mark then mark = false end
+				if c.since ~= nil and (newestSince == nil or c.since > newestSince) then
+					newestSince = c.since
+				end
+			end
+			out[#out + 1] = {
+				source = group[1].id,
+				place = name,
+				handin = handin,
+				mark = mark,
+				since = newestSince,
+			}
+		end
+	end
+
+	return out
+end
+
+function W.Heading.Best(openDriverFor)
+	local list = W.Heading.Targets()
+	if #list == 0 then return nil end
+
+	local t = now()
+	local liveWithDriver, liveFirst, otherWithDriver, otherFirst
+
+	for i = 1, #list do
+		local e = list[i]
+		local live = (not e.mark) or (e.since ~= nil and (t - e.since) <= LIVE_PIN_TTL)
+		local hasDrv = false
+		if type(openDriverFor) == "function" then
+			local ok, d = pcall(openDriverFor, e.place)
+			hasDrv = ok and d ~= nil and d ~= false
+		end
+		if live then
+			if not liveFirst then liveFirst = e end
+			if hasDrv and not liveWithDriver then liveWithDriver = e end
+		else
+			if not otherFirst then otherFirst = e end
+			if hasDrv and not otherWithDriver then otherWithDriver = e end
+		end
+	end
+
+	return liveWithDriver or liveFirst or otherWithDriver or otherFirst
+end
+
+function W.Heading.OnChange(fn)
+	if type(fn) ~= "function" then return end
+	listeners[#listeners + 1] = fn
+	if loggedIn or W.loggedIn then
+		loggedIn = true
+		startAllWatches()
+	end
+end
+
+-- [reader:polestar] step 04c writes between these two lines and nowhere else
+do
+	local function polestarLoaded()
+		local f = (type(C_AddOns) == "table" and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+		if type(f) ~= "function" then return false end
+		local ok, a, b = pcall(f, "Polestar")
+		if not ok then return false end
+		if b ~= nil then return plain(a) == true and plain(b) == true end
+		return plain(a) == true
+	end
+
+	W.Heading.Register({
+		id = "polestar",
+		read = function()
+			if not polestarLoaded() then return nil end
+			local P = rawget(_G, "Polestar")
+			if type(P) ~= "table" then return nil end
+			local nav = P.Nav
+			if type(nav) ~= "table" then return nil end
+			local navApi = nav.API
+			if type(navApi) ~= "table" or navApi.version ~= 1 then return nil end
+			if type(navApi.minor) ~= "number" or not (navApi.minor >= 1) then return nil end
+			if type(navApi.Target) ~= "function" then return nil end
+			local t = navApi.Target()
+			if t == nil then return nil end
+			if type(t) ~= "table" then return t end
+			local kind = plain(t.kind)
+			local hasNext = type(t.next) == "table"
+			if kind == "fly" and not hasNext then return nil end
+			return {
+				map = t.map,
+				x = t.x,
+				y = t.y,
+				handin = (kind == "turnin") or nil,
+				far = hasNext or nil,
+			}
+		end,
+		watch = function(fire)
+			if not polestarLoaded() then return end
+			local P = rawget(_G, "Polestar")
+			if type(P) ~= "table" then return end
+			local api = P.API
+			if type(api) ~= "table" or api.version ~= 1 then return end
+			if type(P.On) == "function" then
+				P.On("STEP_CHANGED", fire)
+			end
+		end,
+	})
+end
+-- [/reader:polestar]
+--
+--
+-- [reader:spf] step 04g writes between these two lines and nowhere else
+do
+	local unsub = nil
+	local subscribed = false
+
+	local function stopWatch()
+		local fn = unsub
+		unsub = nil
+		if type(fn) == "function" then
+			pcall(fn)
+		end
+	end
+
+	local function spfLoaded()
+		local f = (type(C_AddOns) == "table" and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+		if type(f) ~= "function" then return false end
+		local ok, a, b = pcall(f, "ShortestPathForever")
+		if not ok then return false end
+		if b ~= nil then return plain(a) == true and plain(b) == true end
+		return plain(a) == true
+	end
+
+	local function spfApi()
+		if not spfLoaded() then return nil end
+		local spf = rawget(_G, "ShortestPathForever")
+		if type(spf) ~= "table" then return nil end
+		local api = spf.API
+		if type(api) ~= "table" then return nil end
+		local v = plain(api.version)
+		if v ~= 1 and v ~= 2 then return nil end
+		return api
+	end
+
+	local function isDeadOrGhost()
+		local fn = rawget(_G, "UnitIsDeadOrGhost")
+		if type(fn) == "function" then
+			local ok, dead = pcall(fn, "player")
+			if ok and plain(dead) then return true end
+		end
+		return false
+	end
+
+	local function readSpf()
+		local api = spfApi()
+		if not api or type(api.Journey) ~= "function" then return nil end
+		if isDeadOrGhost() then return nil end
+		local ok, j = pcall(api.Journey)
+		if not ok then
+			stopWatch()
+			error(j)
+		end
+		if type(j) ~= "table" then return nil end
+		if plain(j.guided) ~= true then return nil end
+		local goal = j.goal
+		if type(goal) ~= "table" then return nil end
+		local gm, gx, gy = goal.map, goal.x, goal.y
+		if type(plain(gm)) ~= "number" or type(plain(gx)) ~= "number" or type(plain(gy)) ~= "number" then
+			stopWatch()
+			return { map = gm, x = gx, y = gy }
+		end
+		local out = { map = gm, x = gx, y = gy }
+		local sec = num(j.secondsLeft)
+		if sec and sec > 0 then
+			out.seconds = sec
+		end
+		local owner = plain(j.owner)
+		if type(owner) == "string" and (owner == "TomTom" or owner:sub(-4) == ":Pin") then
+			out.mark = true
+		end
+		return out
+	end
+
+	local function watchSpf(fire)
+		if subscribed then return end
+		local api = spfApi()
+		if not api or type(api.Subscribe) ~= "function" then return end
+		subscribed = true
+		local u = api.Subscribe(function(changes)
+			if type(changes) ~= "table" then return end
+			if plain(changes.started) or plain(changes.changed) or plain(changes.ended) then
+				fire()
+			end
+		end)
+		if type(u) == "function" then
+			unsub = u
+		end
+	end
+
+	W.Heading.Register({ id = "spf", read = readSpf, watch = watchSpf })
+end
+-- [/reader:spf]
+--
+--
+-- [reader:rxp] step 04h writes between these two lines and nowhere else
+do
+	local RXP_HOP_TAGS = {
+		fly = true,
+		zone = true,
+		zoneskip = true,
+		hs = true,
+		deathskip = true,
+	}
+
+	local function rxpLoaded()
+		local f = (type(C_AddOns) == "table" and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+		if type(f) ~= "function" then return false end
+		local ok, a, b = pcall(f, "RXPGuides")
+		if not ok then return false end
+		if b ~= nil then return plain(a) == true and plain(b) == true end
+		return plain(a) == true
+	end
+
+	W.Heading.Register({
+		id = "rxp",
+		read = function()
+			if not rxpLoaded() then return nil end
+
+			local af = rawget(_G, "RXPG_ARROW")
+			if type(af) ~= "table" or type(af.IsShown) ~= "function" then return nil end
+			if plain(af:IsShown()) ~= true then return nil end
+
+			local deadFn = rawget(_G, "UnitIsDeadOrGhost")
+			if type(deadFn) == "function" and plain(deadFn("player")) then
+				return nil
+			end
+
+			local el = af.element
+			if type(el) ~= "table" then return nil end
+			if not plain(el.arrow) then return nil end
+
+			local gen = plain(el.generated)
+			if gen ~= nil and gen ~= 0 then return nil end
+
+			if plain(el.skip) or plain(el.hidden) or plain(el.completed) then return nil end
+
+			local step = el.step
+			if type(step) ~= "table" or plain(step.active) ~= true then return nil end
+
+			local parent = el.parent
+			if type(parent) == "table" and (plain(parent.completed) or plain(parent.skip)) then
+				return nil
+			end
+
+			local handin = false
+			local elems = step.elements
+			if type(elems) == "table" then
+				local n = #elems
+				if n > 40 then return nil end
+				for i = 1, n do
+					local e = elems[i]
+					if type(e) == "table" then
+						if not plain(e.completed) and not plain(e.skip) then
+							local tag = plain(e.tag)
+							if type(tag) == "string" then
+								if RXP_HOP_TAGS[tag] then return nil end
+								if tag == "turnin" then handin = true end
+							end
+						end
+					end
+				end
+			end
+
+			local x, y = plain(el.x), plain(el.y)
+			if type(x) == "number" and type(y) == "number" then
+				x = x / 100
+				y = y / 100
+			else
+				x = el.x
+				y = el.y
+			end
+
+			return { map = el.zone, x = x, y = y, handin = handin }
+		end,
+	})
+end
+-- [/reader:rxp]
+--
+--
+-- [reader:guidelime] step 04i writes between these two lines and nowhere else
+-- [/reader:guidelime]
+--
+--
+-- [reader:tomtom] step 04d writes between these two lines and nowhere else
+do
+	local attached = false
+	local inWorld = false
+	local kept = nil
+	local keptOld = false
+	local notify = nil
+	local owner = {}
+
+	local function tomtomLoaded()
+		local f = (type(C_AddOns) == "table" and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
+		if type(f) ~= "function" then return false end
+		local ok, a, b = pcall(f, "TomTom")
+		if not ok then return false end
+		if b ~= nil then return plain(a) == true and plain(b) == true end
+		return plain(a) == true
+	end
+
+	local function realTomTom()
+		if not tomtomLoaded() then return nil end
+		local tt = rawget(_G, "TomTom")
+		if type(tt) ~= "table" then return nil end
+		if type(tt.IsCrazyArrowEmpty) ~= "function" then return nil end
+		return tt
+	end
+
+	local function onTarget(uid)
+		if type(uid) == "table" and not plain(uid.corpse) and plain(uid.from) ~= "TomTom/poi" then
+			kept = uid
+			keptOld = not inWorld
+		else
+			kept = nil
+			keptOld = false
+		end
+		if type(notify) == "function" then
+			notify()
+		end
+	end
+
+	local function handler(_, uid)
+		local e = readers.tomtom
+		if e and e.disabled then return end
+		W.Safe("tomtom heading", onTarget, uid)
+	end
+
+	local function attach()
+		if attached then return end
+		local tt = realTomTom()
+		if not tt then return end
+		if type(tt.RegisterCallback) == "function" then
+			local ok = pcall(tt.RegisterCallback, owner, "ArrowTargetChanged", handler)
+			if ok then attached = true end
+		elseif type(tt.SetCrazyArrow) == "function" and type(hooksecurefunc) == "function" then
+			local ok = pcall(hooksecurefunc, tt, "SetCrazyArrow", function(_, uid)
+				handler(nil, uid)
+			end)
+			if ok then attached = true end
+		end
+	end
+
+	W.On("PLAYER_ENTERING_WORLD", function()
+		inWorld = true
+	end)
+
+	W.Heading.Register({
+		id = "tomtom",
+		read = function()
+			if not kept then return nil end
+			if not tomtomLoaded() then return nil end
+			local tt = rawget(_G, "TomTom")
+			if type(tt) ~= "table" then return nil end
+			if type(tt.IsCrazyArrowEmpty) == "function" and plain(tt:IsCrazyArrowEmpty()) == true then
+				kept = nil
+				keptOld = false
+				return nil
+			end
+			if type(tt.CrazyArrowIsHijacked) == "function" and plain(tt:CrazyArrowIsHijacked()) == true then
+				return nil
+			end
+			if type(tt.IsValidWaypoint) == "function" and plain(tt:IsValidWaypoint(kept)) == false then
+				kept = nil
+				keptOld = false
+				return nil
+			end
+			return {
+				map = kept[1],
+				x = kept[2],
+				y = kept[3],
+				mark = true,
+				old = keptOld,
+			}
+		end,
+		watch = function(fire)
+			notify = fire
+		end,
+	})
+
+	attach()
+	W.OnLogin(attach)
+end
+-- [/reader:tomtom]
+--
+--
+-- [reader:pin] step 04f writes between these two lines and nowhere else
+do
+	local pinInitDone = false
+	local pinLoginMap, pinLoginX, pinLoginY = nil, nil, nil
+	local pinMoved = false
+	local pinFire = nil
+
+	local function readRawPin()
+		if type(C_Map) ~= "table" or type(C_Map.GetUserWaypoint) ~= "function" then
+			return nil
+		end
+		local rawP = C_Map.GetUserWaypoint()
+		if rawP == nil then return nil end
+		local p = plain(rawP)
+		if p == nil then return nil end
+		if type(p) ~= "table" then
+			return { map = nil, x = nil, y = nil }
+		end
+		local rawMap = p.uiMapID
+		local map = plain(rawMap)
+		if rawMap ~= nil and map == nil then return nil end
+		local rawPos = p.position
+		if rawPos == nil then
+			return { map = map, x = nil, y = nil }
+		end
+		local pos = plain(rawPos)
+		if pos == nil then return nil end
+		if type(pos) ~= "table" then
+			return { map = map, x = nil, y = nil }
+		end
+		local rawX, rawY = pos.x, pos.y
+		local x, y = plain(rawX), plain(rawY)
+		if (rawX ~= nil and x == nil) or (rawY ~= nil and y == nil) then
+			return nil
+		end
+		return { map = map, x = x, y = y }
+	end
+
+	W.On("PLAYER_ENTERING_WORLD", function()
+		if pinInitDone then return end
+		pinInitDone = true
+		if W.InCombat() or W.InInstance() then return end
+		local ok, res = pcall(readRawPin)
+		if ok and res and type(res.map) == "number" and type(res.x) == "number" and type(res.y) == "number"
+			and res.x == res.x and res.y == res.y then
+			pinLoginMap, pinLoginX, pinLoginY = res.map, res.x, res.y
+		end
+	end)
+
+	W.On("USER_WAYPOINT_UPDATED", function()
+		pinMoved = true
+		pinLoginMap, pinLoginX, pinLoginY = nil, nil, nil
+		if pinFire then pinFire() end
+	end)
+
+	W.Heading.Register({
+		id = "pin",
+		read = function()
+			local res = readRawPin()
+			if not res then
+				pinLoginMap, pinLoginX, pinLoginY = nil, nil, nil
+				return nil
+			end
+			local isOld = false
+			if not pinMoved and pinLoginMap ~= nil
+				and res.map == pinLoginMap and res.x == pinLoginX and res.y == pinLoginY then
+				isOld = true
+			elseif pinLoginMap ~= nil then
+				pinMoved = true
+				pinLoginMap, pinLoginX, pinLoginY = nil, nil, nil
+			end
+			return {
+				map = res.map,
+				x = res.x,
+				y = res.y,
+				mark = true,
+				old = isOld or nil,
+			}
+		end,
+		watch = function(fire)
+			pinFire = fire
+		end,
+	})
+end
+-- [/reader:pin]
+--
+--
