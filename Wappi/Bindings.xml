@@ -1,0 +1,13 @@
+<Bindings>
+	<!-- Wappi's place in the game's own Key Bindings list (Options, Key Bindings, "Wappi").
+	     The game loads this file from the addon folder by itself: the TOC must not list it (a listed copy registers twice).
+	     The heading and the names are the globals BINDING_HEADER_WAPPI, BINDING_NAME_WAPPI_TOGGLE and
+	     BINDING_NAME_CLICK WappiDriveButton:LeftButton (UI/Commands.lua). No search words on the entries: they taint the game's Options search.
+	     "Open Wappi" runs the /wappi handler (opens or closes the window; nothing secure).
+	     The big button is a CLICK binding on the secure WappiDriveButton, so the key is a real key press on it, as the
+	     Set row in Settings, Driving does with SetOverrideBindingClick (Drive/Button.lua). -->
+	<Binding name="WAPPI_TOGGLE" header="WAPPI" category="ADDONS">
+		if SlashCmdList and SlashCmdList["WAPPI"] then SlashCmdList["WAPPI"]("") end
+	</Binding>
+	<Binding name="CLICK WappiDriveButton:LeftButton" category="ADDONS"/>
+</Bindings>
