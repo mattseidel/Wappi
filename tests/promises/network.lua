@@ -762,7 +762,7 @@ return function(Hunt)
 			if not (w.clubsOn and type(W.CommunityAvailable) == "function") then ctx:cannot("no communities in this world") end
 			if ctx.me.player.combat then ctx:na("in combat") end
 			-- the inviter must not be the player's own character (saved=acct4_main logs in as Anita Lift: she would already be a member)
-			local inviter = (key(ctx.name) == "wuber rocks") and "Wappi TestCharacter" or "Wappi Rocks"
+			local inviter = (key(ctx.name) == "wappi rocks") and "Wappi TestCharacter" or "Wappi Rocks"
 			local club = w:addClub({ id = 77, name = "Wappi", members = { [inviter] = 1 }, streams = {
 				{ streamId = 2, name = "Wappi", streamType = 3, leadersAndModeratorsOnly = true }, { streamId = 1, name = "General", streamType = 0 } } })
 			w:clubInvite(club, inviter, ctx.name)

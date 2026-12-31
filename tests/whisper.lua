@@ -138,7 +138,7 @@ test("whisper: offline founders and favourites: 'No player named' hidden, not as
 	local fb = r.W.fallback
 	ok((w.failedAddonWhispers or 0) >= 5, "whispered the four founders and Bob: " .. tostring(w.failedAddonWhispers))
 	eq(notFoundShown(r), 0, "no 'No player named' in chat")
-	for _, k in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
+	for _, k in ipairs({ "anita lift", "farra way", "hayley cab", "wappi rocks" }) do
 		local left = (fb.offlineUntil[k] or 0) - w.time
 		ok(left > 250 and left <= 300, k .. " offline for 5 min, like anybody: " .. left)
 	end

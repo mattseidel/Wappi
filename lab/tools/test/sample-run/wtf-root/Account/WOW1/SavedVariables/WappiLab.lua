@@ -1984,7 +1984,7 @@ WappiLabDB = {
 	["seenLab"] = {
 		["anita lift"] = 1794943008.2,
 		["hayley cab"] = 1794943008.2,
-		["wuber rocks"] = 1794943008.2,
+		["wappi rocks"] = 1794943008.2,
 	},
 	["v"] = 1,
 }

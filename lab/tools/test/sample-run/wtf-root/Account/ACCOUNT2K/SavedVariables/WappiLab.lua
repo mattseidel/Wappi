@@ -2155,7 +2155,7 @@ WappiLabDB = {
 	["seenLab"] = {
 		["farra way"] = 1794943008.2,
 		["hayley cab"] = 1794943008.2,
-		["wuber rocks"] = 1794943008.3,
+		["wappi rocks"] = 1794943008.3,
 	},
 	["v"] = 1,
 }

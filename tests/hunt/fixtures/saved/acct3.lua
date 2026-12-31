@@ -35,7 +35,7 @@ return {
 			["team"] = 1,
 			["wizard"] = false,
 		},
-		["wuber rocks"] = {
+		["wappi rocks"] = {
 			["badge"] = "",
 			["captain"] = "",
 			["caster"] = "-",

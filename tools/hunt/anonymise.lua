@@ -27,7 +27,7 @@ do
 end
 
 -- the author's own characters (W.CREATOR / W.SEED_FOUNDERS in Wappi/Core/Base.lua, the test names) may stay
-local KEEP = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wuber rocks"] = true,
+local KEEP = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wappi rocks"] = true,
 	["wappi testcharacter"] = true, ["fasf asas"] = true }
 local function keepName(n)
 	local l = n:lower()

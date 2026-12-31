@@ -239,7 +239,7 @@ local GAME_FILES = { ["Core/Places.lua"] = true, ["Core/Flights.lua"] = true, ["
 LIB.STAY_ENGLISH_FILES, LIB.GAME_FILES = STAY_ENGLISH_FILES, GAME_FILES
 
 -- Not words to translate: the founders' character names (Core/Base.lua) and the like. Lower case, as compared.
-local NOT_WORDS = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wuber rocks"] = true }
+local NOT_WORDS = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wappi rocks"] = true }
 LIB.NOT_WORDS = NOT_WORDS
 
 local function pathish(t)

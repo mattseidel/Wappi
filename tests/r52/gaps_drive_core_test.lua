@@ -649,7 +649,7 @@ test("drive.core: the place said, and the crew's alert character", function()
 	local here = DR.Dest()
 	ok(type(here) == "string" and here ~= "", "no set place: where I stand (or \"our spot\"): " .. tostring(here)) -- Core.lua:852-858
 	DR.db.bell.name = "Wappi Rocks"
-	eq(DR.IsBellKey("wuber rocks"), true) eq(DR.IsBellKey("wappi"), false) eq(DR.IsBellKey(nil), false)
+	eq(DR.IsBellKey("wappi rocks"), true) eq(DR.IsBellKey("wappi"), false) eq(DR.IsBellKey(nil), false)
 	DR.db.bell.name = ""
 	eq(DR.IsBellKey(""), false, "no alert character set")
 	T.clean(w)

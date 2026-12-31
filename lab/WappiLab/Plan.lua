@@ -19,7 +19,7 @@ local _, L = ...
 local show, str, num, call, plain = L.show, L.str, L.num, L.call, L.plain
 
 L.PLAN_PREFIX = "WLAB"
-local CAST_NAMES = { ["anita lift"] = "Anita Lift", ["farra way"] = "Farra Way", ["hayley cab"] = "Hayley Cab", ["wuber rocks"] = "Wappi Rocks" }
+local CAST_NAMES = { ["anita lift"] = "Anita Lift", ["farra way"] = "Farra Way", ["hayley cab"] = "Hayley Cab", ["wappi rocks"] = "Wappi Rocks" }
 L.CAST_NAMES = CAST_NAMES
 L.PLAN_NAMES = CAST_NAMES
 local SEND_GAP = 1.5        -- seconds between two sync messages (Wappi's own messages come first)

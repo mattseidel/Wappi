@@ -24,7 +24,7 @@ L.CAST = {
 	["anita lift"] = "driver",
 	["farra way"] = "team",
 	["hayley cab"] = "team",
-	["wuber rocks"] = "rider",
+	["wappi rocks"] = "rider",
 }
 
 L.KINDS = {
@@ -238,7 +238,7 @@ end
 
 local pending = {}  -- { epoch, kind, text } before the character is known
 L.me = nil           -- "Wappi Rocks"
-L.myKey = nil        -- "wuber rocks"
+L.myKey = nil        -- "wappi rocks"
 
 local function cleanText(text)
 	text = L.show(text)

@@ -10,8 +10,8 @@
 
 local _, L = ...
 
-local ALL = { "anita lift", "farra way", "hayley cab", "wuber rocks" }
-local ROCKS = { "wuber rocks" }
+local ALL = { "anita lift", "farra way", "hayley cab", "wappi rocks" }
+local ROCKS = { "wappi rocks" }
 
 local function S(id, text, who, auto)
 	local s = { id = id, text = text, who = who }

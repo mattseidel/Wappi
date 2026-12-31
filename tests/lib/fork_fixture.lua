@@ -1,6 +1,6 @@
 -- The tests were written for Wuber's founders, VIG marks and Helper: Core/Base.lua is loaded with those.
 local rows = {
-	{ [==[W.CREATOR = { ["albóndiga depollo"] = true }]==], [==[W.CREATOR = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wuber rocks"] = true }]==] },
+	{ [==[W.CREATOR = { ["albóndiga depollo"] = true }]==], [==[W.CREATOR = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wappi rocks"] = true }]==] },
 	{ [==[W.SEED_FOUNDERS = { "Albóndiga Depollo" } -- = W.CREATOR, as names]==], [==[W.SEED_FOUNDERS = { "Anita Lift", "Farra Way", "Hayley Cab", "Wappi Rocks" } -- = W.CREATOR, as names]==] },
 	{ [==[W.FOUNDER_RULESET = "US-PvP"]==], [==[W.FOUNDER_RULESET = "EU-PvE"]==] },
 	{ [==[W.FOUNDER_SERVERS = { [6798] = true, [6800] = true, [6801] = true, [6922] = true, [6924] = true, [6926] = true,

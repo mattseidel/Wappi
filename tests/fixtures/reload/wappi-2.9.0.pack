@@ -790,7 +790,7 @@ W.PROTO = 1
 
 
 
-W.CREATOR = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wuber rocks"] = true }
+W.CREATOR = { ["anita lift"] = true, ["farra way"] = true, ["hayley cab"] = true, ["wappi rocks"] = true }
 function W.IsCreator(nameOrKey)
 	local k = W.Key and W.Key(nameOrKey)
 	if k == nil or W.CREATOR[k] ~= true then return false end
