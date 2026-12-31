@@ -3,7 +3,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local MINIMAP_LINE = "Right-click: sell summons with Wuber"
+local MINIMAP_LINE = "Right-click: sell summons with Wappi"
 
 -- the window opened for the first time, for a while: no card comes with it
 local function openFresh(w, r)
@@ -14,18 +14,18 @@ local function openFresh(w, r)
 	c.frontDoor, c.welcomed, c.wizard, c.driveTab = nil, nil, nil, nil
 	W.UI.Toggle(true)
 	w:advance(8)
-	eq(r.env.WuberFrontDoorCard, nil, "no card")
+	eq(r.env.WappiFrontDoorCard, nil, "no card")
 	eq(W.UI.state.tab, "Ride", "on the Ride tab")
 end
 
 local function minimapLines(env)
-	local b = env.WuberMinimapButton
+	local b = env.WappiMinimapButton
 	ok(b, "minimap button exists")
 	local enter = b:GetScript("OnEnter")
 	ok(type(enter) == "function", "minimap has OnEnter")
 	enter(b)
 	local lines = {}
-	local tip = env.WuberTip
+	local tip = env.WappiTip
 	if tip and tip.lines then
 		for _, row in ipairs(tip.lines) do
 			if row and row.GetText then
@@ -78,7 +78,7 @@ test("front door: a Priest in Simple mode gets no card; the Drive tab is there f
 
 	W.UI.HomeView("list")
 	w:advance(1)
-	eq(#r:findText("Drive with Wuber"), 0, "no button beside it that only opens the tab")
+	eq(#r:findText("Drive with Wappi"), 0, "no button beside it that only opens the tab")
 	for _, tab in ipairs(W.UI.state.tabs) do if tab.name == "Drive" then r:clickOn(tab.button) end end
 	w:advance(0.5)
 	eq(W.UI.state.tab, "Drive", "a click opens it")

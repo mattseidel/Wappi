@@ -42,7 +42,7 @@ test("d2 a: the Settings home is four groups of rows: sections, the most used sw
 	for i = 2, 4 do
 		ok(math.abs(f.groups[i - 1]:GetBottom() - f.groups[i]:GetTop() - 16) < 0.01, "16 between group " .. (i - 1) .. " and " .. i)
 	end
-	ok(f.ver:IsShown() and f.ver:GetText():find("Wuber", 1, true), "the version line stays")
+	ok(f.ver:IsShown() and f.ver:GetText():find("Wappi", 1, true), "the version line stays")
 	T.clean(w)
 	-- a rider has no Driving row, and the row takes no room
 	local w2, _, st2 = open(false)
@@ -61,13 +61,13 @@ test("d2 a: the home's switches are the SAME settings as on their pages: same ti
 			local page = st.controls.advanced
 			ok(page and page.row, "advanced: the page's switch")
 			eq(r.title:GetText(), page.row.title:GetText(), "advanced: the page's exact title")
-			eq(r.wuberTip.text, page.row.wuberTip.text, "advanced: the page's exact tooltip")
+			eq(r.wappiTip.text, page.row.wappiTip.text, "advanced: the page's exact tooltip")
 		else
 			local page = st.controls[r.key]
 			ok(page and page.row, r.key .. ": the page's switch")
 			eq(r.title:GetText(), page.row.title:GetText(), r.key .. ": the page's exact title")
-			eq(r.wuberTip.text, page.row.wuberTip.text, r.key .. ": the page's exact tooltip")
-			ok(r.wuberTip.text and r.wuberTip.text ~= "", r.key .. ": has a tooltip")
+			eq(r.wappiTip.text, page.row.wappiTip.text, r.key .. ": the page's exact tooltip")
+			ok(r.wappiTip.text and r.wappiTip.text ~= "", r.key .. ": has a tooltip")
 			ok(r.switch.on == true and page.on == true, r.key .. ": both start on")
 			local heard
 			c.W.Listen("SETTINGS", function(k) heard = k end)
@@ -125,8 +125,8 @@ test("d2 a: Reduce motion is a switch row on Sound and effects: saves W.db.reduc
 	local t = st.controls.reduceMotion
 	ok(t and t.row, "the Reduce motion switch")
 	eq(t.row.title:GetText(), "Reduce motion", "its title")
-	eq(t.row.wuberTip.text, "Nothing slides, grows, pulses or turns. Pages and sheets fade in place instead.", "its tooltip")
-	eq(t.wuberTip.text, "Nothing slides, grows, pulses or turns. Pages and sheets fade in place instead.", "on the switch too")
+	eq(t.row.wappiTip.text, "Nothing slides, grows, pulses or turns. Pages and sheets fade in place instead.", "its tooltip")
+	eq(t.wappiTip.text, "Nothing slides, grows, pulses or turns. Pages and sheets fade in place instead.", "on the switch too")
 	eq(t.on, false, "off by default")
 	local fx = st.controls.fx
 	eq(t.row.group, fx:GetParent().group, "beside the effects setting: the same card")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test audit (job G): pick candidate mutation sites in Wuber/ and write candidates.json.
+"""Test audit (job G): pick candidate mutation sites in Wappi/ and write candidates.json.
 Usage: python tools/audit/gen_candidates.py <repo> <out.json> [count] [seed]
 One mutation per site: flip a comparison, return nil, drop a statement, swap and/or.
 Only single-line, bracket-balanced statements that start a statement are picked, so
@@ -74,7 +74,7 @@ def stmt_start(prev):
     return bool(re.search(r'(\bthen|\bdo|\belse|\bend|\brepeat|\)|\bnil|\btrue|\bfalse|[\w\]"\'])$', p)) and not p.endswith(('and', 'or', 'not', 'in', 'return')) and not re.search(r'[,\(\{=\+\-\*/\.\^<>~&|]$', p) and not p.endswith('..')
 
 cands = []
-for root, _, files in os.walk(os.path.join(repo, 'Wuber')):
+for root, _, files in os.walk(os.path.join(repo, 'Wappi')):
     for f in files:
         if not f.endswith('.lua'): continue
         path = os.path.join(root, f)

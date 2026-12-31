@@ -4,7 +4,7 @@ local test = T.test
 -- r50 (job 2609): these bugs are fixed in 2.4.1; their proofs now run as normal tests
 local FIXED = { ["AU24-01"] = true, ["AU24-02"] = true, ["AU24-03"] = true, ["AU24-06"] = true, ["AU24-09"] = true, ["AU24-10"] = true, ["AU24-12"] = true, ["AU24-13"] = true, ["AU24-15"] = true, ["AU24-17"] = true, ["AU24-18"] = true, ["AU24-19"] = true, ["AU24-20"] = true, ["AU24-21"] = true, ["AU24-22"] = true, ["AU24-26"] = true, ["AU24-27"] = true, ["AU24-28"] = true, ["AU24-29"] = true, ["AU24-31"] = true, ["AU24-33"] = true, ["AU24-34"] = true, ["AU24-35"] = true }
 local function proof(id, name, fn)
-	if os.getenv("WUBER_AU24_PROOF") or FIXED[id] then
+	if os.getenv("WAPPI_AU24_PROOF") or FIXED[id] then
 		test(id .. ": " .. name, fn)
 	else
 		test(id .. " (expected fail until fixed): " .. name, function()
@@ -85,7 +85,7 @@ test("AU24-16: Settings: the tooltip of 'Do nothing' (riders who leave without p
 	local seg = d.W.UI.settings.controls["drive.leavers"]
 	assert(seg and seg.buttons and seg.buttons[3], "no 'Do nothing' button")
 	local b = seg.buttons[3]
-	local tip = b.wuberTip
+	local tip = b.wappiTip
 	assert(tip, "the button has no tooltip")
 	local text = tip.text
 	if type(text) == "function" then text = text(b) end

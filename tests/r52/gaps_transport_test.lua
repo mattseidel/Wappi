@@ -45,7 +45,7 @@ test("net.transport: contract (registered, deps, header, public names); the whis
 	T.clean(w)
 end)
 
--- a rider (Wuber) and a bot (Bob Helper) in Orgrimmar; the send bucket is full (30 s quiet after settling)
+-- a rider (Wappi) and a bot (Bob Helper) in Orgrimmar; the send bucket is full (30 s quiet after settling)
 local function setup(worldOpts)
 	local w = T.newWorld(worldOpts)
 	local r = T.rider(w, TESTCHAR)
@@ -55,11 +55,11 @@ local function setup(worldOpts)
 	return w, r, r.W.Mod("Net.Transport")
 end
 
--- the texts of Wuber's addon whispers to Bob that the game took (result 0), oldest first
+-- the texts of Wappi's addon whispers to Bob that the game took (result 0), oldest first
 local function sentTo(w, who)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBER" and e.result == 0 and e.chatType == "WHISPER" and e.from == TESTCHAR and e.target and e.target:lower():gsub("%-", " ") == who then
+		if e.prefix == "WAPPI" and e.result == 0 and e.chatType == "WHISPER" and e.from == TESTCHAR and e.target and e.target:lower():gsub("%-", " ") == who then
 			out[#out + 1] = e.text
 		end
 	end
@@ -143,7 +143,7 @@ test("net.transport: a full outbox (40): a ride whisper pushes out the newest ch
 	local first
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == TESTCHAR and e.prefix == "WUBER" then first = e break end
+		if e.from == TESTCHAR and e.prefix == "WAPPI" then first = e break end
 	end
 	ok(first and first.chatType == "WHISPER" and first.text:find("ride", 1, true), "the ride whisper leaves first, ahead of 39 channel messages")
 	T.clean(w)

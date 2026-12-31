@@ -1,10 +1,10 @@
--- What the 2.8 lines do to each other when several of them show at once ("Can riders see you?", the line while Wuber is off its own
+-- What the 2.8 lines do to each other when several of them show at once ("Can riders see you?", the line while Wappi is off its own
 -- channel, "Where to drive now", the checks before a summon, the quiet rules). Riders come first: a waiting rider never moves down
 -- for any of them, and no check costs the driver a second click. Everything is read off the screen.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local ANITA = T.ANITA
-local FULL = "Too many chat channels for Wuber. Leave one: type /leave and its number."
+local FULL = "Too many chat channels for Wappi. Leave one: type /leave and its number."
 local NOBODY = "No driver heard there right now"
 
 local function sees(a, text)
@@ -15,7 +15,7 @@ end
 -- a driver with the console up; riders: how many wait
 local function console(open, riders)
 	local w = T.newWorld()
-	local a = T.driver(w, ANITA, { spot = "Undercity", saved = { Wuber = { chars = { [ANITA:lower()] = { captain = "", wizard = true, crew = {} } } } } })
+	local a = T.driver(w, ANITA, { spot = "Undercity", saved = { Wappi = { chars = { [ANITA:lower()] = { captain = "", wizard = true, crew = {} } } } } })
 	T.settle(w)
 	local W, DR, D = a.W, a.W.Drive, a.W.Driver
 	W.db.holdTip, W.db.coach = true, true
@@ -40,7 +40,7 @@ local function console(open, riders)
 end
 
 for _, open in ipairs({ true, false }) do
-	test("together: the line about Wuber's channel never moves a waiting rider down (" .. (open and "open" or "closed") .. ")", function()
+	test("together: the line about Wappi's channel never moves a waiting rider down (" .. (open and "open" or "closed") .. ")", function()
 		for _, oldFiles in ipairs({ false, true }) do -- (oldFiles: after a /reload with the old file list there is no "Can riders see you?")
 			local w, a, W, DR, D, st, draw = console(open, 3)
 			if oldFiles then D.DrawReach = nil draw() end
@@ -83,17 +83,17 @@ for _, case in ipairs({ { "full", "Your chat has too many channels" }, { "kept o
 		c.W.UI.Toggle(true)
 		c.W.UI.SelectTab("Drive")
 		w:advance(130)
-		ok(c.W.ChannelNote() ~= nil, "setup: Wuber is off its channel")
+		ok(c.W.ChannelNote() ~= nil, "setup: Wappi is off its channel")
 		ok(sees(c, "You're not on the riders' channel"), "the row says it")
 		ok(sees(c, case[2]), "and what to do")
-		ok(not sees(c, FULL) and not sees(c, "Wuber isn't on its channel"), "the line does not say it again")
+		ok(not sees(c, FULL) and not sees(c, "Wappi isn't on its channel"), "the line does not say it again")
 		T.clean(w)
 	end)
 end
 
 local function wish(w, who, place) w:inject(who, "W~1~" .. place .. "~6000~H~30", "CHANNEL") end
 
-test("together: where to drive now says what Wuber heard, and is silent while Wuber is off its channel or a rider's card is up", function()
+test("together: where to drive now says what Wappi heard, and is silent while Wappi is off its channel or a rider's card is up", function()
 	local w, a, W, DR, D, st, draw = console(false, 0)
 	for _, r in ipairs({ "Dan Rider", "Eva Rider" }) do
 		w:addBot(r, { spot = "Orgrimmar", class = "WARRIOR" })
@@ -105,7 +105,7 @@ test("together: where to drive now says what Wuber heard, and is silent while Wu
 	ok(not sees(a, "Nobody summons there right now"), "never that nobody summons")
 	st.full = true
 	draw()
-	ok(sees(a, FULL) and not sees(a, NOBODY), "off the channel Wuber hears nobody anywhere: it does not say where nobody drives")
+	ok(sees(a, FULL) and not sees(a, NOBODY), "off the channel Wappi hears nobody anywhere: it does not say where nobody drives")
 	st.full = false
 	draw()
 	ok(sees(a, NOBODY), "back on it: said again")
@@ -123,7 +123,7 @@ local function crew(greeting)
 	local function saved(me)
 		local list = {}
 		for _, n in ipairs(names) do if n ~= me then list[#list + 1] = { name = n, role = "lock", app = true } end end
-		return { Wuber = { chars = { [me:lower()] = { crew = list, captain = me == ANA and "" or ANA, wizard = true } } } }
+		return { Wappi = { chars = { [me:lower()] = { crew = list, captain = me == ANA and "" or ANA, wizard = true } } } }
 	end
 	local c = {}
 	for _, n in ipairs(names) do c[n] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = saved(n) }) end
@@ -139,7 +139,7 @@ local function crew(greeting)
 	w:addBot("Dan Miller")
 	w:botWhisper("Dan Miller", ana, "summon pls")
 	w:advance(3.5)
-	return w, ana, ana.env.WuberDriveButton, c
+	return w, ana, ana.env.WappiDriveButton, c
 end
 
 test("together: on a mount the summon never takes one click more, however long the greeting is", function()
@@ -185,7 +185,7 @@ test("together: the second Warlock's next summon is offered at once and cast wit
 		local function client(me, other)
 			local list = { { name = other, role = "lock", app = true }, { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } }
 			return w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = 10,
-				saved = { Wuber = { chars = { [me:lower()] = { crew = list, captain = me == ANA and "" or ANA, wizard = true } } } } })
+				saved = { Wappi = { chars = { [me:lower()] = { crew = list, captain = me == ANA and "" or ANA, wizard = true } } } } })
 		end
 		local ana, bea = client(ANA, BEA), client(BEA, ANA)
 		for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
@@ -198,10 +198,10 @@ test("together: the second Warlock's next summon is offered at once and cast wit
 		w:advance(1)
 		trouble(w, bea)
 		ana.W.Drive.Button.Refresh()
-		ana:clickOn(ana.env.WuberDriveButton)
+		ana:clickOn(ana.env.WappiDriveButton)
 		w:advance(2)
 		bea.W.Drive.Button.Refresh()
-		local b = bea.env.WuberDriveButton
+		local b = bea.env.WappiDriveButton
 		eq(b.title:GetText(), "Summon Eve", what .. ": offered while the first portal is up")
 		if what ~= "nothing" then ok(b.sub:GetText():find(what, 1, true), what .. ": said: " .. b.sub:GetText()) end
 		bea:clickOn(b)
@@ -212,14 +212,14 @@ test("together: the second Warlock's next summon is offered at once and cast wit
 	end
 end)
 
-test("together: a rider heard on WuberNet is no proof that riders on the faction channel see this driver", function()
+test("together: a rider heard on WappiNet is no proof that riders on the faction channel see this driver", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Undercity" })
 	w:advance(30)
 	d.W.net.riderAskAt = nil
-	d:fire("CHAT_MSG_ADDON", d.W.PREFIX, "Q~1~~~", "CHANNEL", "Dan Rider", nil, nil, 5, "WuberNet")
-	eq(d.W.net.riderAskAt, nil, "WuberNet: no proof")
-	d:fire("CHAT_MSG_ADDON", d.W.PREFIX, "Q~1~~~", "CHANNEL", "Dan Rider", nil, nil, 5, "WuberRideH")
+	d:fire("CHAT_MSG_ADDON", d.W.PREFIX, "Q~1~~~", "CHANNEL", "Dan Rider", nil, nil, 5, "WappiNet")
+	eq(d.W.net.riderAskAt, nil, "WappiNet: no proof")
+	d:fire("CHAT_MSG_ADDON", d.W.PREFIX, "Q~1~~~", "CHANNEL", "Dan Rider", nil, nil, 5, "WappiRideH")
 	ok(d.W.net.riderAskAt ~= nil, "the riders' channel: proof")
 	T.clean(w)
 end)

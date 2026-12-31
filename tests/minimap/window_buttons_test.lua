@@ -18,13 +18,13 @@ local function onTheIcon(wide)
 	T.settle(w)
 	d.W.db.coach, d.W.db.sizeAsked = true, true
 	local env, S = d.env, d.W.UI.state
-	local mm = env.WuberMinimapButton
+	local mm = env.WappiMinimapButton
 	w:advance(1)
 	local home = rect(mm)
 	if wide then d.W.UI.Show("drive") else d.W.UI.Toggle(true) end
 	w:advance(1)
 	if wide then d.W.UI.Fold.Toggle() w:advance(1) end
-	local win = env.WuberFrame
+	local win = env.WappiFrame
 	local x, e = rect(S.close), win:GetEffectiveScale()
 	local dx, dy = (home[1] + home[2] - x[1] - x[2]) / 2 / e, (home[3] + home[4] - x[3] - x[4]) / 2 / e
 	local l, t = win:GetLeft() + dx, win:GetTop() + dy - env.UIParent:GetTop() * env.UIParent:GetEffectiveScale() / e
@@ -54,7 +54,7 @@ test("minimap icon: never stands on the window's own buttons, and goes back to i
 		-- shut and opened again: its own place while it is shut, clear again at once
 		d:clickOn(d.W.UI.state.close)
 		w:advance(1)
-		ok(not d.env.WuberFrame:IsShown(), what .. ": the click on the x reaches the x")
+		ok(not d.env.WappiFrame:IsShown(), what .. ": the click on the x reaches the x")
 		local r = rect(mm)
 		ok(math.abs(r[1] - home[1]) < 1 and math.abs(r[3] - home[3]) < 1, ("%s: back at its own place (%s, was %s)"):format(what, fmt(r), fmt(home)))
 		T.clean(w)
@@ -69,7 +69,7 @@ test("minimap icon: clear of the window's buttons as soon as the window opens ov
 	w:advance(1)
 	d.W.UI.Toggle(true)
 	w:advance(1)
-	ok(d.env.WuberFrame:IsShown() and meet(home, rect(d.W.UI.state.close)), "control: open, its x where the icon was")
+	ok(d.env.WappiFrame:IsShown() and meet(home, rect(d.W.UI.state.close)), "control: open, its x where the icon was")
 	clear(d, mm, "opened")
 	T.clean(w)
 end)
@@ -87,7 +87,7 @@ local function same(a, b) return math.abs(a[1] - b[1]) < 1 and math.abs(a[3] - b
 
 test("minimap icon: stays at its place while the window is open and its buttons are somewhere else", function()
 	local w, d, mm, home = onTheIcon(false)
-	ok(d.env.WuberFrame:IsShown() and not meet(home, rect(d.W.UI.state.close)), "control: open, away from the icon")
+	ok(d.env.WappiFrame:IsShown() and not meet(home, rect(d.W.UI.state.close)), "control: open, away from the icon")
 	ok(same(rect(mm), home), "the window opened: " .. fmt(rect(mm)))
 	d:drag(d.W.UI.state.top, 30, -30)
 	w:advance(1)
@@ -120,8 +120,8 @@ test("minimap icon: the place the player gave it is never changed by stepping as
 		else d2 = w:reload(d) end
 		w:advance(2)
 		ok(d2.W.db.minimapAngle == 215, how .. ": and after it (" .. tostring(d2.W.db.minimapAngle) .. ")")
-		ok(not d2.env.WuberFrame:IsShown(), how .. ": control: the window is shut")
-		ok(same(rect(d2.env.WuberMinimapButton), home), how .. ": the icon is back at its place: " .. fmt(rect(d2.env.WuberMinimapButton)))
+		ok(not d2.env.WappiFrame:IsShown(), how .. ": control: the window is shut")
+		ok(same(rect(d2.env.WappiMinimapButton), home), how .. ": the icon is back at its place: " .. fmt(rect(d2.env.WappiMinimapButton)))
 		T.clean(w)
 	end
 end)

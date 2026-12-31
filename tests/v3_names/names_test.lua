@@ -2,7 +2,7 @@
 -- (Theme/Tokens.lua, T.FaceFor; Core/Locale.lua, ScriptFont). Which letters a font has is read from the font files:
 -- tests/lib/locale_font_data.lua, made by tools/fonts/locale-glyphs.py. The names are made up (tests/v3_names/names.lua).
 -- Loaded by tests/run.lua with its helper table T.   Run: lua5.1 tests/run.lua --files=v3_names/names_test
--- Every screen in every state, not one state of each: WUBER_LAYOUT_NAMES=mixed lua5.1 tools/layout-check.lua --config 1920x1080@1
+-- Every screen in every state, not one state of each: WAPPI_LAYOUT_NAMES=mixed lua5.1 tools/layout-check.lua --config 1920x1080@1
 local T = ...
 if not T.HAVE_UI then return end
 local test, ok, eq, H = T.test, T.ok, T.eq, T.H
@@ -105,7 +105,7 @@ test("v3 names: a label takes the font that has the letters, at the size that lo
 	local fs = Th.Text(c.env.UIParent, "body", "ink", "LEFT", "bold")
 	fs:SetText("Mia Runner")
 	local usual, size = fs:GetFont()
-	ok(usual:find("Inter", 1, true), "an English name in Wuber's own font: " .. usual)
+	ok(usual:find("Inter", 1, true), "an English name in Wappi's own font: " .. usual)
 	for _, p in ipairs({ { "Метелица", ARIAL, math.floor(size * 1.05 + 0.5) }, { "바람소리", KOREAN, size }, { "山風", HAN, size }, { "Éloïse", usual, size } }) do
 		fs:SetText(p[1])
 		local path, px, box = drawn(fs)
@@ -119,7 +119,7 @@ test("v3 names: a label takes the font that has the letters, at the size that lo
 	eq((fs:GetFont()), HAN, "another size keeps the font")
 	fs:SetText("Mia Runner")
 	local path, px = fs:GetFont()
-	eq(path, usual, "back in Wuber's own font")
+	eq(path, usual, "back in Wappi's own font")
 	eq(px, Th.DrawnSize and Th.DrawnSize(Th.SIZE.title) or Th.SIZE.title, "at the size asked for meanwhile")
 end)
 
@@ -162,7 +162,7 @@ test("v3 names: a font the game will not set is not used: the word instead of bo
 	local fs = Th.Text(c.env.UIParent, "body", "ink", "LEFT", "medium")
 	fs:SetText("바람소리")
 	eq(fs:GetText(), W.L["Someone"], "the word")
-	ok((fs:GetFont()):find("Inter", 1, true), "in Wuber's own font")
+	ok((fs:GetFont()):find("Inter", 1, true), "in Wappi's own font")
 end)
 
 test("v3 names: the first name in a font leaves the size a page picked for another label", function()
@@ -172,7 +172,7 @@ test("v3 names: the first name in a font leaves the size a page picked for anoth
 	title:SetPoint("CENTER")
 	title:SetText("Waiting for Eve")
 	Th.SetFont(title, "title", "bold")
-	title.wuberBase = Th.SIZE.display -- (as Drive/Button.lua steps its title down)
+	title.wappiBase = Th.SIZE.display -- (as Drive/Button.lua steps its title down)
 	local _, size = title:GetFont()
 	local name = Th.Text(c.env.UIParent, "body", "ink", "LEFT", "medium")
 	name:SetPoint("CENTER", 0, -40)

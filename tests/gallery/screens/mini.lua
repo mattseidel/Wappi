@@ -11,7 +11,7 @@ local function setup(g)
 	ch.wizard, ch.welcomed, ch.youDecide, ch.price, ch.goal = true, true, D.SETUP_VERSION, 10000, d.goal
 	local list = {}
 	for i, o in ipairs(d.riders or {}) do
-		local c = { name = NAMES[i], state = "joined", source = "wuber", at = t - 40 * i, price = 10000, paid = 0, order = i }
+		local c = { name = NAMES[i], state = "joined", source = "wappi", at = t - 40 * i, price = 10000, paid = 0, order = i }
 		for k, v in pairs(o) do c[k] = v end
 		if c.caster == "me" then c.caster = W.myKey end
 		c.key = c.name:lower()
@@ -46,7 +46,7 @@ local function setup(g)
 	-- (what "Can riders see you?" finds out: the group full, no channel ...)
 	D.ReachFacts = function()
 		return { open = d.closed ~= true, listed = true, bstate = d.paused and "paused" or "open", seats = d.full and 0 or 3, groupSize = d.full and 5 or 2, maxGroup = 5,
-			live = "WuberA", joinedLive = d.lost ~= true, limit = d.lost, echoLive = true, echoOn = "WuberA", othersLive = 30, rider = 60, age = 600, price = 10000 }
+			live = "WappiA", joinedLive = d.lost ~= true, limit = d.lost, echoLive = true, echoOn = "WappiA", othersLive = 30, rider = 60, age = 600, price = 10000 }
 	end
 	DR.ReplyChipState = nil
 	if d.glow then
@@ -87,7 +87,7 @@ return {
 	words = { folded = 120 },
 	data = setup,
 	open = open,
-	frame = function(g) return g.env.WuberDriveMini end,
+	frame = function(g) return g.env.WappiDriveMini end,
 	states = {
 		{ id = "closed", title = "closed, nobody there", data = { closed = true }, shows = { "Main window" } },
 		{ id = "crewoff", title = "closed, the crew is not in the group: the button that brings them", data = { closed = true, crewOff = true }, shows = { "Invite my crew", "Main window" } },
@@ -96,7 +96,7 @@ return {
 		{ id = "two", title = "open, a rider to summon and one who owes", data = { riders = TWO, asking = 5 }, shows = { "Pause", "Stop driving", "Main window" } },
 		{ id = "underway", title = "the only rider has landed and owes", data = { riders = { { state = "arrived" } } }, shows = { "Pause", "Stop driving", "Main window" } },
 		{ id = "gifted", title = "the rider in front has a gift already: Gift ride is off", data = { riders = { { state = "joined", gifted = true, price = 0 } } }, shows = { "Pause", "Stop driving", "Main window" } },
-		{ id = "more", title = "more riders than it lists, a goal, a run of fares", data = { riders = SIX, goal = 50000, earned = 21500, run = 4 }, shows = { "Pause", "Stop driving", "+%d more in Wuber's Drive tab" } },
+		{ id = "more", title = "more riders than it lists, a goal, a run of fares", data = { riders = SIX, goal = 50000, earned = 21500, run = 4 }, shows = { "Pause", "Stop driving", "+%d more in Wappi's Drive tab" } },
 		{ id = "glow", title = "GLOW UP and the first time: Drag to move", data = { riders = ONE, glow = true, drag = true }, shows = { "Pause", "Stop driving", "Drag to move" } },
 		{ id = "full", title = "the group is full: riders can't get in", data = { riders = TWO, full = true }, shows = { "Pause", "Stop driving", 'Riders see "Group full"' } },
 		{ id = "lost", title = "not on the riders' channel", data = { lost = true }, shows = { "Pause", "Stop driving", "You're not on the riders' channel" } },

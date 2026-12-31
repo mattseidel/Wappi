@@ -16,10 +16,10 @@ local STACK = { "title", "line", "more" } -- (3.0.0: the portal is as large as t
 -- a rider on Home with nobody online; opts.usual: W.Usual's place; opts.pin: a bounty pinned for it; opts.search after
 local function setup(opts)
 	opts = opts or {}
-	local untag = E.tag({ Wuber = H.ADDONS.Wuber })
+	local untag = E.tag({ Wappi = H.ADDONS.Wappi })
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR, { screenW = opts.sw or 1920, screenH = opts.sh or 1080,
-		saved = { Wuber = { coach = true, tipsOn = false, newsSeen = "9.9.9" } } }) -- (the first-open tips read: they are not the
+		saved = { Wappi = { coach = true, tipsOn = false, newsSeen = "9.9.9" } } }) -- (the first-open tips read: they are not the
 		-- question, and a card over the page hides it from the layout checker)
 	w:advance(15)
 	local W, UI = c.W, c.W.UI

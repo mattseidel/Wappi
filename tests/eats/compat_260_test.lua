@@ -1,5 +1,5 @@
--- Wuber Eats A2: wire compatibility with v2.6.0 (Wuber/Eats/Net.lua).
--- Holds a frozen copy of v2.6.0's Eats.Decode and Eats.DecodeBeacon (from tag v2.6.0:Wuber/Eats/Net.lua) to prove:
+-- Wappi Eats A2: wire compatibility with v2.6.0 (Wappi/Eats/Net.lua).
+-- Holds a frozen copy of v2.6.0's Eats.Decode and Eats.DecodeBeacon (from tag v2.6.0:Wappi/Eats/Net.lua) to prove:
 --   1) Every 2.6.1 message decodes in 2.6.0 to the same values 2.6.0 would have got.
 --   2) Every message captured from 2.6.0 decodes in 2.6.1.
 --   3) The five wire rules hold (Eats.PROTO == "e1", no new sub/reason/stage letters, new fields only at the end and
@@ -10,7 +10,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local MAGE, BUYER = T.ANA, T.BEA
 
--- Frozen v2.6.0 decoder fixture (verbatim from git show v2.6.0:Wuber/Eats/Net.lua)
+-- Frozen v2.6.0 decoder fixture (verbatim from git show v2.6.0:Wappi/Eats/Net.lua)
 local function make260Decoder(W, Eats)
 	local EATS = { MAX_BYTES = 80, MAX_STACKS = 6, MAX_COUNT = 999, MAX_FEE = 99999999 }
 	local SUBS = {

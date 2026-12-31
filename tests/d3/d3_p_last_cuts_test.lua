@@ -36,12 +36,12 @@ test("d3 p: 'Nobody summons yet' wraps onto two lines on the raid page and the R
 	end
 	if not fs then print("DBG " .. table.concat(a:visibleTexts(), " | "):sub(1, 1200)) end
 	ok(fs, "the line shows")
-	local need = Th.MeasureText(fs.wuberText, "caption", "medium")
-	ok(fs.wuberWrapped or need <= fs.wuberRoom, "it fits its " .. fs.wuberRoom .. " (needs " .. need .. ") or wraps")
+	local need = Th.MeasureText(fs.wappiText, "caption", "medium")
+	ok(fs.wappiWrapped or need <= fs.wappiRoom, "it fits its " .. fs.wappiRoom .. " (needs " .. need .. ") or wraps")
 	fs:SetWidth(need - 20) -- the side pane's 316 is a little narrower than the line needs (327)
-	ok(fs.wuberWrapped, "in a room " .. (need - 20) .. " wide it wraps, on its two allowed lines")
+	ok(fs.wappiWrapped, "in a room " .. (need - 20) .. " wide it wraps, on its two allowed lines")
 	D.RefreshNow() -- (the page lays out again with the room it has)
-	eq(fs.wuberPx, Th.SIZE.caption, "at the caption size, which is the floor")
+	eq(fs.wappiPx, Th.SIZE.caption, "at the caption size, which is the floor")
 	local _, _, _, _, ny = fs:GetPoint(1)
 	local qy
 	for _, h in ipairs(heads) do

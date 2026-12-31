@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function login(saved)
 	local w = T.newWorld()
-	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = saved }, simple = true, allowMissing = true })
+	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = saved }, simple = true, allowMissing = true })
 	w:advance(20)
 	return w, c
 end

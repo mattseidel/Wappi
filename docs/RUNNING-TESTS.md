@@ -1,10 +1,10 @@
 # How to run the tests
 
-Wuber has a fake copy of the game's API (`tests/harness.lua`), so the addon is tested without starting the game. Run all commands from the repository root or your worktree.
+Wappi has a fake copy of the game's API (`tests/harness.lua`), so the addon is tested without starting the game. Run all commands from the repository root or your worktree.
 
 ## What you need
 
-- **Lua 5.1** (not LuaJIT; LuaJIT changes table order and random numbers, so tests differ). Put `lua5.1` on your `PATH`, or set `WUBER_LUA` to its full path.
+- **Lua 5.1** (not LuaJIT; LuaJIT changes table order and random numbers, so tests differ). Put `lua5.1` on your `PATH`, or set `WAPPI_LUA` to its full path.
 - **Python 3** (for `scrub-check.py` and helper scripts).
 - **Git Bash on Windows** for `tools/suite-par.sh` and `tools/quick-check.sh` (not WSL's `bash`, which cannot see Windows Lua).
 
@@ -24,7 +24,7 @@ Wuber has a fake copy of the game's API (`tests/harness.lua`), so the addon is t
 
 3. **Full test suite** (run once before a pull request):
 
-       WUBER_LUA=lua5.1 bash tools/suite-par.sh .
+       WAPPI_LUA=lua5.1 bash tools/suite-par.sh .
 
    This splits the suite across parallel shards (default: your core count, at most `16`; pass a number such as `4` after `.` to set it). To run serially on any machine, use `lua5.1 tests/run.lua`.
 
@@ -46,14 +46,14 @@ Wuber has a fake copy of the game's API (`tests/harness.lua`), so the addon is t
 
     bash tools/pr-checks.sh . --private <private patterns file>
 
-It looks at what the branch changed against `origin/main` and picks the gate. Changed code (a change under `Wuber/` too) gets the fast gate for changed code: check.lua, the changed-file tests and a short layout check on the changed screens; the whole suite runs once per release, with `--wide`, from the release script (docs/RELEASING.md). `--mode full` forces the full gate. The first line it prints says which gate and why; the last line is the summary (`pr-checks: mode=fast ... => PASS`).
+It looks at what the branch changed against `origin/main` and picks the gate. Changed code (a change under `Wappi/` too) gets the fast gate for changed code: check.lua, the changed-file tests and a short layout check on the changed screens; the whole suite runs once per release, with `--wide`, from the release script (docs/RELEASING.md). `--mode full` forces the full gate. The first line it prints says which gate and why; the last line is the summary (`pr-checks: mode=fast ... => PASS`).
 
 It keeps the PC usable: a `--suite` run uses 8 shards when the PC is free and at most 4 while another full suite holds or waits for the suite lock (`--wide` stays at 16), it drops itself to below-normal priority (so every process it starts is below normal too), and while the game (`Wow.exe`) runs it uses at most 2 shards, never more than half the cores. It looks for the game at the start and again before each phase and prints a `pr-checks: cpu` line when that changes (`tools/cpu-friendly.sh`).
 
 The two gates:
 
-- **Fast gate** (about a minute): the branch only adds new `tests/<folder>/<name>_test.lua` files in a folder that already exists, or edits Markdown outside `Wuber/` and `lab/`. It runs `tools/check.lua`, the click ratchet, the new test files 3 times at once (plus the test files that name a changed Markdown file) and the scrub check. The hosted checks then run the full suite on the pull request.
-- **Full gate**: anything else (addon code, `lab/`, `tools/`, CI, test machinery, a changed, renamed or deleted test, a new `tests/` folder). It runs `tools/check.lua`, the full suite and the layout check at the same time, then the scrub check. The layout check is skipped when nothing under `Wuber/` or the layout check's own files changed.
+- **Fast gate** (about a minute): the branch only adds new `tests/<folder>/<name>_test.lua` files in a folder that already exists, or edits Markdown outside `Wappi/` and `lab/`. It runs `tools/check.lua`, the click ratchet, the new test files 3 times at once (plus the test files that name a changed Markdown file) and the scrub check. The hosted checks then run the full suite on the pull request.
+- **Full gate**: anything else (addon code, `lab/`, `tools/`, CI, test machinery, a changed, renamed or deleted test, a new `tests/` folder). It runs `tools/check.lua`, the full suite and the layout check at the same time, then the scrub check. The layout check is skipped when nothing under `Wappi/` or the layout check's own files changed.
 ## Running one test by name
 
 Pass any substring of the test name to `tests/run.lua`:

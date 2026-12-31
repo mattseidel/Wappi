@@ -1,11 +1,11 @@
--- Updating to version 3 loses nothing. Each case plays a ride with a released Wuber (its own code, from its tag), fills its book, log, lists and
+-- Updating to version 3 loses nothing. Each case plays a ride with a released Wappi (its own code, from its tag), fills its book, log, lists and
 -- settings through that release's own functions, and hands the saved file to this tree: by /reload, where the game knows only the files it
 -- started with, and by a fresh start. Then the two saved files are held side by side, value by value: whatever is gone or different and is not in
 -- MEANT below is a fault. The windows are opened, a night goes by, and the file is held against the old one once more.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local release = dofile(T.dir .. "/lib/release_dir.lua")(T)
 local DRIVER, RIDER, ALT = P.DRIVER, P.RIDER, "Moss Lift"
@@ -61,8 +61,8 @@ end
 local function files(dir, known)
 	local p = io.popen(package.config:sub(1, 1) == "\\" and ('dir /b /s /a-d "' .. dir:gsub("/", "\\") .. '"') or ('find "' .. dir .. '" -type f'))
 	for line in p:read("*a"):gmatch("[^\r\n]+") do
-		local rel = line:gsub("\\", "/"):lower():match("/wuber/(.+)$")
-		if rel then known[(rel:gsub("^.*/wuber/", ""))] = true end
+		local rel = line:gsub("\\", "/"):lower():match("/wappi/(.+)$")
+		if rel then known[(rel:gsub("^.*/wappi/", ""))] = true end
 	end
 	p:close()
 	return known
@@ -85,9 +85,9 @@ local function released(c)
 end
 
 -- a full life of a player of that release: what they set, wrote, earned and rode
-local SAY = { thanks = "Cheers from me, {name}!", greet = "Hop in, I am Anita", advert = "Wuber to {dest}, {price}, whisper me" }
+local SAY = { thanks = "Cheers from me, {name}!", greet = "Hop in, I am Anita", advert = "Wappi to {dest}, {price}, whisper me" }
 local OPTS = { adEvery = 25, inviteCap = 10, inviteTimeout = 60, target = 250000, autoTrade = false, remindPay = false, lowShards = 5, shareNotes = false,
-	mailWhisper = "wuber", watchChannels = "trade, world", autoReply = false, scrollHopFee = 12000, skipLowOffers = false }
+	mailWhisper = "wappi", watchChannels = "trade, world", autoReply = false, scrollHopFee = 12000, skipLowOffers = false }
 local function fillDriver(w, d, DR, W)
 	for k, v in pairs(OPTS) do DR.SetOpt(k, v) end
 	for k, v in pairs(SAY) do ok(DR.SetTemplate(k, v), "setup: the words for " .. k) end
@@ -160,7 +160,7 @@ end
 local function played(rel)
 	local w = T.newWorld()
 	local function add(name, o)
-		o.addonDirs, o.knownFiles, o.savedAfterFiles, o.simple, o.allowMissing = { Wuber = rel.dir }, { Wuber = rel.known }, true, true, true
+		o.addonDirs, o.knownFiles, o.savedAfterFiles, o.simple, o.allowMissing = { Wappi = rel.dir }, { Wappi = rel.known }, true, true, true
 		return w:addClient(name, o)
 	end
 	local d = add(DRIVER, { spot = P.SPOT, class = "WARLOCK", shards = 20 })
@@ -196,11 +196,11 @@ end
 local function update(w, c, how)
 	local name = c.player.name
 	if how == "reload" then
-		return w:reload(c, { addonDirs = { Wuber = H.ADDONS.Wuber }, knownFiles = c.knownFiles, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true })
+		return w:reload(c, { addonDirs = { Wappi = H.ADDONS.Wappi }, knownFiles = c.knownFiles, savedAfterFiles = true, throughDisk = Old.throughDisk, simple = true })
 	end
 	local p = c.player
 	local o = { spot = p.zone == "Orgrimmar" and "Orgrimmar" or P.SPOT, class = p.class, shards = 20, savedAfterFiles = true, simple = true }
-	o.saved = { Wuber = Old.throughDisk(w:logout(c).Wuber) }
+	o.saved = { Wappi = Old.throughDisk(w:logout(c).Wappi) }
 	w:advance(5)
 	return w:addClient(name, o)
 end
@@ -215,11 +215,11 @@ for _, from in ipairs(FROM) do
 			for _, c in ipairs({ d, r }) do
 				local name = c.player.name
 				local tag = from[1] .. ", " .. how .. ", " .. name
-				eq(c.W.VERSION:match("^[%d.]+"), from[1], tag .. ": setup: the old Wuber")
+				eq(c.W.VERSION:match("^[%d.]+"), from[1], tag .. ": setup: the old Wappi")
 				local before = reads(c)
 				ok(before.trips >= 3 and (name ~= DRIVER or before.customers >= 5 and before.blocked >= 1), tag .. ": setup: something to lose: " .. before.trips .. ", " .. before.customers .. ", " .. before.blocked)
 				c:fire("PLAYER_LOGOUT")
-				local file = Old.throughDisk(c.env.WuberDB)
+				local file = Old.throughDisk(c.env.WappiDB)
 				c = update(w, c, how)
 				w:advance(20)
 				same(before, reads(c), tag)

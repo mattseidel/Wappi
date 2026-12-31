@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local RIDER = "Wuber Rocks"
+local RIDER = "Wappi Rocks"
 
 local function boxUp()
 	local w = T.newWorld()

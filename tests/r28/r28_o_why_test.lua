@@ -1,11 +1,11 @@
--- Round 28, group O (REC-01 part 2): /wuber why for four surfaces. Each Why function returns nil while
+-- Round 28, group O (REC-01 part 2): /wappi why for four surfaces. Each Why function returns nil while
 -- its surface shows, else one line naming the first rule that hides it; each rule is checked against
 -- the real screen (the surface is not shown AND the line names that rule).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local clean = T.clean
 
-test("r28 REC-01: /wuber why says the driver's bounties are off in Settings; a rider who is not open never hears it", function()
+test("r28 REC-01: /wappi why says the driver's bounties are off in Settings; a rider who is not open never hears it", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)

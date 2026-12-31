@@ -174,7 +174,7 @@ test("v3 engine: the first bounty's watched place reports late, after the second
 end)
 
 test("v3 engine: no screen keeps the bounty's place or the time it was told", function()
-	local files, root = T.H.tocFiles("Wuber")
+	local files, root = T.H.tocFiles("Wappi")
 	local n = 0
 	for _, file in ipairs(files) do
 		file = file:gsub("\\", "/")

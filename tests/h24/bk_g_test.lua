@@ -41,7 +41,7 @@ local function dimPoint(sh, ui, UI)
 	return wr.l + 6, wr.b + wr.h - (UI.HEAD_H + 12) * k
 end
 
--- guard: break-it, Wuber/Theme/Forms.lua:545 sh.catch:EnableMouse(true) -> false (the dim below the header strip stops taking the mouse: a click goes through to the page and no longer closes the sheet)
+-- guard: break-it, Wappi/Theme/Forms.lua:545 sh.catch:EnableMouse(true) -> false (the dim below the header strip stops taking the mouse: a click goes through to the page and no longer closes the sheet)
 test("h24 bk g1: the dim below the header strip still takes the click and closes the Report a bug sheet", function()
 	local w, r, ui, UI = openWin()
 	ok(UI.Bug.Open(), "the report opens")
@@ -59,7 +59,7 @@ test("h24 bk g1: the dim below the header strip still takes the click and closes
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/Bug.lua:449 the OnUpdate line "if f.foot ~= sheetFoot() then place(f) layout(f) end" removed (a ride starts while the report is open: the tab bar goes, the sheet stays 56 above the foot)
+-- guard: break-it, Wappi/UI/Bug.lua:449 the OnUpdate line "if f.foot ~= sheetFoot() then place(f) layout(f) end" removed (a ride starts while the report is open: the tab bar goes, the sheet stays 56 above the foot)
 test("h24 bk g3: a ride that starts while Report a bug is open takes the sheet down to the phone's foot", function()
 	local w, r, ui, UI = openWin()
 	ok(not UI.TabsHidden(), "Home: the tab bar shows")
@@ -79,7 +79,7 @@ test("h24 bk g3: a ride that starts while Report a bug is open takes the sheet d
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/Bird.lua:394 the TAXIMAP_CLOSED handler's card:Hide() removed (the card then waits for the once-a-second check, so it stays up for up to a second after the flight map is gone: the promise bird.goes_by_itself only looks after time has passed)
+-- guard: break-it, Wappi/UI/Bird.lua:394 the TAXIMAP_CLOSED handler's card:Hide() removed (the card then waits for the once-a-second check, so it stays up for up to a second after the flight map is gone: the promise bird.goes_by_itself only looks after time has passed)
 local NODES = { { name = "Undercity, Tirisfal", type = "CURRENT", cost = 0, x = 0.42, y = 0.31 },
 	{ name = "Tarren Mill, Hillsbrad", type = "REACHABLE", cost = 580, x = 0.47, y = 0.44 } }
 -- guard: break-it (the break this test catches is named in the guard comment above)
@@ -103,7 +103,7 @@ test("h24 bk g5: Skip the bird goes at once when the flight map closes, not a se
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/Bird.lua:41 MIN_BACK 60 -> 59 or Wuber/UI/Bird.lua:79 >= -> > or the comparison >= -> > (the card shows or hides one second off: it is for a flight that beats the summon wait, 30 s, by at least a minute: 90 s shows, 89 s does not)
+-- guard: break-it, Wappi/UI/Bird.lua:41 MIN_BACK 60 -> 59 or Wappi/UI/Bird.lua:79 >= -> > or the comparison >= -> > (the card shows or hides one second off: it is for a flight that beats the summon wait, 30 s, by at least a minute: 90 s shows, 89 s does not)
 test("h24 bk g6: Skip the bird shows at a 90 s flight and not at 89 s (the summon takes 30 s, at least a minute back)", function()
 	for _, c in ipairs({ { 89, false }, { 90, true } }) do
 		local w = T.newWorld()

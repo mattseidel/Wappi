@@ -2,7 +2,7 @@
 -- and end anywhere in between. After every step, with the real hit test of the fake game (tests/lib/overlays.lua):
 --   the button takes no click meant for anything but its slot; while its slot shows it is in front of it, right after a click in the window too;
 --   nothing is blocked, and in a fight it holds nothing a click could do.
--- The seeds are fixed, so a red walk is red again; the message says every step. More of them: WUBER_WALKS=100 lua5.1 tests/run.lua --files=v3_slots/button_walk_test
+-- The seeds are fixed, so a red walk is red again; the message says every step. More of them: WAPPI_WALKS=100 lua5.1 tests/run.lua --files=v3_slots/button_walk_test
 -- Two things can't be helped, in the game either: over the bare world a button left behind in a fight still takes the mouse, and a map that opens over it in a fight
 -- lies over it until the fight ends.
 local T = ...
@@ -10,7 +10,7 @@ local H, test, ok = T.H, T.test, T.ok
 local B = assert(loadfile(T.dir .. "/lib/big_button.lua"))(T)
 local C = assert(loadfile(T.dir .. "/lib/click_scenes.lua"))(T)
 local O = dofile(T.dir .. "/lib/overlays.lua")
-local WALKS, STEPS = tonumber(os.getenv("WUBER_WALKS") or "") or 6, 40
+local WALKS, STEPS = tonumber(os.getenv("WAPPI_WALKS") or "") or 6, 40
 local OVER_THE_WORLD = "the big button, left behind and clear, takes the click on nothing"
 
 local function dice(seed)

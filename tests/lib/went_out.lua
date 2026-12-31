@@ -11,7 +11,7 @@ return function(T)
 	-- how often the rider was sent this line of the ride (kind S or G, what follows the ride's id)
 	local function told(w, kind, what, rider)
 		local n = 0
-		for _, e in ipairs(X.sent(w, nil, "WUBER", kind)) do
+		for _, e in ipairs(X.sent(w, nil, "WAPPI", kind)) do
 			if P.key(e.target) == P.key(rider or P.RIDER) and e.text:find("^%u~1~%w+~" .. what) then n = n + 1 end
 		end
 		return n
@@ -21,7 +21,7 @@ return function(T)
 		eq(told(w, "G", "s~"), n, when .. ": told that the summon went out")
 	end
 
-	-- two Warlocks and a clicker, all with Wuber; caster: who summons ("-": whoever clicks). A rider with Wuber, and one without who is next
+	-- two Warlocks and a clicker, all with Wappi; caster: who summons ("-": whoever clicks). A rider with Wappi, and one without who is next
 	local function booked(w, caster)
 		local crew = P.crew(w, { P.DRIVER, P.SECOND }, { P.CLICK1 }, { extra = { caster = caster or "-" } })
 		local r = P.rider(w, P.RIDER)

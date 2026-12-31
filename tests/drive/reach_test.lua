@@ -1,7 +1,7 @@
 -- "Can riders see you?": the pure state behind the Drive tab's row and its check sheet.
 -- Loaded by tests/run.lua with its helper table T. D.ReachState(now, facts) decides from a facts table (D.ReachFacts reads it
 -- from the game); first match wins: not listed, paused, Group full, busy, rest / 24 h pause, channel, echo, realm type,
--- checking, ok. GREEN ONLY WITH PROOF: the driver's own echo on the faction channel within 10 min AND (another Wuber heard on that
+-- checking, ok. GREEN ONLY WITH PROOF: the driver's own echo on the faction channel within 10 min AND (another Wappi heard on that
 -- channel within 5 min OR a rider asked within 15 min). Unsure is "check", never green.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -21,8 +21,8 @@ local function good(o)
 	local f = {
 		open = true, listed = true, bstate = "open", seats = 3, price = 10000, maxGroup = 5, groupSize = 2,
 		manual = false, auto = nil, canInvite = true, parked = false, lastRide = false,
-		age = 600, live = "WuberRideH", speaking = "WuberRideH", joinedLive = true, joinedAny = true,
-		echoLive = true, echoAge = 100, echoOn = "WuberRideH", limit = false, combat = false, pending = false,
+		age = 600, live = "WappiRideH", speaking = "WappiRideH", joinedLive = true, joinedAny = true,
+		echoLive = true, echoAge = 100, echoOn = "WappiRideH", limit = false, combat = false, pending = false,
 		paused24 = false, pauseHours = 0, resting = false, restLeft = 0, doubt = false,
 		othersLive = 60, others = nil, rider = nil, most = nil,
 	}
@@ -34,10 +34,10 @@ local function rowOf(s, key)
 	for _, r in ipairs(s.rows) do if r.key == key then return r end end
 end
 
-test("reach: the 17 Dec case is a plain warning, never a green tick (seats 0, faction channel not joined, WuberNet only)", function()
+test("reach: the 17 Dec case is a plain warning, never a green tick (seats 0, faction channel not joined, WappiNet only)", function()
 	local w, a, W, D = driver()
 	local s = D.ReachState(1000, good({ seats = 0, bstate = "busy", maxGroup = 5, groupSize = 5, joinedLive = false,
-		speaking = "WuberNet", echoLive = false, echoOn = "WuberNet", othersLive = NONE, others = { age = 120, name = "WuberNet" } }))
+		speaking = "WappiNet", echoLive = false, echoOn = "WappiNet", othersLive = NONE, others = { age = 120, name = "WappiNet" } }))
 	eq(s.level, "bad", "red")
 	eq(s.key, "full", "Group full comes first")
 	ok(s.more >= 1, "the channel is a second problem: " .. tostring(s.more))
@@ -45,46 +45,46 @@ test("reach: the 17 Dec case is a plain warning, never a green tick (seats 0, fa
 	eq(rowOf(s, "seats").level, "bad", "the seats row is bad")
 	ok(s.line:find("Group full", 1, true), "its words: " .. tostring(s.line))
 	ok(s.todo:find("5 of 5", 1, true), "what to do: " .. tostring(s.todo))
-	ok(s.then_ and s.then_:find("/join WuberRideH", 1, true), "then: the /join: " .. tostring(s.then_))
+	ok(s.then_ and s.then_:find("/join WappiRideH", 1, true), "then: the /join: " .. tostring(s.then_))
 	T.clean(w)
 end)
 
 test("reach: the same case with seats fine says the driver is not on the riders' channel (red, /join names the faction name)", function()
 	local w, a, W, D = driver()
-	local s = D.ReachState(1000, good({ joinedLive = false, speaking = "WuberNet", echoLive = false, echoOn = "WuberNet",
-		othersLive = NONE, others = { age = 120, name = "WuberNet" }, age = 900 }))
+	local s = D.ReachState(1000, good({ joinedLive = false, speaking = "WappiNet", echoLive = false, echoOn = "WappiNet",
+		othersLive = NONE, others = { age = 120, name = "WappiNet" }, age = 900 }))
 	eq(s.level, "bad", "red")
 	eq(s.key, "notjoined", "not on the riders' channel")
 	eq(s.line, "You're not on the riders' channel", "the line")
-	eq(s.todo, "Type /join WuberRideH", "the fix")
+	eq(s.todo, "Type /join WappiRideH", "the fix")
 	eq(s.more, 0, "one problem")
 	ok(s.level ~= "ok", "never a tick")
 	T.clean(w)
 end)
 
-test("reach: echo alone is only 'check' (no other Wuber heard, no rider asked)", function()
+test("reach: echo alone is only 'check' (no other Wappi heard, no rider asked)", function()
 	local w, a, W, D = driver()
 	local s = D.ReachState(1000, good({ othersLive = NONE, rider = NONE, age = 7 * 60 }))
 	eq(s.level, "check", "not green")
 	eq(s.key, "noproof", "no proof yet")
-	ok(s.line:find("Can't tell yet: no other Wuber heard for 7 min", 1, true), "the words: " .. tostring(s.line))
+	ok(s.line:find("Can't tell yet: no other Wappi heard for 7 min", 1, true), "the words: " .. tostring(s.line))
 	ok(s.todo:find("Quiet times are normal", 1, true), "the caption: " .. tostring(s.todo))
 	T.clean(w)
 end)
 
-test("reach: WuberNet echoes and WuberNet voices never make it green", function()
+test("reach: WappiNet echoes and WappiNet voices never make it green", function()
 	local w, a, W, D = driver()
-	-- the driver speaks on WuberNet (no faction name known, or not joined): the driver's echo and the others are all on WuberNet
-	local s = D.ReachState(1000, good({ live = NONE, speaking = "WuberNet", joinedLive = false, echoLive = false, echoOn = "WuberNet",
-		othersLive = NONE, others = { age = 30, name = "WuberNet" }, rider = NONE }))
+	-- the driver speaks on WappiNet (no faction name known, or not joined): the driver's echo and the others are all on WappiNet
+	local s = D.ReachState(1000, good({ live = NONE, speaking = "WappiNet", joinedLive = false, echoLive = false, echoOn = "WappiNet",
+		othersLive = NONE, others = { age = 30, name = "WappiNet" }, rider = NONE }))
 	ok(s.level ~= "ok", "no tick without a faction channel: " .. s.level)
-	local s2 = D.ReachState(1000, good({ joinedLive = false, echoLive = false, echoOn = "WuberNet", othersLive = NONE,
-		others = { age = 30, name = "WuberNet" }, rider = 20, age = 900 }))
+	local s2 = D.ReachState(1000, good({ joinedLive = false, echoLive = false, echoOn = "WappiNet", othersLive = NONE,
+		others = { age = 30, name = "WappiNet" }, rider = 20, age = 900 }))
 	ok(s2.level ~= "ok", "a rider asking does not turn a channel the driver is not on green: " .. s2.level)
 	T.clean(w)
 end)
 
-test("reach: green with the driver's echo and another Wuber on the channel within 5 minutes", function()
+test("reach: green with the driver's echo and another Wappi on the channel within 5 minutes", function()
 	local w, a, W, D = driver()
 	local s = D.ReachState(1000, good({ othersLive = 4 * 60 + 59 }))
 	eq(s.level, "ok", "green")
@@ -113,7 +113,7 @@ test("reach: the first 90 seconds after Open are 'check', even with every proof"
 	eq(s.level, "check", "checking")
 	eq(s.key, "joining", "key")
 	eq(s.line, "Checking if riders can see you…", "line")
-	eq(s.todo, "Wuber is joining its channel. This takes about 30 s.", "caption")
+	eq(s.todo, "Wappi is joining its channel. This takes about 30 s.", "caption")
 	eq(D.ReachState(1000, good({ age = 91 })).level, "ok", "after 90 s the proof counts")
 	T.clean(w)
 end)
@@ -123,10 +123,10 @@ test("reach: a join on its way is 'check' with the rejoin text; a fight holds it
 	local s = D.ReachState(1000, good({ joinedLive = false, echoLive = false, pending = true }))
 	eq(s.level, "check", "check")
 	eq(s.line, "You're not on the riders' channel yet", "line")
-	eq(s.todo, "Wuber is rejoining WuberRideH: wait 30 s.", "rejoin text")
+	eq(s.todo, "Wappi is rejoining WappiRideH: wait 30 s.", "rejoin text")
 	local c = D.ReachState(1000, good({ joinedLive = false, echoLive = false, pending = true, combat = true }))
 	eq(c.level, "check", "check in a fight")
-	eq(c.todo, "Wuber joins WuberRideH when this fight ends.", "fight text")
+	eq(c.todo, "Wappi joins WappiRideH when this fight ends.", "fight text")
 	T.clean(w)
 end)
 
@@ -135,7 +135,7 @@ test("reach: the chat channel list full is red with the too-many-channels text",
 	local s = D.ReachState(1000, good({ joinedLive = false, echoLive = false, limit = true }))
 	eq(s.level, "bad", "red")
 	eq(s.line, "You're not on the riders' channel", "line")
-	eq(s.todo, "Your chat has too many channels. Leave one, and Wuber joins WuberRideH by itself.", "text")
+	eq(s.todo, "Your chat has too many channels. Leave one, and Wappi joins WappiRideH by itself.", "text")
 	T.clean(w)
 end)
 
@@ -143,11 +143,11 @@ test("reach: resting after an outage and the 24 h pause are amber", function()
 	local w, a, W, D = driver()
 	local r = D.ReachState(1000, good({ resting = true, restLeft = 40, echoLive = false }))
 	eq(r.level, "warn", "rest is amber")
-	eq(r.line, "Wuber's channel isn't answering", "line")
+	eq(r.line, "Wappi's channel isn't answering", "line")
 	eq(r.todo, "Trying again in 40 s. Riders who already know you can still book you.", "text")
 	local p = D.ReachState(1000, good({ paused24 = true, pauseHours = 9, joinedLive = false, echoLive = false }))
 	eq(p.level, "warn", "the pause is amber")
-	eq(p.line, "Wuber's channel is resting here for 9 h", "line")
+	eq(p.line, "Wappi's channel is resting here for 9 h", "line")
 	eq(p.todo, "Riders who already know you can still book you by whisper.", "text")
 	T.clean(w)
 end)
@@ -157,7 +157,7 @@ test("reach: messages that do not come back (a doubt running) are red with the n
 	local s = D.ReachState(1000, good({ echoLive = false, echoAge = NONE, doubt = true }))
 	eq(s.level, "bad", "red")
 	eq(s.line, "Your messages aren't getting through", "line")
-	eq(s.todo, "Wuber is trying the next channel name: wait about 1 min.", "text")
+	eq(s.todo, "Wappi is trying the next channel name: wait about 1 min.", "text")
 	local q = D.ReachState(1000, good({ echoLive = false, echoAge = NONE, doubt = false }))
 	eq(q.level, "check", "no echo and no doubt yet: unsure is check")
 	T.clean(w)
@@ -166,14 +166,14 @@ end)
 -- 2.9.16: another name that more voices name is a fact for the reports, not a line on the driver's page
 test("reach: most riders on another name: the page keeps to what it knows of the driver's own channel", function()
 	local w, a, W, D = driver()
-	local most = { name = "WuberLiftH", place = 2 }
+	local most = { name = "WappiLiftH", place = 2 }
 	local s = D.ReachState(1000, good({ most = most }))
 	eq(s.level, "ok", "green, with its proof")
 	eq(s.line, "Riders can see you", "line")
 	eq(s.more, 0, "no second problem")
 	local n = D.ReachState(1000, good({ most = most, othersLive = NONE, age = 7 * 60 }))
 	eq(n.level, "check", "no proof: never green")
-	eq(n.line, "Can't tell yet: no other Wuber heard for 7 min", "line")
+	eq(n.line, "Can't tell yet: no other Wappi heard for 7 min", "line")
 	eq(n.todo, "Your channel works. Quiet times are normal: riders who come online will see you.", "text")
 	eq(n.more, 0, "no second problem")
 	T.clean(w)
@@ -181,7 +181,7 @@ end)
 
 test("reach: on the other name than most riders: no countdown, with a time and without one", function()
 	local w, a, W, D = driver()
-	local on2 = { live = "WuberLiftH", speaking = "WuberLiftH", echoOn = "WuberLiftH", most = { name = "WuberRideH", place = 1 } }
+	local on2 = { live = "WappiLiftH", speaking = "WappiLiftH", echoOn = "WappiLiftH", most = { name = "WappiRideH", place = 1 } }
 	for _, look in ipairs({ 42.7, NONE }) do
 		on2.lookIn = look
 		on2.othersLive = 60
@@ -210,7 +210,7 @@ test("reach: every mix of facts: another name changes nothing on the page, and a
 		{ {}, { resting = true, restLeft = 40 }, { paused24 = true, pauseHours = 9 } },
 		{ {}, { limit = true }, { combat = true }, { pending = true } },
 		{ {}, { age = 20 } },
-		{ {}, { othersLive = NONE }, { othersLive = NONE, rider = 60 }, { othersLive = NONE, others = { age = 30, name = "WuberLiftH" } } },
+		{ {}, { othersLive = NONE }, { othersLive = NONE, rider = 60 }, { othersLive = NONE, others = { age = 30, name = "WappiLiftH" } } },
 		{ {}, { saidType = "US PvE", myType = "US PvP" } },
 	}
 	local mixes, works, green, wrong = 0, 0, 0, {}
@@ -220,12 +220,12 @@ test("reach: every mix of facts: another name changes nothing on the page, and a
 		local s = D.ReachState(1000, good(f))
 		local plain = words(s)
 		for _, lookIn in ipairs({ 289, NONE }) do
-			f.most, f.lookIn = { name = "WuberSeatH", place = 3 }, lookIn
+			f.most, f.lookIn = { name = "WappiSeatH", place = 3 }, lookIn
 			local m = D.ReachState(1000, good(f))
 			if words(m) ~= plain then bad("another name changes the page", m) end
 		end
 		f.most, f.lookIn = nil, nil
-		if plain:find("Most riders listen", 1, true) or plain:find("Wuber is checking", 1, true) or plain:find("Riders there", 1, true) then bad("the old words", s) end
+		if plain:find("Most riders listen", 1, true) or plain:find("Wappi is checking", 1, true) or plain:find("Riders there", 1, true) then bad("the old words", s) end
 		if plain:find("Trying again in", 1, true) and not f.resting then bad("a countdown without a rest", s) end
 		local g = good(f)
 		if g.live and g.joinedLive and g.echoLive and not g.resting and not g.paused24 then
@@ -267,7 +267,7 @@ test("reach: the order, first match wins (not listed, paused, Group full, busy, 
 	eq(key({ bstate = "busy", parked = true, resting = true }), "busy", "busy before rest")
 	eq(key({ resting = true, joinedLive = false }), "rest", "rest before the channel")
 	eq(key({ joinedLive = false, echoLive = false, doubt = true }), "notjoined", "channel before echo")
-	eq(key({ echoLive = false, doubt = true, most = { name = "WuberLiftH", place = 2 } }), "echo", "messages that do not come back")
+	eq(key({ echoLive = false, doubt = true, most = { name = "WappiLiftH", place = 2 } }), "echo", "messages that do not come back")
 	local nl = D.ReachState(1000, good({ listed = false, bstate = NONE, seats = NONE, crew = true }))
 	eq(nl.level, "bad", "red")
 	eq(nl.line, "Riders can't see you", "line")
@@ -302,7 +302,7 @@ test("reach: the 'N more' chip and the second problem's text", function()
 	local s = D.ReachState(1000, good({ bstate = "paused", auto = "away", joinedLive = false, echoLive = false }))
 	eq(s.key, "paused", "first")
 	eq(s.more, 1, "one more")
-	eq(s.then_, "Type /join WuberRideH", "and then")
+	eq(s.then_, "Type /join WappiRideH", "and then")
 	eq(D.ReachState(1000, good()).more, 0, "none when all is fine")
 	T.clean(w)
 end)
@@ -317,16 +317,16 @@ test("reach: the six rows of the sheet, in order, with their values", function()
 	eq(s.rows[2].label, "Seats riders see", "label 2")
 	eq(s.rows[3].label, "Riders' channel", "label 3")
 	eq(s.rows[4].label, "Your messages come back", "label 4")
-	eq(s.rows[5].label, "Other Wuber heard", "label 5")
+	eq(s.rows[5].label, "Other Wappi heard", "label 5")
 	eq(s.rows[6].label, "A rider asked you", "label 6")
 	eq(s.rows[1].value, "Open", "value 1")
 	eq(s.rows[2].value, "3", "value 2")
-	eq(s.rows[3].value, "WuberRideH", "value 3")
-	eq(s.rows[4].value, "on WuberRideH", "value 4")
-	eq(s.rows[5].value, "1 min ago, on WuberRideH", "value 5")
+	eq(s.rows[3].value, "WappiRideH", "value 3")
+	eq(s.rows[4].value, "on WappiRideH", "value 4")
+	eq(s.rows[5].value, "1 min ago, on WappiRideH", "value 5")
 	eq(s.rows[6].value, "4 min ago", "value 6")
-	local q = D.ReachState(1000, good({ othersLive = NONE, rider = NONE, others = { age = 120, name = "WuberNet" } }))
-	eq(q.rows[5].value, "2 min ago, on WuberNet", "others on WuberNet are shown, and are 'check'")
+	local q = D.ReachState(1000, good({ othersLive = NONE, rider = NONE, others = { age = 120, name = "WappiNet" } }))
+	eq(q.rows[5].value, "2 min ago, on WappiNet", "others on WappiNet are shown, and are 'check'")
 	eq(q.rows[5].level, "check", "never ok")
 	eq(q.rows[6].value, "not yet this shift", "no rider yet")
 	local f = D.ReachState(1000, good({ seats = 0, bstate = "busy" }))
@@ -345,13 +345,13 @@ end)
 ---------------------------------------------------------------------------
 
 test("reach facts: the /join text names the live faction name, Horde and Alliance", function()
-	for _, case in ipairs({ { "H", "WuberRideH" }, { "A", "WuberRideA" } }) do
+	for _, case in ipairs({ { "H", "WappiRideH" }, { "A", "WappiRideA" } }) do
 		local w, a, W, D = driver()
 		local DR = W.Drive
 		DR.IsOpen = function() return true end
 		DR.NetBeacon = function() return { state = "open", seats = 3, price = 10000 } end
 		W.Faction = function() return case[1] end
-		a.env.GetChannelName = function() return 0 end -- no Wuber channel joined
+		a.env.GetChannelName = function() return 0 end -- no Wappi channel joined
 		D.ReachReset(1000 - 900) -- opened 15 minutes ago
 		local f = D.ReachFacts(1000)
 		eq(f.live, case[2], case[1] .. ": the live name")
@@ -363,19 +363,19 @@ test("reach facts: the /join text names the live faction name, Horde and Allianc
 	end
 end)
 
-test("reach facts: what came back on WuberNet before the update is no answer of today's (3.0.0: nobody speaks there)", function()
+test("reach facts: what came back on WappiNet before the update is no answer of today's (3.0.0: nobody speaks there)", function()
 	local w, a, W, D = driver()
 	W.Drive.IsOpen = function() return true end
 	W.Drive.NetBeacon = function() return { state = "open", seats = 3, price = 10000 } end
 	W.Faction = function() return "H" end
-	W.Mod("Net.Channels").aliveFor = function(name) return tostring(name):lower() == "wubernet" end
+	W.Mod("Net.Channels").aliveFor = function(name) return tostring(name):lower() == "wappinet" end
 	eq(D.ReachFacts(a.env.GetTime()).echoOn, nil, "not said to come back")
 	W.CHANNEL_OLD_ON = true
-	eq(D.ReachFacts(a.env.GetTime()).echoOn, "WuberNet", "while Wuber still speaks there it is")
+	eq(D.ReachFacts(a.env.GetTime()).echoOn, "WappiNet", "while Wappi still speaks there it is")
 	T.clean(w)
 end)
 
-test("reach facts: the 17 Dec case read from the game (list wiped, WuberNet only, others on WuberNet, seats 0)", function()
+test("reach facts: the 17 Dec case read from the game (list wiped, WappiNet only, others on WappiNet, seats 0)", function()
 	local w, a, W, D = driver()
 	local DR = W.Drive
 	local now = 5000
@@ -384,20 +384,20 @@ test("reach facts: the 17 Dec case read from the game (list wiped, WuberNet only
 	DR.MaxGroup = function() return 5 end
 	DR.GroupSize = function() return 5 end
 	W.Faction = function() return "H" end
-	W.CHANNEL = "WuberNet"
-	a.env.GetChannelName = function(n) if tostring(n):lower() == "wubernet" then return 3 end return 0 end
-	W.drivers = { ["other one"] = { key = "other one", state = "open", chanAt = a.env.GetTime() - 120, chanName = "wubernet" } }
+	W.CHANNEL = "WappiNet"
+	a.env.GetChannelName = function(n) if tostring(n):lower() == "wappinet" then return 3 end return 0 end
+	W.drivers = { ["other one"] = { key = "other one", state = "open", chanAt = a.env.GetTime() - 120, chanName = "wappinet" } }
 	D.ReachReset(a.env.GetTime() - 900)
 	local f = D.ReachFacts(a.env.GetTime())
 	eq(f.joinedLive, false, "the faction name is not joined")
-	eq(f.joinedAny, true, "WuberNet is")
-	eq(f.speaking, "WuberNet", "the driver talks on WuberNet")
-	ok(f.others and f.others.name == "wubernet" or (f.others and f.others.name == "WuberNet"), "others heard on WuberNet")
+	eq(f.joinedAny, true, "WappiNet is")
+	eq(f.speaking, "WappiNet", "the driver talks on WappiNet")
+	ok(f.others and f.others.name == "wappinet" or (f.others and f.others.name == "WappiNet"), "others heard on WappiNet")
 	eq(f.othersLive, nil, "nobody heard on the faction channel")
 	-- a told row (another driver's word about her) is no voice, whatever channel it names
-	W.drivers["told one"] = { key = "told one", state = "open", told = true, chanAt = a.env.GetTime() - 5, chanName = "wubernet" }
+	W.drivers["told one"] = { key = "told one", state = "open", told = true, chanAt = a.env.GetTime() - 5, chanName = "wappinet" }
 	local g = D.ReachFacts(a.env.GetTime())
-	eq(g.others and g.others.age, f.others.age, "a told row is never 'Other Wuber heard'")
+	eq(g.others and g.others.age, f.others.age, "a told row is never 'Other Wappi heard'")
 	W.drivers["told one"] = nil
 	local s = D.ReachState(a.env.GetTime(), f)
 	eq(s.level, "bad", "red")

@@ -11,7 +11,7 @@ local HEIGHTS = { 600, 606, 640, 677, 731, 800, 820, 1040 } -- (Normal is 600, T
 
 local function open(tall, wide)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, reduceMotion = true } }, screenW = 1920, screenH = 1080, physW = wide or tall * 16 / 9, physH = tall })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true, reduceMotion = true } }, screenW = 1920, screenH = 1080, physW = wide or tall * 16 / 9, physH = tall })
 	c.W.UI.Toggle(true)
 	w:advance(4)
 	return w, c, c.W.UI.state

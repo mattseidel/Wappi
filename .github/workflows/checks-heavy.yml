@@ -3,11 +3,11 @@
 # runs input part=home here (13 jobs) and part=overflow there (20 jobs), about 40:60 like the two pools, at the same time.
 # Every job is in exactly one of the two shares (tools/test_ci_overflow.py). part=all (the default) runs all 33.
 # ONE file, called two ways, so the two sides can never differ:
-#   at home:   .github/workflows/ci.yml, job "heavy" (uses: ./.github/workflows/checks-heavy.yml), on WuberAddon/wuber's own runners
-#   overflow:  tools/ci-overflow/split.yml, copied into the overflow repository in the wuber-garage org, which calls THIS file
-#              (WuberAddon/wuber/.github/workflows/checks-heavy.yml@main) on that org's runners when ours are all busy.
+#   at home:   .github/workflows/ci.yml, job "heavy" (uses: ./.github/workflows/checks-heavy.yml), on mattseidel/Wappi's own runners
+#   overflow:  tools/ci-overflow/split.yml, copied into the overflow repository in the wappi-garage org, which calls THIS file
+#              (mattseidel/Wappi/.github/workflows/checks-heavy.yml@main) on that org's runners when ours are all busy.
 # Every step reads the tested commit and the pull request facts from the inputs, never from github.*, because in the
-# overflow repository github.* describes the overflow run, not Wuber's pull request.
+# overflow repository github.* describes the overflow run, not Wappi's pull request.
 # The overflow side's result only counts when tools/ci-overflow/wait.py has checked that the run used this file's exact
 # bytes (referenced_workflows) and the split.yml of this tree; tools/test_ci_overflow.py checks the wiring.
 name: checks-heavy
@@ -15,7 +15,7 @@ on:
   workflow_call:
     inputs:
       repository:
-        description: the repository to test (always WuberAddon/wuber)
+        description: the repository to test (always mattseidel/Wappi)
         type: string
         required: true
       sha:
@@ -23,7 +23,7 @@ on:
         type: string
         required: true
       event:
-        description: the event of Wuber's own run (pull_request, push, schedule, workflow_dispatch)
+        description: the event of Wappi's own run (pull_request, push, schedule, workflow_dispatch)
         type: string
         required: true
       base_ref:
@@ -45,7 +45,7 @@ on:
 permissions:
   contents: read
 env:
-  WUBER_LUA: lua5.1
+  WAPPI_LUA: lua5.1
 jobs:
   suite:
     runs-on: ubuntu-latest
@@ -69,12 +69,12 @@ jobs:
       - name: Install Lua 5.1
         run: sudo apt-get install -y --no-install-recommends lua5.1 || { sudo apt-get update && sudo apt-get install -y --no-install-recommends lua5.1; }
       - name: The released versions some tests play against (their files alone, no history)
-        run: git fetch -q --no-tags --depth=1 https://github.com/WuberAddon/wuber 'refs/tags/v2.*:refs/tags/v2.*' 'refs/tags/v3.*:refs/tags/v3.*' && git tag | wc -l
+        run: git fetch -q --no-tags --depth=1 https://github.com/mattseidel/Wappi 'refs/tags/v2.*:refs/tags/v2.*' 'refs/tags/v3.*:refs/tags/v3.*' && git tag | wc -l
       - name: Tests, shards ${{ matrix.group }}, +18, +36, +54 of 72, all four at once
         env:
-          WUBER_LOGIN_MEM_WARN: ${{ (inputs.event == 'pull_request' && !startsWith(inputs.head_ref, 'release/')) && '1' || '' }}
-          WUBER_FLOOR_SEEDS: ${{ (inputs.event == 'pull_request' && !startsWith(inputs.head_ref, 'release/')) && '2' || '' }}
-          WUBER_PR_DIET: ${{ (inputs.event == 'pull_request' && !startsWith(inputs.head_ref, 'release/')) && '1' || '' }}
+          WAPPI_LOGIN_MEM_WARN: ${{ (inputs.event == 'pull_request' && !startsWith(inputs.head_ref, 'release/')) && '1' || '' }}
+          WAPPI_FLOOR_SEEDS: ${{ (inputs.event == 'pull_request' && !startsWith(inputs.head_ref, 'release/')) && '2' || '' }}
+          WAPPI_PR_DIET: ${{ (inputs.event == 'pull_request' && !startsWith(inputs.head_ref, 'release/')) && '1' || '' }}
         run: |
           mkdir -p tests/out
           g=${{ matrix.group }}; pids=(); ks=()
@@ -233,7 +233,7 @@ jobs:
       - name: Layout check, languages batch ${{ matrix.batch.name }} (${{ matrix.batch.locales }})
         if: steps.scope.outputs.run == 'yes'
         env:
-          WUBER_NOW_FITS_WARN: ${{ (inputs.event == 'pull_request' && !startsWith(inputs.head_ref, 'release/')) && '1' || '' }}
+          WAPPI_NOW_FITS_WARN: ${{ (inputs.event == 'pull_request' && !startsWith(inputs.head_ref, 'release/')) && '1' || '' }}
         run: |
           set -o pipefail
           mkdir -p tests/out

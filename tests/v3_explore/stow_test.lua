@@ -25,7 +25,7 @@ local function shelf(w, W)
 	local s = W.UI.state.screens.stow
 	return s.shelf, s
 end
-local function words(fs) return fs.wuberText or fs:GetText() or "" end
+local function words(fs) return fs.wappiText or fs:GetText() or "" end
 local function done(w)
 	eq(#w.errors, 0, "no Lua errors: " .. tostring(w.errors[1]))
 	T.clean(w)
@@ -246,7 +246,7 @@ local function light(row)
 	end
 	return most
 end
-test("v3 stowaways: Wuber opens on this page: no solid light over a row or the album strip, a soft one under the mouse, none on one picked up", function()
+test("v3 stowaways: Wappi opens on this page: no solid light over a row or the album strip, a soft one under the mouse, none on one picked up", function()
 	local w, r, W = rider(M.day(), { drivers = M.PRICES, album = M.ALBUM })
 	shelf(w, W)
 	W.UI.Toggle(false)
@@ -269,7 +269,7 @@ test("v3 stowaways: Wuber opens on this page: no solid light over a row or the a
 		eq(light(row), 0, i .. " at rest")
 		row:GetScript("OnEnter")(row)
 		w:advance(0.2)
-		local off = row.wuberShown and row.wuberShown.done
+		local off = row.wappiShown and row.wappiShown.done
 		if off then eq(light(row), 0, i .. " is picked up: nothing to click") else
 			soft = soft + 1
 			ok(light(row) > 0 and light(row) < 0.1, i .. " under the mouse: " .. light(row))

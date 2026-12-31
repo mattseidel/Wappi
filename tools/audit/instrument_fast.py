@@ -2,14 +2,14 @@
 """Mutation run: instrument.py with one persistent Lua process for the parse checks (instrument.py starts
 one Lua process per check, which takes hours for the whole addon's ~32,000 sites on Windows).
 Same output and same runner patch as instrument.py.
-Usage: python tools/audit/instrument_fast.py <scratch tree> <cand.json> <cand-ok.json>   (WUBER_LUA = Lua 5.1)
-Never run on a real worktree: it rewrites the scratch tree's Wuber/ files and tests/run.lua."""
+Usage: python tools/audit/instrument_fast.py <scratch tree> <cand.json> <cand-ok.json>   (WAPPI_LUA = Lua 5.1)
+Never run on a real worktree: it rewrites the scratch tree's Wappi/ files and tests/run.lua."""
 import sys, os, json, subprocess
 
 if len(sys.argv) < 4 or sys.argv[1] in ('-h', '--help'):
     print(__doc__); sys.exit(0)
 scratch, cj, okj = sys.argv[1:4]
-LUA = os.environ.get('WUBER_LUA', 'lua5.1')
+LUA = os.environ.get('WAPPI_LUA', 'lua5.1')
 cands = json.load(open(cj))
 CHECK = r'''
 io.stdout:setvbuf("no")

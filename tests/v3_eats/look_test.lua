@@ -1,4 +1,4 @@
--- Version 3, the part "eats": an order on its way (its map, its words), and the gold of the name "Wuber Eats". Loaded by tests/run.lua.
+-- Version 3, the part "eats": an order on its way (its map, its words), and the gold of the name "Wappi Eats". Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
@@ -42,7 +42,7 @@ test("v3 eats map: the line to a courier at any edge ends under the face, inside
 	for _, at in ipairs({ { 0.5, 0.01 }, { 0.5, 0.99 }, { 0.01, 0.5 }, { 0.99, 0.5 }, { 0.01, 0.01 }, { 0.99, 0.99 } }) do
 		b.W.Eats.PinView = function() return { state = "shown", map = 1454, x = at[1], y = at[2], alpha = 1 } end
 		b.W.Eats.TrackerDraw(h, 300, 0)
-		local tr = h.wuberEatsTracker
+		local tr = h.wappiEatsTracker
 		local on, pin, rings, where = H.rect(tr.panel), H.rect(tr.pin), 0, at[1] .. ", " .. at[2]
 		local x, y = pin.l + pin.w / 2, pin.b + pin.h / 2
 		ok(line and H.visible(line.frame), where .. ": the line is drawn")
@@ -71,7 +71,7 @@ test("v3 eats map: a map panel without shades (the new Ride home's) is drawn lik
 	end
 	local h = holder(b)
 	local y = b.W.Eats.TrackerDraw(h, 300, 0)
-	ok(y > 96 and H.visible(h.wuberEatsTracker.panel) and H.visible(h.wuberEatsTracker.pin), "the map and the face on it")
+	ok(y > 96 and H.visible(h.wappiEatsTracker.panel) and H.visible(h.wappiEatsTracker.pin), "the map and the face on it")
 	done(w)
 end)
 
@@ -88,7 +88,7 @@ test("v3 eats order: accepted: the Mage's name once, the title under it, and eve
 	local rank = b.W.Eats.Couriers()[1].rank
 	ok(H.visible(sh.title) and E.text(sh.title):find(b.W.Eats.TitleName(rank), 1, true), "the title: " .. E.text(sh.title))
 	local function room(a, c) local p, q = H.rect(a), H.rect(c) return p.b - (q.b + q.h) end
-	local tr = sh.track.wuberEatsTracker
+	local tr = sh.track.wappiEatsTracker
 	local under = room(sh.face, tr.panel) -- (3.0.0: the courier beside the headline; the wares are in the picture of the trade)
 	ok(room(sh.status, sh.title) < 6, "the title close under the name")
 	for name, gap in pairs({ head = room(card.brand, sh.face), map = under, pay = room(sh.track, sh.strip.typeLine), wares = room(sh.strip.typeLine, sh.strip.deal) }) do
@@ -111,7 +111,7 @@ test("v3 eats name: no gold \"Eats\" of its own is drawn on the Eats tab or on R
 	local function none(c, frame, what)
 		local list = Drawn.wordsOn(c, frame)
 		ok(#list > 0, "control: " .. what .. " has words")
-		for _, t in ipairs(list) do ok(not t[1]:find("Wuber |cff%x+Eats"), what .. ": " .. t[1]) end
+		for _, t in ipairs(list) do ok(not t[1]:find("Wappi |cff%x+Eats"), what .. ": " .. t[1]) end
 	end
 	b.W.UI.Show("home")
 	w:advance(3)

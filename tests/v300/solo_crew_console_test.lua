@@ -39,7 +39,7 @@ test("a crew's Warlock alone and closed has the button that brings the crew on t
 	local w, b, DR = window(B)
 	local p = pill(b)
 	eq(p.label:GetText(), "Invite my crew", "in place of Open")
-	eq(p.wuberTip.text(), LINE, "its tip says why")
+	eq(p.wappiTip.text(), LINE, "its tip says why")
 	for _, n in ipairs({ A, C }) do w:player(n).acceptsInvites = false end
 	b:clickOn(p) w:advance(0.5)
 	eq(#w.invites, 2, "a click invites the crew")

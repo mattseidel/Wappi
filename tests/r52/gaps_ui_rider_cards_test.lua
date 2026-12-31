@@ -277,13 +277,13 @@ test("ui.rider.cards: Founder word and rank medal, the PvP shield and the avatar
 	w:advance(1)
 	local a = UI.state.cards["ana"]
 	ok(a.tag:IsShown() and a.tag:GetText() == "Founder", "the Founder word shows") -- Cards.lua:206
-	ok(a.tip():find("Rookie: 3 verified summons. A summon is verified when a rider who asked through Wuber arrives by it.", 1, true), "rank tip, plural: " .. a.tip())
+	ok(a.tip():find("Rookie: 3 verified summons. A summon is verified when a rider who asked through Wappi arrives by it.", 1, true), "rank tip, plural: " .. a.tip())
 	ok(a.medal:IsShown(), "rank medal shown")
 	list[1].creator, list[1].rank = false, 1
 	UI.Refresh(true)
 	w:advance(1)
 	ok(not a.tag:IsShown(), "Founder word hidden once not a founder")
-	ok(a.tip():find("Rookie: 1 verified summon. A summon is verified when a rider who asked through Wuber arrives by it.", 1, true), "singular")
+	ok(a.tip():find("Rookie: 1 verified summon. A summon is verified when a rider who asked through Wappi arrives by it.", 1, true), "singular")
 	list[1].rank = 0
 	UI.Refresh(true)
 	w:advance(1)

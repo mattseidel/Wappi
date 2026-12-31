@@ -157,7 +157,7 @@ local function toastOf(S)
 	ok(toast and H.visible(toast), "the Mage gets the toast")
 	return toast
 end
-test("v3 slots eats looks: the Mage's toast opens the page of Wuber Eats, and Accept is one press away", function()
+test("v3 slots eats looks: the Mage's toast opens the page of Wappi Eats, and Accept is one press away", function()
 	local S = X.scene()
 	S.m:clickOn(toastOf(S))
 	S.w:advance(1)

@@ -18,7 +18,7 @@ test("r32 l2: the Share pill is sized for 'Share after combat' where it is built
 	local wide = pill:GetWidth()
 	ok(wide - 30 >= W.Theme.MeasureText("Share after combat", "sub", "medium"), "room for the words: " .. tostring(wide))
 	W.UI.Share.Register(pill, function() return "a line" end, { label = "Share" })
-	w:group({ "Wuber TestCharacter", "Sly Fox" })
+	w:group({ "Wappi TestCharacter", "Sly Fox" })
 	w:advance(1.5)
 	W.UI.RefreshNow()
 	eq(pill:GetWidth(), wide, "its width with Share")

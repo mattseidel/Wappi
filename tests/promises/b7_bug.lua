@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Bug (Wuber/UI/Bug.lua).
+-- Bug hunt wave 4 promises for UI.Bug (Wappi/UI/Bug.lua).
 -- Prefix: b7bug.
 return function(Hunt)
 	local function ui(ctx)
@@ -16,28 +16,28 @@ return function(Hunt)
 		if inCombat(ctx) then ctx:na("in combat") end
 		local UI = ctx.W.UI
 		if not (UI.Bug and UI.Bug.Open and UI.Bug.Shown) then ctx:cannot("no UI.Bug") end
-		ctx.me:slash("/wuber bug")
-		ctx:note("/wuber bug")
+		ctx.me:slash("/wappi bug")
+		ctx:note("/wappi bug")
 		ctx:advance(1.5)
-		if not UI.Bug.Shown() then ctx:fail("You type /wuber bug and the bug report sheet does not open.", onScreen(ctx)) end
+		if not UI.Bug.Shown() then ctx:fail("You type /wappi bug and the bug report sheet does not open.", onScreen(ctx)) end
 		return UI.Bug.frame
 	end
 
 	Hunt.promise{
 		id = "b7bug.open_from_closed",
 		area = "Bug",
-		text = "Typing /wuber bug when Wuber is closed opens the Wuber window and shows the Bug report sheet.",
-		source = "Wuber/UI/Bug.lua:699-714",
+		text = "Typing /wappi bug when Wappi is closed opens the Wappi window and shows the Bug report sheet.",
+		source = "Wappi/UI/Bug.lua:699-714",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
 			local f = openBug(ctx)
 			if not shown(ctx) then
-				ctx:fail("Typing /wuber bug from closed opens the sheet without showing the Wuber window.", onScreen(ctx))
+				ctx:fail("Typing /wappi bug from closed opens the sheet without showing the Wappi window.", onScreen(ctx))
 			end
 			if not (f and f.holder and f.holder:IsShown()) then
-				ctx:fail("The bug report holder WuberBug is not shown after /wuber bug.", onScreen(ctx))
+				ctx:fail("The bug report holder WappiBug is not shown after /wappi bug.", onScreen(ctx))
 			end
 		end,
 	}
@@ -46,7 +46,7 @@ return function(Hunt)
 		id = "b7bug.escape_closes_sheet",
 		area = "Bug",
 		text = "Pressing Escape while the Bug report sheet is open closes the sheet.",
-		source = "Wuber/UI/Bug.lua:667,716-722",
+		source = "Wappi/UI/Bug.lua:667,716-722",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -65,7 +65,7 @@ return function(Hunt)
 		id = "b7bug.close_button_closes",
 		area = "Bug",
 		text = "Clicking the close button on the Bug report sheet closes the sheet.",
-		source = "Wuber/UI/Bug.lua:646,666,716-722",
+		source = "Wappi/UI/Bug.lua:646,666,716-722",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -85,7 +85,7 @@ return function(Hunt)
 		id = "b7bug.tab_click_closes",
 		area = "Bug",
 		text = "Clicking another tab while the Bug report sheet is open closes the sheet.",
-		source = "Wuber/UI/Bug.lua:652-658",
+		source = "Wappi/UI/Bug.lua:652-658",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -113,7 +113,7 @@ return function(Hunt)
 		id = "b7bug.copy_ticks",
 		area = "Bug",
 		text = "Pressing Ctrl+C on the selected report shows a tick at step 1, and the text stays as it is.",
-		source = "Wuber/UI/Bug.lua: reportSheet (key)",
+		source = "Wappi/UI/Bug.lua: reportSheet (key)",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -138,7 +138,7 @@ return function(Hunt)
 		id = "b7bug.report_readonly_reverts",
 		area = "Bug",
 		text = "Typing into the read-only Your report box restores the generated bug report instead of keeping typed edits.",
-		source = "Wuber/UI/Bug.lua:684-685",
+		source = "Wappi/UI/Bug.lua:684-685",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -161,7 +161,7 @@ return function(Hunt)
 		id = "b7bug.click_in_box_keeps_selection",
 		area = "Bug",
 		text = "A click in the report's box selects all of it again and keeps the sheet open with the text intact.",
-		source = "Wuber/UI/Bug.lua: reportSheet (whole)",
+		source = "Wappi/UI/Bug.lua: reportSheet (whole)",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -185,7 +185,7 @@ return function(Hunt)
 		id = "b7bug.report_starts_with_version",
 		area = "Bug",
 		text = "The generated bug report begins with its name and the addon version.",
-		source = "Wuber/UI/Bug.lua:519-523",
+		source = "Wappi/UI/Bug.lua:519-523",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -194,8 +194,8 @@ return function(Hunt)
 			local text = f and f.copy and f.copy.edit and f.copy.edit:GetText() or ""
 			local ver = tostring(ctx.W.VERSION or "")
 			if ver == "" then ctx:cannot("no W.VERSION") end
-			if text:sub(1, #ver + 24) ~= "Wuber bug report\nWuber " .. ver .. "\n" then
-				ctx:fail("The generated bug report does not show Wuber " .. ver .. ".", text:sub(1, 200))
+			if text:sub(1, #ver + 24) ~= "Wappi bug report\nWappi " .. ver .. "\n" then
+				ctx:fail("The generated bug report does not show Wappi " .. ver .. ".", text:sub(1, 200))
 			end
 		end,
 	}
@@ -204,7 +204,7 @@ return function(Hunt)
 		id = "b7bug.report_anonymises_own_name",
 		area = "Bug",
 		text = "Your own character name in an error is me in the generated report.",
-		source = "Wuber/UI/Bug.lua:133,158-160",
+		source = "Wappi/UI/Bug.lua:133,158-160",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -227,7 +227,7 @@ return function(Hunt)
 		id = "b7bug.reopen_makes_it_again",
 		area = "Bug",
 		text = "Closing and reopening the Bug report sheet makes the report again and takes the tick away.",
-		source = "Wuber/UI/Bug.lua: open",
+		source = "Wappi/UI/Bug.lua: open",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,

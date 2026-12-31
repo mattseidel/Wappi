@@ -1,4 +1,4 @@
--- The words a driver typed in this window stay (Wuber/Drive/Chat.lua: DR.TakeTemplate). When windows of a crew meet again, after a
+-- The words a driver typed in this window stay (Wappi/Drive/Chat.lua: DR.TakeTemplate). When windows of a crew meet again, after a
 -- /reload or a login, each says its message texts; until 2.9.29 the captain's replaced the player's own for good.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -10,7 +10,7 @@ local function start(o)
 	o = o or {}
 	local w = H.NewWorld({})
 	local function add(name, mate, captain, texts)
-		return w:addClient(name, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber = { drive = { templates = texts or {} },
+		return w:addClient(name, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wappi = { drive = { templates = texts or {} },
 			chars = { [key(name)] = { crew = { { name = mate, role = "lock", app = true } }, captain = captain, wizard = true,
 				bookOwn = o.own and { [key(mate)] = true } or nil } } } } })
 	end
@@ -37,7 +37,7 @@ test("own words: what I typed in a crew window is still there after a reload, an
 	T.clean(w)
 end)
 
-test("own words: Wuber's own words put back in a crew window stay too", function()
+test("own words: Wappi's own words put back in a crew window stay too", function()
 	local w, a, b = start({ ana = { thanks = "Thank you from Ana" } })
 	ok(b.W.Drive.SetTemplate("thanks", nil))
 	w:reload(b)
@@ -54,7 +54,7 @@ test("own words: texts saved by an older version are not replaced, the same word
 	eq(says(b, "greet"), "New hello from Ana", "words I had from the captain follow them")
 	ok(a.W.Drive.SetTemplate("greet", nil))
 	w:advance(5)
-	eq(says(b, "greet"), nil, "back to Wuber's words as well")
+	eq(says(b, "greet"), nil, "back to Wappi's words as well")
 	T.clean(w)
 end)
 

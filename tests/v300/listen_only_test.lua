@@ -1,4 +1,4 @@
--- 3.0.0: an account that hears Wuber's channels and whose hidden messages reach nobody (W.ListenOnly): one quiet line on the Ride page,
+-- 3.0.0: an account that hears Wappi's channels and whose hidden messages reach nobody (W.ListenOnly): one quiet line on the Ride page,
 -- once a session, and asking goes by the chat whisper. Every other account: exactly as before.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -95,7 +95,7 @@ test("v300 listen only: only the game's plain true counts; everybody else has th
 		r:clickText("^Summon me", { pattern = true })
 		w:advance(3)
 		ok(r.W.ride, "asked")
-		eq(r.W.ride.noAddon, nil, "through Wuber")
+		eq(r.W.ride.noAddon, nil, "through Wappi")
 		T.clean(w)
 	end
 end)

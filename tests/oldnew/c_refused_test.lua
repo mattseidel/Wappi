@@ -47,7 +47,7 @@ X.same("the driver drops the rider in the queue, with the invite up, in the grou
 	DR.Do("DROP", P.RIDER)
 	w:advance(5)
 	P.over(w, d, r)
-end, "R 3, A 3, N:busy 3, WUBERT.DROP 3")
+end, "R 3, A 3, N:busy 3, WAPPIT.DROP 3")
 
 X.same("an invite said no to and asked again too soon, a rider who walks out, a summon box that ran out and asked again, a driver who closes", function(w)
 	local d, r = open(w)

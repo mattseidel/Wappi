@@ -5,7 +5,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local C = dofile(T.dir .. "/attacks/contracts.lua")(T, dofile(T.dir .. "/lib/attacks.lua")(T))
 local SCREENS = dofile(T.dir .. "/attacks/screens.lua")(T)
 
-local function words(fs) return fs.wuberText or fs:GetText() or "" end
+local function words(fs) return fs.wappiText or fs:GetText() or "" end
 local function middle(f)
 	local b = H.rect(f)
 	return b.l + b.w / 2, b.b + b.h / 2

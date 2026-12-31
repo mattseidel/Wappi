@@ -2,9 +2,9 @@
 -- What the player is told (Drive/Cast.lua header, release/CHANGELOG-2.4.0.md "Summons, seen from the driver's side"):
 -- "The big button does not cast on a rider it has seen get a summon. It says '<Name> has a summon waiting' and
 -- summons the next rider instead, so no Soul Shard goes on a second summon." A row says "has the summon window",
--- "summon accepted" or "declined: summon again?". "A summon that went out with two helpers Wuber could not hear is not
+-- "summon accepted" or "declined: summon again?". "A summon that went out with two helpers Wappi could not hear is not
 -- cast a second time: the Soul Shard that went during the ritual is the proof." "If the game does not have the
--- summoner's name the moment the summon box opens, Wuber asks again for a few seconds."
+-- summoner's name the moment the summon box opens, Wappi asks again for a few seconds."
 -- Logic only: what is sent, saved or decided; no promise about layout.
 return function(Hunt)
 	local function key(n) return (tostring(n):lower():gsub("[%s%-]+", " ")) end
@@ -27,8 +27,8 @@ return function(Hunt)
 		return true
 	end
 
-	-- the Warlock driver (me, open) with two helpers without Wuber, Wes (another Warlock, far away) and Dan (a rider
-	-- without Wuber, ready to be summoned); o.wes = false leaves Wes out of the group
+	-- the Warlock driver (me, open) with two helpers without Wappi, Wes (another Warlock, far away) and Dan (a rider
+	-- without Wappi, ready to be summoned); o.wes = false leaves Wes out of the group
 	local function setup(ctx, o)
 		o = o or {}
 		local w, me = ctx.w, ctx.me
@@ -51,7 +51,7 @@ return function(Hunt)
 		w:botWhisper("Dan Moss", me, "summon pls")
 		local c
 		must(ctx, waitFor(ctx, function() c = DR.Find("Dan Moss") return c and c.state == "joined" end, 8), "Dan never joined the group (" .. tostring(c and c.state) .. ")")
-		local b = me.env.WuberDriveButton
+		local b = me.env.WappiDriveButton
 		must(ctx, b and ctx.H.visible(b), "the big button is not shown")
 		must(ctx, (DR.Plan() or {}).title == "Summon Dan", "the button does not offer Dan's summon: " .. tostring((DR.Plan() or {}).title))
 		ctx:advance(2) -- (a few looks of the game's answer before anything happens: a "waiting" there at the first look is not believed)
@@ -177,7 +177,7 @@ return function(Hunt)
 			s.w:summon(s.w:player("Wes Other"), "Dan Moss")
 			ctx:advance(3)
 			if title(s) ~= "Summon Dan" then ctx:fail("The game hides its summon answer and your button no longer offers Dan's summon.", "title: " .. title(s)) end
-			if #s.w.violations > 0 then ctx:fail("Wuber used a value the game hides while looking at Dan's summon.", tostring(s.w.violations[1])) end
+			if #s.w.violations > 0 then ctx:fail("Wappi used a value the game hides while looking at Dan's summon.", tostring(s.w.violations[1])) end
 		end,
 	}
 
@@ -193,7 +193,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "guard.shard_proves_summon",
 		area = "Summon guard",
-		text = "A summon that went out (its Soul Shard is gone) is not reported failed, even when two helpers without Wuber clicked too quickly to be heard.",
+		text = "A summon that went out (its Soul Shard is gone) is not reported failed, even when two helpers without Wappi clicked too quickly to be heard.",
 		source = "CHANGELOG 2.4.0: the Soul Shard that went during the ritual is the proof",
 		kind = "scenario", needs = { role = "warlock", ride = "none" }, when = warlockOnly, pre = game,
 		check = function(ctx)
@@ -250,7 +250,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "guard.status_declined_then_gone",
 		area = "Summon guard",
-		text = "A rider without Wuber who declines your summon reads 'declined: summon again?' on your row, the engine does not change, and the words go when the game stops saying it.",
+		text = "A rider without Wappi who declines your summon reads 'declined: summon again?' on your row, the engine does not change, and the words go when the game stops saying it.",
 		source = "CHANGELOG 2.4.0: declined: summon again?",
 		kind = "scenario", needs = { role = "warlock", ride = "none" }, when = warlockOnly, pre = game,
 		check = function(ctx)
@@ -267,7 +267,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "guard.status_accepted_until_landed",
 		area = "Summon guard",
-		text = "A rider without Wuber who accepts your summon reads 'summon accepted' until he lands, then the arrived row.",
+		text = "A rider without Wappi who accepts your summon reads 'summon accepted' until he lands, then the arrived row.",
 		source = "CHANGELOG 2.4.0: summon accepted",
 		kind = "scenario", needs = { role = "warlock", ride = "none" }, when = warlockOnly, pre = game,
 		check = function(ctx)
@@ -311,7 +311,7 @@ return function(Hunt)
 		id = "guard.summoner_named_late",
 		area = "Summon guard",
 		text = "If the game gives the summoner's name a few seconds after the summon box opens, your ride still learns who summons you ('Unknown' is never taken as a name).",
-		source = "CHANGELOG 2.4.0: Wuber asks again for a few seconds",
+		source = "CHANGELOG 2.4.0: Wappi asks again for a few seconds",
 		kind = "scenario", needs = { role = "rider", ride = "none" },
 		when = function(sit) return (sit.role == nil or sit.role == "rider") and sit.net ~= "none" and sit.net ~= "oldpeer" and sit.net ~= "layers" and sit.net ~= "late" and (sit.group == nil or sit.group == "solo") end,
 		check = function(ctx)
@@ -365,7 +365,7 @@ return function(Hunt)
 			local DR = ctx.W.Drive
 			local c = DR.Find("Dan Moss")
 			if not (c and c.state == "joined") then ctx:na("Dan is not joined after the reload: " .. tostring(c and c.state)) end
-			local b = ctx.me.env.WuberDriveButton
+			local b = ctx.me.env.WappiDriveButton
 			local casts0 = ctx.w.casts
 			if not (b and ctx.H.visible(b)) then ctx:na("the big button is not shown after the reload") end
 			ctx.me:click(b)

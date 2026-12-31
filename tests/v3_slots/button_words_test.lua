@@ -34,7 +34,7 @@ for _, loc in ipairs({ "zhTW", "zhCN", "koKR", "deDE" }) do
 			w:advance(1)
 			W.UI.SelectTab("Drive")
 			w:advance(1.5)
-			local big, plan, lines = d.env.WuberDriveButton, W.Drive.Plan, 1
+			local big, plan, lines = d.env.WappiDriveButton, W.Drive.Plan, 1
 			ok(W.Drive.Button.Docked(), "control: on the Drive tab")
 			local price = W.Money(1254567)
 			local two = "Stranglethorn Vale, Stranglethorn Vale, Orgrimmar"
@@ -85,7 +85,7 @@ for _, loc in ipairs({ "enUS", "deDE", "ruRU", "zhTW" }) do
 			w:advance(1)
 			W.UI.SelectTab("Drive")
 			w:advance(1.5)
-			local big, plan, two = d.env.WuberDriveButton, W.Drive.Plan, 0
+			local big, plan, two = d.env.WappiDriveButton, W.Drive.Plan, 0
 			local function air(what, least)
 				w:advance(0.1)
 				W.Drive.Button.Refresh()
@@ -97,7 +97,7 @@ for _, loc in ipairs({ "enUS", "deDE", "ruRU", "zhTW" }) do
 				if s:GetNumLines() == 2 then two = two + 1 end
 				ok(above >= 2.9, ("%s: %.1f above the title"):format(what, above))
 				ok(below >= (least or 5.9), ("%s: %.1f from the words to the card's edge, the line there takes 3"):format(what, below))
-				ok(t.wuberPx >= 14, what .. ": the title is no smaller than the words under it")
+				ok(t.wappiPx >= 14, what .. ": the title is no smaller than the words under it")
 			end
 			air("closed")
 			W.Driver.SetOnline(true)
@@ -140,7 +140,7 @@ test("button words: dark words of a light theme have no shadow, light words keep
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)
 	local W = d.W
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	local function shadow(theme, want)
 		W.Theme.SetTheme(theme)
 		w:advance(1.5)

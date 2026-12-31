@@ -27,12 +27,12 @@ tests/locale/fit_coverage.txt: .gitattributes and tools/merge-drivers/README.md)
      and commits the result as its own commit on top of the merge
   6. checks: no conflict markers in the driver files; lua5.1 tests/run.lua "text fit" when a fit file was merged;
      lua5.1 tests/run.lua "suite-par" when the test times were; the scrub check with BOTH lists (scrub-patterns.public.txt
-     and the private list named by WUBER_SCRUB_PRIVATE; without it nothing is pushed)
+     and the private list named by WAPPI_SCRUB_PRIVATE; without it nothing is pushed)
   7. git push origin HEAD:<head> (a fast-forward of the PR branch; never main, never force). The hosted checks then
      run on the new head as on any push.
 Exit 0: pushed, or nothing to do. Exit 2: needs a person (or a check failed); the PR branch is untouched. Exit 1: usage
 or setup error. The last line is PREMERGE OK ..., PREMERGE NEEDS A PERSON: ... or PREMERGE FAILED: ....
-Lua: WUBER_LUA, LUA or lua5.1 on the PATH. Python 3.8+, git 2.38+, gh (unless --head/--base).
+Lua: WAPPI_LUA, LUA or lua5.1 on the PATH. Python 3.8+, git 2.38+, gh (unless --head/--base).
 """
 import json
 import os
@@ -76,7 +76,7 @@ def git(cwd, *args, check=True):
 
 
 def lua():
-    return os.environ.get("WUBER_LUA") or os.environ.get("LUA") or "lua5.1"
+    return os.environ.get("WAPPI_LUA") or os.environ.get("LUA") or "lua5.1"
 
 
 def pr_info(repo, n):
@@ -130,7 +130,7 @@ def has_markers(path):
 
 
 def languages_pass(wt, jobs, outfile):
-    env = dict(os.environ, WUBER_WOW_RUNNING=os.environ.get("WUBER_WOW_RUNNING", "0"))
+    env = dict(os.environ, WAPPI_WOW_RUNNING=os.environ.get("WAPPI_WOW_RUNNING", "0"))
     r = subprocess.run([lua(), "tools/layout-check.lua", "--languages-only", "--jobs", str(jobs)], cwd=wt, env=env,
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     with open(outfile, "wb") as fh:
@@ -190,7 +190,7 @@ def regen_coverage(wt, tmp):
     if not os.path.isfile(labels):
         raise Stop(2, "layout-check --collect-labels wrote no labels file (exit %d)" % rc)
     keep = merge_driver.read(path)
-    env = dict(os.environ, WUBER_FIT_LABELS=labels)
+    env = dict(os.environ, WAPPI_FIT_LABELS=labels)
     run([lua(), "tests/run.lua", "text fit coverage"], wt, check=False, env=env)
     now = read_count(path)
     if now is None or now > merged:
@@ -202,9 +202,9 @@ def regen_coverage(wt, tmp):
 
 
 def scrub(wt):
-    private = os.environ.get("WUBER_SCRUB_PRIVATE")
+    private = os.environ.get("WAPPI_SCRUB_PRIVATE")
     if not private or not os.path.isfile(private):
-        raise Stop(2, "WUBER_SCRUB_PRIVATE does not name the private scrub list: nothing is pushed without both lists")
+        raise Stop(2, "WAPPI_SCRUB_PRIVATE does not name the private scrub list: nothing is pushed without both lists")
     py = sys.executable or "python"
     for pats in (os.path.join(wt, "scrub-patterns.public.txt"), private):
         rc, out = run([py, "scrub-check.py", ".", "--patterns", pats], wt, check=False)

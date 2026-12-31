@@ -1,4 +1,4 @@
-"""tools/make_media.py rebuilds Wuber/Media/soulshard.tga (the soul shard picture, design C) byte for byte, and the picture is
+"""tools/make_media.py rebuilds Wappi/Media/soulshard.tga (the soul shard picture, design C) byte for byte, and the picture is
 what the design says: 64 x 64, clear outside its glow, the four facets in their colours, the dark outline round them.
   python tools/test_make_media_soulshard.py   (needs Pillow and numpy)"""
 import importlib.util
@@ -21,7 +21,7 @@ except ImportError:  # no Pillow or numpy
     MM = None
     RLE = None
 
-SHIPPED = os.path.join(ROOT, "Wuber", "Media", "soulshard.tga")
+SHIPPED = os.path.join(ROOT, "Wappi", "Media", "soulshard.tga")
 
 
 def px(img, x, y):
@@ -48,7 +48,7 @@ class SoulShard(unittest.TestCase):
         with open(SHIPPED, "rb") as f:
             _, shipped_px, sw, sh, _ = RLE.decode_tga_raw(f.read())
         self.assertEqual((fw, fh), (sw, sh))
-        self.assertEqual(fresh_px, shipped_px, "Wuber/Media/soulshard.tga is not what make_media.py draws: run python tools/make_media.py soulshard")
+        self.assertEqual(fresh_px, shipped_px, "Wappi/Media/soulshard.tga is not what make_media.py draws: run python tools/make_media.py soulshard")
 
     def test_the_design(self):
         img = Image.open(SHIPPED).convert("RGBA")

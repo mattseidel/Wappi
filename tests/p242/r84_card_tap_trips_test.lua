@@ -23,28 +23,28 @@ test("#84 moments: tapping the milestone's line opens Trips with the weekly reca
 	-- the tap must reach the line, not the weekly recap card beside it
 	eq(hit, pop, "the tap lands on the line (it got " .. tostring(hit and hit:GetName()) .. "; on screen: " .. table.concat(c:visibleTexts(), " | ") .. ")")
 	w:advance(1.5)
-	ok(W.UI.IsShown(), "Wuber stays open")
+	ok(W.UI.IsShown(), "Wappi stays open")
 	eq(W.UI.state.tab, "Trips", "on the Trips tab")
 	T.clean(w)
 end)
 
--- one that came while Wuber was shut: nothing over the game, the line at the next open, and Trips stays
-test("#84 moments: a milestone with Wuber shut waits for the first open; tapping its line goes to Trips and stays there", function()
+-- one that came while Wappi was shut: nothing over the game, the line at the next open, and Trips stays
+test("#84 moments: a milestone with Wappi shut waits for the first open; tapping its line goes to Trips and stays there", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	w:advance(10)
 	local W = c.W
 	W.UI.Celebrate("firstride", { "firstride" })
 	w:advance(20)
 	ok(not (W.UI.state.pop and H.visible(W.UI.state.pop)), "nothing over the game")
-	ok(not W.UI.IsShown(), "Wuber stays shut")
+	ok(not W.UI.IsShown(), "Wappi stays shut")
 	W.UI.Toggle(true)
 	w:advance(3)
 	local pop = W.UI.state.pop
 	ok(pop and H.visible(pop), "the milestone's line shows")
 	c:clickOn(pop)
 	w:advance(1.5)
-	eq(W.UI.state.tab, "Trips", "Wuber opens on the Trips tab")
+	eq(W.UI.state.tab, "Trips", "Wappi opens on the Trips tab")
 	w:advance(8)
 	eq(W.UI.state.tab, "Trips", "and stays on Trips")
 	T.clean(w)

@@ -30,7 +30,7 @@ local function show(w, r, screen, key)
 end
 
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
-local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
+local function said(time, cost) return cost:IsShown() and time.wappiText .. " · " .. cost.wappiText or time.wappiText end
 -- (3.0.0) the whole price is written in the fare's colour (it was only its number, by a colour code)
 local function inFare(W, fs)
 	local r, g, b = W.Theme.RGB("fare")
@@ -41,13 +41,13 @@ end
 test("d1 p: the Confirm pill puts the amount in gold: same words with the codes taken out", function()
 	local w, r = riderWorld(100, 2300)
 	local s = show(w, r, "confirm", "mia runner")
-	local line = s.dial.line.wuberText
+	local line = s.dial.line.wappiText
 	ok(line:find("Net " .. GOLD .. "32s|r vs flying", 1), "net amount in gold: " .. line)
 		-- r50 AU24-18: a worked-out flight time says about
 	eq(plain(line), "Summon is about 1 min faster · Net 32s vs flying", "the words")
 	local w2, r2 = riderWorld(600, nil)
 	local s2 = show(w2, r2, "confirm", "mia runner")
-	local l2 = s2.dial.line.wuberText
+	local l2 = s2.dial.line.wappiText
 	ok(not (l2 or ""):find("worth", 1, true) and not (l2 or ""):find("your time", 1, true), "(3.0.0) nothing about what time is worth: " .. tostring(l2))
 end)
 
@@ -55,8 +55,8 @@ test("d1 p: the booking sides carry their amounts in gold", function()
 	local w, r = riderWorld(100, 2300)
 	local s = show(w, r, "confirm", "mia runner")
 	local d = s.dial
-	ok(inFare(r.W, d.sumCost), "summon side: " .. d.sumCost.wuberText)
-	ok(inFare(r.W, d.flyCost), "fly side: " .. d.flyCost.wuberText)
+	ok(inFare(r.W, d.sumCost), "summon side: " .. d.sumCost.wappiText)
+	ok(inFare(r.W, d.flyCost), "fly side: " .. d.flyCost.wappiText)
 	eq(said(d.summonText, d.sumCost), "30 sec · costing 55s", "the words")
 	ok(said(d.flyText, d.flyCost):find(" · costing 23s$"), "and the other side's: " .. said(d.flyText, d.flyCost))
 end)

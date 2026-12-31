@@ -1,4 +1,4 @@
--- tests/v3_foundation/idle_reads_test.lua: what a waiting driver's Wuber asks again and again costs little, and says the same
+-- tests/v3_foundation/idle_reads_test.lua: what a waiting driver's Wappi asks again and again costs little, and says the same
 -- (Core/Places.lua W.DestHere, Net/Channels.lua status(brief) and atLimit; the cost itself: tests/speed/longrun_mem_driver_test.lua).
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq

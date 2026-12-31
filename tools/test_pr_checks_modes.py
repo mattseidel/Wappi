@@ -8,7 +8,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SH = os.path.join(HERE, "pr-checks.sh")
-LUA = shutil.which("lua5.1") or shutil.which("lua") or os.environ.get("WUBER_LUA") or os.environ.get("LUA")
+LUA = shutil.which("lua5.1") or shutil.which("lua") or os.environ.get("WAPPI_LUA") or os.environ.get("LUA")
 
 
 def git(cwd, *a):
@@ -33,7 +33,7 @@ class Modes(unittest.TestCase):
             shutil.copy(os.path.join(HERE, n), _mk(r, n))
         put(r, "tests/run.lua", "local NOT_AUTO = {\n}\n")
         put(r, "tests/ui/old_test.lua")
-        put(r, "Wuber/Core/Base.lua")
+        put(r, "Wappi/Core/Base.lua")
         put(r, "README.md")
         git(r, "init", "-q", "-b", "main")
         git(r, "add", "-A")
@@ -60,7 +60,7 @@ class Modes(unittest.TestCase):
         git(self.tmp, "commit", "-qm", "c")
 
     def test_the_default_is_the_light_gate_no_layout_no_languages_no_whole_suite(self):
-        for rel in ("Wuber/Core/Base.lua", "tests/ui/old_test.lua", "tools/quick-check.sh", "AGENTS.md"):
+        for rel in ("Wappi/Core/Base.lua", "tests/ui/old_test.lua", "tools/quick-check.sh", "AGENTS.md"):
             self.reset()
             self.commit(rel)
             code, out = self.plan()
@@ -72,7 +72,7 @@ class Modes(unittest.TestCase):
 
     def test_layout_none_stays_light_and_asking_for_more_leaves_it(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         self.assertIn("plan mode=light", self.plan("--layout", "none")[1])
         for extra in (("--layout", "auto"), ("--layout", "full"), ("--layout", "quick"), ("--mode", "fast"), ("--mode", "full"),
                       ("--suite",), ("--wide",)):
@@ -80,26 +80,26 @@ class Modes(unittest.TestCase):
 
     def test_mode_fast_is_the_old_fast_gate_with_changed_file_tests_and_changed_screens(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         code, out = self.plan("--mode", "fast")
         self.assertEqual(code, 0, out)
         self.assertIn("plan mode=fast suite=changed-files layout=changed", out)
 
     def test_mode_full_keeps_the_light_full_gate_with_the_whole_layout_check(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         self.assertIn("plan mode=full suite=changed-files layout=full", self.plan("--mode", "full")[1])
 
     def test_mode_fast_on_changed_code_is_the_fast_gate_not_refused(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         code, out = self.plan("--mode", "fast")
         self.assertEqual(code, 0, out)
         self.assertIn("plan mode=fast suite=changed-files", out)
 
     def test_suite_flag_restores_the_whole_suite(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         for flag in ("--suite", "--full-suite"):
             code, out = self.plan(flag)
             self.assertEqual(code, 0, out)
@@ -107,7 +107,7 @@ class Modes(unittest.TestCase):
 
     def test_transcript_run_means_whole_suite(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         code, out = self.plan("--baseline", "x.txt")
         self.assertIn("suite=whole", out)
 
@@ -126,7 +126,7 @@ class Modes(unittest.TestCase):
 
     def test_a_small_change_with_a_test_file_runs_the_click_ratchet_and_docs_do_not(self):
         env = dict(os.environ, LUA=LUA, PYTHON=sys.executable.replace("\\", "/"))
-        env.pop("WUBER_PRIVATE_PATTERNS", None)
+        env.pop("WAPPI_PRIVATE_PATTERNS", None)
         for rel, want in (("tests/ui/new_test.lua", 1), ("docs/guide.md", 0)):
             self.reset()
             put(self.tmp, "tools/click-ratchet.lua", 'print("tests/ui/new_test.lua: 1 direct click") os.exit(1)\n')
@@ -141,7 +141,7 @@ class Modes(unittest.TestCase):
             self.assertEqual("ratchet=FAIL" in r.stdout, want == 1, r.stdout)
 
     def test_gate_machinery_is_never_small(self):
-        for rel in ("tools/quick-check.sh", "tools/check.lua", "AGENTS.md", "Wuber/Core/Base.lua"):
+        for rel in ("tools/quick-check.sh", "tools/check.lua", "AGENTS.md", "Wappi/Core/Base.lua"):
             self.reset()
             self.commit(rel)
             self.assertNotIn("mode=small", self.plan()[1], rel)
@@ -154,9 +154,9 @@ class Modes(unittest.TestCase):
         self.commit("docs/guide.md")
         self.assertIn("plan mode=full", self.plan("--mode", "full")[1])
 
-    def test_layout_runs_when_wuber_changed_and_is_asked_for(self):
+    def test_layout_runs_when_wappi_changed_and_is_asked_for(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         self.assertIn("layout=changed", self.plan("--layout", "auto")[1])
         self.assertIn("layout=full", self.plan("--suite")[1])
 
@@ -167,7 +167,7 @@ class Modes(unittest.TestCase):
 
     def test_wide_flag_means_whole_suite_at_16(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         code, out = self.plan("--wide")
         self.assertEqual(code, 0, out)
         self.assertIn("plan mode=full suite=whole layout=full wide=16", out)
@@ -175,12 +175,12 @@ class Modes(unittest.TestCase):
 
     def test_wide_shard_count_is_kept_between_1_and_16(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         self.assertIn("wide=16", self.plan("--wide", "--shards", "40")[1])
 
     def test_only_the_wide_flag_means_wide(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         for extra in ((), ("--shards", "8"), ("--suite",), ("--suite", "--shards", "4"), ("--suite", "--shards", "16"),
                       ("--full-suite", "--shards", "12")):
             code, out = self.plan(*extra)
@@ -196,10 +196,10 @@ class Modes(unittest.TestCase):
             f.write('#!/bin/bash\nif [ "$1" = tools/pr-scope.lua ]; then exec "%s" "$@"; fi\n'
                     'echo "$*" >> "%s"\necho "5 passed, 0 failed, 0 pending, 0 skipped"\nexit 0\n'
                     % (LUA.replace("\\", "/"), os.path.join(self.tmp, "calls.txt").replace("\\", "/")))
-        put(self.tmp, "tools/suite-par.sh", 'for i in $(seq 1 "$2"); do "$WUBER_LUA" tests/run.lua --shard "$i/$2"; done\n'
+        put(self.tmp, "tools/suite-par.sh", 'for i in $(seq 1 "$2"); do "$WAPPI_LUA" tests/run.lua --shard "$i/$2"; done\n'
             'echo "5 passed, 0 failed, 0 pending, 0 skipped"\n')
-        env = dict(os.environ, LUA=LUA, WUBER_LUA=fake.replace("\\", "/"), WUBER_WOW_RUNNING="1", WUBER_CORES="32")
-        env.pop("WUBER_SUITE_LOCK", None)
+        env = dict(os.environ, LUA=LUA, WAPPI_LUA=fake.replace("\\", "/"), WAPPI_WOW_RUNNING="1", WAPPI_CORES="32")
+        env.pop("WAPPI_SUITE_LOCK", None)
         try:
             r = subprocess.run(["bash", "tools/pr-checks.sh", ".", "--base", "main", "--suite", "--shards", "16", "--layout", "none"],
                                cwd=self.tmp, capture_output=True, text=True, env=env)
@@ -221,12 +221,12 @@ class Modes(unittest.TestCase):
 
     def test_wide_needs_the_suite_lock(self):
         self.reset()
-        self.commit("Wuber/Core/Base.lua")
+        self.commit("Wappi/Core/Base.lua")
         env = dict(os.environ, LUA=LUA)
-        env.pop("WUBER_SUITE_LOCK", None)
+        env.pop("WAPPI_SUITE_LOCK", None)
         r = subprocess.run(["bash", "tools/pr-checks.sh", ".", "--base", "main", "--wide"], cwd=self.tmp, capture_output=True, text=True, env=env)
         self.assertEqual(r.returncode, 2, r.stdout)
-        self.assertIn("REFUSED wide mode (16 shards): set WUBER_SUITE_LOCK", r.stdout)
+        self.assertIn("REFUSED wide mode (16 shards): set WAPPI_SUITE_LOCK", r.stdout)
 
 
 @unittest.skipUnless(LUA, "needs lua5.1")
@@ -249,11 +249,11 @@ class NoPlain(unittest.TestCase):
         put(self.tmp, "tools/quick-check.sh", 'echo "$* QC_JOBS=$QC_JOBS" >> tools/qc-calls.txt\n')
         put(self.tmp, "tools/suite-par.sh", 'echo "5 passed, 0 failed, 0 pending, 0 skipped"\n')
         put(self.tmp, "tests/surface-guard.lua")
-        env = dict(os.environ, LUA=LUA, WUBER_LUA=fake.replace("\\", "/"), WUBER_WOW_RUNNING="0", WUBER_SUITE_LOCK="1",
-                   WUBER_CORES="16", WUBER_SUITE_BUSY="0")
+        env = dict(os.environ, LUA=LUA, WAPPI_LUA=fake.replace("\\", "/"), WAPPI_WOW_RUNNING="0", WAPPI_SUITE_LOCK="1",
+                   WAPPI_CORES="16", WAPPI_SUITE_BUSY="0")
         env.update(over)
         env.pop("QC_SURFACE", None)
-        env.pop("WUBER_PRIVATE_PATTERNS", None)
+        env.pop("WAPPI_PRIVATE_PATTERNS", None)
         try:
             r = subprocess.run(["bash", "tools/pr-checks.sh", ".", "--base", "main", "--layout", "none"] + list(extra),
                                cwd=self.tmp, capture_output=True, text=True, env=env)
@@ -270,11 +270,11 @@ class NoPlain(unittest.TestCase):
         return ran, r.stdout
 
     def test_light_gate_runs_the_changed_file_tests_by_the_shard_rules_and_its_pass_line_is_accepted(self):
-        ran, out = self.gate("Wuber/Core/Base.lua")
+        ran, out = self.gate("Wappi/Core/Base.lua")
         self.assertIn("--no-map", ran, out)
         self.assertIn("QC_JOBS=8", ran, out)
-        self.assertIn("QC_JOBS=4", self.gate("Wuber/Core/Base.lua", WUBER_SUITE_BUSY="1")[0])
-        self.assertIn("QC_JOBS=2", self.gate("Wuber/Core/Base.lua", WUBER_WOW_RUNNING="1")[0])
+        self.assertIn("QC_JOBS=4", self.gate("Wappi/Core/Base.lua", WAPPI_SUITE_BUSY="1")[0])
+        self.assertIn("QC_JOBS=2", self.gate("Wappi/Core/Base.lua", WAPPI_WOW_RUNNING="1")[0])
         self.assertIn("pr-checks: PASS (light gate)", out)
         last = out.strip().splitlines()[-1]
         self.assertTrue(last.startswith("pr-checks: mode=light "), out)
@@ -284,20 +284,20 @@ class NoPlain(unittest.TestCase):
         self.assertTrue(g.LIGHT_LINE.search(last), last)
 
     def test_mode_fast_still_uses_the_coverage_map(self):
-        ran, out = self.gate("Wuber/Core/Base.lua", "--mode", "fast")
+        ran, out = self.gate("Wappi/Core/Base.lua", "--mode", "fast")
         self.assertIn("--since", ran, out)
         self.assertNotIn("--no-map", ran, out)
         self.assertNotIn("QC_JOBS=2", ran, out)
 
     def test_changed_code_passes_no_plain_and_says_so(self):
-        ran, out = self.gate("Wuber/Core/Base.lua")
+        ran, out = self.gate("Wappi/Core/Base.lua")
         self.assertIn("--since", ran, out)
         self.assertIn("--no-plain", ran, out)
         self.assertEqual(out.count("quick-check --no-plain: each picked test runs once"), 1, out)
 
     def test_suite_and_wide_never_pass_no_plain(self):
         for flag in ("--suite", "--full-suite", "--wide"):
-            ran, out = self.gate("Wuber/Core/Base.lua", flag)
+            ran, out = self.gate("Wappi/Core/Base.lua", flag)
             self.assertNotIn("--no-plain", ran, flag + out)
             self.assertNotIn("--no-plain", out, flag)
 
@@ -330,9 +330,9 @@ class Printed(unittest.TestCase):
         g = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(g)
         meaning = "pr-checks: the full gate here means the cheap local checks plus the changed-file tests passed"
-        self.assertTrue(g.check("pr-checks: PASS (full gate)\n" + meaning, [], "a", ["Wuber/a.lua"])[0])
+        self.assertTrue(g.check("pr-checks: PASS (full gate)\n" + meaning, [], "a", ["Wappi/a.lua"])[0])
         self.assertTrue(g.check("pr-checks: PASS (fast gate)", [], "a", ["tests/ui/a_test.lua"])[0])
-        self.assertTrue(g.check("pr-checks: PASS (fast gate)", [], "a", ["Wuber/a.lua"])[0])
+        self.assertTrue(g.check("pr-checks: PASS (fast gate)", [], "a", ["Wappi/a.lua"])[0])
         self.assertIsNone(g.LINE.search(meaning), "the meaning text is not read as a gate line")
 
 

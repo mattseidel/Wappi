@@ -3,11 +3,11 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
--- guards Wuber/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns nil when WorldMapFrame shown)
--- guards Wuber/UI/Driver/Mini.lua:307 (if mapShown() then return nil end)
--- guards Wuber/UI/Driver/Mini.lua:634 (cmp ==->~=: WorldMapFrame OnShow/OnHide hooks not attached)
--- guards Wuber/UI/Driver/Mini.lua:635 (drop statement: hookedMap = true)
-test("mutation b10 mini: WuberDriveMini hides on WorldMapFrame Show and returns on Hide", function()
+-- guards Wappi/UI/Driver/Mini.lua:302 (return -> nil: mapShown returns nil when WorldMapFrame shown)
+-- guards Wappi/UI/Driver/Mini.lua:307 (if mapShown() then return nil end)
+-- guards Wappi/UI/Driver/Mini.lua:634 (cmp ==->~=: WorldMapFrame OnShow/OnHide hooks not attached)
+-- guards Wappi/UI/Driver/Mini.lua:635 (drop statement: hookedMap = true)
+test("mutation b10 mini: WappiDriveMini hides on WorldMapFrame Show and returns on Hide", function()
 	local w = T.newWorld()
 	local lead = T.driver(w, T.BOB, { spot = "Orgrimmar" })
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -21,14 +21,14 @@ test("mutation b10 mini: WuberDriveMini hides on WorldMapFrame Show and returns 
 	d.W.UI.Toggle(false)
 	w:advance(2)
 
-	local mini = d.env.WuberDriveMini
+	local mini = d.env.WappiDriveMini
 	local wm = d.env.WorldMapFrame
-	ok(mini and mini:IsShown(), "WuberDriveMini shown before WorldMapFrame opens")
+	ok(mini and mini:IsShown(), "WappiDriveMini shown before WorldMapFrame opens")
 	ok(wm ~= nil, "WorldMapFrame exists")
 
 	wm:Show()
-	ok(not mini:IsShown(), "WuberDriveMini hides immediately when WorldMapFrame:Show() runs")
+	ok(not mini:IsShown(), "WappiDriveMini hides immediately when WorldMapFrame:Show() runs")
 	wm:Hide()
-	ok(mini:IsShown(), "WuberDriveMini returns immediately when WorldMapFrame:Hide() runs")
+	ok(mini:IsShown(), "WappiDriveMini returns immediately when WorldMapFrame:Hide() runs")
 	T.clean(w)
 end)

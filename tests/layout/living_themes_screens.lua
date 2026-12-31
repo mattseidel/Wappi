@@ -1,7 +1,7 @@
 -- Layout scenes for Living Themes: the Quick Setup card (UI.QuickSetup.Open) and the 20 second effects showcase
 -- (UI.ThemePicker.RunTest), each drawn in its real parent over the Rider home screen.
 -- Installed by tests/layout/extra_screens.lua so it works alone (--screen living_quick_setup) and in a sweep.
--- Both are top-level frames outside Wuber's window, so the window's own reset does not take them away: a wrapper of
+-- Both are top-level frames outside Wappi's window, so the window's own reset does not take them away: a wrapper of
 -- L.PhotoReset (the tour calls it before every screen and at its end; it never calls a scene's hide) closes the card and
 -- stops the showcase, or they stay over every later screen of the sweep (the toasts, Messages, Simple mode).
 local X = {}

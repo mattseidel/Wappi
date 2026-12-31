@@ -112,7 +112,7 @@ test("d1 m: a person row with the two-line 'No answer' line is tall enough for i
 		people:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, 0)
 		local it = WM.Person({ id = key }, { name = "Wolfgangbertwolf", key = key, class = "WARLOCK" }, "add")
 		eq(it.sub, "No answer? Press Add anyway.", "control: the offer's line is up")
-		it.sub = "No answer: Wolfgangbertwolf may not have Wuber" -- (a line of a length some language gives it)
+		it.sub = "No answer: Wolfgangbertwolf may not have Wappi" -- (a line of a length some language gives it)
 		people:Set({ it })
 		people:Fit(324)
 		local row = people.list[1]
@@ -172,7 +172,7 @@ test("d1 m: the tip card holds a long wrapped text with the line spacing", funct
 		local TM = r.W.Mod("UI.Tips")
 		local Th = r.W.Theme
 		local c = TM.Card()
-		c.text:SetText("Wuber only says what to type. The trade needs your own steps, and the driver sees the same words, so nothing is paid in one click. Take your time and read each line; the next tip comes after this one is done.")
+		c.text:SetText("Wappi only says what to type. The trade needs your own steps, and the driver sees the same words, so nothing is paid in one click. Take your time and read each line; the next tip comes after this one is done.")
 		local wd, ht = TM.Layout(c)
 		local n = c.text:GetNumLines()
 		ok(n >= 4, "control: wraps to " .. n)

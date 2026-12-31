@@ -19,16 +19,16 @@ local function setupDriver(w)
 	return d, d.W, d.W.Drive
 end
 
--- Verifies Wuber/UI/Minimap.lua combat lockdown guard and PLAYER_REGEN_ENABLED reposition
+-- Verifies Wappi/UI/Minimap.lua combat lockdown guard and PLAYER_REGEN_ENABLED reposition
 test("mutation b10 minimap: skips dodging in combat and repositions on PLAYER_REGEN_ENABLED", function()
 	local w = T.newWorld()
 	local d, W = setupDriver(w)
-	local mm = d.env.WuberMinimapButton
-	local db = d.env.WuberDriveButton
-	ok(mm and mm:IsVisible(), "WuberMinimapButton is visible")
-	ok(db and db:IsVisible(), "WuberDriveButton is visible")
+	local mm = d.env.WappiMinimapButton
+	local db = d.env.WappiDriveButton
+	ok(mm and mm:IsVisible(), "WappiMinimapButton is visible")
+	ok(db and db:IsVisible(), "WappiDriveButton is visible")
 
-	-- Place WuberMinimapButton at baseAngle first, then move WuberDriveButton right on top of it while in combat
+	-- Place WappiMinimapButton at baseAngle first, then move WappiDriveButton right on top of it while in combat
 	local baseDeg = W.db.minimapAngle or 215
 	local r = ((d.env.Minimap:GetWidth() or 140) / 2) + 10
 	local rad = math.rad(baseDeg)
@@ -36,7 +36,7 @@ test("mutation b10 minimap: skips dodging in combat and repositions on PLAYER_RE
 	mm:SetPoint("CENTER", d.env.Minimap, "CENTER", math.cos(rad) * r, math.sin(rad) * r)
 	local rmBefore = H.rect(mm)
 
-	-- Move WuberDriveButton onto the minimap button's rect before entering combat
+	-- Move WappiDriveButton onto the minimap button's rect before entering combat
 	db:ClearAllPoints()
 	db:SetPoint("CENTER", d.env.Minimap, "CENTER", math.cos(rad) * r, math.sin(rad) * r)
 	d.player.combat = true
@@ -53,23 +53,23 @@ test("mutation b10 minimap: skips dodging in combat and repositions on PLAYER_RE
 	local rmAfter = H.rect(mm)
 	local rdAfter = H.rect(db)
 	local ow, oh = overlapArea(rmAfter, rdAfter)
-	ok(ow == 0 or oh == 0, "minimap button dodges WuberDriveButton after PLAYER_REGEN_ENABLED")
+	ok(ow == 0 or oh == 0, "minimap button dodges WappiDriveButton after PLAYER_REGEN_ENABLED")
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:52 (avoid WuberDriveMini as well as WuberDriveButton)
--- guards Wuber/UI/Minimap.lua:67 (checkScreen keeps button inside screen bounds)
--- guards Wuber/UI/Minimap.lua:76 (swap and->or: negative step baseDeg - step used when +step is blocked)
-test("mutation b10 minimap: dodges WuberDriveMini and picks negative step when positive step is off-screen", function()
+-- guards Wappi/UI/Minimap.lua:52 (avoid WappiDriveMini as well as WappiDriveButton)
+-- guards Wappi/UI/Minimap.lua:67 (checkScreen keeps button inside screen bounds)
+-- guards Wappi/UI/Minimap.lua:76 (swap and->or: negative step baseDeg - step used when +step is blocked)
+test("mutation b10 minimap: dodges WappiDriveMini and picks negative step when positive step is off-screen", function()
 	local w = T.newWorld()
 	local d, W = setupDriver(w)
-	local mm = d.env.WuberMinimapButton
-	local mini = d.env.WuberDriveMini
-	ok(mm and mm:IsVisible(), "WuberMinimapButton is visible")
-	ok(mini ~= nil, "WuberDriveMini exists")
+	local mm = d.env.WappiMinimapButton
+	local mini = d.env.WappiDriveMini
+	ok(mm and mm:IsVisible(), "WappiMinimapButton is visible")
+	ok(mini ~= nil, "WappiDriveMini exists")
 
 	-- Put Minimap near the top-right corner so +step goes off-screen (> sw or > sh)
-	-- and put WuberDriveMini over baseDeg = 0 (right side of Minimap)
+	-- and put WappiDriveMini over baseDeg = 0 (right side of Minimap)
 	local sw = d.env.UIParent:GetWidth()
 	local sh = d.env.UIParent:GetHeight()
 	d.env.Minimap:ClearAllPoints()
@@ -86,7 +86,7 @@ test("mutation b10 minimap: dodges WuberDriveMini and picks negative step when p
 	local rm = H.rect(mm)
 	local rmini = H.rect(mini)
 	local ow, oh = overlapArea(rm, rmini)
-	ok(ow == 0 or oh == 0, "minimap button dodges WuberDriveMini")
+	ok(ow == 0 or oh == 0, "minimap button dodges WappiDriveMini")
 	ok(rm.l >= 0 and (rm.l + rm.w) <= sw and rm.b >= 0 and (rm.b + rm.h) <= sh, "minimap button stays on screen")
 	-- Since 0 + 15 moves toward top-right (above/near edge) or let's verify it's below center (negative step)
 	local _, my = d.env.Minimap:GetCenter()
@@ -94,18 +94,18 @@ test("mutation b10 minimap: dodges WuberDriveMini and picks negative step when p
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:90 (swap and->or: dragging uses baseDeg instead of dodgeAngle)
--- guards Wuber/UI/Minimap.lua:146 (drop statement: OnDragStart sets self.dragging = true)
--- guards Wuber/UI/Minimap.lua:164 (drop statement: OnDragStop clears self.dragging = nil)
--- guards Wuber/UI/Minimap.lua:166 (drop statement: OnDragStop calls placeMinimap)
+-- guards Wappi/UI/Minimap.lua:90 (swap and->or: dragging uses baseDeg instead of dodgeAngle)
+-- guards Wappi/UI/Minimap.lua:146 (drop statement: OnDragStart sets self.dragging = true)
+-- guards Wappi/UI/Minimap.lua:164 (drop statement: OnDragStop clears self.dragging = nil)
+-- guards Wappi/UI/Minimap.lua:166 (drop statement: OnDragStop calls placeMinimap)
 test("mutation b10 minimap: drag ignores dodge while dragging and dodges on drop", function()
 	local w = T.newWorld()
 	local d, W = setupDriver(w)
-	local mm = d.env.WuberMinimapButton
-	local db = d.env.WuberDriveButton
+	local mm = d.env.WappiMinimapButton
+	local db = d.env.WappiDriveButton
 	ok(mm and db, "buttons exist")
 
-	-- Place WuberDriveButton over angle 215
+	-- Place WappiDriveButton over angle 215
 	local baseDeg = W.db.minimapAngle or 215
 	local r = ((d.env.Minimap:GetWidth() or 140) / 2) + 10
 	local rad = math.rad(baseDeg)
@@ -126,7 +126,7 @@ test("mutation b10 minimap: drag ignores dodge while dragging and dodges on drop
 	onDragStop(mm)
 	ok(mm.dragging == nil, "dragging flag cleared on OnDragStop")
 	local owDrop, ohDrop = overlapArea(H.rect(mm), H.rect(db))
-	ok(owDrop == 0 or ohDrop == 0, "after OnDragStop, button dodges WuberDriveButton")
+	ok(owDrop == 0 or ohDrop == 0, "after OnDragStop, button dodges WappiDriveButton")
 
 	-- Test 0.6s settle: fire DRIVE, then move db onto mm's new spot at t+0.2s, advance to t+0.7s
 	W.Fire("DRIVE")
@@ -136,6 +136,6 @@ test("mutation b10 minimap: drag ignores dodge while dragging and dodges on drop
 	db:SetPoint("BOTTOMLEFT", d.env.UIParent, "BOTTOMLEFT", rmMid.l, rmMid.b)
 	w:advance(0.6)
 	local owSettle, ohSettle = overlapArea(H.rect(mm), H.rect(db))
-	ok(owSettle == 0 or ohSettle == 0, "0.6s settle timer repositions minimap button clear of moved WuberDriveButton")
+	ok(owSettle == 0 or ohSettle == 0, "0.6s settle timer repositions minimap button clear of moved WappiDriveButton")
 	T.clean(w)
 end)

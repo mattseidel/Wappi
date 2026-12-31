@@ -1,4 +1,4 @@
--- 20261220-083745-H-Wuber-Net-Heading-lua
+-- 20261220-083745-H-Wappi-Net-Heading-lua
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

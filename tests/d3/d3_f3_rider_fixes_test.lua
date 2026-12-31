@@ -31,7 +31,7 @@ test("d3 f3: done: the time-saved line is whole on two lines and its strip grows
 	local s = r.W.UI.state.screens.done
 	local fs = s.saved
 	eq(s.savedPill.words, "You saved about 14 min of flying · saved to your trips", "the words, all of them")
-	eq(fs.wuberText, (s.savedPill.words:gsub(" · ", "\n")), "too long for one line: its two halves stand under each other")
+	eq(fs.wappiText, (s.savedPill.words:gsub(" · ", "\n")), "too long for one line: its two halves stand under each other")
 	ok(H.truncation(fs, true) == nil, "nothing cut")
 	local p = R(s.savedPill)
 	ok(s.savedPill:GetHeight() >= 2 * r.W.Theme.DrawnSize("sub") + 14, "the strip holds two lines: " .. s.savedPill:GetHeight())
@@ -55,14 +55,14 @@ test("d3 f3: pay: the line under the title is whole, long or short, and the page
 	r.W.ride.dest, r.W.ride.summoner = "Feathermoon Stronghold", "Bartholomewx Strongarm"
 	r.W.UI.Refresh(true)
 	w:advance(1)
-	ok(s.sub:IsShown() and s.sub.wuberText:find("Welcome to Feathermoon Stronghold", 1, true), "the line: " .. tostring(s.sub.wuberText))
+	ok(s.sub:IsShown() and s.sub.wappiText:find("Welcome to Feathermoon Stronghold", 1, true), "the line: " .. tostring(s.sub.wappiText))
 	ok(not s.sub:IsTruncated(), "whole")
 	local long = s.sub:GetHeight()
 	ok(s.card:GetTop() <= s.sub:GetBottom(), "the driver stands under it")
 	r.W.ride.dest, r.W.ride.summoner = "Rut", nil
 	r.W.UI.Refresh(true)
 	w:advance(1)
-	ok(s.sub.wuberText:find("Welcome to Rut", 1, true), "the short line: " .. tostring(s.sub.wuberText))
+	ok(s.sub.wappiText:find("Welcome to Rut", 1, true), "the short line: " .. tostring(s.sub.wappiText))
 	ok(not s.sub:IsTruncated() and s.sub:GetHeight() <= long, "whole, and no taller")
 	ok(s.sub:GetBottom() - s.card:GetTop() < 60, "and the driver came up with it")
 	T.clean(w)
@@ -79,8 +79,8 @@ test("d3 f3: pay: two sentences under the title that do not fit side by side get
 		r.W.ride.dest, r.W.ride.summoner = dest, by
 		r.W.UI.Refresh(true)
 		w:advance(1)
-		ok(not s.sub:IsTruncated(), "whole: " .. tostring(s.sub.wuberText))
-		return s.sub.wuberText
+		ok(not s.sub:IsTruncated(), "whole: " .. tostring(s.sub.wappiText))
+		return s.sub.wappiText
 	end
 	local long = say("Feathermoon Stronghold", "Bob")
 	ok(long:find("Stronghold.\nSummoned by Bob", 1, true), "the second sentence starts its own line: " .. long)
@@ -92,9 +92,9 @@ test("d3 f3: pay: two sentences under the title that do not fit side by side get
 	-- (3.0.0: no "Step 5 of 5" in front, the five marks under the line say it)
 	local whole = "Welcome to Rut. Summoned by Bo."
 	eq(say("Rut", "Bo"), whole, "both fit: one line")
-	under(s.sub.wuberText)
+	under(s.sub.wappiText)
 	eq(say("Undercity", nil), "Welcome to Undercity.", "one sentence, one line")
-	under(s.sub.wuberText)
+	under(s.sub.wappiText)
 	-- a page a little too narrow for both: the second goes under the first
 	local own = s.sub.GetWidth
 	s.sub.GetWidth = function() return fits(s.sub, whole) - 1 end

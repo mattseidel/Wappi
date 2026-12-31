@@ -1,5 +1,5 @@
 -- 3.0.0: what a ride was accepted at stays with it: after the driver's /reload, on a second request while its summon runs, and when a rider
--- with an older Wuber asks again although the fare is due. And the crew hears of another place for every rider.
+-- with an older Wappi asks again although the fare is due. And the crew hears of another place for every rider.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
@@ -18,10 +18,10 @@ local function booked()
 	return w, d, r
 end
 
-test("v300 booking: after a /reload the accepted request names what is still due, a gift and the WUBER HOUR lock", function()
+test("v300 booking: after a /reload the accepted request names what is still due, a gift and the WAPPI HOUR lock", function()
 	local w, d = booked()
 	local c = P.row(d, P.RIDER)
-	c.paid, c.wuberHour = 4000, true
+	c.paid, c.wappiHour = 4000, true
 	w:advance(1)
 	d = w:reload(d)
 	w:advance(4)
@@ -30,20 +30,20 @@ test("v300 booking: after a /reload the accepted request names what is still due
 	ok(inc, "the request is back")
 	eq(inc.price, 6000, "less what they gave")
 	eq(inc.noCharge, nil)
-	eq(inc.wuberHour, true)
+	eq(inc.wappiHour, true)
 	T.clean(w)
 end)
 
-test("v300 booking: asked again while my summon runs: the new yes keeps the WUBER HOUR lock", function()
+test("v300 booking: asked again while my summon runs: the new yes keeps the WAPPI HOUR lock", function()
 	local w, d = booked()
 	local DR, c = d.W.Drive, P.row(d, P.RIDER)
-	c.wuberHour, c.tries, c.caster, c.castAt = true, 1, d.W.myKey, w.time
+	c.wappiHour, c.tries, c.caster, c.castAt = true, 1, d.W.myKey, w.time
 	DR.SetState(c, "summoning")
 	local hour = "none"
 	local accept = d.W.AcceptRequest
 	d.W.AcceptRequest = function(id, eta, buyer, ask, free, lock) hour = lock return accept(id, eta, buyer, ask, free, lock) end
 	DR.ENGINE.onRequest({ id = "QwErTy", buyer = P.RIDER, dest = P.SPOT, price = 10000, riderVer = d.W.VERSION })
-	eq(P.row(d, P.RIDER).wuberRide, "QwErTy", "control: the row took the new ride")
+	eq(P.row(d, P.RIDER).wappiRide, "QwErTy", "control: the row took the new ride")
 	eq(hour, true)
 	T.clean(w)
 end)
@@ -52,25 +52,25 @@ test("v300 booking: landed and the fare is due: a new request changes nothing, w
 	for _, ver in ipairs({ "2.9.25", "2.2.0", "" }) do
 		local w, d = booked()
 		local DR, c = d.W.Drive, P.row(d, P.RIDER)
-		c.tries, c.price, c.wuberPrice = 1, 20000, 20000
+		c.tries, c.price, c.wappiPrice = 1, 20000, 20000
 		DR.SetState(c, "arrived")
 		c.price = 20000
-		local id = c.wuberRide
+		local id = c.wappiRide
 		DR.ENGINE.onRequest({ id = "QwErTy", buyer = P.RIDER, dest = P.SPOT, price = 10000, riderVer = ver })
 		eq(P.row(d, P.RIDER), c)
-		eq(c.wuberRide, id, "the same ride, asked by " .. ver)
+		eq(c.wappiRide, id, "the same ride, asked by " .. ver)
 		eq(c.price, 20000, "the same fare, asked by " .. ver)
 		T.clean(w)
 	end
 end)
 
-test("v300 booking: the crew is told of another place for a rider with a new Wuber too", function()
+test("v300 booking: the crew is told of another place for a rider with a new Wappi too", function()
 	local w, d = booked()
 	local DR, c = d.W.Drive, P.row(d, P.RIDER)
 	local said
 	DR.Send = function(kind, ...) if kind == "ST" then said = { ... } end end
 	DR.SendState(c)
-	eq(said[9], c.wuberRide, "control: the ride id")
+	eq(said[9], c.wappiRide, "control: the ride id")
 	eq(said[10], nil, "nothing more as long as they want our place")
 	c.wants = "Undercity"
 	DR.SendState(c)

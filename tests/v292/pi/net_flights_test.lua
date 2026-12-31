@@ -1,4 +1,4 @@
--- 20261220-080000-H-Wuber-Net-Flights-lua
+-- 20261220-080000-H-Wappi-Net-Flights-lua
 local T = ...
 local test, eq = T.test, T.eq
 

@@ -8,19 +8,19 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/AutoLayout.lua") then
 	test("b5 manual gate: AutoLayout.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local function loadLab(rewrite)
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
-	return w, c, c.ns.WuberLab
+	return w, c, c.ns.WappiLab
 end
 
 local function checkManual(L)
@@ -88,7 +88,7 @@ end)
 test("b5 manual gate: fails when a hand-only step has no sentence reason", function()
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "WuberLab" or not f:gsub("\\", "/"):find("AutoLayout.lua", 1, true) then return text end
+		if addon ~= "WappiLab" or not f:gsub("\\", "/"):find("AutoLayout.lua", 1, true) then return text end
 		local find = 'MANUAL.login_paused = "'
 		local s = text:find(find, 1, true)
 		if not s then error("MANUAL.login_paused not found") end
@@ -105,7 +105,7 @@ end)
 test("b5 manual gate: fails when a reason points at a check that does not exist", function()
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "WuberLab" or not f:gsub("\\", "/"):find("AutoLayout.lua", 1, true) then return text end
+		if addon ~= "WappiLab" or not f:gsub("\\", "/"):find("AutoLayout.lua", 1, true) then return text end
 		local find = "a_font"
 		local s, e = text:find(find, 1, true)
 		if not s then error("a_font not found in AutoLayout.lua") end
@@ -122,7 +122,7 @@ end)
 test("b5 manual gate: fails when a hand-only step already has an automatic row", function()
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "WuberLab" or not f:gsub("\\", "/"):find("AutoLayout.lua", 1, true) then return text end
+		if addon ~= "WappiLab" or not f:gsub("\\", "/"):find("AutoLayout.lua", 1, true) then return text end
 		hit = true
 		return text .. '\nL.AUTO_MANUAL.home = "Added as a stale hand-only entry for testing."\n'
 	end

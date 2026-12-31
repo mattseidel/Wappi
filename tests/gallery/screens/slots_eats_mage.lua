@@ -1,10 +1,10 @@
--- Wuber Eats: the Mage's console and the orders to answer (UI/Eats/Console.lua), one scene for each state of the inventory. The states and their made-up data are in
+-- Wappi Eats: the Mage's console and the orders to answer (UI/Eats/Console.lua), one scene for each state of the inventory. The states and their made-up data are in
 -- tests/v3_slots_eats/states.lua; what Ride home's card itself shows is in the screen "eats".
 local Made = assert(loadfile("tests/v3_slots_eats/states.lua"))()
 
 return {
 	id = "slots_eats_mage",
-	title = "Wuber Eats: the Mage's console and the orders to answer",
+	title = "Wappi Eats: the Mage's console and the orders to answer",
 	side = "driver",
 	name = "Pip Rider",
 	class = "MAGE",

@@ -1,4 +1,4 @@
--- The click tests can go red: tests/clicks/breaks.lua. In every run: each break still fits the addon's source and names tests that exist. With WUBER_PROVE=1 (a few minutes)
+-- The click tests can go red: tests/clicks/breaks.lua. In every run: each break still fits the addon's source and names tests that exist. With WAPPI_PROVE=1 (a few minutes)
 -- each named test is run on the broken copy, and must fail with the words the entry gives.
 local T = ...
 local test, ok = T.test, T.ok
@@ -27,13 +27,13 @@ local function named(entry)
 	return out
 end
 
-if os.getenv("WUBER_PROVE") ~= "1" then
+if os.getenv("WAPPI_PROVE") ~= "1" then
 	test("clicks proof: every break of tests/clicks/breaks.lua still fits the addon's source and names real tests", function()
 		for _, entry in ipairs(BREAKS) do
 			named(entry)
 			for _, e in ipairs(entry.edits) do
 				local text, why = A.changed(entry, e.file, A.source(e.file))
-				ok(text, tostring(why) .. ". The code moved: make the same change to the new code, then run this file with WUBER_PROVE=1")
+				ok(text, tostring(why) .. ". The code moved: make the same change to the new code, then run this file with WAPPI_PROVE=1")
 				ok(loadstring(text, "@" .. e.file), entry.name .. ": " .. e.file .. " does not parse")
 			end
 		end
@@ -51,7 +51,7 @@ if os.getenv("WUBER_PROVE") ~= "1" then
 			return good, tostring(err)
 		end
 		local function fault() ok(false, "on Ride: the button is dead at 0 of 29 points") end
-		if os.getenv("WUBER_KNOWN_RED") ~= "1" then ok(outcome("2.9.5", fault), "its own check: counts as passed") end
+		if os.getenv("WAPPI_KNOWN_RED") ~= "1" then ok(outcome("2.9.5", fault), "its own check: counts as passed") end
 		local good, err = outcome("2.9.5", function() end)
 		ok(not good and err:find("Look why", 1, true), "the check passes: red, and somebody has to look why")
 		good, err = outcome("2.9.5", function() ok(false, "on Trips, not on Ride: the button is dead") end)
@@ -59,7 +59,7 @@ if os.getenv("WUBER_PROVE") ~= "1" then
 		good, err = outcome("2.9.5", function() local t = nil return t.x end)
 		ok(not good, "a Lua error: red")
 		ok(not outcome("3.0.0", fault), "version 3.0.0 is not finished with it")
-		if os.getenv("WUBER_KNOWN_RED") ~= "1" then ok(outcome("3.0.0-rc1", fault), "a test version may still have it") end
+		if os.getenv("WAPPI_KNOWN_RED") ~= "1" then ok(outcome("3.0.0-rc1", fault), "a test version may still have it") end
 	end)
 	return
 end

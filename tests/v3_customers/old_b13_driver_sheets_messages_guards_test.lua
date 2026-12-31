@@ -23,8 +23,8 @@ end
 -- UI.Driver.Customers
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Customers.lua:88 (tipped % calculation in factsText)
--- guards Wuber/UI/Driver/Customers.lua:90 (no tip when lastTip == 0)
+-- guards Wappi/UI/Driver/Customers.lua:88 (tipped % calculation in factsText)
+-- guards Wappi/UI/Driver/Customers.lua:90 (no tip when lastTip == 0)
 test("mutation b13 driver customers: CustomerFacts formats tip percentage and no-tip rides", function()
 	local w, d, W = openDriverConsole(false)
 	local D, DR = W.Driver, W.Drive
@@ -44,8 +44,8 @@ test("mutation b13 driver customers: CustomerFacts formats tip percentage and no
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Customers.lua:411 (empty Save over existing note asks confirmation first, then removes)
--- guards Wuber/UI/Driver/Customers.lua:424 (SetNote called on second click to remove)
+-- guards Wappi/UI/Driver/Customers.lua:411 (empty Save over existing note asks confirmation first, then removes)
+-- guards Wappi/UI/Driver/Customers.lua:424 (SetNote called on second click to remove)
 test("mutation b13 driver customers: Note sheet requires second Save click to remove an existing note", function()
 	local w, d, W = openDriverConsole(false)
 	local D, DR = W.Driver, W.Drive
@@ -67,8 +67,8 @@ test("mutation b13 driver customers: Note sheet requires second Save click to re
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Customers.lua:457 (serveLook shows hold pill only in Advanced mode when rider owes)
--- guards Wuber/UI/Driver/Customers.lua:469 (serveClick toggles SetServeHold)
+-- guards Wappi/UI/Driver/Customers.lua:457 (serveLook shows hold pill only in Advanced mode when rider owes)
+-- guards Wappi/UI/Driver/Customers.lua:469 (serveClick toggles SetServeHold)
 test("mutation b13 driver customers: Note sheet shows Don't serve pill for owing rider and toggles hold", function()
 	local w, d, W = openDriverConsole(false)
 	local D, DR = W.Driver, W.Drive

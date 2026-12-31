@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/Mail.lua.
+-- Mutation run guards for Wappi/Drive/Mail.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -10,13 +10,13 @@ local function setupClient()
 	return w, c, c.W.Drive, c.W.Mod("Drive.Mail")
 end
 
--- guards Wuber/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)
+-- guards Wappi/Drive/Mail.lua:75 (cmp ~=->==: normal mail ignored when issecretvalue is absent)
 test("mutation b2 mail: normal mail is still read when issecretvalue is not defined", function()
 	local w, c, DR = setupClient()
 	local orig = c.env.issecretvalue
 	c.env.issecretvalue = false
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
-	w:mail(c, { sender = "Dan Miller", money = 5000, subject = "Wuber" })
+	w:mail(c, { sender = "Dan Miller", money = 5000, subject = "Wappi" })
 	w:openMailbox(c)
 	w:advance(1)
 	c.env.issecretvalue = orig
@@ -24,7 +24,7 @@ test("mutation b2 mail: normal mail is still read when issecretvalue is not defi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:77 (return -> nil: secret mail header not treated as hidden)
+-- guards Wappi/Drive/Mail.lua:77 (return -> nil: secret mail header not treated as hidden)
 test("mutation b2 mail: mail with a secret returned flag is ignored", function()
 	local w, c, DR = setupClient()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
@@ -33,7 +33,7 @@ test("mutation b2 mail: mail with a secret returned flag is ignored", function()
 	c.env.GetInboxNumItems = function() return 1, 1 end
 	c.env.GetInboxHeaderInfo = function(i)
 		if i == 1 then
-			return nil, nil, "Dan Miller", "Wuber", 5000, 0, 30, nil, false, T.H.SECRET, true, true, false
+			return nil, nil, "Dan Miller", "Wappi", 5000, 0, 30, nil, false, T.H.SECRET, true, true, false
 		end
 	end
 	local n = DR.MailScan()
@@ -43,7 +43,7 @@ test("mutation b2 mail: mail with a secret returned flag is ignored", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:94 (swap or->and: old mailOwed records never pruned)
+-- guards Wappi/Drive/Mail.lua:94 (swap or->and: old mailOwed records never pruned)
 test("mutation b2 mail: records older than DR.MAIL.KEEP are pruned when adding a new record", function()
 	local w, c, DR = setupClient()
 	local nowEpoch = c.env.time()
@@ -56,11 +56,11 @@ test("mutation b2 mail: records older than DR.MAIL.KEEP are pruned when adding a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:103 (swap or->and: date error leaks error string into MailNote)
+-- guards Wappi/Drive/Mail.lua:103 (swap or->and: date error leaks error string into MailNote)
 test("mutation b2 mail: date failure omits day from MailNote without error", function()
 	local w, c, DR = setupClient()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
-	w:mail(c, { sender = "Dan Miller", money = 5000, subject = "Wuber" })
+	w:mail(c, { sender = "Dan Miller", money = 5000, subject = "Wappi" })
 	w:openMailbox(c)
 	w:advance(1)
 	local origDate = c.env.date
@@ -71,7 +71,7 @@ test("mutation b2 mail: date failure omits day from MailNote without error", fun
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:141 (swap and->or: missing CrewEntry causes nil index in payeeName)
+-- guards Wappi/Drive/Mail.lua:141 (swap and->or: missing CrewEntry causes nil index in payeeName)
 test("mutation b2 mail: MailOwes falls back to peer name when CrewEntry is missing", function()
 	local w, c, DR = setupClient()
 	local origPayee, origCrew = DR.PayeeKey, DR.CrewEntry
@@ -85,20 +85,20 @@ test("mutation b2 mail: MailOwes falls back to peer name when CrewEntry is missi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:191 (swap and->or: zero-due mailOwed record treated as owing)
+-- guards Wappi/Drive/Mail.lua:191 (swap and->or: zero-due mailOwed record treated as owing)
 test("mutation b2 mail: record with zero due is not treated as owing on scan", function()
 	local w, c, DR = setupClient()
 	c.W.db.drive.mailOwed = {
 		["dan miller"] = { name = "Dan Miller", due = 0, at = c.env.time() },
 	}
-	w:mail(c, { sender = "Dan Miller", money = 5000, subject = "Wuber" })
+	w:mail(c, { sender = "Dan Miller", money = 5000, subject = "Wappi" })
 	w:openMailbox(c)
 	w:advance(1)
 	eq(DR.MailNote("Dan Miller"), nil, "zero-due rider gets no mail note")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:194 (swap or->and: non-table entry in DR.owing crashes row())
+-- guards Wappi/Drive/Mail.lua:194 (swap or->and: non-table entry in DR.owing crashes row())
 test("mutation b2 mail: non-table entry in DR.owing is ignored without error", function()
 	local w, c, DR = setupClient()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
@@ -114,7 +114,7 @@ end)
 -- Line 228 (swap or->and): skipped as unobservable; both GetInboxNumItems (line 231) and
 -- GetInboxHeaderInfo (line 235) are wrapped in pcall, so missing either still returns 0 with no error.
 
--- guards Wuber/Drive/Mail.lua:264 (cmp >-> <=: Changed called when no new mail was found)
+-- guards Wappi/Drive/Mail.lua:264 (cmp >-> <=: Changed called when no new mail was found)
 test("mutation b2 mail: MailScan does not call Changed when no new mail is seen", function()
 	local w, c, DR = setupClient()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
@@ -131,7 +131,7 @@ test("mutation b2 mail: MailScan does not call Changed when no new mail is seen"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:281 (swap or->and: partial DRIVE_PAID computes negative left and deletes record)
+-- guards Wappi/Drive/Mail.lua:281 (swap or->and: partial DRIVE_PAID computes negative left and deletes record)
 test("mutation b2 mail: partial DRIVE_PAID reduces due instead of clearing the record", function()
 	local w, c, DR = setupClient()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
@@ -142,7 +142,7 @@ test("mutation b2 mail: partial DRIVE_PAID reduces due instead of clearing the r
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:282 (if cond negated: full DRIVE_PAID keeps record instead of clearing)
+-- guards Wappi/Drive/Mail.lua:282 (if cond negated: full DRIVE_PAID keeps record instead of clearing)
 test("mutation b2 mail: full DRIVE_PAID removes rider from mailOwed list", function()
 	local w, c, DR = setupClient()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
@@ -151,7 +151,7 @@ test("mutation b2 mail: full DRIVE_PAID removes rider from mailOwed list", funct
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:284 (drop statement: DRIVE_PAID leaves mailpay whisper offer queued)
+-- guards Wappi/Drive/Mail.lua:284 (drop statement: DRIVE_PAID leaves mailpay whisper offer queued)
 test("mutation b2 mail: full DRIVE_PAID clears pending mailpay whisper offer", function()
 	local w, c, DR = setupClient()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
@@ -162,7 +162,7 @@ test("mutation b2 mail: full DRIVE_PAID clears pending mailpay whisper offer", f
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:286 (drop statement: partial DRIVE_PAID leaves rec.due unchanged)
+-- guards Wappi/Drive/Mail.lua:286 (drop statement: partial DRIVE_PAID leaves rec.due unchanged)
 test("mutation b2 mail: partial DRIVE_PAID updates rec.due to remaining balance", function()
 	local w, c, DR = setupClient()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
@@ -172,7 +172,7 @@ test("mutation b2 mail: partial DRIVE_PAID updates rec.due to remaining balance"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:302 (drop statement: expired or sent offers never removed from Offers)
+-- guards Wappi/Drive/Mail.lua:302 (drop statement: expired or sent offers never removed from Offers)
 test("mutation b2 mail: MailOwed removes sent offers from Mod.Offers", function()
 	local w, c, DR, Mail = setupClient()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
@@ -187,7 +187,7 @@ test("mutation b2 mail: MailOwed removes sent offers from Mod.Offers", function(
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:308 (cmp ~=->==: MailOwed sorts by key instead of oldest-first)
+-- guards Wappi/Drive/Mail.lua:308 (cmp ~=->==: MailOwed sorts by key instead of oldest-first)
 test("mutation b2 mail: MailOwed orders offers oldest-first when timestamps differ", function()
 	local w, c, DR = setupClient()
 	DR.MailOwes({ name = "Zed Alpha", key = "zed alpha" }, 5000)

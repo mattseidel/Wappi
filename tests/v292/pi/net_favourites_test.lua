@@ -1,4 +1,4 @@
--- 20261220-073701-H-Wuber-Net-Favourites-lua
+-- 20261220-073701-H-Wappi-Net-Favourites-lua
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

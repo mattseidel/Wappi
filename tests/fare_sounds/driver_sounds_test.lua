@@ -42,7 +42,7 @@ test("driver sounds: traded fare plays coin and rising note; tip plays brighter;
 	w:advance(1)
 
 	eq(W.db.driverSounds, "all", "default driverSounds is all")
-	ok(W.SOUND.coin:find("paid.ogg", 1, true), "a fare has Wuber's own sound (3.0.0)")
+	ok(W.SOUND.coin:find("paid.ogg", 1, true), "a fare has Wappi's own sound (3.0.0)")
 	eq(W.SOUND.tip, W.SOUND.coin, "with a tip it is the same one")
 	ok(W.SOUND_ELSE.tip[1] ~= W.SOUND_ELSE.coin[1], "of the game's own sounds the tip has the brighter one")
 	ok(type(W.SOUND.fare1) == "number" and type(W.SOUND.fare8) == "number", "fare ladder sounds defined")
@@ -111,43 +111,43 @@ test("driver sounds: three fares 4 min apart rise and show Run of 3; 11 min gap 
 	DR.Button.docked = false
 	D.SetOnline(true)
 	w:advance(1)
-	DR.button = DR.button or c.env.WuberDriveButton
-	ok(DR.button, "WuberDriveButton exists")
+	DR.button = DR.button or c.env.WappiDriveButton
+	ok(DR.button, "WappiDriveButton exists")
 	if DR.button.Show then DR.button:Show() end
 	if not DR.button:GetLeft() then
 		DR.button:SetPoint("CENTER", c.env.UIParent, "CENTER", 0, 0)
 	end
 	D.UpdateMini()
-	ok(c.env.WuberDriveMini and c.env.WuberDriveMini:IsShown(), "mini console is shown")
+	ok(c.env.WappiDriveMini and c.env.WappiDriveMini:IsShown(), "mini console is shown")
 
 	local n0 = #c.sounds
 	W.Fire("DRIVE_PAID", "Dan", 5000, 0, nil, true, "t", 5000)
 	eq(c.sounds[n0 + 2], W.SOUND.fare1, "1st fare plays fare1")
 	D.UpdateMini()
-	eq(c.env.WuberDriveMini.run:IsShown(), false, "no Run of N on 1st fare")
+	eq(c.env.WappiDriveMini.run:IsShown(), false, "no Run of N on 1st fare")
 
 	w:advance(240) -- 4 minutes
 	local n1 = #c.sounds
 	W.Fire("DRIVE_PAID", "Eve", 5000, 0, nil, true, "t", 5000)
 	eq(c.sounds[n1 + 2], W.SOUND.fare2, "2nd fare 4 min later plays fare2")
 	D.UpdateMini()
-	ok(c.env.WuberDriveMini.run:IsShown(), "mini console shows run line on 2nd fare")
-	eq(c.env.WuberDriveMini.run:GetText(), "Run of 2", "mini console shows Run of 2")
+	ok(c.env.WappiDriveMini.run:IsShown(), "mini console shows run line on 2nd fare")
+	eq(c.env.WappiDriveMini.run:GetText(), "Run of 2", "mini console shows Run of 2")
 
 	w:advance(240) -- 4 minutes
 	local n2 = #c.sounds
 	W.Fire("DRIVE_PAID", "Bob", 5000, 0, nil, true, "t", 5000)
 	eq(c.sounds[n2 + 2], W.SOUND.fare3, "3rd fare 4 min later plays fare3")
 	D.UpdateMini()
-	ok(c.env.WuberDriveMini.run:IsShown(), "mini console shows run line on 3rd fare")
-	eq(c.env.WuberDriveMini.run:GetText(), "Run of 3", "mini console shows Run of 3")
+	ok(c.env.WappiDriveMini.run:IsShown(), "mini console shows run line on 3rd fare")
+	eq(c.env.WappiDriveMini.run:GetText(), "Run of 3", "mini console shows Run of 3")
 
 	w:advance(660) -- 11 minutes
 	local n3 = #c.sounds
 	W.Fire("DRIVE_PAID", "Cal", 5000, 0, nil, true, "t", 5000)
 	eq(c.sounds[n3 + 2], W.SOUND.fare1, "4th fare 11 min later resets to fare1")
 	D.UpdateMini()
-	eq(c.env.WuberDriveMini.run:IsShown(), false, "Run of N clears after 11 min gap")
+	eq(c.env.WappiDriveMini.run:IsShown(), false, "Run of N clears after 11 min gap")
 
 	T.clean(w)
 end)

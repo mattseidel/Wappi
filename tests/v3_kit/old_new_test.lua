@@ -1,6 +1,6 @@
--- The test build of version 3 (3.0.0 in the code, marked in its toc, so "3.0.0-dev" to everybody else) and main's Wuber in one ride, both ways.
+-- The test build of version 3 (3.0.0 in the code, marked in its toc, so "3.0.0-dev" to everybody else) and main's Wappi in one ride, both ways.
 -- tests/oldnew/m_mixed_test.lua plays the same with this tree's own number and as "3.0.0-rc1", tests/net/price_floor_test.lua with a 50s driver and
--- WUBER HOUR; here is what they leave out: the mark, that nobody is told of a new release, and a summon cast while a trade with
+-- WAPPI HOUR; here is what they leave out: the mark, that nobody is told of a new release, and a summon cast while a trade with
 -- somebody else is open (what the maintainer's test plays). Loaded by tests/run.lua with its helper table T.
 local T = ...
 if not T.HAVE_UI then return end
@@ -48,13 +48,13 @@ local function ride(w, d, r, trade)
 end
 
 for _, s in ipairs({ { "new", "old" }, { "old", "new" } }) do
-	test("v3 kit old and new: the marked test build " .. (s[1] == "new" and "drives" or "rides with") .. " main's Wuber, a paid ride and one cast with a trade open", function()
+	test("v3 kit old and new: the marked test build " .. (s[1] == "new" and "drives" or "rides with") .. " main's Wappi, a paid ride and one cast with a trade open", function()
 		X.withOld(function()
 			local w = world(s[1], s[2])
 			local d, r = P.driver(w), P.rider(w)
 			local new, old = s[1] == "new" and d or r, s[1] == "new" and r or d
 			eq(new.W.WireVersion(), "3.0.0-dev", "setup: the build is marked")
-			eq(old.W.WireVersion(), X.Base.version(), "setup: main's Wuber is not")
+			eq(old.W.WireVersion(), X.Base.version(), "setup: main's Wappi is not")
 			T.settle(w)
 			d.W.Drive.SetOpt("autoTrade", false) -- (the trades are opened by the test, when it says so)
 			P.open(w, d)
@@ -66,7 +66,7 @@ for _, s in ipairs({ { "new", "old" }, { "old", "new" } }) do
 			eq((d.W.Drive.Stats()).rides, 2, "the driver counts both")
 			eq((d.W.Drive.Stats()).copper, 20000, "and their gold")
 			eq(#r.W.db.rides, 2, "the rider's Trips has both")
-			eq(old.W.NewerVersion(), nil, "main's Wuber speaks of no new release")
+			eq(old.W.NewerVersion(), nil, "main's Wappi speaks of no new release")
 			eq(new.W.NewerVersion(), nil, "nor does the test build")
 			w:advance(10)
 			T.clean(w)

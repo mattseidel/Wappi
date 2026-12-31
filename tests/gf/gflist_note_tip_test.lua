@@ -30,11 +30,11 @@ test("gf note tip 1: hovering the big note shows the steps under the button's na
 	local WD = d.W.GroupFinder.DRAFT_WORDS
 	-- (3.0.0: the whole card has the tooltip, and lets clicks through. The fake game's mouse passes by such a frame, the real one does not)
 	local over
-	for _, k in ipairs({ sh.card:GetChildren() }) do if k.wuberTip then over = k end end
+	for _, k in ipairs({ sh.card:GetChildren() }) do if k.wappiTip then over = k end end
 	ok(over and over:IsVisible() and math.abs(over:GetWidth() - sh.card:GetWidth()) < 1 and math.abs(over:GetHeight() - sh.card:GetHeight()) < 1, "the tooltip's area is the card with the note")
 	over:GetScript("OnEnter")(over)
 	w:advance(0.5)
-	local card = d.env.WuberTip
+	local card = d.env.WappiTip
 	ok(card and card:IsShown(), "a tip card is up over the note")
 	if card then
 		eq(card.title:GetText(), WD.listButton, "its title")
@@ -46,7 +46,7 @@ end)
 -- guard: the note stays a label with its words and the sheet still sizes itself around it
 test("gf note tip 2: the note keeps its words and the tip frame does not change them", function()
 	local w, d, sh = sheet("Orgrimmar")
-	eq(sh.note:GetText(), "Wuber summons to Orgrimmar", "the note")
+	eq(sh.note:GetText(), "Wappi summons to Orgrimmar", "the note")
 	ok(not sh.note.edit, "still no edit box")
 	T.clean(w)
 end)

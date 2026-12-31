@@ -126,7 +126,7 @@ test("v3 done data: one button beside Done - leave the group, else share", funct
 	W.ride.origGroup, W.db.autoLeave = nil, false
 	eq(Mod.Data(DONE, d).leave, nil, "switched off in Settings")
 	W.db.autoLeave, blocked = nil, false
-	eq(Mod.Data(DONE, d).leave, nil, "Wuber leaves by itself")
+	eq(Mod.Data(DONE, d).leave, nil, "Wappi leaves by itself")
 	T.clean(w)
 end)
 
@@ -262,7 +262,7 @@ test("v3 done data: thanks to a seller heard in chat", function()
 	eq(d.title, "Undercity")
 	eq(d.here, "You're here")
 	eq(d.question, "Good summon from Bea?")
-	eq(d.why, "Bea sells summons in chat and isn't on Wuber yet.")
+	eq(d.why, "Bea sells summons in chat and isn't on Wappi yet.")
 	eq(d.found, "You found Bea in \"Heard in chat\"")
 	ok(d.say.tip:find(W.Heard.THANKS, 1, true), "the whole sentence before it is in the chat box")
 	eq(W.UI.Act(Mod, d.say.act), true)

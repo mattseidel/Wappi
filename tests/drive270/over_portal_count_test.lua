@@ -1,4 +1,4 @@
--- /wuber debug, "Cast over my own open portal: N, that rider got it: N": the proof whether one Warlock may start the next summon once
+-- /wappi debug, "Cast over my own open portal: N, that rider got it: N": the proof whether one Warlock may start the next summon once
 -- both clickers have clicked, before the Soul Shard is gone. The driver casts from the spellbook (the button never does it). Every order of the game's events must count, and only the first portal's own
 -- summon counts as "got it", never a second summon of the same rider. Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -13,7 +13,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function setup()
 	local w = H.NewWorld({})
 	w.helperEvents = false -- (recorded in the game: a click on a portal sends no spell event to anybody)
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(ANA)] = {
 		crew = { { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } }, captain = "", wizard = true } } } } })
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = FAR, class = "ROGUE", acceptsSummon = false }) end
@@ -28,7 +28,7 @@ end
 
 local function press(c)
 	c.W.Drive.Button.Refresh()
-	return c:clickOn(c.env.WuberDriveButton)
+	return c:clickOn(c.env.WappiDriveButton)
 end
 
 -- Dan's portal is up; then Ana targets Eve and casts from the spellbook. startFirst: the new cast's START comes before the old
@@ -108,7 +108,7 @@ test("cast over my own portal: a summon that was done, then the next cast at onc
 	T.clean(w)
 end)
 
-test("cast over my own portal: a crew whose driver has an older Wuber with the setting off: nothing is counted", function()
+test("cast over my own portal: a crew whose driver has an older Wappi with the setting off: nothing is counted", function()
 	local w, ana, DR = setup()
 	DR.TakesNext = function() return false end -- stub: that driver's word
 	castOver(w, ana, {})

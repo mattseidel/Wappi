@@ -1,4 +1,4 @@
--- Wuber 2.4, simple rider: Simple mode hides power-user controls on rider screens, empty OpenMap line and single gold raid button. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, simple rider: Simple mode hides power-user controls on rider screens, empty OpenMap line and single gold raid button. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -149,7 +149,7 @@ test("v24 simple rider: 9 Confirm About card, ride-count chip and Finding level 
 	eq(#r:findText("4th ride with Anita", false, true), 0, "ride-count chip hidden in Simple")
 	-- (3.0.0: where the page has no room for it, beside the flight, its words are in the tooltip of the driver's row)
 	local card = r.W.UI.state.screens.confirm.card
-	local function tip() local t = card.wuberTip and card.wuberTip.text return type(t) == "function" and t(card) or t or "" end
+	local function tip() local t = card.wappiTip and card.wappiTip.text return type(t) == "function" and t(card) or t or "" end
 	ok(not tip():find("Bring clickers", 1, true), "nor in the tooltip: " .. tip())
 	r.W.SetAdvanced(true)
 	w:advance(0.5)
@@ -176,10 +176,10 @@ test("v24 simple rider: 10 Ride shows the queue line in Simple; the live portal 
 	local ride = rideTo(w, d, r, "ingroup")
 	r.W.UI.Toggle(true)
 	w:advance(1)
-	d.env.WuberAPI.Queue(ride.id, T.TESTCHAR, 2, 60)
+	d.env.WappiAPI.Queue(ride.id, T.TESTCHAR, 2, 60)
 	w:advance(2)
 	ok(#r:findText("You're 2nd in line", false, true) > 0, "queue line shows in Simple")
-	-- (3.0.0) once the driver's Wuber says that this summon is under way, nobody is "2nd in line" for it any more
+	-- (3.0.0) once the driver's Wappi says that this summon is under way, nobody is "2nd in line" for it any more
 	d.W["Send" .. "Ri" .. "tual"](ride.id, T.TESTCHAR, "h", 1, 2, T.ANITA, 0)
 	w:advance(2)
 	eq(#r:findText("1 of 2 have clicked", false, true), 0, "live tracker hidden in Simple") -- (3.0.0: "Clickers 1/2")

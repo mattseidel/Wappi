@@ -1,5 +1,5 @@
 -- Promises about the rider's ride once a driver is found (tests/promises/ride.lua; owner RIDEPAY).
--- Written from what the player is told: the Driver-found screen and its tooltips (Wuber/UI/Rider/Ride.lua, Done.lua),
+-- Written from what the player is told: the Driver-found screen and its tooltips (Wappi/UI/Rider/Ride.lua, Done.lua),
 -- the Settings texts for auto-accept and Leave the group, the arrival toasts, the minimap flash.
 -- The checks reach things as a player does: the phone's own buttons, the driver's own window (ctx.peers.driver), waiting.
 return function(Hunt)
@@ -50,7 +50,7 @@ return function(Hunt)
 	end
 	local function inCombat(ctx) return ctx.me.player.combat and true or false end
 
-	-- the player opens Wuber (minimap button) and, if it is not on the Ride tab, clicks that tab
+	-- the player opens Wappi (minimap button) and, if it is not on the Ride tab, clicks that tab
 	local function showRide(ctx)
 		if not phoneShown(ctx) then
 			ctx.W.UI.Toggle(true)
@@ -91,7 +91,7 @@ return function(Hunt)
 	promise{
 		id = "ride.steps",
 		area = "Ride",
-		text = "Once a driver has taken your request, Wuber shows the five steps of your ride: Accepted, Invite, Portal, Arrived, Pay.",
+		text = "Once a driver has taken your request, Wappi shows the five steps of your ride: Accepted, Invite, Portal, Arrived, Pay.",
 		source = "Driver found screen (steps bar)",
 		kind = "scenario",
 		when = function(sit) return riding(sit, LIVE) and phoneFor(sit) end,
@@ -105,7 +105,7 @@ return function(Hunt)
 				if not hasExact(ctx, w) then miss[#miss + 1] = w end
 			end
 			if #miss > 0 then
-				ctx:fail(("You book a driver, he accepts (ride %s) and you open Wuber: the step %s is missing from your ride screen."):format(
+				ctx:fail(("You book a driver, he accepts (ride %s) and you open Wappi: the step %s is missing from your ride screen."):format(
 					tostring(ctx.facts.rideState), table.concat(miss, ", ")), seen(ctx))
 			end
 		end,
@@ -133,11 +133,11 @@ return function(Hunt)
 	}
 
 	---------------------------------------------------------------------------
-	-- Settings > Riding > "Auto-accept my driver's invite: When the driver you booked invites you, Wuber joins their group for you."
+	-- Settings > Riding > "Auto-accept my driver's invite: When the driver you booked invites you, Wappi joins their group for you."
 	promise{
 		id = "ride.invite_auto",
 		area = "Ride",
-		text = "With Auto-accept on, when the driver you booked invites you, Wuber joins his group for you: no click and no invite box left open.",
+		text = "With Auto-accept on, when the driver you booked invites you, Wappi joins his group for you: no click and no invite box left open.",
 		source = "Settings > Riding > Auto-accept my driver's invite (tooltip)",
 		kind = "scenario",
 		needs = { ride = "requested" },
@@ -160,8 +160,8 @@ return function(Hunt)
 	promise{
 		id = "ride.auto_invite_message",
 		area = "Ride",
-		text = "With Auto-accept on, Wuber never tells you to accept the driver's invite: it joins you, so nothing says Accept the invite.",
-		source = "Settings > Riding > Auto-accept (Wuber joins their group for you); Ride screen (Joining the group)",
+		text = "With Auto-accept on, Wappi never tells you to accept the driver's invite: it joins you, so nothing says Accept the invite.",
+		source = "Settings > Riding > Auto-accept (Wappi joins their group for you); Ride screen (Joining the group)",
 		kind = "scenario",
 		needs = { ride = "requested" },
 		when = function(sit) return isRider(sit) and sit.net ~= "none" and sit.net ~= "oldpeer" and (sit.autoAccept or "default") ~= "off" end,
@@ -175,7 +175,7 @@ return function(Hunt)
 			if not phoneShown(ctx) then ctx.W.UI.Toggle(true) ctx:note("open the phone") end
 			ctx:advance(0.5)
 			if has(ctx, "Accept the invite", true) or has(ctx, "Accept invite", true) then
-				ctx:fail("Auto-accept is on, Wuber has already joined you to your driver's group, and a message still tells you to accept the invite.", seen(ctx))
+				ctx:fail("Auto-accept is on, Wappi has already joined you to your driver's group, and a message still tells you to accept the invite.", seen(ctx))
 			end
 		end,
 	}
@@ -192,7 +192,7 @@ return function(Hunt)
 			if inCombat(ctx) then ctx:na("combat") end
 			ctx:advance(3)
 			if myGroup(ctx) then
-				ctx:fail("Auto-accept is off and Wuber put you in your driver's group before you clicked anything.", seen(ctx))
+				ctx:fail("Auto-accept is off and Wappi put you in your driver's group before you clicked anything.", seen(ctx))
 			end
 			showRide(ctx)
 			if not hasExact(ctx, "Accept invite") then
@@ -229,7 +229,7 @@ return function(Hunt)
 			ctx:note("a stranger invites me")
 			ctx:advance(3)
 			if myGroup(ctx) then
-				ctx:fail("A stranger invites you while your ride is waiting for its invite and Wuber joins you to his group.", seen(ctx))
+				ctx:fail("A stranger invites you while your ride is waiting for its invite and Wappi joins you to his group.", seen(ctx))
 			end
 		end,
 	}
@@ -262,7 +262,7 @@ return function(Hunt)
 	promise{
 		id = "ride.summon_not_auto",
 		area = "Ride",
-		text = "Wuber never takes the summon for you: the summon stays on offer until you accept it.",
+		text = "Wappi never takes the summon for you: the summon stays on offer until you accept it.",
 		source = "Driver found screen (Accept the summon; the click is the player's)",
 		kind = "scenario",
 		needs = { ride = "summoning" },
@@ -271,7 +271,7 @@ return function(Hunt)
 			ctx:advance(10)
 			local st = riderState(ctx)
 			if st == "arrived" or st == "paying" or st == "done" then
-				ctx:fail("The portal is up and you did not click Accept summon, yet Wuber says " .. tostring(st) .. ".", seen(ctx))
+				ctx:fail("The portal is up and you did not click Accept summon, yet Wappi says " .. tostring(st) .. ".", seen(ctx))
 			end
 		end,
 	}
@@ -279,7 +279,7 @@ return function(Hunt)
 	promise{
 		id = "ride.summon_toast_flash",
 		area = "Ride",
-		text = "When the summon comes up while Wuber is closed, a message tells you to accept it and the minimap button flashes until you do.",
+		text = "When the summon comes up while Wappi is closed, a message tells you to accept it and the minimap button flashes until you do.",
 		source = "Moments (arrival toasts and the minimap flash)",
 		kind = "scenario",
 		needs = { ride = "summoning", phone = "closed" },
@@ -288,12 +288,12 @@ return function(Hunt)
 			if inCombat(ctx) then ctx:na("combat") end
 			if phoneShown(ctx) then ctx:na("the phone is open") end
 			if not has(ctx, "Accept the summon", true) then
-				ctx:fail("The summon comes up while Wuber is closed and no message tells you to accept it.", seen(ctx))
+				ctx:fail("The summon comes up while Wappi is closed and no message tells you to accept it.", seen(ctx))
 			end
 			local mm = uiState(ctx).minimap
 			if not mm then ctx:cannot("no minimap button") end
 			if not (mm.pulse and mm.pulse.running) then
-				ctx:fail("The summon is up and Wuber is closed, yet the minimap button is not flashing.", seen(ctx))
+				ctx:fail("The summon is up and Wappi is closed, yet the minimap button is not flashing.", seen(ctx))
 			end
 		end,
 	}
@@ -301,8 +301,8 @@ return function(Hunt)
 	promise{
 		id = "ride.arrival_opens_pay",
 		area = "Ride",
-		text = "When you arrive with a fare to pay, Wuber opens by itself on the screen that says what to type in the trade window.",
-		source = "BRIEF (the author's test 18 Nov #1: Wuber did not open for the passenger on arrival); Pay.lua header",
+		text = "When you arrive with a fare to pay, Wappi opens by itself on the screen that says what to type in the trade window.",
+		source = "BRIEF (the author's test 18 Nov #1: Wappi did not open for the passenger on arrival); Pay.lua header",
 		kind = "scenario",
 		needs = { ride = "summoning", phone = "closed" },
 		when = function(sit) return isRider(sit) and sit.net ~= "none" and (sit.combat == nil or sit.combat == "no") end,
@@ -316,10 +316,10 @@ return function(Hunt)
 			ctx:advance(6)
 			if riderState(ctx) ~= "arrived" and riderState(ctx) ~= "paying" then ctx:na("did not arrive (" .. tostring(riderState(ctx)) .. ")") end
 			if not phoneShown(ctx) then
-				ctx:fail("You arrive with a fare to pay (Wuber was closed) and Wuber does not open to show what to type.", seen(ctx))
+				ctx:fail("You arrive with a fare to pay (Wappi was closed) and Wappi does not open to show what to type.", seen(ctx))
 			end
 			if not has(ctx, "to pay now", true) then
-				ctx:fail("You arrive with a fare to pay and Wuber opens but not on the screen that says what to type.", seen(ctx))
+				ctx:fail("You arrive with a fare to pay and Wappi opens but not on the screen that says what to type.", seen(ctx))
 			end
 		end,
 	}
@@ -343,7 +343,7 @@ return function(Hunt)
 			ctx:note("click " .. label)
 			ctx:advance(3)
 			if ctx.W.RideActive() then
-				ctx:fail("You click Cancel ride and Wuber still says your ride is on (" .. tostring(riderState(ctx)) .. ").", seen(ctx))
+				ctx:fail("You click Cancel ride and Wappi still says your ride is on (" .. tostring(riderState(ctx)) .. ").", seen(ctx))
 			end
 			if has(ctx, "Accept summon", true) or has(ctx, "to pay now", true) then
 				ctx:fail("You cancelled your ride and its Accept summon or pay card is still on screen.", seen(ctx))
@@ -374,7 +374,7 @@ return function(Hunt)
 	promise{
 		id = "ride.leave_after_off",
 		area = "Ride",
-		text = "With Leave the driver's group after I pay off, Wuber never takes you out of your driver's group after you pay.",
+		text = "With Leave the driver's group after I pay off, Wappi never takes you out of your driver's group after you pay.",
 		source = "Settings > Riding > Leave the driver's group after I pay",
 		kind = "scenario",
 		needs = { ride = "paid", group = "solo", autoLeave = "off" },
@@ -384,7 +384,7 @@ return function(Hunt)
 			if not myGroup(ctx) then ctx:na("not in the group after paying") end
 			paidWait(ctx, 8)
 			if not myGroup(ctx) then
-				ctx:fail("Leave the driver's group after I pay is off, you paid and Wuber still took you out of your driver's group.", seen(ctx))
+				ctx:fail("Leave the driver's group after I pay is off, you paid and Wappi still took you out of your driver's group.", seen(ctx))
 			end
 		end,
 	}
@@ -392,7 +392,7 @@ return function(Hunt)
 	promise{
 		id = "ride.sorry_try_another",
 		area = "Ride",
-		text = "When your request gets no answer, you see that Wuber heard nothing from the driver and a button that takes you to the next best driver, or back to the list.",
+		text = "When your request gets no answer, you see that Wappi heard nothing from the driver and a button that takes you to the next best driver, or back to the list.",
 		source = "Done.lua Sorry screen (No answer from ...; Try another driver)",
 		kind = "scenario",
 		needs = { ride = "timedout" },
@@ -401,7 +401,7 @@ return function(Hunt)
 			if inCombat(ctx) then ctx:na("combat") end
 			showRide(ctx)
 			if not has(ctx, "No answer from", true) then
-				ctx:fail("Your request gets no answer and Wuber does not say so.", seen(ctx))
+				ctx:fail("Your request gets no answer and Wappi does not say so.", seen(ctx))
 			end
 			-- (another driver to the same place: their page. Nobody else: "Ask again", back to the list)
 			local other = hasExact(ctx, "Next best to the same place")

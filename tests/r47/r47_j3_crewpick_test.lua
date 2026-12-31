@@ -1,5 +1,5 @@
 local T = ...
--- AUD-194 (a reviewer C59r-2): ticking a Warlock with Wuber who is already in the captain's crew sent a
+-- AUD-194 (a reviewer C59r-2): ticking a Warlock with Wappi who is already in the captain's crew sent a
 -- crew card his window drops (it is already in that crew), so he never became a summoner. Now the
 -- tick (Pick summoners, and DR.RaidPick) makes him a summoner at once.
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
@@ -7,7 +7,7 @@ local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local DRU, LEA, CAL = "Dru Oak", "Lea Dorn", T.CAL
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Dru runs raid summons; Cal is a Warlock with Wuber who is already in Dru's crew (he joined Dru's crew
+-- Dru runs raid summons; Cal is a Warlock with Wappi who is already in Dru's crew (he joined Dru's crew
 -- earlier, e.g. while Dru was selling summons: crew membership does not make him a summoner).
 local function setup()
 	local w = H.NewWorld({})

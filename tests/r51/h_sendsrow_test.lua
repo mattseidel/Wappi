@@ -1,4 +1,4 @@
--- r51 h: R50-04, the row "What Wuber sends" says never in combat, in an instance or during a ride in its tooltip (2.9.15: in
+-- r51 h: R50-04, the row "What Wappi sends" says never in combat, in an instance or during a ride in its tooltip (2.9.15: in
 -- a raid group outside one it whispers back as in a party); here each is proved true. Loaded by tests/run.lua with T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -68,7 +68,7 @@ test("r51 h: the tooltip's never-situations each send nothing, and the open case
 end)
 
 -- F004 (issue 17): the short line a player reads says "never in combat"; the maintainer approved these exact words
-test("r51 h: the short line of 'What Wuber sends' says never in combat, in the approved words", function()
+test("r51 h: the short line of 'What Wappi sends' says never in combat, in the approved words", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)

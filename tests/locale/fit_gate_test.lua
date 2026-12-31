@@ -1,6 +1,6 @@
 -- The text fit gate (tools/layout-check.lua's languages pass with its margin and known list, tests/locale/fit_known.lua) and the
 -- two checker rules it needs, on small made-up screens and tables (seconds; the sweep itself runs in tools/pr-checks.sh and the
--- hosted workflow when Wuber/Theme, Wuber/UI or Wuber/Locales changed):
+-- hosted workflow when Wappi/Theme, Wappi/UI or Wappi/Locales changed):
 --   * the known list: a listed problem is known while it fails; a listed line that no longer fails is reported "now fits: take it
 --     off the list"; a moved source line still counts and names its new key; the list's own shape
 --   * the margin: 8% wider for the five Latin languages (the real Inter), 15% for ruRU koKR zhCN zhTW (stand-in fonts)
@@ -79,7 +79,7 @@ test("text fit gate: the known list is keyed by language, shot, source line and 
 	eq(#bad, 0, "fit_known.lua:\n  " .. table.concat(bad, "\n  "))
 end)
 
--- a client with no addon; frames made here are Wuber's (the engine checks only Wuber's)
+-- a client with no addon; frames made here are Wappi's (the engine checks only Wappi's)
 local function screen()
 	local w = T.newWorld()
 	local c = w:addClient("Fit Gate", { spot = "Orgrimmar", class = "MAGE", addons = {}, allowMissing = true, screenW = 1000, screenH = 800 })
@@ -88,7 +88,7 @@ local function screen()
 		local f = env.CreateFrame(kind, nil, parent or env.UIParent)
 		f:SetPoint("BOTTOMLEFT", parent or env.UIParent, "BOTTOMLEFT", x, y)
 		f:SetSize(wd, ht)
-		S[f].lcTag = "Wuber"
+		S[f].lcTag = "Wappi"
 		local t = f:CreateTexture(nil, "BACKGROUND")
 		t:SetAllPoints(f)
 		t:SetColorTexture(0.1, 0.1, 0.1, 1)
@@ -147,7 +147,7 @@ test("text fit gate: kind type is quiet for the font W.Locale.font gives the lan
 	local c = w:addClient("Fitter", { spot = "Orgrimmar", class = "WARLOCK", locale = "ruRU", languageOn = true, allowMissing = not T.HAVE_UI })
 	w:advance(1)
 	local lf = c.W.Locale and c.W.Locale.font
-	ok(type(lf) == "string" and lf ~= "", "a ruRU client draws Wuber in its own font (W.Locale.font)")
+	ok(type(lf) == "string" and lf ~= "", "a ruRU client draws Wappi in its own font (W.Locale.font)")
 	local allowed = Type.allowed(c)
 	ok(allowed, "the theme's sizes and files")
 	-- every size the theme draws on this client: the seven, times 1.12 in the client's font

@@ -1,5 +1,5 @@
 -- What a word stands on, as the game draws it: every texture below the text in draw order that covers the sample point, back to front - colour
--- fills, the real art (Wuber/Media TGA files, sampled at that point with the texture's own window, tint, gradient, alpha and blend).
+-- fills, the real art (Wappi/Media TGA files, sampled at that point with the texture's own window, tint, gradient, alpha and blend).
 -- Each text is sampled at five points of its ink; the worst one counts. A text's own alpha mixes it into what is under it.
 --   local Drawn = assert(loadfile(T.dir .. "/lib/drawn_contrast.lua"))(T)
 --   Drawn.behind(1)                          what lies behind a see-through window from now on: 0 night (at first), 1 snow
@@ -16,7 +16,7 @@ local LAYER = { BACKGROUND = 1, BORDER = 2, ARTWORK = 3, OVERLAY = 4, HIGHLIGHT 
 local ROOT = T.dir .. "/.."
 
 ---------------------------------------------------------------------------
--- TGA files (Wuber's media: 32-bit, raw or run-length), read once into a plain RGBA byte string, top row first
+-- TGA files (Wappi's media: 32-bit, raw or run-length), read once into a plain RGBA byte string, top row first
 ---------------------------------------------------------------------------
 local tga = {}
 local function readTga(rel)
@@ -59,14 +59,14 @@ local function readTga(rel)
 	return img
 end
 
--- r, g, b, a (0..1) of a texture file at u, v (0..1, v down); nil for a file that is not Wuber's own media.
+-- r, g, b, a (0..1) of a texture file at u, v (0..1, v down); nil for a file that is not Wappi's own media.
 -- wrap: the texture repeats (a "REPEAT" layer whose window runs past 1 or below 0 wraps round, as the game draws it);
 -- else a point outside 0..1 takes the edge texel (clamped)
 local function texel(path, u, v, wrapH, wrapV)
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/wuber/", 1, true)
+	local i = p:lower():find("addons/wappi/", 1, true)
 	if not i then return nil end
-	local rel = "Wuber/" .. p:sub(i + 13)
+	local rel = "Wappi/" .. p:sub(i + 13)
 	local img = readTga(rel) or readTga(rel .. ".tga")
 	if not img then return nil end
 	if wrapH == true or wrapH == "REPEAT" then u = u % 1 end
@@ -80,7 +80,7 @@ local function texel(path, u, v, wrapH, wrapV)
 	return r / 255, g / 255, b / 255, (a or 255) / 255
 end
 
--- (2.9.1) a drifting Glass layer (FX.Living.Motion 12d, tex.wuberGlass) moves under the words all the time, so its
+-- (2.9.1) a drifting Glass layer (FX.Living.Motion 12d, tex.wappiGlass) moves under the words all the time, so its
 -- worst moment counts, not the one the test happens to see: the brightest texel of the file for a layer that adds
 -- or lays light over the screen (ADD, BLEND), the darkest for one that darkens it (MOD). Every third texel each way.
 local worstCache = {}
@@ -88,8 +88,8 @@ local function worstTexel(path, blend)
 	local key = path .. "|" .. tostring(blend)
 	if worstCache[key] ~= nil then return unpack(worstCache[key]) end
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/wuber/", 1, true)
-	local img = i and (readTga("Wuber/" .. p:sub(i + 13)) or readTga("Wuber/" .. p:sub(i + 13) .. ".tga"))
+	local i = p:lower():find("addons/wappi/", 1, true)
+	local img = i and (readTga("Wappi/" .. p:sub(i + 13)) or readTga("Wappi/" .. p:sub(i + 13) .. ".tga"))
 	if not img then worstCache[key] = { nil } return nil end
 	local dark = blend == "MOD"
 	local best, br, bg, bb, ba
@@ -191,10 +191,10 @@ local function sample(tx, x, y)
 			u, v = co[1] + (co[2] - co[1]) * fu, co[3] + (co[4] - co[3]) * fv
 		end
 		local tr, tg, tb, ta
-		if tx.obj.wuberGlass then
+		if tx.obj.wappiGlass then
 			tr, tg, tb, ta = worstTexel(s.texture, s.blend)
 		else
-			tr, tg, tb, ta = texel(s.texture, u, v, s.wrapH or tx.obj.wuberWrap, s.wrapV or tx.obj.wuberWrap)
+			tr, tg, tb, ta = texel(s.texture, u, v, s.wrapH or tx.obj.wappiWrap, s.wrapV or tx.obj.wappiWrap)
 		end
 		if not tr then return nil end
 		cr, cg, cb, ca = tr, tg, tb, ta
@@ -273,8 +273,8 @@ local function measure(client, win, label, bad, counted)
 		local cr, tc, bg, top = judgeText(ft, texs)
 		counted.seen[label] = (counted.seen[label] or 0) + 1
 		if cr < MIN then
-			local under = top and (tostring(top.s.texture):gsub("^.*[/\\]", "") .. "/" .. tostring(top.obj.wuberColor or "fixed")) or "nothing"
-			bad[#bad + 1] = ("%s: '%s' %.2f:1 (text %.2f %.2f %.2f [%s] on %.2f %.2f %.2f, %s)"):format(label, ft.text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):sub(1, 28), cr, tc[1], tc[2], tc[3], tostring(ft.obj.wuberColor or "fixed"), bg[1], bg[2], bg[3], under)
+			local under = top and (tostring(top.s.texture):gsub("^.*[/\\]", "") .. "/" .. tostring(top.obj.wappiColor or "fixed")) or "nothing"
+			bad[#bad + 1] = ("%s: '%s' %.2f:1 (text %.2f %.2f %.2f [%s] on %.2f %.2f %.2f, %s)"):format(label, ft.text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):sub(1, 28), cr, tc[1], tc[2], tc[3], tostring(ft.obj.wappiColor or "fixed"), bg[1], bg[2], bg[3], under)
 		end
 	end
 end

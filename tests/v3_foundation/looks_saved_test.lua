@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function world(saved, name)
 	local w = T.newWorld()
-	local c = T.rider(w, name or T.TESTCHAR, { saved = saved and { Wuber = saved } or nil })
+	local c = T.rider(w, name or T.TESTCHAR, { saved = saved and { Wappi = saved } or nil })
 	T.settle(w)
 	return w, c, c.W, c.W.Theme
 end
@@ -84,7 +84,7 @@ test("v3 looks: the pick is put on when the game says the player's name only aft
 	for _, late in ipairs({ false, true }) do
 		w = T.newWorld()
 		local known, unknown = not late, 0
-		local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = saved }, prepare = function(env, client)
+		local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = saved }, prepare = function(env, client)
 			local name, fire = env.UnitName, client.fire
 			env.UnitName = function(unit)
 				if unit == "player" and not known then
@@ -104,7 +104,7 @@ test("v3 looks: the pick is put on when the game says the player's name only aft
 		eq(c.W.Theme.LookId(), id, what .. "his own look is on") eq(c.W.Theme.Look("frame"), 9, what .. "with its frame")
 		c.W.Theme.SetLookValue("portal", 0)
 		eq(c.W.Theme.LookId(), id, what .. "a change goes into it, not into a new copy") c.W.Theme.SetLookValue("portal", nil)
-		eq(#w.errors, 0, "no Lua errors") eq(c.W.lastError, nil, "and none of Wuber's")
+		eq(#w.errors, 0, "no Lua errors") eq(c.W.lastError, nil, "and none of Wappi's")
 		saved = c.W.db
 		T.clean(w)
 	end
@@ -157,7 +157,7 @@ test("v3 looks: save, save again under the same name, delete", function()
 	for i = 1, 20 do ok(Th.SaveLook("Look " .. i), "look " .. i) end
 	id, why = Th.SaveLook("One more")
 	eq(id, nil, "twenty names are enough") eq(why, "full", "and why") ok(Th.SaveLook("Look 7"), "a name that is there still works")
-	eq(#w.errors, 0, "no Lua errors") eq(W.lastError, nil, "and none of Wuber's")
+	eq(#w.errors, 0, "no Lua errors") eq(W.lastError, nil, "and none of Wappi's")
 	T.clean(w)
 end)
 
@@ -169,7 +169,7 @@ test("v3 looks: broken saved data is put right, never an error; the rest of the 
 		wild = { own = { own1 = { of = "nobody", title = 5, set = { glass = "lots", frame = 1000, ["main.h"] = 5, island = {} } }, own2 = 3, mix = { of = "slab", set = { glass = 1 } }, [4] = {} }, pick = { a = "gone" }, last = -1 },
 	}) do
 		local w, _, W, Th = world({ looks = looks, theme = "fel", glass = 15, sound = false })
-		eq(#w.errors, 0, name .. ": no Lua errors") eq(W.lastError, nil, name .. ": none of Wuber's")
+		eq(#w.errors, 0, name .. ": no Lua errors") eq(W.lastError, nil, name .. ": none of Wappi's")
 		eq(Th.LookId(), "mix", name .. ": The Mix") eq(Th.Look("glass"), 22, name .. ": as it was built")
 		eq(W.db.theme, "fel", name .. ": the theme") eq(W.db.glass, 15, name .. ": the older Glass") eq(W.db.sound, false, name .. ": the sound")
 		if name == "wild" then

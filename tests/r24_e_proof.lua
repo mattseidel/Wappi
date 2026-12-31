@@ -1,4 +1,4 @@
--- Proof for F1: through Wuber's own animation helpers (Theme.Anim: A.SlideIn on every Drive screen,
+-- Proof for F1: through Wappi's own animation helpers (Theme.Anim: A.SlideIn on every Drive screen,
 -- A.ZoomIn on the window), a texture's Region:SetAlpha is held while the Alpha animation plays, as the game
 -- does (alpha probe, 20 Nov), and is taken once it has ended. Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -25,7 +25,7 @@ end
 local function check(how, play)
 	local w, A, f, t = setup()
 	local saved = H.ALPHA_HOLD
-	H.ALPHA_HOLD = "anim" -- the client's rule, whatever WUBER_ALPHA_HOLD a run sets
+	H.ALPHA_HOLD = "anim" -- the client's rule, whatever WAPPI_ALPHA_HOLD a run sets
 	play(A, f)
 	w:advance(0.05)
 	ok(H.underAlphaAnim(t), how .. ": an Alpha animation plays over the texture")

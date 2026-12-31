@@ -1,6 +1,6 @@
 local T = ...
 
--- 20261220-105441-H-Wuber-Net-Rings-lua
+-- 20261220-105441-H-Wappi-Net-Rings-lua
 do
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -61,7 +61,7 @@ test("pitrickle rings retries a dropped D push for a target not in fb.riders", f
 end)
 end
 
--- 20261219-081846-H-Wuber-Net-Rings-lua
+-- 20261219-081846-H-Wappi-Net-Rings-lua
 do
 local test, eq, ok = T.test, T.eq, T.ok
 local newWorld, clean = T.newWorld, T.clean

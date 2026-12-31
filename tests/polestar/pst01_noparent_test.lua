@@ -1,6 +1,6 @@
 -- PST-01 part A (Polestar): with the game's Gamepad UI on, a frame CREATED with a parent that sits inside an open game
 -- window (the world map) makes the game rebuild that window's navigation inside the addon's code and taints the map.
--- The cure: create the frame with NO parent, then SetParent. These tests prove the promise: no Wuber CreateFrame call is
+-- The cure: create the frame with NO parent, then SetParent. These tests prove the promise: no Wappi CreateFrame call is
 -- given a parent that is the world map or under it, and every such frame still ends up where it was (same parent, same
 -- level and strata). Also W.GamepadUI (Core.Runtime). Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -16,7 +16,7 @@ local function under(f, map)
 	return false
 end
 
--- wraps the client's CreateFrame: notes every call made from Wuber's own files (file and line, the parent given, the
+-- wraps the client's CreateFrame: notes every call made from Wappi's own files (file and line, the parent given, the
 -- frame made); a call whose parent is the map or under it goes in rec.bad
 local function watch(r)
 	local env = r.env
@@ -24,9 +24,9 @@ local function watch(r)
 	local rec = { calls = {}, bad = {}, made = {} }
 	env.CreateFrame = function(ftype, name, parent, ...)
 		local f = old(ftype, name, parent, ...)
-		-- the Wuber line that asked, past the map helper that makes the frame
+		-- the Wappi line that asked, past the map helper that makes the frame
 		local file, line
-		local dir = (H.ADDONS.Wuber):gsub("\\", "/")
+		local dir = (H.ADDONS.Wappi):gsub("\\", "/")
 		for level = 2, 12 do
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
@@ -81,7 +81,7 @@ local function drive()
 	return w, r, rec, map
 end
 
-test("pst01 noparent: no Wuber frame is created with a parent under the world map, and each still ends up under it", function()
+test("pst01 noparent: no Wappi frame is created with a parent under the world map, and each still ends up under it", function()
 	local w, r, rec, map = drive()
 	local seen = {}
 	for _, c in ipairs(rec.calls) do seen[c.file] = true end
@@ -89,7 +89,7 @@ test("pst01 noparent: no Wuber frame is created with a parent under the world ma
 	local lines = {}
 	for _, c in ipairs(rec.bad) do lines[#lines + 1] = c.file .. ":" .. tostring(c.line) end
 	eq(#rec.bad, 0, "CreateFrame was given a parent under the map at: " .. table.concat(lines, ", "))
-	-- where they ended: the frames Wuber's map files made are under the map (or, for the one not shown, still parented)
+	-- where they ended: the frames Wappi's map files made are under the map (or, for the one not shown, still parented)
 	local made, bare = 0, {}
 	for _, c in ipairs(rec.calls) do
 		if c.file:find("^UI/Map/") then
@@ -107,7 +107,7 @@ test("pst01 noparent: no Wuber frame is created with a parent under the world ma
 	T.clean(w)
 end)
 
-test("pst01 noparent: a pin still takes a real click (it is the topmost frame at its centre) and opens Wuber on that driver", function()
+test("pst01 noparent: a pin still takes a real click (it is the topmost frame at its centre) and opens Wappi on that driver", function()
 	local w, r, rec, map = drive()
 	local child = map.ScrollContainer.Child
 	local pin
@@ -121,7 +121,7 @@ test("pst01 noparent: a pin still takes a real click (it is the topmost frame at
 	r.W.UI.Show = function(screen, arg) shown[#shown + 1] = tostring(screen) .. ":" .. tostring(arg) end
 	r:clickOn(pin)
 	w:advance(0.2)
-	eq(shown[1], "confirm:bob stone", "the click opens Wuber on Confirm for that driver")
+	eq(shown[1], "confirm:bob stone", "the click opens Wappi on Confirm for that driver")
 	T.clean(w)
 end)
 

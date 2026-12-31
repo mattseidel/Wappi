@@ -1,4 +1,4 @@
--- Mutation guard tests for Wuber/UI/Rider/Home.lua.
+-- Mutation guard tests for Wappi/UI/Rider/Home.lua.
 -- Each test guards one or more unprotected lines against player-visible promises.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -40,14 +40,14 @@ local function hoverBody(c, region)
 	return text
 end
 
--- guards Wuber/UI/Rider/Home.lua:209 (local value -> nil: raidAction loses W.Drive)
--- guards Wuber/UI/Rider/Home.lua:212 (if cond negated: queued state inverted on click)
--- guards Wuber/UI/Rider/Home.lua:213 (drop statement: RaidCancel not called when queued)
--- guards Wuber/UI/Rider/Home.lua:214 (drop statement: off summon list toast missing)
--- guards Wuber/UI/Rider/Home.lua:216 (swap or->and: RaidAsk error toast broken)
--- guards Wuber/UI/Rider/Home.lua:217 (drop statement: RaidAsk toast missing)
--- guards Wuber/UI/Rider/Home.lua:935 (drop statement: clicking main button in raid mode does nothing)
--- guards Wuber/UI/Rider/Home.lua:944 (return -> nil: main button raid tooltip body missing)
+-- guards Wappi/UI/Rider/Home.lua:209 (local value -> nil: raidAction loses W.Drive)
+-- guards Wappi/UI/Rider/Home.lua:212 (if cond negated: queued state inverted on click)
+-- guards Wappi/UI/Rider/Home.lua:213 (drop statement: RaidCancel not called when queued)
+-- guards Wappi/UI/Rider/Home.lua:214 (drop statement: off summon list toast missing)
+-- guards Wappi/UI/Rider/Home.lua:216 (swap or->and: RaidAsk error toast broken)
+-- guards Wappi/UI/Rider/Home.lua:217 (drop statement: RaidAsk toast missing)
+-- guards Wappi/UI/Rider/Home.lua:935 (drop statement: clicking main button in raid mode does nothing)
+-- guards Wappi/UI/Rider/Home.lua:944 (return -> nil: main button raid tooltip body missing)
 test("mutation b5 ui rider home: main button in raid mode asks, cancels, and shows tooltip", function()
 	local w, c, W, UI = openHome()
 	local DR = W.Drive
@@ -108,12 +108,12 @@ test("mutation b5 ui rider home: main button in raid mode asks, cancels, and sho
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Home.lua:643 (drop statement: SendChannel Q fallback not called)
--- guards Wuber/UI/Rider/Home.lua:644 (drop statement: SendChannel Q fallback not treated as ok)
--- guards Wuber/UI/Rider/Home.lua:652 (drop statement: offline ping toast missing)
--- guards Wuber/UI/Rider/Home.lua:654 (drop statement: cooldown pingAt adjustment missing)
--- guards Wuber/UI/Rider/Home.lua:655 (drop statement: cooldown toast missing)
--- guards Wuber/UI/Rider/Home.lua:657 (drop statement: generic ping failure toast missing)
+-- guards Wappi/UI/Rider/Home.lua:643 (drop statement: SendChannel Q fallback not called)
+-- guards Wappi/UI/Rider/Home.lua:644 (drop statement: SendChannel Q fallback not treated as ok)
+-- guards Wappi/UI/Rider/Home.lua:652 (drop statement: offline ping toast missing)
+-- guards Wappi/UI/Rider/Home.lua:654 (drop statement: cooldown pingAt adjustment missing)
+-- guards Wappi/UI/Rider/Home.lua:655 (drop statement: cooldown toast missing)
+-- guards Wappi/UI/Rider/Home.lua:657 (drop statement: generic ping failure toast missing)
 test("mutation b5 ui rider home: Ping drivers button handles SendChannel fallback, offline, cooldown and error", function()
 	local w, c, W, UI = openHome()
 	local origPing = W.Ping

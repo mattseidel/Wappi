@@ -10,7 +10,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local function where(slots, opts)
 	opts = opts or {}
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false, stowOff = opts.off or nil } },
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = { coach = false, stowOff = opts.off or nil } },
 		locale = opts.locale, languageOn = opts.locale ~= nil })
 	w:advance(15)
 	local W = r.W
@@ -72,7 +72,7 @@ local function under(s, f, why)
 	ok(f:GetTop() <= s.where.allBtn:GetBottom(), why .. "under See all drivers")
 	ok(f:GetBottom() >= s.where:GetBottom() and f:GetLeft() >= s.where:GetLeft() and f:GetRight() <= s.where:GetRight(), why .. "inside the page")
 	local shelf = s.shelf
-	if shelf and shelf:IsShown() then ok(f:GetBottom() >= shelf:GetTop(), why .. "clear of Wuber Eats") end
+	if shelf and shelf:IsShown() then ok(f:GetBottom() >= shelf:GetTop(), why .. "clear of Wappi Eats") end
 end
 
 test("stow chip: a Horde rider in Orgrimmar with one driver listed sees A Stowaway is here! at the bottom of Where to?", function()
@@ -102,7 +102,7 @@ test("stow chip: every spot of the day picked up is one quiet line, and a day wi
 	local chip, said = bottom(s)
 	ok(chip and chip == chipFrame(s), "the chip: the row has nothing to say")
 	eq(said, W.L["All of today's Stowaways picked up."], "in words (until 24 Dec a dot beside the page's name, with these words as its tip)")
-	eq(chip.wuberTip.text(chip), W.L["All of today's Stowaways picked up."], "the tip says so too")
+	eq(chip.wappiTip.text(chip), W.L["All of today's Stowaways picked up."], "the tip says so too")
 	eq(chip:GetHeight(), 24, "one line high")
 	under(s, chip, "")
 	eq(#w.errors, 0, table.concat(w.errors, "; "))
@@ -204,10 +204,10 @@ test("stow chip: when the words do not fit on one line the chip shows the count 
 		if state == "count" then
 			eq(chip.label:GetText(), "3", "the count alone, not the sentence")
 			ok(H.visible(chip.label), "and it shows")
-			eq(chip.wuberTip.text(chip), "3 Stowaways out today", "the sentence is in the tip")
+			eq(chip.wappiTip.text(chip), "3 Stowaways out today", "the sentence is in the tip")
 		else
 			ok(not H.visible(chip.label), "the dot alone")
-			eq(chip.wuberTip.text(chip), "A Stowaway is here!", "the sentence is in the tip")
+			eq(chip.wappiTip.text(chip), "A Stowaway is here!", "the sentence is in the tip")
 		end
 		eq(#w.errors, 0, table.concat(w.errors, "; "))
 		T.clean(w)

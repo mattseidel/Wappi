@@ -69,7 +69,7 @@ end)
 end
 
 do
--- Tests for DR.OopsMigrate in Wuber/Drive/Book.lua.
+-- Tests for DR.OopsMigrate in Wappi/Drive/Book.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -151,7 +151,7 @@ end)
 end
 
 do
--- Tests for DR.DefaultAdvertLine in Wuber/Drive/Service.lua.
+-- Tests for DR.DefaultAdvertLine in Wappi/Drive/Service.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -165,7 +165,7 @@ end
 test("DefaultAdvertLine returns non-empty line without leading tag", function()
 	local w, c = makeClient()
 	local DR = c.W.Drive
-	local tag = c.W.ADVERT_TAG or "[Wuber]"
+	local tag = c.W.ADVERT_TAG or "[Wappi]"
 
 	local line = DR.DefaultAdvertLine()
 	ok(type(line) == "string" and line ~= "", "returns non-empty advert string")

@@ -36,7 +36,7 @@ test("run1 k: no GetRealmName, UnitFullName names the EU PvE realm: the ruleset 
 	T.clean(w)
 end)
 
-test("run1 k: UnitFullName gives no realm Wuber can read (empty, a bare 'Forever'): the ruleset stays unknown, nothing assumed", function()
+test("run1 k: UnitFullName gives no realm Wappi can read (empty, a bare 'Forever'): the ruleset stays unknown, nothing assumed", function()
 	for _, realm in ipairs({ "", "Forever", false }) do
 		local w = T.newWorld()
 		local r = make(w, T.TESTCHAR)

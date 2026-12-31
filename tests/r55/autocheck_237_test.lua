@@ -1,23 +1,23 @@
--- (#237) the Lab Auto check's own mistakes after 2.4.3 run 3 (lab/WuberLab, dev only; Wuber is unchanged). The Lab is never shipped.
+-- (#237) the Lab Auto check's own mistakes after 2.4.3 run 3 (lab/WappiLab, dev only; Wappi is unchanged). The Lab is never shipped.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/AutoKeys.lua") then
 	test("autocheck 237: lab not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local function world()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.IsInGuild = function() return true end
-	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Wuber", "WuberLab" })[i] end,
+	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Wappi", "WappiLab" })[i] end,
 		IsAddOnLoaded = function() return true end }
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	c.env.GetCurrentKeyBoardFocus = function()
@@ -34,7 +34,7 @@ end
 
 local function autoRun(words, before)
 	local w, c = world()
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	if before then before(c) end
 	local started, why = L.AutoStart({ words = words })
 	ok(started, "the Auto check started: " .. tostring(why))
@@ -64,10 +64,10 @@ local function stepRows(last, step)
 	return out
 end
 local function screenOf(c, id)
-	for _, s in ipairs(c.ns.WuberLab.AUTO_SCREENS) do if s.id == id then return s end end
+	for _, s in ipairs(c.ns.WappiLab.AUTO_SCREENS) do if s.id == id then return s end end
 end
 
--- an EditBox inside the Wuber window that listens for keys the way the client lets a box do it
+-- an EditBox inside the Wappi window that listens for keys the way the client lets a box do it
 local function addBox(c, focus)
 	local win = c.W.UI.state.win
 	local eb = c.env.CreateFrame("EditBox", nil, win)
@@ -112,7 +112,7 @@ end)
 local function textAndCue(c, rowAlpha)
 	local win = c.W.UI.state.win
 	local base = win:GetFrameLevel() or 1
-	local row = c.env.CreateFrame("Frame", "WuberRaidProbeRow", win)
+	local row = c.env.CreateFrame("Frame", "WappiRaidProbeRow", win)
 	row:SetSize(200, 20)
 	row:SetPoint("CENTER", win, "CENTER", 0, 0)
 	row:SetFrameLevel(base + 100)
@@ -123,7 +123,7 @@ local function textAndCue(c, rowAlpha)
 	fs:SetPoint("LEFT", tf, "LEFT", 0, 0)
 	fs:SetText("Probe words under a row")
 	row:SetAlpha(rowAlpha)
-	local cue = c.env.CreateFrame("Frame", "WuberRaidProbeCue", win)
+	local cue = c.env.CreateFrame("Frame", "WappiRaidProbeCue", win)
 	cue:SetSize(70, 40)
 	cue:SetPoint("LEFT", row, "CENTER", -10, 0)
 	cue:SetFrameLevel(base + 200)
@@ -136,7 +136,7 @@ end
 local function underOf(rowAlpha)
 	local w, c = world()
 	textAndCue(c, rowAlpha)
-	local row = c.env.WuberRaidProbeRow
+	local row = c.env.WappiRaidProbeRow
 	local mt = getmetatable(row)
 	local was = mt.__index
 	mt.__index = function(t, k)
@@ -145,7 +145,7 @@ local function underOf(rowAlpha)
 		return was[k]
 	end
 	w:advance(1)
-	local F = c.ns.WuberLab.AutoLook(c.W, "raid probe")
+	local F = c.ns.WappiLab.AutoLook(c.W, "raid probe")
 	mt.__index = was
 	clean(w)
 	local mine = {}
@@ -170,9 +170,9 @@ test("autocheck 237: the under check still finds a drawn text half under a cue b
 	ok(#u >= 1, "found: " .. table.concat(u, " | "))
 end)
 
--- each probe, run through the Auto check on the current Wuber: it must pass (these fail on the Lab before the fix)
+-- each probe, run through the Auto check on the current Wappi: it must pass (these fail on the Lab before the fix)
 local function passes(id, step, why)
-	test("autocheck 237: " .. step .. " passes on the current Wuber (" .. why .. ")", function()
+	test("autocheck 237: " .. step .. " passes on the current Wappi (" .. why .. ")", function()
 		local last, c, w = autoRun({ id })
 		local r = stepRows(last, step)
 		ok(#r >= 1, "a row for " .. step)
@@ -208,7 +208,7 @@ local function fontRows(size11Factor, zeroExtra, bigFactor)
 		end
 		return v
 	end
-	-- Wuber's table says what the fake game draws, with size 11 set so that the game is size11Factor wider than the table
+	-- Wappi's table says what the fake game draws, with size 11 set so that the game is size11Factor wider than the table
 	local T2 = c.W.Theme
 	local scratch = c.env.UIParent:CreateFontString(nil, "OVERLAY")
 	T2.MeasureText = function(text, size, wt)
@@ -216,7 +216,7 @@ local function fontRows(size11Factor, zeroExtra, bigFactor)
 		scratch:SetText(text)
 		return scratch:GetStringWidth() * 1.03 / (size == 11 and size11Factor or (bigFactor or 1))
 	end
-	local rows = c.ns.WuberLab.AutoFontCheck(c.W)
+	local rows = c.ns.WappiLab.AutoFontCheck(c.W)
 	mt.__index = was
 	local by = {}
 	for _, r in ipairs(rows) do by[r.name] = r.status .. " " .. tostring(r.detail) end

@@ -32,24 +32,24 @@ local function scene(there, mine)
 	P.knows(w, r, P.DRIVER)
 	return w, d, r, r.W.drivers[P.key(P.DRIVER)]
 end
--- the game's own box or Wuber's button, landed beside the driver
-local function take(w, d, r, wuber)
+-- the game's own box or Wappi's button, landed beside the driver
+local function take(w, d, r, wappi)
 	P.wait(w, 20, "the summon box", function() return r.player.pendingSummon end)
 	w:advance(3)
 	eq(P.state(r), "portal", "the box is up and nobody has landed")
 	eq(P.rowState(d, P.RIDER) ~= "arrived", true, "nor for the driver")
-	if wuber then ok(r.W.AcceptSummon()) else r.env.C_SummonInfo.ConfirmSummon() end
+	if wappi then ok(r.W.AcceptSummon()) else r.env.C_SummonInfo.ConfirmSummon() end
 	w:advance(3)
 	ok(yards(r.player, d.player) < 1, "control: beside the driver")
 end
-local function whole(w, d, r, wuber)
+local function whole(w, d, r, wappi)
 	P.reach(w, r, "ingroup")
 	w:advance(12)
 	eq(P.state(r), "ingroup", "in the group, and not landed before the summon")
 	eq(P.rowState(d, P.RIDER), "joined", "the driver has somebody to summon")
 	P.cast(w, d, P.RIDER)
 	P.portal(w, P.CLICK1, P.CLICK2)
-	take(w, d, r, wuber)
+	take(w, d, r, wappi)
 	P.reach(w, r, "arrived", 5)
 	eq(P.rowState(d, P.RIDER), "arrived", "landed for the driver too")
 	eq(r.popups.CONFIRM_SUMMON, nil, "the game's box is gone")
@@ -59,13 +59,13 @@ local function whole(w, d, r, wuber)
 	eq(d.W.Drive.session.copper, 10000, "the driver has the fare")
 end
 
-for _, wuber in ipairs({ true, false }) do
-	test("same zone 2931: far from the driver a rider books, is summoned, lands and pays (" .. (wuber and "Wuber's button" or "the game's box") .. ")", function()
+for _, wappi in ipairs({ true, false }) do
+	test("same zone 2931: far from the driver a rider books, is summoned, lands and pays (" .. (wappi and "Wappi's button" or "the game's box") .. ")", function()
 		local w, d, r, row = scene(MILL, LAKE)
 		eq(row.dest, STONE, "control: the driver says the zone")
 		eq(r.W.DestHere(), STONE, "control: and the rider is in it")
 		P.request(w, r, P.DRIVER)
-		whole(w, d, r, wuber)
+		whole(w, d, r, wappi)
 		T.clean(w)
 	end)
 end
@@ -81,7 +81,7 @@ test("same zone 2931: the place's button books the driver who is far, and leaves
 	r.W.UI.Show("place", STONE)
 	w:advance(3)
 	P.answer(w, r)
-	P.clickWords(r, { "Summon me · up to %s", "Summon me · %s" }, "WuberRequestButton")
+	P.clickWords(r, { "Summon me · up to %s", "Summon me · %s" }, "WappiRequestButton")
 	w:advance(0.3)
 	eq(r.W.ride.driverKey, P.key(P.DRIVER))
 	whole(w, d, r, true)

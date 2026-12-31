@@ -94,7 +94,7 @@ test("breakit Drive.Queue: a rider waiting for the summon who pays by trade is s
 	    w:advance(4)
 	    local c = a.W.Drive.Find('Dan Miller')
 	    c.price = 5000
-	    c.wuberVer = '2.3.0'
+	    c.wappiVer = '2.3.0'
 	    a.W.Drive.SetState(c, C[1])
 	    local before = a.W.Drive.session.rides
 	    a.W.Drive.Do('PAID', 'Dan Miller', 5000)
@@ -118,7 +118,7 @@ test("breakit Drive.Queue: a lead who gives a clear request is invited (2 cases)
 		local C = { select(2, unpack(case)) }
 		local good, err = pcall(function()
 	  local function saved(me, captain, crew)
-	    return { Wuber = { chars = { [string.lower(me)] = { crew = crew, captain = captain, wizard = true } } } }
+	    return { Wappi = { chars = { [string.lower(me)] = { crew = crew, captain = captain, wizard = true } } } }
 	  end
 	  local w = T.newWorld()
 	  local a = T.driver(w, T.ANA, { spot = 'Orgrimmar', saved = saved(T.ANA, '', { { name = T.BEA, role = 'lock', app = true } }) })

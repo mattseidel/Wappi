@@ -1,5 +1,5 @@
 -- 2.6.2 step 09c: The "First fare!" card on a driver's first paid ride ever. (3.0.0) It never comes over the game: the fare waits as a line at the
--- top of Wuber's window for the next time it is open, and a click on the line opens the card.
+-- top of Wappi's window for the next time it is open, and a click on the line opens the card.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -69,11 +69,11 @@ test("first fare card: first paid ride ever waits in the window, a click shows t
 	shownTexts(d, "First fare!", "50s from Dan", "Learner \194\183 1 of 10 to Cabbie", "Tell the guild")
 	eq(d.W.Char().firstFareSeen, true, "firstFareSeen saved")
 	eq(#(w.guildPosts or {}), 0, "no guild post without clicking Tell the guild")
-	local b = d.env.WuberShareButton
-	ok(b and b:IsVisible(), "real WuberShareButton overlay is visible over Tell the guild")
+	local b = d.env.WappiShareButton
+	ok(b and b:IsVisible(), "real WappiShareButton overlay is visible over Tell the guild")
 	d:clickOn(b)
 	eq(#(w.guildPosts or {}), 1, "one guild post after clicking Tell the guild")
-	ok(w.guildPosts[1].text:find("%[Wuber%] Anita"), "guild post names Anita")
+	ok(w.guildPosts[1].text:find("%[Wappi%] Anita"), "guild post names Anita")
 	local d2 = w:reload(d) or d
 	w:advance(5)
 	eq(line(w, d2), nil, "after a reload it is not said again")
@@ -121,9 +121,9 @@ test("first fare card: Tell the guild pill tooltip describes the first fare and 
 	d.W.Fire("DRIVE_PAID", "Dan Miller", 5000, 0, nil, true, "t", 5000)
 	openCard(w, d)
 	local pill = pillOf(d):GetParent()
-	local firstTip = pill.wuberTip and pill.wuberTip.text or ""
+	local firstTip = pill.wappiTip and pill.wappiTip.text or ""
 	ok(not firstTip:find("new title", 1, true), "first fare pill tooltip must not say new title (got: " .. firstTip .. ")")
-	ok(firstTip:find("first Wuber fare", 1, true) ~= nil, "first fare pill tooltip describes first Wuber fare (got: " .. firstTip .. ")")
+	ok(firstTip:find("first Wappi fare", 1, true) ~= nil, "first fare pill tooltip describes first Wappi fare (got: " .. firstTip .. ")")
 	local rankCard = cardOf(pill)
 	ok(rankCard ~= nil, "found rankCard")
 	rankCard:Close(true)
@@ -136,7 +136,7 @@ test("first fare card: Tell the guild pill tooltip describes the first fare and 
 	w:advance(1)
 	shownTexts(d, "New title", "Cabbie")
 	local rankPill = pillOf(d):GetParent()
-	local rankTip = rankPill.wuberTip and rankPill.wuberTip.text or ""
+	local rankTip = rankPill.wappiTip and rankPill.wappiTip.text or ""
 	ok(rankTip:find("your new title and your verified summons", 1, true) ~= nil, "rank card restores title tooltip (got: " .. rankTip .. ")")
 	T.clean(w)
 end)

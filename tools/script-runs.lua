@@ -1,4 +1,4 @@
--- tools/script-runs.lua: what Wuber's costliest single script runs cost in the fake game.
+-- tools/script-runs.lua: what Wappi's costliest single script runs cost in the fake game.
 --
 --   lua5.1 tools/script-runs.lua [--addon <dir>] [--budget]     (from the repo or a worktree)
 --
@@ -7,7 +7,7 @@
 -- public chat, toasts, the search for a place clear of the action bars) and prints, for each, its costliest single run:
 -- addon instructions, widget calls, widgets made (tests/lib/runmeter.lua), its budget and how much of it is used.
 -- Counters only, no clock: the same numbers on every machine. --addon <dir> measures another copy of the addon (the
--- folder must be named Wuber); --budget prints a Runs.BUDGET table at one and a half times the measured numbers.
+-- folder must be named Wappi); --budget prints a Runs.BUDGET table at one and a half times the measured numbers.
 local here = (arg and arg[0] or "tools/script-runs.lua"):gsub("\\", "/"):match("^(.*)/[^/]*$") or "."
 local root = here .. "/.."
 local addonDir, budget
@@ -24,7 +24,7 @@ end
 package.path = root .. "/tests/?.lua;" .. package.path
 arg[0] = root .. "/tests/run.lua" -- the harness finds the repository from the running script's path
 local H = require("harness")
-if addonDir then H.ADDONS.Wuber = (addonDir:gsub("\\", "/"):gsub("/+$", "")) end
+if addonDir then H.ADDONS.Wappi = (addonDir:gsub("\\", "/"):gsub("/+$", "")) end
 local M = dofile(root .. "/tests/lib/runmeter.lua")(H)
 if not M.ok then io.stderr:write("script-runs: the harness's widget classes were not found\n") os.exit(2) end
 local Runs = dofile(root .. "/tests/speed/runs.lua")

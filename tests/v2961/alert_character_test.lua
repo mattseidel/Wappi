@@ -5,34 +5,34 @@
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "297 alert"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local WUB = "Wuber Rocks" -- the alert character
+local WUB = "Wappi Rocks" -- the alert character
 
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local function bell(c) return c.W.db.drive.bell end
-local function asks(c) return c.env.StaticPopup_FindVisible("WUBER_ALERT_WINDOW") ~= nil end
+local function asks(c) return c.env.StaticPopup_FindVisible("WAPPI_ALERT_WINDOW") ~= nil end
 local function question(c)
-	local dlg = c.env.StaticPopupDialogs["WUBER_ALERT_WINDOW"]
+	local dlg = c.env.StaticPopupDialogs["WAPPI_ALERT_WINDOW"]
 	return asks(c) and dlg and dlg.text or ""
 end
 -- the player presses Yes (true), No (false) or something else of the game puts the question away ("override")
 local function press(c, how)
 	ok(asks(c), "the question is on screen")
-	local dlg = c.env.StaticPopupDialogs["WUBER_ALERT_WINDOW"]
-	c.env.StaticPopup_Hide("WUBER_ALERT_WINDOW")
+	local dlg = c.env.StaticPopupDialogs["WAPPI_ALERT_WINDOW"]
+	c.env.StaticPopup_Hide("WAPPI_ALERT_WINDOW")
 	if how == true then dlg.OnAccept() elseif how == false then dlg.OnCancel(nil, nil, "clicked") else dlg.OnCancel(nil, nil, how) end
 end
 local function banner(c)
-	local f = c.env.WuberBell
+	local f = c.env.WappiBell
 	return f and f:IsShown() and f.lastText or nil
 end
-local function hello(c, from, names, service) c:fire("CHAT_MSG_ADDON", "WUBERT", "BH~1~" .. (service or "Taxi") .. "~" .. (names or key(from)) .. "~Swap Here~2.9.6", "WHISPER", from) end
-local function alert(c, from, text) c:fire("CHAT_MSG_ADDON", "WUBERT", "BE~1~Swap Here~" .. text, "WHISPER", from) end
+local function hello(c, from, names, service) c:fire("CHAT_MSG_ADDON", "WAPPIT", "BH~1~" .. (service or "Taxi") .. "~" .. (names or key(from)) .. "~Swap Here~2.9.6", "WHISPER", from) end
+local function alert(c, from, text) c:fire("CHAT_MSG_ADDON", "WAPPIT", "BE~1~Swap Here~" .. text, "WHISPER", from) end
 
 -- the alert character's window alone; bell: what the saved file holds
 local function window(saved, opts)
 	local w = T.newWorld()
 	local c = T.rider(w, WUB, { spot = "Orgrimmar", class = "MAGE", locale = opts and opts.locale, languageOn = opts and opts.locale and true or nil,
-		saved = saved and { Wuber = { drive = { bell = saved } } } or nil })
+		saved = saved and { Wappi = { drive = { bell = saved } } } or nil })
 	c.answersAlert = false -- (these tests press Yes and No themselves)
 	T.settle(w)
 	return w, c
@@ -199,7 +199,7 @@ test("297 alert: a question the game put away is no No", function()
 	eq(#bell(c).team, 1, "asked again, and known")
 	c.W.Drive.BellForget()
 	hello(c, T.ANA)
-	c.env.StaticPopup_Hide("WUBER_ALERT_WINDOW") -- (gone without any answer)
+	c.env.StaticPopup_Hide("WAPPI_ALERT_WINDOW") -- (gone without any answer)
 	hello(c, T.ANA)
 	press(c, true)
 	eq(#bell(c).team, 1, "asked again, and known")
@@ -226,7 +226,7 @@ test("297 alert: the question waits for a fight to end, and speaks the player's 
 	eq(asks(c), false, "not in a fight")
 	w:leaveCombat(c)
 	w:advance(3)
-	local dlg = c.env.StaticPopupDialogs["WUBER_ALERT_WINDOW"]
+	local dlg = c.env.StaticPopupDialogs["WAPPI_ALERT_WINDOW"]
 	ok(asks(c), "after it")
 	ok(question(c):find("Das ist mein Alarmfenster", 1, true) and dlg.button1 == "Ja" and dlg.button2 == "Nein", question(c))
 	T.clean(w)

@@ -48,7 +48,7 @@ test("r47 b2: the guide's tips are drawn behind the app's sheet while the world 
 	r.W.UI.ReplayCoach() w:advance(3)
 	w:openMap(r)
 	w:advance(1)
-	eq(r.env.WuberFrame:GetFrameStrata(), "FULLSCREEN_DIALOG", "control: the window rides above the open map")
+	eq(r.env.WappiFrame:GetFrameStrata(), "FULLSCREEN_DIALOG", "control: the window rides above the open map")
 	ok(#r:findText("Tip 1 of 5") > 0, "the tip card is built and shown")
 	local over, c = coveringTextures(r)
 	eq(#over, 0, "with the world map open the tip card (level " .. c:GetFrameLevel() .. ") is drawn behind " .. #over .. " opaque window textures: " .. table.concat(over, ", "))

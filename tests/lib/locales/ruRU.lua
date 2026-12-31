@@ -1,4 +1,4 @@
--- Locale data for Wuber's offline fake game: ruRU (Russian).
+-- Locale data for Wappi's offline fake game: ruRU (Russian).
 -- What a Classic-era World of Warcraft client (WoW: Forever, interface 1.15/16001) shows in this language.
 -- Sources: Polestar (GPL-3.0, Copyright (c) 2026 The Polestar authors) generated map/taxi/subzone/item names from the client's own tables;
 -- Questie and MapUtils locale files (zone, class, race names); warcraft.wiki.gg Localization info (channels, classes, races);

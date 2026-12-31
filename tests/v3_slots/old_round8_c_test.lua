@@ -67,7 +67,7 @@ test("r8 c: found - the live tracker per phase", function()
 	local s = show(w, r, "found")
 	local rv = r.W.UI.Ride()
 	-- (3.0.0) the line under the title says it, and the clickers have a row: words, count and one dot each at the portal
-	eq(s.sub.wuberText, "Anita is getting ready", "t")
+	eq(s.sub.wappiText, "Anita is getting ready", "t")
 	ok(H.visible(s.taps), "the clickers' row: " .. texts(r))
 	local phases = {
 		{ "c", 0, "Portal opening", "0 of 2 have clicked" }, { "h", 1, "Portal opening", "1 of 2 have clicked" }, { "h", 2, "Portal opening", "2 of 2 have clicked" },
@@ -77,16 +77,16 @@ test("r8 c: found - the live tracker per phase", function()
 		r.W.ride.ritual = { phase = p[1], tapped = p[2], need = 2, caster = "Anita Lift" }
 		r.W.UI.Refresh(true)
 		w:advance(1)
-		eq((s.title.wuberText:gsub("\n", " ")), p[3], "phase " .. p[1])
-		eq(H.visible(s.taps) and s.taps.count.wuberText or nil, p[4], "phase " .. p[1] .. " " .. p[2] .. ": how many clicked")
+		eq((s.title.wappiText:gsub("\n", " ")), p[3], "phase " .. p[1])
+		eq(H.visible(s.taps) and s.taps.count.wappiText or nil, p[4], "phase " .. p[1] .. " " .. p[2] .. ": how many clicked")
 	end
-	eq(s.sub.wuberText, "Summon sent - accept it!", "s")
+	eq(s.sub.wappiText, "Summon sent - accept it!", "s")
 	-- queued: the place in line
 	r.W.ride.state, r.W.ride.position = "accepted", 2
 	r.W.ride.ritual = { phase = "q", need = 2 }
 	r.W.UI.Refresh(true)
 	w:advance(1)
-	eq(s.queueText.wuberText, "You're 2nd in line", "q")
+	eq(s.queueText.wappiText, "You're 2nd in line", "q")
 	ok(H.visible(s.queue) and not H.visible(s.taps), "the queue line, and no clickers yet")
 	eq(r.W.UI.RitualText(rv) ~= nil, true, "UI.RitualText")
 	clean(w)
@@ -106,18 +106,18 @@ test("r8 c: found and done - the arrival share once per ride, grouped only; its 
 	r.W.UI.Refresh(true)
 	w:advance(1)
 	ok(not H.visible(s.tier) and H.visible(s.share), "the tier chip steps aside for Share")
-	eq(s.shareLine, "Summoned to Undercity by Mia with Wuber - about 9 min saved.", "the line")
+	eq(s.shareLine, "Summoned to Undercity by Mia with Wappi - about 9 min saved.", "the line")
 	r.W.ride.savedHow = "own"
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wuber - 9 min saved.", "measured: no about")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wappi - 9 min saved.", "measured: no about")
 	-- (round 9, C1) an hour or more ("1 h 5 min") still gives a line; Goldshire is a place, not "gold"
 	r.W.ride.saved = 3900
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wuber - 1 h 5 min saved.", "an hour: still a line")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wappi - 1 h 5 min saved.", "an hour: still a line")
 	r.W.ride.dest = "Goldshire"
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Goldshire by Mia with Wuber - 1 h 5 min saved.", "Goldshire passes")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Goldshire by Mia with Wappi - 1 h 5 min saved.", "Goldshire passes")
 	r.W.ride.dest = "Undercity"
 	r.W.ride.saved = 540
 	r.W.ride.saved = nil
-	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wuber.", "no time known: no time")
+	eq(r.W.UI.FlexText(r.W.UI.Ride()), "Summoned to Undercity by Mia with Wappi.", "no time known: no time")
 	ok(#s.shareLine <= 240 and not s.shareLine:lower():find("gold") and not s.shareLine:find("%d+[gs]%f[%s%p]"), "no price, no gold")
 	-- once per ride
 	r.W.UI.state.flexShared = { r8 = true }
@@ -186,15 +186,15 @@ local function wideWorld(pages)
 end
 
 -- screen units per window unit (the window's scale), and the side pane's left edge on screen
-local function unit(r) return R(r.env.WuberFrame).w / r.env.WuberFrame:GetWidth() end
-local function sideLeft(r) return R(r.env.WuberFrame).l + 360 * unit(r) end
+local function unit(r) return R(r.env.WappiFrame).w / r.env.WappiFrame:GetWidth() end
+local function sideLeft(r) return R(r.env.WappiFrame).l + 360 * unit(r) end
 local function errs(w, r)
 	return " [errors: " .. table.concat(w.errors or {}, " / ") .. ((r and r.W.lastError) and (" / last: " .. r.W.lastError) or "") .. "]"
 end
 
 -- the left (primary) pane of the window: x from its left edge to 360
 local function inLeft(r, f)
-	local win = R(r.env.WuberFrame)
+	local win = R(r.env.WappiFrame)
 	local a = R(f)
 	return a.l >= win.l - 0.5 and a.l + a.w <= sideLeft(r) + 0.5
 end
@@ -235,7 +235,7 @@ test("r8 c: I29 - '10th ride with Mia' under the driver folded and unfolded; Abo
 	w:advance(1)
 	ok(not UI.Fold.IsUnfolded(), "folded")
 	stands("confirm folded", two)
-	ok(s.again.wuberTip, "the chip has a tooltip")
+	ok(s.again.wappiTip, "the chip has a tooltip")
 	-- a first ride: no chip, and the card says so
 	r.W.db.rides = {}
 	UI.Refresh(true)
@@ -274,7 +274,7 @@ local function netDriver(w, extra)
 	return d
 end
 
--- Wuber on 2.3.0, the window folded and open
+-- Wappi on 2.3.0, the window folded and open
 local function appRider(w, opts)
 	local r = T.rider(w, TESTCHAR, opts or {})
 	r.W.VERSION = "2.3.0"
@@ -313,9 +313,9 @@ test("r8 c e2e: a hot drop on the driver's beacon warns on Confirm; Request is s
 	local s = r.W.UI.state.screens.confirm
 	forgiveArt(w)
 	ok(H.visible(s.danger), "the danger card: " .. texts(r))
-	eq(s.danger.head.wuberText, "Danger at the landing spot", "its head")
-	ok(tostring(s.danger.body.wuberText):match("^Anita's crew fought enemy players %d+ min ago%. You may land in a fight%.$"),
-		"its words: " .. tostring(s.danger.body.wuberText))
+	eq(s.danger.head.wappiText, "Danger at the landing spot", "its head")
+	ok(tostring(s.danger.body.wappiText):match("^Anita's crew fought enemy players %d+ min ago%. You may land in a fight%.$"),
+		"its words: " .. tostring(s.danger.body.wappiText))
 	ok(has(r, "Summon me · 1g", true), "a warning, never a block: " .. texts(r))
 	forgiveArt(w)
 	clean(w)
@@ -374,14 +374,14 @@ test("r8 c e2e: the live tracker on Found follows the driver's G messages, phase
 		d.W.SendRitual(ride.id, TESTCHAR, p[1], p[2], 2, ANITA, 0)
 		w:advance(2)
 		ok(H.visible(s.taps), "the tracker shows (" .. p[1] .. ")")
-		eq((s.title.wuberText:gsub("\n", " ")), p[3], "phase " .. p[1] .. " " .. p[2])
-		eq(s.taps.count.wuberText, p[4], "how many clicked, phase " .. p[1] .. " " .. p[2])
+		eq((s.title.wappiText:gsub("\n", " ")), p[3], "phase " .. p[1] .. " " .. p[2])
+		eq(s.taps.count.wappiText, p[4], "how many clicked, phase " .. p[1] .. " " .. p[2])
 	end
 	clean(w)
 end)
 
 ---------------------------------------------------------------------------
--- The app opens on the pay screen (the author's test 18 Nov #1: "Wuber didn't open for the passenger
+-- The app opens on the pay screen (the author's test 18 Nov #1: "Wappi didn't open for the passenger
 -- when he got there"): arrived with a fare due, once per ride; not when paid or free; not in
 -- combat (after it); an open window is left alone; the driver's trade opens it too.
 ---------------------------------------------------------------------------

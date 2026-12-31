@@ -1,5 +1,5 @@
 -- tests/speed/runs.lua: the player paths whose single script runs are measured (tests/lib/runmeter.lua).
--- The game stops a script that runs too long in one go; these are the places where Wuber does the most in one go for a
+-- The game stops a script that runs too long in one go; these are the places where Wappi does the most in one go for a
 -- real player: login, the window's first open and every open and close after, each tab and page, list redraws, a burst
 -- of whispers to a driver, a burst of public chat, toasts, and the search for a place clear of the action bars.
 --   Runs.play(H, M) -> { { id, label, r } }   r: the costliest single run of that path ({ where, ops, api, new, cost })
@@ -40,12 +40,12 @@ function Runs.play(H, M)
 	local out = {}
 	local function add(id, label, r) out[#out + 1] = { id = id, label = label, r = r } end
 
-	-- login: everything Wuber does in the PLAYER_LOGIN event and the 15 s after
+	-- login: everything Wappi does in the PLAYER_LOGIN event and the 15 s after
 	do
 		local w = H.NewWorld({})
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 		local sess = M.open(nil, w)
-		w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 1000000, screenW = 1920, screenH = 1080, addons = { "Wuber" } })
+		w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 1000000, screenW = 1920, screenH = 1080, addons = { "Wappi" } })
 		w:advance(15)
 		add("login", "logging in (the costliest run of the login and the 15 s after)", worst(sess))
 		sess:close()

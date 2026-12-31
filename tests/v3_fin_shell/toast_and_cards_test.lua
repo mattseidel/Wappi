@@ -14,7 +14,7 @@ local function over(c, a, b)
 end
 local function world(size, dx)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, newsSeen = "99.0.0", scale = 1 } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true, newsSeen = "99.0.0", scale = 1 } } })
 	local U = H.state[c.env.UIParent]
 	U.w, U.h = size[1], size[2]
 	c:fire("DISPLAY_SIZE_CHANGED")
@@ -51,7 +51,7 @@ for _, size in ipairs({ { 1365, 768 }, { 1920, 1080 }, { 1024, 768 } }) do
 			ch.rank, ch.pioneerClaimSeen, ch.firstFareSeen = { n = 10, seen = {}, cardRung = 2 }, true, true
 			ok(UI.RankCard(), "control: the card comes")
 			w:advance(1)
-			check(c, w, "WuberTitleCard", what)
+			check(c, w, "WappiTitleCard", what)
 		end)
 	end
 end

@@ -134,7 +134,7 @@ test("stow here: the pretend switch moves one spot only, and a fight still stops
 	T.clean(w)
 end)
 
-test("stow here: the pretend switch is never saved, is gone after a reload, and nothing else in Wuber writes it", function()
+test("stow here: the pretend switch is never saved, is gone after a reload, and nothing else in Wappi writes it", function()
 	local w, c, S = load("Ratchet")
 	S.LabSpotOverride = "Booty Bay"
 	local function holds(t, seen)
@@ -150,18 +150,18 @@ test("stow here: the pretend switch is never saved, is gone after a reload, and 
 	c = w:reload(c)
 	T.settle(w)
 	eq(c.W.Stow.LabSpotOverride, nil, "a reload clears it")
-	-- no Settings row and no slash command can set it: no Wuber file but Stow/Here.lua names it at all
+	-- no Settings row and no slash command can set it: no Wappi file but Stow/Here.lua names it at all
 	local named = {}
-	for line in (T.readFile(T.dir .. "/../Wuber/Wuber.toc") or ""):gmatch("[^\r\n]+") do
+	for line in (T.readFile(T.dir .. "/../Wappi/Wappi.toc") or ""):gmatch("[^\r\n]+") do
 		if line:match("%.lua%s*$") and line:sub(1, 1) ~= "#" then
 			local path = line:gsub("%s+$", ""):gsub("\\", "/")
-			local src = T.readFile(T.dir .. "/../Wuber/" .. path)
+			local src = T.readFile(T.dir .. "/../Wappi/" .. path)
 			ok(src, path)
 			if src and src:find("LabSpotOverride", 1, true) then named[#named + 1] = path end
 		end
 	end
 	eq(table.concat(named, " "), "Stow/Here.lua", "only the reader")
-	local here = T.readFile(T.dir .. "/../Wuber/Stow/Here.lua"):gsub("%-%-[^\n]*", "")
+	local here = T.readFile(T.dir .. "/../Wappi/Stow/Here.lua"):gsub("%-%-[^\n]*", "")
 	ok(not here:find("LabSpotOverride%s*=[^=]"), "and it never sets it")
 	T.clean(w)
 end)

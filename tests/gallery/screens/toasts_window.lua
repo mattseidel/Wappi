@@ -1,4 +1,4 @@
--- A toast (UI/Toasts.lua) while Wuber's window is open, narrow and wide: beside it or over its top, never over its buttons.
+-- A toast (UI/Toasts.lua) while Wappi's window is open, narrow and wide: beside it or over its top, never over its buttons.
 local function drivers(g)
 	local W, now = g.W, g.env.GetTime()
 	for _, d in ipairs({ { "Mia Runner", "Undercity", 5000 }, { "Bob Stone", "Ratchet", 6000 } }) do

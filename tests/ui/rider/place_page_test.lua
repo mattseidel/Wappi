@@ -26,22 +26,22 @@ test("ui.rider.place_page: bookMaxGold defaults to 10 on new and old saved files
 	eq(W.DEFAULTS.bookMaxGold, 10, "default in W.DEFAULTS is 10")
 	eq(W.db.bookMaxGold, 10, "new saved file gets 10")
 	-- Old saved file (bookMaxGold missing)
-	r.env.WuberDB.bookMaxGold = nil
+	r.env.WappiDB.bookMaxGold = nil
 	W.InitDB()
 	eq(W.db.bookMaxGold, 10, "old saved file gets 10")
 	-- Clamp low
-	r.env.WuberDB.bookMaxGold = 0
+	r.env.WappiDB.bookMaxGold = 0
 	W.InitDB()
 	eq(W.db.bookMaxGold, 1, "clamps 0 to 1")
-	r.env.WuberDB.bookMaxGold = -5
+	r.env.WappiDB.bookMaxGold = -5
 	W.InitDB()
 	eq(W.db.bookMaxGold, 1, "clamps -5 to 1")
 	-- Clamp high
-	r.env.WuberDB.bookMaxGold = 25
+	r.env.WappiDB.bookMaxGold = 25
 	W.InitDB()
 	eq(W.db.bookMaxGold, 20, "clamps 25 to 20")
 	-- Rounds fractional
-	r.env.WuberDB.bookMaxGold = 7.6
+	r.env.WappiDB.bookMaxGold = 7.6
 	W.InitDB()
 	eq(W.db.bookMaxGold, 8, "rounds 7.6 to 8")
 	T.clean(w)
@@ -73,7 +73,7 @@ test("ui.rider.place_page: the most a place's button says is 10g, or the cheapes
 	T.clean(w)
 end)
 
-test("ui.rider.place_page: UI.Show('place') opens place page, Request clicks WuberRequestButton, and drivers over 10g are no dead end", function()
+test("ui.rider.place_page: UI.Show('place') opens place page, Request clicks WappiRequestButton, and drivers over 10g are no dead end", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	local W = r.W
@@ -93,9 +93,9 @@ test("ui.rider.place_page: UI.Show('place') opens place page, Request clicks Wub
 	W.UI.state.animUntil = 0
 	W.UI.SyncSecure()
 	w:advance(0.5) -- (3.0.0: Request takes no click in its first 0.4 s on the screen)
-	clickGlobal(r, "WuberRequestButton")
+	clickGlobal(r, "WappiRequestButton")
 	local bs = W.Booking.State()
-	eq(bs.active, true, "clicking WuberRequestButton started booking")
+	eq(bs.active, true, "clicking WappiRequestButton started booking")
 	eq(bs.place, "Booty Bay", "started for Booty Bay")
 	eq(bs.maxCopper, 20000, "up to the 2g the button said")
 
@@ -128,14 +128,14 @@ test("ui.rider.place_page: UI.ArmPlaceRequest works outside Confirm and on UIPar
 	ext:SetSize(140, 36)
 	ext:SetPoint("CENTER", r.env.UIParent, "CENTER", 0, 0)
 	ext:Show()
-	if not r.env.WuberRequestButton then W.UI.Show("home") end
+	if not r.env.WappiRequestButton then W.UI.Show("home") end
 	if W.UI.IsShown() then W.UI.Toggle(false) end
-	eq(W.UI.IsShown(), false, "Wuber window is hidden")
+	eq(W.UI.IsShown(), false, "Wappi window is hidden")
 
 	W.UI.ArmPlaceRequest(ext, "Booty Bay")
 	w:advance(0.5) -- (3.0.0: Request takes no click in its first 0.4 s on the screen)
-	clickGlobal(r, "WuberRequestButton")
-	eq(W.Booking.State().active, true, "clicking WuberRequestButton over UIParent button starts booking")
+	clickGlobal(r, "WappiRequestButton")
+	eq(W.Booking.State().active, true, "clicking WappiRequestButton over UIParent button starts booking")
 	eq(W.Booking.State().place, "Booty Bay", "started for Booty Bay")
 
 	-- Reset and test combat starting while UIParent button is shown
@@ -195,11 +195,11 @@ test("ui.rider.place_page: Finding screen shows lines, 20s timer restarts, no So
 	eq(fscr.lateInvite:GetText(), "That invite is from a driver who answered too late.", "late invite words match preview")
 	W.Booking.State = origState
 
-	-- Cancel via WuberCancelButton
+	-- Cancel via WappiCancelButton
 	W.UI.state.animUntil = 0
 	W.UI.SyncSecure()
-	clickGlobal(r, "WuberCancelButton")
-	eq(W.Booking.State().active, false, "booking is no longer active after WuberCancelButton")
+	clickGlobal(r, "WappiCancelButton")
+	eq(W.Booking.State().active, false, "booking is no longer active after WappiCancelButton")
 
 	W.Booking.ON = false
 	T.clean(w)
@@ -283,9 +283,9 @@ test("ui.rider.place_page: [proof 2] single-driver Confirm wins over armed UIPar
 	W.UI.state.animUntil = 0
 	W.UI.SyncSecure()
 	local scr = W.UI.state.screens.confirm
-	eq(r.env.WuberRequestButton.pill, scr.request, "WuberRequestButton sits on Confirm's request pill, not armed UIParent button")
+	eq(r.env.WappiRequestButton.pill, scr.request, "WappiRequestButton sits on Confirm's request pill, not armed UIParent button")
 	w:advance(0.5) -- (3.0.0: Request takes no click in its first 0.4 s on the screen)
-	clickGlobal(r, "WuberRequestButton")
+	clickGlobal(r, "WappiRequestButton")
 	eq(W.Booking.State().active, false, "single-driver Confirm click did not start Booking")
 	ok(W.ride ~= nil and W.ride.driverKey == beaKey, "single-driver Confirm click requested BEA")
 	W.Booking.ON = false
@@ -309,7 +309,7 @@ test("ui.rider.place_page: [proof 3] blocked armed UIParent button outside Confi
 	if W.UI.state.splashing then W.UI.EndSplash() end
 	W.UI.Toggle(false)
 	W.UI.ArmPlaceRequest(ext, "Booty Bay")
-	eq(r.env.WuberRequestButton.pill, ext, "WuberRequestButton sits on armed UIParent button")
+	eq(r.env.WappiRequestButton.pill, ext, "WappiRequestButton sits on armed UIParent button")
 
 	-- Raise driver price over limit so placeBlock("Booty Bay") == "nobody"
 	d1.W.Drive.SetPrice(200000)
@@ -319,7 +319,7 @@ test("ui.rider.place_page: [proof 3] blocked armed UIParent button outside Confi
 	local lastToast
 	local origToast = W.UI.Toast
 	W.UI.Toast = function(msg, ...) lastToast = msg; return origToast(msg, ...) end
-	clickGlobal(r, "WuberRequestButton")
+	clickGlobal(r, "WappiRequestButton")
 	W.UI.Toast = origToast
 	-- (3.0.0: a button that said no price asks nobody over 10g, and says what is in the way)
 	eq(W.Booking.State().active == true, false, "nobody is asked for 20g")
@@ -345,7 +345,7 @@ test("ui.rider.place_page: the only driver goes just before the click: told that
 	local toast, real
 	real, W.UI.Toast = W.UI.Toast, function(msg, ...) toast = msg return real(msg, ...) end
 	W.drivers = {}
-	clickGlobal(r, "WuberRequestButton")
+	clickGlobal(r, "WappiRequestButton")
 	W.UI.Toast = real
 	eq(toast, "That has just changed. Look again.")
 	eq(W.Booking.State().active == true, false, "nobody is asked")

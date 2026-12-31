@@ -1,8 +1,8 @@
 # The bug hunt (tests/hunt, tests/promises, tools/hunt)
 
-The normal suite checks the situations somebody thought of. The hunt checks what Wuber PROMISES the player in
+The normal suite checks the situations somebody thought of. The hunt checks what Wappi PROMISES the player in
 thousands of situations nobody thought of, and hands back real bugs, each with the exact situation that breaks it.
-It only FINDS bugs: nothing here ever changes addon code (`Wuber/`). It is not part of the normal suite.
+It only FINDS bugs: nothing here ever changes addon code (`Wappi/`). It is not part of the normal suite.
 
 ## Files and who owns them (while the hunt is being built, several agents write at once: edit only your own)
 
@@ -55,12 +55,12 @@ flight master). It records what promises need in `ctx.facts` (for example `ctx.f
 
 - `ctx.sit` the dial values; `ctx.seed`; `ctx.rng` (`:int(n)` 1..n, `:pick(list)`, `:chance(p)`); never math.random.
 - `ctx.worldOpts`, `ctx.clientOpts`, `ctx.saved` (what `pre` edits; `ctx.saved` is the client's `saved` option).
-- `ctx.w` the harness world, `ctx.me` my client, `ctx.W` its Wuber namespace (ALWAYS read these from ctx: a
+- `ctx.w` the harness world, `ctx.me` my client, `ctx.W` its Wappi namespace (ALWAYS read these from ctx: a
   /reload replaces both), `ctx.name` my character, `ctx.peers` other players by role (`ctx.peers.driver`, ...).
 - `ctx.facts` a table the dials fill for the promises. `ctx.H` the harness.
 - `ctx:advance(seconds)`, `ctx:reload()` (a /reload: logout, the saved data, login with PLAYER_ENTERING_WORLD(false, true)),
   `ctx:relog()` (a real logout and login), `ctx:mod("UI.Tips")` (W.Mod, nil when missing),
-  `ctx:visible(region)`, `ctx:texts()` (every visible text of Wuber's, top to bottom),
+  `ctx:visible(region)`, `ctx:texts()` (every visible text of Wappi's, top to bottom),
   `ctx:fail(seen, detail)` (a promise is broken: `seen` is ONE plain sentence saying what the player would see),
   `ctx:cannot(why)`.
 - `ctx.log`: the steps taken so far (the build's and a walk's), for the repro file.
@@ -71,7 +71,7 @@ flight master). It records what promises need in `ctx.facts` (for example `ctx.f
 Hunt.promise{
   id = "tips.first_open",               -- area.name, never renamed (repro files and BUGS lines use it)
   area = "Tips",
-  text = "The first time you open Wuber after logging in, you see one tip.",   -- one plain sentence a player could check
+  text = "The first time you open Wappi after logging in, you see one tip.",   -- one plain sentence a player could check
   source = "BRIEF25 T1",                -- or "inferred"
   kind = "scenario",                    -- "scenario": the check acts (clicks, waits); it gets a fresh build of the situation
                                         -- "always": the check only LOOKS (no click, no wait, no write); it runs after every
@@ -80,7 +80,7 @@ Hunt.promise{
   when = function(sit) return sit.tips ~= "off" and sit.ride == "none" end,  -- optional: where it applies; dial values only
   check = function(ctx)
     ...
-    if not card then ctx:fail("You open Wuber after logging in and no tip card shows.") end
+    if not card then ctx:fail("You open Wappi after logging in and no tip card shows.") end
   end,
 }
 ```
@@ -102,7 +102,7 @@ A walk is seed + steps; every step is logged as { id, args }, so a failure can b
 
 - `lua5.1 tools/hunt/sweep.lua --list` the dials, values and promises.
 - `lua5.1 tools/hunt/sweep.lua --mode pairs|random|walk [--seed N] [--n N] [--steps N] [--promise id-prefix]
-  [--shard K/N] [--addon <folder with another Wuber>] [--out dir] [--no-shrink]`
+  [--shard K/N] [--addon <folder with another Wappi>] [--out dir] [--no-shrink]`
 - `powershell -File tools/hunt/sweep.ps1` the normal sweep on up to 8 processes (20 minutes or less), joined.
 - Output: tests/out/hunt/<run>/ (results, FAILURES.md); repro tests in tests/hunt/repro/<id>.lua, each runnable
   alone from the repo root (`lua5.1 tests/hunt/repro/<id>.lua`: exit 1 and the plain line while the bug exists).
@@ -154,7 +154,7 @@ Filled-in details of the contract above (nothing renamed):
   summary.txt; with no plan the join shrinks each group once itself. `--skip id,id` leaves promises out (an id ending in
   "." is a prefix); `--deadline-seconds W` starts nothing after W s wall (a running check is stopped 20 s later).
 - `--resume <earlier out dir>` (sweep.ps1 `-Resume`): pairs/random only; a (promise, situation) that sweep passed is
-  written as a `resumed` pass line and not run, if the promise's file, the dials, lib.lua, situations.lua and Wuber are
+  written as a `resumed` pass line and not run, if the promise's file, the dials, lib.lua, situations.lua and Wappi are
   unchanged (each results file carries `# psig <promise> <hash>`). Failed, broken and cannot-build ones run again.
   `-Seed N` gives other situations everywhere (pairwise sets, random ones, walks, the checks' own choices): the easy way to
   reach new ground; the out folder name carries the seed.
@@ -163,7 +163,7 @@ Filled-in details of the contract above (nothing renamed):
 ### How to try your dial or promise (from the repo root, Git Bash; `lua5.1` is Lua 5.1 on the PATH, or $LUA)
 
 ```
-export WUBER_LAB_DIR=lab/WuberLab
+export WAPPI_LAB_DIR=lab/WappiLab
 lua5.1 tools/hunt/sweep.lua --list                     # your dial/promise is listed; LOAD ERROR lines say why not
 lua5.1 tools/hunt/sweep.lua --one "phone=drive_direct" --promise tips.first_open --verbose
 #   one situation (other dials at their defaults), your promise, then every always-promise; --verbose prints
@@ -173,7 +173,7 @@ lua5.1 tools/hunt/sweep.lua --one "session=reload" --promise universal.    # eve
 lua5.1 tools/hunt/sweep.lua --mode pairs --promise tips. --no-shrink       # the pairwise set of your promises
 lua5.1 tools/hunt/sweep.lua --mode random --n 20 --seed 3 --promise bird.  # 20 random situations each
 lua5.1 tools/hunt/sweep.lua --mode walk --n 3 --steps 20 --verbose         # 3 long sessions of actions
-lua5.1 tools/hunt/sweep.lua --one "..." --addon ../other-checkout/Wuber      # the same against another Wuber
+lua5.1 tools/hunt/sweep.lua --one "..." --addon ../other-checkout/Wappi      # the same against another Wappi
 lua5.1 tools/hunt/sweep.lua --mode pairs --promise mine. --repro-dir tests/out/hunt-scratch/<you>/repro
 #   while trying things: repro files (and their KNOWN.md) go to your scratch folder, not tests/hunt/repro
 ```

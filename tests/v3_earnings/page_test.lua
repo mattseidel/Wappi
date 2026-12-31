@@ -108,7 +108,7 @@ test("v3 earnings page: a real log: every word, bar and square of the data is dr
 							eq(bar.ring ~= nil and bar.ring:IsShown() or false, b.kind == "hollow", when .. ": bar " .. b.id .. " is hollow or flat")
 						end
 						local title, text = M.BarTip(b)
-						eq(bar.wuberTip.title(bar) .. bar.wuberTip.text(bar), title .. text, when .. ": the tip of bar " .. b.id)
+						eq(bar.wappiTip.title(bar) .. bar.wappiTip.text(bar), title .. text, when .. ": the tip of bar " .. b.id)
 					end
 					for _, s in ipairs(d.heat.cells) do
 						local b = v.heat.byId[s.id]
@@ -255,15 +255,15 @@ test("v3 earnings page: wide: the map, the split, thank-yous and the goal go to 
 	eq(v.how, "wide", "unfolded")
 	a:clickOn(v.heat.byId[40]) w:advance(1)
 	for _, name in ipairs({ "heat", "cut", "thanks", "goalRow" }) do
-		eq(v[name].wuberIn, v.side, name .. " stands in the side pane")
+		eq(v[name].wappiIn, v.side, name .. " stands in the side pane")
 		ok(v[name]:IsVisible(), name .. " is seen")
 	end
-	for _, name in ipairs({ "hero", "numbers", "chart", "targetRow" }) do eq(v[name].wuberIn, v.column, name .. " stays with the numbers") end
+	for _, name in ipairs({ "hero", "numbers", "chart", "targetRow" }) do eq(v[name].wappiIn, v.column, name .. " stays with the numbers") end
 	compare(v, v.data, "wide", 40)
 	eq(v.heat.picked and v.heat.picked.id, 40, "the square is still tapped")
 	W.UI.Fold.Toggle() w:advance(2)
 	eq(v.how, "narrow")
-	eq(v.heat.wuberIn, v.column, "and back in one column")
+	eq(v.heat.wappiIn, v.column, "and back in one column")
 	eq(v.heat.picked and v.heat.picked.id, 40)
 	v.column:Reveal(v.heat) w:advance(1)
 	a:clickOn(v.heat.byId[41]) w:advance(1)
@@ -308,8 +308,8 @@ end)
 
 test("v3 earnings page: the map on the console's side pane keeps its own square and says its numbers", function()
 	local w, a, W, DR, M = driver({ log = true })
-	local hm = W.Driver.BuildHeatmap(a.env.WuberFrame, 324)
-	hm:SetPoint("TOPRIGHT", a.env.WuberFrame, "TOPLEFT", -8, -40)
+	local hm = W.Driver.BuildHeatmap(a.env.WappiFrame, 324)
+	hm:SetPoint("TOPRIGHT", a.env.WappiFrame, "TOPLEFT", -8, -40)
 	eq(W.Driver.PaintHeatmap(hm, 7, "me"), true, "there is something on it")
 	ok(hm:GetHeight() > 180, "it has its height: " .. hm:GetHeight())
 	local b = hm.byId[50]

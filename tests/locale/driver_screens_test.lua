@@ -1,4 +1,4 @@
--- The driver screens (Wuber/UI/Driver/*.lua) show their words through W.L: on a client in another language
+-- The driver screens (Wappi/UI/Driver/*.lua) show their words through W.L: on a client in another language
 -- each converted text is that language's. A fake German pack marks every key it is asked for ("»Open"), so a text
 -- still written in English (not through W.L) shows unmarked. Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -109,7 +109,7 @@ test("locale driver: C6 a German driver with no crew sees the Set up my crew fix
 	local w = T.newWorld()
 	local chars = { anita = { captain = "", wizard = false, welcomed = true, crew = {} } }
 	local d = w:addClient("Anita", { spot = "Ratchet", class = "WARLOCK", locale = "deDE", languageOn = true, shards = 20,
-		saved = { Wuber = { chars = chars } } })
+		saved = { Wappi = { chars = chars } } })
 	local label = d.W.L["Set up my crew"]
 	ok(label ~= "Set up my crew", "the German client translates the fix label (" .. tostring(label) .. ")")
 	T.openDrive(d)
@@ -140,7 +140,7 @@ test("locale driver: C3 a German driver paused for the crew gets the Advertise t
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", locale = "deDE", languageOn = true, saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", locale = "deDE", languageOn = true, saved = { Wappi = { chars = chars } } })
 	a.crewRule = true
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	T.settle(w)
@@ -155,7 +155,7 @@ test("locale driver: C3 a German driver paused for the crew gets the Advertise t
 	eq(DR.AutoPauseReason(), "crew", "paused: crew not complete")
 	local v = a.W.Driver.ui.console
 	eq(v.advert.inactive, true, "Advertise is greyed while paused for the crew")
-	local tip = v.advert.wuberTip and v.advert.wuberTip.text
+	local tip = v.advert.wappiTip and v.advert.wappiTip.text
 	if type(tip) == "function" then tip = tip(v.advert) end
 	if type(tip) == "table" then tip = type(tip[1]) == "table" and tip[1][1] or tip[1] end -- (3.0.0: why it is off is the first line)
 	local german = a.W.L[TIP]

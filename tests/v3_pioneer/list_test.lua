@@ -24,13 +24,13 @@ local function full(n)
 end
 
 test("v3 pioneer list: the shipped file holds strict names only: numbers 1 to 1000 once each, known realm types, places left", function()
-	local _, root = H.tocFiles("Wuber")
+	local _, root = H.tocFiles("Wappi")
 	local path = root .. "/Core/PioneerList.lua"
 	local f = assert(io.open(path, "rb"))
 	local src = f:read("*a")
 	f:close()
 	local W = { Module = function() return {} end }
-	assert(loadstring(src, "@" .. path))("Wuber", W)
+	assert(loadstring(src, "@" .. path))("Wappi", W)
 	eq(type(W.PIONEER_LIST), "table")
 	local seen, n = {}, 0
 	for rs, text in pairs(W.PIONEER_LIST) do

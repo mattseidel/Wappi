@@ -229,7 +229,7 @@ test("thank-you 5: sanitization, 255-byte limit, and driver-side request word gu
 	for _, bad in ipairs({ "Thanks for the summon!", "inv me again", "great ride!", "best taxi ever" }) do
 		local okBad, whyBad = W.ValidateThankText(bad)
 		eq(okBad, false, "'" .. bad .. "' refused")
-		eq(whyBad, "A driver's Wuber would read this as a new request. Try other words.", "exact reason shown")
+		eq(whyBad, "A driver's Wappi would read this as a new request. Try other words.", "exact reason shown")
 	end
 
 	-- Default message passes driver-side reader
@@ -260,7 +260,7 @@ test("thank-you 5: sanitization, 255-byte limit, and driver-side request word gu
 	T.clean(w)
 end)
 
-test("thank-you 6: Settings UI box (empty: none is sent), validation, Reset, and What Wuber sends", function()
+test("thank-you 6: Settings UI box (empty: none is sent), validation, Reset, and What Wappi sends", function()
 	local w = T.newWorld()
 	local r = T.rider(w, "Rita Rider")
 	r.W.db.advanced = true
@@ -291,7 +291,7 @@ test("thank-you 6: Settings UI box (empty: none is sent), validation, Reset, and
 	-- (3.0.0) the box emptied is the switch: no thank-you; words in it switch it on again
 	typeAndCommit(st.controls.thankText, "")
 	eq(r.W.db.thankText, "", "emptied: nothing is sent")
-	r.W.db.thankWhisper = false -- (switched off in an older Wuber)
+	r.W.db.thankWhisper = false -- (switched off in an older Wappi)
 	typeAndCommit(st.controls.thankText, "Cheers, {driver}!")
 	ok(r.W.db.thankWhisper ~= false, "words: on")
 
@@ -300,7 +300,7 @@ test("thank-you 6: Settings UI box (empty: none is sent), validation, Reset, and
 	r:clickOn(st.controls.thankReset)
 	eq(r.W.db.thankText, "Thank you, {driver}! o/", "Reset restores default")
 
-	-- What Wuber sends mentions thank-you
+	-- What Wappi sends mentions thank-you
 	local sending = r.W.Mod("UI.Settings.Rows").SENDING
 	ok(sending.text:find("thank-you", 1, true), "SENDING.text mentions thank-you")
 	ok(sending.tip:find("thank-you", 1, true), "SENDING.tip mentions thank-you")

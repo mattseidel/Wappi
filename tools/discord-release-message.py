@@ -4,13 +4,13 @@
     python tools/discord-release-message.py <release.json> <message.json>
         release.json: the output of gh release view <tag> --json name,tagName,body,url
         message.json: the webhook payload {"content": ..., "allowed_mentions": {"parse": []}} (never pings anyone)
-    python tools/discord-release-message.py --notes <notes.md> --name "Wuber x.y.z" --url <release url>
+    python tools/discord-release-message.py --notes <notes.md> --name "Wappi x.y.z" --url <release url>
         prints the post for a notes file (to look at one before a release)
 
 The post is short: "**<name> is out**", the summary line, the first Important point as one line, then each section's bullets with
 only their bold lead-in (the whole bold part when it ends in a colon, else the text up to the first colon, without "(everyone)"-style
 audience notes; a lead-in that is only an audience word such as "Drivers:" keeps the words after it; bold words inside a sentence are not
-a lead-in, the first sentence is used without its bold marks), then the link and a last line "Get Wuber on CurseForge: <link>". A leading block
+a lead-in, the first sentence is used without its bold marks), then the link and a last line "Get Wappi on CurseForge: <link>". A leading block
 that holds the CurseForge paste instructions (up to and including the first "---" line) is dropped. When the post would be too long,
 whole sections are dropped from the end (then whole bullets), so it never ends with a heading or a cut-off line.
 A release may carry its own post instead, in a hidden comment of the release body: "<!-- discord-post", the text on its own lines, "-->".
@@ -20,7 +20,7 @@ import json
 import re
 import sys
 
-CURSEFORGE = "https://www.curseforge.com/wow/addons/wuber"   # every post ends with this link
+CURSEFORGE = "github.com/mattseidel/Wappi/releases"   # every post ends with this link
 LIMIT = 1900          # Discord allows 2000 characters; keep a margin
 OWN_LIMIT = 1990      # a post written by hand is never cut, so it needs less margin
 OWN_POST = re.compile(r"<!--[ \t]*discord-post[ \t]*\n(.*?)\n[ \t]*-->", re.S)
@@ -112,7 +112,7 @@ def parse_all(body, name):
         m = HEADING.match(line)
         if m:
             title = m.group(2).strip()
-            if len(m.group(1)) == 1 or title == name:   # the title line ("# Wuber 2.5.3")
+            if len(m.group(1)) == 1 or title == name:   # the title line ("# Wappi 2.5.3")
                 continue
             cur = (title, [])
             sections.append(cur)
@@ -159,7 +159,7 @@ def render(name, url, summary, important, sections):
     for title, bullets in sections:
         blocks.append("**%s**\n" % title + "\n".join("\u2022 **%s**" % b for b in bullets))
     blocks.append("Download and full notes: <%s>" % url)
-    blocks.append("Get Wuber on CurseForge: <%s>" % CURSEFORGE)
+    blocks.append("Get Wappi on CurseForge: <%s>" % CURSEFORGE)
     return "\n\n".join(blocks)
 
 
@@ -213,7 +213,7 @@ def main(argv):
         with open(opts["--notes"], encoding="utf-8") as f:
             body = f.read()
         sys.stdout.reconfigure(encoding="utf-8")
-        print(build(opts.get("--name", "Wuber"), opts.get("--url", "https://example.invalid"), body))
+        print(build(opts.get("--name", "Wappi"), opts.get("--url", "https://example.invalid"), body))
         return 0
     if len(argv) != 2:
         print("discord-release-message: give <release.json> <message.json> (--help)", file=sys.stderr)

@@ -3,12 +3,12 @@
 -- simply handed over early. Every place where one whisper's meaning depends on another's:
 --   lists in several parts (Z), driver rows (M, Z), "gone" and "open" (M, Z rows; a driver's own D and X), the codes of an I
 --   (names sent once, then by code; places travel inside each message), the steps of a ride (A, S).
--- WUBER_LIST_SEED=n runs the file with another seed (the hosted runners draw other numbers).
+-- WAPPI_LIST_SEED=n runs the file with another seed (the hosted runners draw other numbers).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local R = dofile(T.dir .. "/lib/rings.lua")(T)
 
-local SEED = tonumber(os.getenv("WUBER_LIST_SEED")) or 5
+local SEED = tonumber(os.getenv("WAPPI_LIST_SEED")) or 5
 local SPOT, LH, NEW = "Ratchet", "Light House", "2.6.5"
 
 local function trow(name, price, state, age) return { name = name, state = state or "o", price = price or 6000, age = age or 5, mark = 1, place = SPOT } end
@@ -81,10 +81,10 @@ test("reorder: the fake network delivers a burst of whispers in a seeded random 
 		local got = {}
 		local f = r.env.CreateFrame("Frame")
 		f:RegisterEvent("CHAT_MSG_ADDON")
-		f:SetScript("OnEvent", function(_, _, prefix, text) if prefix == "WUBERTEST" then got[#got + 1] = text end end)
-		r.env.C_ChatInfo.RegisterAddonMessagePrefix("WUBERTEST")
+		f:SetScript("OnEvent", function(_, _, prefix, text) if prefix == "WAPPITEST" then got[#got + 1] = text end end)
+		r.env.C_ChatInfo.RegisterAddonMessagePrefix("WAPPITEST")
 		if seed then w:reorderWhispers(seed, 1) end
-		for i = 1, 20 do w:inject("Some One", tostring(i), "WHISPER", r, "WUBERTEST") end
+		for i = 1, 20 do w:inject("Some One", tostring(i), "WHISPER", r, "WAPPITEST") end
 		w:advance(3)
 		return table.concat(got, ",")
 	end

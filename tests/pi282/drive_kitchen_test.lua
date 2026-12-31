@@ -14,7 +14,7 @@ test("pi282 Drive.Kitchen clears held phase when state reverts to last sent", fu
 		sent[#sent + 1] = { ride = ride, buyer = buyer, phase = phase, tapped = tapped }
 	end
 
-	local c = { wuberRide = "ride1", wuberBuyer = "Testchar", wuberVer = "2.5.2" }
+	local c = { wappiRide = "ride1", wappiBuyer = "Testchar", wappiVer = "2.5.2" }
 
 	eq(DR.KitchenSend(c, "q"), true, "initial q sent")
 	eq(#sent, 1, "one send so far")

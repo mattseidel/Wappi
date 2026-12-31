@@ -31,7 +31,7 @@ end
 -- failed before: UnitGUID answered a plain string in secret mode (the fakes8 copy had no secret branch and was built last)
 test("fga f guid: a client in secret-GUID mode gets a secret from UnitGUID", function()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" } })
 	local env = c.env
 	eq(env.issecretvalue(env.UnitGUID("player")), false, "control: a plain client gets a plain GUID")
 	c.secrets.guid = true
@@ -41,7 +41,7 @@ end)
 -- failed before: the harness copy said every unit is a player; only the later copy knew better
 test("fga f guid: an NPC is not a player and has a Creature GUID, a player has a Player GUID", function()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" } })
 	local boar = w:addNpc("Angry Boar", { spot = "Orgrimmar" })
 	c.player.target = boar
 	local env = c.env

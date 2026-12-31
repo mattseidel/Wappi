@@ -10,8 +10,8 @@
 --   --seeds 1,2,3 [1]   --minutes N [30]   --warm N [10, minutes not counted]
 --   --only release|here      play one of the two
 --   --release TAG [v2.6.4]   the release the recording was made with
---   --addon-dir <folder>     the code under test is that Wuber folder [this checkout's]
---   --old VERSION=<folder>   (repeatable) a Wuber folder for the old clients of that version, instead of its tag (v<VERSION>)
+--   --addon-dir <folder>     the code under test is that Wappi folder [this checkout's]
+--   --old VERSION=<folder>   (repeatable) a Wappi folder for the old clients of that version, instead of its tag (v<VERSION>)
 --   --set KNOB=VALUE         (repeatable) a number knob of the scene (clients, noChannel, knowDriver, gonePool, churnEvery,
 --                            ownDirectory, ownWindow ...)
 --   --json <file>            one JSON line per run (refused inside the repository except under tests/out)
@@ -110,7 +110,7 @@ for _, e in ipairs(RL.KNOBS.mix) do
 	if dir then
 		oldDirs[ver] = dir
 	elseif ver == RL.KNOBS.mix[1][1] then
-		io.stderr:write("real-load: " .. tostring(why) .. "; give --old " .. ver .. "=<its Wuber folder>\n")
+		io.stderr:write("real-load: " .. tostring(why) .. "; give --old " .. ver .. "=<its Wappi folder>\n")
 		os.exit(1)
 	else
 		io.stderr:write("real-load: " .. tostring(why) .. ": the clients of " .. ver .. " run the code of " .. RL.KNOBS.mix[1][1] .. "\n")

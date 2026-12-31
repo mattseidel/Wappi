@@ -4,7 +4,7 @@
 -- bottom row (34 tall, 8 apart); Skip is on the status line above it. Also the
 -- "Checking if riders can see you..." row drew its title and the line under it on top of each other, and the
 -- "Ready to drive?" block under the card is slimmed to compact rows with inline buttons.
--- Wuber/UI/Driver/State.lua (HERO_H, SLOT_H, PILL_H, ROW_IN, the gaps, the status line, drawStatus), Build.lua (readyTitle,
+-- Wappi/UI/Driver/State.lua (HERO_H, SLOT_H, PILL_H, ROW_IN, the gaps, the status line, drawStatus), Build.lua (readyTitle,
 -- drawFirstShift), Console.lua (buildSlot, buildControls, drawControls), Draw.lua (drawReady, drawNames), Reach.lua (paintRow).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -87,7 +87,7 @@ test("drive status compact: one card holds the big button and the Drive row, und
 				-- (their code is not changed: they take their host's size and place when placed, out of a fight)
 				local b = d.W.Drive and d.W.Drive.button
 				if open and b and b:IsShown() then ok(over(b, v.slot), how .. "the big button is docked over the slot") end
-				local go, adv = d.env.WuberGoButton, d.env.WuberAdvertButton
+				local go, adv = d.env.WappiGoButton, d.env.WappiAdvertButton
 				if go and go:IsShown() then ok(over(go, v.open), how .. "the Go overlay over Open") end
 				if adv and adv:IsShown() then ok(over(adv, v.advert), how .. "the Advert overlay over Advertise") end
 			end
@@ -239,41 +239,41 @@ test("drive status compact: Ready to drive block is slim with compact rows, inli
 	T.clean(w2)
 end)
 
-test("drive status compact: 2.9.1 WUBER HOUR flash, 67s status tag and in-console card work in compact layout", function()
+test("drive status compact: 2.9.1 WAPPI HOUR flash, 67s status tag and in-console card work in compact layout", function()
 	local srvPre, srvActive = 1797783300, 1797783600
 	local w, d, v = console("small", true)
 	local W = d.W
 	local ch = W.Mod("UI.Driver.State").Char()
 	ch.price = 10000
-	ch.wuberHourAuto = false
-	ch.wuberHourJoinDay = 0
-	ch.wuberHourSkipDay = 0
-	ch.wuberHourAdvertDay = 0
-	-- 16:15: pre-window shows the WUBER HOUR in-console card cleanly under the compact hero card
+	ch.wappiHourAuto = false
+	ch.wappiHourJoinDay = 0
+	ch.wappiHourSkipDay = 0
+	ch.wappiHourAdvertDay = 0
+	-- 16:15: pre-window shows the WAPPI HOUR in-console card cleanly under the compact hero card
 	d.env.GetGameTime = function() return 16, 15 end
 	d.env.GetServerTime = function() return srvPre end
 	W.Driver.RefreshNow()
 	w:advance(1)
-	ok(v.wuberHourCard and v.wuberHourCard:IsShown(), "WUBER HOUR in-console card shows at 16:15")
-	d:scrollIntoView(v.wuberHourCard.joinBtn)
-	d:clickOn(v.wuberHourCard.joinBtn)
+	ok(v.wappiHourCard and v.wappiHourCard:IsShown(), "WAPPI HOUR in-console card shows at 16:15")
+	d:scrollIntoView(v.wappiHourCard.joinBtn)
+	d:clickOn(v.wappiHourCard.joinBtn)
 	w:advance(1)
-	eq(v.wuberHourCard:IsShown(), false, "WUBER HOUR card hides after Join today")
-	-- 16:20: active WUBER HOUR -> 67s + WUBER HOUR tag on status line, gold Advertise flash on in-card Advertise pill
+	eq(v.wappiHourCard:IsShown(), false, "WAPPI HOUR card hides after Join today")
+	-- 16:20: active WAPPI HOUR -> 67s + WAPPI HOUR tag on status line, gold Advertise flash on in-card Advertise pill
 	d.env.GetGameTime = function() return 16, 20 end
 	d.env.GetServerTime = function() return srvActive end
 	W.db.reduceMotion = false
 	W.Driver.RefreshNow()
 	w:advance(1)
-	eq(v.clock, nil, "no Part-time clock during WUBER HOUR")
+	eq(v.clock, nil, "no Part-time clock during WAPPI HOUR")
 	local fareTxt = v.fare and v.fare.text and v.fare.text:GetText() or ""
 	ok(fareTxt:find("67s", 1, true) ~= nil, "status line fare shows 67s: " .. fareTxt)
-	ok(fareTxt:find("WUBER HOUR", 1, true) ~= nil, "status line fare shows WUBER HOUR tag: " .. fareTxt)
+	ok(fareTxt:find("WAPPI HOUR", 1, true) ~= nil, "status line fare shows WAPPI HOUR tag: " .. fareTxt)
 	local cr, fr2 = H.rect(v.status.fuel), H.rect(v.fare)
 	local gr2, rr2 = H.rect(v.status.gold), H.rect(v.status.rides)
 	local takeL = math.min(gr2.l, rr2.l)
-	ok(fr2.l >= cr.l + cr.w - 0.5 or fr2.b + fr2.h <= cr.b + 0.5, "WUBER HOUR fare clears the shard gauge")
-	ok(not v.today:IsShown() or fr2.l + fr2.w <= takeL + 0.5 or fr2.b + fr2.h <= math.min(gr2.b, rr2.b) + 0.5, "WUBER HOUR fare clears today's take text")
+	ok(fr2.l >= cr.l + cr.w - 0.5 or fr2.b + fr2.h <= cr.b + 0.5, "WAPPI HOUR fare clears the shard gauge")
+	ok(not v.today:IsShown() or fr2.l + fr2.w <= takeL + 0.5 or fr2.b + fr2.h <= math.min(gr2.b, rr2.b) + 0.5, "WAPPI HOUR fare clears today's take text")
 	ok(v.advert and v.advert.whFlash and v.advert.whFlash:IsShown(), "gold Advertise flash shows on in-card Advertise pill")
 	ok(v.advert.whFlashAg and v.advert.whFlashAg:IsPlaying() == true, "gold Advertise flash animates")
 	local hr, ar, flr = H.rect(v.hero), H.rect(v.advert), H.rect(v.advert.whFlash)
@@ -367,7 +367,7 @@ local function dumpScene(W, client, ph, id)
 end
 
 test("drive status compact: Closed, Paused and Open in Small and Large under 2 living skins at Glass 20", function()
-	local dir = os.getenv("WUBER_SHOTS_DIR")
+	local dir = os.getenv("WAPPI_SHOTS_DIR")
 	local skins = { "arcane_plasma", "fel_fire" }
 	local sizes = { "small", "large" }
 	local states = { "closed", "paused", "open" }

@@ -92,7 +92,7 @@ test("order ahead: messages without a number are read as they come, also among n
 	T.clean(w)
 end)
 
--- what this Wuber itself sends
+-- what this Wappi itself sends
 local function pair(seed)
 	local w = T.newWorld({ seed = seed })
 	local d = R.driver(w, T.ANITA, { netOnly = true, version = NEW })

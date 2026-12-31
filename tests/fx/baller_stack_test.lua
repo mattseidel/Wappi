@@ -332,7 +332,7 @@ test("baller shades: time left in words, and on the Silver Badge's tooltip", fun
 	w:advance(0.1)
 	local bb = W.UI.trips and W.UI.trips.level and W.UI.trips.level.ballerBadge
 	ok(bb and bb:IsShown(), "Silver Badge on the level medal")
-	local tip = bb.wuberTip
+	local tip = bb.wappiTip
 	local lines = type(tip.text) == "function" and tip.text(bb) or tip.text
 	eq(type(lines), "table", "the tip's lines")
 	eq(lines[1], "Earned by going BALLER MODE on a ride.", "how it was earned")
@@ -376,7 +376,7 @@ test("baller shades: undoing BALLER on a new ride keeps the shades of an earlier
 	ok(OW.BallerMarked(TESTCHAR), "the onlooker sees the earlier shades")
 	-- the driver's row for this ride ("invited": the fake game has no group, and the roster sync drops a row past
 	-- "joined" whose rider is not in it)
-	local c = { name = TESTCHAR, key = DW.Key(TESTCHAR), state = "invited", price = 5000, paid = 0, at = DW.Now(), source = "wuber", wuberRide = "Stkone" }
+	local c = { name = TESTCHAR, key = DW.Key(TESTCHAR), state = "invited", price = 5000, paid = 0, at = DW.Now(), source = "wappi", wappiRide = "Stkone" }
 	DR.customers[c.key] = c
 
 	-- a new ride: BALLER pressed, then undone before the trade
@@ -413,7 +413,7 @@ test("baller shades: with Show my BALLER shades off nobody else sees or keeps th
 	local RW, DW, OW = rider.W, driver.W, obs.W
 	local DR = DW.Drive
 	local key = DW.Key(TESTCHAR)
-	local c = { name = TESTCHAR, key = key, state = "invited", price = 5000, paid = 0, at = DW.Now(), source = "wuber", wuberRide = "Stkone" } -- ("invited": see above)
+	local c = { name = TESTCHAR, key = key, state = "invited", price = 5000, paid = 0, at = DW.Now(), source = "wappi", wappiRide = "Stkone" } -- ("invited": see above)
 	DR.customers[c.key] = c
 	RW.db.ballerShades = false
 

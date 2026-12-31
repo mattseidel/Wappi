@@ -6,7 +6,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local G = dofile(T.dir .. "/lib/place_grid.lua")(T)
 local S = dofile(T.dir .. "/lib/place_said.lua")(T, G)
 
--- The test's own table, not Wuber's: { small, capital, plain }
+-- The test's own table, not Wappi's: { small, capital, plain }
 local LETTERS = {}
 for small, capital, plain in ([[à À a|á Á a|â Â a|ã Ã a|ä Ä a|å Å a|æ Æ ae|ç Ç c|è È e|é É e|ê Ê e|ë Ë e|ì Ì i|í Í i|î Î i|ï Ï i|ñ Ñ n|ò Ò o|ó Ó o|ô Ô o|õ Õ o|ö Ö o|
 ù Ù u|ú Ú u|û Û u|ü Ü u|ß ß ss|œ Œ oe|ё Ё е]]):gmatch("([^%s|]+) (%S+) ([^%s|]+)") do LETTERS[#LETTERS + 1] = { small, capital, plain } end
@@ -37,7 +37,7 @@ local function words(W, text, whole)
 end
 local WAYS = {
 	box = function(W, text) return words(W, text, true) end,
-	["/wuber"] = function(W, text) return words(W, text) end,
+	["/wappi"] = function(W, text) return words(W, text) end,
 	find = function(W, text) local p = W.FindPlace(text) return p and p.name end,
 	list = function(W, text) local p = W.SearchPlaces(text, 8, "")[1] return p and p.name end,
 }
@@ -72,7 +72,7 @@ test("303 accents: bahia del botin is Booty Bay on a Spanish client, half typed 
 			if text ~= "bahia del bot" then eq(ask(E, text), "Booty Bay", "English client, " .. way .. ": " .. text) end
 		end
 	end
-	eq(WAYS["/wuber"](W, "summon me to bahia del botin"), "Booty Bay", "with words before it")
+	eq(WAYS["/wappi"](W, "summon me to bahia del botin"), "Booty Bay", "with words before it")
 	eq(W.PlaceLabel("Booty Bay"), "Booty Bay", "what is shown stays as it was")
 	T.clean(g.w)
 end)
@@ -114,7 +114,7 @@ test("303 accents: every place by every name in every language, without accents,
 				end)
 			end
 		end
-		if os.getenv("WUBER_WORDS") then print("accents: " .. n:sum() .. "; names with accents " .. accented) end
+		if os.getenv("WAPPI_WORDS") then print("accents: " .. n:sum() .. "; names with accents " .. accented) end
 		ok(accented > 150, "names with accents: " .. accented)
 		ok(n.wrong == 0, n:sum())
 		T.clean(g.w)
@@ -154,7 +154,7 @@ test("303 accents: a text that found a place in 3.0.1 finds the same one, in eve
 			end
 			for _, s in ipairs(S.SAID) do for i = 2, 4 do S.each(s[i], function(w) same(W, O, lang, w) end) end end
 		end
-		if os.getenv("WUBER_WORDS") then print("as in " .. S.TAG .. ": " .. n:sum()) end
+		if os.getenv("WAPPI_WORDS") then print("as in " .. S.TAG .. ": " .. n:sum()) end
 		ok(n.cells > 10000, "texts: " .. n.cells)
 		ok(n.wrong == 0, n:sum())
 	end)

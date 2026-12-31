@@ -4,20 +4,20 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# Wuber 2.5.3
+# Wappi 2.5.3
 
 A Clickers tab that works both ways, drivers shared quietly with your guild and group, a way to block a rider who left before the summon, and a plain Clickers tab icon.
 
 ### Important
 
 * **Exit the game completely and start it again once.** This update adds new addon files, so `/reload` is not enough.
-* **One new setting, on by default:** Settings, Riding, "Share drivers with my guild and group". Turn it off and Wuber sends nothing on that route.
+* **One new setting, on by default:** Settings, Riding, "Share drivers with my guild and group". Turn it off and Wappi sends nothing on that route.
 * The new Clickers tab buttons and sharing drivers need 2.5.3 on both sides; older versions ignore them.
 
 ### New
 
 * **"I need clickers" and "I can click" (everyone):** a Warlock short of clickers presses "I need clickers" on the Clickers tab: one click opens driving (paused until 2 clickers are in the group) and lists them on other players' Clickers tab. Any player can press "I can click" for 30 minutes, so Warlocks who need clickers see them and their zone and can send a crew offer with "Add to crew".
-* **Drivers shared with your guild and group (everyone):** Wuber asks your guild and group, in hidden messages, which drivers they know, so you find drivers you never share a channel with. Nothing shows in chat, and nothing is sent in combat or in an instance.
+* **Drivers shared with your guild and group (everyone):** Wappi asks your guild and group, in hidden messages, which drivers they know, so you find drivers you never share a channel with. Nothing shows in chat, and nothing is sent in combat or in an instance.
 
 ### Fixed
 

@@ -6,7 +6,7 @@ local G = dofile(T.dir .. "/v3_guild_rides/lib.lua")(T)
 local LOCK = G.key(G.LOCK)
 
 local function scene()
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	local W = s.r.W
 	W.db.coach, W.db.bookMaxGold = true, 10
 	W.SetAdvanced(false)

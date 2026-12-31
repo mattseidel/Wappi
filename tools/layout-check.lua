@@ -1,7 +1,7 @@
 -- tools/layout-check.lua: the layout checker. Deterministic, no AI, no pictures.
--- Runs Wuber Lab's photo tour in the fake game (the same screens and demo data as the in-game tour, through
--- tools/preview's real font metrics) at several game windows and Wuber sizes, and at every shot walks the
--- drawn Wuber regions (shown, alpha > 0, on its window) and fails on:
+-- Runs Wappi Lab's photo tour in the fake game (the same screens and demo data as the in-game tour, through
+-- tools/preview's real font metrics) at several game windows and Wappi sizes, and at every shot walks the
+-- drawn Wappi regions (shown, alpha > 0, on its window) and fails on:
 --   cut       a FontString cut short ("..." / IsTruncated), or laid out before its font loaded (drawn cut)
 --   overlap   two texts on top of each other
 --   under     a text partly under an opaque pill, cue, bar or card drawn above it (a row half under the tab bar)
@@ -12,7 +12,7 @@
 --             missing, reach: a declared screen that is not where players see it, does not show the words it must, or has a button that
 --             no scrolling reaches (tests/gallery/stage.lua)
 --   spill: a text running out of the card or pill it sits in
---   offscreen a text, control or box off the screen;  tooltip: Wuber's tooltip off the screen
+--   offscreen a text, control or box off the screen;  tooltip: Wappi's tooltip off the screen
 --   type      a text drawn at a size that is not one of T.SCALE's seven, or in a font file that is not one of T.FONTS
 --             (tests/layout/type.lua; design round 3)
 --   emptycue  a "Scroll for ..." / "more below" cue under an empty view (the rows it points at never drew)
@@ -26,17 +26,17 @@
 --   lua tools/layout-check.lua --quick            2 runs: 2662x2089 at 1 and 1920x1080 at 2.2
 --   lua tools/layout-check.lua --screen trips     only shots whose id starts with "trips" (an id, a prefix,
 --                                                 or several: --screen trips,earnings; side:driver = a side)
---   lua tools/layout-check.lua --files Wuber/UI/Rider/Trips.lua ...   the shots those files draw (all if unsure)
+--   lua tools/layout-check.lua --files Wappi/UI/Rider/Trips.lua ...   the shots those files draw (all if unsure)
 --   lua tools/layout-check.lua --stretch 15       the same sweep with every text 15% wider (30: German runs about 30% longer):
 --                                                 the problems listed by screen, a count per screen, a total (tools only; the
 --                                                 normal run is unchanged without the flag)
---   lua tools/layout-check.lua --locale deDE       (localisation) the same sweep on a client in that language (its Wuber/Locales file)
+--   lua tools/layout-check.lua --locale deDE       (localisation) the same sweep on a client in that language (its Wappi/Locales file)
 --   lua tools/layout-check.lua --locales all|ruRU,deDE   (language simulation) one run per language (1920x1080@1, every shot, folded and unfolded),
 --                                                 the fake game's font model of that language (tests/lib/locale_fonts.lua); with --screen only those shots
 --   lua tools/layout-check.lua --no-languages     a full run without its "languages" pass (see below)
 --   lua tools/layout-check.lua --languages-only   (text fit gate) only the "languages" pass of a full run: no English runs, no Daylight, no routes;
 --                                                 with --locales <list>, runs only those languages with the same screen scope (FULL_LOCALES vs LANG_SCREENS)
---                                                 (tools/pr-checks.sh runs it when Wuber/Theme, Wuber/UI or Wuber/Locales changed)
+--                                                 (tools/pr-checks.sh runs it when Wappi/Theme, Wappi/UI or Wappi/Locales changed)
 --   --no-margin                                   the languages pass without its margin (below); --fit-known <file>|none another known list, or none
 --   lua tools/layout-check.lua --text-rule flat   the first draft's flat "+6% at 12 px and under" instead of the measured ratios (a proof only: it over-flags)
 --   lua tools/layout-check.lua --probe tests/fixtures/probe/<fixture>.lua   strings the probe measured in their box are cut or not as the game answered
@@ -63,19 +63,19 @@
 --   lua tools/layout-check.lua --selftest         the checker's own rules on small made-up screens (seconds)
 --   lua tools/layout-check.lua --regress          the regression cases (tests/layout/regress.lua): old code from
 --                                                 git must fail with its known problem, today's must pass.
---                                                 The old trees stay cached in %TEMP%/wuber-layout-old (one per
+--                                                 The old trees stay cached in %TEMP%/wappi-layout-old (one per
 --                                                 commit); --regress --clean deletes that folder (and runs nothing)
 --   Group C (job 211): two more checks, ON by default in the full run:
---   covered   (tests/layout/topmost.lua) a drawn, mouse-enabled Wuber button with, at its centre or near an edge, another mouse-taking visible frame drawn
+--   covered   (tests/layout/topmost.lua) a drawn, mouse-enabled Wappi button with, at its centre or near an edge, another mouse-taking visible frame drawn
 --             above it (higher strata or level; any addon or the game): a click would go there. Reuses tests/lib/topmost.lua.
 --   daylight  (tests/layout/daylight.lua) one extra run, 1920x1080 at 1, with the fake Daylight UI pack (tests/lib/fakes_daylight.lua)
 --             over the flight map and the in-flight card; its shots are "daylight/..." and its problems are counted as daylight=
 --   --no-topmost, --no-daylight, --daylight-only (just that run)
---   The Daylight sweep (opt-in, for a human or a job looking for what Daylight UI does to every screen): set WUBER_LAYOUT_DAYLIGHT=1 and every run
+--   The Daylight sweep (opt-in, for a human or a job looking for what Daylight UI does to every screen): set WAPPI_LAYOUT_DAYLIGHT=1 and every run
 --   (any --config, --locale, --screen) has the fake pack on: its flight-map skin, its party frames and its flight bar; =banners also shows its four
 --   text banners at the top centre (error line, zone title, reputation line, level-up line: tests/lib/fakes_daylight.lua M.banners, worst case
---   all at once). Any top-level Wuber frame drawn over a shown Daylight frame is a "daylight" problem (tests/layout/daylight.lua D.overlapTop).
---   Not part of the gate: a Wuber card over the game's own error and zone-title spots is the same with or without Daylight.
+--   all at once). Any top-level Wappi frame drawn over a shown Daylight frame is a "daylight" problem (tests/layout/daylight.lua D.overlapTop).
+--   Not part of the gate: a Wappi card over the game's own error and zone-title spots is the same with or without Daylight.
 --   languages (language simulation): a full run also runs the nine languages (deDE frFR esES esMX ptBR ruRU koKR zhCN zhTW) at 1920x1080@1: every
 --             shot on ruRU, deDE and zhCN, and the screens the Lab's language round covers (home_search, console_open, crew, wizard_notlock,
 --             messages, messages_edit) on the other six, each with the language's own font model, glyph coverage and strings. Their problems print as
@@ -91,7 +91,7 @@
 -- --words prints a line for EVERY shot, over or not: "WORDS shot N budget M kind" (N = the most words at any size)
 -- --routes-only / --no-routes: only the route walks (tests/layout/routes.lua: real moves between pages, one page shown, head visible,
 -- back chevron uncovered, the normal kinds after every step; problems "route |"), or none; on in a full run (not with --screen/--files)
--- More: --config 1920x1080@1.5 (one run, repeatable; 1920x1080@1.15,ui0.71 = Wuber size 1.15 at the game's UI scale 0.71), --jobs N (default 4 at once), --wuber <dir> (another copy of the addon),
+-- More: --config 1920x1080@1.5 (one run, repeatable; 1920x1080@1.15,ui0.71 = Wappi size 1.15 at the game's UI scale 0.71), --jobs N (default 4 at once), --wappi <dir> (another copy of the addon),
 -- --lab <dir>, --list (the shot ids), --known (also print the known problems), --all (also the allowed ones), --verbose.
 -- Known problems (tests/layout/allow.lua, known = ...) are real but reported and not fixed yet: they never fail.
 -- Exit: 0 clean, 1 layout failures (one line each: screen | scale | window | frame | problem), 2 could not run:
@@ -160,7 +160,7 @@ do
 	else root = dir .. "/.." end
 end
 local LUA = arg and arg[-1] or "lua5.1"
-local NOW_FITS_WARN = os.getenv("WUBER_NOW_FITS_WARN") == "1"
+local NOW_FITS_WARN = os.getenv("WAPPI_NOW_FITS_WARN") == "1"
 local args = {}
 for i = 1, #arg do args[i] = arg[i] end
 package.path = root .. "/tests/?.lua;" .. package.path
@@ -179,8 +179,8 @@ local function main()
 ---------------------------------------------------------------------------
 
 -- game windows (pixels) and the game's own UI scale there (UIParent's effective scale: the author's game drew
--- 2.0 pixels per unit at 2662x2089 on 19 Nov; 1.0 = the plain case); Wuber's own sizes: the phone's window
--- size (W.db.scale, Wuber caps it at 2 and at what fits) and the big button's (DR.SetScale, up to 2.2)
+-- 2.0 pixels per unit at 2662x2089 on 19 Nov; 1.0 = the plain case); Wappi's own sizes: the phone's window
+-- size (W.db.scale, Wappi caps it at 2 and at what fits) and the big button's (DR.SetScale, up to 2.2)
 -- (language simulation) the languages pass of a full run
 local ALL_LOCALES = { "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
 local FULL_LOCALES = { ruRU = true, deDE = true, zhCN = true } -- every shot; the others only the screens of the Lab's language round
@@ -197,7 +197,7 @@ local SIZE_DRIVE = { "1920x1080@1,ui0.71,drive0.8", "1920x1080@1,ui0.71,drive1.2
 local DRIVE_SCREENS = "float_,chat_float,login_,mini_sg_,button_,console_,settings_drive_size"
 local QUICK = { "2662x2089@1", "1920x1080@2.2" }
 
--- which shots a Wuber file draws (a Lua pattern on the path -> shot id prefixes; side:<x> = the lab's side).
+-- which shots a Wappi file draws (a Lua pattern on the path -> shot id prefixes; side:<x> = the lab's side).
 -- Unknown files (Core, Theme, Kit, Window, Fold...) map to every shot.
 local FILE_SCREENS = {
 	{ "UI/Rider/Home", { "home", "chat_home" } }, { "UI/Rider/HomeMap", { "home", "worldmap" } },
@@ -302,7 +302,7 @@ do
 			if not opt.winH or opt.winH < 600 then die("--win-h <N> (>= 600)") end
 		elseif a == "--child" then opt.child = args[i + 1] i = i + 1
 		elseif a == "--jobs" then opt.jobs = tonumber(args[i + 1]) i = i + 1
-		elseif a == "--wuber" then opt.wuber = args[i + 1] i = i + 1
+		elseif a == "--wappi" then opt.wappi = args[i + 1] i = i + 1
 		elseif a == "--lab" then opt.lab = args[i + 1] i = i + 1
 		elseif a == "--regress" then opt.regress = true
 		elseif a == "--selftest" then opt.selftest = true
@@ -330,7 +330,7 @@ do
 		i = i + 1
 	end
 end
-opt.lab = (opt.lab or os.getenv("WUBER_LAB_DIR") or (root .. "/lab/WuberLab")):gsub("\\", "/")
+opt.lab = (opt.lab or os.getenv("WAPPI_LAB_DIR") or (root .. "/lab/WappiLab")):gsub("\\", "/")
 if not io.open(root .. "/tests/harness.lua", "r") then die("can't find the checkout (no " .. root .. "/tests/harness.lua)") end
 
 local function parseConfig(s)
@@ -353,7 +353,7 @@ local function declaredScreens()
 		arg = { [0] = root .. "/tests/run.lua" }
 		local H = require("harness")
 		arg = was
-		if opt.wuber then H.ADDONS.Wuber = opt.wuber:gsub("\\", "/") end
+		if opt.wappi then H.ADDONS.Wappi = opt.wappi:gsub("\\", "/") end
 		declared = assert(loadfile(root .. "/tests/gallery/declared.lua"))(H, root)
 		if opt.declared then declared.use(opt.declared) end
 		if #declared.list() == 0 and #declared.problems > 0 then die("declared screen " .. table.concat(declared.problems, "; ")) end
@@ -366,7 +366,7 @@ local function screensForFiles(files)
 	local sel, any, all = {}, false, false
 	for _, f in ipairs(files) do
 		local p = f:gsub("\\", "/")
-		local rel = p:match("Wuber/(.*)$")
+		local rel = p:match("Wappi/(.*)$")
 		if rel and p:match("%.lua$") or (rel and (p:match("%.toc$") or p:match("%.xml$"))) then
 			any = true
 			local hit = false
@@ -404,10 +404,10 @@ local function runChild(cfgText)
 	if opt.winH then cfg.winH = opt.winH end
 	arg = { [0] = root .. "/tests/run.lua" }
 	local H = require("harness")
-	if opt.wuber then H.ADDONS.Wuber = opt.wuber:gsub("\\", "/") end
+	if opt.wappi then H.ADDONS.Wappi = opt.wappi:gsub("\\", "/") end
 	H.lowFares = true -- (3.0.1: the tour's made-up drivers ask less than 1g, as in tests/lib/low_fares.lua: their pages are what is looked at)
-	if not H.exists(opt.lab .. "/Photo.lua") then die("Wuber Lab's Photo.lua not found at " .. opt.lab .. " (WUBER_LAB_DIR)") end
-	H.ADDONS.WuberLab = opt.lab
+	if not H.exists(opt.lab .. "/Photo.lua") then die("Wappi Lab's Photo.lua not found at " .. opt.lab .. " (WAPPI_LAB_DIR)") end
+	H.ADDONS.WappiLab = opt.lab
 	local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 	-- (group C) the covered kind: E.check also lists the buttons covered at their centre
 	if not opt.noTopmost then dofile(root .. "/tests/layout/topmost.lua").wrap(H, E) end
@@ -447,7 +447,7 @@ local function emit(res)
 end
 
 if opt.routesChild then -- (job 211, D: tests/layout/routes.lua) the route walks, in this process
-	local ok, res = pcall(function() return dofile(root .. "/tests/layout/routes.lua").child({ root = root, wuber = opt.wuber }) end)
+	local ok, res = pcall(function() return dofile(root .. "/tests/layout/routes.lua").child({ root = root, wappi = opt.wappi }) end)
 	io.write((ok and res or ("RERR\t-\t" .. tostring(res):gsub("[\r\n]+", " / "))) .. "\n")
 	os.exit(ok and 0 or 2)
 end
@@ -462,7 +462,7 @@ end
 if opt.list or opt.axes then
 	arg = { [0] = root .. "/tests/run.lua" }
 	local H = require("harness")
-	H.ADDONS.WuberLab = opt.lab
+	H.ADDONS.WappiLab = opt.lab
 	local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 	local Run = assert(loadfile(root .. "/tests/layout/run.lua"))(H, E, root)
 	if opt.declared then Run.Declared.use(opt.declared) end
@@ -513,7 +513,7 @@ end
 if opt.files then
 	local sel = screensForFiles(opt.files)
 	if sel == false then
-		print("layout-check: no Wuber files among those given: nothing to check")
+		print("layout-check: no Wappi files among those given: nothing to check")
 		os.exit(0)
 	end
 	if sel then opt.screens = opt.screens or {} for _, s in ipairs(sel) do opt.screens[#opt.screens + 1] = s end end
@@ -557,11 +557,11 @@ end
 local t0 = os.time()
 local clock0 = os.clock()
 local function q(s) s = tostring(s):gsub("\\", "/") if s:find("[%s\"]") then return '"' .. s .. '"' end return s end
--- (the gallery) "all" is every look or theme Wuber has now: asked of Wuber itself (--axes)
+-- (the gallery) "all" is every look or theme Wappi has now: asked of Wappi itself (--axes)
 do
 	local function has(t) for _, x in ipairs(t or {}) do if x == "all" then return true end end return false end
 	if has(opt.themes) or has(opt.looks) then
-		local cmd = table.concat({ q(LUA), q(SCRIPT), "--axes", "--lab", q(opt.lab) }, " ") .. (opt.wuber and " --wuber " .. q(opt.wuber) or "")
+		local cmd = table.concat({ q(LUA), q(SCRIPT), "--axes", "--lab", q(opt.lab) }, " ") .. (opt.wappi and " --wappi " .. q(opt.wappi) or "")
 		if package.config:sub(1, 1) == "\\" and cmd:find('"', 1, true) then cmd = '"' .. cmd .. '"' end
 		local p = io.popen(cmd, "r")
 		local text = p and p:read("*a") or ""
@@ -571,10 +571,10 @@ do
 			if kind == "THEME" then themes[#themes + 1] = id elseif kind == "LOOK" then looks[#looks + 1] = id end
 		end
 		if has(opt.themes) then
-			if #themes == 0 then die("--themes all: Wuber named no theme: " .. text:sub(-300)) end
+			if #themes == 0 then die("--themes all: Wappi named no theme: " .. text:sub(-300)) end
 			opt.themes = themes
 		end
-		if has(opt.looks) then opt.looks = #looks > 0 and looks or nil end -- (no look table yet: the one look Wuber has)
+		if has(opt.looks) then opt.looks = #looks > 0 and looks or nil end -- (no look table yet: the one look Wappi has)
 	end
 end
 local childN = 0
@@ -591,7 +591,7 @@ local function childCmd(cfg)
 	if opt.screens then parts[#parts + 1] = "--screen" parts[#parts + 1] = q(table.concat(opt.screens, ","))
 	elseif langLoc and not langFull and (opt.fewScreens or not FULL_LOCALES[langLoc]) then parts[#parts + 1] = "--screen" parts[#parts + 1] = q(LANG_SCREENS)
 	elseif cfg:find(",drive", 1, true) then parts[#parts + 1] = "--screen" parts[#parts + 1] = q(DRIVE_SCREENS) end -- (2.9.0) the shots that show the driving window
-	if opt.wuber then parts[#parts + 1] = "--wuber" parts[#parts + 1] = q(opt.wuber) end
+	if opt.wappi then parts[#parts + 1] = "--wappi" parts[#parts + 1] = q(opt.wappi) end
 	parts[#parts + 1] = "--lab" parts[#parts + 1] = q(opt.lab)
 	if themes then parts[#parts + 1] = "--themes" parts[#parts + 1] = themes end
 	if opt.declared then parts[#parts + 1] = "--declared" parts[#parts + 1] = q(opt.declared) end
@@ -618,7 +618,7 @@ end
 local routeBad, routeCouldNot = 0, false
 if not opt.noRoutes and not opt.daylightOnly and not opt.languagesOnly and not opt.screens and not opt.files and not opt.locales then
 	local Routes = dofile(root .. "/tests/layout/routes.lua")
-	local rc = Routes.main({ root = root, lua = LUA, script = SCRIPT, wuber = opt.wuber, lab = opt.lab })
+	local rc = Routes.main({ root = root, lua = LUA, script = SCRIPT, wappi = opt.wappi, lab = opt.lab })
 	routeBad = Routes.bad
 	if opt.routesOnly then
 		io.stderr:write(("layout-check: result %d (%s)\n"):format(rc, rc == 0 and "clean" or rc == 1 and "layout failures" or "could not run"))

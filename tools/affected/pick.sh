@@ -10,7 +10,7 @@
 # overflow repository the inputs of its run (tools/ci-overflow/split.yml). The map is the BASE's (the merge commit's first
 # parent), so a pull request that brings a new map is not judged by it.
 cd "$(dirname "$0")/../.." || exit 3
-LUA="${WUBER_LUA:-lua5.1}"
+LUA="${WAPPI_LUA:-lua5.1}"
 PY=$(command -v python3 || command -v python)
 out=tests/out/affected-pick
 if [ -z "${GITHUB_EVENT_PATH:-}" ] || [ ! -f "$GITHUB_EVENT_PATH" ] || [ -z "$PY" ]; then echo as-before; exit 0; fi
@@ -54,7 +54,7 @@ sha=$(git rev-parse HEAD)
 for try in 1 2 3 4 5; do
   git rev-parse -q --verify "HEAD^1^{commit}" >/dev/null && break
   [ -f "$(git rev-parse --git-path shallow)" ] || break # (the whole history is here: there is no parent)
-  git fetch -q --no-tags --depth=2 origin "$sha" >&2 || sleep $((try * ${WUBER_PICK_WAIT:-5}))
+  git fetch -q --no-tags --depth=2 origin "$sha" >&2 || sleep $((try * ${WAPPI_PICK_WAIT:-5}))
 done
 if ! git rev-parse -q --verify "HEAD^1^{commit}" >/dev/null; then
   [ -f "$(git rev-parse --git-path shallow)" ] && answer "affected: the first parent of $sha could not be fetched" 3
@@ -78,7 +78,7 @@ esac
 parts=$(paste -sd, "$out/parts.txt")
 [ "${#parts}" -lt 100000 ] || answer "all nearly every test file is picked" # (one argument holds 128 KB)
 # their recorded times, so that the shards share these tests evenly and not the whole suite
-if ! WUBER_LIST_PARTS=1 "$LUA" tests/run.lua --files="$parts" > "$out/listing.txt" 2>&1; then
+if ! WAPPI_LIST_PARTS=1 "$LUA" tests/run.lua --files="$parts" > "$out/listing.txt" 2>&1; then
   answer "all the picked test files could not be listed"
 fi
 "$LUA" tools/affected/select.lua --times="$out/listing.txt" --out="$out/times.txt" >&2 || answer "all the picked tests could not be timed"

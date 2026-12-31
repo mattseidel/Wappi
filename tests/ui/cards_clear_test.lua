@@ -1,5 +1,5 @@
 -- The offer card beside the flight map (UI.Bird) keeps clear of what lies over it: it moves clear of the driver's big round button
--- (WuberDriveButton) and its console (WuberDriveMini) wherever the driver dragged them, and a Wuber toast (UI.Toast, FULLSCREEN_DIALOG, it
+-- (WappiDriveButton) and its console (WappiDriveMini) wherever the driver dragged them, and a Wappi toast (UI.Toast, FULLSCREEN_DIALOG, it
 -- takes clicks) never lies over its x or button: the card is drawn above it.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "cards clear"
 local T = ...
@@ -20,7 +20,7 @@ end
 -- a Warlock driver gone online, with one open driver to Tarren Mill; settle: seconds after going online
 local function driver(sw, settle)
 	local w = T.newWorld()
-	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = sw, screenH = 768, saved = { Wuber = { tipsOn = false } } })
+	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = sw, screenH = 768, saved = { Wappi = { tipsOn = false } } })
 	d.W.Char().frontDoor = true
 	w:advance(15)
 	d.W.Driver.SetOnline(true)
@@ -34,7 +34,7 @@ end
 
 -- the driver Shift-drags the big button so its top is 'down' below the screen's top, x from the middle
 local function dragButton(d, x, down)
-	local btn = d.env.WuberDriveButton
+	local btn = d.env.WappiDriveButton
 	local shift = d.env.IsShiftKeyDown
 	d.env.IsShiftKeyDown = function() return true end
 	local st = H.state[btn]
@@ -60,7 +60,7 @@ end
 
 local function clearOfBig(d, c, sw, what)
 	local cr = H.rect(c)
-	for _, name in ipairs({ "WuberDriveButton", "WuberDriveMini" }) do
+	for _, name in ipairs({ "WappiDriveButton", "WappiDriveMini" }) do
 		local f = d.env[name]
 		if f and H.visible(f) then
 			local fr = H.rect(f)
@@ -115,7 +115,7 @@ for _, name in ipairs({ "x", "book" }) do
 		local w, d, W = driver(1366, 10)
 		local c = offer(w, d, W)
 		ok(c and H.visible(c), "the offer card shows")
-		-- one toast at a time shows; a long one grows tall enough to reach down over the card (3.0.0: a toast steps aside for Wuber's cards,
+		-- one toast at a time shows; a long one grows tall enough to reach down over the card (3.0.0: a toast steps aside for Wappi's cards,
 		-- so for this case it is not told of any, and it does not reach as far as the big button: what a card does under a toast that found no other place)
 		W.UI.SELF_CARDS = {}
 		W.UI.Toast(string.rep("A long warning that wraps. ", 8), "warn")
@@ -133,7 +133,7 @@ for _, name in ipairs({ "x", "book" }) do
 		pr = H.rect(part)
 		local x, y = pr.l + pr.w / 2, pr.b + pr.h / 2
 		ok(x > tr.l and x < tr.l + tr.w and y > tr.b and y < tr.b + tr.h, string.format("%s (%.0f,%.0f) lies under the toast (%.0f,%.0f %.0fx%.0f)", name, x, y, tr.l, tr.b, tr.w, tr.h))
-		-- (a toast that takes the click opens the Wuber window, which hides the card too: so the frame hit is what counts)
+		-- (a toast that takes the click opens the Wappi window, which hides the card too: so the frame hit is what counts)
 		local hit = d:clickOn(part)
 		w:advance(0.5)
 		ok(hit == part, "the click reached " .. name .. ", not the toast over it")

@@ -1,7 +1,7 @@
-# Wuber's shared words
+# Wappi's shared words
 
 From glossary.lua (tools/i18n/i18n.lua check warns where a translation of a text holding the term does not use
-the word). **client**: the game's own word in that language: use it. **wuber**: Wuber's own word, a suggestion: keep
+the word). **client**: the game's own word in that language: use it. **wappi**: Wappi's own word, a suggestion: keep
 ONE word for it in all of a language's lines. A form ending without its ending ("beschwör", "invoca") matches every
 form of the word. Blizzard's own names for classes, spells, items, zones and money symbols are taken from the client
 in the code, never translated in the files.
@@ -18,15 +18,15 @@ in the code, never translated in the files.
 | soul shard | client | Seelensplitter | fragmento de alma | fragmento de alma | fragment d'âme | 영혼의 조각 | fragmento de alma | осколок души | 灵魂碎片 | 靈魂碎片 |
 | warlock | client | Hexenmeister | brujo | brujo | démoniste | 흑마법사 | bruxo | чернокнижник | 术士 | 術士 |
 | whisper | client | flüster | susurr | susurr | chuchot | 귓속말 | sussurr | шепот | 密语 | 密語 |
-| bounty | wuber | Kopfgeld | recompensa | recompensa | prime | 현상금 | recompensa | награда | 悬赏 | 懸賞 |
-| crew | wuber | Crew | equipo | equipo | équipe | 크루 | equipe | команд | 车队 | 車隊 |
-| driver | wuber | Fahrer | conductor | conductor | chauffeur | 기사 | motorista | водител | 司机 | 司機 |
-| fare | wuber | Fahrpreis | tarifa | tarifa | tarif | 요금 | tarifa | тариф | 车费 | 車資 |
-| ride | wuber | Fahrt | viaje | viaje | course | 탑승 | corrida | поездк | 行程 | 行程 |
-| rider | wuber | Fahrgast | pasajero | pasajero | passager | 승객 | passageiro | пассажир | 乘客 | 乘客 |
-| station | wuber | Station | parada | parada | station | 정류장 | ponto | станци | 站点 | 站點 |
-| summon | wuber | beschwör | invoca | invoca | invoca | 소환 | evoca | призыв | 召唤 | 召喚 |
-| tip | wuber | Trinkgeld | propina | propina | pourboire | 팁 | gorjeta | чаев | 小费 | 小費 |
+| bounty | wappi | Kopfgeld | recompensa | recompensa | prime | 현상금 | recompensa | награда | 悬赏 | 懸賞 |
+| crew | wappi | Crew | equipo | equipo | équipe | 크루 | equipe | команд | 车队 | 車隊 |
+| driver | wappi | Fahrer | conductor | conductor | chauffeur | 기사 | motorista | водител | 司机 | 司機 |
+| fare | wappi | Fahrpreis | tarifa | tarifa | tarif | 요금 | tarifa | тариф | 车费 | 車資 |
+| ride | wappi | Fahrt | viaje | viaje | course | 탑승 | corrida | поездк | 行程 | 行程 |
+| rider | wappi | Fahrgast | pasajero | pasajero | passager | 승객 | passageiro | пассажир | 乘客 | 乘客 |
+| station | wappi | Station | parada | parada | station | 정류장 | ponto | станци | 站点 | 站點 |
+| summon | wappi | beschwör | invoca | invoca | invoca | 소환 | evoca | призыв | 召唤 | 召喚 |
+| tip | wappi | Trinkgeld | propina | propina | pourboire | 팁 | gorjeta | чаев | 小费 | 小費 |
 | flight path | client | Flugroute | Ruta de vuelo | Ruta de vuelo | Trajet aérien | 비행 경로 | Rota de voo | Маршрут полета | 飞行路线 | 飛行路線 |
 | innkeeper | client | Gastwirt | Tabernero | Tabernero | Aubergiste | 여관주인 | Estalajadeiro | Хозяин таверны | 旅店老板 | 旅店老闆 |
 | inn | client | Gasthaus | Posada | Posada | Auberge | 여관 | Estalagem | Таверна | 旅店 | 旅店 |

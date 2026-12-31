@@ -47,7 +47,7 @@ test("r33 AUD-35: a past driver, named in a K, is never asked once 40 others are
 	T.clean(w)
 end)
 
-test("r33 AUD-36: a driver seen before (past slot 40) who adverts [Wuber] now is never asked", function()
+test("r33 AUD-36: a driver seen before (past slot 40) who adverts [Wappi] now is never asked", function()
 	local w = ringsOff(T.newWorld())
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -63,13 +63,13 @@ test("r33 AUD-36: a driver seen before (past slot 40) who adverts [Wuber] now is
 	local listed = false
 	for _, e in ipairs(W.KnownDrivers()) do if e.key == H.key(oldest) then listed = true end end
 	ok(not listed, "setup: the oldest seen driver is past slot 40")
-	-- a stranger's [Wuber] line gets a Q (control) and so should the old driver's
+	-- a stranger's [Wappi] line gets a Q (control) and so should the old driver's
 	w:addBot("Fresh Lock", { spot = "Orgrimmar" })
 	w:addBot(oldest, { spot = "Orgrimmar" })
-	w:chatFrom("Fresh Lock", "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
-	w:chatFrom(oldest, "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
+	w:chatFrom("Fresh Lock", "[Wappi] Summons to Ratchet 50s - I'm a Wappi driver", "CHANNEL", "Trade")
+	w:chatFrom(oldest, "[Wappi] Summons to Ratchet 50s - I'm a Wappi driver", "CHANNEL", "Trade")
 	w:advance(10)
 	ok(qTo(w, r, "Fresh Lock") > 0, "control: the new advertiser was whispered a Q")
-	ok(qTo(w, r, oldest) > 0, oldest .. " advertised [Wuber] in Trade just now but was never whispered a Q")
+	ok(qTo(w, r, oldest) > 0, oldest .. " advertised [Wappi] in Trade just now but was never whispered a Q")
 	T.clean(w)
 end)

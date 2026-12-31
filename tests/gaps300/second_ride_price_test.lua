@@ -1,5 +1,5 @@
 -- The second summon costs what the first did. A rider whose ride fell off asks again while the driver's row still says "summoning"
--- (Wuber/Drive/Net.lua, resummon): the new ride must carry the driver's price on both sides, not nothing and not the least fare.
+-- (Wappi/Drive/Net.lua, resummon): the new ride must carry the driver's price on both sides, not nothing and not the least fare.
 -- The price is 2g here on purpose: at the 50s minimum a lost price looks right.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -40,7 +40,7 @@ local function again(live)
 	book()
 	local second = r.W.ride
 	ok(second and second.id ~= first.id, "a new ride")
-	eq(c.wuberRide, second.id, "the same row serves it")
+	eq(c.wappiRide, second.id, "the same row serves it")
 	eq(second.price, PRICE, "the second ride: what the rider is told to pay")
 	eq(DR.Due(c), PRICE, "the second ride: what the driver waits for")
 	T.clean(w)

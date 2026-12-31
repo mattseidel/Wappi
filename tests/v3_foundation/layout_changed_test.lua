@@ -57,23 +57,23 @@ test("v3 layout: nil and false are values of their own for T.Changed, and not-a-
 	eq(Th.Changed(part, { v = false }, F), true, "nil to false")
 	eq(Th.Changed(part, { v = false }, F), false, "false stays false")
 	eq(Th.Changed(part, {}, F), true, "false to nil")
-	eq(rawget(part.wuberShown, "v"), nil, "and nil is what it shows")
+	eq(rawget(part.wappiShown, "v"), nil, "and nil is what it shows")
 	eq(Th.Changed(part, { v = 0 / 0 }, F), true, "not a number")
 	eq(Th.Changed(part, { v = 0 / 0 }, F), false, "a part must not be painted for ever because of it")
 	T.clean(w)
 end)
 
-test("v3 layout: part.wuberShown is a copy: a table filled again never changes what a click carries", function()
+test("v3 layout: part.wappiShown is a copy: a table filled again never changes what a click carries", function()
 	local w, _, Th = world()
 	local part, d = {}, data()
 	Th.Changed(part, d, FIELDS)
-	local shown = part.wuberShown
+	local shown = part.wappiShown
 	ok(shown.offer ~= d.offer and shown.offer.arg ~= d.offer.arg and shown.chips ~= d.chips and shown.chips[1] ~= d.chips[1], "copies")
 	-- the redraw's table is used again for the next driver, before anything is drawn
 	d.key, d.offer.label, d.offer.arg.key, d.offer.arg.price, d.chips[1].text = "b-2", "Book", "b-2", 99, "x"
 	eq(shown.key .. shown.offer.label .. shown.offer.arg.key .. shown.offer.arg.price .. shown.chips[1].text, "a-1Requesta-15VIG", "still the first one")
 	eq(Th.Changed(part, d, FIELDS), true, "now it is drawn")
-	eq(part.wuberShown, shown, "the same table")
+	eq(part.wappiShown, shown, "the same table")
 	eq(shown.key .. shown.offer.arg.key .. shown.offer.arg.price .. shown.chips[1].text, "b-2b-299x", "the second one")
 	T.clean(w)
 end)
@@ -93,8 +93,8 @@ test("v3 layout: T.Changed refuses a table that is no offer and no list of chips
 		local went, err = pcall(Th.Changed, part, bad, FIELDS)
 		eq(went, false, why .. " is an error")
 		ok(tostring(err):find("T.Changed: chips", 1, true) or tostring(err):find("T.Changed: offer", 1, true), why .. ": it names the field: " .. tostring(err))
-		eq(part.wuberShown.price, 5, why .. ": the price is still the one drawn")
-		eq(part.wuberShown.offer.label, "Request", why .. ": and so is the offer")
+		eq(part.wappiShown.price, 5, why .. ": the price is still the one drawn")
+		eq(part.wappiShown.offer.label, "Request", why .. ": and so is the offer")
 	end
 	eq(Th.Changed(part, data(), FIELDS), false, "and nothing was forgotten")
 	T.clean(w)
@@ -117,7 +117,7 @@ test("v3 layout: T.Forget, a theme, a font that arrives and another size each ma
 	ok(not a and not b, "nothing changed")
 	Th.Forget(part)
 	once("T.Forget")
-	eq(part.wuberShown.name, "Bob", "what it showed is still known")
+	eq(part.wappiShown.name, "Bob", "what it showed is still known")
 	Th.ApplyTheme("daylight", true)
 	once("a theme")
 	W.Fire("FONT_READY")
@@ -130,27 +130,27 @@ test("v3 layout: T.Forget, a theme, a font that arrives and another size each ma
 	T.clean(w)
 end)
 
-test("v3 layout: a part may be drawn again from what it shows: part.wuberShown, or an offer out of it, loses nothing", function()
+test("v3 layout: a part may be drawn again from what it shows: part.wappiShown, or an offer out of it, loses nothing", function()
 	local w, _, Th = world()
 	local part = {}
 	Th.Changed(part, data(), FIELDS)
 	local function whole(why)
-		local s = part.wuberShown
+		local s = part.wappiShown
 		eq(s.offer.label .. " " .. s.offer.act .. " " .. tostring(s.offer.arg.key) .. " " .. tostring(s.offer.arg.price), "Request ask a-1 5", why .. ": the offer")
 		eq(#s.chips .. " " .. s.chips[1].text .. " " .. s.chips[2].text, "2 VIG Raid", why .. ": the chips")
 	end
 	Th.Forget(part)
-	eq(Th.Changed(part, part.wuberShown, FIELDS), true, "forgotten: painted")
+	eq(Th.Changed(part, part.wappiShown, FIELDS), true, "forgotten: painted")
 	whole("after T.Forget")
 	-- the usual handler of a theme: the page is painted from what it shows
 	local painted = 0
-	Th.OnTheme(part, function() if Th.Changed(part, part.wuberShown, FIELDS) then painted = painted + 1 end end)
+	Th.OnTheme(part, function() if Th.Changed(part, part.wappiShown, FIELDS) then painted = painted + 1 end end)
 	Th.ApplyTheme("daylight", true)
 	ok(painted > 0, "a theme: painted")
 	whole("after a theme")
-	eq(Th.Changed(part, { key = "a-1", name = "Al", price = 5, offer = part.wuberShown.offer, chips = part.wuberShown.chips }, FIELDS), true, "another name")
+	eq(Th.Changed(part, { key = "a-1", name = "Al", price = 5, offer = part.wappiShown.offer, chips = part.wappiShown.chips }, FIELDS), true, "another name")
 	whole("with the drawn offer and chips in the data")
-	eq(Th.Changed(part, { offer = { label = "Request", act = "ask", foot = "5g", arg = part.wuberShown.offer.arg }, chips = part.wuberShown.chips }, FIELDS), true, "a small line more")
+	eq(Th.Changed(part, { offer = { label = "Request", act = "ask", foot = "5g", arg = part.wappiShown.offer.arg }, chips = part.wappiShown.chips }, FIELDS), true, "a small line more")
 	whole("with only the drawn arg in the data")
 	T.clean(w)
 end)
@@ -160,13 +160,13 @@ test("v3 layout: what a click handed on stays what it was when the part is drawn
 	local row, d = {}, data()
 	d.offer.arg = { key = "Bob", price = 5 }
 	Th.Changed(row, d, FIELDS)
-	local opened = row.wuberShown.offer.arg -- (a row's click opens a page with it, and the page keeps it)
+	local opened = row.wappiShown.offer.arg -- (a row's click opens a page with it, and the page keeps it)
 	d.offer.label = "Ask"
 	Th.Changed(row, d, FIELDS)
-	eq(row.wuberShown.offer.arg, opened, "another label: no new table")
+	eq(row.wappiShown.offer.arg, opened, "another label: no new table")
 	d.offer.arg.key, d.offer.arg.price = "Ann", 90
 	eq(Th.Changed(row, d, FIELDS), true, "the list is drawn again")
-	eq(row.wuberShown.offer.arg.key .. row.wuberShown.offer.arg.price, "Ann90", "the row is Ann's")
+	eq(row.wappiShown.offer.arg.key .. row.wappiShown.offer.arg.price, "Ann90", "the row is Ann's")
 	eq(opened.key .. opened.price, "Bob5", "the page that was opened is still Bob's")
 	T.clean(w)
 end)

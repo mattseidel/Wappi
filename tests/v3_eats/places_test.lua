@@ -13,8 +13,8 @@ test("v3 eats places: the map is as wide as the page's column, and hangs over ne
 	local S = X.scene()
 	X.accepted(S)
 	local sh = page(S.b).shop
-	local map, deal = H.rect(sh.track.wuberEatsTracker.panel), H.rect(sh.strip.deal)
-	ok(map and deal and H.visible(sh.track.wuberEatsTracker.panel), "control: the map and the picture of the trade")
+	local map, deal = H.rect(sh.track.wappiEatsTracker.panel), H.rect(sh.strip.deal)
+	ok(map and deal and H.visible(sh.track.wappiEatsTracker.panel), "control: the map and the picture of the trade")
 	near(map.l, deal.l, "the left sides")
 	near(map.l + map.w, deal.l + deal.w, "the right sides")
 	X.done(S)
@@ -109,7 +109,7 @@ test("v3 eats places: an item says what it is for on a line of its own; the bags
 		end
 	end
 	eq(seen, 2, "control: water and food")
-	local bags = page(S.m).column and page(S.m).conHolder.wuberEatsConsole.stockLine.wuberText or ""
+	local bags = page(S.m).column and page(S.m).conHolder.wappiEatsConsole.stockLine.wappiText or ""
 	eq(select(2, bags:gsub("\n", "")), 1, "the two in the bags: " .. bags)
 	S.b.W.Eats.PlaceOrder(S.b.W.Key(X.MAGE), { { item = "w", stacks = 2 }, { item = "f", stacks = 1 } })
 	S.w:advance(1)
@@ -119,7 +119,7 @@ test("v3 eats places: an item says what it is for on a line of its own; the bags
 	X.done(S)
 end)
 
-test("v3 eats places: Ride home: the row of Wuber Eats has its picture and its words where a row's are, not deeper in", function()
+test("v3 eats places: Ride home: the row of Wappi Eats has its picture and its words where a row's are, not deeper in", function()
 	local S = X.scene()
 	X.accepted(S)
 	X.open(S, S.b, true)

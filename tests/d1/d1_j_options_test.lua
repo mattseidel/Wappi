@@ -40,7 +40,7 @@ end
 
 test("d1 j: a queue row's menu button says Options and carries no dots", function()
 	local w, d = setup()
-	local m = d.env.WuberDriveMini
+	local m = d.env.WappiDriveMini
 	local row = m.rows[1]
 	ok(row and H.visible(row), "control: the first row shows a rider")
 	eq(labelOf(row.more), "Options", "the button's word")
@@ -55,7 +55,7 @@ end)
 
 test("d1 j: the Options button opens the same menu as the dots did", function()
 	local w, d = setup()
-	local m = d.env.WuberDriveMini
+	local m = d.env.WappiDriveMini
 	local row = m.rows[1]
 	d:clickOn(row.more) w:advance(1)
 	local ui = d.W.Driver.ui
@@ -82,10 +82,10 @@ test("d1 j: the shard count is the number and the soul shard picture, its words 
 		D.FuelInfo = function() return case[1], "accent", "tip", 0.5 end
 		D.PaintFuel(g)
 		D.FuelInfo = real
-		eq(g.num.wuberText, tostring(case[1]), "the number for " .. case[1])
+		eq(g.num.wappiText, tostring(case[1]), "the number for " .. case[1])
 		ok(hasTexture(g, "soulshard", d.W.Theme.ATLAS), "the soul shard picture is shown")
 		eq(g.shardText, case[2], "the words for " .. case[1])
-		eq(g.wuberTip.title(g), case[2], "the tooltip's title is the words for " .. case[1])
+		eq(g.wappiTip.title(g), case[2], "the tooltip's title is the words for " .. case[1])
 		ok(not hasTexture(g, "battery", d.W.Theme.ATLAS), "no battery texture")
 	end
 	T.clean(w)

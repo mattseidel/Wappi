@@ -1,4 +1,4 @@
--- tests/v3_toasts/other_addons_test.lua (3.0.0): Wuber's small windows and toasts keep clear of what other addons draw in the place of the game's own:
+-- tests/v3_toasts/other_addons_test.lua (3.0.0): Wappi's small windows and toasts keep clear of what other addons draw in the place of the game's own:
 -- Chattynator (which hides the game's chat frame and draws its own) and EllesmereUI's bars.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

@@ -1,8 +1,8 @@
 -- Promises about chat reading, leads and the hidden channel (2.4): who counts as a buyer in public chat and whispers, the
 -- chat lock, and the hidden channel's password. Logic only (what happens, what is sent, what is saved). Owner: job 146.
--- What the player is told: CLAUDE.md "a line tagged [Wuber] is another driver's advert, never a buyer"; the 2.4 notes
--- "A chat line with a linked item or spell is never read as a ride request", "A password on Wuber's hidden channel: the
--- channel's owner clears it by itself. If you cannot join because of one, Wuber says 'The Wuber channel has a password;
+-- What the player is told: CLAUDE.md "a line tagged [Wappi] is another driver's advert, never a buyer"; the 2.4 notes
+-- "A chat line with a linked item or spell is never read as a ride request", "A password on Wappi's hidden channel: the
+-- channel's owner clears it by itself. If you cannot join because of one, Wappi says 'The Wappi channel has a password;
 -- requests still work by whisper.' and no longer talks about 10 channels", and the auto-reply note (once an hour per
 -- person, never in combat, never to anyone in your group).
 return function(Hunt)
@@ -44,7 +44,7 @@ return function(Hunt)
 	end
 	local function drivers(sit) return sit.role == "warlock" end
 	local function inCombat(ctx) return ctx.me.player.combat and true or false end
-	-- (job 146) only MY window's reply whispers: a rival Wuber driver in the world (the net dial) may rightly answer the
+	-- (job 146) only MY window's reply whispers: a rival Wappi driver in the world (the net dial) may rightly answer the
 	-- same asker when I cannot (in combat) or when it is his turn
 	local function myReplies(ctx, name)
 		local out = {}
@@ -52,7 +52,7 @@ return function(Hunt)
 		return out
 	end
 
-	local TAGS = { "[Wuber]", "[WUBER]", "[wuber]" }
+	local TAGS = { "[Wappi]", "[WAPPI]", "[wappi]" }
 	local LINKS = {
 		"|cff9d9d9d|Hitem:12345::::::::60:::::|h[Portal Scroll]|h|r",
 		"|cff71d5ff|Hspell:23161|h[Summon Dreadsteed]|h|r",
@@ -64,10 +64,10 @@ return function(Hunt)
 
 	---------------------------------------------------------------------------
 	Hunt.promise{
-		id = "chatv.wuber_tag_never_buyer",
+		id = "chatv.wappi_tag_never_buyer",
 		area = "Chat reading",
-		text = "A public line tagged [Wuber] is another driver's advert: it is never a lead, never an invite and never gets a reply, however it asks.",
-		source = "CLAUDE.md hard rules (Only [Wuber] drivers...; a line tagged [Wuber] is never a buyer)",
+		text = "A public line tagged [Wappi] is another driver's advert: it is never a lead, never an invite and never gets a reply, however it asks.",
+		source = "CLAUDE.md hard rules (Only [Wappi] drivers...; a line tagged [Wappi] is never a buyer)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = drivers,
@@ -98,10 +98,10 @@ return function(Hunt)
 	}
 
 	Hunt.promise{
-		id = "chatv.wuber_tag_whisper_never_invited",
+		id = "chatv.wappi_tag_whisper_never_invited",
 		area = "Chat reading",
-		text = "A whisper that is another driver's [Wuber] advert never gets the sender invited by itself.",
-		source = "CLAUDE.md hard rules (a line tagged [Wuber] is never a buyer)",
+		text = "A whisper that is another driver's [Wappi] advert never gets the sender invited by itself.",
+		source = "CLAUDE.md hard rules (a line tagged [Wappi] is never a buyer)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = drivers,
@@ -109,7 +109,7 @@ return function(Hunt)
 			if inCombat(ctx) then ctx:na("combat") end
 			local DR = driverReady(ctx)
 			local dest = place(ctx, DR)
-			local line = "[Wuber] Summons to " .. dest .. " for 50s, whisper me"
+			local line = "[Wappi] Summons to " .. dest .. " for 50s, whisper me"
 			local v, why = DR.Careful(line, "whisper", "Rival Driver")
 			if v == "invite" then
 				ctx:fail("Another driver's tagged advert arrives as a whisper and you invite the sender at once.", line .. " -> " .. tostring(why))
@@ -191,7 +191,7 @@ return function(Hunt)
 				local name = "Seller" .. string.char(64 + i) .. " Test"
 				say(ctx, name, line)
 				if leadOrInvite(ctx, DR, name, inv0) then
-					ctx:fail("A seller advertises summons to your place in public chat and Wuber lists or invites him as a buyer.", line)
+					ctx:fail("A seller advertises summons to your place in public chat and Wappi lists or invites him as a buyer.", line)
 				end
 			end
 		end,
@@ -200,7 +200,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "chatv.reply_once_an_hour",
 		area = "Chat reading",
-		text = "Wuber whispers a person who clearly asks for a summon to your place at most once an hour.",
+		text = "Wappi whispers a person who clearly asks for a summon to your place at most once an hour.",
 		source = "2.4 notes: At most once an hour per person",
 		kind = "scenario",
 		needs = { role = "warlock" },
@@ -222,7 +222,7 @@ return function(Hunt)
 			local n = #myReplies(ctx, name)
 			local elapsed = 0
 			if n > 1 then
-				ctx:fail("A player asks for a summon in public chat again and again within the hour and Wuber whispers them " .. n .. " times.", "whispers: " .. n)
+				ctx:fail("A player asks for a summon in public chat again and again within the hour and Wappi whispers them " .. n .. " times.", "whispers: " .. n)
 			end
 		end,
 	}
@@ -230,7 +230,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "chatv.reply_never_in_combat",
 		area = "Chat reading",
-		text = "Wuber sends no reply whisper while you are in combat.",
+		text = "Wappi sends no reply whisper while you are in combat.",
 		source = "2.4 notes: Never in combat, in a raid, in an instance or during a ride",
 		kind = "scenario",
 		needs = { role = "warlock" },
@@ -244,14 +244,14 @@ return function(Hunt)
 			say(ctx, "Combat Buyer", "WTB summon to " .. dest)
 			local n = #myReplies(ctx, "Combat Buyer")
 			ctx.w:leaveCombat(ctx.me)
-			if n > 0 then ctx:fail("You are in combat and Wuber whispers a buyer in public chat.", "whispers: " .. n) end
+			if n > 0 then ctx:fail("You are in combat and Wappi whispers a buyer in public chat.", "whispers: " .. n) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "chatv.reply_never_to_group",
 		area = "Chat reading",
-		text = "Wuber sends no reply whisper to someone who is already in your group.",
+		text = "Wappi sends no reply whisper to someone who is already in your group.",
 		source = "2.4 notes: never to anyone in your group",
 		kind = "scenario",
 		needs = { role = "warlock" },
@@ -270,7 +270,7 @@ return function(Hunt)
 			ctx.w:chatFrom(name, "WTB summon to " .. dest, "CHANNEL", "Trade", ctx.me.player.faction or "Horde")
 			ctx:advance(1)
 			local n = #myReplies(ctx, name)
-			if n > 0 then ctx:fail("Someone already in your group asks for a summon in public chat and Wuber whispers them.", "whispers: " .. n) end
+			if n > 0 then ctx:fail("Someone already in your group asks for a summon in public chat and Wappi whispers them.", "whispers: " .. n) end
 		end,
 	}
 
@@ -286,7 +286,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "chatv.chat_lock_holds_and_sends",
 		area = "Chat reading",
-		text = "While the game's chat is locked, Wuber's messages are kept (never lost, never counted as a failure to send) and all go out once the lock ends.",
+		text = "While the game's chat is locked, Wappi's messages are kept (never lost, never counted as a failure to send) and all go out once the lock ends.",
 		source = "Net/Transport.lua header; tests/v24/f3_a_chatlock_test.lua",
 		kind = "scenario",
 		when = function(sit) return sit.net ~= "none" end,
@@ -302,15 +302,15 @@ return function(Hunt)
 			ctx:advance(20)
 			ctx:note("the chat is locked for 20 seconds, " .. n .. " messages queued")
 			if W.net.sent ~= sent0 then
-				ctx:fail("The game's chat is locked and Wuber's messages go out anyway.", "sent " .. tostring(W.net.sent - sent0))
+				ctx:fail("The game's chat is locked and Wappi's messages go out anyway.", "sent " .. tostring(W.net.sent - sent0))
 			end
 			if (W.net.hardFails or 0) > 0 or W.net.cantSend then
-				ctx:fail("The game's chat is locked for 20 seconds and Wuber decides this account cannot send.", "hardFails " .. tostring(W.net.hardFails))
+				ctx:fail("The game's chat is locked for 20 seconds and Wappi decides this account cannot send.", "hardFails " .. tostring(W.net.hardFails))
 			end
 			ctx.me.chatLock = false
 			ctx:advance(15)
 			if W.QueueLength() ~= 0 then
-				ctx:fail("The lock ended 15 seconds ago and " .. W.QueueLength() .. " of Wuber's messages are still waiting.", "queue " .. W.QueueLength())
+				ctx:fail("The lock ended 15 seconds ago and " .. W.QueueLength() .. " of Wappi's messages are still waiting.", "queue " .. W.QueueLength())
 			end
 		end,
 	}
@@ -336,7 +336,7 @@ return function(Hunt)
 			ctx.me:fire("ENCOUNTER_END", 1, "Boss", 1, 5, 1)
 			ctx:advance(20)
 			if W.QueueLength() ~= 0 then
-				ctx:fail("A boss fight ended 20 seconds ago and " .. W.QueueLength() .. " of Wuber's messages never left.", "queue " .. W.QueueLength())
+				ctx:fail("A boss fight ended 20 seconds ago and " .. W.QueueLength() .. " of Wappi's messages never left.", "queue " .. W.QueueLength())
 			end
 			if #ctx.w.addonLog - before < n then
 				ctx:fail("You queue " .. n .. " messages in a boss fight and fewer than that arrive after it.", "arrived " .. (#ctx.w.addonLog - before))
@@ -346,7 +346,7 @@ return function(Hunt)
 
 	---------------------------------------------------------------------------
 	-- the hidden channel's password
-	local LOCKED = "The Wuber channel has a password; requests still work by whisper."
+	local LOCKED = "The Wappi channel has a password; requests still work by whisper."
 	local OLD = "10 chat channels"
 	local function capture(W)
 		local lines = {}
@@ -362,39 +362,39 @@ return function(Hunt)
 	Hunt.promise{
 		id = "chatv.password_join_says_so",
 		area = "Chat reading",
-		text = "If you cannot join the Wuber channel because it has a password, Wuber says so and does not talk about 10 channels.",
-		source = "2.4 notes: A password on Wuber's hidden channel",
+		text = "If you cannot join the Wappi channel because it has a password, Wappi says so and does not talk about 10 channels.",
+		source = "2.4 notes: A password on Wappi's hidden channel",
 		kind = "scenario",
 		when = function(sit) return sit.net ~= "none" end,
 		check = function(ctx)
 			inChannel(ctx)
 			if not ctx.w.leaveChannel then ctx:cannot("the fake game cannot leave a channel") end
-			local ch = ctx.w.channels["wubernet"]
+			local ch = ctx.w.channels["wappinet"]
 			if not ch then ctx:cannot("no channel record") end
-			ctx.w:leaveChannel(ctx.me, "WuberNet")
+			ctx.w:leaveChannel(ctx.me, "WappiNet")
 			ch.password = "secret"
 			local lines = capture(ctx.W)
 			ctx:note("a stranger put a password on the channel while I was out")
 			ctx:advance(200)
 			if ctx.W.OnNetwork() then ctx:na("joined all the same") end
 			if not anyLine(lines, LOCKED) then
-				ctx:fail("You cannot join the Wuber channel because of a password and Wuber never says so.", table.concat(lines, " | "))
+				ctx:fail("You cannot join the Wappi channel because of a password and Wappi never says so.", table.concat(lines, " | "))
 			end
 			if anyLine(lines, OLD) then
-				ctx:fail("You cannot join the Wuber channel because of a password and Wuber blames having 10 channels.", table.concat(lines, " | "))
+				ctx:fail("You cannot join the Wappi channel because of a password and Wappi blames having 10 channels.", table.concat(lines, " | "))
 			end
 		end,
 	}
 
 	local function owner(ctx)
 		inChannel(ctx)
-		ctx.w:setChannelOwner("WuberNet", ctx.me)
+		ctx.w:setChannelOwner("WappiNet", ctx.me)
 	end
 
 	Hunt.promise{
 		id = "chatv.owner_clears_password",
 		area = "Chat reading",
-		text = "When you own the Wuber channel and someone puts a password on it, you clear it by yourself, also after a /reload.",
+		text = "When you own the Wappi channel and someone puts a password on it, you clear it by yourself, also after a /reload.",
 		source = "2.4 notes: the channel's owner clears it by itself",
 		kind = "scenario",
 		when = function(sit) return sit.net ~= "none" end,
@@ -407,11 +407,11 @@ return function(Hunt)
 				inChannel(ctx)
 			end
 			owner(ctx)
-			ctx.w:setChannelPassword("WuberNet", "secret", "Stranger")
+			ctx.w:setChannelPassword("WappiNet", "secret", "Stranger")
 			ctx:advance(5)
-			local ch = ctx.w.channels["wubernet"]
+			local ch = ctx.w.channels["wappinet"]
 			if ch.password ~= nil then
-				ctx:fail("You own the Wuber channel, a stranger puts a password on it, and five seconds later it still has one.", "password " .. tostring(ch.password))
+				ctx:fail("You own the Wappi channel, a stranger puts a password on it, and five seconds later it still has one.", "password " .. tostring(ch.password))
 			end
 		end,
 	}
@@ -419,17 +419,17 @@ return function(Hunt)
 	Hunt.promise{
 		id = "chatv.password_not_owner_left_alone",
 		area = "Chat reading",
-		text = "If you do not own the Wuber channel, you never touch its password.",
+		text = "If you do not own the Wappi channel, you never touch its password.",
 		source = "2.4 notes; Net/Base.lua channelPassword",
 		kind = "scenario",
 		when = function(sit) return sit.net ~= "none" end,
 		check = function(ctx)
 			inChannel(ctx)
-			ctx.w:setChannelOwner("WuberNet", nil)
-			ctx.w:setChannelPassword("WuberNet", "secret", "Stranger")
+			ctx.w:setChannelOwner("WappiNet", nil)
+			ctx.w:setChannelPassword("WappiNet", "secret", "Stranger")
 			ctx:advance(60)
 			if (ctx.me.passwordClears or 0) > 0 then
-				ctx:fail("You are only a member of the Wuber channel and Wuber still tries to clear its password.", "clears " .. tostring(ctx.me.passwordClears))
+				ctx:fail("You are only a member of the Wappi channel and Wappi still tries to clear its password.", "clears " .. tostring(ctx.me.passwordClears))
 			end
 		end,
 	}
@@ -446,7 +446,7 @@ return function(Hunt)
 			local c0 = ctx.me.passwordClears or 0
 			local t0 = ctx.w.time
 			for i = 1, 6 do
-				ctx.w:setChannelPassword("WuberNet", "pw" .. i, "Stranger")
+				ctx.w:setChannelPassword("WappiNet", "pw" .. i, "Stranger")
 				ctx:advance(ctx.rng:int(8))
 			end
 			local spent = ctx.w.time - t0
@@ -455,8 +455,8 @@ return function(Hunt)
 				ctx:fail("A stranger keeps putting a password on your channel and you clear it " .. clears .. " times in " .. math.floor(spent) .. " seconds.", "clears " .. clears)
 			end
 			ctx:advance(90)
-			if ctx.w.channels["wubernet"].password ~= nil then
-				ctx:fail("A stranger put a password on your channel 90 seconds ago and it is still there.", "password " .. tostring(ctx.w.channels["wubernet"].password))
+			if ctx.w.channels["wappinet"].password ~= nil then
+				ctx:fail("A stranger put a password on your channel 90 seconds ago and it is still there.", "password " .. tostring(ctx.w.channels["wappinet"].password))
 			end
 		end,
 	}

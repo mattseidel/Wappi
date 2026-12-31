@@ -7,7 +7,7 @@ local ok, eq, test = T.ok, T.eq, T.test
 
 local function isWalk(n)
 	n = tostring(n):lower()
-	return n:find("^wuber%a+[ha]$") ~= nil and not n:find("^wuberstop")
+	return n:find("^wappi%a+[ha]$") ~= nil and not n:find("^wappistop")
 end
 
 -- One client in the game as its logs show it. dead: so many of the first names refuse them.
@@ -332,7 +332,7 @@ test("channel stuck 300: marks and messages that come back in the first five sec
 end)
 
 -- Every name the player may try refuses them. Only a full log out empties the game's list, so the window and one line in chat say so.
-local REFUSED = "The game won't let you into Wuber's channels. Log out to the character screen and back in."
+local REFUSED = "The game won't let you into Wappi's channels. Log out to the character screen and back in."
 local function said(c)
 	local n = 0
 	for _, l in ipairs(c.chatLines) do if tostring(l):find(REFUSED, 1, true) then n = n + 1 end end

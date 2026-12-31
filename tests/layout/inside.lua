@@ -72,7 +72,7 @@ function Inside.judge(c, sc, within)
 		end
 	end
 	local function judge(obj, vis, root, name, text)
-		if not vis or E.tagOf(obj) ~= "Wuber" then return end
+		if not vis or E.tagOf(obj) ~= "Wappi" then return end
 		local f, r = edgeOf(obj, root, text ~= nil)
 		local d = f and past(vis, r) or 0
 		local function over() -- by more than a hair, on the screen and in the parent's own units

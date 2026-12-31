@@ -1,7 +1,7 @@
 -- tests/v3_foundation/glass_table_test.lua: every word reads on the glass (Theme/Tokens.lua, paintGlass). All 18 themes, with and
 -- without the colour-blind switch, in all four looks and at both ends of the Glass slider, over pure snow and over pure night.
 -- The sum here is a second one, made only from what T.Look and T.RGB answer: the window's parts draw with exactly those values.
--- WUBER_GLASS_TABLE=1 prints the table.
+-- WAPPI_GLASS_TABLE=1 prints the table.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -165,7 +165,7 @@ test("v3 glass: every word reads 4.5 to 1 in all 18 themes and four looks, over 
 	eq(seen, 144, "18 themes, 4 looks, 2 kinds of eyes")
 	ok(bareFails > 60, "control: without the shade the same sum finds words that do not read (" .. bareFails .. " of 144)")
 	ok(low < 5.2, "control: nothing is far above the rule, so no colour was given away for nothing (" .. low .. ")")
-	if os.getenv("WUBER_GLASS_TABLE") then print(table.concat(lines, "\n")) end
+	if os.getenv("WAPPI_GLASS_TABLE") then print(table.concat(lines, "\n")) end
 	T.clean(w)
 end)
 

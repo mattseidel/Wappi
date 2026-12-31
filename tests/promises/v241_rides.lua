@@ -111,7 +111,7 @@ return function(Hunt)
 			bot(ctx, who)
 			ctx.w:botWhisper(who, ctx.me, "summon pls")
 			ctx:advance(5)
-			if invitesTo(ctx, who) > 0 then ctx:fail("Invite riders who whisper me is off and " .. who .. " was invited by Wuber after a whisper.") end
+			if invitesTo(ctx, who) > 0 then ctx:fail("Invite riders who whisper me is off and " .. who .. " was invited by Wappi after a whisper.") end
 			local after = DR.AutoRecord()
 			if after ~= before then ctx:fail("Invite riders who whisper me is off, nobody was invited, and the automatic invites count went up by " .. tostring(after - before) .. ".") end
 		end,
@@ -164,16 +164,16 @@ return function(Hunt)
 			local BM = W.Mod("Net.Bounty")
 			if not (BM and BM.heard and W.Bounty and W.Bounty.Demand) then ctx:cannot("no bounty module") end
 			local fac = W.Faction()
-			BM.heard("addr", "Wuber", "Wuber-Tester", { "Gadgetzan", 6000, fac, 10 })
+			BM.heard("addr", "Wappi", "Wappi-Tester", { "Gadgetzan", 6000, fac, 10 })
 			ctx:advance(35)
-			BM.heard("addr", "Wuber", "Wuber-Tester", { "Ratchet", 6000, fac, 10 })
+			BM.heard("addr", "Wappi", "Wappi-Tester", { "Ratchet", 6000, fac, 10 })
 			local places, riders = {}, 0
 			for _, row in ipairs(W.Bounty.Demand()) do places[row.place] = true riders = riders + (row.riders or 0) end
 			if not places.Ratchet and not places.Gadgetzan then ctx:na("the bounty is not shown here (other faction or no demand list)") end
 			if places.Gadgetzan or not places.Ratchet then ctx:fail("A rider changed their wish from Gadgetzan to Ratchet half a minute later and your demand list still shows the old wish (Gadgetzan).") end
 			-- guard: the same wish repeated is not counted twice
 			ctx:advance(35)
-			BM.heard("addr", "Wuber", "Wuber-Tester", { "Ratchet", 6000, fac, 10 })
+			BM.heard("addr", "Wappi", "Wappi-Tester", { "Ratchet", 6000, fac, 10 })
 			local n = 0
 			for _, row in ipairs(W.Bounty.Demand()) do n = n + (row.riders or 0) end
 			if n ~= riders then ctx:fail("One rider repeated the same wish and your demand list counts " .. n .. " riders instead of " .. riders .. ".") end
@@ -194,7 +194,7 @@ return function(Hunt)
 				local r = DR.OfferCrew(name)
 				if r == true or DR.offers[ctx.W.Key(name) or "?"] then bad[#bad + 1] = name end
 			end
-			if #bad > 0 then ctx:fail("You type " .. bad[1] .. " in Add by name and Wuber sends a crew offer to it.", table.concat(bad, " | ")) end
+			if #bad > 0 then ctx:fail("You type " .. bad[1] .. " in Add by name and Wappi sends a crew offer to it.", table.concat(bad, " | ")) end
 		end,
 	}
 

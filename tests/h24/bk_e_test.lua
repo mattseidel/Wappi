@@ -1,11 +1,11 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
--- guard: break-it, Wuber/UI/Rider/Home.lua:1315-1327 (the gone-loop: ui.cards[key] = nil dropped, so a gone driver keeps its card
+-- guard: break-it, Wappi/UI/Rider/Home.lua:1315-1327 (the gone-loop: ui.cards[key] = nil dropped, so a gone driver keeps its card
 -- and the same card is handed to a new driver as well)
 -- guard: break-it (the break this test catches is named in the guard comment above)
 test("h24 e bk: Home keeps one live card per driver, never lost or doubled, whatever lists were shown before", function()
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	T.settle(w)
 	r.W.UI.Toggle(true)
 	w:advance(1)

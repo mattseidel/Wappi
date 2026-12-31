@@ -49,7 +49,7 @@ function X.install(L, W)
 				mm:Hide()
 				w._vigRestoreMinimap = mm
 			end
-			for _, name in ipairs({ "WuberDriveButton", "WuberDriveMini", "WuberDriveFrame", "WuberCrewOffer", "WuberBell" }) do
+			for _, name in ipairs({ "WappiDriveButton", "WappiDriveMini", "WappiDriveFrame", "WappiCrewOffer", "WappiBell" }) do
 				local f = env[name]
 				if type(f) == "table" and type(f.Hide) == "function" then f:Hide() end
 			end
@@ -109,7 +109,7 @@ function X.install(L, W)
 		end,
 	})
 
-	-- (2.9.1 Part G) VIG driver rows stand out in gold: VIG row, VIG + WUBER HOUR (Favourite) row,
+	-- (2.9.1 Part G) VIG driver rows stand out in gold: VIG row, VIG + WAPPI HOUR (Favourite) row,
 	-- and a normal row beside them, across 2 living skins + Daylight Deluxe + Colorblind Safe, plus Confirm header.
 	local savedTheme, savedGlass, savedCB
 	local function restoreLook(w)
@@ -154,7 +154,7 @@ function X.install(L, W)
 				key = "vig rush", name = "Vig Rush", short = "Vig Rush",
 				service = "Golden Hour", dest = "Booty Bay", price = 6700,
 				state = "open", team = 3, queue = 0, avgSummon = 40, heard = now,
-				badge = "flame", vig = true, wuberHour = true,
+				badge = "flame", vig = true, wappiHour = true,
 			},
 			{
 				key = "mia runner", name = "Mia Runner", short = "Mia Runner",
@@ -197,10 +197,10 @@ function X.install(L, W)
 	end
 
 	local SKIN_SCENES = {
-		{ id = "home_vig_arcane", theme = "arcane_plasma", cb = false, title = "Rider home (Arcane Plasma): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "home_vig_liquidgold", theme = "liquid_gold", cb = false, title = "Rider home (Liquid Gold): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "home_vig_daylight", theme = "daylight_deluxe", cb = false, title = "Rider home (Daylight Deluxe): VIG gold row, VIG + WUBER HOUR row, and normal row" },
-		{ id = "home_vig_colorblind", theme = "colorblind_safe", cb = true, title = "Rider home (Colourblind-Safe): VIG gold row, VIG + WUBER HOUR row, and normal row" },
+		{ id = "home_vig_arcane", theme = "arcane_plasma", cb = false, title = "Rider home (Arcane Plasma): VIG gold row, VIG + WAPPI HOUR row, and normal row" },
+		{ id = "home_vig_liquidgold", theme = "liquid_gold", cb = false, title = "Rider home (Liquid Gold): VIG gold row, VIG + WAPPI HOUR row, and normal row" },
+		{ id = "home_vig_daylight", theme = "daylight_deluxe", cb = false, title = "Rider home (Daylight Deluxe): VIG gold row, VIG + WAPPI HOUR row, and normal row" },
+		{ id = "home_vig_colorblind", theme = "colorblind_safe", cb = true, title = "Rider home (Colourblind-Safe): VIG gold row, VIG + WAPPI HOUR row, and normal row" },
 	}
 	for _, sc in ipairs(SKIN_SCENES) do
 		addScreen({
@@ -216,7 +216,7 @@ function X.install(L, W)
 	addScreen({
 		id = "confirm_vig_wh",
 		side = "rider",
-		title = "Confirm card (Arcane Plasma): VIG gold driver header with WUBER HOUR banner and Favourite heart",
+		title = "Confirm card (Arcane Plasma): VIG gold driver header with WAPPI HOUR banner and Favourite heart",
 		run = function(w)
 			local r = runVigHome(w, "arcane_plasma", false)
 			if r ~= true then return r end
@@ -226,7 +226,7 @@ function X.install(L, W)
 				key = "vig rush", name = "Goldrun", short = "Goldrun",
 				service = "Goldrun", dest = "Orgrimmar", price = 6700,
 				state = "open", queue = 0, avgSummon = 40, heard = now,
-				badge = "flame", vig = true, wuberHour = true,
+				badge = "flame", vig = true, wappiHour = true,
 			}
 			shotStub(w.UI, "Driver", function(k) if k == "vig rush" then return confDrv end end)
 			w.UI.Show("confirm", "vig rush")

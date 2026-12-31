@@ -1,4 +1,4 @@
--- Decisions round, group A (FAB-01): a rider in line WAITS while the driver keeps him. His own Wuber gives up only
+-- Decisions round, group A (FAB-01): a rider in line WAITS while the driver keeps him. His own Wappi gives up only
 -- after NETK.QUEUE_SILENCE (150 s) with nothing heard from that driver (the queue place P, any ride message, a beacon).
 -- A rider who was told no place keeps the old limits. Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -6,7 +6,7 @@ local Old = dofile(T.dir .. "/lib/old_ways.lua")
 local test, eq, ok = T.test, T.eq, T.ok
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Anita's group is full with one rider, Wuber; Bob is queued behind him.
+-- Anita's group is full with one rider, Wappi; Bob is queued behind him.
 local function queued()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
@@ -31,7 +31,7 @@ test("dec a: a rider in line still waits after 5 minutes with a live driver, and
 	local w, d, bob = queued()
 	for _ = 1, 60 do w:advance(5) end
 	local cb = d.W.Drive.customers[key(T.BOB)]
-	eq(T.rideState(bob), "accepted", "after 5 minutes in line Bob's own Wuber still waits (the driver's list: "
+	eq(T.rideState(bob), "accepted", "after 5 minutes in line Bob's own Wappi still waits (the driver's list: "
 		.. tostring(cb and cb.state or "Bob gone") .. ")")
 	eq(cb and cb.state, "queued", "Anita's list still has Bob queued")
 	eq(bob.W.Mod("Net.Base").NETK.QUEUE_SILENCE, 150, "the silence limit is one named number")

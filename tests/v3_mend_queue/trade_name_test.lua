@@ -1,5 +1,5 @@
 -- The game may name the trade partner a moment after the window has opened: the driver's window asks again while the trade is open, so the
--- fare is the rider's (Wuber/Drive/Trade.lua, update). A name that is there is never changed.
+-- fare is the rider's (Wappi/Drive/Trade.lua, update). A name that is there is never changed.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local S = dofile(T.dir .. "/v3_mend_queue/setup.lua")(T)

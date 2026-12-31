@@ -12,13 +12,13 @@ end
 
 test("alert character: the alert counter sits under a tall banner and returns to its usual place once the banner is gone", function()
 	local w = T.newWorld()
-	local wub = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
+	local wub = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	w:advance(5)
 	wub.env.UIParent:SetSize(1024, 768)
 	wub.W.Drive.BellAlert(LONG)
 	w:advance(1)
-	local b = wub.env.WuberBell
-	local c = wub.env.WuberBellCount
+	local b = wub.env.WappiBell
+	local c = wub.env.WappiBellCount
 	ok(b:GetHeight() > 120, "control: the banner grew (" .. b:GetHeight() .. ")")
 	ok(c and c:IsShown(), "control: the counter is shown")
 	eq(counterY(c), -126 - (b:GetHeight() - 120), "the counter is under the tall banner while it is up")

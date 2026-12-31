@@ -1,4 +1,4 @@
--- The card beside the flight map names the driver that comes first in Wuber's own order. (3.0.0: the card while you fly is gone.) What a driver
+-- The card beside the flight map names the driver that comes first in Wappi's own order. (3.0.0: the card while you fly is gone.) What a driver
 -- says about their own speed puts nobody first, takes nobody off the card and changes no seconds on it.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -12,7 +12,7 @@ local function setup(a, b)
 	W.drivers = {}
 	for i, o in ipairs({ a, b }) do
 		local name = i == 1 and "Anna Gray" or "Bert Holt"
-		W.drivers[name:lower()] = { name = name, key = name:lower(), dest = "Orgrimmar", price = o.price, state = "open", team = 3, service = "Wuber",
+		W.drivers[name:lower()] = { name = name, key = name:lower(), dest = "Orgrimmar", price = o.price, state = "open", team = 3, service = "Wappi",
 			heard = r.env.GetTime(), avgSummon = o.says, told = o.told }
 	end
 	W.FlightCost = function() return 50, 1 end
@@ -31,7 +31,7 @@ for _, case in ipairs(CASES) do
 			case[2].says, case[3].says = says[1], says[2]
 			local w, _, W = setup(case[2], case[3])
 			local Bird = W.Mod("UI.Bird")
-			ok(W.LowerFare(W.drivers["anna gray"], W.drivers["bert holt"]), "control: Wuber's order has Anna first")
+			ok(W.LowerFare(W.drivers["anna gray"], W.drivers["bert holt"]), "control: Wappi's order has Anna first")
 			for _, secs in ipairs({ 90, 100, 139, 141, 300 }) do
 				W.FlightTime = function() return secs, "own" end
 				local d, info = Bird.Pick()
@@ -61,7 +61,7 @@ end)
 test("the flight card: 30 s, 45 s and 100 s claimed, in every order, name the same driver", function()
 	for _, says in ipairs({ { 30, 45, 100 }, { 30, 100, 45 }, { 45, 30, 100 }, { 45, 100, 30 }, { 100, 30, 45 }, { 100, 45, 30 } }) do
 		local w, r, W = setup({ price = 10000, says = says[1] }, { price = 10100, says = says[2] })
-		W.drivers["cleo marsh"] = { name = "Cleo Marsh", key = "cleo marsh", dest = "Orgrimmar", price = 10200, state = "open", team = 3, service = "Wuber",
+		W.drivers["cleo marsh"] = { name = "Cleo Marsh", key = "cleo marsh", dest = "Orgrimmar", price = 10200, state = "open", team = 3, service = "Wappi",
 			heard = r.env.GetTime(), avgSummon = says[3] }
 		local Bird = W.Mod("UI.Bird")
 		W.FlightTime = function() return 95, "own" end

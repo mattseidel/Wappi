@@ -1,4 +1,4 @@
--- 20261219-052050-H-Wuber-Net-ForYou-lua
+-- 20261219-052050-H-Wappi-Net-ForYou-lua
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

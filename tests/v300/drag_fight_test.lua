@@ -7,7 +7,7 @@ test("v300 drag: a fight in the middle of dragging the big button lets it go; it
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	T.settle(w)
 	T.goOnline(d, { price = 20000 })
-	local B, b = d.W.Drive.Button, d.env.WuberDriveButton
+	local B, b = d.W.Drive.Button, d.env.WappiDriveButton
 	eq(B.StartDrag(), true, "control: the drag starts")
 	eq(S[b].moving, true, "control: the button follows the mouse")
 	w:enterCombat(d)

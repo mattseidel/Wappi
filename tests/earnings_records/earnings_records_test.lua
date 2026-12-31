@@ -191,7 +191,7 @@ test("earnings records 3: Core.Wrapped.Week exposes gold and weekly card shows t
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {
 		saved = {
-			Wuber = {
+			Wappi = {
 				coach = true,
 				newsSeen = "9.9.9",
 				weeklyRecap = false,

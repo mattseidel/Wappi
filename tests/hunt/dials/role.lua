@@ -171,7 +171,7 @@ Hunt.dial{
 			end,
 			world = function(ctx)
 				-- the captain my saved data names (online now), else a new one
-				local W = ctx.saved and ctx.saved.Wuber
+				local W = ctx.saved and ctx.saved.Wappi
 				local ch = type(W) == "table" and type(W.chars) == "table" and W.chars[key(ctx.name)] or nil
 				local n = type(ch) == "table" and type(ch.captain) == "string" and ch.captain ~= "" and ch.captain or nil
 				local saved
@@ -183,7 +183,7 @@ Hunt.dial{
 							crew[#crew + 1] = { name = m.name, role = m.role == "lock" and "lock" or "helper", app = m.app ~= false }
 						end
 					end
-					saved = { Wuber = { chars = { [key(n)] = { crew = crew, captain = "", wizard = true } } } }
+					saved = { Wappi = { chars = { [key(n)] = { crew = crew, captain = "", wizard = true } } } }
 				else
 					n = freeName(ctx)
 				end

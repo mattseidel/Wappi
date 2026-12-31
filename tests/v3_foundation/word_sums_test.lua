@@ -44,7 +44,7 @@ end
 
 local TEXTS = {
 	"", "Open", "Auto-accept on \194\183 your time 10g an hour", "  two  spaces and a\ttab\nand a line  ",
-	"Tippe auf einen Fahrer, um eine Beschw\195\182rung nach Orgrimmar zu bestellen.", "\230\137\147\229\188\128 Wuber \232\174\190\231\189\174",
+	"Tippe auf einen Fahrer, um eine Beschw\195\182rung nach Orgrimmar zu bestellen.", "\230\137\147\229\188\128 Wappi \232\174\190\231\189\174",
 	"|cffffd100Open now|r \194\183 2 riders", "Pay |TInterface\\MoneyFrame\\UI-GoldIcon:0|t 5 to Anita", "Donaudampfschifffahrtsgesellschaft",
 }
 

@@ -21,7 +21,7 @@ class ParseLuaTests(unittest.TestCase):
         -- top comment
         --[[ block
              comment ]]
-        WuberLabDB = {
+        WappiLabDB = {
             ["v"] = 1,
             layerProbes = {
                 {
@@ -39,7 +39,7 @@ class ParseLuaTests(unittest.TestCase):
         }
         """
         data = lpa.parse_lua(src)
-        db = data["WuberLabDB"]
+        db = data["WappiLabDB"]
         self.assertEqual(db["v"], 1)
         run = db["layerProbes"][0]
         self.assertEqual(run["sessionId"], "s1-100")
@@ -54,11 +54,11 @@ class ParseLuaTests(unittest.TestCase):
 
     def test_rejects_arbitrary_expressions(self) -> None:
         with self.assertRaises(lpa.LuaParseError):
-            lpa.parse_lua("WuberLabDB = os.execute('echo hi')")
+            lpa.parse_lua("WappiLabDB = os.execute('echo hi')")
 
     def test_strips_utf8_bom(self) -> None:
-        data = lpa.parse_lua("\ufeffWuberLabDB = { v = 1 }")
-        self.assertEqual(data["WuberLabDB"]["v"], 1)
+        data = lpa.parse_lua("\ufeffWappiLabDB = { v = 1 }")
+        self.assertEqual(data["WappiLabDB"]["v"], 1)
 
 
 def _make_run(
@@ -138,8 +138,8 @@ class AnalyzeTests(unittest.TestCase):
             root = pathlib.Path(tmp)
             sv = root / "Account" / "ACCT1" / "SavedVariables"
             sv.mkdir(parents=True)
-            f = sv / "WuberLab.lua"
-            f.write_text("WuberLabDB = { layerProbes = {} }", encoding="utf-8")
+            f = sv / "WappiLab.lua"
+            f.write_text("WappiLabDB = { layerProbes = {} }", encoding="utf-8")
             self.assertEqual(lpa.find_saved_files(f), [f])
             self.assertEqual(lpa.find_saved_files(root), [f])
             self.assertEqual(lpa.find_saved_files(root / "Account" / "ACCT1"), [f])
@@ -161,8 +161,8 @@ class AnalyzeTests(unittest.TestCase):
             ),
         ]
         with tempfile.TemporaryDirectory() as tmp:
-            p = pathlib.Path(tmp) / "WuberLab.lua"
-            p.write_text("WuberLabDB = " + _to_lua({"layerProbes": runs}), encoding="utf-8")
+            p = pathlib.Path(tmp) / "WappiLab.lua"
+            p.write_text("WappiLabDB = " + _to_lua({"layerProbes": runs}), encoding="utf-8")
             loaded = lpa.load_runs([p])
         analysis = lpa.analyze_runs(loaded)
         sp = analysis["spots"][0]
@@ -186,8 +186,8 @@ class AnalyzeTests(unittest.TestCase):
             _make_run("s3", "login", 1200, ["501", "501"], ["4440"], in_group=True),
         ]
         with tempfile.TemporaryDirectory() as tmp:
-            p = pathlib.Path(tmp) / "WuberLab.lua"
-            p.write_text("WuberLabDB = " + _to_lua({"layerProbes": runs}), encoding="utf-8")
+            p = pathlib.Path(tmp) / "WappiLab.lua"
+            p.write_text("WappiLabDB = " + _to_lua({"layerProbes": runs}), encoding="utf-8")
             loaded = lpa.load_runs([p])
         analysis = lpa.analyze_runs(loaded)
         sp = analysis["spots"][0]
@@ -204,8 +204,8 @@ class AnalyzeTests(unittest.TestCase):
             _make_run("s1", "login", 1140, ["777", "777"], ["4440"], in_group=True),
         ]
         with tempfile.TemporaryDirectory() as tmp:
-            p = pathlib.Path(tmp) / "WuberLab.lua"
-            p.write_text("WuberLabDB = " + _to_lua({"layerProbes": runs}), encoding="utf-8")
+            p = pathlib.Path(tmp) / "WappiLab.lua"
+            p.write_text("WappiLabDB = " + _to_lua({"layerProbes": runs}), encoding="utf-8")
             loaded = lpa.load_runs([p])
         analysis = lpa.analyze_runs(loaded)
         sp = analysis["spots"][0]
@@ -215,8 +215,8 @@ class AnalyzeTests(unittest.TestCase):
 
         intra = [_make_run("s2", "login", 2000, ["500", "501"], ["4440"], in_group=False)]
         with tempfile.TemporaryDirectory() as tmp:
-            p = pathlib.Path(tmp) / "WuberLab.lua"
-            p.write_text("WuberLabDB = " + _to_lua({"layerProbes": intra}), encoding="utf-8")
+            p = pathlib.Path(tmp) / "WappiLab.lua"
+            p.write_text("WappiLabDB = " + _to_lua({"layerProbes": intra}), encoding="utf-8")
             loaded2 = lpa.load_runs([p])
         analysis2 = lpa.analyze_runs(loaded2)
         self.assertTrue(analysis2["overall"].startswith("DIFFERENT (INTRA-RUN"))
@@ -224,8 +224,8 @@ class AnalyzeTests(unittest.TestCase):
     def test_no_data_when_single_creature_only(self) -> None:
         runs = [_make_run("s1", "login", 1000, ["500"], ["4440"])]
         with tempfile.TemporaryDirectory() as tmp:
-            p = pathlib.Path(tmp) / "WuberLab.lua"
-            p.write_text("WuberLabDB = " + _to_lua({"layerProbes": runs}), encoding="utf-8")
+            p = pathlib.Path(tmp) / "WappiLab.lua"
+            p.write_text("WappiLabDB = " + _to_lua({"layerProbes": runs}), encoding="utf-8")
             loaded = lpa.load_runs([p])
         analysis = lpa.analyze_runs(loaded)
         self.assertTrue(analysis["overall"].startswith("NO DATA"))

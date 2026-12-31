@@ -13,18 +13,18 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 
--- a client whose game and Wuber are in German (the real German pack, the saved test switch on), or in English
+-- a client whose game and Wappi are in German (the real German pack, the saved test switch on), or in English
 local function client(w, name, class, german)
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI }
 	if german then
 		w:setLocale("deDE")
 		opts.locale = "deDE"
-		opts.saved = { Wuber = { languageTest = true } }
+		opts.saved = { Wappi = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return "deDE" end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), german and "deDE" or "enUS", "the language Wuber shows")
+	eq(c.W.Locale.Code(), german and "deDE" or "enUS", "the language Wappi shows")
 	return c
 end
 
@@ -54,7 +54,7 @@ local function rankProbe(german)
 		if plain(f:GetText()):find("999", 1, true) then fs = f end
 	end
 	ok(fs, "the rank line is on the console (" .. tostring(word) .. ")")
-	local out = { text = plain(fs:GetText()), cut = fs:IsTruncated(), px = fs.wuberPx, below = fs:GetBottom() - d.W.Mod("UI.Driver.Draw").side().rank:GetBottom() }
+	local out = { text = plain(fs:GetText()), cut = fs:IsTruncated(), px = fs.wappiPx, below = fs:GetBottom() - d.W.Mod("UI.Driver.Draw").side().rank:GetBottom() }
 	T.clean(w)
 	return out
 end
@@ -124,7 +124,7 @@ local function casterProbe(german)
 	T.openDrive(d)
 	ok(DR.AddPlainHelper("Zed Lock", "lock"), "a second Warlock joined the crew")
 	local zk = W.Key("Zed Lock")
-	-- he has Wuber, 12 shards and was not heard for a while
+	-- he has Wappi, 12 shards and was not heard for a while
 	local crew = DR.Crew
 	DR.Crew = function(...)
 		local list = crew(...)
@@ -144,7 +144,7 @@ local function casterProbe(german)
 		if r:IsShown() and r.p and r.p.key == W.myKey then me = r end
 	end
 	ok(me and zed, "both Warlocks are rows")
-	local out = { text = plain(zed.sub:GetText()), lines = zed.sub:GetNumLines(), cut = T.H.truncation(zed.sub), px = zed.sub.wuberPx,
+	local out = { text = plain(zed.sub:GetText()), lines = zed.sub:GetNumLines(), cut = T.H.truncation(zed.sub), px = zed.sub.wappiPx,
 		rowH = zed:GetHeight(), meH = me:GetHeight(), step = me:GetTop() - zed:GetTop() }
 	DR.Crew = crew
 	T.clean(w)

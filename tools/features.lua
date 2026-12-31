@@ -1,10 +1,10 @@
--- tools/features.lua: the feature folders (docs/FEATURES.md). A feature is one folder, Wuber/Features/<Name>/, that declares
+-- tools/features.lua: the feature folders (docs/FEATURES.md). A feature is one folder, Wappi/Features/<Name>/, that declares
 -- itself once in its Feature.lua; this tool reads the declarations and holds everybody to them.
 --
 --   lua5.1 tools/features.lua            what each feature is, its switch, settings, cards, messages and tests
 --   lua5.1 tools/features.lua --check    FAIL lines, exit 1 (tools/check.lua runs the same check)
---   lua5.1 tools/features.lua --write    write the two generated lists: the end of Wuber/Wuber.toc (load order) and W.FEATURE_PARTS
---                                        in Wuber/Core/Registry.lua (what a /reload may be missing). Two branches that each add a
+--   lua5.1 tools/features.lua --write    write the two generated lists: the end of Wappi/Wappi.toc (load order) and W.FEATURE_PARTS
+--                                        in Wappi/Core/Registry.lua (what a /reload may be missing). Two branches that each add a
 --                                        feature clash only inside those lists: run this again on the merged tree and it is settled.
 --   loadfile("tools/features.lua")("--lib")   the functions, for tests/run.lua, check.lua, map.lua, tests-for.lua and the tests
 --
@@ -46,15 +46,15 @@ local function readAll(path)
 	return (s:gsub("\r\n", "\n"))
 end
 
--- every .lua file under Wuber/Features, as "<Name>/<rest>", sorted
+-- every .lua file under Wappi/Features, as "<Name>/<rest>", sorted
 local function listDisk(root)
-	local dir = root .. "/Wuber/Features"
+	local dir = root .. "/Wappi/Features"
 	local windows = package.config:sub(1, 1) == "\\"
 	local p = io.popen(windows and ('dir /b /s /a-d "' .. dir:gsub("/", "\\") .. '\\*.lua" 2>nul')
 		or ('find "' .. dir .. '" -type f -name "*.lua" 2>/dev/null'))
 	local out = {}
 	for line in (p and p:read("*a") or ""):gmatch("[^\r\n]+") do
-		out[#out + 1] = line:gsub("\\", "/"):match("^.*/Wuber/Features/(.+)$")
+		out[#out + 1] = line:gsub("\\", "/"):match("^.*/Wappi/Features/(.+)$")
 	end
 	if p then p:close() end
 	table.sort(out)
@@ -75,7 +75,7 @@ function LIB.declaration(text, name)
 	if not chunk then return nil, "does not compile: " .. tostring(err) end
 	setfenv(chunk, {})
 	local spec, n = nil, 0
-	local ok, why = pcall(chunk, "Wuber", { Module = function() return {} end, Feature = function(s) spec, n = s, n + 1 end })
+	local ok, why = pcall(chunk, "Wappi", { Module = function() return {} end, Feature = function(s) spec, n = s, n + 1 end })
 	if not ok then return nil, "a declaration is data only (W.Module and one W.Feature): " .. tostring(why) end
 	if n ~= 1 or type(spec) ~= "table" then return nil, "declares " .. n .. " features: one W.Feature({ ... }), please" end
 	return spec
@@ -128,7 +128,7 @@ function LIB.shape(spec)
 end
 
 -- -> list, sorted by folder, of { folder, spec, why (no spec), code = { its files in load order }, tests = { ... }, disk = set }
--- (code and tests: paths from Wuber/Features/<Name>/)
+-- (code and tests: paths from Wappi/Features/<Name>/)
 function LIB.scan(root, opts)
 	local files, read = source(root, opts)
 	local list, byName = {}, {}
@@ -147,7 +147,7 @@ function LIB.scan(root, opts)
 	end
 	table.sort(list, function(a, b) return a.folder < b.folder end)
 	for _, f in ipairs(list) do
-		f.spec, f.why = LIB.declaration(read("Wuber/Features/" .. f.folder .. "/Feature.lua"), f.folder .. "/Feature.lua")
+		f.spec, f.why = LIB.declaration(read("Wappi/Features/" .. f.folder .. "/Feature.lua"), f.folder .. "/Feature.lua")
 		if not f.disk["Feature.lua"] then f.spec, f.why = nil, "has no Feature.lua" end
 		f.code[1] = "Feature.lua"
 		for _, name in ipairs(f.spec and type(f.spec.files) == "table" and f.spec.files or {}) do f.code[#f.code + 1] = tostring(name) .. ".lua" end
@@ -155,12 +155,12 @@ function LIB.scan(root, opts)
 	return list
 end
 
--- the test parts of all features, as tests/run.lua names them: { part = "features/<Name>/<x>_test", path = "Wuber/Features/..." }
+-- the test parts of all features, as tests/run.lua names them: { part = "features/<Name>/<x>_test", path = "Wappi/Features/..." }
 function LIB.tests(root, opts)
 	local out = {}
 	for _, f in ipairs(LIB.scan(root, opts)) do
 		for _, t in ipairs(f.tests) do
-			out[#out + 1] = { part = "features/" .. f.folder .. "/" .. t:match("^tests/(.+)%.lua$"), path = "Wuber/Features/" .. f.folder .. "/" .. t, folder = f.folder }
+			out[#out + 1] = { part = "features/" .. f.folder .. "/" .. t:match("^tests/(.+)%.lua$"), path = "Wappi/Features/" .. f.folder .. "/" .. t, folder = f.folder }
 		end
 	end
 	return out
@@ -181,7 +181,7 @@ end
 -- The two generated lists
 ---------------------------------------------------------------------------
 
-local TOC, PARTS = "Wuber/Wuber.toc", "Wuber/Core/Registry.lua"
+local TOC, PARTS = "Wappi/Wappi.toc", "Wappi/Core/Registry.lua"
 local BLOCK = "(BEGIN FEATURES[^\n]*\n)(.-)([^\n]*END FEATURES)"
 
 function LIB.lists(list)
@@ -245,7 +245,7 @@ local function misdeeds(CHECK, src, folder, spec)
 			local mod, inDB = base:match("^mod:([%w_%.]+)"), base:match("^W%.db%.([^%.]+)")
 			local own = mod and (mod .. "."):find("Features." .. folder .. ".", 1, true) == 1 or inDB and saved[inDB]
 			if (mod or base == "W" or base:find("^W%.")) and not own then
-				add(line, "writes " .. base:gsub("^mod:", "") .. "." .. (key or "[...]") .. ": a feature changes only its own tables, never another part of Wuber")
+				add(line, "writes " .. base:gsub("^mod:", "") .. "." .. (key or "[...]") .. ": a feature changes only its own tables, never another part of Wappi")
 			end
 		end
 	end)
@@ -280,7 +280,7 @@ local function checkWords(root, f, texts, read)
 	end
 	if #keys == 0 and next(words) == nil then return out end
 	for _, loc in ipairs(LIB.LOCALES) do
-		local shared = I18N.parseFile(read("Wuber/Locales/" .. loc .. ".lua")).entries
+		local shared = I18N.parseFile(read("Wappi/Locales/" .. loc .. ".lua")).entries
 		local own = type(words[loc]) == "table" and words[loc] or {}
 		local want, wantFew = {}, {}
 		for _, k in ipairs(keys) do if not shared[k.key] then want[#want + 1] = k end end
@@ -290,7 +290,7 @@ local function checkWords(root, f, texts, read)
 		for key in pairs(own) do sorted[#sorted + 1] = tostring(key) end
 		table.sort(sorted)
 		for _, key in ipairs(sorted) do
-			if shared[key] then out[#out + 1] = loc .. ": " .. I18N.quote(key) .. " is in Wuber/Locales already, and that one is shown: take it out"
+			if shared[key] then out[#out + 1] = loc .. ": " .. I18N.quote(key) .. " is in Wappi/Locales already, and that one is shown: take it out"
 			else lines[#lines + 1] = "\tL[" .. I18N.quote(key) .. "] = " .. I18N.quote(tostring(own[key])) end
 		end
 		lines[#lines + 1] = "end\n"
@@ -317,7 +317,7 @@ function LIB.check(root, opts)
 	for line in (read(TOC) or ""):gmatch("[^\n]+") do
 		local file = line:match("^([^#].*%.lua)%s*$")
 		file = file and file:gsub("\\", "/")
-		local text = file and not file:find("^Locales/") and read("Wuber/" .. file)
+		local text = file and not file:find("^Locales/") and read("Wappi/" .. file)
 		if text then
 			local list2 = file:find("^Features/") and features or rest
 			list2[#list2 + 1] = { file = file, src = code(file == "Core/Registry.lua" and LIB.rewrite(text, "") or text) }
@@ -326,10 +326,10 @@ function LIB.check(root, opts)
 	local kinds = {} -- message letter -> who has it
 	for _, r in ipairs(rest) do
 		if r.src:find("Features%.%u") or r.src:find("Features[/\\]") then
-			if r.file ~= "Core/Registry.lua" then fail(r.file, "names a feature's file: the rest of Wuber must work without it (docs/FEATURES.md)") end
+			if r.file ~= "Core/Registry.lua" then fail(r.file, "names a feature's file: the rest of Wappi must work without it (docs/FEATURES.md)") end
 		end
 		if switches(r.src, r.file) then
-			fail(r.file, "switches a feature: only its Settings row and /wuber feature may (W.SetFeature), never anything another player sends")
+			fail(r.file, "switches a feature: only its Settings row and /wappi feature may (W.SetFeature), never anything another player sends")
 		end
 		for k in r.src:gmatch("NetKind%(%s*\"(%u)\"") do kinds[k] = kinds[k] or r.file end
 		if r.file == "Net/Base.lua" then
@@ -339,7 +339,7 @@ function LIB.check(root, opts)
 
 	local ids, keys = {}, {}
 	for _, f in ipairs(list) do
-		local dir = "Wuber/Features/" .. f.folder .. "/"
+		local dir = "Wappi/Features/" .. f.folder .. "/"
 		local function bad(what) fail(dir .. "Feature.lua", what) end
 		local spec = f.spec
 		if not f.folder:find("^%u%w*$") then bad("the folder's name is letters and digits, a capital first") end
@@ -463,7 +463,7 @@ function LIB.docs(list)
 	local out = {}
 	for _, f in ipairs(list) do
 		local s = f.spec and #LIB.shape(f.spec) == 0 and f.spec or { about = f.spec and "its declaration is wrong: lua5.1 tools/features.lua --check" }
-		local bits = { s.unfinished and "unfinished, off (`/wuber feature " .. tostring(s.id) .. " on`)" or s.on and "on" or "off until switched on" }
+		local bits = { s.unfinished and "unfinished, off (`/wappi feature " .. tostring(s.id) .. " on`)" or s.on and "on" or "off until switched on" }
 		if s.switch then bits[#bits + 1] = "switch: Settings, " .. tostring(s.switch.page) .. ', "' .. tostring(s.switch.label) .. '"' end
 		for _, r in ipairs(s.settings or {}) do
 			bits[#bits + 1] = "setting `" .. tostring(r.key) .. "`: Settings, " .. tostring(r.page) .. ', "' .. tostring(r.label) .. '" (' .. (r.default and "on" or "off") .. ")"
@@ -472,7 +472,7 @@ function LIB.docs(list)
 		for place in pairs(s.cards or {}) do bits[#bits + 1] = "card on " .. place end
 		for _, m in ipairs(s.messages or {}) do bits[#bits + 1] = "message " .. tostring(m.kind) .. ": " .. tostring(m.limit) end
 		bits[#bits + 1] = #f.tests .. (#f.tests == 1 and " test file" or " test files")
-		out[#out + 1] = "- `Wuber/Features/" .. f.folder .. "/` (`" .. tostring(s.id) .. "`): " .. tostring(s.about or f.why) .. " [" .. table.concat(bits, "; ") .. "]"
+		out[#out + 1] = "- `Wappi/Features/" .. f.folder .. "/` (`" .. tostring(s.id) .. "`): " .. tostring(s.about or f.why) .. " [" .. table.concat(bits, "; ") .. "]"
 	end
 	return out
 end

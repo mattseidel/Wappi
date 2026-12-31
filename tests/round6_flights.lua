@@ -1,4 +1,4 @@
--- Wuber 2.2.1 tests: shared flight prices (every Wuber user who opens a flight map adds its real
+-- Wappi 2.2.1 tests: shared flight prices (every Wappi user who opens a flight map adds its real
 -- prices to a pool that spreads peer to peer) and measured flight times (2.2: read from Enhanced
 -- Flight Map; 2.3.0: the player's own flights, Core.FlightTimes, and 2.2's EFM times kept
 -- as own by the login migration).
@@ -17,7 +17,7 @@ local function has(c, pattern, plain) return #c:findText(pattern, false, plain) 
 local function sent(w, from, pattern)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.from == from and e.prefix == "WUBER" and e.result == 0 and e.text:find(pattern) then out[#out + 1] = e end
+		if e.from == from and e.prefix == "WAPPI" and e.result == 0 and e.text:find(pattern) then out[#out + 1] = e end
 	end
 	return out
 end
@@ -60,7 +60,7 @@ test("r6 flights: A reads prices at a flight master; B (no flight paths) gets th
 	local w = H.NewWorld({})
 	-- A flew Ratchet > Gadgetzan in 2.2 (Enhanced Flight Map measured it; 2.3 keeps it as own)
 	local a = driver(w, ANITA, { spot = "Gadgetzan", prepare = function(env) taxiMap(env) end,
-		saved = { Wuber = { flights = { ["H|ratchet|gadgetzan"] = { t = 312, tat = H.EPOCH + 1015, tsrc = "efm" } } } } })
+		saved = { Wappi = { flights = { ["H|ratchet|gadgetzan"] = { t = 312, tat = H.EPOCH + 1015, tsrc = "efm" } } } } })
 	local b = rider(w, TESTCHAR, { spot = "Ratchet" })
 	settle(w)
 	noTable(a)
@@ -339,7 +339,7 @@ end)
 
 test("r6 flights: a 1.x client drops F; W.PROTO stays 1", function()
 	local w = H.NewWorld({})
-	local old = rider(w, BOB, { addonDirs = { Wuber = H.ADDONS.Wuber1 }, roundOne = true })
+	local old = rider(w, BOB, { addonDirs = { Wappi = H.ADDONS.Wappi1 }, roundOne = true })
 	local r = rider(w, TESTCHAR, { spot = "Ratchet" })
 	settle(w)
 	eq(r.W.PROTO, 1)
@@ -361,7 +361,7 @@ test("r6 flights: own measured times (2.2's EFM times migrated) are shown as tim
 	local r = rider(w, TESTCHAR, { spot = "Ratchet", prepare = function(env)
 		taxiMap(env)
 		env.EnhancedFlightMapDB = { flightTimes = { ["n80>n40"] = 100, ["n80>n23"] = 50 } } -- never read
-	end, saved = { Wuber = { flightNodes = { H = { [80] = "ratchet", [40] = "gadgetzan", [23] = "orgrimmar", [25] = "crossroads" } },
+	end, saved = { Wappi = { flightNodes = { H = { [80] = "ratchet", [40] = "gadgetzan", [23] = "orgrimmar", [25] = "crossroads" } },
 		flights = {
 			["H|ratchet|gadgetzan"] = { t = 300, tat = at, tsrc = "own" },
 			["H|orgrimmar|ratchet"] = { t = 260, tat = at, tsrc = "efm" }, -- 2.2's EFM time: kept, as own

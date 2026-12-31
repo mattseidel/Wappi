@@ -1,4 +1,4 @@
--- Rider: the row "Which server type are you on?" on Ride home (UI/InFlight.lua), for a server whose type nobody has told Wuber.
+-- Rider: the row "Which server type are you on?" on Ride home (UI/InFlight.lua), for a server whose type nobody has told Wappi.
 -- g.data: drivers (one is listed), claims (what others here said), mine (the type the player picked), doubt (the other type enough of them
 -- say), region (the one tapped)
 local function setUp(g)

@@ -8,7 +8,7 @@ local function after(price, templates, chr)
 	local c = { captain = "", wizard = true, price = price }
 	for k, v in pairs(chr or {}) do c[k] = v end
 	local a = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK",
-		saved = { Wuber = { chars = { [T.ANITA:lower()] = c }, drive = { v = 1, templates = templates } } } })
+		saved = { Wappi = { chars = { [T.ANITA:lower()] = c }, drive = { v = 1, templates = templates } } } })
 	T.settle(w)
 	return w, a, a.W.db.drive.templates
 end

@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 3. Wuber/UI/Bug.lua
+-- 3. Wappi/UI/Bug.lua
 ---------------------------------------------------------------------------
 
 test("buttons b17 Bug: a click in the box highlights the report and Close button closes sheet", function()

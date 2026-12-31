@@ -21,7 +21,7 @@ test("net.inbox: contract (registered, deps, header, public names)", function()
 	T.clean(w)
 end)
 
--- a rider (Wuber) on the network; the messages below are handed to his game as CHAT_MSG_ADDON
+-- a rider (Wappi) on the network; the messages below are handed to his game as CHAT_MSG_ADDON
 local function setup()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -31,7 +31,7 @@ local function setup()
 end
 
 local function hear(r, text, chan, sender)
-	r:fire("CHAT_MSG_ADDON", "WUBER", text, chan, sender)
+	r:fire("CHAT_MSG_ADDON", "WAPPI", text, chan, sender)
 end
 
 -- guard: coverage, fable-2411 draft adopted in r52
@@ -39,8 +39,8 @@ test("net.inbox: another addon's prefix, a missing sender and an empty sender ar
 	local w, r = setup()
 	local heard = r.W.net.heard
 	r:fire("CHAT_MSG_ADDON", "OTHERADDON", r.W.Encode("B"), "WHISPER", BOB) -- Inbox.lua:42
-	r:fire("CHAT_MSG_ADDON", "WUBER", r.W.Encode("B"), "WHISPER", nil) -- Inbox.lua:47
-	r:fire("CHAT_MSG_ADDON", "WUBER", r.W.Encode("B"), "WHISPER", "")
+	r:fire("CHAT_MSG_ADDON", "WAPPI", r.W.Encode("B"), "WHISPER", nil) -- Inbox.lua:47
+	r:fire("CHAT_MSG_ADDON", "WAPPI", r.W.Encode("B"), "WHISPER", "")
 	eq(r.W.net.heard, heard, "nothing counted as heard")
 	eq(r.W.fallback.booked[BKEY], nil, "nothing noted")
 	T.clean(w)
@@ -124,7 +124,7 @@ test("net.inbox: a heard channel message marks its sender as heard on the channe
 	fb.chanHeard[BKEY] = nil
 	hear(r, r.W.Encode("X"), "CHANNEL", BOB)
 	ok(fb.chanHeard[BKEY] ~= nil, "noted for the whisper fallback") -- Inbox.lua:68
-	ok(fb.chanOthersAt ~= nil, "others are heard on WuberNet") -- Inbox.lua:73
+	ok(fb.chanOthersAt ~= nil, "others are heard on WappiNet") -- Inbox.lua:73
 	T.clean(w)
 end)
 

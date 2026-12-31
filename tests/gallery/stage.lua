@@ -1,5 +1,5 @@
 -- The gallery's stage: one declared screen (tests/gallery/declared.lua) in one state and one width, opened in a fake game of its own on
--- made-up data, the way a player opens it, with Wuber alone in it: no Lab, no other player, nothing left over from another screen.
+-- made-up data, the way a player opens it, with Wappi alone in it: no Lab, no other player, nothing left over from another screen.
 --   local Stage = assert(loadfile("tests/gallery/stage.lua"))(H, E, { newClient, sizes, wear })   (the kit: tests/layout/run.lua's)
 --   Stage.run(shot, view, cfg, wears, each) -> w, note
 --     wears: the looks and themes to try, { { theme, look }, ... }; each(c, wear, frame, judge) is called for each, the screen settled:
@@ -10,20 +10,20 @@
 --     w is nil when this window has no room for the wide form: no shot, the note says so (as the Lab's tour skips it)
 -- A declaration opens and fills its screen; it never makes, moves, shows or hides a frame. A screen put up by hand once passed every
 -- check while its button was hidden in the real window. So a frame call from the declaration's file is an error here, at once or later (a
--- timer it set), and the frame it names must be Wuber's own, visible, and inside its real parent.
+-- timer it set), and the frame it names must be Wappi's own, visible, and inside its real parent.
 local H, E, kit = ...
 local S = H.state
 local Stage = {}
 local Words = assert(loadfile(kit.root .. "/tests/gallery/words.lua"))(E)
 
--- frame calls a declaration may not make itself (the same calls made by Wuber's code while it runs are what a player gets)
+-- frame calls a declaration may not make itself (the same calls made by Wappi's code while it runs are what a player gets)
 local PLACING = { "SetParent", "SetPoint", "SetAllPoints", "ClearAllPoints", "SetSize", "SetWidth", "SetHeight", "SetScale", "SetAlpha", "Show", "Hide",
 	"SetShown", "SetFrameStrata", "SetFrameLevel", "Raise", "Lower", "SetScrollChild" }
 
 local stepping = false -- one of the declaration's own functions is running
 -- is the code that called this method the declaration's own? (the first Lua code on the stack that is not the fake game's)
 -- "return f:Show()" is a tail call: its caller is gone from the stack and one "tail" level stands for it. So one lost caller right
--- above this file is the declaration itself; a lost caller above the declaration was a function of Wuber's that it called.
+-- above this file is the declaration itself; a lost caller above the declaration was a function of Wappi's that it called.
 -- own: the tail calls the fake game itself makes on the way here (its CreateFrame hands over to newWidget with one).
 local function fromFile(path, own)
 	local lost = -(own or 0)
@@ -43,7 +43,7 @@ local function fromFile(path, own)
 end
 
 -- fn runs with the declaration's hands tied, all that time; everything is put back whatever happens. A call refused inside something that
--- swallows errors (a timer of Wuber's) is still told, after fn.
+-- swallows errors (a timer of Wappi's) is still told, after fn.
 local function tied(path, fn, ...)
 	local undo, refused = {}, nil
 	local function refuse(words) refused = refused or words error(words, 0) end
@@ -53,7 +53,7 @@ local function tied(path, fn, ...)
 			if real then
 				undo[#undo + 1] = function() class[m] = real end
 				class[m] = function(self, ...)
-					if fromFile(path) then refuse(m .. ": a declaration never places Wuber's frames: open the screen the way a player does") end
+					if fromFile(path) then refuse(m .. ": a declaration never places Wappi's frames: open the screen the way a player does") end
 					return real(self, ...)
 				end
 			end
@@ -61,7 +61,7 @@ local function tied(path, fn, ...)
 	end
 	local maker = H.newWidget
 	H.newWidget = function(...)
-		if fromFile(path, 1) then refuse("CreateFrame: a declaration never makes a frame: name the one Wuber made") end
+		if fromFile(path, 1) then refuse("CreateFrame: a declaration never makes a frame: name the one Wappi made") end
 		return maker(...)
 	end
 	local ok, a, b = pcall(fn, ...)
@@ -135,18 +135,18 @@ local function isFrame(f) return type(f) == "table" and S[f] ~= nil and S[f].kin
 
 -- nil when the screen stands where players see it, else what is wrong
 function Stage.parentProblem(c, d, frame, parent)
-	if not isFrame(frame) then return "frame(g) did not return one of Wuber's frames" end
+	if not isFrame(frame) then return "frame(g) did not return one of Wappi's frames" end
 	if S[frame].client ~= c then return "frame(g) returned a frame of another game" end
-	if E.tagOf(frame) ~= "Wuber" then return "the frame was not made by Wuber" end
+	if E.tagOf(frame) ~= "Wappi" then return "the frame was not made by Wappi" end
 	local win = ui(c).win
 	if d.parent == nil or d.parent == "window" then
-		if not isFrame(win) then return "Wuber's window was never built" end
-		if frame == win then return "frame(g) returned Wuber's whole window: name the screen's own frame, or nobody knows which screen is up" end
-		if not E.isAncestor(win, frame) then return "the screen is not inside Wuber's window" end
+		if not isFrame(win) then return "Wappi's window was never built" end
+		if frame == win then return "frame(g) returned Wappi's whole window: name the screen's own frame, or nobody knows which screen is up" end
+		if not E.isAncestor(win, frame) then return "the screen is not inside Wappi's window" end
 	elseif d.parent == "screen" then
 		if S[frame].parent ~= c.env.UIParent then return "the frame is not a window of its own (its parent is not the screen)" end
 	else
-		if not isFrame(parent) then return "parent(g) did not return one of Wuber's frames" end
+		if not isFrame(parent) then return "parent(g) did not return one of Wappi's frames" end
 		if not E.isAncestor(parent, frame) then return "the screen is not inside " .. E.nameOf(parent) end
 	end
 	-- shown, with every frame it stands in
@@ -217,7 +217,7 @@ end
 
 local function play(shot, view, cfg, wears, each)
 	local d, s = shot.decl, shot.state
-	local w, c = kit.newClient(cfg, d.name or "Pip Rider", { alone = true, addons = { "Wuber" }, spot = d.spot or "Orgrimmar",
+	local w, c = kit.newClient(cfg, d.name or "Pip Rider", { alone = true, addons = { "Wappi" }, spot = d.spot or "Orgrimmar",
 		class = d.class or ((d.side == "driver") and "WARLOCK" or "MAGE") })
 	w:advance(15)
 	local W = c.W
@@ -257,7 +257,7 @@ local function play(shot, view, cfg, wears, each)
 	local win = ui(c).win
 	local function narrow() return d.parent ~= "screen" and win and math.abs(win:GetWidth() - wantWidth(c, view)) > 0.5 end
 	local function noRoom()
-		-- no room for the wide window here (Wuber's own rule): there is nothing to look at, and nothing wrong with the screen
+		-- no room for the wide window here (Wappi's own rule): there is nothing to look at, and nothing wrong with the screen
 		if view ~= "unfolded" or not narrow() then return nil end
 		local Fold = c.W.UI.Fold
 		local fits, why = true, nil

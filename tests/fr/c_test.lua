@@ -9,7 +9,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local function emptyHome(opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = false, tipsOn = false } }
+	opts.saved = { Wappi = { coach = false, tipsOn = false } }
 	local r = T.rider(w, T.TESTCHAR, opts)
 	w:advance(15)
 	local W = r.W

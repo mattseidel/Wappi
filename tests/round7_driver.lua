@@ -1,4 +1,4 @@
--- Wuber 2.2.1 round seven: the driver screens rebuilt to the author's picks (ref/google/round2:
+-- Wappi 2.2.1 round seven: the driver screens rebuilt to the author's picks (ref/google/round2:
 -- "06 v2" console hero, "08 v3" earnings). Loaded by run.lua with the round-six helpers.
 -- Test names start "r7 driver:". The look itself is checked in tools/preview7_driver.png
 -- (tools/preview/scene7_driver.lua + sheet7_driver.py); these pin what the look rests on.
@@ -18,7 +18,7 @@ local function console(planColour)
 	local W, DR = a.W, a.W.Drive
 	local t0 = a.env.GetTime()
 	local cs = {
-		{ name = DAN, key = "dan rider", state = "joined", at = t0 - 40, source = "wuber" },
+		{ name = DAN, key = "dan rider", state = "joined", at = t0 - 40, source = "wappi" },
 		{ name = EVE, key = "eve night", state = "arrived", at = t0 - 90, price = 5000, paid = 0 },
 	}
 	DR.Sorted = function() return cs end
@@ -72,9 +72,9 @@ test("r7 driver: closed, the hero card dims (the gold Open pill is the one brigh
 	clean(w)
 end)
 
-test("r7 driver: the docked big button stays the secure WuberDriveButton, its own face hidden, over the slot", function()
+test("r7 driver: the docked big button stays the secure WappiDriveButton, its own face hidden, over the slot", function()
 	local w, a, W, DR = console("go")
-	local b = DR.button or a.env.WuberDriveButton
+	local b = DR.button or a.env.WappiDriveButton
 	ok(b, "the big button")
 	ok(b:IsProtected() ~= false, "a secure button")
 	ok(DR.Button.Docked(), "docked over the console's slot")
@@ -96,7 +96,7 @@ test("r7 driver: the hero's words fit (no cut title or subtitle)", function()
 	local T2 = W.Theme
 	local rb = H.rect(b)
 	local tw = T2.MeasureText(b.title:GetText(), 32, "bold")
-	ok(tw <= rb.w - 36 or (b.title.wuberMin ~= nil), "the title fits or shrinks: " .. tw .. " in " .. rb.w)
+	ok(tw <= rb.w - 36 or (b.title.wappiMin ~= nil), "the title fits or shrinks: " .. tw .. " in " .. rb.w)
 	local rt = H.rect(b.title)
 	ok(rt.l >= rb.l and rt.l + rt.w <= rb.l + rb.w, "the title stays inside the card")
 	clean(w)

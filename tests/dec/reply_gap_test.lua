@@ -1,6 +1,6 @@
--- Decision #109 (the reply gap): the guard tests that pin option A, "nobody answers inside the gap". Two open Wuber drivers
+-- Decision #109 (the reply gap): the guard tests that pin option A, "nobody answers inside the gap". Two open Wappi drivers
 -- stand in Orgrimmar. A buyer who asks within DR.REPLY_GAP (8 s) of the driver's last whisper back, when it is that driver's
--- turn, gets no whisper from either driver and stays a lead. See Wuber/Drive/AutoReply.lua (header, underCap, ReplyTurn).
+-- turn, gets no whisper from either driver and stays a lead. See Wappi/Drive/AutoReply.lua (header, underCap, ReplyTurn).
 -- Loaded by tests/run.lua (tests/dec/*_test.lua) with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

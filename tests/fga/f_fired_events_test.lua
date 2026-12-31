@@ -1,18 +1,18 @@
--- fga f (events fired): the gate in f_dead_events_test.lua proves every event Wuber listens to is KNOWN to the fake; this one proves
+-- fga f (events fired): the gate in f_dead_events_test.lua proves every event Wappi listens to is KNOWN to the fake; this one proves
 -- it is FIRED: some test or fake-game helper sends it, so the handler runs offline at least once. An event that is only registered
--- (listed in H.KNOWN_EVENTS, listened to by Wuber, sent by nothing) is a handler the suite never reaches.
+-- (listed in H.KNOWN_EVENTS, listened to by Wappi, sent by nothing) is a handler the suite never reaches.
 -- The scan is static: a string literal "NAME" on a line of a test or of the fake game that is not a comment, not the known-event
 -- list, and not a register / unregister / is-registered call. An event sent through a name built at run time is listed in BUILT.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local H = T.H
 
--- Events Wuber asks for through a variable (the scan of the addon's source cannot read them; f_dead_events_test.lua has the same list)
+-- Events Wappi asks for through a variable (the scan of the addon's source cannot read them; f_dead_events_test.lua has the same list)
 -- and whose sending is spelled out by name in the fake. None needed today: every one has a literal firing site.
 local BUILT = {}
 
-local function wuberEvents()
-	local files, dir = H.tocFiles("Wuber")
+local function wappiEvents()
+	local files, dir = H.tocFiles("Wappi")
 	local seen, out = {}, {}
 	local function add(name)
 		if not seen[name] then seen[name] = true out[#out + 1] = name end
@@ -75,16 +75,16 @@ local function firedNames(wanted)
 	return found
 end
 
--- gate: every event Wuber listens to is sent by at least one test or helper (failed before: TRADE_PLAYER_ITEM_CHANGED was listened to, known, and never sent)
-test("fga f fired: every event Wuber listens to is sent by some test or fake-game helper", function()
-	local names = wuberEvents()
+-- gate: every event Wappi listens to is sent by at least one test or helper (failed before: TRADE_PLAYER_ITEM_CHANGED was listened to, known, and never sent)
+test("fga f fired: every event Wappi listens to is sent by some test or fake-game helper", function()
+	local names = wappiEvents()
 	ok(#names > 40, "control: the scan found " .. #names .. " W.On events")
 	local found = firedNames(names)
 	local never = {}
 	for _, name in ipairs(names) do
 		if not found[name] and not BUILT[name] then never[#never + 1] = name end
 	end
-	ok(#never == 0, "listened to by Wuber, known to the fake, sent by nothing (add a helper step and a test that proves the handler ran): " .. table.concat(never, ", "))
+	ok(#never == 0, "listened to by Wappi, known to the fake, sent by nothing (add a helper step and a test that proves the handler ran): " .. table.concat(never, ", "))
 end)
 
 -- control: the scan really does tell a fired event from a registered one

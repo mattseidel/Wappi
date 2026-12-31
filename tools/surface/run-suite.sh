@@ -18,8 +18,8 @@ while [ $# -gt 0 ]; do
 done
 [ "$par" -gt 2 ] && par=2
 cd "$(dirname "$0")/../.." || exit 1
-LUA="${WUBER_LUA:-lua5.1}"
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$PWD/lab/WuberLab}"
+LUA="${WAPPI_LUA:-lua5.1}"
+export WAPPI_LAB_DIR="${WAPPI_LAB_DIR:-$PWD/lab/WappiLab}"
 out="${out:-tests/out/surface}"; mkdir -p "$out"
 free_gb() {
   if command -v powershell >/dev/null 2>&1; then
@@ -33,7 +33,7 @@ list=$(seq 1 "$shards"); [ -n "$only" ] && list=$(echo "$only" | tr ',' ' ')
 for k in $list; do
   wait_ram
   while [ "$(jobs -rp | wc -l)" -ge "$par" ]; do sleep 5; done
-  ( rm -f "$out/hits-$k.tsv"; WUBER_SURFACE=1 WUBER_SURFACE_LOG="$PWD/$out/hits-$k.tsv" "$LUA" tests/run.lua --shard "$k/$shards" > "$out/shard-$k.log" 2>&1
+  ( rm -f "$out/hits-$k.tsv"; WAPPI_SURFACE=1 WAPPI_SURFACE_LOG="$PWD/$out/hits-$k.tsv" "$LUA" tests/run.lua --shard "$k/$shards" > "$out/shard-$k.log" 2>&1
     echo "shard $k/$shards done: $(grep -E '^shard [0-9]+/[0-9]+: ' "$out/shard-$k.log" | tail -1)" ) &
 done
 wait

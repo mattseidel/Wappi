@@ -34,10 +34,10 @@ local function openCrew(leaderSpot, clickerSpot, clickerClass)
 	local w = T.newWorld()
 	local clickerName = "Clicker One"
 	local clickerRole = (clickerClass == "WARLOCK") and "lock" or "clicker"
-	local leader = T.driver(w, T.ANITA, { spot = leaderSpot or "Orgrimmar", saved = { Wuber = { chars = {
+	local leader = T.driver(w, T.ANITA, { spot = leaderSpot or "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = clickerName, role = clickerRole, app = true } }, captain = "", wizard = true },
 	} } } })
-	local clicker = w:addClient(clickerName, { spot = clickerSpot or "Undercity", class = clickerClass or "WARRIOR", faction = "Horde", allowMissing = not T.HAVE_UI, saved = { Wuber = { chars = {
+	local clicker = w:addClient(clickerName, { spot = clickerSpot or "Undercity", class = clickerClass or "WARRIOR", faction = "Horde", allowMissing = not T.HAVE_UI, saved = { Wappi = { chars = {
 		[key(clickerName)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	if clicker.W and clicker.W.Char then clicker.W.Char().frontDoor = true end
@@ -81,7 +81,7 @@ local function sayInTrade(w, faction, name, text, wait)
 end
 
 local function readAutoReplyLiterals()
-	local f = assert(io.open("Wuber/Drive/AutoReply.lua", "r"))
+	local f = assert(io.open("Wappi/Drive/AutoReply.lua", "r"))
 	local src = f:read("*a")
 	f:close()
 	local out, seen = {}, {}
@@ -131,15 +131,15 @@ test("drive.leads: whispered vs no whisper, five simpler sentences, sent sticky,
 	eq(st1, "sent", "ReplyStatus state is sent")
 	eq(code1, "S1", "ReplyStatus code is S1")
 
-	local before = dumpVal(a.env.WuberDB)
+	local before = dumpVal(a.env.WappiDB)
 	D.PaintRow(r, c1, a.env.GetTime())
 	ok(r.reply ~= nil and r.reply:IsShown(), "whispered chip is shown")
 	eq(r.reply.label:GetText(), "whispered", "chip text is whispered")
 	local tip1 = D.RowTip(c1)
 	ok(not tip1:find("Already whispered", 1, true) and not tip1:find("You were busy", 1, true)
 		and not tip1:find("Not a clear request", 1, true) and not tip1:find("Hourly limit", 1, true)
-		and not tip1:find("Another Wuber driver", 1, true), "no extra reply sentence on whispered lead")
-	eq(dumpVal(a.env.WuberDB), before, "painting whispered row writes nothing to WuberDB")
+		and not tip1:find("Another Wappi driver", 1, true), "no extra reply sentence on whispered lead")
+	eq(dumpVal(a.env.WappiDB), before, "painting whispered row writes nothing to WappiDB")
 
 	-- S1 is sticky: subsequent non-sent notes within the hour do not overwrite sent
 	DR.ReplyHeard(key("Dan Miller"))
@@ -164,13 +164,13 @@ test("drive.leads: whispered vs no whisper, five simpler sentences, sent sticky,
 	local st2, code2 = DR.ReplyStatus(c2)
 	eq(st2, "not", "mid-ride: state not")
 	eq(code2, "N3", "mid-ride: code N3")
-	local before2 = dumpVal(a.env.WuberDB)
+	local before2 = dumpVal(a.env.WappiDB)
 	D.PaintRow(r, c2, a.env.GetTime())
 	ok(not (r.reply and r.reply:IsShown()), "no chip when not whispered")
 	local tip2 = D.RowTip(c2)
 	ok(tip2:find('"WTB summon to Orgrimmar"\nYou were busy: mid-ride, paused or in combat', 1, true) ~= nil,
 		"tooltip shows N3 sentence right under quoted chat line")
-	eq(dumpVal(a.env.WuberDB), before2, "db unchanged")
+	eq(dumpVal(a.env.WappiDB), before2, "db unchanged")
 
 	-- N1: not a clear request
 	local cN1 = { name = "Fay Wood", key = key("Fay Wood"), state = "lead", source = "public", msg = "summon Ironforge", at = a.env.GetTime() }
@@ -191,13 +191,13 @@ test("drive.leads: whispered vs no whisper, five simpler sentences, sent sticky,
 	DR.ReplyNote("Hal Reed", false, "whisper back limit for the hour reached", "auto")
 	ok(D.RowTip(cN10):find("Hourly limit reached", 1, true) ~= nil, "N10 sentence")
 
-	-- N13 & N11("another driver"): Another Wuber driver answered them
+	-- N13 & N11("another driver"): Another Wappi driver answered them
 	local cN13 = { name = "Ivy Lake", key = key("Ivy Lake"), state = "lead", source = "public", msg = "WTB summon to Orgrimmar", at = a.env.GetTime() }
 	DR.ReplyNote("Ivy Lake", false, "another driver's turn", "auto")
-	ok(D.RowTip(cN13):find("Another Wuber driver answered them", 1, true) ~= nil, "N13 sentence")
+	ok(D.RowTip(cN13):find("Another Wappi driver answered them", 1, true) ~= nil, "N13 sentence")
 	local cN11d = { name = "Jay Pine", key = key("Jay Pine"), state = "lead", source = "public", msg = "WTB summon to Orgrimmar", at = a.env.GetTime() }
 	DR.ReplyNote("Jay Pine", false, "another driver", "auto")
-	ok(D.RowTip(cN11d):find("Another Wuber driver answered them", 1, true) ~= nil, "N11 another driver sentence")
+	ok(D.RowTip(cN11d):find("Another Wappi driver answered them", 1, true) ~= nil, "N11 another driver sentence")
 
 	-- Silent codes (N7, N8, N11 other, N12, N14, A2, A1): no sentence in tooltip, code still recorded
 	local silent = {

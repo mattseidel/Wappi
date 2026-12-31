@@ -8,12 +8,12 @@
 --   4. with the whisper line full, an answer or a question takes the place of a waiting K instead of being dropped;
 --   5. the same K is not whispered twice to the same player within a few seconds.
 -- The pace itself (1 message a second, a burst of 4) is unchanged: test 1 checks that too.
--- WUBER_LIST_SEED=n runs the file with another seed (a sweep before a push: the hosted runners draw other numbers).
+-- WAPPI_LIST_SEED=n runs the file with another seed (a sweep before a push: the hosted runners draw other numbers).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA = T.ANITA
-local SEED = tonumber(os.getenv("WUBER_LIST_SEED")) or 5
+local SEED = tonumber(os.getenv("WAPPI_LIST_SEED")) or 5
 
 local TOWNS = { "orgrimmar", "undercity", "thunder bluff", "crossroads", "camp mojache", "brackenwall village",
 	"splintertree post", "sun rock retreat", "shadowprey village", "freewind post" }
@@ -57,7 +57,7 @@ local function left(w, from, kind, since)
 	local out, pat = {}, "^" .. kind .. "~"
 	for i = (since or 0) + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == from and e.prefix == "WUBER" and e.chatType == "WHISPER" and e.result == 0 and e.text and (e.text:find(pat) or e.text == kind) then
+		if e.from == from and e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.result == 0 and e.text and (e.text:find(pat) or e.text == kind) then
 			out[#out + 1] = { target = e.target, at = e.at, i = i }
 		end
 	end
@@ -114,7 +114,7 @@ test("driver outbox 2.6.5: a flood of old clients' Q, F and K: every asker is an
 	local all = 0
 	for j = mark + 1, #w.addonLog do
 		local e = w.addonLog[j]
-		if e.from == ANITA and e.prefix == "WUBER" and e.result == 0 and e.at <= t0 + secs then all = all + 1 end
+		if e.from == ANITA and e.prefix == "WAPPI" and e.result == 0 and e.at <= t0 + secs then all = all + 1 end
 	end
 	ok(all <= secs + 4 + 1, "no more than one message a second and the burst of 4 left (" .. all .. " in " .. math.floor(secs) .. " s)")
 	T.clean(w)

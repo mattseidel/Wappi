@@ -1,7 +1,7 @@
 -- 2.6.6: a rider's own question gets a full answer. In the 2.6.5 game test the driver had whispered the rider its D 13 s
 -- before she asked again with nothing saved; the no-repeat rule (15 s) left her the table alone, which lists no driver,
 -- and her next ask was 120 s away. Unasked repeats keep the 15 s rule.
--- Seeds: WUBER_ASKED_SEEDS (default 1,2,3).
+-- Seeds: WAPPI_ASKED_SEEDS (default 1,2,3).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
@@ -14,7 +14,7 @@ local function lists(r)
 	return r.W.drivers[key] ~= nil and not r.W.IsHidden(key)
 end
 
--- The driver whispers her D (a plain question from the rider, answered). The rider forgets everything, leaves her Wuber
+-- The driver whispers her D (a plain question from the rider, answered). The rider forgets everything, leaves her Wappi
 -- names and opens the window ago s after that question (5 or more). Seconds from then until she lists the driver.
 local function forgetful(seed, faction, ago)
 	local w = T.newWorld({ seed = seed, realm = H.FOUNDER_REALM })
@@ -65,7 +65,7 @@ local function forgetful(seed, faction, ago)
 end
 
 test("full answer 2.6.6: a rider who lost everything 13 s after a D lists the driver within 60 s on both factions", function()
-	local seeds = os.getenv("WUBER_ASKED_SEEDS") or "1,2,3"
+	local seeds = os.getenv("WAPPI_ASKED_SEEDS") or "1,2,3"
 	for _, faction in ipairs({ "Alliance", "Horde" }) do
 		for s in seeds:gmatch("%d+") do
 			local took = forgetful(tonumber(s), faction, 6) -- (join and cold Q take about 7 s more: 13 s after the D)

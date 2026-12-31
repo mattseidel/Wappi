@@ -1,8 +1,8 @@
--- SYNTHETIC stand-in for the taint and combat-lockdown part of a WuberProbe run (job 2908): invented answers, NOT real client data (source = "sim",
+-- SYNTHETIC stand-in for the taint and combat-lockdown part of a WappiProbe run (job 2908): invented answers, NOT real client data (source = "sim",
 -- so the evidence ledger never counts it as measured, and tools/rec/taint-compare.lua says NOT MEASURED). It is what tests/lib/probe_learn.lua
 -- L.protectRule would learn from a real run in which a plain frame under or anchored to a secure frame is protected too, and CreateFrame under a protected
 -- parent is refused in a fight. Replace by a real run: tools/rec/probe-import.lua --wtf <WTF folder> (the fixture then carries protect, taintSweep,
--- protectCombat and dummy from WuberProbe's sweep, protprop, combat and dummy probes). The harness never loads this file by itself.
+-- protectCombat and dummy from WappiProbe's sweep, protprop, combat and dummy probes). The harness never loads this file by itself.
 return {
 	format = 1, kind = "probe", source = "sim", id = "synthetic-protect", build = "71037",
 	protect = {
@@ -30,6 +30,6 @@ return {
 		ended = "10 s", blockedRows = 7,
 	},
 	taintSweep = { has = true, n = 6, rows = {
-		UIParent = true, WorldFrame = true, TradeFrame = "Wuber", GameTooltip = "SomeOtherAddon", C_Map = true, ["WorldMapFrame.Show"] = "<nil>",
+		UIParent = true, WorldFrame = true, TradeFrame = "Wappi", GameTooltip = "SomeOtherAddon", C_Map = true, ["WorldMapFrame.Show"] = "<nil>",
 	} },
 }

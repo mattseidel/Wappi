@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Draws the scene files that tests/fx/living_readability_test.lua and tests/theme/living_phone_shape_test.lua write
-(WUBER_SHOTS_DIR) into PNGs, and checks the words it draws.
+(WAPPI_SHOTS_DIR) into PNGs, and checks the words it draws.
 
 A flat picture of the fake game's draw order: colour fills, the real skin art (tint, alpha, ADD, BLEND or MOD,
 texture window, turn) and the texts, back to front. Not the game's renderer: no rounded art.
 
-Texts are drawn as the game lays them out: in the addon's own font file (Wuber/Media/fonts) at the label's size
+Texts are drawn as the game lays them out: in the addon's own font file (Wappi/Media/fonts) at the label's size
 times its scale, wrapped to the label's own box (rect) when it wraps, each line placed by the label's justify.
 A scene item may instead carry its lines already placed ("lines": [{text, box}], e.g. a layout-check scene with
 real font metrics); each line is then drawn at the width the layout measured. The gallery's scenes (tests/gallery/scene.lua)
@@ -40,13 +40,13 @@ _fonts = {}
 
 def art(path):
     p = path.replace("\\", "/")
-    marker = "AddOns/Wuber/"
+    marker = "AddOns/Wappi/"
     i = p.find(marker)
     if i < 0:
         return None
     rel = p[i + len(marker):]
     for cand in (rel, rel + ".tga", rel + ".png"):
-        full = os.path.join(ROOT, "Wuber", cand)
+        full = os.path.join(ROOT, "Wappi", cand)
         if os.path.isfile(full):
             if full not in _cache:
                 _cache[full] = Image.open(full).convert("RGBA")
@@ -58,13 +58,13 @@ def font_file(path, text):
     """the font a label draws in: the addon's own file, else a system font that has the script's letters"""
     p = (path or "").replace("\\", "/")
     wide = any(ord(ch) > 0x2FFF for ch in text)
-    i = p.find("AddOns/Wuber/")
+    i = p.find("AddOns/Wappi/")
     if i >= 0:  # (letters it lacks are drawn as its empty boxes, as in the game)
-        full = os.path.join(ROOT, "Wuber", p[i + len("AddOns/Wuber/"):])
+        full = os.path.join(ROOT, "Wappi", p[i + len("AddOns/Wappi/"):])
         if os.path.isfile(full):
             return full
-    own = os.path.join(os.environ.get("WUBER_GAME_FONTS") or "", os.path.basename(p))
-    if os.environ.get("WUBER_GAME_FONTS") and p and os.path.isfile(own):  # the game's own fonts (tools/fonts/game-fonts.py)
+    own = os.path.join(os.environ.get("WAPPI_GAME_FONTS") or "", os.path.basename(p))
+    if os.environ.get("WAPPI_GAME_FONTS") and p and os.path.isfile(own):  # the game's own fonts (tools/fonts/game-fonts.py)
         return own
     names = []
     if "ARIALN" in p.upper():

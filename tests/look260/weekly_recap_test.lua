@@ -1,5 +1,5 @@
 -- (2.6.0) The weekly recap: a card with one week of the player's own numbers: for riders the rides taken, time saved, top driver and medals
--- earned; for drivers the summons done, riders served and title progress. Built only from what Wuber already keeps (the trips, the medals'
+-- earned; for drivers the summons done, riders served and title progress. Built only from what Wappi already keeps (the trips, the medals'
 -- earn times, the earnings log) plus a small per-week bucket of the character's verified summons, kept for 8 weeks. The Show my week button on
 -- the Trips tab opens it. (3.0.0) It never comes by itself. Nothing is sent.
 -- The fake clock starts on Tuesday 17 November 2026 19:00 (H.EPOCH): this week began Monday 16 November, last week ran
@@ -31,7 +31,7 @@ local function saved(extra)
 		tierSeen = 1,
 	}
 	for k, v in pairs(extra or {}) do db[k] = v end
-	return { Wuber = db }
+	return { Wappi = db }
 end
 
 local function world(extra, opts)
@@ -96,7 +96,7 @@ test("weekly recap 9: the first login of a new week: no card comes by itself, wh
 	eq(sent[1], sent[2], "the same number of addon messages")
 end)
 
-test("weekly recap 12: no free room beside Wuber's windows: Show my week still opens the card", function()
+test("weekly recap 12: no free room beside Wappi's windows: Show my week still opens the card", function()
 	local w, r = world({ weeklyRecap = false })
 	r.W.UI.Toggle(true)
 	w:advance(3)

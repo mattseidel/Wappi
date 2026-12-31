@@ -6,7 +6,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local function rider(saved, opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = saved or { Wuber = { coach = true } }
+	opts.saved = saved or { Wappi = { coach = true } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	w:advance(1)
 	return w, c, c.W
@@ -20,7 +20,7 @@ test("v3 cards data: a text is divided after its first sentence, and nothing of 
 		eq(a, one, "the large line of: " .. text)
 		eq(b, two, "the quiet line of: " .. text)
 	end
-	is("Fly or summon? Wuber shows what flying costs.", "Fly or summon?", "Wuber shows what flying costs.")
+	is("Fly or summon? Wappi shows what flying costs.", "Fly or summon?", "Wappi shows what flying costs.")
 	is("Press Open and riders come to you. The big button always says the next click.", "Press Open and riders come to you", "The big button always says the next click.")
 	is("Trips keeps your ride history; Azeroth Wrapped sums up your month.", "Trips keeps your ride history; Azeroth Wrapped sums up your month.")
 	is("Look for the card that says \"Summon ... Fly ...\".", "Look for the card that says \"Summon ... Fly ...\".")
@@ -60,7 +60,7 @@ end)
 
 test("v3 cards acts: a tip seen before the update stays seen, and only a click on the tip that is shown counts", function()
 	local seen = { fly_or_summon = true, skip_the_bird = true }
-	local w, c, W = rider({ Wuber = { coach = true, tipsOn = true, tipsSeen = seen } })
+	local w, c, W = rider({ Wappi = { coach = true, tipsOn = true, tipsSeen = seen } })
 	local Mod = W.Mod("UI.Tips")
 	local tip = Mod.Next()
 	ok(tip and not seen[tip.id], "the next one is new: " .. tostring(tip and tip.id))

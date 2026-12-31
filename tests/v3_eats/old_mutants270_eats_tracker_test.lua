@@ -29,7 +29,7 @@ test("m270 eats.tracker: buyer pin tip, line hide/show & stacking, courier rank 
 	-- L87 & L149: TrackerDraw returns positive height (> PANEL_H)
 	ok(type(h) == "number" and h > 120, "TrackerDraw returns positive height")
 
-	local tr = holder.wuberEatsTracker
+	local tr = holder.wappiEatsTracker
 	ok(tr ~= nil, "buyer tracker built")
 	-- L112: the Mage's name and the title for rank 1. (3.0.0) Once, over the map: UI.Eats.Shop draws them on the order's card
 	local card = E.card(b, 324)

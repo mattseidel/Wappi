@@ -55,7 +55,7 @@ local function owesNothing(DR, what)
 	local c = DR.customers[KEY]
 	eq(c and DR.Due(c) or 0, 0, what .. ": nothing due")
 end
-local function button(d) return tostring(d.env.WuberDriveButton.title:GetText()) end
+local function button(d) return tostring(d.env.WappiDriveButton.title:GetText()) end
 
 for _, event in ipairs({ false, true }) do
 	local tag = event and " (the game says CANCEL_SUMMON too)" or ""
@@ -73,7 +73,7 @@ for _, event in ipairs({ false, true }) do
 		local c = DR.customers[KEY]
 		eq(c and d.W.Driver.Describe(c), "said no to the summon", "the driver's row says so")
 		eq(DR.NextSummon(), nil, "nobody to summon")
-		ok(not button(d):find("Dana", 1, true) and not button(d):find("Wuber", 1, true), "the big button is done with them: " .. button(d))
+		ok(not button(d):find("Dana", 1, true) and not button(d):find("Wappi", 1, true), "the big button is done with them: " .. button(d))
 		owesNothing(DR, "at once")
 		w:advance(20)
 		ok(w:player(RIDER).group, "not thrown out for it")
@@ -143,7 +143,7 @@ test("said no to the summon: a box that ran out by itself is no answer, and a ne
 	w:advance(1.5)
 	eq(r.W.ride.state, "ingroup", "waiting in the group")
 	ok(not sees(r, "Accept summon"), "no button for it")
-	ok((DR.customers[KEY] or {}).wuberRide == r.W.ride.id, "the driver still has the ride")
+	ok((DR.customers[KEY] or {}).wappiRide == r.W.ride.id, "the driver still has the ride")
 	w:advance(40)
 	eq((DR.customers[KEY] or {}).state, "joined", "and may summon again")
 	summon(w, d)

@@ -14,7 +14,7 @@
       On claude/300-base: writes the generated files new (the "generated" list in owners.txt) and commits them.
 
 Exit 0: yes. 1: no. 2: it could not be tried (wrong branch, uncommitted work, another join running).
-Lua: WUBER_LUA or lua5.1. A private scrub list: WUBER_SCRUB_PRIVATE. Python 3.8+, git 2.38+, on Windows Git's own bash.
+Lua: WAPPI_LUA or lua5.1. A private scrub list: WAPPI_SCRUB_PRIVATE. Python 3.8+, git 2.38+, on Windows Git's own bash.
 """
 import argparse
 import glob
@@ -38,7 +38,7 @@ BASE, RULES, MERGED, GENERATED = owners.BASE, owners.RULES, owners.MERGED, owner
 BASE_REF = "refs/heads/" + BASE
 # a change here can touch any test, and the whole suite never runs on this PC
 MACHINERY = re.compile(r"(tests/(run|harness[^/]*)\.lua|tests/(lib|fixtures|transcripts)/.*|\.github/.*"
-                       r"|Wuber/Wuber\.toc|tools/(check|tests-for|quick-[a-z]+|reach-tests|gates|forbidden)\.lua|tools/quick-check\.sh|tools/affected/.*)\Z")
+                       r"|Wappi/Wappi\.toc|tools/(check|tests-for|quick-[a-z]+|reach-tests|gates|forbidden)\.lua|tools/quick-check\.sh|tools/affected/.*)\Z")
 READERS_TEST = "net/rings_rider_test"  # checks tests/net/driver-readers.txt: about any addon file can change that count
 PART_SECONDS = 1800
 REACH_SECONDS = 600  # recorded time of the older tests a change reaches that the quick check may spend here (its own default: 120)
@@ -65,7 +65,7 @@ def say(what, text):
 
 
 def lua():
-    return os.environ.get("WUBER_LUA") or os.environ.get("LUA") or "lua5.1"
+    return os.environ.get("WAPPI_LUA") or os.environ.get("LUA") or "lua5.1"
 
 
 def git(repo, *args, check=True):
@@ -205,10 +205,10 @@ def merge_setup(rules, tmp):
     older = os.path.join(os.path.dirname(HERE), "merge-drivers", "run.sh").replace("\\", "/")
     opts, lines, ways = [], [], {}
     for path, way in rules.merged:
-        ways.setdefault(way, "wuber-" + way if way in ("test-times", "fit-known", "fit-coverage") else "wuber-v3-" + way)
+        ways.setdefault(way, "wappi-" + way if way in ("test-times", "fit-known", "fit-coverage") else "wappi-v3-" + way)
         lines.append("%s merge=%s" % (path, ways[way]))
     for way, name in ways.items():
-        if name.startswith("wuber-v3-"):
+        if name.startswith("wappi-v3-"):
             cmd = '"%s" "%s" %s %%O %%A %%B %%P' % (py, lists, way)
         else:  # (these three have a driver already)
             cmd = 'sh "%s" %s %%O %%A %%B %%L %%P' % (older, way)
@@ -303,8 +303,8 @@ class Tests:
         os.makedirs(self.out, exist_ok=True)
         for f in glob.glob(os.path.join(self.out, "*")):
             os.remove(f)
-        self.env = {k: v for k, v in os.environ.items() if not k.startswith(("QC_", "WUBER_QUICK_", "WUBER_SURFACE", "WUBER_LIST_"))}
-        self.env.update(WUBER_LUA=lua(), WUBER_LAB_DIR=os.path.join(wt, "lab", "WuberLab").replace("\\", "/"), QC_JOBS=str(jobs), QC_REACH_SECS=str(REACH_SECONDS))
+        self.env = {k: v for k, v in os.environ.items() if not k.startswith(("QC_", "WAPPI_QUICK_", "WAPPI_SURFACE", "WAPPI_LIST_"))}
+        self.env.update(WAPPI_LUA=lua(), WAPPI_LAB_DIR=os.path.join(wt, "lab", "WappiLab").replace("\\", "/"), QC_JOBS=str(jobs), QC_REACH_SECS=str(REACH_SECONDS))
         self.passed, self.failed, self.why, self.n, self.left = 0, [], [], 0, 0
 
     def run(self, cmds):
@@ -422,11 +422,11 @@ def test_parts(repo, wt, rules, part, paths, base_map, tmp):
         pick.update(found)
         if not found:
             notes.append("no proof tests there: " + g)
-    if any(p.startswith("Wuber/") and p.endswith(".lua") for p in paths) or "tests/net/driver-readers.txt" in paths:
+    if any(p.startswith("Wappi/") and p.endswith(".lua") for p in paths) or "tests/net/driver-readers.txt" in paths:
         pick.update(there("tests/%s.lua" % READERS_TEST))
     # asking, accepting, summoning, paying: whatever changed in the addon (tests/safety-tests.txt: "<file or folder/*> <count>")
     safety = os.path.join(wt, "tests", "safety-tests.txt")
-    if any(p.startswith("Wuber/") for p in paths) and os.path.exists(safety):
+    if any(p.startswith("Wappi/") for p in paths) and os.path.exists(safety):
         with open(safety, encoding="utf-8") as fh:
             words = [l.split()[0] for l in fh if l.strip() and not l.startswith("#")]
         before = len(pick)
@@ -436,10 +436,10 @@ def test_parts(repo, wt, rules, part, paths, base_map, tmp):
     pick.update(helpers(wt, rules, paths)[0])
     for p in paths:
         # a test of a feature folder (docs/FEATURES.md)
-        m = re.match(r"Wuber/Features/([A-Za-z0-9_]+)/", p)
+        m = re.match(r"Wappi/Features/([A-Za-z0-9_]+)/", p)
         if m:
             pick.update("features/%s/%s" % (m.group(1), os.path.basename(f)[:-4])
-                        for f in glob.glob(os.path.join(wt, "Wuber/Features", m.group(1), "tests/*_test.lua")))
+                        for f in glob.glob(os.path.join(wt, "Wappi/Features", m.group(1), "tests/*_test.lua")))
     # the map of what every test ran, when claude/300-base has one (tools/affected/README.md)
     if base_map and os.path.exists(os.path.join(wt, "tools/affected/select.lua")):
         mp, out = os.path.join(tmp, "map.txt"), os.path.join(tmp, "affected.txt")
@@ -461,7 +461,7 @@ def scrub(wt, commit, tmp):
     tar, tree = os.path.join(tmp, "tree.tar"), os.path.join(tmp, "tree")
     git(wt, "archive", "-o", tar, commit)
     shutil.unpack_archive(tar, tree, "tar")
-    lists = ["scrub-patterns.public.txt"] + [x for x in [os.environ.get("WUBER_SCRUB_PRIVATE") or os.environ.get("WUBER_PRIVATE_PATTERNS")] if x]
+    lists = ["scrub-patterns.public.txt"] + [x for x in [os.environ.get("WAPPI_SCRUB_PRIVATE") or os.environ.get("WAPPI_PRIVATE_PATTERNS")] if x]
     for l in lists:
         r = subprocess.run([sys.executable, "scrub-check.py", tree, "--patterns", l], cwd=wt, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         if r.returncode != 0:
@@ -481,11 +481,11 @@ def red_before(tests, start, wt, names):
 
 def listed(tests, parts):
     """{test file: number of its tests}, from the test runner itself, without running one; None when it could not say"""
-    tests.env["WUBER_LIST_PARTS"] = "1"
+    tests.env["WAPPI_LIST_PARTS"] = "1"
     try:
         (_, code, text), = tests.run([("list", [lua(), "tests/run.lua", "--files=" + ",".join(parts)], PART_SECONDS)])
     finally:
-        del tests.env["WUBER_LIST_PARTS"]
+        del tests.env["WAPPI_LIST_PARTS"]
     if code != 0 or not re.search(r"^0 passed, 0 failed", text, re.M):
         return None
     names = [l.split("\t")[1] for l in text.split("\n") if l.startswith("PART\t")]
@@ -661,7 +661,7 @@ def join(a):
             if red:
                 text += "\nThese fail without the branch too, so %s is red already: mend that first:\n  %s" % (BASE, "\n  ".join(red[:20]))
             raise No("tests fail on the merged tree:\n" + text)
-        code = [p for p in merged if p.startswith("Wuber/") and p.endswith(".lua")]
+        code = [p for p in merged if p.startswith("Wappi/") and p.endswith(".lua")]
         if code and tests.passed == 0:
             raise No("not one test ran for the changed addon files (%s)" % ", ".join(code[:3]))
         left = ", %d older test files left to the hosted checks" % tests.left if tests.left else ""

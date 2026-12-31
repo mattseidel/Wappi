@@ -29,7 +29,7 @@ test("r6 ui: openmap - no hint on the Ride page, before a reload or after; Setti
 	ok(not has(r2, "OpenMap", true), "nor after a reload")
 	r2.W.UI.OpenSettings("map") -- (round 9, G1: one section at a time)
 	w:advance(1)
-	local text = r2.W.UI.settings.mapRow.wuberTip.text
+	local text = r2.W.UI.settings.mapRow.wappiTip.text
 	if type(text) == "function" then text = text(r2.W.UI.settings.mapRow) end
 	ok(text:find("Best with OpenMap: not installed", 1, true), "the Settings row's tip (3.0.0: no longer the row): " .. text)
 	r2.W.UI.CloseSettings(true)
@@ -42,7 +42,7 @@ test("r6 ui: openmap - no hint on the Ride page, before a reload or after; Setti
 	w:advance(2)
 	o.W.UI.OpenSettings("map")
 	w:advance(1)
-	text = o.W.UI.settings.mapRow.wuberTip.text
+	text = o.W.UI.settings.mapRow.wappiTip.text
 	if type(text) == "function" then text = text(o.W.UI.settings.mapRow) end
 	ok(text:find("Best with OpenMap: installed", 1, true), text)
 	clean(w)

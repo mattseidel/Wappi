@@ -72,7 +72,7 @@ test("glow driver chip: the tooltip is the whole meter: the tier, ten bars with 
 	ok(not lines[3]:find("Fades", 1, true), "no fade line")
 	-- hovered: the tip card's title is the tier's name
 	local c = chip(W)
-	c.wuberTipShown = true
+	c.wappiTipShown = true
 	W.Theme.RefreshTip(c)
 	eq(W.Theme.TipOwner(), c, "the tooltip shows")
 	-- SUPERNOVA says its minutes left in the progress line instead: no keep line

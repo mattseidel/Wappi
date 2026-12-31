@@ -44,14 +44,14 @@ test("pioneer number: Pioneer Driver No. 7 from W.PIONEER_NO on console and badg
 	local tip7 = rW.Theme.PioneerTip(T.TESTCHAR)
 	ok(tip7 and tip7:find("Pioneer Driver No. 7", 1, true), "other player sees Pioneer Driver No. 7 in tip")
 	local tipNone = rW.Theme.PioneerTip("No Num")
-	eq(tipNone, "Pioneer Driver: one of Wuber's first drivers", "listed without number shows plain tip")
+	eq(tipNone, "Pioneer Driver: one of Wappi's first drivers", "listed without number shows plain tip")
 
 	-- Removing the number hides the console line and reverts the badge tip
 	W.PIONEER_NO = { ["EU-PvP"] = { ["Alpha One"] = 1 } }
 	W.Driver.Refresh(true)
 	w:advance(0.1)
 	ok(not (con.pioneerLine and con.pioneerLine:IsShown()), "no number: console pioneerLine hidden")
-	eq(con.status.pioneer.tipText, "Pioneer Driver: one of Wuber's first drivers", "no number: badge tip reverts")
+	eq(con.status.pioneer.tipText, "Pioneer Driver: one of Wappi's first drivers", "no number: badge tip reverts")
 
 	-- No ruleset: own character still reads its number, others do not
 	W.PIONEER_NO = pNo
@@ -183,7 +183,7 @@ test("pioneer surfaces: claim number appears on Trips medal, rider Cards, HomeMa
 	-- 4. Driver Rows.lua:147,435 and Sheets.lua:695
 	local DR = dW.Drive
 	local D = dW.Driver
-	local bobCust = { key = "bob stone", name = T.BOB, state = "waiting", asked = 0, wuber = true }
+	local bobCust = { key = "bob stone", name = T.BOB, state = "waiting", asked = 0, wappi = true }
 	DR.Sorted = function() return { bobCust } end
 	DR.customers = { ["bob stone"] = bobCust }
 	DR.IsOpen = function() return true end

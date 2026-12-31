@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- guards Wuber/Net/Bounty.lua:122 (sendNow caps whisper copies at BK.WHISPERS = 6)
+-- guards Wappi/Net/Bounty.lua:122 (sendNow caps whisper copies at BK.WHISPERS = 6)
 test("mutation b3 bounty sendNow caps whisper copies at 6 drivers", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -20,7 +20,7 @@ test("mutation b3 bounty sendNow caps whisper copies at 6 drivers", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:178 (finish sends cancel copper 0 immediately when gap allows)
+-- guards Wappi/Net/Bounty.lua:178 (finish sends cancel copper 0 immediately when gap allows)
 test("mutation b3 bounty Cancel sends copper 0 immediately when minute gap allows", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -35,7 +35,7 @@ test("mutation b3 bounty Cancel sends copper 0 immediately when minute gap allow
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:217 (Cancel clears expired W.db.bounty from saved data)
+-- guards Wappi/Net/Bounty.lua:217 (Cancel clears expired W.db.bounty from saved data)
 test("mutation b3 bounty Cancel clears expired saved bounty", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -46,7 +46,7 @@ test("mutation b3 bounty Cancel clears expired saved bounty", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:257 (pruneDemand fires BOUNTY demand when pledges expire)
+-- guards Wappi/Net/Bounty.lua:257 (pruneDemand fires BOUNTY demand when pledges expire)
 test("mutation b3 bounty pruneDemand fires BOUNTY demand on expiry", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
@@ -60,7 +60,7 @@ test("mutation b3 bounty pruneDemand fires BOUNTY demand on expiry", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:310 (MAX_SENDERS eviction keeps other senders at oldPlace)
+-- guards Wappi/Net/Bounty.lua:310 (MAX_SENDERS eviction keeps other senders at oldPlace)
 test("mutation b3 bounty MAX_SENDERS eviction preserves other pledges at oldPlace", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
@@ -80,7 +80,7 @@ test("mutation b3 bounty MAX_SENDERS eviction preserves other pledges at oldPlac
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Favourites.lua:86 (flushToasts suppresses WATCH_HIT when fav was recently toasted)
+-- guards Wappi/Net/Favourites.lua:86 (flushToasts suppresses WATCH_HIT when fav was recently toasted)
 test("mutation b3 favs favourite at watched place fires FAV_ONLINE only, not WATCH_HIT", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -103,7 +103,7 @@ test("mutation b3 favs favourite at watched place fires FAV_ONLINE only, not WAT
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Favourites.lua:90 (flushToasts records toastAt so WATCH_HIT respects 10 min gap)
+-- guards Wappi/Net/Favourites.lua:90 (flushToasts records toastAt so WATCH_HIT respects 10 min gap)
 test("mutation b3 favs WATCH_HIT is rate-limited per driver and place", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -123,7 +123,7 @@ test("mutation b3 favs WATCH_HIT is rate-limited per driver and place", function
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Favourites.lua:128 (noteOnline skips WATCH_HIT when driver was already open at place)
+-- guards Wappi/Net/Favourites.lua:128 (noteOnline skips WATCH_HIT when driver was already open at place)
 test("mutation b3 favs noteOnline does not re-fire WATCH_HIT while driver stays open at place", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -143,7 +143,7 @@ test("mutation b3 favs noteOnline does not re-fire WATCH_HIT while driver stays 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Favourites.lua:178 (HideDriver normalizes display name to key)
+-- guards Wappi/Net/Favourites.lua:178 (HideDriver normalizes display name to key)
 test("mutation b3 favs HideDriver normalizes display name to key", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -158,7 +158,7 @@ test("mutation b3 favs HideDriver normalizes display name to key", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Favourites.lua:191 (HideDriver false restores recently heard driver to W.drivers)
+-- guards Wappi/Net/Favourites.lua:191 (HideDriver false restores recently heard driver to W.drivers)
 test("mutation b3 favs HideDriver false restores hidden driver to W.drivers", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)

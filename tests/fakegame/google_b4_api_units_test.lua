@@ -35,7 +35,7 @@ test("b4 api units: ledger rows are well formed, honest, and have no duplicates"
 		eq(type(r.calls), "number", ctx .. ": calls is number")
 		ok(r.calls >= 1, ctx .. ": calls >= 1")
 		eq(type(r.first), "string", ctx .. ": first is string")
-		ok(r.first:match("^Wuber/.+:%d+$") ~= nil, ctx .. ": first has path:line")
+		ok(r.first:match("^Wappi/.+:%d+$") ~= nil, ctx .. ": first has path:line")
 		eq(type(r.fake), "string", ctx .. ": fake is string")
 		ok(r.fake ~= "", ctx .. ": fake non-empty")
 
@@ -144,7 +144,7 @@ test("b4 api units: every row matches logged-in fake game presence and return sh
 		UnitOnTaxi = function(fn) eq(type(fn("player")), "boolean", "UnitOnTaxi returns boolean") end,
 		UnitIsAFK = function(fn) eq(type(fn("player")), "boolean", "UnitIsAFK returns boolean") end,
 		UnitIsDeadOrGhost = function(fn) eq(type(fn("player")), "boolean", "UnitIsDeadOrGhost returns boolean") end,
-		-- (2.7.7, the Wuber Eats offer card) health and mana of a Warlock (a class with mana), full by default
+		-- (2.7.7, the Wappi Eats offer card) health and mana of a Warlock (a class with mana), full by default
 		UnitHealth = function(fn) eq(fn("player"), 100, "UnitHealth returns the player's health") end,
 		UnitHealthMax = function(fn) eq(fn("player"), 100, "UnitHealthMax returns the player's most health") end,
 		UnitPower = function(fn)

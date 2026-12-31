@@ -1,5 +1,5 @@
 -- What the big button says anew stays on its card in every language, with the longest name and price: the friend it offers, and the count of
--- others who owe (Wuber/Drive/Plan.lua). Drawn with the letter sizes of the layout check, as tests/v3_slots/button_words_test.lua does.
+-- others who owe (Wappi/Drive/Plan.lua). Drawn with the letter sizes of the layout check, as tests/v3_slots/button_words_test.lua does.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local TL = dofile(H.root .. "/tools/preview/textlayout.lua")
@@ -32,7 +32,7 @@ for _, loc in ipairs({ "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "
 			w:advance(1)
 			W.UI.SelectTab("Drive")
 			w:advance(1.5)
-			local big, plan = d.env.WuberDriveButton, W.Drive.Plan
+			local big, plan = d.env.WappiDriveButton, W.Drive.Plan
 			ok(W.Drive.Button.Docked(), "control: on the Drive tab")
 			for _, c in ipairs({
 				{ W.L["Add rider"] .. " · Bartholomewz", W.Lf("came with %s?", "Bartholomewz") },

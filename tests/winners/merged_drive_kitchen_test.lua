@@ -17,7 +17,7 @@ test("breakit Drive.Kitchen: casting update names crew member (2 cases)", functi
 		local w = T.H.NewWorld({})
 		local crew = { { name = T.BEA, role = "lock", app = true }, { name = T.CAL, role = "lock", app = true } }
 		local saved = { chars = { [key(T.ANA)] = { crew = crew, captain = "", wizard = true } } }
-		local ana = w:addClient(T.ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = saved } })
+		local ana = w:addClient(T.ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = saved } })
 		w:addBot(T.BEA, { spot = "Undercity", class = "WARLOCK" })
 		local r = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, version = "2.3.0" })
 		w:group({ T.ANA, T.BEA })
@@ -27,7 +27,7 @@ test("breakit Drive.Kitchen: casting update names crew member (2 cases)", functi
 		ok(r.W.RequestRide(key(T.ANA)), "rider requested")
 		w:advance(11)
 		local c = ana.W.Drive.customers[key(T.TESTCHAR)]
-		ok(c and c.wuberRide, "driver took ride")
+		ok(c and c.wappiRide, "driver took ride")
 		ana.W.Drive.KitchenSend(c, C[1], { caster = key(T.CAL) })
 		w:advance(1) -- the game answers the whisper check (PF-062) in 0.2 s before the line goes out
 		local msgs = T.msgs(w, "G")

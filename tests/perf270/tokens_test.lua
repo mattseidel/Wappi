@@ -1,4 +1,4 @@
--- Proof tests for Wuber 2.7.0 Theme.Tokens performance fixes (hot spot 2).
+-- Proof tests for Wappi 2.7.0 Theme.Tokens performance fixes (hot spot 2).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -95,7 +95,7 @@ test("perf270 Theme.Tokens: W.After(0) hover checks batch into at most one timer
 	-- Advance one frame so the batched timer flushes and attaches WholeOnHover to all 20 labels
 	w:advance(0.05)
 	for i = 1, 20 do
-		ok(labels[i].wuberWhole ~= nil, "label " .. i .. " still gets WholeOnHover after batch flush")
+		ok(labels[i].wappiWhole ~= nil, "label " .. i .. " still gets WholeOnHover after batch flush")
 	end
 
 	W.After = origAfter
@@ -164,11 +164,11 @@ test("perf270 stale: the same width is applied again after SetSize changed it", 
 	done()
 end)
 
-test("perf270 stale: a width is applied after a screen wrote wuberRoom itself", function()
+test("perf270 stale: a width is applied after a screen wrote wappiRoom itself", function()
 	local _, _, fs, _, _, done = staleWorld()
 	fs:SetWidth(120)
 	fs:SetText(LONG)
-	fs.wuberRoom = 80
+	fs.wappiRoom = 80
 	fs:SetWidth(80)
 	eq(fs:GetWidth(), 80, "SetWidth is not skipped on the screen's own number")
 	done()
@@ -178,9 +178,9 @@ test("perf270 stale: the same width refits when the last fit used another room",
 	local Th, _, fs, _, fits, done = staleWorld()
 	fs:SetWidth(80)
 	fs:SetText(LONG)
-	fs.wuberRoom = 300
+	fs.wappiRoom = 300
 	Th.Fit(fs)
-	fs.wuberRoom = 80
+	fs.wappiRoom = 80
 	fits.n = 0
 	fs:SetWidth(80)
 	ok(fits.n > 0, "SetWidth refits: the label was last fitted for 300")

@@ -26,7 +26,7 @@ test("r49 i: Hunt.looseLine still reduces a layout line to kind and region", fun
 	local Hunt = { copy = function(x) return x end, ser = tostring, oneLine = function(s) return s end }
 	local chunk = assert(loadfile(PATH))()
 	chunk(Hunt)
-	local line = Hunt.looseLine("universal.layout", "A layout problem (cut off): Wuber/UI/Foo.lua:12. more text")
+	local line = Hunt.looseLine("universal.layout", "A layout problem (cut off): Wappi/UI/Foo.lua:12. more text")
 	eq(line, "layout\1cut off\1Foo.lua:12", "kind and file:line of the first region")
 	local plain = Hunt.looseLine("universal.layout", "A layout problem (overlap): Bar.lua:9 and so on")
 	eq(plain, "layout\1overlap\1Bar.lua:9")

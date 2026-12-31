@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Wuber 2.6.5 moment 12, "Beamed up": converts ChatGPT's beam sheets into one addon flipbook.
+"""Wappi 2.6.5 moment 12, "Beamed up": converts ChatGPT's beam sheets into one addon flipbook.
 
 The source is four 1024 x 1024 PNG pages (<slug>-p1.png .. -p4.png), each 4 x 2 cells of 256 x 512 px: 32 frames at
 18 fps (1.78 s), straight WHITE colour with the light in alpha, drawn additively and tinted in the game. The column
 of light runs down from the TOP edge of its cell (that edge is lit on purpose: on the rider's screen the quad's top
 sits on the top of the screen) to the rider's feet at 87.9% of the cell's height.
 
-Output: Wuber/Media/fx/ad_beam_<letter>.tga, 1024 x 1024, a 10-column grid of 96 x 192 px frames (32 used, row-major),
+Output: Wappi/Media/fx/ad_beam_<letter>.tga, 1024 x 1024, a 10-column grid of 96 x 192 px frames (32 used, row-major),
 white colour, alpha resized with Lanczos, packed losslessly (tools/art/tga_rle.py) like every other texture. The
 bottom row and the two side columns of every frame are kept clear (no light bleeding into the next frame when the
-game filters); the top row keeps its light. Wuber/FX/Effects.lua BOOKS.beam reads the same grid.
+game filters); the top row keeps its light. Wappi/FX/Effects.lua BOOKS.beam reads the same grid.
 
 Before writing, every page is checked: the right size, white colour (no coloured fringe) and the bottom and side
 edges of every cell clear. A failing page stops the run (exit 1).
@@ -29,7 +29,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-OUT = os.path.join(ROOT, "Wuber", "Media", "fx")
+OUT = os.path.join(ROOT, "Wappi", "Media", "fx")
 SHEET = 1024
 CELL_W, CELL_H, COLS = 96, 192, 10
 PAGES, PER_PAGE = 4, 8          # 4 pages of 4 x 2 cells

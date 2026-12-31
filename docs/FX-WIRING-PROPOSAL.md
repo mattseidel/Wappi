@@ -1,24 +1,24 @@
 # Arcane FX Pack — UI Wiring Proposal (Art Only, Not Yet Wired)
 
-> **Status:** Proposal for maintainer review. No Lua or UI files are modified in this branch; all nine new TGA sheets live under `Wuber/Media/fx/` ready to wire once approved.
+> **Status:** Proposal for maintainer review. No Lua or UI files are modified in this branch; all nine new TGA sheets live under `Wappi/Media/fx/` ready to wire once approved.
 
-## Shared Engine Conventions (`Wuber/FX/Effects.lua`)
+## Shared Engine Conventions (`Wappi/FX/Effects.lua`)
 
-Every proposed effect follows Wuber's existing FX rules:
+Every proposed effect follows Wappi's existing FX rules:
 - **Lazy texture loading:** Textures are assigned on first visible show (`book.texSet`), never at `PLAYER_LOGIN`, keeping memory zero when FX are disabled.
 - **FX mode & accessibility (`FX.Mode()`):**
   - `"full"` — full flipbooks, animated tether scroll, and full-screen moments.
   - `"light"` — subtle static or low-rate card accents (rest frame `0`); no fullscreen bursts, no animated badges/emblems.
   - `"off"` or `W.Theme.ReduceMotion() == true` — zero `OnUpdate` ticking; static frame `0` (or hidden for pure light overlays).
 - **Zero combat & taint risk:**
-  - Every frame is a plain non-secure `CreateFrame("Frame")` (created unparented then `SetParent(...)` per `Wuber/FX/Effects.lua:387`), strictly click-through (`EnableMouse(false)`), and never calls protected APIs or touches Blizzard global frames/tables.
-  - Fullscreen / world-overlay effects obey `InCombatLockdown()` (never shown in combat, stopped on `PLAYER_REGEN_DISABLED`, matching `Wuber/FX/Moments.lua:9`).
+  - Every frame is a plain non-secure `CreateFrame("Frame")` (created unparented then `SetParent(...)` per `Wappi/FX/Effects.lua:387`), strictly click-through (`EnableMouse(false)`), and never calls protected APIs or touches Blizzard global frames/tables.
+  - Fullscreen / world-overlay effects obey `InCombatLockdown()` (never shown in combat, stopped on `PLAYER_REGEN_DISABLED`, matching `Wappi/FX/Moments.lua:9`).
   - **No `Scale` animation on any frame holding text:** Every FX sits in its own dedicated non-text child frame (`BACKGROUND` or `ARTWORK` layer below text fontstrings); motion uses UV stepping (`SetTexCoord`), `Alpha`, or `Translation` only.
-- **Flipbook budget:** Non-hero card flipbooks share `MAX_LIVE = 12` (`Wuber/FX/Effects.lua:45`) with `priority = 1` (below founder crowns at higher priority).
+- **Flipbook budget:** Non-hero card flipbooks share `MAX_LIVE = 12` (`Wappi/FX/Effects.lua:45`) with `priority = 1` (below founder crowns at higher priority).
 - **Exact `SetTexture` / `SetBlendMode` calls:**
   - Flipbooks & caps use `tex:SetTexture(path, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")` (fallback `tex:SetTexture(path)`) and `tex:SetBlendMode("ADD")` or `"BLEND"`.
   - The tileable tether middle strip uses `tex:SetTexture(path, "REPEAT", "CLAMPTOBLACKADDITIVE")` with `tex:SetBlendMode("ADD")` so `SetTexCoord(uOffset, uOffset + repeats, 0, 0.5)` scrolls seamlessly along any length.
-- **New files notice:** Adding new `.tga` files under `Wuber/Media/fx/` requires a full game client restart once wired (a `/reload` does not pick up newly added media files).
+- **New files notice:** Adding new `.tga` files under `Wappi/Media/fx/` requires a full game client restart once wired (a `/reload` does not pick up newly added media files).
 
 ---
 
@@ -27,20 +27,20 @@ Every proposed effect follows Wuber's existing FX rules:
 ### 1. Summoning Circle (`summon.tga`)
 - **Sheet spec:** `summon.tga` — `1024x512`, `10x5` grid of `96x96` cells (2 px gutter), 40 frames row-major: `0..23` the build-up, `24..39` the 16-frame idle loop, `ADD` (from the other pack: generator `tools/fx/summon_arcane_blend.py`, encoder `tools/fx_arcane.py`)
 - **Where in the UI:**
-  1. **Driver Ritual / Waiting Portal Backdrop** (`Wuber/UI/Driver/Draw.lua` & `Wuber/UI/Rider/Ride.lua` hero stage behind the portal still/flipbook, `BACKGROUND` sublevel 1, below any text!).
-  2. **Fullscreen Ritual Cast Moment** (`Wuber/FX/Moments.lua` when `DRIVE_RITUAL` fires or `RIDE` enters `"summoning"`/`"portal"`): layered behind `portal_open` as a glowing ground sigil.
+  1. **Driver Ritual / Waiting Portal Backdrop** (`Wappi/UI/Driver/Draw.lua` & `Wappi/UI/Rider/Ride.lua` hero stage behind the portal still/flipbook, `BACKGROUND` sublevel 1, below any text!).
+  2. **Fullscreen Ritual Cast Moment** (`Wappi/FX/Moments.lua` when `DRIVE_RITUAL` fires or `RIDE` enters `"summoning"`/`"portal"`): layered behind `portal_open` as a glowing ground sigil.
 - **Frame rate & display size:**
   - Build-up: **20 fps** (1.20 s), chaining cleanly via `onDone` into the idle loop at **16 fps** (1.00 s seamless cycle).
-  - Display size: `160x160` to `200x200` inside `UI.Rider.Ride`'s `PORTAL` hero region (`Wuber/UI/Rider/Ride.lua:60`), or `280x280` centered on the fullscreen non-combat stage (`FULL_ALPHA = 0.7`).
+  - Display size: `160x160` to `200x200` inside `UI.Rider.Ride`'s `PORTAL` hero region (`Wappi/UI/Rider/Ride.lua:60`), or `280x280` centered on the fullscreen non-combat stage (`FULL_ALPHA = 0.7`).
 - **Exact texture calls:**
   ```lua
-  -- In SHEETS (Wuber/FX/Effects.lua):
+  -- In SHEETS (Wappi/FX/Effects.lua):
   summon = { file = "summon", w = 1024, h = 512, cell = 96, cols = 10, blend = "ADD" },
   -- In BOOKS:
   summon_build = { sheet = "summon", first = 0, count = 24, fps = 20 },
   summon_loop  = { sheet = "summon", first = 24, count = 16, fps = 16, loop = true },
   -- Runtime per frame:
-  tex:SetTexture("Interface\\AddOns\\Wuber\\Media\\fx\\summon", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+  tex:SetTexture("Interface\\AddOns\\Wappi\\Media\\fx\\summon", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
   tex:SetBlendMode("ADD")
   tex:SetTexCoord(FX.FrameCoords("summon", idx))
   ```
@@ -52,8 +52,8 @@ Every proposed effect follows Wuber's existing FX rules:
 ### 2. Dimensional Rift (`dimensional_rift.tga`)
 - **Sheet spec:** `512x512`, `6x6` grid of `84x84` cells (2 px gutter), 32 frames (indices `0..31`), `ADD`
 - **Where in the UI:**
-  1. **Summon Ready / Portal Tear Moment** (`Wuber/FX/Moments.lua` on `RIDE` transition to `"portal"` or `"arrived"` as an optional high-drama arcane tear accent, or `Wuber/UI/Rider/Ride.lua` when the summon dialog arrives!).
-  2. **Driver "Summon Sent" Confirmation Flourish** (`Wuber/UI/Driver/Console.lua` / `Wuber/UI/Toasts.lua` decorative non-text icon container when a rider clicks through a portal).
+  1. **Summon Ready / Portal Tear Moment** (`Wappi/FX/Moments.lua` on `RIDE` transition to `"portal"` or `"arrived"` as an optional high-drama arcane tear accent, or `Wappi/UI/Rider/Ride.lua` when the summon dialog arrives!).
+  2. **Driver "Summon Sent" Confirmation Flourish** (`Wappi/UI/Driver/Console.lua` / `Wappi/UI/Toasts.lua` decorative non-text icon container when a rider clicks through a portal).
 - **Frame rate & display size:** **20 fps** (1.60 s one-shot), displayed at `144x144` (hero card) or `240x240` (fullscreen moment).
 - **Exact texture calls:**
   ```lua
@@ -61,7 +61,7 @@ Every proposed effect follows Wuber's existing FX rules:
   -- BOOKS:
   dimensional_rift = { sheet = "dimensional_rift", first = 0, count = 32, fps = 20 },
   -- Runtime:
-  tex:SetTexture("Interface\\AddOns\\Wuber\\Media\\fx\\dimensional_rift", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+  tex:SetTexture("Interface\\AddOns\\Wappi\\Media\\fx\\dimensional_rift", "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
   tex:SetBlendMode("ADD")
   tex:SetTexCoord(FX.FrameCoords("dimensional_rift", idx))
   ```
@@ -73,8 +73,8 @@ Every proposed effect follows Wuber's existing FX rules:
 ### 3. Soul-Shard Crystal (`soulshard.tga`)
 - **Sheet spec:** `512x256`, `8x4` grid of `64x64` cells (2 px gutter), 32 frames, `BLEND` (from the other pack: generator `tools/fx/soulshard_arcane_blend.py`, encoder `tools/fx_arcane.py`)
 - **Where in the UI:**
-  - **Rider Confirm Card** (`Wuber/UI/Rider/Confirm.lua`, decorative emblem beside the fare / driver summary card header, strictly outside the secure `UI.Secure` Request button!).
-  - **Driver Ready / Shard Indicator** (`Wuber/UI/Driver/Build.lua` header accent when online and ready to summon).
+  - **Rider Confirm Card** (`Wappi/UI/Rider/Confirm.lua`, decorative emblem beside the fare / driver summary card header, strictly outside the secure `UI.Secure` Request button!).
+  - **Driver Ready / Shard Indicator** (`Wappi/UI/Driver/Build.lua` header accent when online and ready to summon).
 - **Frame rate & display size:** **16 fps** (2.00 s seamless 360° turn), displayed at `36x36` to `48x48` (matching `FX.Crown` proportions). Under `"light"` or `"off"`, holds static frame `0`.
 - **Exact texture calls:**
   ```lua
@@ -85,7 +85,7 @@ Every proposed effect follows Wuber's existing FX rules:
   local shard = W.FX.Flipbook(cardArtHost, "soulshard", 40)
   shard:SetSeed(driverName) -- spreads turn phase across multiple cards
   ```
-- **Combat & taint safety:** Lives inside a plain non-secure art child of `Confirm.lua`'s card (NEVER parented to or overlapping the `SecureActionButtonTemplate` request pill in `Wuber/UI/Secure.lua` so combat show/hide of the confirm card never causes taint). Click-through; no `Scale` animation.
+- **Combat & taint safety:** Lives inside a plain non-secure art child of `Confirm.lua`'s card (NEVER parented to or overlapping the `SecureActionButtonTemplate` request pill in `Wappi/UI/Secure.lua` so combat show/hide of the confirm card never causes taint). Click-through; no `Scale` animation.
 - **What the player sees:** A jewel-cut amethyst-violet Warlock Soul Shard embraced by golden filigree claws with a glowing violet-and-teal nebula swirling inside its facets, turning smoothly in place with soft specular glints.
 
 ---
@@ -103,12 +103,12 @@ Every proposed effect follows Wuber's existing FX rules:
     - `storm`: start `(0, 320)` `u=[0,0.25], v=[0.625,0.750]`; end `(64, 320)` `u=[0.25,0.50], v=[0.625,0.750]`
     - `pulse`: start `(128, 320)` `u=[0.50,0.75], v=[0.625,0.750]`; end `(192, 320)` `u=[0.75,1.00], v=[0.625,0.750]`
 - **Where in the UI:**
-  1. **Driver-to-Rider Route Line** (`Wuber/UI/Map/Route.lua` on Wuber's docked map panel `M.RouteOnPanel`): `gold` while waiting/queued, `arcane` when accepted/en-route, `pulse` while summoning, `storm` for urgent/express summons when `FX.Mode() == "full"`.
-  2. **Ride Progress Connector** (`Wuber/UI/Rider/Ride.lua` between driver and rider nodes on the active ride header).
+  1. **Driver-to-Rider Route Line** (`Wappi/UI/Map/Route.lua` on Wappi's docked map panel `M.RouteOnPanel`): `gold` while waiting/queued, `arcane` when accepted/en-route, `pulse` while summoning, `storm` for urgent/express summons when `FX.Mode() == "full"`.
+  2. **Ride Progress Connector** (`Wappi/UI/Rider/Ride.lua` between driver and rider nodes on the active ride header).
 - **Frame rate & display size:** Beam height `18` to `26 px`; start/end caps `26x26 px` anchored at endpoints; middle strip stretched to distance `len` with `uScroll` stepping at **1.2 repeats/sec** via the shared `FX` driver (zero extra `OnUpdate` frames).
 - **Exact texture calls:**
   ```lua
-  local PATH = "Interface\\AddOns\\Wuber\\Media\\fx\\arcane_tether"
+  local PATH = "Interface\\AddOns\\Wappi\\Media\\fx\\arcane_tether"
   local TETHER = {
       arcane = { sv0 = 0.000, sv1 = 0.125, cu = 0.00, cv0 = 0.500, cv1 = 0.625 },
       gold   = { sv0 = 0.125, sv1 = 0.250, cu = 0.50, cv0 = 0.500, cv1 = 0.625 },
@@ -127,7 +127,7 @@ Every proposed effect follows Wuber's existing FX rules:
   mid:SetBlendMode("ADD")
   mid:SetTexCoord(uScroll, uScroll + reps, t.sv0, t.sv1)
   ```
-- **Combat & taint safety:** Drawn strictly on Wuber's own non-secure map panel or Ride frame (never modifying Blizzard's protected `WorldMapFrame` tables). Click-through; static (no UV scroll) when `FX.Mode() ~= "full"`.
+- **Combat & taint safety:** Drawn strictly on Wappi's own non-secure map panel or Ride frame (never modifying Blizzard's protected `WorldMapFrame` tables). Click-through; static (no UV scroll) when `FX.Mode() ~= "full"`.
 - **What the player sees:** A living mood-matched arcane energy arc — calm flowing gold silk when queued, braided violet-teal lightning when matched, pulsing energy surges while summoning, or crackling storm bolts during active casts — seamlessly linking driver to rider with zero visible tiling seam.
 
 ---
@@ -135,9 +135,9 @@ Every proposed effect follows Wuber's existing FX rules:
 ### 5. Wisp Swarm (`wisp_swarm.tga`)
 - **Sheet spec:** `512x256`, `6x3` grid of `84x84` cells (2 px gutter), 16 frames (indices `0..15`), `ADD`
 - **Where in the UI:**
-  1. **Finding / Searching State Accent** (`Wuber/UI/Rider/Confirm.lua` Finding screen, ambient arcane halo behind the searching indicator).
-  2. **Driver Online / Active Queue Aura** (`Wuber/UI/Driver/Draw.lua` subtle decorative flare behind the active-status emblem when drivers are accepting riders).
-  3. **Milestone / Tip Celebration Accent** (`Wuber/UI/Moments.lua` non-text background flourish behind a completed-ride celebration card).
+  1. **Finding / Searching State Accent** (`Wappi/UI/Rider/Confirm.lua` Finding screen, ambient arcane halo behind the searching indicator).
+  2. **Driver Online / Active Queue Aura** (`Wappi/UI/Driver/Draw.lua` subtle decorative flare behind the active-status emblem when drivers are accepting riders).
+  3. **Milestone / Tip Celebration Accent** (`Wappi/UI/Moments.lua` non-text background flourish behind a completed-ride celebration card).
 - **Frame rate & display size:** **18 fps** (0.89 s seamless loop), displayed at `72x72` to `112x112`, `alpha = 0.75` so it frames content gently without competing with text contrast.
 - **Exact texture calls:**
   ```lua
@@ -155,8 +155,8 @@ Every proposed effect follows Wuber's existing FX rules:
 ### 6. Hourglass of Stars (`hourglass.tga`)
 - **Sheet spec:** `512x256`, `8x4` grid of `64x64` cells (2 px gutter), 24 frames (indices `0..23`), `BLEND`
 - **Where in the UI:**
-  1. **ETA & Waiting States** (`Wuber/UI/Rider/Ride.lua` while waiting for invite / summon cast / queue position; `Wuber/UI/Rider/Confirm.lua` Finding state beside the elapsed timer).
-  2. **Driver Queue Wait / Break Indicator** (`Wuber/UI/Driver/Rows.lua` / `Wuber/UI/Driver/Mini.lua` compact waiting indicator).
+  1. **ETA & Waiting States** (`Wappi/UI/Rider/Ride.lua` while waiting for invite / summon cast / queue position; `Wappi/UI/Rider/Confirm.lua` Finding state beside the elapsed timer).
+  2. **Driver Queue Wait / Break Indicator** (`Wappi/UI/Driver/Rows.lua` / `Wappi/UI/Driver/Mini.lua` compact waiting indicator).
 - **Frame rate & display size:** **12 fps** (2.00 s cycle: 1.33 s serene star-sand pour + 0.67 s magical 180° flip), displayed at `28x28` to `44x44` in a dedicated icon frame beside (never containing) the ETA text!
 - **Exact texture calls:**
   ```lua
@@ -166,7 +166,7 @@ Every proposed effect follows Wuber's existing FX rules:
   -- Runtime:
   local hg = W.FX.Flipbook(etaIconHost, "hourglass", 36)
   ```
-- **Combat & taint safety:** Plain non-secure icon frame; stops ticking automatically via `OnHide` (`Wuber/FX/Effects.lua:406`) when the waiting state ends; holds upright static frame `0` when `FX.Mode() == "off"` or Reduce Motion is enabled.
+- **Combat & taint safety:** Plain non-secure icon frame; stops ticking automatically via `OnHide` (`Wappi/FX/Effects.lua:406`) when the waiting state ends; holds upright static frame `0` when `FX.Mode() == "off"` or Reduce Motion is enabled.
 - **What the player sees:** A miniature burnished-gold and refractive crystal hourglass filled with glowing golden-violet star-sand pouring through a radiant teal-gold pinched neck; when the upper bulb empties, the hourglass smoothly flips 180° with a flash of starlight to begin the next cycle.
 
 ---
@@ -180,9 +180,9 @@ Every proposed effect follows Wuber's existing FX rules:
   - Index `40..49`: `knowledge` ("Has The Knowledge" — ornate gold astrolabe star crest, opalescent diamond-teal prism)
   - Index `50..59`: `founder` ("Founder" variant — mirror-gold & velvet-violet crowned starburst, sun-gold & violet twin gem; strictly gated by `W.IsCreator` / EU-PvE founder check!)
 - **Where in the UI:**
-  - **Trips / Wrapped / Profile Title Header** (`Wuber/UI/Rider/Trips.lua`, `Wuber/UI/Rider/Wrapped.lua`, `Wuber/UI/Moments.lua` milestone banner next to the earned title from `Wuber/Core/Stats.lua:201-205`).
-  - **Driver Earnings / Rank Header** (`Wuber/UI/Driver/Earnings.lua` alongside the player's current rank title).
-- **Frame rate & display size:** **12 fps** (eased slow turn lingering face-on, identical cadence to `badge_*` in `Wuber/FX/Effects.lua:85`), displayed at `28x28` to `48x48`. On `"light"` or `"off"`, displays static face-on frame `first + 0` (`SetStill(true)`).
+  - **Trips / Wrapped / Profile Title Header** (`Wappi/UI/Rider/Trips.lua`, `Wappi/UI/Rider/Wrapped.lua`, `Wappi/UI/Moments.lua` milestone banner next to the earned title from `Wappi/Core/Stats.lua:201-205`).
+  - **Driver Earnings / Rank Header** (`Wappi/UI/Driver/Earnings.lua` alongside the player's current rank title).
+- **Frame rate & display size:** **12 fps** (eased slow turn lingering face-on, identical cadence to `badge_*` in `Wappi/FX/Effects.lua:85`), displayed at `28x28` to `48x48`. On `"light"` or `"off"`, displays static face-on frame `first + 0` (`SetStill(true)`).
 - **Exact texture calls:**
   ```lua
   -- In SHEETS:
@@ -198,16 +198,16 @@ Every proposed effect follows Wuber's existing FX rules:
   -- Runtime:
   local emb = W.FX.Flipbook(titleIconHost, "title_" .. titleId, 36)
   ```
-- **Combat & taint safety:** Non-secure decorative frame; uses the exact `badge` gating (`mode ~= "full"` stays static face-on, `Wuber/FX/Effects.lua:260`); founder variant (`founder`) must ONLY be selected when `W.IsCreator` / `W.FOUNDER_RULESET` confirms genuine EU-PvE founder status (never unlocked via saved preferences).
-- **What the player sees:** A bespoke miniature 3D jewelled heraldic crest matching their earned Wuber title — distinct in silhouette, precious metal, and refractive gemstone — gently turning to catch gold and arcane-teal highlights.
+- **Combat & taint safety:** Non-secure decorative frame; uses the exact `badge` gating (`mode ~= "full"` stays static face-on, `Wappi/FX/Effects.lua:260`); founder variant (`founder`) must ONLY be selected when `W.IsCreator` / `W.FOUNDER_RULESET` confirms genuine EU-PvE founder status (never unlocked via saved preferences).
+- **What the player sees:** A bespoke miniature 3D jewelled heraldic crest matching their earned Wappi title — distinct in silhouette, precious metal, and refractive gemstone — gently turning to catch gold and arcane-teal highlights.
 
 ---
 
 ### 8. Constellation Ring (`constellation.tga`)
 - **Sheet spec:** `512x128`, `8x2` grid of `64x64` cells (2 px gutter), 16 frames (indices `0..15`), `ADD` (from the other pack: generator `tools/fx/constellation_arcane_blend.py`, encoder `tools/fx_arcane.py`)
 - **Where in the UI:**
-  1. **Title / Milestone / Wrapped Halo** (`Wuber/UI/Moments.lua` & `Wuber/UI/Rider/Wrapped.lua`, orbiting cleanly behind a Title Emblem or Soul-Shard Crystal!).
-  2. **Active Destination Pin Halo** (`Wuber/UI/Map/Pins.lua` on Wuber's own map panel around the rider's selected destination pin when `FX.Mode() == "full"`).
+  1. **Title / Milestone / Wrapped Halo** (`Wappi/UI/Moments.lua` & `Wappi/UI/Rider/Wrapped.lua`, orbiting cleanly behind a Title Emblem or Soul-Shard Crystal!).
+  2. **Active Destination Pin Halo** (`Wappi/UI/Map/Pins.lua` on Wappi's own map panel around the rider's selected destination pin when `FX.Mode() == "full"`).
 - **Frame rate & display size:** **16 fps** (1.00 s seamless rotation + twinkle wave), displayed at `64x64` to `120x120` behind a centered emblem or pin (`BACKGROUND` layer).
 - **Exact texture calls:**
   ```lua
@@ -225,8 +225,8 @@ Every proposed effect follows Wuber's existing FX rules:
 ### 9. Portal Key (`portal_key.tga`) — Round 2 New Piece
 - **Sheet spec:** `512x256` (0.50 MiB), `8x4` grid of `64x64` cells (2 px transparent gutter), 24 frames (indices `0..23`), `BLEND`
 - **Where in the UI:**
-  1. **Summon Ready / Unlocked Banner** (`Wuber/UI/Rider/Ride.lua` when a ride transitions to `"accepted"` or `"portal"` — signalling that the driver's portal is unlocked and ready to accept!).
-  2. **Confirm / Regulars Unlock Accent** (`Wuber/UI/Rider/Confirm.lua` beside the "Request summon" summary or regulars card header, strictly outside `UI.Secure`'s protected button!).
+  1. **Summon Ready / Unlocked Banner** (`Wappi/UI/Rider/Ride.lua` when a ride transitions to `"accepted"` or `"portal"` — signalling that the driver's portal is unlocked and ready to accept!).
+  2. **Confirm / Regulars Unlock Accent** (`Wappi/UI/Rider/Confirm.lua` beside the "Request summon" summary or regulars card header, strictly outside `UI.Secure`'s protected button!).
 - **Frame rate & display size:** **16 fps** (1.50 s seamless 360° spin + dripping arcane light motes), displayed at `32x32` to `44x44` in a dedicated non-text icon container. Under `"light"` or `"off"`, displays static hero frame `0`.
 - **Exact texture calls:**
   ```lua

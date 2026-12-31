@@ -292,9 +292,9 @@ test("v3 offer: a button keeps the tooltip it had when the offer brings none, an
 	local function tip(b)
 		c:hoverOn(page)
 		c:hoverOn(b)
-		if not b.wuberTipShown then return "none" end
+		if not b.wappiTipShown then return "none" end
 		local all = {}
-		for _, fs in ipairs(c.env.WuberTip.shown) do all[#all + 1] = fs:GetText() end
+		for _, fs in ipairs(c.env.WappiTip.shown) do all[#all + 1] = fs:GetText() end
 		return table.concat(all, " / ")
 	end
 	local b = at(Th.Pill(page, "", "dark", 200), page)
@@ -324,18 +324,18 @@ test("v3 offer: a switch and a cross have no words: the question and what they s
 		c:hoverOn(b)
 		c:clickOn(b)
 		eq(#did, before, "the first click only asks")
-		ok(b.wuberTipShown and c.env.WuberTip.shown[1]:GetText() == "Really?", "and the question can be read, part " .. i)
+		ok(b.wappiTipShown and c.env.WappiTip.shown[1]:GetText() == "Really?", "and the question can be read, part " .. i)
 		w:advance(0.5) -- (sooner it would be a double click)
 		c:clickOn(b)
 		eq(#did, before + 1)
-		eq(c.env.WuberTip.shown[1]:GetText(), "Leave", "answered")
+		eq(c.env.WappiTip.shown[1]:GetText(), "Leave", "answered")
 		c:clickOn(b)
 		w:advance(4.2)
-		eq(c.env.WuberTip.shown[1]:GetText(), "Leave", "too late")
+		eq(c.env.WappiTip.shown[1]:GetText(), "Leave", "too late")
 		b:Say("Saved", 1)
-		eq(c.env.WuberTip.shown[1]:GetText(), "Saved")
+		eq(c.env.WappiTip.shown[1]:GetText(), "Saved")
 		w:advance(1.2)
-		eq(c.env.WuberTip.shown[1]:GetText(), "Leave")
+		eq(c.env.WappiTip.shown[1]:GetText(), "Leave")
 		c:hoverOn(page)
 		eq(#said, i - 1)
 		b:Say("Saved", 1)
@@ -347,9 +347,9 @@ test("v3 offer: a switch and a cross have no words: the question and what they s
 	Th.Tip(plain, "Crew", "Shows the crew")
 	c:hoverOn(plain)
 	plain:Say("Saved", 1)
-	eq(c.env.WuberTip.shown[1]:GetText(), "Saved")
+	eq(c.env.WappiTip.shown[1]:GetText(), "Saved")
 	w:advance(1.2)
-	eq(c.env.WuberTip.shown[1]:GetText(), "Crew")
+	eq(c.env.WappiTip.shown[1]:GetText(), "Crew")
 	T.clean(w)
 end)
 
@@ -456,7 +456,7 @@ for _, loc in ipairs({ "enUS", "deDE", "frFR", "ruRU" }) do
 				for _, b in ipairs({ leave, wide, list }) do
 					local before, n, px = H.rect(b), #did, whole(b, L["Leave"], "at rest")
 					c:clickOn(b)
-					local asked = whole(b, b.wuberOffer.sure, "asked")
+					local asked = whole(b, b.wappiOffer.sure, "asked")
 					-- (a pill has four lines at most: twice the question at 200 wide needs five in French, and is drawn a little smaller)
 					if b ~= wide or width > 200 then eq(asked, px, "in its own size" .. where) end
 					local r = H.rect(b)
@@ -759,7 +759,7 @@ test("v3 sheet: it covers the slots while it is in sight, and says who closed it
 	eq(#who, 0, "that was no close")
 	sh:Close()
 	w:advance(1)
-	eq(who[1], "false", "Wuber closed it")
+	eq(who[1], "false", "Wappi closed it")
 	eq(covers[#covers][2], false)
 	sh:Open()
 	w:advance(1)
@@ -862,7 +862,7 @@ test("v3 sheet: a main button and a link given as offers keep their tooltip and 
 		c:hoverOn(sh.title)
 		c:hoverOn(b)
 		local all = {}
-		for _, fs in ipairs(b.wuberTipShown and c.env.WuberTip.shown or {}) do all[#all + 1] = fs:GetText() end
+		for _, fs in ipairs(b.wappiTipShown and c.env.WappiTip.shown or {}) do all[#all + 1] = fs:GetText() end
 		return table.concat(all, " / ")
 	end
 	for i = 1, 3 do
@@ -928,7 +928,7 @@ test("v3 sheet: a caller that sets its own OnShow and OnHide takes neither the c
 			w:advance(1)
 			eq(covers[#covers][2], false, kind .. ", closed " .. n)
 		end
-		eq(table.concat(who, " "), "false true", kind .. ": Wuber closed it, then Escape")
+		eq(table.concat(who, " "), "false true", kind .. ": Wappi closed it, then Escape")
 		eq(theirs, 8, "their scripts ran as ever")
 	end
 	T.clean(w)

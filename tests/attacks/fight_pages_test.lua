@@ -115,7 +115,7 @@ A.attack("sheet-share", "a sheet with a Share button of its own lies over a page
 	end
 	local under = pill(tab, 20, "The page's line")
 	W.UI.RefreshNow()
-	eq(r:topAt(under), r.env.WuberShareButton, "control: the invisible button lies on the page's Share")
+	eq(r:topAt(under), r.env.WappiShareButton, "control: the invisible button lies on the page's Share")
 	local sheet = W.Theme.Sheet(tab, 260, "A sheet")
 	local own = pill(sheet.body, 90, "The sheet's line")
 	sheet:Open()
@@ -139,10 +139,10 @@ for _, name in ipairs({ "confirm", "place" }) do
 	A.attack("sheet-" .. screen.id, "a sheet opens over " .. screen.name .. " while Request is stuck in a fight", function()
 		local S = C.scene()
 		local b = C.open(S, screen)
-		C.sheetCovers(S, b, S.r.env.WuberRequestButton, report)
+		C.sheetCovers(S, b, S.r.env.WappiRequestButton, report)
 	end)
 end
 A.attack("sheet-cancel", "a sheet opens over the page that looks for a driver while Cancel is stuck in a fight", function()
 	local S = C.booked(SCREENS.confirm)
-	C.sheetCovers(S, S.r.W.UI.state.screens.finding.cancel, S.r.env.WuberCancelButton, report)
+	C.sheetCovers(S, S.r.W.UI.state.screens.finding.cancel, S.r.env.WappiCancelButton, report)
 end)

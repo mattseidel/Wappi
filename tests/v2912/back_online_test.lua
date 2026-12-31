@@ -31,7 +31,7 @@ local function word(o)
 	f[32] = o.claim == nil and "A" .. MINE or o.claim or ""
 	return "D~1~" .. table.concat(f, "~")
 end
-local function say(w, r, text) w:inject(LOCK, text, "CHANNEL", r, "WUBER", r.W.CHANNEL) w:advance(1) end
+local function say(w, r, text) w:inject(LOCK, text, "CHANNEL", r, "WAPPI", r.W.CHANNEL) w:advance(1) end
 local function row(r) return r.W.drivers[r.W.Key(LOCK)] end
 local function ask(w, r) r.W.SendTo(LOCK, "Q", "1") w:advance(2) end -- (the driver is not online: "No player named")
 local function asked(w)
@@ -134,7 +134,7 @@ end
 ---------------------------------------------------------------------------
 local function client(w, name, ver, driver, saved)
 	local o = { light = true, driver = driver, realm = "", saved = saved }
-	if ver ~= "now" then o.addonDirs, o.version = { Wuber = (assert(release("v" .. ver))) }, ver end
+	if ver ~= "now" then o.addonDirs, o.version = { Wappi = (assert(release("v" .. ver))) }, ver end
 	local c = Swarm.addClient(w, name, o)
 	local real = c.env.UnitGUID
 	c.env.UnitGUID = function(u) if u == "player" then return "Player-" .. MINE .. "-0A1B2C3D" end return real(u) end

@@ -8,7 +8,7 @@ local function key(name)
 	return (name:lower():gsub("[%s%-]+", " "))
 end
 
--- guards Wuber/Drive/Plan.lua:165, Wuber/Drive/Plan.lua:166, Wuber/Drive/Plan.lua:168, Wuber/Drive/Plan.lua:170
+-- guards Wappi/Drive/Plan.lua:165, Wappi/Drive/Plan.lua:166, Wappi/Drive/Plan.lua:168, Wappi/Drive/Plan.lua:170
 test("guards2 b20 trade 1: tradeStep says the amount due only when due > 0 and never says free", function()
 	local w = T.newWorld()
 	local a = T.driver(w, ANITA, { spot = "Undercity", price = 5000, shards = 5 })

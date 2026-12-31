@@ -1,4 +1,4 @@
--- What a click at a point really hits, where Wuber's invisible buttons are about (dofile it with the test table T).
+-- What a click at a point really hits, where Wappi's invisible buttons are about (dofile it with the test table T).
 -- Whispers and summons need secure buttons. They hang on UIParent, are laid over the drawn button they serve (b.pill) and cannot be moved, hidden or lifted in a
 -- fight. So two things can go wrong at any time, and nobody sees either on the screen:
 --   * stray: an invisible button takes a click on a place where its own drawn button is not what the player sees (it was left behind);
@@ -8,8 +8,8 @@ local H = require("harness")
 local S = H.state
 
 local O = {}
-O.NAMES = { "WuberRequestButton", "WuberCancelButton", "WuberGoButton", "WuberAdvertButton", "WuberHeardButton", "WuberShareButton",
-	"WuberScrollKickButton", "WuberScrollHopButton", "WuberEatsAdvertButton", "WuberEatsTargetButton" }
+O.NAMES = { "WappiRequestButton", "WappiCancelButton", "WappiGoButton", "WappiAdvertButton", "WappiHeardButton", "WappiShareButton",
+	"WappiScrollKickButton", "WappiScrollHopButton", "WappiEatsAdvertButton", "WappiEatsTargetButton" }
 
 function O.name(f)
 	local out, p = {}, f
@@ -67,7 +67,7 @@ function O.faults(c)
 	-- a secure button these tests have never heard of is a fault too: add it to O.NAMES, so it is attacked like the others
 	for _, f in ipairs(S[c.env.UIParent].children) do
 		local s = S[f]
-		if s.secure and s.otype == "Button" and f ~= c.env.WuberDriveButton and H.visible(f) then
+		if s.secure and s.otype == "Button" and f ~= c.env.WappiDriveButton and H.visible(f) then
 			local known = false
 			for _, nm in ipairs(O.NAMES) do known = known or c.env[nm] == f end
 			if not known then out[#out + 1] = "a secure button not in O.NAMES (tests/lib/overlays.lua): " .. O.name(f) end
@@ -75,7 +75,7 @@ function O.faults(c)
 	end
 	-- the big button is drawn, unless a fight left it behind: then it is clear (alpha 0) and must not be hit. Seen or clear, over the window it belongs on its slot
 	-- only: anywhere else there (another page, a sheet over the slot) it takes a click that was meant for what lies under it.
-	local big, UI = c.env.WuberDriveButton, c.W.UI
+	local big, UI = c.env.WappiDriveButton, c.W.UI
 	if big and H.visible(big) then
 		local console = c.W.Driver and c.W.Driver.ui and c.W.Driver.ui.console
 		local slot, win = console and console.slot, UI and UI.state and UI.state.win

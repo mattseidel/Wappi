@@ -39,7 +39,7 @@ test("gallery: a mistake in a declaration is named", function()
 	says("no table", "must return a table")
 	says(good({ stats = {} }), "unknown field stats")
 	says(good({ id = "y" }), "id must be the file's name (x)")
-	says(good({ files = { "UI/NoSuch.lua" } }), "no Wuber/UI/NoSuch.lua")
+	says(good({ files = { "UI/NoSuch.lua" } }), "no Wappi/UI/NoSuch.lua")
 	says(good({ open = "Trips" }), "open must be a function")
 	says(good({ parent = "phone" }), "parent is")
 	says(good({ views = { "wide" } }), "not wide")
@@ -77,7 +77,7 @@ test("gallery: a changed file leads to its declared screen", function()
 	ok(not select(2, D.forFile("UI/Kit.lua")), "still draws every other screen")
 end)
 
-test("gallery words: a text is the whole text, what Wuber fills in is anything, and part must be asked for", function()
+test("gallery words: a text is the whole text, what Wappi fills in is anything, and part must be asked for", function()
 	local Words = assert(loadfile(root .. "/tests/gallery/words.lua"))(E)
 	local W = { L = { ["New rider"] = "Neuer Fahrgast", ["%s more to %s"] = "noch %1$s bis %2$s" } }
 	eq(Words.is(W, "New rider", "|cffffffffNeuer  Fahrgast|r"), true, "in the client's language, colours and spaces aside")
@@ -102,7 +102,7 @@ local function screen()
 		local f = c.env.CreateFrame(kind, nil, parent or c.env.UIParent)
 		f:SetPoint("BOTTOMLEFT", parent or c.env.UIParent, "BOTTOMLEFT", x, y)
 		f:SetSize(wd, ht)
-		S[f].lcTag = "Wuber"
+		S[f].lcTag = "Wappi"
 		if solid then
 			local t = f:CreateTexture(nil, "BACKGROUND")
 			t:SetAllPoints(f)
@@ -115,7 +115,7 @@ local function screen()
 		fs:SetFont("Fonts\\FRIZQT__.TTF", 12)
 		fs:SetPoint("BOTTOMLEFT", parent, "BOTTOMLEFT", x, y)
 		fs:SetText(s)
-		S[fs].lcTag = "Wuber"
+		S[fs].lcTag = "Wappi"
 		return fs
 	end
 	return c, frame, text
@@ -335,7 +335,7 @@ end)
 -- Themes and looks
 ---------------------------------------------------------------------------
 
-test("gallery wear: themes and looks are Wuber's own tables, and an unknown one is refused", function()
+test("gallery wear: themes and looks are Wappi's own tables, and an unknown one is refused", function()
 	local put = {}
 	local W = { Theme = { THEMES = { night = {}, classic = {}, extra = {} }, THEME_ORDER = { "classic", "night" }, SetTheme = function(id) put[#put + 1] = id end } }
 	eq(table.concat(Wear.themes(W), ","), "classic,night,extra", "in the players' order, the rest after it")
@@ -419,7 +419,7 @@ test("gallery: each mistake in a screen is caught, and the good one passes", fun
 	end
 	ok(not line("good"), "the good state has no problem:\n" .. text)
 	ok(line("hidden", "parent: the screen itself is hidden"), "a hidden screen:\n" .. text)
-	ok(line("elsewhere", "parent: the screen is not inside Wuber's window"), "a frame outside the window:\n" .. text)
+	ok(line("elsewhere", "parent: the screen is not inside Wappi's window"), "a frame outside the window:\n" .. text)
 	ok(line("nothing", "parent: frame(g) did not return"), "no frame:\n" .. text)
 	ok(line("missing", "missing:", "Gold Rider"), "words that are not there:\n" .. text)
 	ok(line("under", "missing:", "New rider"), "words under another page:\n" .. text)
@@ -429,10 +429,10 @@ test("gallery: each mistake in a screen is caught, and the good one passes", fun
 	ok(line("tailmakes", "never makes a frame"), "a frame made as the last thing it does:\n" .. text)
 	ok(line("tail", "Show: a declaration never places"), "the same as the last thing it does:\n" .. text)
 	ok(text:find("cases.narrow/unfolded[^\n]*parent: the window is"), "a screen that does not open wide:\n" .. text)
-	ok(line("window", "Wuber's whole window"), "the window named as the screen:\n" .. text)
+	ok(line("window", "Wappi's whole window"), "the window named as the screen:\n" .. text)
 	ok(line("half", "missing:", "New ride"), "half a word is not the word:\n" .. text)
 	ok(line("tabword", "only outside the screen's own frame"), "a tab's name is no word of the screen:\n" .. text)
-	ok(text:find("Lua error[^\n]*cases%.breaks/folded[^\n]*planted: the screen broke"), "an error Wuber caught itself:\n" .. text)
+	ok(text:find("Lua error[^\n]*cases%.breaks/folded[^\n]*planted: the screen broke"), "an error Wappi caught itself:\n" .. text)
 	ok(line("later", "Show: a declaration never places"), "a frame shown a moment later:\n" .. text)
 	ok(line("moves", "SetPoint: a declaration never places"), "a frame the declaration moved:\n" .. text)
 	eq(result, "error", "a run with broken states")

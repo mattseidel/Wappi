@@ -40,12 +40,12 @@ test("v3 item words: a row breaks its second line at the dots, keeps the words i
 	local line = table.concat(parts, DOT)
 	row:Set({ title = "Mia", sub = line })
 	row:Fit(240)
-	local said = row.sub.wuberText
+	local said = row.sub.wappiText
 	ok(said:find("\n", 1, true), "more than one line: " .. said)
 	eq(said:gsub("\n", DOT), line, "the same parts, in the same order")
 	for one in (said .. "\n"):gmatch("([^\n]*)\n") do ok(Th.FitWidth(row.sub, one) <= row.sub:GetWidth() + 1, "a line is whole: " .. one) end
 	row:Fit(2000)
-	eq(row.sub.wuberText, line, "with room again it is one line")
+	eq(row.sub.wappiText, line, "with room again it is one line")
 	-- one sentence: no line is much shorter than the others
 	row:Set({ title = "Mia", sub = "They asked for a summon to Ratchet and wait at the bank there" })
 	row:Fit(300)

@@ -31,7 +31,7 @@ local function shut(w, name) w.channels[name:lower()] = { name = name, members =
 -- the first count names of the walk (and the bridge's) cannot be used
 local function shutFirst(w, c, count)
 	for i = 1, count do shut(w, chan(c).Name(i)) end
-	shut(w, "WuberNet")
+	shut(w, "WappiNet")
 end
 local function open(w, c)
 	w.channels = {}
@@ -62,7 +62,7 @@ end
 -- the player's own channels: { [name] = number }
 local function own(c)
 	local out = {}
-	for _, e in ipairs(c.player.channels) do if not e.name:lower():find("^wuber") then out[#out + 1] = e.index .. " " .. e.name end end
+	for _, e in ipairs(c.player.channels) do if not e.name:lower():find("^wappi") then out[#out + 1] = e.index .. " " .. e.name end end
 	table.sort(out)
 	return table.concat(out, ", ")
 end
@@ -84,7 +84,7 @@ test("297 spread: the names: hundreds a day, other ones each day, none that an o
 		end
 	end
 	eq(sp.Name(1, day + sp.K.DAYS), sp.Name(1, day), "the numbers come round again after " .. sp.K.DAYS .. " days")
-	for _, n in ipairs({ "WuberStop", "WuberStopH", "WuberStopX1", "WuberStopH0", "WuberStopH40001", "WuberStopH1a", "MyWuberStopH1", chan(c).Name(1), "WuberNet", "Trade" }) do
+	for _, n in ipairs({ "WappiStop", "WappiStopH", "WappiStopX1", "WappiStopH0", "WappiStopH40001", "WappiStopH1a", "MyWappiStopH1", chan(c).Name(1), "WappiNet", "Trade" }) do
 		eq(sp.isName(n), false, n .. " is none")
 	end
 	T.clean(w)
@@ -326,7 +326,7 @@ end)
 
 test("297 spread: every channel is dead: a bounded number of joins, and whispers alone fill the list", function()
 	local w = world(5)
-	w.wuberNamesDead = true
+	w.wappiNamesDead = true
 	local ds = drivers(w, 6)
 	-- (the drivers know each other from before, as after any earlier evening)
 	for _, a in ipairs(ds) do for _, b in ipairs(ds) do if a ~= b then a.W.Mod("Net.Discovery").rememberPeer(b.player.name, a.W.Key(b.player.name)) end end end
@@ -442,7 +442,7 @@ end)
 
 test("297 spread: updated and only /reload typed (the new file is not loaded yet): no Lua error, the driver is found, and the game names the missing part", function()
 	local w = world(41)
-	local function old(addon, file, text) if addon == "Wuber" and file:gsub("\\", "/") == "Net/ChannelSpread.lua" then return "" end return text end -- (as the game does it: the old file list)
+	local function old(addon, file, text) if addon == "Wappi" and file:gsub("\\", "/") == "Net/ChannelSpread.lua" then return "" end return text end -- (as the game does it: the old file list)
 	local d = w:addClient("Dria Ashvale", { spot = "Ratchet", class = "WARLOCK", rewrite = old })
 	local r = w:addClient(RIDER, { spot = "Orgrimmar", class = "MAGE", money = 100000, rewrite = old })
 	d.W.Char().frontDoor, r.W.Char().frontDoor = true, true

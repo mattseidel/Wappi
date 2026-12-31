@@ -17,12 +17,12 @@ test("r50 I: a line that asks to buy is a buyer even with whisper me or ready", 
 	end
 end)
 
--- guard: sellers and [Wuber] lines were never buyers on the base
-test("r50 I: a seller advert stays a seller, and a [Wuber] line is never a buyer", function()
+-- guard: sellers and [Wappi] lines were never buyers on the base
+test("r50 I: a seller advert stays a seller, and a [Wappi] line is never a buyer", function()
 	local DR = reader()
 	for _, l in ipairs({ "WTS summons to org, whisper me", "Selling summons to org ready, whisper me",
 		"summons to org ready, whisper me", "LFM summon to org, whisper me",
-		"[Wuber] wtb summon to org, whisper me", "[Wuber] LF summon to org ready" }) do
+		"[Wappi] wtb summon to org, whisper me", "[Wappi] LF summon to org ready" }) do
 		eq(DR.PublicWant(l), nil, l)
 	end
 end)
@@ -34,14 +34,14 @@ test("r50 I: guard, pst me and w me buyer lines still match", function()
 	eq(DR.PublicWant("wtb summon to org w me"), "match", "w me")
 end)
 
-test("r50 I: Careful keeps a buyer in Trade who says whisper me, not a seller or [Wuber] line", function()
+test("r50 I: Careful keeps a buyer in Trade who says whisper me, not a seller or [Wappi] line", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)
 	local DR = a.W.Drive
 	eq(DR.Careful("wtb summon to orgrimmar, whisper me", "public"), "lead", "buyer is a lead, not ignored")
 	for _, l in ipairs({ "WTS summon to orgrimmar, whisper me", "selling summons orgrimmar ready, whisper me",
-		"[Wuber] wtb summon to orgrimmar, whisper me" }) do
+		"[Wappi] wtb summon to orgrimmar, whisper me" }) do
 		eq(DR.Careful(l, "public"), "ignore", l)
 	end
 end)

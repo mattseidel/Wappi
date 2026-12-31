@@ -275,7 +275,7 @@ end)
 
 test("v3 customers screen: the facts of a record break only between two of them, and no line ends in a dot", function()
 	local p = open({ list = { { name = DAN, rides = 14, copper = 6500, note = "Tips well", gift = true } }, wide = true })
-	local whole, said = p.Mod.side.wuberShown.facts, p.Mod.side.facts:GetText()
+	local whole, said = p.Mod.side.wappiShown.facts, p.Mod.side.facts:GetText()
 	ok(said:find("\n", 1, true), "control: they take more than one line: " .. said)
 	eq((said:gsub("\n", " · ")), whole, "the same words")
 	for line in said:gmatch("[^\n]+") do ok(p.W.Theme.FitWidth(p.Mod.side.facts, line) <= p.Mod.side.facts:GetWidth() + 0.5, "it fits: " .. line) end

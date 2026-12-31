@@ -31,7 +31,7 @@ local function scene(skin)
 		W.db.reduceMotion = false
 		W.Theme.Skins.Apply(skin, true)
 	end
-	r:slash("/wuber settings")
+	r:slash("/wappi settings")
 	w:advance(1)
 	if W.UI.OpenSettings then W.UI.OpenSettings("window") end
 	w:advance(5)

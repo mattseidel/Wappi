@@ -178,7 +178,7 @@ test("part-time clock: the raid card's 15 minutes switch Last ride on with rider
 		ok(DR.IsOpen(), "open until the rider is out of the group")
 		D.RefreshNow()
 		DR.Button.Refresh()
-		a:clickOn(a.env.WuberDriveButton)
+		a:clickOn(a.env.WappiDriveButton)
 		w:advance(1)
 		eq(w:player(T.TESTCHAR).group, nil, "one click took them out")
 	end
@@ -243,13 +243,13 @@ test("part-time clock: slash command open sets no end, and DR.SetOpen(false) cle
 
 	-- Reopen later via slash command: no end; nor after the slash close
 	at(a, 2000)
-	a:slash("/wuber drive on")
+	a:slash("/wappi drive on")
 	w:advance(1)
 	ok(DR.IsOpen(), "driver reopened via slash command")
 	eq(W.Char().shiftEndsAt, 0, "slash open sets no end")
 	ok(not hasText(a, "more minute"), "nothing counts down")
 
-	a:slash("/wuber drive off")
+	a:slash("/wappi drive off")
 	w:advance(1)
 	ok(not DR.IsOpen(), "driver closed via slash command")
 	eq(W.Char().shiftEndsAt, 0, "none after the slash close")

@@ -1,4 +1,4 @@
--- The game's area numbers (AreaTable) and their English names, for the fake C_Map.GetAreaInfo: the areas Wuber/Core/Places.lua
+-- The game's area numbers (AreaTable) and their English names, for the fake C_Map.GetAreaInfo: the areas Wappi/Core/Places.lua
 -- (AREAS) asks for. Facts from Questie's zone table and OpenMap's explored areas for this game. tests/lib/locales.lua gives the
 -- name in the client's language.
 return {

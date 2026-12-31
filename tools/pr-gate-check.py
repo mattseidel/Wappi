@@ -45,7 +45,7 @@ def small(status, path, folders=(), not_auto=()):
     path = path.replace("\\", "/")
     if s not in ("A", "M"):
         return False, "deletes or renames " + path
-    if path.startswith(("Wuber/", ".github/", "scrub")):
+    if path.startswith(("Wappi/", ".github/", "scrub")):
         return False, "gate or addon file: " + path
     if path in RULES:
         return False, "a rule file (it can change what the gates do): " + path
@@ -128,17 +128,17 @@ def check(body, labels, actor, files, changes=None, folders=(), not_auto=(), hea
         good, _ = small_scope(changes if changes is not None else [("M", f) for f in files], folders, not_auto)
         if good:
             return True, "ok: small change (scrub only); every changed file is small"
-        touches_addon = any(f.replace("\\", "/").startswith("Wuber/") for f in files)
-        return True, "ok: fast gate" + (", Wuber/ changed" if touches_addon else "")
+        touches_addon = any(f.replace("\\", "/").startswith("Wappi/") for f in files)
+        return True, "ok: fast gate" + (", Wappi/ changed" if touches_addon else "")
     if gates == {"small"}:
         good, why = small_scope(changes if changes is not None else [("M", f) for f in files], folders, not_auto)
         if not good:
             return False, ('the description says "small change" but this pull request is not small (%s). '
                            "Run bash tools/pr-checks.sh <worktree> and paste the gate line it prints." % why)
         return True, "ok: small change (scrub only); every changed file is small"
-    touches_addon = any(f.replace("\\", "/").startswith("Wuber/") for f in files)
-    # the fast gate line is enough for a change under Wuber/ too (the maintainer, 4 Dec 2026): the full gate runs once per release
-    return True, "ok: " + " + ".join(sorted(gates - {"small"})) + " gate" + (", Wuber/ changed" if touches_addon else "")
+    touches_addon = any(f.replace("\\", "/").startswith("Wappi/") for f in files)
+    # the fast gate line is enough for a change under Wappi/ too (the maintainer, 4 Dec 2026): the full gate runs once per release
+    return True, "ok: " + " + ".join(sorted(gates - {"small"})) + " gate" + (", Wappi/ changed" if touches_addon else "")
 
 
 def main(argv):

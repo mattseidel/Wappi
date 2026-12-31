@@ -86,7 +86,7 @@ function X.install(L, W)
 			if type(w.BusyZones) == "table" then
 				shotStub(w.BusyZones, "Summary", function() return { riders = 4, asking = 4, checking = 0, zones = {} } end)
 			end
-			shotStub(d, "AdvertPlan", function() return { text = "[Wuber] Summoning!" } end)
+			shotStub(d, "AdvertPlan", function() return { text = "[Wappi] Summoning!" } end)
 			if type(d.RefreshNow) == "function" then d.RefreshNow() elseif type(d.Refresh) == "function" then d.Refresh(true) end
 			return true
 		end,
@@ -112,7 +112,7 @@ function X.install(L, W)
 			if type(w.BusyZones) == "table" then
 				shotStub(w.BusyZones, "Summary", function() return { riders = 1, asking = 1, checking = 0, zones = {} } end)
 			end
-			shotStub(d, "AdvertPlan", function() return { text = "[Wuber] Summoning!" } end)
+			shotStub(d, "AdvertPlan", function() return { text = "[Wappi] Summoning!" } end)
 			if type(d.RefreshNow) == "function" then d.RefreshNow() elseif type(d.Refresh) == "function" then d.Refresh(true) end
 			return true
 		end,

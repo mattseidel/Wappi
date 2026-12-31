@@ -1,19 +1,19 @@
--- Lab, the language run (LangRound.lua, job 4579): on a client whose language Wuber shows, /lab round (no word) walks only
--- L.LangRunScreens(), adds LNG-0 (Wuber loaded in this language without errors), then the English switch and back over two
+-- Lab, the language run (LangRound.lua, job 4579): on a client whose language Wappi shows, /lab round (no word) walks only
+-- L.LangRunScreens(), adds LNG-0 (Wappi loaded in this language without errors), then the English switch and back over two
 -- reloads (LNG-10, LNG-11), and says "Language run finished ... N min SS s". /lab round full is the whole round.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/LangRound.lua") then
 	test("lab language run: LangRound.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local function client(w, locale)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, locale = locale, languageOn = locale ~= nil,
 		prepare = locale and function(env) env.GetLocale = function() return locale end end or nil })
 	settle(w)
@@ -27,7 +27,7 @@ local function reloadKeep(w, c, locale)
 	c:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(c.allAddons or c.addons) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local sv = addon == "Wappi" and "WappiDB" or (addon .. "DB")
 		local v = rawget(c.env, sv)
 		if v == nil then v = c.saved[addon] end
 		saved[addon] = v
@@ -44,7 +44,7 @@ end
 -- the language run (job 4579): walk L.LangRunScreens() to the end; returns the saved run and the fake-game seconds it took
 -- (stopWhen: a test may end the walk early once what it checks is already shown; it is then stopped as a capped walk is)
 local function walk(c, w, opts, limit, stopWhen)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	c.W.UI.Toggle(true)
 	w:advance(2)
 	L.RoundStart(opts or {})
@@ -73,7 +73,7 @@ for _, loc in ipairs({ "deDE", "zhCN", "koKR" }) do
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 		local c = client(w, loc)
 		eq(c.W.Locale.Code(), loc, "the fake client shows " .. loc)
-		local L = c.ns.WuberLab
+		local L = c.ns.WappiLab
 		local want = L.LangRunScreens()
 		ok(#want > 0, "the language run has screens")
 		local last, secs, ended = walk(c, w, {})
@@ -81,8 +81,8 @@ for _, loc in ipairs({ "deDE", "zhCN", "koKR" }) do
 		print(("  [lab language run] %s: language run walk %d fake s, %d screen rows"):format(loc, secs, #(last.screens or {})))
 		eq(last.lang, true, "lastAuto.lang")
 		eq(last.mode, "lang", "lastAuto.mode")
-		eq(L.db.autoCheck.lang, true, "WuberLabDB.autoCheck.lang")
-		eq(L.db.autoCheck.mode, "lang", "WuberLabDB.autoCheck.mode")
+		eq(L.db.autoCheck.lang, true, "WappiLabDB.autoCheck.lang")
+		eq(L.db.autoCheck.mode, "lang", "WappiLabDB.autoCheck.mode")
 		local allowed, walked, extra, distinct = {}, {}, {}, 0
 		for _, id in ipairs(want) do allowed[id] = true end
 		for _, s in ipairs(last.screens or {}) do
@@ -106,11 +106,11 @@ for _, loc in ipairs({ "deDE", "zhCN", "koKR" }) do
 		eq(L.db.langRound and L.db.langRound.phase, "english", "the English switch is under way")
 		c = reloadKeep(w, c, loc)
 		w:advance(12)
-		L = c.ns.WuberLab
+		L = c.ns.WappiLab
 		eq(L.db.langRound.steps["LNG-10"], "pass", "LNG-10: " .. tostring(L.db.langRound.details and L.db.langRound.details["LNG-10"]))
 		c = reloadKeep(w, c, loc)
 		w:advance(12)
-		L = c.ns.WuberLab
+		L = c.ns.WappiLab
 		eq(L.db.langRound.steps["LNG-11"], "pass", "LNG-11: " .. tostring(L.db.langRound.details and L.db.langRound.details["LNG-11"]))
 		eq(L.db.langRound.phase, "done", "the switch is done")
 		w:advance(6)
@@ -128,7 +128,7 @@ test("lab language run: /lab round full on a German client walks the whole round
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w, "deDE")
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	local nLang = #L.LangRunScreens()
 	local t0 = os.clock()
 	-- the whole walk is about 660 fake s (~100 s real here): capped at 400 fake s to keep the test near a minute; a capped walk is
@@ -171,7 +171,7 @@ test("lab language run: an English client's default is the full round", function
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w, nil)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	local got
 	local real = L.RoundStart
 	-- the mode the default picks: capture AutoStart's opts, then let the real one run a short walk
@@ -195,7 +195,7 @@ test("lab language run: /lab round full and /lab round lang pass the mode", func
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w, "deDE")
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	local real, got = L.RoundStart, {}
 	L.RoundStart = function(o) got[#got + 1] = o return true end
 	L.Slash("round full")
@@ -213,13 +213,13 @@ test("lab language run: /lab round full and /lab round lang pass the mode", func
 	eq(got[5].words and got[5].words[1], "home_search", "round <id>: the id")
 end)
 
-test("lab language run: LNG-0 needs a look after a Lua error in Wuber's folder", function()
+test("lab language run: LNG-0 needs a look after a Lua error in Wappi's folder", function()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w, "deDE")
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	eq(L.LangLoadCheck(c.W), "pass", "no error yet")
-	L.LuaError("Interface/AddOns/Wuber/UI/X.lua:1: boom", "handler")
+	L.LuaError("Interface/AddOns/Wappi/UI/X.lua:1: boom", "handler")
 	local st, det = L.LangLoadCheck(c.W)
 	eq(st, "look", "after the error")
 	ok(tostring(det):find("boom", 1, true), "the detail names it: " .. tostring(det))

@@ -17,7 +17,7 @@ end)
 
 -- guard: infra (on the old shared folder this can only fail when the processes overlap in time, so it is a probe, not a proof)
 T.test("zip smoke race: three processes running the zip smoke tests at once all pass and leave no folder", function()
-	local lua = os.getenv("WUBER_LUA")
+	local lua = os.getenv("WAPPI_LUA")
 	if not lua or lua == "" then lua = (arg and arg[-1]) or "lua5.1" end
 	local before = io.open(T.dir .. "/out/zip-smoke-selftest/f1", "rb")
 	ok(not before, "no old shared fixture folder is used")

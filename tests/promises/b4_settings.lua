@@ -34,12 +34,12 @@ return function(Hunt)
 	local function openSettings(ctx, section)
 		closeBug(ctx)
 		if not settingsUp(ctx) then
-			ctx.me:slash("/wuber help")
-			ctx:note("/wuber help")
+			ctx.me:slash("/wappi help")
+			ctx:note("/wappi help")
 			ctx:advance(2.4)
 		end
 		local st = settingsUp(ctx)
-		if not st then ctx:cannot("/wuber help did not open Settings") end
+		if not st then ctx:cannot("/wappi help did not open Settings") end
 		if section and type(ctx.W.UI.OpenSettings) == "function" then
 			ctx.W.UI.OpenSettings(section)
 			ctx:advance(1)
@@ -103,7 +103,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4settings.search_clear_x", area = "Settings",
 		text = "Clicking the X button inside the Settings search box clears your search text and brings back the Settings list.",
-		source = "Wuber/UI/Settings/Find.lua:351 (tooltip: \"Esc or the x clears it.\")",
+		source = "Wappi/UI/Settings/Find.lua:351 (tooltip: \"Esc or the x clears it.\")",
 		kind = "scenario",
 		check = function(ctx)
 			local st = openSettingsHome(ctx)
@@ -130,7 +130,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4settings.search_why_matches", area = "Settings",
 		text = "When a search match only matched by its description or keywords rather than its title, the result card shows a \"matches:\" line naming the matched word.",
-		source = "inferred (Wuber/UI/Settings/Find.lua:545-561)",
+		source = "inferred (Wappi/UI/Settings/Find.lua:545-561)",
 		kind = "scenario",
 		check = function(ctx)
 			local st = openSettingsHome(ctx)
@@ -155,7 +155,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4settings.search_match_opens_section", area = "Settings",
 		text = "Clicking a search match opens that setting's section with its control visible.",
-		source = "inferred (Wuber/UI/Settings/Panel.lua:1333)",
+		source = "inferred (Wappi/UI/Settings/Panel.lua:1333)",
 		kind = "scenario",
 		check = function(ctx)
 			local st = openSettingsHome(ctx)
@@ -213,7 +213,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4settings.back_arrow_navigation", area = "Settings",
 		text = "In a folded Settings section, clicking the back arrow returns to the Settings home, and clicking it again closes Settings.",
-		source = "Wuber/UI/Settings/Panel.lua:124-127 (Back tooltip)",
+		source = "Wappi/UI/Settings/Panel.lua:124-127 (Back tooltip)",
 		kind = "scenario",
 		check = function(ctx)
 			local st = openSettings(ctx, "map")
@@ -236,8 +236,8 @@ return function(Hunt)
 
 	Hunt.promise{
 		id = "b4settings.unfolded_nav_switches_section", area = "Settings",
-		text = "When Wuber is unfolded, clicking a section in the left-hand Settings list switches the right-hand pane to that section.",
-		source = "inferred (Wuber/UI/Settings/Panel.lua:1402-1416)",
+		text = "When Wappi is unfolded, clicking a section in the left-hand Settings list switches the right-hand pane to that section.",
+		source = "inferred (Wappi/UI/Settings/Panel.lua:1402-1416)",
 		kind = "scenario",
 		check = function(ctx)
 			local st = openSettingsHome(ctx)
@@ -260,7 +260,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4settings.window_size_slider_and_reset", area = "Settings",
 		text = "Picking a Size in Settings > Look and size scales the window, and clicking Reset puts it back to its usual size with an Undo option.",
-		source = "Wuber/UI/Settings/ThemePicker.lua (the rows Size and Reset); docs/PLAYER-GUIDE.md (Undo button)",
+		source = "Wappi/UI/Settings/ThemePicker.lua (the rows Size and Reset); docs/PLAYER-GUIDE.md (Undo button)",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
@@ -292,7 +292,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4settings.wide_pages_narrow_and_reset", area = "Settings",
 		text = "Setting Wide pages to Always narrow keeps Settings phone-sized, and clicking Reset beside it puts Wide pages back to Auto.",
-		source = "Wuber/UI/Settings/Rows.lua:1110-1150 (Wide pages and Reset tooltips)",
+		source = "Wappi/UI/Settings/Rows.lua:1110-1150 (Wide pages and Reset tooltips)",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
@@ -332,36 +332,36 @@ return function(Hunt)
 
 	Hunt.promise{
 		id = "b4settings.help_url_readonly", area = "Settings",
-		text = "The \"Where to get Wuber\" address box on the Help page keeps the CurseForge address even if you type into it.",
-		source = "Wuber/UI/Settings/Panel.lua:940-962 (Where to get Wuber tooltip)",
+		text = "The \"Where to get Wappi\" address box on the Help page keeps the GitHub address even if you type into it.",
+		source = "Wappi/UI/Settings/Panel.lua:940-962 (Where to get Wappi tooltip)",
 		kind = "scenario",
 		check = function(ctx)
 			local st = openSettings(ctx)
 			if not (ctx.W.UI.OpenHelp and ctx.W.UI.OpenHelp("settings")) then ctx:cannot("Help did not open") end
 			ctx:advance(0.8)
 			local box = st.help and st.help.urlBox
-			if not (box and box.edit) then ctx:cannot("no Where to get Wuber box on Help") end
+			if not (box and box.edit) then ctx:cannot("no Where to get Wappi box on Help") end
 			local want = tostring(ctx.W.UPDATE_URL or "")
 			if want == "" then ctx:cannot("no UPDATE_URL configured") end
 			ctx.me:type(box.edit, "not-the-url", false)
 			ctx:advance(0.4)
-			ctx:note("type into the Where to get Wuber box")
+			ctx:note("type into the Where to get Wappi box")
 			local got = box.edit:GetText() or ""
 			if got ~= want then
-				ctx:fail(("You type into \"Where to get Wuber\" on the Help page and the address changes to \"%s\" instead of staying \"%s\"."):format(got, want))
+				ctx:fail(("You type into \"Where to get Wappi\" on the Help page and the address changes to \"%s\" instead of staying \"%s\"."):format(got, want))
 			end
 		end,
 	}
 
 	Hunt.promise{
 		id = "b4settings.options_page_opens_settings", area = "Settings",
-		text = "Clicking \"Open Wuber settings\" on the game's Options > AddOns > Wuber page opens Wuber's Settings window (or says it is in combat during a fight).",
-		source = "docs/PLAYER-GUIDE.md (\"Open Wuber settings\"); Wuber/UI/Settings/Pages.lua:166-180",
+		text = "Clicking \"Open Wappi settings\" on the game's Options > AddOns > Wappi page opens Wappi's Settings window (or says it is in combat during a fight).",
+		source = "docs/PLAYER-GUIDE.md (\"Open Wappi settings\"); Wappi/UI/Settings/Pages.lua:166-180",
 		kind = "scenario",
 		check = function(ctx)
 			local pages = ctx:mod("UI.Settings.Pages")
 			local f = pages and type(pages.optionsFrame) == "function" and pages.optionsFrame()
-			if not f then ctx:na("this client has no Options > AddOns Wuber page") end
+			if not f then ctx:na("this client has no Options > AddOns Wappi page") end
 			if ui(ctx).win and ctx:visible(ui(ctx).win) then
 				ctx.W.UI.Toggle(false)
 				ctx:advance(0.5)
@@ -372,16 +372,16 @@ return function(Hunt)
 			f:Show()
 			press(ctx, f.openBtn)
 			ctx:advance(1.2)
-			ctx:note("click Open Wuber settings in game Options")
+			ctx:note("click Open Wappi settings in game Options")
 			local msg = f.status and f.status:GetText() or ""
 			f:Hide()
 			if ctx.me.player.combat then
 				if not msg:find("combat", 1, true) then
-					ctx:fail(("You click Open Wuber settings during a fight and it says \"%s\" instead of explaining you are in combat."):format(msg))
+					ctx:fail(("You click Open Wappi settings during a fight and it says \"%s\" instead of explaining you are in combat."):format(msg))
 				end
 			else
 				if not ctx.W.UI.SettingsShown() then
-					ctx:fail("You click Open Wuber settings in the game's AddOns options and Wuber's Settings window does not open.")
+					ctx:fail("You click Open Wappi settings in the game's AddOns options and Wappi's Settings window does not open.")
 				end
 			end
 		end,
@@ -390,7 +390,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4settings.hidden_drivers_show_all", area = "Settings",
 		text = "When you have hidden a driver, Settings > Riding shows \"Blocked drivers\" with a \"Unblock all\" button that unhides them.",
-		source = "Wuber/UI/Settings/Panel.lua:197-208 (Blocked drivers tooltip)",
+		source = "Wappi/UI/Settings/Panel.lua:197-208 (Blocked drivers tooltip)",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)

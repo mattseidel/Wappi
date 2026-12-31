@@ -5,7 +5,7 @@ local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
 local WINDOWS = package.config:sub(1, 1) == "\\"
 local function exists(p) local h = io.open(p, "rb") if h then h:close() end return h ~= nil end
-local BASH = os.getenv("WUBER_BASH")
+local BASH = os.getenv("WAPPI_BASH")
 if not BASH or BASH == "" then
 	BASH = "bash"
 	for _, v in ipairs(WINDOWS and { "ProgramFiles", "ProgramW6432", "ProgramFiles(x86)" } or {}) do
@@ -33,19 +33,19 @@ local parts = { "safe/ride_test", "t/one_test", "t/two_test", "t/new_test" }
 local only, k, n
 for i, a in ipairs(arg) do
 	only = a:match("^%-%-files=(.*)$") or only
-	if a:find("^%-%-times=") and k == nil and os.getenv("WUBER_LIST_PARTS") ~= "1" then print("told " .. arg[1] .. " " .. a) end
+	if a:find("^%-%-times=") and k == nil and os.getenv("WAPPI_LIST_PARTS") ~= "1" then print("told " .. arg[1] .. " " .. a) end
 	if a == "--shard" then k, n = arg[i + 1]:match("(%d+)/(%d+)") end
 end
 local i = 0
 -- about 17 test files start the Lua that arg[-1] names: it must be the interpreter, whatever the shard was told
-if arg[-1] ~= (os.getenv("WUBER_LUA") or "lua5.1") then print("PASS  test of ... arg[-1] is no Lua: " .. tostring(arg[-1])) end
-if os.getenv("WUBER_PLAN_TIMES") then print("PASS  test of ... a test sees the plan's times") end
+if arg[-1] ~= (os.getenv("WAPPI_LUA") or "lua5.1") then print("PASS  test of ... arg[-1] is no Lua: " .. tostring(arg[-1])) end
+if os.getenv("WAPPI_PLAN_TIMES") then print("PASS  test of ... a test sees the plan's times") end
 for _, p in ipairs(parts) do
 	local f = io.open("tests/" .. p .. ".lua")
 	if f and (not only or ("," .. only .. ","):find("," .. p .. ",", 1, true)) then
 		f:close()
 		i = i + 1
-		if os.getenv("WUBER_LIST_PARTS") == "1" then print("PART\t" .. p .. "\ttest of " .. p)
+		if os.getenv("WAPPI_LIST_PARTS") == "1" then print("PART\t" .. p .. "\ttest of " .. p)
 		elseif (i - 1) % n + 1 == tonumber(k) then print("PASS  test of " .. p) end
 	end
 end
@@ -54,25 +54,25 @@ if k then print("\nshard " .. k .. "/" .. n .. ": 1 passed, 0 failed (results x)
 local SETUP = [==[
 set -u
 here="$PWD"; [ -f tools/ci-shard.sh ] || { echo "no checkout"; exit 1; }
-lua="${WUBER_LUA:-lua5.1}"; export WUBER_LUA="$lua" WUBER_PICK_WAIT=0
+lua="${WAPPI_LUA:-lua5.1}"; export WAPPI_LUA="$lua" WAPPI_PICK_WAIT=0
 unset GITHUB_BASE_REF GITHUB_EVENT_PATH HEAVY HEAD_REF GITHUB_ACTIONS
 box="$here/tests/out/@ID@"; mkdir -p "$box/repo"; cd "$box/repo" || exit 1
 g() { git -c user.name=x -c user.email=none -c core.autocrlf=false -c commit.gpgsign=false "$@"; }
 g init -q . && g checkout -q -b claude/300-base
-mkdir -p tools/affected tools/ci-overflow tests/t tests/safe tests/fixtures tests/out Wuber .github/workflows .github/actions/merge-check
+mkdir -p tools/affected tools/ci-overflow tests/t tests/safe tests/fixtures tests/out Wappi .github/workflows .github/actions/merge-check
 cp "$here"/tools/affected/*.* tools/affected/; cp "$here"/tools/{ci-shard,branch-base}.sh "$here"/tools/long-branches.txt tools/
 cp "$here"/tools/ci-overflow/{common.py,split.yml} tools/ci-overflow/
 printf 'tests/out/\n__pycache__/\n' > .gitignore
 cp "$here/tests/out/@ID@.lua" tests/run.lua
 echo 'return 1' > tests/harness.lua; : > tests/fixtures/test-times.txt; echo 'safe/* 1' > tests/safety-tests.txt
-printf 'local _, W = ...\nfunction W.One() return 1 end\nfunction W.Two() return 2 end\n' > Wuber/A.lua
+printf 'local _, W = ...\nfunction W.One() return 1 end\nfunction W.Two() return 2 end\n' > Wappi/A.lua
 for t in t/one t/two safe/ride; do echo "-- $t" > tests/${t}_test.lua; done
-hashes=$("$lua" -e 'local C = dofile("tools/affected/chunks.lua") for _, f in ipairs(C.functions(io.open("Wuber/A.lua"):read("*a"))) do io.write(f.hash, " ") end')
+hashes=$("$lua" -e 'local C = dofile("tools/affected/chunks.lua") for _, f in ipairs(C.functions(io.open("Wappi/A.lua"):read("*a"))) do io.write(f.hash, " ") end')
 read -r hmain hone htwo <<< "$hashes"
 mkdir -p tests/out/affected
 { echo "record 1"; printf 'machinery\ttests/harness.lua\n'
-  printf 'part\tsafe/ride_test\t1\t\n'; printf 'part\tt/one_test\t1\t\nran\tWuber/A.lua\t%s %s\n' "$hmain" "$hone"
-  printf 'part\tt/two_test\t1\t\nran\tWuber/A.lua\t%s %s\n' "$hmain" "$htwo"; echo end; } > tests/out/affected/record-1-of-1.txt
+  printf 'part\tsafe/ride_test\t1\t\n'; printf 'part\tt/one_test\t1\t\nran\tWappi/A.lua\t%s %s\n' "$hmain" "$hone"
+  printf 'part\tt/two_test\t1\t\nran\tWappi/A.lua\t%s %s\n' "$hmain" "$htwo"; echo end; } > tests/out/affected/record-1-of-1.txt
 "$lua" tools/affected/select.lua --join 1 tests/out/affected > /dev/null || exit 1
 cp tests/fixtures/affected-map.txt "$box/map.txt"
 g add -A && g commit -q -m base
@@ -89,7 +89,7 @@ shards() { # both shards at once, as a runner does; prints what ran, how the sha
   echo "ran: $(cat "$box"/[12].txt | sed -n 's/^PASS  test of //p' | sort | paste -sd' ' -)| exit $ca $cb"
   bash tools/affected/agree.sh tests/out > "$box/agree.txt" 2>&1; echo "agree: $? $(cut -c1-60 "$box/agree.txt")"
 }
-one='sed -i "s/return 1/return 11/" Wuber/A.lua'
+one='sed -i "s/return 1/return 11/" Wappi/A.lua'
 ]==]
 local function run(body)
 	local f = assert(io.open(T.dir .. "/out/" .. ID .. ".lua", "wb"))
@@ -192,10 +192,10 @@ rm tools/long-branches.txt; say "no list"]==])
 end)
 
 test("affected runs: with --files= every test of a file runs, also behind a test that loads another test file to look at it", function()
-	local lua = os.getenv("WUBER_LUA") or "lua5.1"
+	local lua = os.getenv("WAPPI_LUA") or "lua5.1"
 	local cmd = ('"%s" "%s/run.lua" --files=attacks/list_test,attacks/rings_silent_test'):format(lua, T.dir)
 	local function count(list, mark)
-		local p = assert(io.popen(list and (WINDOWS and ('"set WUBER_LIST_PARTS=1&&' .. cmd .. ' 2>&1"') or ("WUBER_LIST_PARTS=1 " .. cmd .. " 2>&1"))
+		local p = assert(io.popen(list and (WINDOWS and ('"set WAPPI_LIST_PARTS=1&&' .. cmd .. ' 2>&1"') or ("WAPPI_LIST_PARTS=1 " .. cmd .. " 2>&1"))
 			or (WINDOWS and ('"' .. cmd .. ' 2>&1"') or (cmd .. " 2>&1"))))
 		local n, text = 0, p:read("*a")
 		p:close()

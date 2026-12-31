@@ -1,4 +1,4 @@
--- tools/perf-audit.lua: what Wuber costs a player in the fake game (job 2879, 26 Nov 2026).
+-- tools/perf-audit.lua: what Wappi costs a player in the fake game (job 2879, 26 Nov 2026).
 --   lua5.1 tools/perf-audit.lua [--role driver|rider|control|actions] [--minutes N] [--profile|--funcs|--own] [--where name,name]
 --     [--addon dir] [--out path]     (--role actions and --where: see below, and tools/README.md)
 -- Plays N simulated minutes (default 60) of a busy session and writes a key=value report to --out (default tests/out/perf-<role>.txt):
@@ -6,17 +6,17 @@
 --   rider:  a rider with the window open on Home, a driver online, a booking, the map open, chat as above.
 -- Numbers: Lua KB after a full collect (login, then every 5 min), garbage KB a minute (GC stopped for one simulated
 -- minute), per-module load KB (each file's main chunk), the timers and OnUpdate scripts that run (how often, ms a call),
--- and with --profile a sampled CPU and allocation share per Wuber file (debug.sethook every 1000 instructions).
--- With --own it also counts, exactly, the garbage made while Wuber's code is running (not while a fake game function
+-- and with --profile a sampled CPU and allocation share per Wappi file (debug.sethook every 1000 instructions).
+-- With --own it also counts, exactly, the garbage made while Wappi's code is running (not while a fake game function
 -- is): every function the fake game hands to the addon, and every call from the fake game back into the addon, is wrapped,
 -- and the memory counter is read at each crossing with the collector stopped. Prints own_garbage_kb_per_minute_avg,
 -- fake_garbage_kb_per_minute_avg (the two add up to garbage_kb_per_minute_avg), own_garbage_kb_per_minute_after_10
--- (minutes 11 on; n/a for a shorter run), calls_total and one calls_<method>=N line per game function Wuber called.
+-- (minutes 11 on; n/a for a shorter run), calls_total and one calls_<method>=N line per game function Wappi called.
 -- --where name,name (implies --own): for each named game function (as in calls_<name>, e.g. date,issecretvalue,GetTop) also
 -- the addon lines that call it, most first: where_<name>_NN=<line> < <its caller> < ... (six deep) | calls=N.
--- One thing runs addon code and still counts as the fake game: to answer a text's width the fake borrows Wuber's own
+-- One thing runs addon code and still counts as the fake game: to answer a text's width the fake borrows Wappi's own
 -- measure (T.TextWidth); in the real game that work is the client's.
--- --addon dir measures another copy of the addon (the folder must be named Wuber).
+-- --addon dir measures another copy of the addon (the folder must be named Wappi).
 -- The fake's own work is in the numbers: compare runs, do not quote them as game ms.
 local here = (arg and arg[0] or "tools/perf-audit.lua"):gsub("\\", "/"):match("^(.*)/[^/]*$") or "."
 local root = here .. "/.."
@@ -59,7 +59,7 @@ local out = {}
 local function emit(k, v) out[#out + 1] = k .. "=" .. tostring(v) end
 local function kb() return collectgarbage("count") end
 local function full() collectgarbage("collect") collectgarbage("collect") return kb() end
-if addonDir then H.ADDONS.Wuber = (addonDir:gsub("\\", "/"):gsub("/+$", "")) end
+if addonDir then H.ADDONS.Wappi = (addonDir:gsub("\\", "/"):gsub("/+$", "")) end
 
 -- --own: who made the garbage. One side is running at any time, the addon or the fake game (this tool counts as the
 -- fake game). At each crossing the change of the memory counter since the last one goes to the side that was running.
@@ -81,7 +81,7 @@ if own then
 	local intoOf = setmetatable({}, { __mode = "kv" })
 	local outOf = setmetatable({}, { __mode = "kv" })
 	local function isAddon(fn)
-		return (getinfo(fn, "S").source or ""):find("/Wuber/", 1, true) ~= nil
+		return (getinfo(fn, "S").source or ""):find("/Wappi/", 1, true) ~= nil
 	end
 	-- a call from the fake game into the addon
 	local function into(fn)
@@ -119,7 +119,7 @@ if own then
 						if not inf then break end
 						local src = inf.short_src or "?"
 						if inf.what ~= "C" and inf.what ~= "tail" and not src:find("perf-audit.lua", 1, true) and (inf.currentline or 0) > 0 then
-							chain[#chain + 1] = src:gsub("^.*/Wuber/", "") .. ":" .. inf.currentline
+							chain[#chain + 1] = src:gsub("^.*/Wappi/", "") .. ":" .. inf.currentline
 						end
 						lvl = lvl + 1
 					end
@@ -241,15 +241,15 @@ local function emitWhere()
 	end
 end
 
--- per-file load cost: each Wuber file's main chunk, KB allocated with the collector stopped
+-- per-file load cost: each Wappi file's main chunk, KB allocated with the collector stopped
 local loadKB = {}
 local function gcStop() collectgarbage("stop") end
 local function gcRestart() collectgarbage("restart") end
 local realCompiled = H.compiled
 H.compiled = function(path)
 	local chunk, err = realCompiled(path)
-	if not chunk or not path:find("/Wuber/", 1, true) then return chunk, err end
-	local short = path:match("/Wuber/(.*)$") or path
+	if not chunk or not path:find("/Wappi/", 1, true) then return chunk, err end
+	local short = path:match("/Wappi/(.*)$") or path
 	local wrapper
 	wrapper = function(...)
 		gcStop() -- (no globals here: the harness gives this wrapper the game window's environment)
@@ -284,7 +284,7 @@ local function siteOf(fn)
 		if not nxt then break end
 		cur, info = nxt, debug.getinfo(nxt, "S")
 	end
-	return info and ((info.short_src or "?"):gsub("^.*/Wuber/", "") .. ":" .. (info.linedefined or 0)) or "?"
+	return info and ((info.short_src or "?"):gsub("^.*/Wappi/", "") .. ":" .. (info.linedefined or 0)) or "?"
 end
 H.protect = function(world, client, where, fn, ...)
 	if type(fn) ~= "function" or not tostring(where):find("C_Timer", 1, true) then return realProtect(world, client, where, fn, ...) end
@@ -305,7 +305,7 @@ local Scenes = dofile(root .. "/tests/speed/scenes.lua")
 local PLACES = { "Undercity", "Ratchet", "Thunder Bluff", "Crossroads", "Booty Bay", "Gadgetzan", "Tarren Mill", "Orgrimmar" }
 local LINES = {
 	"LFM Mara need tank and healer", "WTS [Linen Cloth] x20 cheap", "anyone summon to Orgrimmar?", "lf1m ZG pst",
-	"WTB Thorium Bar pm me", "LFG Deadmines", "wuber to Ratchet 5g", "guild recruiting casual raiders", "LF enchanter pst",
+	"WTB Thorium Bar pm me", "LFG Deadmines", "wappi to Ratchet 5g", "guild recruiting casual raiders", "LF enchanter pst",
 	"selling Netherweb Lining, fair prices", "need a lock for summon at Stonetalon", "free port to Undercity",
 }
 -- the fake game's own weight: a world with one client and no addon
@@ -363,7 +363,7 @@ if role == "actions" then
 	end
 	-- the rider: 50 drivers known, one real driver window online
 	local rw, rc = Scenes.world(H, { drivers = 50, trips = 30, name = "Plain Rider" })
-	local d = rw:addClient("Drvaa Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber" } })
+	local d = rw:addClient("Drvaa Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wappi" } })
 	rw:advance(10)
 	pcall(function() d.W.Driver.SetOnline(true) end)
 	rw:advance(30)
@@ -446,7 +446,7 @@ elseif role == "driver" then
 else
 	w, c = Scenes.world(H, { drivers = 12, trips = 30, name = "Plain Rider" })
 	c.W.UI.Toggle(true)
-	local d = w:addClient("Drvaa Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber" } })
+	local d = w:addClient("Drvaa Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wappi" } })
 	w:advance(10)
 	pcall(function() d.W.Driver.SetOnline(true) end)
 	w:advance(20)
@@ -524,22 +524,22 @@ end
 local function widgetCount() local n = 0 for _ in pairs(c.widgets or {}) do n = n + 1 end return n end
 emit("widgets_login", widgetCount())
 
--- profile hook: CPU and allocation by the Wuber file on the stack
+-- profile hook: CPU and allocation by the Wappi file on the stack
 local prof = { cpu = {}, alloc = {}, own = {} }
-local function wuberFile()
+local function wappiFile()
 	local path, n = nil, 0
 	local running = debug.getinfo(3, "S")
-	local mine = running and ((running.short_src or ""):find("/Wuber/", 1, true) ~= nil)
+	local mine = running and ((running.short_src or ""):find("/Wappi/", 1, true) ~= nil)
 	for lvl = 3, 40 do
 		local info = debug.getinfo(lvl, "S")
 		if not info then break end
 		local src = info.short_src or info.source or ""
-		local f = src:match("/Wuber/(.*)$") or src:match("^Wuber/(.*)$")
+		local f = src:match("/Wappi/(.*)$") or src:match("^Wappi/(.*)$")
 		if f then
 			if not byFunc then return f, mine end
 			path = (path and (path .. " < ") or "") .. f .. ":" .. (info.linedefined or 0)
 			n = n + 1
-			if n >= 4 then break end -- --funcs: the first four Wuber functions up the stack (who called the helper)
+			if n >= 4 then break end -- --funcs: the first four Wappi functions up the stack (who called the helper)
 		end
 	end
 	return path, mine
@@ -550,7 +550,7 @@ local function startProf()
 	lastC, lastK = os.clock(), kb()
 	debug.sethook(function()
 		local nc, nk = os.clock(), kb()
-		local f, mine = wuberFile()
+		local f, mine = wappiFile()
 		f = f or "(fake game)"
 		prof.cpu[f] = (prof.cpu[f] or 0) + (nc - lastC)
 		local dk = nk - lastK
@@ -672,7 +672,7 @@ for _, f in ipairs(c.updaters or {}) do
 		for _ = 1, n do pcall(script, f, 0.016) end
 		local ms = (os.clock() - c0) / n * 1000
 		local info = debug.getinfo(script, "S")
-		ups[#ups + 1] = { src = (info.short_src or "?"):gsub("^.*/Wuber/", "") .. ":" .. info.linedefined, vis = vis, ms = ms }
+		ups[#ups + 1] = { src = (info.short_src or "?"):gsub("^.*/Wappi/", "") .. ":" .. info.linedefined, vis = vis, ms = ms }
 	end
 end
 table.sort(ups, function(a, b) return a.ms * (a.vis and 1 or 0) > b.ms * (b.vis and 1 or 0) end)
@@ -694,7 +694,7 @@ do
 		for lvl = 2, 30 do
 			local info = debug.getinfo(lvl, "S")
 			if not info then break end
-			local f = (info.short_src or ""):match("/Wuber/(.*)$")
+			local f = (info.short_src or ""):match("/Wappi/(.*)$")
 			if f then
 				local k = f .. ":" .. (info.linedefined or 0)
 				fnHits[k] = (fnHits[k] or 0) + 1

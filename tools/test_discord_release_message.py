@@ -33,40 +33,40 @@ def notes(ver):
 
 
 def url(ver):
-    return "https://github.com/WuberAddon/wuber/releases/tag/v" + ver
+    return "https://github.com/mattseidel/Wappi/releases/tag/v" + ver
 
 
 class Post(unittest.TestCase):
     def check_post(self, text, ver):
         self.assertNotIn("Paste", text)
         body, _, last = text.rpartition("\n\n")
-        self.assertEqual(last, "Get Wuber on CurseForge: <https://www.curseforge.com/wow/addons/wuber>")
+        self.assertEqual(last, "Get Wappi on CurseForge: <github.com/mattseidel/Wappi/releases>")
         self.assertNotIn("CurseForge", body, "the CurseForge words are only in the last line")
         text = body
         self.assertIsNone(HEADING_THEN_CUT.search(text), "a heading followed by a cut mark")
         self.assertNotIn("\u2026", text)
         self.assertLess(len(text), 2000)
         self.assertTrue(text.endswith("<%s>" % url(ver)), text[-120:])
-        self.assertTrue(text.startswith("**Wuber %s is out**" % ver))
+        self.assertTrue(text.startswith("**Wappi %s is out**" % ver))
 
     def test_the_whole_notes_file_as_the_release_body(self):
         # 2.5.3 went out with the whole file (paste instructions included) as the GitHub release body
         for ver in VERSIONS:
             with self.subTest(ver=ver):
-                self.check_post(D.build("Wuber " + ver, url(ver), notes(ver)), ver)
+                self.check_post(D.build("Wappi " + ver, url(ver), notes(ver)), ver)
 
     def test_only_the_player_part_as_the_release_body(self):
         for ver in VERSIONS:
             with self.subTest(ver=ver):
-                self.check_post(D.build("Wuber " + ver, url(ver), B.player_part(notes(ver))), ver)
+                self.check_post(D.build("Wappi " + ver, url(ver), B.player_part(notes(ver))), ver)
 
     def test_windows_line_endings(self):
         for ver in VERSIONS:
             with self.subTest(ver=ver):
-                self.check_post(D.build("Wuber " + ver, url(ver), notes(ver).replace("\n", "\r\n")), ver)
+                self.check_post(D.build("Wappi " + ver, url(ver), notes(ver).replace("\n", "\r\n")), ver)
 
     def test_short_shape_like_the_hand_made_2_5_3_post(self):
-        text = D.build("Wuber 2.5.3", url("2.5.3"), notes("2.5.3"))
+        text = D.build("Wappi 2.5.3", url("2.5.3"), notes("2.5.3"))
         self.assertIn("\n\n\u26a0\ufe0f **Exit the game completely and start it again once.**", text)
         self.assertIn("**New**\n\u2022 **\"I need clickers\" and \"I can click\"**\n", text)
         self.assertIn("**Fixed**\n\u2022 **Block a rider who left before the summon**\n", text)
@@ -77,12 +77,12 @@ class Post(unittest.TestCase):
         self.assertLess(len(text), 1000)
 
     def test_too_long_cuts_at_a_section_boundary(self):
-        long_ = "# Wuber 9.9.9\n\nA big one.\n\n"
+        long_ = "# Wappi 9.9.9\n\nA big one.\n\n"
         for s in range(12):
             long_ += "### Section %d\n\n" % s + "".join("* **Point %d of section %d with a long lead-in to fill the post up:** text.\n" % (b, s) for b in range(6)) + "\n"
-        text = D.build("Wuber 9.9.9", url("9.9.9"), long_)
+        text = D.build("Wappi 9.9.9", url("9.9.9"), long_)
         self.assertLessEqual(len(text), D.LIMIT)
-        self.assertTrue(text.endswith("Get Wuber on CurseForge: <https://www.curseforge.com/wow/addons/wuber>"))
+        self.assertTrue(text.endswith("Get Wappi on CurseForge: <github.com/mattseidel/Wappi/releases>"))
         self.assertIn("Download and full notes: <%s>" % url("9.9.9"), text)
         self.assertIsNone(HEADING_THEN_CUT.search(text))
         blocks = text.split("\n\n")
@@ -94,7 +94,7 @@ class Post(unittest.TestCase):
 
     def test_notes_without_instructions_keep_their_first_section(self):
         body = "Intro line.\n\n---\n\n### Fixed\n\n* **A fix (riders):** detail.\n"
-        text = D.build("Wuber 1.0.0", url("1.0.0"), body)
+        text = D.build("Wappi 1.0.0", url("1.0.0"), body)
         self.assertIn("**Fixed**\n\u2022 **A fix**", text)
         self.assertIn("Intro line.", text)
 
@@ -102,7 +102,7 @@ class Post(unittest.TestCase):
         d = tempfile.mkdtemp()
         rel, msg = os.path.join(d, "release.json"), os.path.join(d, "message.json")
         with open(rel, "w", encoding="utf-8") as f:
-            json.dump({"name": "Wuber 2.5.3", "tagName": "v2.5.3", "body": notes("2.5.3"), "url": url("2.5.3")}, f)
+            json.dump({"name": "Wappi 2.5.3", "tagName": "v2.5.3", "body": notes("2.5.3"), "url": url("2.5.3")}, f)
         r = subprocess.run([sys.executable, os.path.join(HERE, "discord-release-message.py"), rel, msg], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         with open(msg, encoding="utf-8") as f:
@@ -160,10 +160,10 @@ class Headings(unittest.TestCase):
     def test_every_2_7_release_has_whole_headings(self):
         for ver in ("2.7.0", "2.7.1", "2.7.2", "2.7.3", "2.7.4", "2.7.5", "2.7.6"):
             with self.subTest(ver=ver):
-                self.check_headings(D.build("Wuber " + ver, url(ver), B.player_part(notes(ver))))
+                self.check_headings(D.build("Wappi " + ver, url(ver), B.player_part(notes(ver))))
 
     def test_2_7_6_post_reads_whole(self):
-        text = D.build("Wuber 2.7.6", url("2.7.6"), B.player_part(notes("2.7.6")))
+        text = D.build("Wappi 2.7.6", url("2.7.6"), B.player_part(notes("2.7.6")))
         self.assertIn("\u2022 **Drivers: add a rider's friend with one click**\n", text)
         self.assertIn("\u2022 **Riders: a clear answer when no driver can take you**\n", text)
         self.assertIn("2.7.6 offers you a ride while you quest", text)
@@ -175,14 +175,14 @@ class Body(unittest.TestCase):
         for ver in VERSIONS:
             with self.subTest(ver=ver):
                 body = B.player_part(notes(ver))
-                self.assertTrue(body.startswith("# Wuber %s\n" % ver), body[:80])
+                self.assertTrue(body.startswith("# Wappi %s\n" % ver), body[:80])
                 self.assertNotIn("CurseForge changelog box", body)
                 self.assertNotIn("Paste everything", body)
                 self.assertIn("### Important", body)
 
     def test_download_link_is_last_and_never_doubled(self):
         once = B.with_download_link("Notes.\n")
-        self.assertEqual(once, "Notes.\n\n[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)\n")
+        self.assertEqual(once, "Notes.\n\n[Get Wappi on CurseForge](github.com/mattseidel/Wappi/releases)\n")
         self.assertEqual(B.with_download_link(once), once)
 
     def test_no_rule_line_keeps_everything(self):
@@ -193,7 +193,7 @@ class Body(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         out = r.stdout.decode("utf-8").replace("\r\n", "\n")
         self.assertEqual(out, B.with_download_link(B.player_part(notes("2.5.3"))))
-        self.assertTrue(out.rstrip().endswith("(https://www.curseforge.com/wow/addons/wuber)"))
+        self.assertTrue(out.rstrip().endswith("(github.com/mattseidel/Wappi/releases)"))
         f = os.path.join(tempfile.mkdtemp(), "body.md")
         r = subprocess.run([sys.executable, os.path.join(HERE, "release-body.py"), "--file",
                             os.path.join(ROOT, "docs", "release-notes-2.5.2.md"), "--out", f], capture_output=True, text=True)
@@ -208,9 +208,9 @@ class Body(unittest.TestCase):
 
 
 # The v2.5.2 and v2.5.3 release bodies as published (gh release view vX --json body), cut to the parts that matter here.
-BODY_252 = """# Wuber 2.5.2
+BODY_252 = """# Wappi 2.5.2
 
-This is everything since Wuber 2.5.1 (the v2.5.1 tag), newest first. These changes have passed the automatic tests in the test game; they have not all been tried in the real game yet.
+This is everything since Wappi 2.5.1 (the v2.5.1 tag), newest first. These changes have passed the automatic tests in the test game; they have not all been tried in the real game yet.
 
 **Upgrading from 2.5.1: a `/reload` is enough.** This update adds no new addon files.
 
@@ -232,7 +232,7 @@ This is everything since Wuber 2.5.1 (the v2.5.1 tag), newest first. These chang
 - None of these changes has been tried in the real game yet.
 """
 
-BODY_253 = """# Wuber 2.5.3
+BODY_253 = """# Wappi 2.5.3
 
 A Clickers tab that works both ways, drivers shared quietly with your guild and group.
 
@@ -268,7 +268,7 @@ INTERNAL_WORDS = ["test game", "layout check", "offline", "Known limits", "Behin
 
 class PlayersOnly(unittest.TestCase):
     def check(self, body, ver):
-        text = D.build("Wuber " + ver, url(ver), body)
+        text = D.build("Wappi " + ver, url(ver), body)
         words = text.rsplit("\n\nDownload and full notes:", 1)[0]   # the link itself names the tag
         for word in INTERNAL_WORDS:
             self.assertNotIn(word, words, "%r in the %s post:\n%s" % (word, ver, text))
@@ -295,20 +295,20 @@ class PlayersOnly(unittest.TestCase):
 
 class OwnPost(unittest.TestCase):
     """A release body may carry its own Discord text in a hidden discord-post comment."""
-    NOTES = "# Wuber 9.9.9\n\nShort summary.\n\n### New\n- **Thing:** it works.\n"
-    OWN = "**Wuber 9.9.9 is out**\n\n\u2022 **Thing:** the whole sentence stays."
+    NOTES = "# Wappi 9.9.9\n\nShort summary.\n\n### New\n- **Thing:** it works.\n"
+    OWN = "**Wappi 9.9.9 is out**\n\n\u2022 **Thing:** the whole sentence stays."
 
     def body(self, own):
         return self.NOTES + "\n<!-- discord-post\n" + own + "\n-->\n"
 
     def test_used_word_for_word(self):
-        self.assertEqual(D.build("Wuber 9.9.9", "u", self.body(self.OWN)), self.OWN)
-        self.assertEqual(D.build("Wuber 9.9.9", "u", self.body(self.OWN).replace("\n", "\r\n")), self.OWN)
+        self.assertEqual(D.build("Wappi 9.9.9", "u", self.body(self.OWN)), self.OWN)
+        self.assertEqual(D.build("Wappi 9.9.9", "u", self.body(self.OWN).replace("\n", "\r\n")), self.OWN)
 
     def test_built_post_when_it_cannot_be_used(self):
-        plain = D.build("Wuber 9.9.9", "u", self.NOTES)
-        for own in ("", "**Wuber 9.9.8 is out**\nold text", self.OWN + "x" * 2000):
-            self.assertEqual(D.build("Wuber 9.9.9", "u", self.body(own)), plain)
+        plain = D.build("Wappi 9.9.9", "u", self.NOTES)
+        for own in ("", "**Wappi 9.9.8 is out**\nold text", self.OWN + "x" * 2000):
+            self.assertEqual(D.build("Wappi 9.9.9", "u", self.body(own)), plain)
 
 
 if __name__ == "__main__":

@@ -1,12 +1,12 @@
--- The fake game's language fonts: which font file each client language gives Wuber's text, which characters that font can
+-- The fake game's language fonts: which font file each client language gives Wappi's text, which characters that font can
 -- draw, how wide its glyphs are and how tall its lines. Used by tools/preview/textlayout.lua (width and line height of a
 -- FontString set to one of these fonts), by the harness (STANDARD_TEXT_FONT of a localised client) and by the glyph tests
 -- (tests/localisation/glyph_coverage_test.lua, font_model_test.lua) and the layout sweep's "tofu" kind.
 --   local LF = dofile("tests/lib/locale_fonts.lua")
 --   LF.LOCALES                         enUS deDE frFR esES esMX ptBR ruRU koKR zhCN zhTW
---   LF.locale[loc]                     { standard = STANDARD_TEXT_FONT of that client, wuber = the file Wuber's text takes
+--   LF.locale[loc]                     { standard = STANDARD_TEXT_FONT of that client, wappi = the file Wappi's text takes
 --                                        (Core/Locale.lua Locale.Font; nil = Inter), face = id of LF.faces, guess = {..} }
---   LF.wuberFont(loc, weight)          the path Wuber's text is drawn in on that client (Inter weight, or the client font)
+--   LF.wappiFont(loc, weight)          the path Wappi's text is drawn in on that client (Inter weight, or the client font)
 --   LF.face(path)                      the face model of a font file (by its file name, any case), or nil: not modelled
 --   LF.covers(path, cp)                true / false / nil (nil: that font is not modelled)
 --   LF.problem(path, text)             nil, or why the text cannot be drawn: invalid UTF-8 (a split letter) or the first
@@ -36,8 +36,8 @@ local METRICS = dofile(here .. "/../../tools/preview/fontmetrics.lua")
 
 local LF = {}
 LF.LOCALES = { "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
-LF.INTER = { regular = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf", medium = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Medium.ttf",
-	bold = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Bold.ttf" }
+LF.INTER = { regular = "Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Regular.ttf", medium = "Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Medium.ttf",
+	bold = "Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Bold.ttf" }
 
 -- code point ranges ("20-7e,a0") -> a sorted list; lookup by bisection
 local function parse(s)
@@ -94,22 +94,22 @@ LF.faces = {
 
 LF.locale = {}
 for _, l in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR" }) do
-	LF.locale[l] = { standard = "Fonts\\FRIZQT__.TTF", wuber = nil, face = "inter-regular.ttf" }
+	LF.locale[l] = { standard = "Fonts\\FRIZQT__.TTF", wappi = nil, face = "inter-regular.ttf" }
 end
--- (the Russian client's own standard font is believed to be FRIZQT___CYR.TTF; Wuber does not use it: it takes ARIALN.TTF)
-LF.locale.ruRU = { standard = "Fonts\\FRIZQT___CYR.TTF", wuber = "Fonts\\ARIALN.TTF", face = "arialn.ttf", guess = { "standard" } }
-LF.locale.koKR = { standard = "Fonts\\2002.TTF", wuber = "Fonts\\2002.TTF", face = "2002.ttf", guess = { "widths" } }
-LF.locale.zhCN = { standard = "Fonts\\ARKai_T.ttf", wuber = "Fonts\\ARKai_T.ttf", face = "arkai_t.ttf", guess = { "widths" } }
+-- (the Russian client's own standard font is believed to be FRIZQT___CYR.TTF; Wappi does not use it: it takes ARIALN.TTF)
+LF.locale.ruRU = { standard = "Fonts\\FRIZQT___CYR.TTF", wappi = "Fonts\\ARIALN.TTF", face = "arialn.ttf", guess = { "standard" } }
+LF.locale.koKR = { standard = "Fonts\\2002.TTF", wappi = "Fonts\\2002.TTF", face = "2002.ttf", guess = { "widths" } }
+LF.locale.zhCN = { standard = "Fonts\\ARKai_T.ttf", wappi = "Fonts\\ARKai_T.ttf", face = "arkai_t.ttf", guess = { "widths" } }
 -- GUESS: the zhTW client's STANDARD_TEXT_FONT is Fonts\bLEI00D.ttf (Core/Locale.lua falls back to ARKai_T when the global is missing)
-LF.locale.zhTW = { standard = "Fonts\\bLEI00D.ttf", wuber = "Fonts\\bLEI00D.ttf", face = "blei00d.ttf", guess = { "file", "widths" } }
+LF.locale.zhTW = { standard = "Fonts\\bLEI00D.ttf", wappi = "Fonts\\bLEI00D.ttf", face = "blei00d.ttf", guess = { "file", "widths" } }
 
 local function base(path) return (tostring(path or ""):gsub("\\", "/"):match("([^/]+)$") or ""):lower() end
 LF.base = base
 function LF.face(path) return LF.faces[base(path)] end
-function LF.wuberFont(loc, weight)
+function LF.wappiFont(loc, weight)
 	local l = LF.locale[loc]
 	if not l then return nil end
-	return l.wuber or LF.INTER[weight or "regular"]
+	return l.wappi or LF.INTER[weight or "regular"]
 end
 
 function LF.covers(path, cp)
@@ -209,13 +209,13 @@ function LF.removeCaseModel()
 	if LF.caseInstalled then string.upper, string.lower = LF.caseInstalled.upper, LF.caseInstalled.lower LF.caseInstalled = nil end
 end
 
--- every string a Wuber/Locales/<loc>.lua file gives: { { key, value }, ... } in file order (the English key is the text the code
+-- every string a Wappi/Locales/<loc>.lua file gives: { { key, value }, ... } in file order (the English key is the text the code
 -- writes; the value is what that client shows). root = the repository (or worktree) folder. Reads the file, no list of strings.
 function LF.pack(root, loc)
-	local chunk, err = loadfile(root .. "/Wuber/Locales/" .. loc .. ".lua")
+	local chunk, err = loadfile(root .. "/Wappi/Locales/" .. loc .. ".lua")
 	if not chunk then error(err, 0) end
 	local W = { LocalePacks = {}, Module = function(_, t) return t end }
-	chunk("Wuber", W)
+	chunk("Wappi", W)
 	local out = {}
 	local L = setmetatable({}, { __newindex = function(_, k, v) out[#out + 1] = { k, v } end })
 	W.LocalePacks[loc](L)

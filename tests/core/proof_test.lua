@@ -216,6 +216,6 @@ test("proof: a release does not carry the test key", function()
 	eq(testKeyReleased(W, "2.9.5", P.public), false, "before 2.9.6 there was no key")
 	eq(testKeyReleased(W, "2.9.6-dev", P.public), false, "a build that is no release may")
 	eq(testKeyReleased(W, W.VERSION, W.Mod("Core.Proof").PUBLIC), false,
-		"Wuber " .. W.VERSION .. " still has the TEST key in Core/Proof.lua: put the maintainer's public number in Mod.PUBLIC")
+		"Wappi " .. W.VERSION .. " still has the TEST key in Core/Proof.lua: put the maintainer's public number in Mod.PUBLIC")
 	T.clean(w)
 end)

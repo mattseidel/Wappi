@@ -71,13 +71,13 @@ return function(T)
 	-- way "stuck": the game keeps the invisible button up to the end of the fight; a press on it asks nobody
 	function X.asksNobody(S, what, way)
 		ok(slot(S) == nil, what .. ": a button still asks for a summon")
-		local over = S.env.WuberRequestButton
+		local over = S.env.WappiRequestButton
 		if way == "stuck" then return X.nobody((X.click(S, over)), what .. ": a press on the stuck button") end
 		ok(not H.visible(over), what .. ": the invisible button is still up")
 	end
 
 	-- a click, and what went out by it ----------------------------------------
-	-- way "calm", "stuck" (the invisible button was up when the fight began), "drawn" (the game let Wuber take it away)
+	-- way "calm", "stuck" (the invisible button was up when the fight began), "drawn" (the game let Wappi take it away)
 	X.WAYS = { "calm", "stuck", "drawn" }
 	function X.fight(S, way)
 		if way == "stuck" then C.fightStuck(S) elseif way == "drawn" then C.fight(S) end
@@ -135,7 +135,7 @@ return function(T)
 	-- made-up drivers (states.lua): a rider alone in the world, and what the gallery calls g ---------------------------------------
 	function X.made(data)
 		local w = T.newWorld()
-		-- (they are in the game, or the whisper bounces and Wuber takes them off its list)
+		-- (they are in the game, or the whisper bounces and Wappi takes them off its list)
 		for _, name in ipairs({ "Mia Runner", "Nia Walker", "Tal Venn", "Dan Seller", "Bob Stone" }) do w:addBot(name, { spot = "Ratchet", class = "WARLOCK" }) end
 		local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 		T.settle(w)

@@ -199,15 +199,15 @@ test("leave: Settings row and starter list consent words", function()
 	ok(hasVisibleText(d, "A few seconds after your payment has gone through."), "Settings shows new leave option hint")
 
 	d.W.UI.OpenSettings("driving")
-	ok(hasVisibleText(d, "Your name ships in the next Wuber release so new riders can find you."), "Starter list hint says name ships in next release")
+	ok(hasVisibleText(d, "Your name ships in the next Wappi release so new riders can find you."), "Starter list hint says name ships in next release")
 
 	local st = d.W.UI.settings
 	local starterTip, seenBody
 	for _, entry in ipairs(st and st.index or {}) do
-		if entry.label == "List me in Wuber's starter list" then starterTip = entry.tip end
+		if entry.label == "List me in Wappi's starter list" then starterTip = entry.tip end
 		if entry.label == "What riders see about you" then seenBody = entry.tip end
 	end
-	ok(starterTip and starterTip:find("On: your character's name may be written into the next Wuber release, as a driver new riders can ask. Off: it is left out of the next release; a release already out keeps it until the one after.", 1, true), "Starter list tooltip starts with release consent words")
+	ok(starterTip and starterTip:find("On: your character's name may be written into the next Wappi release, as a driver new riders can ask. Off: it is left out of the next release; a release already out keeps it until the one after.", 1, true), "Starter list tooltip starts with release consent words")
 	local RowsMod = d.W.Mod("UI.Settings.Rows")
 	local seenText = seenBody or (RowsMod and RowsMod.LISTWORDS and RowsMod.LISTWORDS.seenText)
 	ok(seenText and seenText:find("and, with List me on, your name in the next release's starter list", 1, true), "What riders see about you mentions starter list")

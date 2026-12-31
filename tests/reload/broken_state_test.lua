@@ -7,7 +7,7 @@ local Old = Ride.Old
 
 local function copy(path, from, to) return Old.copy({ [path] = Old.changed(path, from, to) }) end
 
--- (once the rider has landed nothing is lost without the list: the driver's Wuber finds him in the group and takes the gold)
+-- (once the rider has landed nothing is lost without the list: the driver's Wappi finds him in the group and takes the gold)
 test("reload broken: a driver whose list is not restored is caught in the middle of the ride", function()
 	B.red({ who = "driver", at = "group", dir = copy("Drive/Core.lua", "local function restore()\n", "local function restore()\n\tif true then return end\n") }, "never happened")
 end)

@@ -3,7 +3,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local X = dofile(T.dir .. "/v3_slots_console/setup.lua")(T)
 local P, R = X.P, X.R
-local function title(s) return P.plain(s.env.WuberDriveButton.title:GetText() or "") .. " / " .. P.plain(s.env.WuberDriveButton.sub:GetText() or "") end
+local function title(s) return P.plain(s.env.WappiDriveButton.title:GetText() or "") .. " / " .. P.plain(s.env.WappiDriveButton.sub:GetText() or "") end
 local function ritual(s) local r = s.w.rituals and s.w.rituals[s.d.player.name] return r and r.target.name end
 
 test("v3 console two riders: Dan Hill and Dan Hillock: Kick & Block takes the one who cast", function() for _, who in ipairs({ { "Dan Hill", "Dan Hillock" }, { "Dan Hillock", "Dan Hill" } }) do

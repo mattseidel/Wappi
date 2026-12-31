@@ -2,15 +2,15 @@
 # One shard of the suite for CI (.github/workflows/ci.yml): runs tests/run.lua --shard K/N (the same split as
 # tools/suite-par.sh, balanced by tests/fixtures/test-times.txt), keeps its log and writes the names of its
 # failing tests, one per line, to tests/out/failed-K-of-N.txt (empty file = none failed).
-# Usage: tools/ci-shard.sh K N        Lua is $WUBER_LUA, else lua5.1.   A filter may follow: tools/ci-shard.sh K N "text"
+# Usage: tools/ci-shard.sh K N        Lua is $WAPPI_LUA, else lua5.1.   A filter may follow: tools/ci-shard.sh K N "text"
 # A pull request into a long branch (tools/long-branches.txt) runs only the test files its change can touch, split over the same N
 # shards (tools/affected/pick.sh, tools/affected/README.md); main, forks, release branches, pushes, nightly runs and runs by hand
 # run every test, as before. Every shard of a run must make the same choice: each leaves an empty file named after its choice
 # (tests/out/failed-pick.<sum>.K-of-N.txt), and all-checks compares them (tools/affected/agree.sh).
 # Exit: the shard's own exit code, or 2 when the shard died without printing its "shard K/N:" summary line.
 k="$1"; n="$2"; shift 2
-LUA="${WUBER_LUA:-lua5.1}"
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WuberLab}"
+LUA="${WAPPI_LUA:-lua5.1}"
+export WAPPI_LAB_DIR="${WAPPI_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WappiLab}"
 cd "$(dirname "$0")/.." || exit 2
 mkdir -p tests/out
 log="tests/out/shard-$k-of-$n.log"

@@ -4,31 +4,31 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# Wuber 2.4.4
+# Wappi 2.4.4
 
-This is everything since Wuber 2.4.3, the version players have now. Nothing here is in 2.4.3.
+This is everything since Wappi 2.4.3, the version players have now. Nothing here is in 2.4.3.
 
 No entry below adds a new addon file, so no **[FULL RESTART]** mark applies this time. A full restart of the game is not needed: after updating, type `/reload`.
 
 ## A new look
-- After updating, a short "What's new in Wuber 2.4" card shows once with the main changes of 2.4.4.
-- Settings has a new "Theme" row with four looks for the Wuber window: Classic (night-sky violet and gold, as before), Daylight (bright paper cards with dark ink), Night (deep charcoal with cool ice-blue highlights) and Fel (dark obsidian with Warlock fel-green highlights). Click one and the window changes colour at once, with no `/reload`. The window's bezel art, the badges and the floating driver button keep their own look. Classic stays the default, and the Settings search finds the row when you type "theme", "dark" or "colour".
+- After updating, a short "What's new in Wappi 2.4" card shows once with the main changes of 2.4.4.
+- Settings has a new "Theme" row with four looks for the Wappi window: Classic (night-sky violet and gold, as before), Daylight (bright paper cards with dark ink), Night (deep charcoal with cool ice-blue highlights) and Fel (dark obsidian with Warlock fel-green highlights). Click one and the window changes colour at once, with no `/reload`. The window's bezel art, the badges and the floating driver button keep their own look. Classic stays the default, and the Settings search finds the row when you type "theme", "dark" or "colour".
 
 ## In front of the world map
-- Report a bug now opens in front of the open world map. Before, the sheet could sit under the Wuber window and the map.
+- Report a bug now opens in front of the open world map. Before, the sheet could sit under the Wappi window and the map.
 - The big Drive button and the game's own secure overlays now stay in front of the open world map too.
 
 ## Words that changed
 The maintainer answered a words page, and these lines now say what they mean:
-- Settings, Driving: "Invite public chat buyers" is now "Invite public chat riders". Its tooltip now says Wuber "asks you once when you switch this on" (it used to say it "asks first", which sounded like before every invite). The `/wuber drive` line, the Advert button tooltip, Earnings ("n riders asked") and the `/wuber stats` line say "riders" too. So do the rest of Earnings (the heat-map square line, its help line, the "Try this hour" tooltip and the stats line) and the tooltip of the public channels Wuber reads.- The `/wuber why` line names "the Login tips row of Settings, Riding" (it said "the Tips row").
+- Settings, Driving: "Invite public chat buyers" is now "Invite public chat riders". Its tooltip now says Wappi "asks you once when you switch this on" (it used to say it "asks first", which sounded like before every invite). The `/wappi drive` line, the Advert button tooltip, Earnings ("n riders asked") and the `/wappi stats` line say "riders" too. So do the rest of Earnings (the heat-map square line, its help line, the "Try this hour" tooltip and the stats line) and the tooltip of the public channels Wappi reads.- The `/wappi why` line names "the Login tips row of Settings, Riding" (it said "the Tips row").
 - The note tooltip, the note privacy line and the nearby tooltips say "your own windows" (they said "the crew windows you marked as your own accounts").
 - The "Do nothing" choice for riders who don't pay says "you only get a toast" instead of "a note".
 - The raid alert says "Raid summons stopped: the crew captain left the group." (it said "the runner", then "the raid leader").
-- The Settings row "Tips" is now "Login tips", and the line shown when tips are off says "Tips are off. Turn Login tips back on in Settings > Riding, or type /wuber tips."
+- The Settings row "Tips" is now "Login tips", and the line shown when tips are off says "Tips are off. Turn Login tips back on in Settings > Riding, or type /wappi tips."
 - The Skip the bird line says "Skip the bird: off. Turn Flight offers on in Settings, Riding."
 - The "Crew is full" message says "Crew is full (8 players)".
 - On the crew member card, "my account" is now "my window" (the tooltip title is "My own window").
-- The reasons Wuber gives for not whispering back to a public request now say which switch is off: "Inviting riders who whisper you or ask in the app is off", "Listing people who ask for a summon in public chat is off" or "Whisper back to public requests is off".
+- The reasons Wappi gives for not whispering back to a public request now say which switch is off: "Inviting riders who whisper you or ask in the app is off", "Listing people who ask for a summon in public chat is off" or "Whisper back to public requests is off".
 - The "Reduce motion" tooltip now says "Nothing slides, grows, pulses or turns. Pages and sheets fade in place instead."
 
 ## For drivers
@@ -38,16 +38,16 @@ The maintainer answered a words page, and these lines now say what they mean:
 - Simple mode: "Your business" has one "My advert line" row. It opens the advert editor straight away, and Back leaves the screen. The other message screens stay in Advanced mode.
 - The crew offer card steps aside from the What's new card and from other open windows and cards, so it no longer sits on top of them.
 - Customers: a long note with no spaces in it now wraps onto more lines instead of running out of the sheet.
-- You can type "WTS" in your own advert line and your own messages, for example "WTS summons to Ratchet". Wuber still refuses "WTB", gold amounts, digits and money words, and links, and it still reads someone else's "WTS" line as a seller.
-- The default advert line now starts "Selling summons to <place>, <price>" (or "Selling summons, <price>") and ends ". Pay after you land. /w me or use my Wuber addon (on curse), you can also set it up and become a driver". The "[Wuber]" tag is still added for you.
-- The advert editor now opens with Wuber's own advert line already in the box (the place and the price filled in), so you change it instead of starting from an empty box. Saving it unchanged keeps the default, so the place and price still follow you.
-- Group Finder, "List me" sheet: the game's Note box does not accept paste. The sheet now shows a short note in big letters to type by hand ("Wuber summons to <place>"), and the steps say "Open the Group Finder, go to List yourself, choose the Custom category, pick a Playstyle, click the Note box and type the note below by hand, then List me." The copy box and the Ctrl+C step are gone.
+- You can type "WTS" in your own advert line and your own messages, for example "WTS summons to Ratchet". Wappi still refuses "WTB", gold amounts, digits and money words, and links, and it still reads someone else's "WTS" line as a seller.
+- The default advert line now starts "Selling summons to <place>, <price>" (or "Selling summons, <price>") and ends ". Pay after you land. /w me or use my Wappi addon (on curse), you can also set it up and become a driver". The "[Wappi]" tag is still added for you.
+- The advert editor now opens with Wappi's own advert line already in the box (the place and the price filled in), so you change it instead of starting from an empty box. Saving it unchanged keeps the default, so the place and price still follow you.
+- Group Finder, "List me" sheet: the game's Note box does not accept paste. The sheet now shows a short note in big letters to type by hand ("Wappi summons to <place>"), and the steps say "Open the Group Finder, go to List yourself, choose the Custom category, pick a Playstyle, click the Note box and type the note below by hand, then List me." The copy box and the Ctrl+C step are gone.
 - Alert character: its tooltip adds a line when the game's "Sound in Background" setting is off ("Sound in Background is off in the game's sound settings, so the bell is silent while another window is in front").
-- The big Drive button, when it is docked to the Wuber window, now follows the window while you drag it (not in combat). It goes back to its place when you let go.
-- In a fight, "Paused during combat" is no longer left behind when you move the Wuber window, and the big button no longer takes the clicks meant for Settings, Ride or the other controls where it was left: the window lifts itself above it until the fight is over.
+- The big Drive button, when it is docked to the Wappi window, now follows the window while you drag it (not in combat). It goes back to its place when you let go.
+- In a fight, "Paused during combat" is no longer left behind when you move the Wappi window, and the big button no longer takes the clicks meant for Settings, Ride or the other controls where it was left: the window lifts itself above it until the fight is over.
 
 ## For riders
-- If the driver removes you from the group while the summon box is up, Wuber now ends the ride at once and shows the "Ride ended" page with the line "Removed from the group". It no longer shows the "Drivers can block riders who don't pay" warning or the pay-by-mail line, because no summon was taken. Before, the page went back to "Waiting for the invite" and said nothing. Leaving the group yourself, a normal end, a cancel and a removal before the summon box is up work as before.
+- If the driver removes you from the group while the summon box is up, Wappi now ends the ride at once and shows the "Ride ended" page with the line "Removed from the group". It no longer shows the "Drivers can block riders who don't pay" warning or the pay-by-mail line, because no summon was taken. Before, the page went back to "Waiting for the invite" and said nothing. Leaving the group yourself, a normal end, a cancel and a removal before the summon box is up work as before.
 - Every map pulse is calmer: one soft ring every 3 seconds instead of one or two quicker, stronger ones. This covers the "Waiting for riders" ring, the Home map and world map "you" dot, a chosen driver's pin and the pin ring on the game's map. "Reduce motion" still stops them.
 - Trips, folded view: the "Milestones" title and card appear only when a medal is shown. Before, an empty title could show.
 
@@ -56,7 +56,7 @@ No words were shortened or changed.
 - The pay page: the instruction line can wrap to three lines, and it no longer runs under the "Accepted, Invite, Portal, Arrived, Pay" bar. The bar moves down by the room the line needs.
 - The flight map's price tags: when no spot beside a pin is free, the tag takes the nearest clear spot on the screen and slides in as a last resort. Before, one could be drawn partly off the screen.
 - Settings: the "Reset" button next to Wide pages is wider, so "Reset" fits at a big window scale.
-- The What's new card steps aside the moment the Wuber window resizes or shows, and follows a moved window within a quarter of a second (it took up to a second). A flight-map price tag no longer sits under it.
+- The What's new card steps aside the moment the Wappi window resizes or shows, and follows a moved window within a quarter of a second (it took up to a second). A flight-map price tag no longer sits under it.
 - The Customers note sheet has a little more room for the tip line.
 
 ## Behind the scenes

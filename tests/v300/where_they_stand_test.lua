@@ -1,4 +1,4 @@
--- 3.0.0: a rider without Wuber waits for the summon and writes the name of the town they stand in ("where are you?" - "org"). That is no
+-- 3.0.0: a rider without Wappi waits for the summon and writes the name of the town they stand in ("where are you?" - "org"). That is no
 -- wish for another place: the crew still summons them. The name of a town they do not stand in is one, as before.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

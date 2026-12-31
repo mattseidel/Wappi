@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/Cast.lua.
+-- Mutation run guards for Wappi/Drive/Cast.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -14,7 +14,7 @@ local function setupDriver(opts)
 	return w, a, a.W.Drive
 end
 
--- guards Wuber/Drive/Cast.lua:87 (drop statement: call() swallows DR helper error without W.Error)
+-- guards Wappi/Drive/Cast.lua:87 (drop statement: call() swallows DR helper error without W.Error)
 test("mutation b5 drive cast: call() reports errors from DR helpers via W.Error", function()
 	local w, a, DR = setupDriver()
 	w:addBot("Dan Miller", { spot = "Ratchet", acceptsInvites = true })
@@ -39,12 +39,12 @@ test("mutation b5 drive cast: call() reports errors from DR helpers via W.Error"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:308 (if cond negated: waiting status not persisted in summonWait)
--- guards Wuber/Drive/Cast.lua:309 (drop statement: waitStore(true) not created when saving wait)
--- guards Wuber/Drive/Cast.lua:310 (if cond negated: waitStore save skipped when store exists)
--- guards Wuber/Drive/Cast.lua:312 (cmp ~=->==: stale entries in summonWait not pruned)
--- guards Wuber/Drive/Cast.lua:314 (drop statement: current waiting entry not written to summonWait)
--- guards Wuber/Drive/Cast.lua:317 (drop statement: summonWait entry not cleared when status leaves waiting)
+-- guards Wappi/Drive/Cast.lua:308 (if cond negated: waiting status not persisted in summonWait)
+-- guards Wappi/Drive/Cast.lua:309 (drop statement: waitStore(true) not created when saving wait)
+-- guards Wappi/Drive/Cast.lua:310 (if cond negated: waitStore save skipped when store exists)
+-- guards Wappi/Drive/Cast.lua:312 (cmp ~=->==: stale entries in summonWait not pruned)
+-- guards Wappi/Drive/Cast.lua:314 (drop statement: current waiting entry not written to summonWait)
+-- guards Wappi/Drive/Cast.lua:317 (drop statement: summonWait entry not cleared when status leaves waiting)
 test("mutation b5 drive cast: SummonLook persists waiting status, prunes stale entries, and clears on status change", function()
 	local w, a, DR = setupDriver()
 	w:addBot("Dan Miller", { spot = "Ratchet", acceptsInvites = true })
@@ -73,7 +73,7 @@ test("mutation b5 drive cast: SummonLook persists waiting status, prunes stale e
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:446 (swap and->or: NextSummon marks un-summonable rider as summon pending)
+-- guards Wappi/Drive/Cast.lua:446 (swap and->or: NextSummon marks un-summonable rider as summon pending)
 test("mutation b5 drive cast: NextSummon keeps real reason when rider is not summonable even if SummonPending is true", function()
 	local w, a, DR = setupDriver()
 	w:addBot("Dan Miller", { spot = "Orgrimmar", acceptsInvites = true })
@@ -90,7 +90,7 @@ test("mutation b5 drive cast: NextSummon keeps real reason when rider is not sum
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:451 (local value -> nil: NextSummon records whyNoSummon without crashing when key is nil)
+-- guards Wappi/Drive/Cast.lua:451 (local value -> nil: NextSummon records whyNoSummon without crashing when key is nil)
 test("mutation b5 drive cast: NextSummon records whyNoSummon by name when customer lacks .key", function()
 	local w, a, DR = setupDriver()
 	DR.customers = {
@@ -102,8 +102,8 @@ test("mutation b5 drive cast: NextSummon records whyNoSummon by name when custom
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:456 (cmp >-><=: whyNoSummonText is not "nobody listed" when no riders are listed)
--- guards Wuber/Drive/Cast.lua:457 (return -> nil: NextSummon returns non-priority summonable rider)
+-- guards Wappi/Drive/Cast.lua:456 (cmp >-><=: whyNoSummonText is not "nobody listed" when no riders are listed)
+-- guards Wappi/Drive/Cast.lua:457 (return -> nil: NextSummon returns non-priority summonable rider)
 test("mutation b5 drive cast: NextSummon returns non-priority rider and reports nobody listed when empty", function()
 	local w, a, DR = setupDriver()
 	eq(DR.NextSummon(), nil, "no rider when empty")
@@ -119,9 +119,9 @@ test("mutation b5 drive cast: NextSummon returns non-priority rider and reports 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:473 (return -> nil: ritualName returns nil when DR.Ritual returns empty)
--- guards Wuber/Drive/Cast.lua:481 (cmp ==->~=: isRitual skips C_Spell.GetSpellName)
--- guards Wuber/Drive/Cast.lua:483 (cmp ==->~=: isRitual rejects spell matching ritualName)
+-- guards Wappi/Drive/Cast.lua:473 (return -> nil: ritualName returns nil when DR.Ritual returns empty)
+-- guards Wappi/Drive/Cast.lua:481 (cmp ==->~=: isRitual skips C_Spell.GetSpellName)
+-- guards Wappi/Drive/Cast.lua:483 (cmp ==->~=: isRitual rejects spell matching ritualName)
 test("mutation b5 drive cast: isRitual recognizes spell by ritualName fallback when DR.Ritual is empty", function()
 	local w, a, DR = setupDriver()
 	local origRitual = DR.Ritual
@@ -142,8 +142,8 @@ test("mutation b5 drive cast: isRitual recognizes spell by ritualName fallback w
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:477 (drop statement: string spellID not converted to number in isRitual)
--- Skipped: Wuber/Drive/Cast.lua:485 (return -> nil: unobservable because nil and false are both falsy in isRitual)
+-- guards Wappi/Drive/Cast.lua:477 (drop statement: string spellID not converted to number in isRitual)
+-- Skipped: Wappi/Drive/Cast.lua:485 (return -> nil: unobservable because nil and false are both falsy in isRitual)
 test("mutation b5 drive cast: isRitual handles string RITUAL_ID and rejects non-ritual spellID even with castIntent", function()
 	local w, a, DR = setupDriver()
 	DR.cast = nil
@@ -159,8 +159,8 @@ test("mutation b5 drive cast: isRitual handles string RITUAL_ID and rejects non-
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:490 (swap and->or: nil spellID ignores recent castIntent)
--- guards Wuber/Drive/Cast.lua:492 (return -> nil: nil spellID does not match open non-channel DR.cast)
+-- guards Wappi/Drive/Cast.lua:490 (swap and->or: nil spellID ignores recent castIntent)
+-- guards Wappi/Drive/Cast.lua:492 (return -> nil: nil spellID does not match open non-channel DR.cast)
 test("mutation b5 drive cast: nil spellID matches recent castIntent or open non-channel cast", function()
 	local w, a, DR = setupDriver()
 	local t0 = a.W.Now()
@@ -176,11 +176,11 @@ test("mutation b5 drive cast: nil spellID matches recent castIntent or open non-
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:535 (if cond negated: existing DR.cast overwritten on channel start)
--- guards Wuber/Drive/Cast.lua:536 (swap and->or: channel start overwrites already-set cast.channel)
--- guards Wuber/Drive/Cast.lua:540 (drop statement: DR.cast not created on cast start)
--- guards Wuber/Drive/Cast.lua:544 (drop statement: seen[rk] not created when recording cast time)
--- guards Wuber/Drive/Cast.lua:550 (drop statement: DR.Changed not called on cast start)
+-- guards Wappi/Drive/Cast.lua:535 (if cond negated: existing DR.cast overwritten on channel start)
+-- guards Wappi/Drive/Cast.lua:536 (swap and->or: channel start overwrites already-set cast.channel)
+-- guards Wappi/Drive/Cast.lua:540 (drop statement: DR.cast not created on cast start)
+-- guards Wappi/Drive/Cast.lua:544 (drop statement: seen[rk] not created when recording cast time)
+-- guards Wappi/Drive/Cast.lua:550 (drop statement: DR.Changed not called on cast start)
 test("mutation b5 drive cast: begin creates DR.cast, updates channel once, and notifies DRIVE", function()
 	local w, a, DR = setupDriver()
 	w:addBot("Dan Miller", { spot = "Ratchet", acceptsInvites = true })
@@ -215,7 +215,7 @@ test("mutation b5 drive cast: begin creates DR.cast, updates channel once, and n
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:640 (if cond negated: UNIT_SPELLCAST_SENT fires DRIVE_RITUAL in raid mode or skips in sell mode)
+-- guards Wappi/Drive/Cast.lua:640 (if cond negated: UNIT_SPELLCAST_SENT fires DRIVE_RITUAL in raid mode or skips in sell mode)
 test("mutation b5 drive cast: UNIT_SPELLCAST_SENT fires DRIVE_RITUAL in sell mode and not in raid mode", function()
 	local w, a, DR = setupDriver()
 	w:addBot("Dan Miller", { spot = "Ratchet", acceptsInvites = true })
@@ -235,7 +235,7 @@ test("mutation b5 drive cast: UNIT_SPELLCAST_SENT fires DRIVE_RITUAL in sell mod
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:465 (swap and->or: SummonHeld returns un-summonable rider or non-pending rider)
+-- guards Wappi/Drive/Cast.lua:465 (swap and->or: SummonHeld returns un-summonable rider or non-pending rider)
 test("mutation b5 drive cast: SummonHeld returns only a summonable rider with SummonPending", function()
 	local w, a, DR = setupDriver()
 	w:addBot("Dan Miller", { spot = "Orgrimmar", acceptsInvites = true })
@@ -262,9 +262,9 @@ test("mutation b5 drive cast: SummonHeld returns only a summonable rider with Su
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:527 (swap and->or: shardProof fails when shards/shardsMid nil or drops)
--- guards Wuber/Drive/Cast.lua:528 (local value -> nil: shardProof ignores current shard count)
--- guards Wuber/Drive/Cast.lua:529 (swap and->or: shardProof returns true when shard count did not drop)
+-- guards Wappi/Drive/Cast.lua:527 (swap and->or: shardProof fails when shards/shardsMid nil or drops)
+-- guards Wappi/Drive/Cast.lua:528 (local value -> nil: shardProof ignores current shard count)
+-- guards Wappi/Drive/Cast.lua:529 (swap and->or: shardProof returns true when shard count did not drop)
 test("mutation b5 drive cast: shardProof requires shard still present mid-channel and spent after channel", function()
 	local w, a, DR = setupDriver()
 	w:addBot("Dan Miller", { spot = "Ratchet", acceptsInvites = true })

@@ -12,19 +12,19 @@ return function(T)
 	end
 	return {
 		-- a driver's page
-		confirm = { id = "page", name = "the driver's page", kind = "driver", overlay = "WuberRequestButton",
+		confirm = { id = "page", name = "the driver's page", kind = "driver", overlay = "WappiRequestButton",
 			open = function(S) S.r.W.UI.Show("confirm", S.akey) end,
 			button = function(S) return ui(S).screens.confirm.request end,
 			words = function(S) return ui(S).screens.confirm.card.price:GetText() or "" end,
 			other = function(S) S.r.W.UI.Show("confirm", S.bkey) end },
 		-- a place's page: "Summon me, up to ..."
-		place = { id = "place", name = "the place's page", kind = "place", overlay = "WuberRequestButton",
+		place = { id = "place", name = "the place's page", kind = "place", overlay = "WappiRequestButton",
 			open = function(S) S.r.W.UI.Show("place", "Ratchet") end,
 			button = function(S) return ui(S).screens.confirm.request end,
 			words = function(S) return ui(S).screens.confirm.request.label:GetText() or "" end,
 			other = function(S) S.r.W.UI.Show("place", "Booty Bay") end },
 		-- "Where to?": Summon me
-		home = { id = "home", name = "Where to?", kind = "place", simple = true, overlay = "WuberRequestButton",
+		home = { id = "home", name = "Where to?", kind = "place", simple = true, overlay = "WappiRequestButton",
 			open = function(S) ui(S).wherePlace = "Ratchet" S.r.W.UI.Show("home") end,
 			button = function(S) return ui(S).screens.home.where.go end,
 			words = function(S) return ui(S).screens.home.where.go.sub:GetText() or "" end,

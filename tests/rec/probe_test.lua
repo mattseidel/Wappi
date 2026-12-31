@@ -1,5 +1,5 @@
--- WuberProbe (the developer-only one-time probe pack): what the fake game learns from a probe fixture (part A, always runs), and the
--- probe addon itself run in the fake game with the importer (part B, needs the addon folder: WUBER_PROBE_DIR). (Job 2861 C.)
+-- WappiProbe (the developer-only one-time probe pack): what the fake game learns from a probe fixture (part A, always runs), and the
+-- probe addon itself run in the fake game with the importer (part B, needs the addon folder: WAPPI_PROBE_DIR). (Job 2861 C.)
 --
 -- THE FIXTURE HERE IS SYNTHETIC. tests/fixtures/probe/SYNTHETIC-standin.lua is the probe pack run in the fake game set to invented
 -- truths (file ids 7000000+, text 7.7% wider than the Inter advances). It is NOT real client data and the harness never loads it by
@@ -23,7 +23,7 @@ local function mkdirp(dir)
 	else os.execute('mkdir -p "' .. dir .. '"') end
 end
 
-local function plainClient(w) return w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000 }) end
+local function plainClient(w) return w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000 }) end
 
 -- a test that resets or applies puts back what the run had (a real game-*.lua fixture is loaded at start)
 local function withLearning(fn)
@@ -37,9 +37,9 @@ end
 ---------------------------------------------------------------------------
 -- Part A: the fake game learns from a fixture
 ---------------------------------------------------------------------------
--- what the fake game answers now: the ids of some Wuber media and the widths of some texts, against the stand-in's truth
-local TEXTS = { "Settings", "Wuber Rocks", "Pickup at dawn in Orgrimmar", "1,234g 56s", "Paused during combat" }
-local FONTS = { "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf", "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Bold.ttf" }
+-- what the fake game answers now: the ids of some Wappi media and the widths of some texts, against the stand-in's truth
+local TEXTS = { "Settings", "Wappi Rocks", "Pickup at dawn in Orgrimmar", "1,234g 56s", "Paused during combat" }
+local FONTS = { "Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Regular.ttf", "Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Bold.ttf" }
 local function disagreements(fx)
 	local w = T.newWorld()
 	local c = plainClient(w)
@@ -103,7 +103,7 @@ test("wprobe: learn: the hooks are nil by default and the fake keeps its own ids
 		local w = T.newWorld()
 		local c = plainClient(w)
 		local t = c.env.CreateFrame("Frame"):CreateTexture()
-		t:SetTexture("Interface\\AddOns\\Wuber\\Media\\arc.tga")
+		t:SetTexture("Interface\\AddOns\\Wappi\\Media\\arc.tga")
 		ok(t:GetTexture() < 0, "an invented negative id, as before the probe pack")
 		T.clean(w)
 	end)
@@ -113,24 +113,24 @@ end)
 test("wprobe: learn: widths of sizes nobody measured scale from the nearest measured size", function()
 	local fx = assert(L.load(FIXTURE))
 	local fn = L.widthFn(fx)
-	local f = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf"
+	local f = "Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Regular.ttf"
 	ok(math.abs(fn(f, 11, "Settings") * 2 - fn(f, 22, "Settings")) < 0.05, "22 = 2 x 11")
 	ok(math.abs(fn(f, 30, "Settings") - fn(f, 22, "Settings") * 30 / 22) < 0.01, "30 px scaled from 22")
 	eq(fn("Fonts\\Unknown.ttf", 12, "x"), nil, "a font nobody measured is left to the harness")
 	eq(fn(f, 12, "|Tx:12|t"), nil, "an inline texture is left to the harness")
 end)
 
-test("wprobe: learn: the learned fake still passes a Wuber test that reads texture ids (back arrow)", function()
+test("wprobe: learn: the learned fake still passes a Wappi test that reads texture ids (back arrow)", function()
 	withLearning(function()
 		local fx = assert(L.load(FIXTURE))
 		L.apply(H, fx)
 		local w = T.newWorld()
 		local c = plainClient(w)
 		local t = c.env.CreateFrame("Frame"):CreateTexture()
-		t:SetTexture("Interface\\AddOns\\Wuber\\Media\\arc.tga")
+		t:SetTexture("Interface\\AddOns\\Wappi\\Media\\arc.tga")
 		local id = t:GetTexture()
 		eq(type(id), "number", "an id, never the path (B1)")
-		eq(id, fx.fileIds["interface\\addons\\wuber\\media\\arc.tga"], "the fixture's id")
+		eq(id, fx.fileIds["interface\\addons\\wappi\\media\\arc.tga"], "the fixture's id")
 		eq(t:GetTextureFileID(), id)
 		T.clean(w)
 	end)
@@ -209,11 +209,11 @@ test("wprobe: secrets: an accessor the real client hides on a named frame answer
 		local w = T.newWorld()
 		local c = plainClient(w)
 		local env = c.env
-		local hidden = env.CreateFrame("Frame", "WuberProbeTestPlate1") hidden:SetSize(40, 10)
-		local other = env.CreateFrame("Frame", "WuberProbeTestOther") other:SetSize(40, 10)
+		local hidden = env.CreateFrame("Frame", "WappiProbeTestPlate1") hidden:SetSize(40, 10)
+		local other = env.CreateFrame("Frame", "WappiProbeTestOther") other:SetSize(40, 10)
 		L.reset(H)
 		ok(not env.issecretvalue(hidden:GetWidth()), "plain before")
-		L.apply(H, { secretAccessors = { GetWidth = { "WuberProbeTestPlate1" } } })
+		L.apply(H, { secretAccessors = { GetWidth = { "WappiProbeTestPlate1" } } })
 		ok(env.issecretvalue(hidden:GetWidth()), "secret on the named frame")
 		eq(other:GetWidth(), 40, "another frame is untouched")
 		eq(hidden:GetHeight(), 10, "another accessor is untouched")
@@ -230,12 +230,12 @@ test("wprobe: secrets: a call the real client answers with a secret starts secre
 		local c1 = plainClient(w)
 		ok(not c1.env.issecretvalue(c1.env.GetRealmName()), "plain before")
 		L.apply(H, { secretApi = { GetRealmName = true, UnitName = true } })
-		local c2 = w:addClient("Wuber Second", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
+		local c2 = w:addClient("Wappi Second", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
 		ok(c2.env.issecretvalue(c2.env.GetRealmName()), "GetRealmName is secret (the harness's realm kind)")
 		ok(c2.env.issecretvalue((c2.env.UnitName("player"))), "UnitName is secret")
 		ok(c2.secrets.realm and c2.secrets.UnitName, "the harness's own secret model carries it")
 		L.reset(H)
-		local c3 = w:addClient("Wuber Third", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
+		local c3 = w:addClient("Wappi Third", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
 		ok(not c3.env.issecretvalue(c3.env.GetRealmName()), "plain again")
 		T.clean(w)
 	end)
@@ -274,23 +274,23 @@ test("wprobe: autoload: the harness loads tests/fixtures/probe at start (a real 
 end)
 
 ---------------------------------------------------------------------------
--- Part B: the probe addon itself, run in the fake game (needs the WuberProbe folder: WUBER_PROBE_DIR, or ../WuberProbe)
+-- Part B: the probe addon itself, run in the fake game (needs the WappiProbe folder: WAPPI_PROBE_DIR, or ../WappiProbe)
 ---------------------------------------------------------------------------
-local function exists(p) local f = io.open(p .. "/WuberProbe.toc", "rb") if f then f:close() return true end end
+local function exists(p) local f = io.open(p .. "/WappiProbe.toc", "rb") if f then f:close() return true end end
 local PROBE_DIR
-for _, d in ipairs({ os.getenv("WUBER_PROBE_DIR"), T.dir .. "/../../WuberProbe", T.dir .. "/../WuberProbe" }) do
+for _, d in ipairs({ os.getenv("WAPPI_PROBE_DIR"), T.dir .. "/../../WappiProbe", T.dir .. "/../WappiProbe" }) do
 	if d and d ~= "" and exists(d) then PROBE_DIR = d break end
 end
 if not PROBE_DIR then
-	test("wprobe: part B skipped (the WuberProbe addon folder was not found; set WUBER_PROBE_DIR)", function() end)
+	test("wprobe: part B skipped (the WappiProbe addon folder was not found; set WAPPI_PROBE_DIR)", function() end)
 	return
 end
-H.ADDONS.WuberProbe = PROBE_DIR
+H.ADDONS.WappiProbe = PROBE_DIR
 
 local function probeClient(w)
-	return w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000, addons = { "WuberProbe" }, allowMissing = true })
+	return w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000, addons = { "WappiProbe" }, allowMissing = true })
 end
-local function dbOf(c) return c.env.WuberProbeDB end
+local function dbOf(c) return c.env.WappiProbeDB end
 
 -- plays: /probe on, /probe run auto, time passes until done. Returns the client and the saved run
 local function playAuto(w)
@@ -303,7 +303,7 @@ local function playAuto(w)
 end
 T.probePlayAuto = playAuto
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wappi/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: off by default: nothing recorded and no run without /probe on", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -313,7 +313,7 @@ test("wprobe: off by default: nothing recorded and no run without /probe on", fu
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wappi/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: /probe run auto runs every automatic probe, each under pcall, none errors", function()
 	local w = T.newWorld()
 	local c, run = playAuto(w)
@@ -323,17 +323,17 @@ test("wprobe: /probe run auto runs every automatic probe, each under pcall, none
 		eq(run.ran[n] and run.ran[n].err, nil, n .. " error")
 		ok(run.p[n] and next(run.p[n]), n .. " has data")
 	end
-	ok(run.p.tex.files["Interface\\AddOns\\Wuber\\Media\\back.tga"], "the back arrow texture was read")
+	ok(run.p.tex.files["Interface\\AddOns\\Wappi\\Media\\back.tga"], "the back arrow texture was read")
 	ok(run.p.fontw.fonts[next(run.p.fontw.fonts)][11], "11 px measured")
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wappi/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: the saved table is plain data and probe-import accepts it", function()
 	local w = T.newWorld()
 	local c, run = playAuto(w)
-	local text = IMP.savedText("WuberProbeDB", dbOf(c))
-	local db, why = IMP.loadSaved(text, "WuberProbeDB")
+	local text = IMP.savedText("WappiProbeDB", dbOf(c))
+	local db, why = IMP.loadSaved(text, "WappiProbeDB")
 	ok(db, "plain data: " .. tostring(why))
 	local fx, err = PI.convert(db.runs[#db.runs], "sim")
 	ok(fx, tostring(err))
@@ -371,19 +371,19 @@ T.probeStandInFixture = standInFixture
 test("wprobe: learn: the synthetic stand-in fixture on disk is what the probe pack makes in the stand-in client (not stale)", function()
 	local fx = standInFixture()
 	local disk = T.readFile(FIXTURE)
-	if os.getenv("WUBER_PROBE_WRITE") == "1" then
+	if os.getenv("WAPPI_PROBE_WRITE") == "1" then
 		mkdirp(T.dir .. "/fixtures/probe")
 		local fh = assert(io.open(FIXTURE, "wb")) fh:write(IMP.serialize(fx)) fh:close()
 		disk = T.readFile(FIXTURE)
 	end
-	ok(disk, "fixture missing: run once with WUBER_PROBE_WRITE=1")
+	ok(disk, "fixture missing: run once with WAPPI_PROBE_WRITE=1")
 	eq(disk, IMP.serialize(fx), "fixture bytes")
 end)
 
 ---------------------------------------------------------------------------
 -- Guided probes in the fake game, the importer's command line, the safety rules
 ---------------------------------------------------------------------------
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wappi/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: hit: sweeping the mouse over every cell records the winners; the B7 overlap is the strip", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -392,7 +392,7 @@ test("wprobe: hit: sweeping the mouse over every cell records the winners; the B
 	w:advance(0.2)
 	local run = dbOf(c).runs[#dbOf(c).runs]
 	local d = run.p.hit
-	local P = c.ns.WuberProbe
+	local P = c.ns.WappiProbe
 	for _, sc in ipairs(P.HIT) do
 		local b = d.scenarios[sc.id].box
 		for row = 0, P.HIT_ROWS - 1 do
@@ -418,7 +418,7 @@ test("wprobe: hit: sweeping the mouse over every cell records the winners; the B
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wappi/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: blocked actions are logged by name only, never provoked", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -432,7 +432,7 @@ test("wprobe: blocked actions are logged by name only, never provoked", function
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wappi/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: keys probe runs, logs rows, and closes its panel", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -441,7 +441,7 @@ test("wprobe: keys probe runs, logs rows, and closes its panel", function()
 	w:advance(1)
 	c:fire("GLOBAL_MOUSE_DOWN", "LeftButton")
 	w:advance(1)
-	c.env.WuberProbeAPI.skipRequested = true -- (job 2907) a guided step ends on completion or on Skip, not on a clock
+	c.env.WappiProbeAPI.skipRequested = true -- (job 2907) a guided step ends on completion or on Skip, not on a clock
 	w:advance(1)
 	local run = dbOf(c).runs[#dbOf(c).runs]
 	ok(run.ran.keys and run.ran.keys.ms, "finished")
@@ -449,7 +449,7 @@ test("wprobe: keys probe runs, logs rows, and closes its panel", function()
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wappi/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: watch counts events without arguments", function()
 	local w = T.newWorld()
 	local c = probeClient(w)
@@ -458,7 +458,7 @@ test("wprobe: watch counts events without arguments", function()
 	w:advance(1)
 	c:fire("GROUP_ROSTER_UPDATE")
 	c:fire("GROUP_ROSTER_UPDATE")
-	c.env.WuberProbeAPI.skipRequested = true -- (job 2907) ends on the four ticks or on Skip, not on 120 s
+	c.env.WappiProbeAPI.skipRequested = true -- (job 2907) ends on the four ticks or on Skip, not on 120 s
 	w:advance(2)
 	local run = dbOf(c).runs[#dbOf(c).runs]
 	eq(run.p.watch.fired.GROUP_ROSTER_UPDATE, 2)
@@ -466,14 +466,14 @@ test("wprobe: watch counts events without arguments", function()
 	T.clean(w)
 end)
 
--- guard: the probe addon is new and developer-only (nothing in Wuber/ or the fake game changes for it); this proves the addon, so it passes on any fake game
+-- guard: the probe addon is new and developer-only (nothing in Wappi/ or the fake game changes for it); this proves the addon, so it passes on any fake game
 test("wprobe: probe-import's command line reads a WTF-shaped folder and writes a fixture", function()
 	local w = T.newWorld()
 	local c, run = playAuto(w)
 	local dir = T.dir .. "/out/probe/WTF"
 	mkdirp(dir .. "/Account/SIM/SavedVariables")
-	local file = dir .. "/Account/SIM/SavedVariables/WuberProbe.lua"
-	local fh = assert(io.open(file, "wb")) fh:write(IMP.savedText("WuberProbeDB", dbOf(c))) fh:close()
+	local file = dir .. "/Account/SIM/SavedVariables/WappiProbe.lua"
+	local fh = assert(io.open(file, "wb")) fh:write(IMP.savedText("WappiProbeDB", dbOf(c))) fh:close()
 	local out = T.dir .. "/out/probe/fixtures"
 	mkdirp(out)
 	local said = {}
@@ -503,6 +503,6 @@ test("wprobe: safety: the addon's source never hooks, sends, sets a cvar or call
 	ok(src:find("function P.saveAndReload", 1, true))
 	local wz = assert(T.readFile(PROBE_DIR .. "/Wizard.lua"))
 	ok(not wz:gsub("%-%-[^\n]*", ""):find("ReloadUI", 1, true), "the wizard file never calls ReloadUI itself")
-	local toc = assert(T.readFile(PROBE_DIR .. "/WuberProbe.toc"))
-	ok(toc:find("SavedVariables: WuberProbeDB", 1, true))
+	local toc = assert(T.readFile(PROBE_DIR .. "/WappiProbe.toc"))
+	ok(toc:find("SavedVariables: WappiProbeDB", 1, true))
 end)

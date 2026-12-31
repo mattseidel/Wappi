@@ -2,7 +2,7 @@
 -- it sends, and that players on 2.9 and on version 3 find each other. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 local ANA, BEA, CAL, DAN, EVE = "Ana Smith", "Bea Jones", "Cal Brown", "Dan Clicker", "Eve Near"
 local SPOT = "Undercity"
 local ON, NOBODY = "You're on the list. Warlocks nearby can invite you.", "Nobody is looking right now."
@@ -26,7 +26,7 @@ local function setup(opts)
 	local w, a = T.newWorld(), nil
 	if not opts.alone then
 		local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
-		local o = { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } } } } }
+		local o = { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } } } } }
 		if opts.old then o = Old.opts("2.9.6", o) end
 		a = w:addClient(ANA, o)
 		a.crewRule = true

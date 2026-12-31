@@ -15,7 +15,7 @@ end
 
 local function plays(win)
 	for _, kind in ipairs({ "zoomin", "zoomout" }) do
-		local ag = win.wuberAnims and win.wuberAnims[kind]
+		local ag = win.wappiAnims and win.wappiAnims[kind]
 		if ag and not ag.countedPlay then
 			ag.countedPlay = true
 			local play = ag.Play
@@ -45,7 +45,7 @@ local function world()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w, 5)
-	local win = r.env.WuberFrame
+	local win = r.env.WappiFrame
 	openClose(w, r, win)
 	w:advance(6) -- (T.HasText looks again after 5 s: a group with zooms in it is made anew once text is there)
 	openClose(w, r, win)

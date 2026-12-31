@@ -14,7 +14,7 @@ test("net.portal: contract (registered, deps, header, public names); idle with n
 	})
 	ok(Mod, "W.Mod(\"Net.Portal\")")
 	local sent = #w.addonLog
-	eq(W.SendRitual("rIdAbc", "Wuber TestCharacter", "c", 0, 2, "Anita Lift", 0), false, "no 2.3.0 R from them: nothing sent")
+	eq(W.SendRitual("rIdAbc", "Wappi TestCharacter", "c", 0, 2, "Anita Lift", 0), false, "no 2.3.0 R from them: nothing sent")
 	eq(#w.addonLog, sent, "no addon message")
 	eq(W.FounderSummon(nil), false, "no ride: violet")
 	eq(W.FounderSummon({ driverKey = "anita lift" }), false, "not in my group: violet")
@@ -22,7 +22,7 @@ test("net.portal: contract (registered, deps, header, public names); idle with n
 	T.clean(w)
 end)
 
--- a Net-only driver (Anita), a rider (Wuber) on `ver`, a ride requested and accepted
+-- a Net-only driver (Anita), a rider (Wappi) on `ver`, a ride requested and accepted
 local function rideUp(ver, opts)
 	opts = opts or {}
 	local w = T.newWorld()
@@ -163,22 +163,22 @@ test("net.portal: passphrase: the spec's hash; the same words both sides for 100
 	math.randomseed(7)
 	for i = 1, 100 do
 		local id = r.W.NewRideId()
-		local a = r.W.Passphrase(id, "Wuber TestCharacter")
-		eq(d.W.Passphrase(id, "wuber testcharacter"), a, "both sides: " .. id)
-		eq(a, words(PW, id, "wuber testcharacter"), "the hash in SPEC7 5.7")
-		if a == r.W.Passphrase(id, "Wuber TestCharacter") then same = same + 1 end
+		local a = r.W.Passphrase(id, "Wappi TestCharacter")
+		eq(d.W.Passphrase(id, "wappi testcharacter"), a, "both sides: " .. id)
+		eq(a, words(PW, id, "wappi testcharacter"), "the hash in SPEC7 5.7")
+		if a == r.W.Passphrase(id, "Wappi TestCharacter") then same = same + 1 end
 		if r.W.Passphrase(id, "Ana Smith") ~= a then differ = differ + 1 end
 	end
 	eq(same, 100, "stable")
 	ok(differ >= 95, "different riders get different words: " .. differ)
-	eq(r.W.Passphrase("AbCdEf", "Wuber TestCharacter"), words(PW, "AbCdEf", "wuber testcharacter"), "a fixed id")
-	eq(r.W.Passphrase(nil, "Wuber TestCharacter"), nil, "no ride id")
+	eq(r.W.Passphrase("AbCdEf", "Wappi TestCharacter"), words(PW, "AbCdEf", "wappi testcharacter"), "a fixed id")
+	eq(r.W.Passphrase(nil, "Wappi TestCharacter"), nil, "no ride id")
 	eq(r.W.Passphrase("AbCdEf", nil), nil, "no rider")
-	-- D's rows key the rider by W.Key(c.wuberBuyer or c.name), the rider by W.myKey: every
+	-- D's rows key the rider by W.Key(c.wappiBuyer or c.name), the rider by W.myKey: every
 	-- spelling of one player (a realm, a hyphen, capitals) gives the same words
 	local mine = r.W.Passphrase("AbCdEf", r.W.myKey)
-	eq(r.W.myKey, "wuber testcharacter", "the rider's key")
-	for _, who in ipairs({ "Wuber TestCharacter", "Wuber-TestCharacter", "WUBER TESTCHARACTER", "Wuber TestCharacter-CAMWOW EU4 Realm 5", r.W.Key("Wuber TestCharacter") }) do
+	eq(r.W.myKey, "wappi testcharacter", "the rider's key")
+	for _, who in ipairs({ "Wappi TestCharacter", "Wappi-TestCharacter", "WAPPI TESTCHARACTER", "Wappi TestCharacter-CAMWOW EU4 Realm 5", r.W.Key("Wappi TestCharacter") }) do
 		eq(d.W.Passphrase("AbCdEf", d.W.Key(who)), mine, "driver side, " .. who)
 		eq(d.W.Passphrase("AbCdEf", who), mine, "driver side (a name), " .. who)
 	end
@@ -313,7 +313,7 @@ test("net.portal: FounderSummon: the founder's own cast; a CONFIRM_SUMMON fills 
 	local r = T.rider(w)
 	eq(d.W.FounderSummon({ own = true }), true, "Anita's own screen")
 	eq(d.W.FounderSummon({ own = true, caster = BOB }), false, "someone else's cast on my screen")
-	eq(r.W.FounderSummon({ own = true }), false, "Wuber is no founder")
+	eq(r.W.FounderSummon({ own = true }), false, "Wappi is no founder")
 	T.clean(w)
 	-- the game's own summoner, read at CONFIRM_SUMMON
 	local w2 = T.newWorld({ realm = T.H.FOUNDER_REALM })

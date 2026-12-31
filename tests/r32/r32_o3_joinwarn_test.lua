@@ -13,7 +13,7 @@ test("r32 o3: the failed-join line does not say you cannot see drivers", functio
 	w:advance(200)
 	local joined = false
 	for _, s in ipairs(lines) do
-		if s:find("Couldn't join the Wuber network", 1, true) then
+		if s:find("Couldn't join the Wappi network", 1, true) then
 			joined = true
 			ok(not s:find("can't see drivers", 1, true), "line says: " .. s)
 			ok(s:find("by whisper", 1, true), "still says whisper works: " .. s)

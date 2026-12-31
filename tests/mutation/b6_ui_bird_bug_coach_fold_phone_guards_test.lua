@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/UI/{Bird,Bug,Coach,Fold,Phone,Share,WhatsNew}.lua.
+-- Mutation run guards for Wappi/UI/{Bird,Bug,Coach,Fold,Phone,Share,WhatsNew}.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -11,10 +11,10 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Bug.lua
+-- Wappi/UI/Bug.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Bug.lua:171 (swap or->and: two-letter capitalised name not anonymised)
+-- guards Wappi/UI/Bug.lua:171 (swap or->and: two-letter capitalised name not anonymised)
 test("mutation b6 ui: Bug.Report anonymises capitalised two-letter player names only", function()
 	local w, c = setupClient()
 	c.W.drivers["al"] = { name = "Al", dest = "Orgrimmar", state = "open", price = 1000 }
@@ -25,8 +25,8 @@ test("mutation b6 ui: Bug.Report anonymises capitalised two-letter player names 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bug.lua:153 (swap or->and: realmWord accepts empty tail)
--- guards Wuber/UI/Bug.lua:155 (return -> nil: Name-Realm in note not anonymised)
+-- guards Wappi/UI/Bug.lua:153 (swap or->and: realmWord accepts empty tail)
+-- guards Wappi/UI/Bug.lua:155 (return -> nil: Name-Realm in note not anonymised)
 test("mutation b6 ui: Bug.Report anonymises Name-Realm but keeps short hyphenated tags", function()
 	local w, c = setupClient()
 	c.W.Error("test", "Zed-Argent saw Alt-1")
@@ -37,7 +37,7 @@ test("mutation b6 ui: Bug.Report anonymises Name-Realm but keeps short hyphenate
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bug.lua:180 (cmp ==->~=: own name in report replaced with player N instead of me)
+-- guards Wappi/UI/Bug.lua:180 (cmp ==->~=: own name in report replaced with player N instead of me)
 test("mutation b6 ui: Bug.Report replaces player own name with me", function()
 	local w, c = setupClient()
 	c.W.Error("test", "Ana Smith clicked summon")
@@ -49,10 +49,10 @@ test("mutation b6 ui: Bug.Report replaces player own name with me", function()
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Fold.lua
+-- Wappi/UI/Fold.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Fold.lua:119 (cmp ==->~=: Fold stays narrow even in advanced mode)
+-- guards Wappi/UI/Fold.lua:119 (cmp ==->~=: Fold stays narrow even in advanced mode)
 test("mutation b6 ui: Fold stays narrow when Advanced is false and unfolds when true", function()
 	local w, c = setupClient()
 	c.wide = true
@@ -70,8 +70,8 @@ test("mutation b6 ui: Fold stays narrow when Advanced is false and unfolds when 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Fold.lua:144 (cmp ==->~=: Fold.Page fails to return ride on home screen)
--- guards Wuber/UI/Fold.lua:148 (cmp ==->~=: Fold.Page fails to return trips on Trips tab)
+-- guards Wappi/UI/Fold.lua:144 (cmp ==->~=: Fold.Page fails to return ride on home screen)
+-- guards Wappi/UI/Fold.lua:148 (cmp ==->~=: Fold.Page fails to return trips on Trips tab)
 test("mutation b6 ui: Fold.Page maps Ride home and Trips tab to fold page keys", function()
 	local w, c = setupClient()
 	c.W.UI.Toggle(true)
@@ -84,7 +84,7 @@ test("mutation b6 ui: Fold.Page maps Ride home and Trips tab to fold page keys",
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Fold.lua:182 (cmp >-><=: Fold.Fits rejects normal wide screen)
+-- guards Wappi/UI/Fold.lua:182 (cmp >-><=: Fold.Fits rejects normal wide screen)
 test("mutation b6 ui: Fold.Fits returns true on wide screen and false small when narrow", function()
 	local w, c = setupClient()
 	c.wide = true
@@ -99,7 +99,7 @@ test("mutation b6 ui: Fold.Fits returns true on wide screen and false small when
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Fold.lua:129 (swap and->or: closed page choice ignored and unfolds anyway)
+-- guards Wappi/UI/Fold.lua:129 (swap and->or: closed page choice ignored and unfolds anyway)
 test("mutation b6 ui: Fold.Toggle closes page and saves closed choice", function()
 	local w, c = setupClient()
 	local origAdv = c.W.Advanced
@@ -119,11 +119,11 @@ test("mutation b6 ui: Fold.Toggle closes page and saves closed choice", function
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Phone.lua
+-- Wappi/UI/Phone.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Phone.lua:213 (cmp >-><=: SignalBars returns 4 with zero drivers)
--- guards Wuber/UI/Phone.lua:215 (cmp >-><=: SignalBars returns 3 with zero heard)
+-- guards Wappi/UI/Phone.lua:213 (cmp >-><=: SignalBars returns 4 with zero drivers)
+-- guards Wappi/UI/Phone.lua:215 (cmp >-><=: SignalBars returns 3 with zero heard)
 test("mutation b6 ui: SignalBars distinguishes 2, 3, and 4 bars by heard count and drivers", function()
 	local w, c = setupClient()
 	c.W.UI.Drivers = function() return {} end
@@ -139,7 +139,7 @@ test("mutation b6 ui: SignalBars distinguishes 2, 3, and 4 bars by heard count a
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Phone.lua:159 (swap and->or: EndSplash runs again when already not splashing)
+-- guards Wappi/UI/Phone.lua:159 (swap and->or: EndSplash runs again when already not splashing)
 test("mutation b6 ui: EndSplash clears splashing state and is a no-op when already ended", function()
 	local w, c = setupClient()
 	c.W.UI.Toggle(true)
@@ -153,7 +153,7 @@ test("mutation b6 ui: EndSplash clears splashing state and is a no-op when alrea
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Phone.lua:303 (swap and->or: fold button stays opaque when disabled with why)
+-- guards Wappi/UI/Phone.lua:303 (swap and->or: fold button stays opaque when disabled with why)
 test("mutation b6 ui: fold button dims alpha when Paint receives a why reason", function()
 	local w, c = setupClient()
 	c.W.UI.Toggle(true)
@@ -166,10 +166,10 @@ test("mutation b6 ui: fold button dims alpha when Paint receives a why reason", 
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Share.lua
+-- Wappi/UI/Share.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Share.lua:76 (cmp ~=->==: Share.Register rejects valid pill or accepts invalid)
+-- guards Wappi/UI/Share.lua:76 (cmp ~=->==: Share.Register rejects valid pill or accepts invalid)
 test("mutation b6 ui: Share.Register validates pill and textFn arguments", function()
 	local w, c = setupClient()
 	local Share = c.W.UI.Share
@@ -179,7 +179,7 @@ test("mutation b6 ui: Share.Register validates pill and textFn arguments", funct
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Share.lua:101 (cmp ==->~=: SentenceSpam check inverted in Share.Macro)
+-- guards Wappi/UI/Share.lua:101 (cmp ==->~=: SentenceSpam check inverted in Share.Macro)
 test("mutation b6 ui: Share.Macro filters gold word and SentenceSpam lines", function()
 	local w, c = setupClient()
 	local Share = c.W.UI.Share
@@ -202,7 +202,7 @@ test("mutation b6 ui: Share.Macro filters gold word and SentenceSpam lines", fun
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Share.lua:147 (cmp ==->~=: Share.Target picks non-ok or dockHold pill)
+-- guards Wappi/UI/Share.lua:147 (cmp ==->~=: Share.Target picks non-ok or dockHold pill)
 test("mutation b6 ui: Share.Target skips dockHold pills and picks next ok pill", function()
 	local w, c = setupClient()
 	local Share = c.W.UI.Share

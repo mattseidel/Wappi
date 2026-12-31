@@ -24,15 +24,15 @@ test("v3 plain words: a question typed in Settings gets its answer first", funct
 	local w, c, st, Find = settings()
 	for _, one in ipairs({ { "bug", "Bug report" }, { "report", "Bug report" }, { "it is broken", "Bug report" },
 		{ "how do I pay", "Pay when you land" }, { "price", "Pay when you land" }, { "hat", "Christmas hat" }, { "sound", "Sounds" },
-		{ "update", "Help: how Wuber finds drivers" } }) do
+		{ "update", "Help: how Wappi finds drivers" } }) do
 		eq(first(Find, one[1]), one[2], one[1])
 	end
 	local function finds(words, label) -- "helper" is the PC program, "clicker" the people who click
 		for _, m in ipairs(Find.match(words)) do if m.label == label then return true end end
 		return false
 	end
-	ok(finds("helper", "Help: how Wuber finds drivers"), "helper finds the page about the Helper")
-	ok(not finds("clicker", "Help: how Wuber finds drivers"), "clicker does not: nobody who clicks is called a helper")
+	ok(finds("helper", "Help: how Wappi finds drivers"), "helper finds the page about the Helper")
+	ok(not finds("clicker", "Help: how Wappi finds drivers"), "clicker does not: nobody who clicks is called a helper")
 	for _, words in ipairs({ "font", "text size", "notifications" }) do ok(#Find.match(words) > 0, words .. " finds something") end
 	for _, m in ipairs(Find.match("price")) do ok(m.label ~= "Your price", "a rider has no price of their own to change") end
 	T.clean(w)
@@ -80,7 +80,7 @@ test("v3 plain words: the answers in the search open what they name", function()
 	w, c, st, Find = settings(true)
 	box = st.find.box
 	press("how do I pay", "Pay when you land")
-	ok(#c:findText("How Wuber finds drivers") > 0, "Help is open")
+	ok(#c:findText("How Wappi finds drivers") > 0, "Help is open")
 	T.clean(w)
 	w, c, st, Find = settings(true)
 	box = st.find.box

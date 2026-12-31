@@ -51,9 +51,9 @@ test("r46 c: AUD-75: a crew Warlock under a trusted helper-leader is told to ask
 	local ANA, MIA, SPOT = "Ana Smith", "Mia Stone", "Undercity"
 	local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 	local w = T.newWorld()
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = { [key(ANA)] = {
 		crew = { { name = MIA, role = "helper", app = true } }, captain = "", wizard = true } } } } })
-	w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wuber = { chars = { [key(MIA)] = {
+	w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wappi = { chars = { [key(MIA)] = {
 		crew = { { name = ANA, role = "lock", app = true } }, captain = ANA, wizard = true } } } } })
 	w:group({ MIA, ANA })
 	T.settle(w)

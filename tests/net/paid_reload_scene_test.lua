@@ -136,14 +136,14 @@ local function runOneScene(cfg)
 			local b
 			waitFor(w, function()
 				dc = getDriver()
-				b = dc.env.WuberDriveButton
+				b = dc.env.WappiDriveButton
 				return b and H.visible(b)
 			end, 8)
 			if not (b and H.visible(b)) then return "skip" end
 			local cast = false
 			for _ = 1, 4 do
 				dc = getDriver()
-				b = dc.env.WuberDriveButton
+				b = dc.env.WappiDriveButton
 				if b and H.visible(b) then dc:clickOn(b) end
 				if waitFor(w, function()
 					local rit = w.rituals and w.rituals[cp.name]
@@ -225,7 +225,7 @@ local function runOneScene(cfg)
 			end, 8)
 			for _ = 1, 3 do
 				local dc = getDriver()
-				local b = dc.env.WuberDriveButton
+				local b = dc.env.WappiDriveButton
 				if cust() == nil then break end
 				if b and H.visible(b) then dc:clickOn(b) end
 				waitFor(w, function() return cust() == nil end, 2)

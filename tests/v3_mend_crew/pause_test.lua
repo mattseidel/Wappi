@@ -7,7 +7,7 @@ local function open()
 	local w = T.newWorld()
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 20,
-		saved = { Wuber = { chars = { ["ana smith"] = { captain = "", wizard = true, crew = crew } } } } })
+		saved = { Wappi = { chars = { ["ana smith"] = { captain = "", wizard = true, crew = crew } } } } })
 	a.crewRule = true
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = "Undercity", class = "MAGE" }) end
 	T.settle(w)

@@ -38,13 +38,13 @@ test("ui.driver.messages r13 I6: every placeholder chip is sized to its word, fo
 				looked = looked + 1
 				local lab = b.label
 				local text = lab:GetText()
-				local need = W.Theme.MeasureText(text, lab.wuberBase or 11, lab.wuberWeight)
+				local need = W.Theme.MeasureText(text, lab.wappiBase or 11, lab.wappiWeight)
 				if H.truncation(lab) then bad[#bad + 1] = text .. " is cut short" end
-				-- the game's own width for a Wuber font can run past our measure (a font loads late): a
+				-- the game's own width for a Wappi font can run past our measure (a font loads late): a
 				-- chip's word is never held to a width that only just fits
 				local room = H.textRoom(lab)
 				if room and room < need * 1.08 then bad[#bad + 1] = ("%s: held to %d px, its word needs %d (no spare)"):format(text, room, need) end
-				if lab.wuberPx ~= lab.wuberBase then bad[#bad + 1] = text .. " is shrunk to fit (" .. tostring(lab.wuberPx) .. " px)" end
+				if lab.wappiPx ~= lab.wappiBase then bad[#bad + 1] = text .. " is shrunk to fit (" .. tostring(lab.wappiPx) .. " px)" end
 				if b:GetWidth() < need + 16 then bad[#bad + 1] = ("%s: the chip is %d wide, its word needs %d and some room"):format(text, b:GetWidth(), need) end
 				local br, er = H.rect(b), H.rect(e)
 				if br.l + br.w > er.l + er.w + 0.5 then bad[#bad + 1] = text .. " runs off the editor" end
@@ -99,12 +99,12 @@ test("ui.driver.messages 2.3.2 S5: the tip preview is never below the fare; Gree
 	local listed = row("greet")
 	s.edit("greet")
 	w:advance(1)
-	eq(s.editor.prev.wuberText or s.editor.prev:GetText(), listed, "Greeting: the editor reads as the list")
+	eq(s.editor.prev.wappiText or s.editor.prev:GetText(), listed, "Greeting: the editor reads as the list")
 	eq(#w.errors, 0, "Lua errors (" .. table.concat(w.errors, "; ") .. ")")
 	T.clean(w)
 end)
 
--- (BRIEF20 B6, design round 4) a chip's tip never covers the "118 / 190" counter above the row; since Wuber's own tip
+-- (BRIEF20 B6, design round 4) a chip's tip never covers the "118 / 190" counter above the row; since Wappi's own tip
 -- card (design 4, I2) the chip asks for no side and the card's own order applies (beside the chip, never over it)
 test("ui.driver.messages BRIEF20 B6: a placeholder chip's tooltip never covers the counter or the chip", function()
 	local w = T.newWorld()
@@ -131,9 +131,9 @@ test("ui.driver.messages BRIEF20 B6: a placeholder chip's tooltip never covers t
 	for _, b in ipairs(e.chips) do if b.code == "{price}" then chip = b end end
 	ok(chip, "the {price} chip exists")
 	S[chip].scripts.OnEnter(chip)
-	local card = d.env.WuberTip
+	local card = d.env.WappiTip
 	ok(card and card:IsShown() and W.Theme.TipOwner() == chip, "its tip card shows")
-	eq(chip.wuberTip.anchor, nil, "the chip asks for no side")
+	eq(chip.wappiTip.anchor, nil, "the chip asks for no side")
 	local m = e.meter
 	ok(card:GetTop() <= m:GetBottom() or card:GetBottom() >= m:GetTop() or card:GetRight() <= m:GetLeft() or card:GetLeft() >= m:GetRight(), "the card is clear of the counter")
 	ok(card:GetBottom() >= chip:GetTop() or card:GetTop() <= chip:GetBottom() or card:GetLeft() >= chip:GetRight() or card:GetRight() <= chip:GetLeft(), "and of the chip")
@@ -253,7 +253,7 @@ local function openBlockedDriver(w, name, opts)
 		class = "WARLOCK",
 		money = 100000,
 		shards = 12,
-		saved = { Wuber = { coach = true, chars = { ["anita lift"] = { wizard = true } } } },
+		saved = { Wappi = { coach = true, chars = { ["anita lift"] = { wizard = true } } } },
 		screenW = opts.screenW,
 		screenH = opts.screenH,
 		physW = opts.physW,

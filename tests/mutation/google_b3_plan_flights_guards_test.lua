@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- guards Wuber/Drive/Plan.lua:305 (callStep asks the same plain summoner twice in one plan)
+-- guards Wappi/Drive/Plan.lua:305 (callStep asks the same plain summoner twice in one plan)
 test("mutation b3 plan flights: callStep asks each plain summoner at most once per plan", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar", class = "MAGE" })
@@ -47,7 +47,7 @@ test("mutation b3 plan flights: callStep asks each plain summoner at most once p
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Plan.lua:361 (raidHold never schedules Changed timer to clear the hold)
+-- guards Wappi/Drive/Plan.lua:361 (raidHold never schedules Changed timer to clear the hold)
 test("mutation b3 plan flights: raidHold schedules re-plan after hold expires", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -82,7 +82,7 @@ test("mutation b3 plan flights: raidHold schedules re-plan after hold expires", 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Plan.lua:565 (oops in macro mode drops uninvite when whisper + uninvite exceeds macro limit)
+-- guards Wappi/Drive/Plan.lua:565 (oops in macro mode drops uninvite when whisper + uninvite exceeds macro limit)
 test("mutation b3 plan flights: oops in macro mode truncates whisper and keeps uninvite", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -103,7 +103,7 @@ test("mutation b3 plan flights: oops in macro mode truncates whisper and keeps u
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Plan.lua:568 (oops in chat box mode skips uninvite)
+-- guards Wappi/Drive/Plan.lua:568 (oops in chat box mode skips uninvite)
 test("mutation b3 plan flights: oops in chat box mode still uninvites and queues box whisper", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -120,7 +120,7 @@ test("mutation b3 plan flights: oops in chat box mode still uninvites and queues
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Plan.lua:571 (oops in whisper-off mode skips uninvite)
+-- guards Wappi/Drive/Plan.lua:571 (oops in whisper-off mode skips uninvite)
 test("mutation b3 plan flights: oops with whispers off still uninvites", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -156,14 +156,14 @@ end
 local function lastF(w, from)
 	local last
 	for _, e in ipairs(w:messages() or {}) do
-		if e.from == from and e.prefix == "WUBER" and e.result == 0 and e.text:find("^F~") then
+		if e.from == from and e.prefix == "WAPPI" and e.result == 0 and e.text:find("^F~") then
 			last = e.text
 		end
 	end
 	return last
 end
 
--- guards Wuber/Net/Flights.lua:93 (asked-for flight prices ranked last instead of first)
+-- guards Wappi/Net/Flights.lua:93 (asked-for flight prices ranked last instead of first)
 test("mutation b3 plan flights: asked flight entry is ranked first in F message", function()
 	local w = T.newWorld()
 	local d, r = setupFlightsPeer(w)
@@ -186,7 +186,7 @@ test("mutation b3 plan flights: asked flight entry is ranked first in F message"
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Flights.lua:105 (rank comparison ~= flipped to == breaks sort order)
+-- guards Wappi/Net/Flights.lua:105 (rank comparison ~= flipped to == breaks sort order)
 test("mutation b3 plan flights: pick sorts higher-ranked wanted entry before lower-ranked newer entry", function()
 	local w = T.newWorld()
 	local d, r = setupFlightsPeer(w)
@@ -213,7 +213,7 @@ test("mutation b3 plan flights: pick sorts higher-ranked wanted entry before low
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Flights.lua:118 (size not incremented, packing F message over 250 bytes)
+-- guards Wappi/Net/Flights.lua:118 (size not incremented, packing F message over 250 bytes)
 test("mutation b3 plan flights: pick caps F message at FLY_BYTES", function()
 	local w = T.newWorld()
 	local d, r = setupFlightsPeer(w)
@@ -235,7 +235,7 @@ test("mutation b3 plan flights: pick caps F message at FLY_BYTES", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Flights.lua:172 (retry flag not cleared, blocking later cooldown retries)
+-- guards Wappi/Net/Flights.lua:172 (retry flag not cleared, blocking later cooldown retries)
 test("mutation b3 plan flights: retry flag clears after cooldown retry so later wants also retry", function()
 	local w = T.newWorld()
 	local d, r = setupFlightsPeer(w)
@@ -264,7 +264,7 @@ test("mutation b3 plan flights: retry flag clears after cooldown retry so later 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Flights.lua:173 (cooldown retry timer never calls CX.flyMaybe)
+-- guards Wappi/Net/Flights.lua:173 (cooldown retry timer never calls CX.flyMaybe)
 test("mutation b3 plan flights: cooldown retry timer sends wanted flight after gap", function()
 	local w = T.newWorld()
 	local d, r = setupFlightsPeer(w)

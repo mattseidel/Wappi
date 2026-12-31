@@ -37,7 +37,7 @@ end
 
 -- the handset round the window (bezel, status bar, home strip), in UIParent units
 local function phoneBox(env, W)
-	local win = env.WuberFrame
+	local win = env.WappiFrame
 	local k = win:GetEffectiveScale() / env.UIParent:GetEffectiveScale()
 	local P = W.UI.PHONE
 	return { l = (win:GetLeft() - P.bezel) * k, r = (win:GetRight() + P.bezel) * k,
@@ -62,7 +62,7 @@ test("r31 b console: no clear place beside the opened-out phone, the console nev
 		ok(W.UI.Fold.IsUnfolded(), screen .. ": control: the page opens out")
 		ok(W.Drive.Button.Floating(), screen .. ": control: the button floats")
 		local ph = phoneBox(env, W)
-		local mini = rectK(env, env.WuberDriveMini)
+		local mini = rectK(env, env.WappiDriveMini)
 		ok(not meets(mini, ph), screen .. ": the console (" .. fmt(mini) .. ") is not over the phone (" .. fmt(ph) .. ")")
 		T.clean(w)
 	end
@@ -95,23 +95,23 @@ test("r31 b console: a long list on a 1920x1080 screen at size 2.2: the whole co
 	local n = withRiders(w, d, W)
 	ok(n >= 5, "control: a long list (" .. n .. " riders)")
 	ok(W.Drive.Button.Floating() and not W.Drive.Button.Solo(), "control: the button floats with its console")
-	local b, m = rectK(env, env.WuberDriveButton), rectK(env, env.WuberDriveMini)
+	local b, m = rectK(env, env.WappiDriveButton), rectK(env, env.WappiDriveMini)
 	ok(b and b.t <= WIDE[2] + 0.5 and b.b >= -0.5, "the button is on the screen (" .. fmt(b) .. ")")
 	ok(m and m.b >= -0.5 and m.t <= WIDE[2] + 0.5, "the console is on the screen (" .. fmt(m) .. ")")
-	local mini = env.WuberDriveMini
+	local mini = env.WappiDriveMini
 	local rows = shownRows(mini)
 	ok(rows >= 1, "it still shows riders (" .. rows .. ")")
 	ok(mini.more:IsShown(), "the more line shows")
-	eq(mini.more:GetText(), "+" .. (n - rows) .. " more in Wuber's Drive tab", "it counts the riders left out")
+	eq(mini.more:GetText(), "+" .. (n - rows) .. " more in Wappi's Drive tab", "it counts the riders left out")
 	T.clean(w)
 	-- a taller screen: all four rows
 	w, d, W = sizedDriver({ 1365, 1365, 1920, 1920 })
 	env = d.env
 	n = withRiders(w, d, W)
-	mini = env.WuberDriveMini
+	mini = env.WappiDriveMini
 	ok(mini and mini:IsVisible(), "tall screen: the console shows")
 	eq(shownRows(mini), 4, "tall screen: four rows")
-	eq(mini.more:GetText(), "+" .. (n - 4) .. " more in Wuber's Drive tab", "tall screen: the rest in the Drive tab")
+	eq(mini.more:GetText(), "+" .. (n - 4) .. " more in Wappi's Drive tab", "tall screen: the rest in the Drive tab")
 	T.clean(w)
 end)
 
@@ -128,14 +128,14 @@ test("r31 b console: little room beside the opened-out phone: a shorter console 
 	ok(W.UI.Fold.IsUnfolded(), "control: the page opens out")
 	local ph = phoneBox(env, W)
 	ok(not W.Drive.Button.Solo(), "the button keeps its console")
-	local b, m = rectK(env, env.WuberDriveButton), rectK(env, env.WuberDriveMini)
+	local b, m = rectK(env, env.WappiDriveButton), rectK(env, env.WappiDriveMini)
 	ok(b and not meets(b, ph), "the button (" .. fmt(b) .. ") is off the phone (" .. fmt(ph) .. ")")
 	ok(m and not meets(m, ph), "its console (" .. fmt(m) .. ") is off the phone")
 	ok(m and m.b >= -0.5, "and on the screen")
-	local mini = env.WuberDriveMini
+	local mini = env.WappiDriveMini
 	local rows = shownRows(mini)
 	ok(rows >= 1 and rows < 4, "fewer rows (" .. rows .. ")")
-	eq(mini.more:GetText(), "+" .. (n - rows) .. " more in Wuber's Drive tab", "it counts the riders left out")
+	eq(mini.more:GetText(), "+" .. (n - rows) .. " more in Wappi's Drive tab", "it counts the riders left out")
 	-- the window shut: four rows again
 	W.UI.Toggle(false)
 	w:advance(3)
@@ -159,27 +159,27 @@ test("r31 b console: on Earnings the floating button never covers the Me | Crew 
 		-- where they still meet the button lies above the window, clickable); the old promise holds for the automatic place
 		W.Drive.Button.Place()
 		w:advance(1)
-		local before = pos and rectK(env, env.WuberDriveButton) or nil
+		local before = pos and rectK(env, env.WappiDriveButton) or nil
 		local placed = pos and true or false
 		W.Drive.Crew = function() return { { name = "Anita Lift", key = W.myKey, me = true }, { name = "Bea Jones", key = "bea jones" } } end
 		openOn(w, W, "earnings")
 		local s = W.Mod("UI.Driver.Screens").st.screens.earnings
 		ok(s and s.who, "control: the Me | Crew switch")
 		local tag = "place " .. i .. ": "
-		local b = rectK(env, env.WuberDriveButton)
+		local b = rectK(env, env.WappiDriveButton)
 		-- (round 244) where the button alone sits is no longer fixed to a screen corner: it goes where it covers no clickable control
 		-- of the phone (tests/r244/r244_hunt07_test.lua); what this test keeps is that it is not over the Me | Crew switch
 		if placed then
 			if before then ok(b and math.abs(b.l - before.l) < 0.5 and math.abs(b.b - before.b) < 0.5, tag .. "the placed button stayed (" .. fmt(b) .. " vs " .. fmt(before) .. ")") end
 		else
-			ok(not (env.WuberDriveMini and env.WuberDriveMini:IsVisible()), tag .. "its console waits")
+			ok(not (env.WappiDriveMini and env.WappiDriveMini:IsVisible()), tag .. "its console waits")
 		end
 		for j, sb in ipairs(s.who.buttons or {}) do
 			local r = rectK(env, sb)
 			ok(r, tag .. "control: the switch's button " .. j)
 			if placed then
 				-- over the switch it lies above it and takes the click: nothing is hidden under it
-				ok(not meets(b, r) or env.WuberDriveButton:GetFrameStrata() == "FULLSCREEN_DIALOG", tag .. "the placed button is not under the switch")
+				ok(not meets(b, r) or env.WappiDriveButton:GetFrameStrata() == "FULLSCREEN_DIALOG", tag .. "the placed button is not under the switch")
 			else
 				ok(not meets(b, r), tag .. "the button (" .. fmt(b) .. ") is not over " .. (j == 1 and "Me" or "Crew") .. " (" .. fmt(r) .. ")")
 			end

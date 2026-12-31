@@ -1,4 +1,4 @@
--- tests/v3_slots_eats/setup.lua: Mages and a buyer in their real Wuber windows, for the tests of ordering, the Mage's console and the handover.
+-- tests/v3_slots_eats/setup.lua: Mages and a buyer in their real Wappi windows, for the tests of ordering, the Mage's console and the handover.
 --   local X = dofile(T.dir .. "/v3_slots_eats/setup.lua")(T)
 -- Every button is found by its words and pressed where it is drawn, and what happened is read from the messages and the order: the tests stay
 -- the same while the three screens are drawn anew. Only X.card knows a field, the one Ride home's card keeps in version 3.
@@ -59,7 +59,7 @@ return function(T)
 		T.clean(S.w)
 	end
 
-	-- the page of Wuber Eats, or its row on Ride home, or nil while neither shows
+	-- the page of Wappi Eats, or its row on Ride home, or nil while neither shows
 	function X.card(c)
 		local page = c.W.Mod("UI.Eats.Card").page
 		if page and H.visible(page.frame) then return page.frame end
@@ -166,7 +166,7 @@ return function(T)
 		S.w:advance(1)
 		eq(X.state(S.b), "accepted", "control: the Mage said yes")
 	end
-	-- "I got it" comes when the Mage is near, as far as the buyer's Wuber knows (or two minutes after the yes)
+	-- "I got it" comes when the Mage is near, as far as the buyer's Wappi knows (or two minutes after the yes)
 	function X.near(S)
 		for _ = 1, 20 do
 			if X.button(S.b, "I got it") then break end

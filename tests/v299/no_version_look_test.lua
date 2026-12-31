@@ -38,7 +38,7 @@ local function beaconOf(state, i)
 	return { dest = i % 2 == 0 and SPOT or "Grom'gol Base Camp", mapID = 1413, x = 0.6271, y = 0.3704, price = i % 3 == 0 and 99999999 or PRICE,
 		service = i % 2 == 0 and "Ana Rides" or LONG, state = state, team = 3, seats = 40, queue = 40, summoner = i % 2 == 0 and "Cal Brown" or LONG,
 		danger = 2, dangerSecs = 999, showPass = true, avgSummon = 900, rank = 99999, onCall = true, ahead = 2, guildHouse = true, glow = "X",
-		wuberHour = true, unlisted = i % 4 == 0 or nil, badge = "crystal" }
+		wappiHour = true, unlisted = i % 4 == 0 or nil, badge = "crystal" }
 end
 
 for _, ver in ipairs(EVERY) do
@@ -47,12 +47,12 @@ for _, ver in ipairs(EVERY) do
 		if ver ~= "now" then
 			dir, why = release("v" .. ver)
 			if not dir then print("SKIP 299 no version look, " .. ver .. ": " .. tostring(why)) return end
-			if not H.ADDONS["Wuber (" .. dir .. ")"] then H.ADDONS["Wuber (" .. dir .. ")"] = dir end
+			if not H.ADDONS["Wappi (" .. dir .. ")"] then H.ADDONS["Wappi (" .. dir .. ")"] = dir end
 		end
 		local w = T.newWorld({ seed = 9 })
 		local i, state = 1, "open"
 		local function start(saved)
-			local c = Swarm.addClient(w, ANA, { light = true, driver = true, addonDirs = dir and { Wuber = dir } or nil, saved = saved or { Wuber = { vig = true, vigSeen = true } } })
+			local c = Swarm.addClient(w, ANA, { light = true, driver = true, addonDirs = dir and { Wappi = dir } or nil, saved = saved or { Wappi = { vig = true, vigSeen = true } } })
 			local guid = c.env.UnitGUID
 			c.env.UnitGUID = function(unit) if unit == "player" then return "Player-" .. 7401 .. "-0A1B2C3D" end return guid(unit) end
 			c.env.GetRealmName = function() return "CAMWOW EU4 Realm 7 with a long name" end
@@ -97,7 +97,7 @@ for _, ver in ipairs(EVERY) do
 	end)
 end
 
--- the whole window, as a player drives: a crew, a ride, paused, raid mode, a /reload in the middle; the crew's own windows run Wuber too
+-- the whole window, as a player drives: a crew, a ride, paused, raid mode, a /reload in the middle; the crew's own windows run Wappi too
 for _, ver in ipairs({ "2.6.4", "2.7.2", "2.8.2", "2.9.5", "2.9.8", "now" }) do
 	test("299 no version look: a whole " .. ver .. " window with a crew, a ride, raid mode and a /reload: every D of everybody names its version", function()
 		local dir, why
@@ -107,10 +107,10 @@ for _, ver in ipairs({ "2.6.4", "2.7.2", "2.8.2", "2.9.5", "2.9.8", "now" }) do
 		end
 		local w = H.NewWorld({})
 		local function crew()
-			return { Wuber = { chars = { ["ana smith"] = { wizard = true, price = 12000, captain = "",
+			return { Wappi = { chars = { ["ana smith"] = { wizard = true, price = 12000, captain = "",
 				crew = { { name = "Cal Brown", role = "helper", app = true }, { name = "Bob Helper", role = "helper", app = false } } } } } }
 		end
-		local dirs = dir and { Wuber = dir } or nil
+		local dirs = dir and { Wappi = dir } or nil
 		w:addBot("Bob Helper", { spot = "Undercity", class = "MAGE" })
 		local d = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 20, addonDirs = dirs, saved = crew(), allowMissing = true })
 		local c = w:addClient("Cal Brown", { spot = "Undercity", class = "MAGE", addonDirs = dirs, allowMissing = true })
@@ -331,12 +331,12 @@ test("299 no version look: a driver who updates or steps back in the middle of a
 			if ver ~= "now" then
 				local dir, why = release("v" .. ver)
 				if not dir then print("SKIP 299 no version look, update " .. ver .. ": " .. tostring(why)) have = false break end
-				dirs[ver] = { Wuber = dir }
+				dirs[ver] = { Wappi = dir }
 			end
 		end
 		if have then
 			local w, r = world(12)
-			local c = Swarm.addClient(w, ANA, { light = true, driver = true, addonDirs = dirs[way[1]], saved = { Wuber = { vig = true, vigSeen = true } } })
+			local c = Swarm.addClient(w, ANA, { light = true, driver = true, addonDirs = dirs[way[1]], saved = { Wappi = { vig = true, vigSeen = true } } })
 			local function drive()
 				c.W.SetLocalDriver(function() return { dest = SPOT, mapID = 1413, x = 0.62, y = 0.37, price = PRICE, service = "Ana Rides", state = "open", team = 1, seats = 4, queue = 0 } end)
 				if c.W.SetRuleset then c.W.SetRuleset("EU-PvE") end

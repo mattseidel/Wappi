@@ -33,7 +33,7 @@ local function setup(opts)
 		spot = SPOT,
 		class = "WARLOCK",
 		crewRule = true,
-		saved = { Wuber = { coach = true, chars = chars } },
+		saved = { Wappi = { coach = true, chars = chars } },
 	})
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	w:addBot(CAL, { spot = SPOT, class = "MAGE" })
@@ -58,7 +58,7 @@ test("you are open 1: open and listed shows green header with place and price, a
 	ok(hdr and hdr:IsShown(), "open header is shown on console")
 	ok(hasVisible(a, "YOU ARE OPEN"), "console shows YOU ARE OPEN")
 	ok(hasVisible(a, "YOU ARE OPEN in Undercity for 1g"), "console shows place and price")
-	ok(not hasVisible(a, "riders see you"), "no claim that riders see the driver: Wuber cannot know it")
+	ok(not hasVisible(a, "riders see you"), "no claim that riders see the driver: Wappi cannot know it")
 
 	local tr, tg, tb = hdr.title:GetTextColor()
 	ok(tg > tr and tg > tb, "YOU ARE OPEN title is green")
@@ -77,7 +77,7 @@ test("you are open 1: open and listed shows green header with place and price, a
 
 	-- Also shown on the mini console
 	DR.Button.Floating = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	local m0 = W.UI.drive and W.UI.drive.mini
 	if m0 then m0.dirty = true end
@@ -123,7 +123,7 @@ test("you are open 2: paused for crew shows red line with Invite my crew and Cre
 
 	-- Mini console also shows red header + buttons
 	DR.Button.Floating = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	local m0 = W.UI.drive and W.UI.drive.mini
 	if m0 then m0.dirty = true end
@@ -151,7 +151,7 @@ test("you are open 3: crew on call shows busy line with Invite my crew", functio
 
 	-- Mini console also shows on-call header + Invite my crew
 	DR.Button.Floating = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	local m0 = W.UI.drive and W.UI.drive.mini
 	if m0 then m0.dirty = true end
@@ -202,7 +202,7 @@ test("you are open 5: mini console Crew opens main window on the Crew page when 
 	ok(not W.UI.IsShown(), "main window is closed")
 
 	DR.Button.Floating = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	local m0 = W.UI.drive and W.UI.drive.mini
 	if m0 then m0.dirty = true end

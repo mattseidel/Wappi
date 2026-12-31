@@ -3,7 +3,7 @@
 -- local N = dofile(T.dir .. "/lib/next_first.lua")(T)
 -- local r = N.play({ pay = "opened" })
 --   r.log      every press: { t, said (the words on the button), sub, did ("cast Eve", "trade", "thanks Dan", "nothing"...), ready }
---              ready: somebody could be summoned by this Warlock as the press came (by the world, not by Wuber's word)
+--              ready: somebody could be summoned by this Warlock as the press came (by the world, not by Wappi's word)
 --   r.casts    { who, at, over } as the world has them; r.gaps: seconds from the end of a cast to the start of the next one
 --   r.wasted   presses that did not summon although somebody was ready (not counted: the first HOLD seconds after the own portal, when
 --              the button lets another Warlock's word come in, DR.TurnHold); r.paid[name] copper; r.owes what this window has them owing
@@ -24,11 +24,11 @@ return function(T)
 	local function first(name) return name:match("^%S+") end
 	local function copy(t) local out = {} for k, v in pairs(t) do out[k] = v end return out end
 
-	-- o.captain: "me" (this window's own crew), "two" (this window follows Bea, who leads), "off" (the same, and Bea has a Wuber older than
-	--   3.0.0 with the next rider switched off), "unheard" (the same, and Bea's Wuber never says it: an older one, or a lost message)
-	-- o.set: { option = value } on the captain's window; o.mine: the same on this window; o.saved: { option = value } as an older Wuber
+	-- o.captain: "me" (this window's own crew), "two" (this window follows Bea, who leads), "off" (the same, and Bea has a Wappi older than
+	--   3.0.0 with the next rider switched off), "unheard" (the same, and Bea's Wappi never says it: an older one, or a lost message)
+	-- o.set: { option = value } on the captain's window; o.mine: the same on this window; o.saved: { option = value } as an older Wappi
 	--   saved it on the captain's window
-	-- o.crew "bots": the two others are Mages without Wuber (else Warlock windows of the same player)
+	-- o.crew "bots": the two others are Mages without Wappi (else Warlock windows of the same player)
 	-- o.invite: riders ask by whisper and are invited (else they are in the group and on the list from the start)
 	function N.setup(o)
 		o = o or {}
@@ -41,7 +41,7 @@ return function(T)
 			for _, n in ipairs({ N.ME, N.TWO, N.THREE }) do
 				if n ~= me then crew[#crew + 1] = { name = n, role = n == N.ME and "lock" or others, app = others == "lock" or nil } end
 			end
-			return { Wuber = { drive = me == lead and o.saved and { opts = copy(o.saved) } or nil, chars = { [key(me)] = { crew = crew, captain = me == lead and "" or lead, wizard = true, price = FARE,
+			return { Wappi = { drive = me == lead and o.saved and { opts = copy(o.saved) } or nil, chars = { [key(me)] = { crew = crew, captain = me == lead and "" or lead, wizard = true, price = FARE,
 				caster = me == lead and (o.caster or N.ME) or nil } } } }
 		end
 		local s = { w = w, o = o, crew = {} }
@@ -65,7 +65,7 @@ return function(T)
 		if #names > 5 then w:player(lead).group.raid = true w:rosterChanged(w:player(lead).group) end
 		w:advance(1)
 		if o.captain == "unheard" then
-			s.lead.W.Drive.TakeNextWire = function() return "" end -- stub: a captain whose Wuber does not say it
+			s.lead.W.Drive.TakeNextWire = function() return "" end -- stub: a captain whose Wappi does not say it
 		end
 		local L = s.lead.W.Drive
 		L.SetPrice(FARE)
@@ -112,7 +112,7 @@ return function(T)
 	end
 
 	function N.press(s)
-		local b, w = s.me.env.WuberDriveButton, s.w
+		local b, w = s.me.env.WappiDriveButton, s.w
 		local e = { t = w.time - (s.t0 or w.time), said = s.DR.Plan().title, sub = s.DR.Plan().sub, ready = N.anyReady(s), own = w.rituals and w.rituals[N.ME] and true or false }
 		local plan
 		local clicked = b:GetScript("PostClick")
@@ -125,7 +125,7 @@ return function(T)
 		return e
 	end
 
-	-- o.every: seconds between presses (1.5); o.pay: "opened" (they wait for the trade Wuber opens), "self" (they open one at once),
+	-- o.every: seconds between presses (1.5); o.pay: "opened" (they wait for the trade Wappi opens), "self" (they open one at once),
 	--   "never"; o.slow[name]: seconds until they accept the summon (3), false: never; o.type: seconds to type the gold (3); o.sure: seconds from then until they accept (1);
 	--   o.click: seconds the two others need to be at the portal (1);
 	--   o.leave: seconds after paying until they leave the group (nil: they stay); o.limit: seconds (240); o.boxes: Enter sends what is in the box

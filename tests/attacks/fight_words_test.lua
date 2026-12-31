@@ -26,7 +26,7 @@ for _, loc in ipairs({ "deDE", "ruRU" }) do
 			-- (longer to read, and no dearer: since 2.9.6 the first click at a dearer price asks nobody and says so, tests/v296/card_price_test.lua)
 			local S = C.scene({ rider = C.language(loc), price = 100000 })
 			local b = C.open(S, SCREENS.confirm)
-			C.holdsStill(S, b, S.r.env.WuberRequestButton, way, function()
+			C.holdsStill(S, b, S.r.env.WappiRequestButton, way, function()
 				S.a.offer.price, S.a.offer.danger = 98765, 2
 				C.waitFor(S, "the news", function() return S.r.W.drivers[S.akey].price == 98765 end)
 			end, asked)
@@ -35,7 +35,7 @@ for _, loc in ipairs({ "deDE", "ruRU" }) do
 		A.attack("words-moved-" .. tail, "the driver's page: the driver moves to a place with a long name", function()
 			local S = C.scene({ rider = C.language(loc), faction = "Alliance" })
 			local b = C.open(S, SCREENS.confirm)
-			C.holdsStill(S, b, S.r.env.WuberRequestButton, way, function()
+			C.holdsStill(S, b, S.r.env.WappiRequestButton, way, function()
 				S.w:move(T.ANITA, C.LONG_SPOT)
 				C.waitFor(S, "the move", function() return S.r.W.drivers[S.akey].dest == C.LONG_PLACE end)
 			end, function() return toldThenAsked(S, b) end)
@@ -44,7 +44,7 @@ for _, loc in ipairs({ "deDE", "ruRU" }) do
 		A.attack("words-place-" .. tail, "the place's page: a second driver opens, one price becomes a range", function()
 			local S = C.scene({ rider = C.language(loc), second = { price = 98765, state = "busy" } })
 			local b = C.open(S, SCREENS.place)
-			C.holdsStill(S, b, S.r.env.WuberRequestButton, way, function()
+			C.holdsStill(S, b, S.r.env.WappiRequestButton, way, function()
 				S.b.offer.state = "open"
 				C.waitFor(S, "the second driver", function() local d = S.r.W.drivers[S.bkey] return d and d.state == "open" end)
 			end, asked, loc == "ruRU") -- (3.0.0: in Russian the words change and none needs another line, the sentence about the pick has its own)

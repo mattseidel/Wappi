@@ -13,7 +13,7 @@ local function mini(shards)
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	local s = { shards = shards, can = true, paused = false }
 	D.FuelInfo = function() return s.shards, "accent", "tip", 1 end
@@ -36,11 +36,11 @@ local function whole(a, m, tag)
 	for _, pill in ipairs({ m.pause, m.close }) do
 		local word = tostring(pill.label:GetText())
 		ok(not pill.label:IsTruncated() and H.truncation(pill.label) == nil, "not cut: " .. word .. ", " .. tag)
-		eq(pill.label.wuberPx, SIZE.sub, "at the pill's own size: " .. word .. ", " .. tag)
+		eq(pill.label.wappiPx, SIZE.sub, "at the pill's own size: " .. word .. ", " .. tag)
 		local room = pill:GetWidth() - pill:GetHeight()
 		ok(a.W.Theme.MeasureText(word, "sub", "medium") <= room + 0.01, "the pill holds its label and its padding: " .. word .. ", " .. tag)
 	end
-	eq(m.fuel.num.wuberPx, SIZE.caption, "the shard words at their own size: " .. tag)
+	eq(m.fuel.num.wappiPx, SIZE.caption, "the shard words at their own size: " .. tag)
 	ok(H.truncation(m.fuel.num) == nil, "the shard words whole: " .. tag)
 	ok(m.fuel:GetLeft() - m.pause:GetRight() >= 8 and m.close:GetLeft() - m.fuel:GetRight() >= 8, "8 clear each side of the gauge: " .. tag)
 	ok(m.pause:GetLeft() >= m:GetLeft() + 7.99 and m.close:GetRight() <= m:GetRight() - 7.99, "the pills inside the console: " .. tag)
@@ -61,7 +61,7 @@ test("d3 q1 mini: at the tour's float size the console is exactly as wide as the
 		ok(m and m:IsShown() and m.pause:IsShown(), "the console: " .. tag)
 		eq(m.pause.label:GetText(), c.pause, "the left pill")
 		-- (2.6.0) the gauge is the number and the soul shard picture; the words are its tooltip
-		eq(m.fuel.num.wuberText, tostring(c.shards), "the shard number")
+		eq(m.fuel.num.wappiText, tostring(c.shards), "the shard number")
 		eq(m.close.label:GetText(), "Stop driving", "the right pill")
 		ok(math.abs(m:GetWidth() - WIDTH) < 0.01, "as wide as the button, " .. tag .. ": " .. tostring(m:GetWidth()))
 		ok(math.abs(m:GetLeft() - DR.button:GetLeft()) < 0.01 and math.abs(m:GetRight() - DR.button:GetRight()) < 0.01,

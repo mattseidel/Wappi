@@ -1,4 +1,4 @@
--- tests/lib/rings.lua: helpers of the rings build (Wuber/Net/Rings.lua and the Ring* files).
+-- tests/lib/rings.lua: helpers of the rings build (Wappi/Net/Rings.lua and the Ring* files).
 -- Loaded by a test as   local R = dofile(T.dir .. "/lib/rings.lua")(T)
 --
 -- The switch:
@@ -16,7 +16,7 @@
 --   R.compose(f, g, ...)   one rewrite that applies them in order
 -- Comparing runs:
 --   R.traffic(w)            one string per addon message the world saw (time, sender, chat type, target, kind, text, result)
---   R.snapshot(w)           per client: name, sorted W.drivers keys, a digest of its saved data (WuberDB)
+--   R.snapshot(w)           per client: name, sorted W.drivers keys, a digest of its saved data (WappiDB)
 --   R.run(scenario, rewrite, opts)    one fresh world (same seed every time), the scenario run in it
 --   R.same(scenario, opts)  the scenario twice, switches forced off and stripped; .problems is empty when the two
 --                           runs sent the same messages at the same times and ended with the same saved data
@@ -28,7 +28,7 @@
 --               The code list (kind I, K.CODES_ON) is pinned off the same way unless opts.codes is set (rings_265_codes_test)
 --               So is the question before a told driver is listed (2.9.15, NETK.REACH_GATE), unless opts.reach is set
 -- The hook guard (tests/net/rings_switch_test.lua uses these):
---   R.isHookLine(line), R.hookProblems(path, text), R.ringFileProblems(path, text), R.loadProbe(path, text), R.wuberFiles()
+--   R.isHookLine(line), R.hookProblems(path, text), R.ringFileProblems(path, text), R.loadProbe(path, text), R.wappiFiles()
 return function(T)
 	local R = {}
 
@@ -62,7 +62,7 @@ return function(T)
 
 	-- The first switch ALONE: its definition line turned on, the list switch (when there is one) off.
 	function R.on(addon, file, text)
-		if addon ~= "Wuber" or norm(file) ~= "Core/Base.lua" then return text end
+		if addon ~= "Wappi" or norm(file) ~= "Core/Base.lua" then return text end
 		local out, count = setSwitches(text, "W%.RINGS_ON", "true")
 		if count ~= 1 then
 			error("R.on: the definition line of W.RINGS_ON is in Core/Base.lua " .. count .. " times, not once", 0)
@@ -73,7 +73,7 @@ return function(T)
 	-- Every switch definition line of Core/Base.lua turned on, or off.
 	local function all(value, who)
 		return function(addon, file, text)
-			if addon ~= "Wuber" or norm(file) ~= "Core/Base.lua" then return text end
+			if addon ~= "Wappi" or norm(file) ~= "Core/Base.lua" then return text end
 			local out, count = setSwitches(text, "W%.RINGS_[A-Z_]*ON", value)
 			if count == 0 then error(who .. ": no switch definition line in Core/Base.lua", 0) end
 			return out
@@ -90,7 +90,7 @@ return function(T)
 
 	-- Hook lines become empty lines (the line numbers of every file stay the same); a ring file becomes an empty chunk.
 	function R.strip(addon, file, text)
-		if addon ~= "Wuber" then return text end
+		if addon ~= "Wappi" then return text end
 		local f = norm(file)
 		if ringFile[f] then return "" end
 		-- Core/Base.lua keeps its definition lines (the guard takes nothing else there); every other file loses every hook line
@@ -165,7 +165,7 @@ return function(T)
 	function R.traffic(w)
 		local out = {}
 		for i, e in ipairs(w.addonLog) do
-			local kind = e.prefix == "WUBER" and tostring(e.text):match("^([^~]*)") or e.prefix
+			local kind = e.prefix == "WAPPI" and tostring(e.text):match("^([^~]*)") or e.prefix
 			out[i] = ("%.3f|%s|%s|%s|%s|%s|r=%s%s%s"):format(e.at or -1, tostring(e.from), tostring(e.chatType),
 				tostring(e.target or ""), tostring(kind), tostring(e.text), tostring(e.result),
 				e.channel and ("|ch=" .. e.channel) or "", e.dropped and "|dropped" or "")
@@ -220,7 +220,7 @@ return function(T)
 			local keys = {}
 			for k in pairs(c.W and c.W.drivers or {}) do keys[#keys + 1] = k end
 			table.sort(keys)
-			out[#out + 1] = { name = c.player.name, drivers = table.concat(keys, ","), db = R.digest(c.env.WuberDB) }
+			out[#out + 1] = { name = c.player.name, drivers = table.concat(keys, ","), db = R.digest(c.env.WappiDB) }
 		end
 		return out
 	end
@@ -390,7 +390,7 @@ return function(T)
 			return nil
 		end, __newindex = function(_, k) say("sets the global " .. tostring(k)) end })
 		setfenv(chunk, env)
-		local ok, e = pcall(chunk, "Wuber", W)
+		local ok, e = pcall(chunk, "Wappi", W)
 		if not ok then say("stopped at load: " .. tostring(e)) end
 		return problems
 	end
@@ -407,9 +407,9 @@ return function(T)
 		return s
 	end
 
-	-- Every .lua file under Wuber/, as paths relative to it ("Net/Inbox.lua"), sorted.
-	function R.wuberFiles()
-		local root = T.H.ADDONS.Wuber
+	-- Every .lua file under Wappi/, as paths relative to it ("Net/Inbox.lua"), sorted.
+	function R.wappiFiles()
+		local root = T.H.ADDONS.Wappi
 		local out = {}
 		local function walk(dir, rel)
 			for _, path in ipairs(T.H.listFiles(dir)) do

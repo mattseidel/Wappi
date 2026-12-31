@@ -1,9 +1,9 @@
--- tools/rec/probe-labels.lua: Wuber's real label strings for the probe (job 2893, Fable item 4).
+-- tools/rec/probe-labels.lua: Wappi's real label strings for the probe (job 2893, Fable item 4).
 --
 --   lua5.1 tools/layout-check.lua --collect-labels <strings.lua> [--config ...]     1. every string the layout sweep draws, with its font, size and box
 --   lua5.1 tools/rec/probe-labels.lua data <strings.lua> <labels.lua> [--scales 1,1.15,1.5]
 --        2. the probe's list: P.LABELS = { hash, scales, rows = { text, font, path, size, box, maxLines, wrap, raw } }, as a Lua chunk
---           that the probe's generator (WuberProbe tools/gen-data.lua) appends to Data.lua. 'raw' is the font's own advance width (no ratio),
+--           that the probe's generator (WappiProbe tools/gen-data.lua) appends to Data.lua. 'raw' is the font's own advance width (no ratio),
 --           'hash' is tests/lib/probe_learn.lua L.hash over the words, so a later run says "N of M current strings unmeasured".
 --   lua5.1 tools/rec/probe-labels.lua derive <strings.lua> <fixture.lua> --keep <text> ... [--cut <text> ...] [--note <words>]
 --        3. a DERIVED fixture (source = "derived", never "game": the evidence ledger does not count it as measured): the rows whose text is in
@@ -16,13 +16,13 @@ local root = here .. "/../.."
 local PL = dofile(root .. "/tests/lib/probe_learn.lua")
 local M = {}
 
-local WUBER_FONTS = "Interface\\AddOns\\Wuber\\Media\\fonts\\"
+local WAPPI_FONTS = "Interface\\AddOns\\Wappi\\Media\\fonts\\"
 function M.fontPath(base)
 	base = tostring(base):lower()
-	if base:find("^inter") then return WUBER_FONTS .. base:gsub("^inter", "Inter") end
+	if base:find("^inter") then return WAPPI_FONTS .. base:gsub("^inter", "Inter") end
 	if base == "frizqt__.ttf" then return "Fonts\\FRIZQT__.TTF" end
 	if base == "arialn.ttf" then return "Fonts\\ARIALN.TTF" end
-	return WUBER_FONTS .. base
+	return WAPPI_FONTS .. base
 end
 
 local function q(s) return (("%q"):format(s):gsub("\\\n", "\\n")) end

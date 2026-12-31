@@ -19,7 +19,7 @@ test("big button: while a driver is asked the page says so in the big place, and
 	c:clickAt(S.spot(c, "Asking %s..."))
 	w:advance(0.5)
 	eq(table.concat(did, ", "), "", "a click there does nothing")
-	P.clickWords(c, "Cancel request", "WuberCancelButton")
+	P.clickWords(c, "Cancel request", "WappiCancelButton")
 	w:advance(0.5)
 	eq(table.concat(did, ", "), "cancel", "and Cancel still cancels")
 	T.clean(w)

@@ -1,7 +1,7 @@
--- Version 3: nothing of Wuber's opens by itself, unless the player is in the middle of something with another person or asked for it.
+-- Version 3: nothing of Wappi's opens by itself, unless the player is in the middle of something with another person or asked for it.
 -- Long sessions as players live them, with the window shut: login, a wait, flights, a fight, another zone, drivers and riders on the channel,
--- things earned, a new week, WUBER HOUR, a reload. After every half second it is looked at what of Wuber's stands on the game's own screen.
--- The one exception by name: the window at the very first login of an account that never had Wuber (tests/v3_first_open/first_open_test.lua).
+-- things earned, a new week, WAPPI HOUR, a reload. After every half second it is looked at what of Wappi's stands on the game's own screen.
+-- The one exception by name: the window at the very first login of an account that never had Wappi (tests/v3_first_open/first_open_test.lua).
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local up = assert(loadfile(T.dir .. "/lib/by_itself.lua"))(T)
@@ -14,10 +14,10 @@ local MAP = {
 local HOUR = 1797783300 -- 16:15 by the server's clock
 local WEEK = 7 * 86400
 
--- what an older Wuber may have saved: everything that came by itself switched on, or a player who never saw any of it
+-- what an older Wappi may have saved: everything that came by itself switched on, or a player who never saw any of it
 local function saved(kind)
 	if kind == "new" then return nil end
-	return { Wuber = { coach = true, sizeAsked = true, tipsOn = true, newsSeen = "2.9.9", newsCard = true, weeklyRecap = true, midFlight = true,
+	return { Wappi = { coach = true, sizeAsked = true, tipsOn = true, newsSeen = "2.9.9", newsCard = true, weeklyRecap = true, midFlight = true,
 		flightOffers = true, eatsOffers = true, mageTip = true, ridersWaiting = true, helperNudge = true, nextStop = true, onlyWhenOpened = false,
 		rides = { { at = H.EPOCH - 6 * 86400, dest = "Ratchet", driver = "Bea Jones", driverKey = "bea jones", price = 5000 },
 			{ at = H.EPOCH - 5 * 86400, dest = "Undercity", driver = "Bea Jones", driverKey = "bea jones", price = 5000 } } } }
@@ -43,7 +43,7 @@ local function drove(c)
 	c.W.Fire("DRIVE_NEWS")
 end
 
--- one long session of a player with the window shut; `hour` on: also WUBER HOUR
+-- one long session of a player with the window shut; `hour` on: also WAPPI HOUR
 local function session(w, c, seen, how)
 	seen.advance(w, 90)
 	eq(seen.new(), "", how .. ": after the login")
@@ -68,13 +68,13 @@ local function session(w, c, seen, how)
 	c.env.GetGameTime = function() return 16, 25 end
 	c.env.GetServerTime = function() return HOUR + 600 end
 	seen.advance(w, 30)
-	eq(seen.new(), "", how .. ": WUBER HOUR")
+	eq(seen.new(), "", how .. ": WAPPI HOUR")
 end
 
 for _, kind in ipairs({ "new", "old" }) do
 	for _, class in ipairs({ "WARRIOR", "MAGE", "WARLOCK" }) do
 		local how = (kind == "new" and "a new " or "an old ") .. (class:sub(1, 1) .. class:sub(2):lower())
-		test("no pop-ups: " .. how .. ", window shut: login, drivers, things earned, a fight, a zone, WUBER HOUR, a flight, a reload, a new week: nothing opens", function()
+		test("no pop-ups: " .. how .. ", window shut: login, drivers, things earned, a fight, a zone, WAPPI HOUR, a flight, a reload, a new week: nothing opens", function()
 			local done = up.begin()
 			local w = T.newWorld()
 			local c = T.rider(w, T.TESTCHAR, { class = class, spot = "Orgrimmar", saved = saved(kind), frontDoor = false })
@@ -98,7 +98,7 @@ for _, kind in ipairs({ "new", "old" }) do
 			session(w, c, seen, how .. " in a new week")
 			eq(c.W.UI.IsShown(), false, "the window was never opened")
 			eq(#w.errors, 0, table.concat(w.errors, "; "))
-			-- and what was earned is not lost: it is said when the player opens Wuber
+			-- and what was earned is not lost: it is said when the player opens Wappi
 			c.W.UI.Toggle(true)
 			w:advance(4)
 			ok(#(c.W.db.milestoneNews or {}) > 0, how .. ": what was earned still waits")

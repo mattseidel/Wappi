@@ -1,4 +1,4 @@
-"""tools/make_media.py rebuilds Wuber/Media/click.tga (the glyph of a portal click) byte for byte.
+"""tools/make_media.py rebuilds Wappi/Media/click.tga (the glyph of a portal click) byte for byte.
   python tools/test_make_media_click.py   (needs Pillow)"""
 import importlib.util
 import os
@@ -32,10 +32,10 @@ class ClickGlyph(unittest.TestCase):
             MM.write_tga(fn().convert("RGBA"), out)
             with open(out, "rb") as f:
                 _, fresh_px, fw, fh, _ = RLE.decode_tga_raw(f.read())
-        with open(os.path.join(ROOT, "Wuber", "Media", "click.tga"), "rb") as f:
+        with open(os.path.join(ROOT, "Wappi", "Media", "click.tga"), "rb") as f:
             _, shipped_px, sw, sh, _ = RLE.decode_tga_raw(f.read())
         self.assertEqual((fw, fh), (sw, sh))
-        self.assertEqual(fresh_px, shipped_px, "Wuber/Media/click.tga is not what make_media.py draws: run python tools/make_media.py click")
+        self.assertEqual(fresh_px, shipped_px, "Wappi/Media/click.tga is not what make_media.py draws: run python tools/make_media.py click")
 
 
 if __name__ == "__main__":

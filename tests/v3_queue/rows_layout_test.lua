@@ -38,14 +38,14 @@ local RIDERS = {
 	{ name = "Gus Hill", state = "queued" },
 	{ name = "Zep Ashrender", state = "lead", source = "public", msg = "Any summons to loch modan?", askedFor = "Loch Modan", ask = "ok", replyIs = "live" },
 	{ name = "Eve Night", state = "lead", wantsPrice = true, ask = "queued", replyIs = "grey", told = true },
-	{ name = "Eve Night", state = "joined", source = "wuber", station = "Undercity" },
+	{ name = "Eve Night", state = "joined", source = "wappi", station = "Undercity" },
 	{ name = "Dan Rider", state = "joined", heardVia = "mia runner", summonFailed = true },
-	{ name = "Dan Rider", state = "waiting", source = "wuber" },
+	{ name = "Dan Rider", state = "waiting", source = "wappi" },
 	{ name = "Averylongnam Hill", state = "arrived", baller = true, price = 1255500 },
 	{ name = "Eve Night", state = "arrived", price = 25000, paid = 2000 },
 	{ name = "Averylongnam Hill", state = "arrived", gifted = true, giftHeld = {}, price = 1255500 },
-	{ name = "Dan Rider", state = "waiting", source = "wuber", gifted = true, giftHeld = {}, price = 25000 },
-	{ name = "Zep Ashrender", state = "joined", source = "wuber", gifted = true, price = 25000, station = "Undercity" },
+	{ name = "Dan Rider", state = "waiting", source = "wappi", gifted = true, giftHeld = {}, price = 25000 },
+	{ name = "Zep Ashrender", state = "joined", source = "wappi", gifted = true, price = 25000, station = "Undercity" },
 	{ name = "Eve Night", state = "paid", paid = 5000 },
 }
 local PARTS = { "disc", "name", "what", "right", "more", "give", "given", "heard", "reply", "station", "again", "pass", "addBtn", "replyBtn", "getapp" }
@@ -356,8 +356,8 @@ test("v3 queue rows: the buttons keep clear of the words above them, of each oth
 	end
 end) end)
 
--- (3.0.0) "Get Wuber" is asked for in Options. The row has a button for it only while it waits for the next click, to take it back
-test("v3 queue rows: no Invite to Wuber on a row; Next click sends stands beside the words where it fits, clear of every other part", function() measured(function()
+-- (3.0.0) "Get Wappi" is asked for in Options. The row has a button for it only while it waits for the next click, to take it back
+test("v3 queue rows: no Invite to Wappi on a row; Next click sends stands beside the words where it fits, clear of every other part", function() measured(function()
 	for _, locale in ipairs({ "enUS", "deDE", "koKR", "ruRU" }) do
 		local w, _, W, DR, parent = world(locale)
 		local beside, under = 0, 0
@@ -389,7 +389,7 @@ test("v3 queue rows: no Invite to Wuber on a row; Next click sends stands beside
 	end
 end) end)
 
-test("v3 queue rows: the click that takes Get Wuber back does nothing else, a double click neither", function()
+test("v3 queue rows: the click that takes Get Wappi back does nothing else, a double click neither", function()
 	local w, a, W, DR, parent = world()
 	local asked = true
 	DR.GetAppState = function() return asked and "queued" or "ok" end
@@ -408,7 +408,7 @@ test("v3 queue rows: the click that takes Get Wuber back does nothing else, a do
 	T.clean(w)
 end)
 
-test("v3 queue rows: a rider seen before who has no Wuber: Options is clear of every word and button, on the page and in the small console", function() measured(function()
+test("v3 queue rows: a rider seen before who has no Wappi: Options is clear of every word and button, on the page and in the small console", function() measured(function()
 	for _, locale in ipairs({ "enUS", "deDE", "ruRU" }) do
 		local w, _, W, DR, parent = world(locale)
 		DR.GetAppState = function() return "queued" end

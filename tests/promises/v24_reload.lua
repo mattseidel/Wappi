@@ -214,7 +214,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "snap.auto_invite_can_still_be_oopsed",
 		area = "Reload",
-		text = "A rider Wuber invited by itself who is in your group is still marked as an automatic invite after a /reload, so Oops is still offered.",
+		text = "A rider Wappi invited by itself who is in your group is still marked as an automatic invite after a /reload, so Oops is still offered.",
 		source = "release/CHANGELOG-2.4.0.md (Oops); Drive/Careful.lua CanOops reads c.auto",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", combat = "no" },
@@ -238,7 +238,7 @@ return function(Hunt)
 			local d2 = DR(ctx)
 			local c2 = d2.customers[key(name)]
 			if not c2 then ctx:na("the rider is not on the console after the reload") end
-			if not d2.CanOops(c2) then ctx:fail("A rider Wuber invited by itself is in your group; after a /reload there is no Oops for him any more.") end
+			if not d2.CanOops(c2) then ctx:fail("A rider Wappi invited by itself is in your group; after a /reload there is no Oops for him any more.") end
 		end,
 	}
 
@@ -299,7 +299,7 @@ return function(Hunt)
 			ctx:reload()
 			ctx:advance(5)
 			local r1 = ride(ctx)
-			if not r1 then ctx:fail("You /reload during a ride and Wuber no longer has the ride.") end
+			if not r1 then ctx:fail("You /reload during a ride and Wappi no longer has the ride.") end
 			if r1.driver ~= d or r1.price ~= p or (r1.paid or 0) ~= paid or (r1.tip or 0) ~= tip then
 				ctx:fail("After a /reload the ride reads driver " .. tostring(r1.driver) .. ", fare " .. tostring(r1.price) .. ", paid " .. tostring(r1.paid or 0) .. ", tip " .. tostring(r1.tip or 0) ..
 					" instead of " .. tostring(d) .. ", " .. tostring(p) .. ", " .. tostring(paid) .. ", " .. tostring(tip) .. ".")
@@ -325,7 +325,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "snap.rider_part_payment_kept",
 		area = "Reload",
-		text = "You pay part of the fare, you /reload: Wuber still knows how much you paid and only asks for what is left.",
+		text = "You pay part of the fare, you /reload: Wappi still knows how much you paid and only asks for what is left.",
 		source = "Net/Rides.lua SAVED (paid, price)",
 		kind = "scenario",
 		needs = { role = "rider", ride = "arrived", combat = "no" },
@@ -339,15 +339,15 @@ return function(Hunt)
 			ctx:reload()
 			ctx:advance(5)
 			local r1 = ride(ctx)
-			if not r1 then ctx:fail("You paid part of the fare, /reload, and Wuber no longer has the ride.") end
-			if (r1.paid or 0) ~= half then ctx:fail("You paid " .. half .. " copper of " .. r0.price .. ", /reload, and Wuber says you paid " .. tostring(r1.paid or 0) .. ".") end
+			if not r1 then ctx:fail("You paid part of the fare, /reload, and Wappi no longer has the ride.") end
+			if (r1.paid or 0) ~= half then ctx:fail("You paid " .. half .. " copper of " .. r0.price .. ", /reload, and Wappi says you paid " .. tostring(r1.paid or 0) .. ".") end
 		end,
 	}
 
 	Hunt.promise{
 		id = "snap.rider_tip_kept",
 		area = "Reload",
-		text = "You pay more than the fare as a tip, you /reload: Wuber still shows the tip you gave.",
+		text = "You pay more than the fare as a tip, you /reload: Wappi still shows the tip you gave.",
 		source = "Net/Rides.lua SAVED (paid, tip)",
 		kind = "scenario",
 		needs = { role = "rider", ride = "arrived", combat = "no" },
@@ -364,7 +364,7 @@ return function(Hunt)
 			local r1 = ride(ctx)
 			if not r1 then ctx:na("the paid ride is gone after the reload") end
 			if (r1.paid or 0) ~= a.paid or r1.tip ~= tip0 then
-				ctx:fail("You paid fare plus a 500 copper tip, /reload, and Wuber says paid " .. tostring(r1.paid) .. " and tip " .. tostring(r1.tip) .. " instead of " .. tostring(a.paid) .. " and " .. tostring(tip0) .. ".")
+				ctx:fail("You paid fare plus a 500 copper tip, /reload, and Wappi says paid " .. tostring(r1.paid) .. " and tip " .. tostring(r1.tip) .. " instead of " .. tostring(a.paid) .. " and " .. tostring(tip0) .. ".")
 			end
 		end,
 	}

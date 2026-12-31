@@ -16,9 +16,9 @@ local function two(drive, own)
 	local w = H.NewWorld({ latency = 0.1 })
 	w.helperEvents = false
 	local a = w:addClient(A, { spot = "Undercity", class = "WARLOCK", shards = 20,
-		saved = { Wuber = { drive = drive, chars = { [key(A)] = own or { wizard = true, price = 10000 } } } } })
+		saved = { Wappi = { drive = drive, chars = { [key(A)] = own or { wizard = true, price = 10000 } } } } })
 	local b = w:addClient(B, { spot = "Undercity", class = "WARLOCK", shards = 20,
-		saved = { Wuber = { chars = { [key(B)] = { wizard = true, price = 10000, captain = A, crew = { { name = A, role = "lock", app = true } } } } } } })
+		saved = { Wappi = { chars = { [key(B)] = { wizard = true, price = 10000, captain = A, crew = { { name = A, role = "lock", app = true } } } } } } })
 	w:group({ A, B })
 	return w, a, b
 end

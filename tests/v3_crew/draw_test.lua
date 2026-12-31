@@ -36,7 +36,7 @@ local function open(loc, page, crew, before)
 	local saved = {}
 	for _, n in ipairs(crew or {}) do saved[#saved + 1] = { name = n, role = "helper", app = true } end
 	local a = w:addClient(T.ANITA, { spot = "Orgrimmar", class = "WARLOCK", shards = 5, locale = loc ~= "enUS" and loc or nil,
-		saved = { Wuber = { languageTest = true, chars = { [T.ANITA:lower()] = { captain = "", crew = saved, frontDoor = true } } } },
+		saved = { Wappi = { languageTest = true, chars = { [T.ANITA:lower()] = { captain = "", crew = saved, frontDoor = true } } } },
 		prepare = loc ~= "enUS" and function(env) env.GetLocale = function() return loc end end or nil })
 	T.settle(w)
 	local W = a.W

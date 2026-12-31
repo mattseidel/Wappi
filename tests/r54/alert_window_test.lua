@@ -35,11 +35,11 @@ test("alert window: stranger hello ignored when on (including spoofed payload)",
 	eq(#wub.W.db.drive.bell.team, 0, "stranger BH ignored when alert window is on")
 	ok(wub.W.Drive.bell.ignored >= 1, "stranger hello counted as ignored")
 
-	wub:fire("CHAT_MSG_ADDON", "WUBERT", "BH~1~Ana~ana smith," .. key(T.CAL) .. "~Ana~2.4.4", "WHISPER", T.CAL)
+	wub:fire("CHAT_MSG_ADDON", "WAPPIT", "BH~1~Ana~ana smith," .. key(T.CAL) .. "~Ana~2.4.4", "WHISPER", T.CAL)
 	w:advance(1)
 	eq(#wub.W.db.drive.bell.team, 0, "spoofed payload BH from stranger still ignored")
 
-	wub:fire("CHAT_MSG_ADDON", "WUBERT", "BE~1~Cal~Cal: fake alert", "WHISPER", T.CAL)
+	wub:fire("CHAT_MSG_ADDON", "WAPPIT", "BE~1~Cal~Cal: fake alert", "WHISPER", T.CAL)
 	w:advance(1)
 	eq(wub.W.db.drive.bell.count, 0, "stranger BE does not ring")
 	T.clean(w)
@@ -66,7 +66,7 @@ test("alert window: own driver accepted when on", function()
 	-- Also works when own driver is known via crew/captain
 	local w2 = T.newWorld()
 	local ana2 = T.driver(w2, T.ANA, { spot = "Undercity", class = "WARLOCK" })
-	local savedCrew = { Wuber = { chars = { [key(T.BOB)] = { captain = T.ANA, alertWindow = true } } } }
+	local savedCrew = { Wappi = { chars = { [key(T.BOB)] = { captain = T.ANA, alertWindow = true } } } }
 	local wub2 = T.rider(w2, T.BOB, { spot = "Orgrimmar", class = "MAGE", saved = savedCrew })
 	T.settle(w2)
 	ana2.W.Drive.BellSet(T.BOB)
@@ -89,8 +89,8 @@ test("alert window: when off the player is asked about the first hello (2.9.9), 
 	stranger.W.Drive.BellSet(T.BOB)
 	w:advance(3)
 	eq(#wub.W.db.drive.bell.team, 0, "not taken without the player")
-	ok(wub.env.StaticPopup_FindVisible("WUBER_ALERT_WINDOW"), "asked")
-	wub.env.StaticPopupDialogs["WUBER_ALERT_WINDOW"].OnAccept()
+	ok(wub.env.StaticPopup_FindVisible("WAPPI_ALERT_WINDOW"), "asked")
+	wub.env.StaticPopupDialogs["WAPPI_ALERT_WINDOW"].OnAccept()
 	eq(#wub.W.db.drive.bell.team, 1, "first hello accepted when off")
 	eq(wub.W.db.drive.bell.team[1], key(T.CAL), "sender learned when off")
 	T.clean(w)

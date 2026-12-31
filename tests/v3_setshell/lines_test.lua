@@ -18,11 +18,11 @@ for _, loc in ipairs({ "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "
 	test("setshell lines: no empty line under the words of Settings, Help and Quick setup, " .. loc, function()
 		measured(function()
 			local w = T.newWorld()
-			local opts = { spot = "Orgrimmar", class = "WARLOCK", money = 100000, shards = 20, saved = { Wuber = { coach = true } },
+			local opts = { spot = "Orgrimmar", class = "WARLOCK", money = 100000, shards = 20, saved = { Wappi = { coach = true } },
 				screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
 			if loc ~= "enUS" then
 				w:setLocale(loc)
-				opts.locale, opts.saved.Wuber.languageTest = loc, true
+				opts.locale, opts.saved.Wappi.languageTest = loc, true
 				opts.prepare = function(env) env.GetLocale = function() return loc end end
 			end
 			local c = w:addClient("Fitter", opts)

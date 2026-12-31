@@ -69,7 +69,7 @@ test("trophy shelf 2: the first ride to a capital city, a town and a dungeon; a 
 	eq(W.PlaceFamily("booty"), "town", "Booty Bay (as typed) is a town")
 	eq(W.PlaceFamily("sm"), "dungeon", "Scarlet Monastery is a dungeon")
 	eq(W.PlaceFamily("The Barrens"), nil, "a whole zone is no family")
-	eq(W.PlaceFamily("somewhere odd"), nil, "a place Wuber does not know")
+	eq(W.PlaceFamily("somewhere odd"), nil, "a place Wappi does not know")
 	W.AddTrip(trip(dayAt(0), "The Barrens"))
 	W.CheckMilestones()
 	ok(not (earned(r, "city") or earned(r, "town") or earned(r, "dungeon")), "a whole zone earns none")
@@ -123,7 +123,7 @@ test("trophy shelf 4: saved stats from before load unchanged; what old trips ear
 	local totals = { paidOnly = true, rides = 3, spent = 15000, saved = 0, savedValue = 0, placeCount = 2,
 		places = { ratchet = true, undercity = true }, drivers = { ["mia runner"] = { name = "Mia Runner", n = 3 } },
 		firstAt = rides[1].at, lastAt = rides[3].at, lastDay = 99999, streak = 1 }
-	local saved = { Wuber = { rides = rides, totals = totals, progressReady = true, tierSeen = 1,
+	local saved = { Wappi = { rides = rides, totals = totals, progressReady = true, tierSeen = 1,
 		milestones = { first = rides[1].at, tier1 = rides[3].at } } }
 	local r = T.rider(w, T.TESTCHAR, { saved = saved })
 	r.events = 0
@@ -184,8 +184,8 @@ test("trophy shelf 5 (probe): the trophy button on the Milestones card opens the
 	w:advance(1)
 	eq(r.W.UI.ShelfShown(), true, "the click opened the Trophy shelf")
 	local sh = r.W.UI.ShelfFrame()
-	eq(sh.title.wuberText, "Trophy shelf", "its title")
-	ok(tostring(sh.sub.wuberText):find("of %d+ earned") ~= nil, "the count: " .. tostring(sh.sub.wuberText))
+	eq(sh.title.wappiText, "Trophy shelf", "its title")
+	ok(tostring(sh.sub.wappiText):find("of %d+ earned") ~= nil, "the count: " .. tostring(sh.sub.wappiText))
 	ok(r:topAt(sh.close) == sh.close, "the shelf's x is on top (not under the window's buttons): " .. tostring(r:topAt(sh.close) and r:topAt(sh.close):GetDebugName()))
 	r:clickOn(sh.close)
 	w:advance(1)
@@ -216,7 +216,7 @@ test("trophy shelf 6: every milestone, driver title and rider level, grouped; ea
 	w:advance(1)
 	local sh, rows, heads = W.UI.ShelfFrame()
 	local heads2 = {}
-	for _, h in ipairs(heads) do if H.visible(h) or h:IsShown() then heads2[#heads2 + 1] = h.wuberText end end
+	for _, h in ipairs(heads) do if H.visible(h) or h:IsShown() then heads2[#heads2 + 1] = h.wappiText end end
 	eq(table.concat(heads2, "|"), "Rides|Places|Time saved|Extras|Driving|Driver titles|Rider levels", "the group headings")
 	local byId = {}
 	for _, row in ipairs(rows) do if row:IsShown() and row.item then byId[row.item.id] = row end end
@@ -230,7 +230,7 @@ test("trophy shelf 6: every milestone, driver title and rider level, grouped; ea
 			ok(texName(row.tile):find("icons", 1, true)
 				and math.abs(l - cc[1]) < 1e-4 and math.abs(rr - cc[2]) < 1e-4 and math.abs(t - cc[3]) < 1e-4 and math.abs(b - cc[4]) < 1e-4,
 				id .. ": its family's colour " .. texName(row.tile))
-			eq(row.name.wuberColor, "white", id .. ": the name in white")
+			eq(row.name.wappiColor, "white", id .. ": the name in white")
 		end
 	end
 	ok(byId.tier1 and byId.tier1.earned and texName(byId.tier1.tile):find("tier_bronze", 1, true), "Bronze rider: its medal, earned")
@@ -240,8 +240,8 @@ test("trophy shelf 6: every milestone, driver title and rider level, grouped; ea
 		local row = byId[id]
 		ok(row and not row.earned, id .. " not earned")
 		if row then
-			eq(row.name.wuberColor, "quiet", id .. ": the name grey")
-			ok((row.how.wuberText or "") ~= "", id .. ": a how-to line")
+			eq(row.name.wappiColor, "quiet", id .. ": the name grey")
+			ok((row.how.wappiText or "") ~= "", id .. ": a how-to line")
 			ok(H.visible(row.how) or row.how:IsShown(), id .. ": the how-to line shows")
 			if row.item.icon then
 				local l, rr, t, b = row.tile:GetTexCoord()
@@ -254,11 +254,11 @@ test("trophy shelf 6: every milestone, driver title and rider level, grouped; ea
 			end
 		end
 	end
-	eq(byId.click50.how.wuberText, "Click 50 summoning portals.", "the Clicker how-to")
-	eq(byId.title2.how.wuberText, "Reach 10 verified summons as a driver.", "a driver title's how-to")
-	eq(byId.title1.how.wuberText, "Get your first verified summon as a driver.", "Learner's how-to")
+	eq(byId.click50.how.wappiText, "Click 50 summoning portals.", "the Clicker how-to")
+	eq(byId.title2.how.wappiText, "Reach 10 verified summons as a driver.", "a driver title's how-to")
+	eq(byId.title1.how.wappiText, "Get your first verified summon as a driver.", "Learner's how-to")
 	ok(texName(byId.title2.tile):find("title_emblems", 1, true), "a title is its medal from the title sheet")
-	eq(byId.tier3.how.wuberText, "Take 25 rides.", "Gold's how-to")
+	eq(byId.tier3.how.wappiText, "Take 25 rides.", "Gold's how-to")
 	eq(#w.errors, 0, "no Lua errors")
 	T.clean(w)
 end)

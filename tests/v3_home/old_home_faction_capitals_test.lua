@@ -8,7 +8,7 @@ local ALLIANCE = "Stormwind, Ironforge, Darnassus"
 local HORDE = "Orgrimmar, Undercity, Thunder Bluff"
 
 local function home(w, faction, advanced)
-	local r = T.rider(w, TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false, advanced = advanced } } })
+	local r = T.rider(w, TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = { coach = false, advanced = advanced } } })
 	r.env.UnitFactionGroup = function() return faction, faction end
 	w:advance(15)
 	r.W.SetAdvanced(advanced)

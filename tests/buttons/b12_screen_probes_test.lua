@@ -1,5 +1,5 @@
 -- Real-click probes (via Client:clickOn) for Demand, Bird, Mini, FlightPins, Pins, and WorldMap.
--- Note: Wuber/UI/Rider/Booking.lua has no clickable controls of its own; UI/Driver/State.lua's (the fare, today's take, the Sell / Raid
+-- Note: Wappi/UI/Rider/Booking.lua has no clickable controls of its own; UI/Driver/State.lua's (the fare, today's take, the Sell / Raid
 -- switch) are probed with the console's in b17_screen_probes_test.lua and probes/driver.lua.
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
@@ -33,7 +33,7 @@ local function openDriveConsole(ctx)
 end
 
 ---------------------------------------------------------------------------
--- 1. Wuber/UI/Driver/Demand.lua
+-- 1. Wappi/UI/Driver/Demand.lua
 ---------------------------------------------------------------------------
 
 test("buttons b12 Demand: console demand banner opens demand sheet", function()
@@ -87,13 +87,13 @@ test("buttons b12 Demand: Serve it pill when elsewhere keeps demand sheet open a
 	eq(#ctx.w.errors, ctx.errors0, "no Lua errors")
 end)
 
-test("buttons b12 Mini: WuberDriveMini Pause and Close pills toggle paused and online state", function()
+test("buttons b12 Mini: WappiDriveMini Pause and Close pills toggle paused and online state", function()
 	local ctx = Lib.newWorld()
 	local W = ctx.W
 	W.Drive.SetOpen(true)
 	ctx.w:advance(0.5)
-	local mini = ctx.c.env.WuberDriveMini
-	ok(mini ~= nil and isShown(mini), "WuberDriveMini is shown")
+	local mini = ctx.c.env.WappiDriveMini
+	ok(mini ~= nil and isShown(mini), "WappiDriveMini is shown")
 	ok(isVisible(mini.pause), "Pause pill is visible")
 	ok(isVisible(mini.close), "Close pill is visible")
 
@@ -112,7 +112,7 @@ test("buttons b12 Mini: WuberDriveMini Pause and Close pills toggle paused and o
 end)
 
 ---------------------------------------------------------------------------
--- 5. Wuber/UI/Map/Pins.lua
+-- 5. Wappi/UI/Map/Pins.lua
 ---------------------------------------------------------------------------
 
 test("buttons b12 Pins: clicking WorldMapFrame driver pin opens confirm screen", function()

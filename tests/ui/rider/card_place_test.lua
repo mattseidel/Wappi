@@ -54,7 +54,7 @@ local function setup()
 	return c
 end
 
-local function overlayUp(c) eq(c.r:topAt(c.button), c.r.env.WuberRequestButton, "setup: the secure button takes the click") end
+local function overlayUp(c) eq(c.r:topAt(c.button), c.r.env.WappiRequestButton, "setup: the secure button takes the click") end
 local WAYS = {
 	{ "secure button", overlayUp },
 	{ "in combat, secure button left over it", function(c)
@@ -64,7 +64,7 @@ local WAYS = {
 	end },
 	{ "in combat, drawn button", function(c)
 		c.w:enterCombat(c.r)
-		ok(c.r:topAt(c.button) ~= c.r.env.WuberRequestButton, "setup: the drawn button takes the click")
+		ok(c.r:topAt(c.button) ~= c.r.env.WappiRequestButton, "setup: the drawn button takes the click")
 	end },
 }
 
@@ -77,7 +77,7 @@ for _, way in ipairs(WAYS) do
 		ok(c.headline():find(PLACE, 1, true), "setup: the card says the place: " .. c.headline())
 		ready(c)
 		c.hear(OTHER)
-		local b = c.r.env.WuberRequestButton
+		local b = c.r.env.WappiRequestButton
 		local macro, kind = b:GetAttribute("macrotext"), b:GetAttribute("type")
 		c.r:clickOn(c.button)
 		eq((c.asks()), 0, "nobody is asked")
@@ -150,7 +150,7 @@ test("ui.rider.card_place: away and back before the click: books at the first cl
 	T.clean(c.w)
 end)
 
-test("ui.rider.card_place: a place name Wuber cannot read is still the same place to itself", function()
+test("ui.rider.card_place: a place name Wappi cannot read is still the same place to itself", function()
 	local c = setup()
 	local name = "\230\156\170\231\159\165"
 	eq(c.W.SamePlace(name, name), false, "setup: W.SamePlace has no words to compare")

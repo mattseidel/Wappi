@@ -10,7 +10,7 @@ local ANITA, ANA, BEA, TESTCHAR = T.ANITA, T.ANA, T.BEA, T.TESTCHAR
 
 local ROOT = T.dir .. "/.."
 local GONE = { "mapbg", "arcane_tether", "constellation" }
-local FILES = { "Wuber/Media/mapbg.tga", "Wuber/Media/fx/arcane_tether.tga", "Wuber/Media/fx/constellation.tga" }
+local FILES = { "Wappi/Media/mapbg.tga", "Wappi/Media/fx/arcane_tether.tga", "Wappi/Media/fx/constellation.tga" }
 
 local function readAll(path)
 	local f = io.open(path, "rb")
@@ -44,13 +44,13 @@ local function texturesUnder(root)
 end
 
 test("fx.look removed: no Lua file the addon loads names mapbg, arcane_tether or constellation, and the files are gone", function()
-	local toc = readAll(ROOT .. "/Wuber/Wuber.toc")
-	ok(toc, "Wuber.toc reads")
+	local toc = readAll(ROOT .. "/Wappi/Wappi.toc")
+	ok(toc, "Wappi.toc reads")
 	local n = 0
 	for l in (toc or ""):gmatch("[^\r\n]+") do
 		l = l:gsub("^%s+", ""):gsub("%s+$", "")
 		if l ~= "" and l:sub(1, 1) ~= "#" and l:lower():find("%.lua$") then
-			local rel = "Wuber/" .. l:gsub("\\", "/")
+			local rel = "Wappi/" .. l:gsub("\\", "/")
 			local src = readAll(ROOT .. "/" .. rel)
 			ok(src, rel .. " reads")
 			n = n + 1

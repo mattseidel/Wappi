@@ -1,6 +1,6 @@
 -- Tests of Drive.Book (round 9: FIXROUND-2.3.0 items 1 and 3; owner D). Loaded by tests/run.lua with
--- its helper table T. The customer book (notes, the Gifted stamp, the "Get Wuber" stamp), the facts
--- from the log, "Get Wuber" through the big button only, and the sync between the driver's OWN crew
+-- its helper table T. The customer book (notes, the Gifted stamp, the "Get Wappi" stamp), the facts
+-- from the log, "Get Wappi" through the big button only, and the sync between the driver's OWN crew
 -- windows (addon whispers to trusted crew only; anyone else is ignored).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -32,25 +32,25 @@ local function crew(names, o)
 	local cs = {}
 	for i, name in ipairs(names) do
 		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK",
-			saved = { Wuber = crewSaved(name, names, names[1], nil, o.own and (o.own[name] or {})) } })
+			saved = { Wappi = crewSaved(name, names, names[1], nil, o.own and (o.own[name] or {})) } })
 	end
 	if o.group ~= false then w:group(names) end
 	w:advance(15)
 	return w, cs
 end
 
--- every WUBERT message of the book's kinds
+-- every WAPPIT message of the book's kinds
 local function bookMsgs(w)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and (e.text:match("^BK[HQRE]~")) then out[#out + 1] = e end
+		if e.prefix == "WAPPIT" and (e.text:match("^BK[HQRE]~")) then out[#out + 1] = e end
 	end
 	return out
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, c.player.name .. ": no WuberDriveButton")
+	local b = c.env.WappiDriveButton
+	ok(b, c.player.name .. ": no WappiDriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:click(b)
 end
@@ -59,7 +59,7 @@ test("drive.book: contract (registered, deps, header, public names); idle: nothi
 	local W, w, r, Mod = T.contract("Drive.Book", "tests/drive/book_test.lua", {
 		["DR.BookEntry"] = "function", ["DR.SetNote"] = "function", ["DR.SetGifted"] = "function",
 		["DR.CustomerFacts"] = "function", ["DR.Customers"] = "function", ["DR.GetAppState"] = "function",
-		["DR.AskGetApp"] = "function", ["DR.HasWuber"] = "function", ["DR.GetAppOwed"] = "function", ["DR.GetAppSent"] = "function",
+		["DR.AskGetApp"] = "function", ["DR.HasWappi"] = "function", ["DR.GetAppOwed"] = "function", ["DR.GetAppSent"] = "function",
 		["DR.BookShareOn"] = "function", ["DR.BookPeers"] = "function", ["DR.BookHeard"] = "function",
 		["DR.BookTick"] = "function", ["DR.BookBacklog"] = "function", ["DR.BOOK"] = "table",
 		["DR.BookOwn"] = "function", ["DR.SetBookOwn"] = "function", ["Mod.asking"] = "function",
@@ -71,12 +71,12 @@ test("drive.book: contract (registered, deps, header, public names); idle: nothi
 	eq(W.Drive.BookEntry(DAN), nil)
 	eq(W.db.drive.book, nil, "reading made nothing")
 	ok(not W.Drive.TEMPLATES.getapp:lower():find("free", 1, true), "the default never says free")
-	eq(W.Drive.TEMPLATES.getapp, "Thanks for riding with me! You can also book me with the Wuber addon.", "a thank you, word for word")
+	eq(W.Drive.TEMPLATES.getapp, "Thanks for riding with me! You can also book me with the Wappi addon.", "a thank you, word for word")
 	T.clean(w)
 end)
 
-test("drive.book: Get Wuber: the new default reaches a driver without words of their own, and a saved text stays, the old default included", function()
-	for _, own in ipairs({ "My own words about Wuber.", "Book me in one tap next time: get the Wuber addon on CurseForge (search \"Wuber\")." }) do
+test("drive.book: Get Wappi: the new default reaches a driver without words of their own, and a saved text stays, the old default included", function()
+	for _, own in ipairs({ "My own words about Wappi.", "Book me in one tap next time: get the Wappi addon on GitHub (search \"Wappi\")." }) do
 		local w = H.NewWorld({})
 		local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK" })
 		w:advance(2)
@@ -128,12 +128,12 @@ test("drive.book: notes, the date of the last gift, facts from the log, the Cust
 	T.clean(w)
 end)
 
--- "Get Wuber" (split from one test of a simulated day, about 120 s, in the speed round): each test
--- below builds the same start with getWuber(upto) and checks one part. upto: "asked" (Dan whispered,
+-- "Get Wappi" (split from one test of a simulated day, about 120 s, in the speed round): each test
+-- below builds the same start with getWappi(upto) and checks one part. upto: "asked" (Dan whispered,
 -- a minute of ticks), "picked" (the driver picked him), "sent" (the big button's click sent it).
 -- late = true: the world starts at 23:00 (the harness's clock moved on before anyone logs in; every
 -- frame and timer after that runs as usual), so the next day is an hour of the clock away, not 24.
-local function getWuber(upto, late)
+local function getWappi(upto, late)
 	local w = H.NewWorld({})
 	if late then
 		local t = os.date("*t", H.EPOCH + math.floor(w.time))
@@ -151,10 +151,10 @@ local function getWuber(upto, late)
 	local c = DR.customers[key(DAN)]
 	ok(c, "Dan asked by whisper")
 	eq(DR.GetAppState(c), "ok", "may be asked")
-	-- never by itself: a minute of ticks and button plans, no Get Wuber whisper
+	-- never by itself: a minute of ticks and button plans, no Get Wappi whisper
 	w:advance(60)
 	for _, p in ipairs(DR.Pending()) do ok(p.kind ~= "getapp", "not owed unless picked") end
-	for _, x in ipairs(w.whispers) do ok(not x.text:find("You can also book me with the Wuber addon", 1, true), "nothing sent by itself") end
+	for _, x in ipairs(w.whispers) do ok(not x.text:find("You can also book me with the Wappi addon", 1, true), "nothing sent by itself") end
 	if upto == "asked" then return w, a, DR, c end
 	ok(DR.AskGetApp(c), "picked")
 	eq(DR.GetAppState(c), "queued")
@@ -166,8 +166,8 @@ local function getWuber(upto, late)
 	return w, a, DR, c
 end
 
-test("drive.book: Get Wuber - never by itself: a minute of ticks, nothing owed until picked, then owed", function()
-	local w, _, DR, c = getWuber("asked")
+test("drive.book: Get Wappi - never by itself: a minute of ticks, nothing owed until picked, then owed", function()
+	local w, _, DR, c = getWappi("asked")
 	ok(DR.AskGetApp(c), "picked")
 	eq(DR.GetAppState(c), "queued")
 	local owed = false
@@ -176,22 +176,22 @@ test("drive.book: Get Wuber - never by itself: a minute of ticks, nothing owed u
 	T.clean(w)
 end)
 
-test("drive.book: Get Wuber - picked, it waits for the big button's click; the click's macro has it", function()
-	local w, _, DR = getWuber("picked")
+test("drive.book: Get Wappi - picked, it waits for the big button's click; the click's macro has it", function()
+	local w, _, DR = getWappi("picked")
 	w:advance(5)
-	for _, x in ipairs(w.whispers) do ok(not x.text:find("You can also book me with the Wuber addon", 1, true), "still waits for the click") end
+	for _, x in ipairs(w.whispers) do ok(not x.text:find("You can also book me with the Wappi addon", 1, true), "still waits for the click") end
 	local plan = DR.Plan()
-	ok(plan.macrotext and plan.macrotext:find("You can also book me with the Wuber addon", 1, true), "the click's macro has it: " .. tostring(plan.macrotext))
+	ok(plan.macrotext and plan.macrotext:find("You can also book me with the Wappi addon", 1, true), "the click's macro has it: " .. tostring(plan.macrotext))
 	T.clean(w)
 end)
 
-test("drive.book: Get Wuber - only through the big button's click: one whisper from the secure macro, stamped, not again today", function()
-	local w, a, DR, c = getWuber("picked")
+test("drive.book: Get Wappi - only through the big button's click: one whisper from the secure macro, stamped, not again today", function()
+	local w, a, DR, c = getWappi("picked")
 	w:advance(5)
 	press(a)
 	w:advance(2)
 	local sent = {}
-	for _, x in ipairs(w.whispersTo(w, DAN)) do if x.text:find("You can also book me with the Wuber addon", 1, true) then sent[#sent + 1] = x end end
+	for _, x in ipairs(w.whispersTo(w, DAN)) do if x.text:find("You can also book me with the Wappi addon", 1, true) then sent[#sent + 1] = x end end
 	eq(#sent, 1, "one whisper")
 	eq(sent[1] and sent[1].how, "macro", "from the secure macro (the click)")
 	eq(DR.GetAppState(c), "sent", "sent today")
@@ -203,8 +203,8 @@ end)
 -- (the old test ran a whole day of game frames, about 120 s; the stamp is for the calendar day, so
 -- an evening that runs past midnight is the same check, and a sharper one: sent at 23:01, still
 -- sent at 23:59:50, ok again at 00:00:10)
-test("drive.book: Get Wuber - once a day: still sent just before midnight, may be asked again the next day", function()
-	local w, a, DR, c = getWuber("sent", true)
+test("drive.book: Get Wappi - once a day: still sent just before midnight, may be asked again the next day", function()
+	local w, a, DR, c = getWappi("sent", true)
 	eq(os.date("%H", a.env.time()), "23", "sent in the last hour of the day")
 	local now = a.env.time()
 	local t = os.date("*t", now)
@@ -218,10 +218,10 @@ test("drive.book: Get Wuber - once a day: still sent just before midnight, may b
 	T.clean(w)
 end)
 
-test("drive.book: Get Wuber - never for app riders; an empty template or whispers off is off", function()
-	local w, a, DR = getWuber("sent")
-	-- a rider who booked through Wuber never gets it
-	eq(DR.GetAppState({ name = EVE, source = "wuber", wuberRide = "abcdef" }), "app")
+test("drive.book: Get Wappi - never for app riders; an empty template or whispers off is off", function()
+	local w, a, DR = getWappi("sent")
+	-- a rider who booked through Wappi never gets it
+	eq(DR.GetAppState({ name = EVE, source = "wappi", wappiRide = "abcdef" }), "app")
 	-- (review) the template saved as nothing (only characters W.Clean drops): nothing to send
 	a.W.db.drive.templates.getapp = "||"
 	eq(DR.GetAppState({ name = EVE, source = "whisper" }), "off", "an empty template is off")
@@ -232,12 +232,12 @@ test("drive.book: Get Wuber - never for app riders; an empty template or whisper
 	eq(DR.GetAppState({ name = EVE, source = "whisper" }), "off")
 	T.clean(w)
 end)
-test("drive.book: (round 12) Get Wuber never goes to a rider Wuber knows has the app (the 19 Nov screenshot)", function()
-	local ROCKS = "Wuber Rocks"
+test("drive.book: (round 12) Get Wappi never goes to a rider Wappi knows has the app (the 19 Nov screenshot)", function()
+	local ROCKS = "Wappi Rocks"
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10,
-		saved = { Wuber = crewSaved(ANA, { ANA, BEA }, ANA, nil, {}) } })
-	-- the rider runs Wuber (its own window: it pings the network like any Wuber rider)
+		saved = { Wappi = crewSaved(ANA, { ANA, BEA }, ANA, nil, {}) } })
+	-- the rider runs Wappi (its own window: it pings the network like any Wappi rider)
 	local r = w:addClient(ROCKS, { spot = "Orgrimmar" })
 	w:addBot(DAN, { spot = "Orgrimmar", acceptsInvites = false })
 	w:advance(15)
@@ -250,14 +250,14 @@ test("drive.book: (round 12) Get Wuber never goes to a rider Wuber knows has the
 	w:botWhisper(DAN, a, "summon pls")
 	w:advance(3)
 	local c, dan = DR.customers[key(ROCKS)], DR.customers[key(DAN)]
-	ok(c, "Wuber Rocks is listed by whisper") ok(dan, "Dan too")
+	ok(c, "Wappi Rocks is listed by whisper") ok(dan, "Dan too")
 	eq(c and c.source, "whisper", "by whisper, not an app booking")
-	eq(DR.GetAppState(c), "app", "never offered to a Wuber user")
-	ok(DR.HasWuber and DR.HasWuber(c), "Wuber knows he has Wuber (his addon messages came)")
+	eq(DR.GetAppState(c), "app", "never offered to a Wappi user")
+	ok(DR.HasWappi and DR.HasWappi(c), "Wappi knows he has Wappi (his addon messages came)")
 	eq(DR.AskGetApp(c), false, "cannot be picked")
-	-- asked before Wuber knew (a stale pick): still never sent, not even by the click
+	-- asked before Wappi knew (a stale pick): still never sent, not even by the click
 	c.getapp = true
-	for _, p in ipairs(DR.Pending()) do ok(not (p.kind == "getapp" and p.c == c), "not owed to Wuber Rocks") end
+	for _, p in ipairs(DR.Pending()) do ok(not (p.kind == "getapp" and p.c == c), "not owed to Wappi Rocks") end
 	-- the chat-only rider still gets the offer, sent by the driver's click only, once
 	eq(DR.GetAppState(dan), "ok", "a chat rider without the app may be asked")
 	ok(DR.AskGetApp(dan), "picked for Dan")
@@ -267,24 +267,24 @@ test("drive.book: (round 12) Get Wuber never goes to a rider Wuber knows has the
 	for _ = 1, 3 do
 		if #DR.Pending() > 0 then press(a) w:advance(2) end
 	end
-	for _, x in ipairs(w.whispersTo(w, ROCKS)) do ok(not x.text:find("You can also book me with the Wuber addon", 1, true), "Get Wuber never went to Wuber Rocks: " .. x.text) end
+	for _, x in ipairs(w.whispersTo(w, ROCKS)) do ok(not x.text:find("You can also book me with the Wappi addon", 1, true), "Get Wappi never went to Wappi Rocks: " .. x.text) end
 	local toDan = 0
-	for _, x in ipairs(w.whispersTo(w, DAN)) do if x.text:find("You can also book me with the Wuber addon", 1, true) then toDan = toDan + 1 eq(x.how, "macro", "the click") end end
+	for _, x in ipairs(w.whispersTo(w, DAN)) do if x.text:find("You can also book me with the Wappi addon", 1, true) then toDan = toDan + 1 eq(x.how, "macro", "the click") end end
 	eq(toDan, 1, "Dan got it once")
 	eq(DR.GetAppState(dan), "sent", "not again today")
-	-- what else says "has the app": an app booking, a Wuber request line, a [Wuber] advert, a crew
-	-- member, a driver heard, a saved Wuber contact
-	eq(DR.GetAppState({ name = EVE, source = "wuber", wuberRide = "abcdef" }), "app", "booked through Wuber")
+	-- what else says "has the app": an app booking, a Wappi request line, a [Wappi] advert, a crew
+	-- member, a driver heard, a saved Wappi contact
+	eq(DR.GetAppState({ name = EVE, source = "wappi", wappiRide = "abcdef" }), "app", "booked through Wappi")
 	eq(DR.GetAppState({ name = EVE, source = "group", rideId = "abcdef" }), "app", "a crew window's app ride")
-	eq(DR.GetAppState({ name = EVE, source = "whisper", msg = "WTB summon to Orgrimmar for 50s" }), "app", "the Wuber request line")
-	eq(DR.GetAppState({ name = EVE, source = "public", msg = "[Wuber] Summons to Orgrimmar 50s" }), "app", "a [Wuber] line")
+	eq(DR.GetAppState({ name = EVE, source = "whisper", msg = "WTB summon to Orgrimmar for 50s" }), "app", "the Wappi request line")
+	eq(DR.GetAppState({ name = EVE, source = "public", msg = "[Wappi] Summons to Orgrimmar 50s" }), "app", "a [Wappi] line")
 	ok(DR.GetAppState({ name = BEA, source = "whisper" }) ~= "ok", "never to a crew member")
 	eq(DR.GetAppState({ name = EVE, source = "whisper" }), "ok", "Eve: nothing known yet")
 	a.W.db.peers = a.W.db.peers or {}
 	a.W.db.peers[key(EVE)] = { name = EVE, addr = EVE, at = a.env.time() }
-	eq(DR.GetAppState({ name = EVE, source = "whisper" }), "app", "a saved Wuber contact")
+	eq(DR.GetAppState({ name = EVE, source = "whisper" }), "app", "a saved Wappi contact")
 	-- the book remembers it for the next session (a reload forgets what was heard)
-	ok(DR.BookEntry(ROCKS).wuber, "his book record is marked")
+	ok(DR.BookEntry(ROCKS).wappi, "his book record is marked")
 	w:reload(a)
 	w:advance(5)
 	DR = a.W.Drive
@@ -293,7 +293,7 @@ test("drive.book: (round 12) Get Wuber never goes to a rider Wuber knows has the
 end)
 
 test("drive.book: (round 12) e2e - a note saved in the Note sheet reaches my own window's Customers list, never a friend in the crew or a stranger", function()
-	local ROCKS = "Wuber Rocks"
+	local ROCKS = "Wappi Rocks"
 	local w, cs = crew({ ANA, BEA, CAL }, { own = { [ANA] = { BEA }, [BEA] = { ANA }, [CAL] = {} } })
 	local ana, bea, cal = cs[1], cs[2], cs[3]
 	local eve = w:addClient(EVE, { spot = SPOT, class = "WARLOCK" }) -- another driver, not in the crew
@@ -433,18 +433,18 @@ test("drive.book: sync - anyone not in my crew is ignored (whispered BKR, BKQ, B
 	w:advance(10)
 	local before = #bookMsgs(w)
 	-- a stranger tries to write a note, ask for the book, and say hello
-	w:inject(EVE, "BKR~1~5~" .. DAN .. "~" .. (ana.env.time() + 10) .. "~~~1/1~evil", "WHISPER", ana, "WUBERT")
-	w:inject(EVE, "BKQ~1~0", "WHISPER", ana, "WUBERT")
-	w:inject(EVE, "BKH~1~99", "WHISPER", ana, "WUBERT")
+	w:inject(EVE, "BKR~1~5~" .. DAN .. "~" .. (ana.env.time() + 10) .. "~~~1/1~evil", "WHISPER", ana, "WAPPIT")
+	w:inject(EVE, "BKQ~1~0", "WHISPER", ana, "WAPPIT")
+	w:inject(EVE, "BKH~1~99", "WHISPER", ana, "WAPPIT")
 	w:advance(10)
 	eq(DR.BookEntry(DAN).note, "secret", "a stranger's record is ignored")
 	eq(DR.BookEntry(EVE), nil)
 	for _, e in ipairs(bookMsgs(w)) do ok(e.target ~= EVE, "nothing to the stranger") end
 	eq(#bookMsgs(w), before, "nothing answered")
-	-- nor a helper added without Wuber ("Add anyway": app = false)
+	-- nor a helper added without Wappi ("Add anyway": app = false)
 	DR.SetCrewMember(CAL, "helper", false)
 	eq(DR.BookHeard("BKR", key(CAL), CAL, { "BKR", "1", "6", DAN, tostring(ana.env.time() + 20), "", "", "1/1", "evil" }), true)
-	eq(DR.BookEntry(DAN).note, "secret", "a helper without Wuber is not trusted")
+	eq(DR.BookEntry(DAN).note, "secret", "a helper without Wappi is not trusted")
 	T.clean(w)
 end)
 
@@ -629,7 +629,7 @@ test("drive.book: a window that went offline gets nothing more (its waiting mess
 	w:advance(120)
 	for i = at + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		ok(not (e.prefix == "WUBERT" and e.target == BEA and e.text:match("^BK")), "nothing to Bea after she left: " .. e.text:sub(1, 20))
+		ok(not (e.prefix == "WAPPIT" and e.target == BEA and e.text:match("^BK")), "nothing to Bea after she left: " .. e.text:sub(1, 20))
 	end
 	eq(ana.W.Drive.BookBacklog(), 0, "her messages were dropped, Cal's went")
 	T.clean(w)
@@ -689,7 +689,7 @@ test("drive.book: (review 2) an own window that logs off before the group says s
 	local n = 0
 	for i = at + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBERT" and e.target == BEA and e.text:match("^BK") then n = n + 1 end
+		if e.prefix == "WAPPIT" and e.target == BEA and e.text:match("^BK") then n = n + 1 end
 	end
 	ok(n <= 1, "at most one try after she left: " .. n)
 	local shown = 0

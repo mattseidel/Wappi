@@ -10,8 +10,8 @@ local function setupDriver()
 	return w, c, c.W, c.W.Driver
 end
 
--- guards Wuber/UI/Driver/Earnings.lua:349 (cmp >-> <=: CutWords includes casts when > 0)
--- guards Wuber/UI/Driver/Earnings.lua:351 (cmp ==->~=: CutWords returns no clicks yet at 0/0)
+-- guards Wappi/UI/Driver/Earnings.lua:349 (cmp >-> <=: CutWords includes casts when > 0)
+-- guards Wappi/UI/Driver/Earnings.lua:351 (cmp ==->~=: CutWords returns no clicks yet at 0/0)
 -- (3.0.0) the money of a row never gives way to its words, and neither is left out: the words take another line
 test("mutation b10 ui earnings: CutWords formats counts, and a row of the split says all of them beside its gold, however long", function()
 	local w, c, W, D = setupDriver()
@@ -39,12 +39,12 @@ test("mutation b10 ui earnings: CutWords formats counts, and a row of the split 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Earnings.lua:371 (cmp ==->~=: CutRuleText boolean first arg sets short)
--- guards Wuber/UI/Driver/Earnings.lua:380 (cmp <=-> >: CutRuleText handles 0 casts and 0 clicks)
--- guards Wuber/UI/Driver/Earnings.lua:381 (cmp <=-> >: CutRuleText handles 0 clicks)
--- guards Wuber/UI/Driver/Earnings.lua:382 (cmp <=-> >: CutRuleText handles 0 casts)
--- guards Wuber/UI/Driver/Earnings.lua:383 (cmp ==->~=: CutRuleText handles equal rule)
--- guards Wuber/UI/Driver/Earnings.lua:385 (if cond negated: CutRuleText short format)
+-- guards Wappi/UI/Driver/Earnings.lua:371 (cmp ==->~=: CutRuleText boolean first arg sets short)
+-- guards Wappi/UI/Driver/Earnings.lua:380 (cmp <=-> >: CutRuleText handles 0 casts and 0 clicks)
+-- guards Wappi/UI/Driver/Earnings.lua:381 (cmp <=-> >: CutRuleText handles 0 clicks)
+-- guards Wappi/UI/Driver/Earnings.lua:382 (cmp <=-> >: CutRuleText handles 0 casts)
+-- guards Wappi/UI/Driver/Earnings.lua:383 (cmp ==->~=: CutRuleText handles equal rule)
+-- guards Wappi/UI/Driver/Earnings.lua:385 (if cond negated: CutRuleText short format)
 test("mutation b10 ui earnings: CutRuleText explains all split rules and edge cases", function()
 	local w, c, W, D = setupDriver()
 	ok(D.CutRuleText("clicks", 40, { { casts = 0, clicks = 0 } }):find("Nobody summoned or clicked", 1, true) ~= nil, "0/0 message")
@@ -57,8 +57,8 @@ test("mutation b10 ui earnings: CutRuleText explains all split rules and edge ca
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Earnings.lua:415 (cmp >=-> <: TopWindow requires ENOUGH*2 open minutes)
--- guards Wuber/UI/Driver/Earnings.lua:417 (cmp >-> <=: TopWindow picks highest gold per hour)
+-- guards Wappi/UI/Driver/Earnings.lua:415 (cmp >=-> <: TopWindow requires ENOUGH*2 open minutes)
+-- guards Wappi/UI/Driver/Earnings.lua:417 (cmp >-> <=: TopWindow picks highest gold per hour)
 test("mutation b10 ui earnings: TopWindow filters and ranks accurately", function()
 	local w, c, W, D = setupDriver()
 	local hours = {

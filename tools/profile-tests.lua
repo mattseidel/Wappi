@@ -3,7 +3,7 @@
 --   lua5.1 tools/profile-tests.lua "<filter>" [run.lua flags]     (from the repo or a worktree)
 --
 -- Runs tests/run.lua with the filter (and flags, e.g. --compare-transcript) and writes
--- tests/out/profile.txt (WUBER_PROF=<path> to change it):
+-- tests/out/profile.txt (WAPPI_PROF=<path> to change it):
 --   * phases: CPU seconds in building windows (World:addClient), running the clock (World:advance),
 --     the transcript recorder, the collect after each test (each excludes the others it calls)
 --   * the files, functions and lines the time went to, sampled: every ~1000 VM instructions the
@@ -21,10 +21,10 @@
 -- calls, OnUpdate scripts still running each frame afterwards and animations still playing. Prints every step, then the
 -- worst N (default 15) by ms; --deep runs the scene a second time with a call hook and lists the addon functions each
 -- change called most (and the calls to *layout* functions: the layout passes). Writes tests/out/speed.txt
--- (WUBER_PROF=<path> to change it). The fake's own checks are in the ms: compare runs, don't quote them as game ms.
+-- (WAPPI_PROF=<path> to change it). The fake's own checks are in the ms: compare runs, don't quote them as game ms.
 local here = (arg and arg[0] or "tools/profile-tests.lua"):gsub("\\", "/"):match("^(.*)/[^/]*$") or "."
 local runpath = here .. "/../tests/run.lua"
-local outpath = os.getenv("WUBER_PROF") or (here .. "/../tests/out/profile.txt")
+local outpath = os.getenv("WAPPI_PROF") or (here .. "/../tests/out/profile.txt")
 local newarg = { [0] = runpath }
 for i = 1, #arg do newarg[i] = arg[i] end
 arg = newarg
@@ -47,7 +47,7 @@ if arg[1] == "--screens" then
 	local Scenes = dofile(dir .. "/speed/scenes.lua")
 	local out = Scenes.run(H, P, {})
 	local deepOut = deep and Scenes.run(H, P, { deep = true }) or nil
-	local spath = os.getenv("WUBER_PROF") or (here .. "/../tests/out/speed.txt")
+	local spath = os.getenv("WAPPI_PROF") or (here .. "/../tests/out/speed.txt")
 	local lines = {}
 	local function emit(s) lines[#lines + 1] = s print(s) end
 	local function row(r)

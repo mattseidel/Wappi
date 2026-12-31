@@ -1,5 +1,5 @@
 -- Bug hunt wave 4 promises for Settings Find, Pages, and Panel
--- (Wuber/UI/Settings/Find.lua, Pages.lua, Panel.lua).
+-- (Wappi/UI/Settings/Find.lua, Pages.lua, Panel.lua).
 -- Prefix: b5settings.
 return function(Hunt)
 	local FOLDABLE = {
@@ -43,7 +43,7 @@ return function(Hunt)
 		id = "b5settings.find_summary_updates_with_mode",
 		area = "Settings",
 		text = "Settings section summaries show Simple-mode words ('Tips', 'Size') in Simple mode and Advanced-mode words ('Auto-accept', 'wide pages') in Advanced mode.",
-		source = "Wuber/UI/Settings/Find.lua:71-106",
+		source = "Wappi/UI/Settings/Find.lua:71-106",
 		kind = "scenario",
 		check = function(ctx)
 			local Find = ctx:mod("UI.Settings.Find")
@@ -69,7 +69,7 @@ return function(Hunt)
 		id = "b5settings.find_driving_hidden_for_nonwarlock_rider",
 		area = "Settings",
 		text = "For a rider who is not a Warlock and has not used Drive, searching Settings for 'advert' does not return Driving section rows.",
-		source = "Wuber/UI/Settings/Find.lua:10,113-140",
+		source = "Wappi/UI/Settings/Find.lua:10,113-140",
 		kind = "scenario",
 		when = function(sit) return sit.role == "rider" and sit.saved ~= "acct4_main" end,
 		check = function(ctx)
@@ -97,7 +97,7 @@ return function(Hunt)
 		id = "b5settings.find_advanced_rows_marked_when_simple",
 		area = "Settings",
 		text = "In Simple mode, searching Settings for an Advanced-only setting marks that result as requiring Advanced mode.",
-		source = "Wuber/UI/Settings/Find.lua:128-140",
+		source = "Wappi/UI/Settings/Find.lua:128-140",
 		kind = "scenario",
 		needs = { advanced = "off" },
 		check = function(ctx)
@@ -122,7 +122,7 @@ return function(Hunt)
 		id = "b5settings.find_no_matches_message",
 		area = "Settings",
 		text = "Typing a non-matching query in Settings search shows 'No settings match', and clearing it restores the section list.",
-		source = "Wuber/UI/Settings/Find.lua:3,400-500",
+		source = "Wappi/UI/Settings/Find.lua:3,400-500",
 		kind = "scenario",
 		check = function(ctx)
 			openSettings(ctx)
@@ -154,7 +154,7 @@ return function(Hunt)
 		id = "b5settings.find_search_never_steals_focus",
 		area = "Settings",
 		text = "Opening Settings never gives keyboard focus to the search box automatically.",
-		source = "Wuber/UI/Settings/Find.lua:10-11",
+		source = "Wappi/UI/Settings/Find.lua:10-11",
 		kind = "scenario",
 		check = function(ctx)
 			openSettings(ctx)
@@ -167,19 +167,19 @@ return function(Hunt)
 		end,
 	}
 
-	-- 6. Pages: WuberOptionsPage combat guard
+	-- 6. Pages: WappiOptionsPage combat guard
 	promise{
 		id = "b5settings.pages_options_frame_combat_guard",
 		area = "Settings",
-		text = "Clicking 'Open Wuber settings' on the game's AddOns Wuber page during combat does not open Settings and says to try after combat.",
-		source = "Wuber/UI/Settings/Pages.lua:166-178",
+		text = "Clicking 'Open Wappi settings' on the game's AddOns Wappi page during combat does not open Settings and says to try after combat.",
+		source = "Wappi/UI/Settings/Pages.lua:166-178",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "in" end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("already in combat") end
 			local Pages = ctx:mod("UI.Settings.Pages")
 			local f = Pages and Pages.optionsFrame and Pages.optionsFrame()
-			if not f or not f.openBtn then ctx:na("no WuberOptionsPage") end
+			if not f or not f.openBtn then ctx:na("no WappiOptionsPage") end
 			local UI = ctx.W.UI
 			if UI.SettingsShown() then UI.CloseSettings(true) ctx:advance(0.4) end
 			if UI.IsShown() then UI.Toggle(false) ctx:advance(0.4) end
@@ -201,27 +201,27 @@ return function(Hunt)
 			f:Hide()
 			ctx:advance(0.2)
 			if opened then
-				ctx:fail("Clicking 'Open Wuber settings' on WuberOptionsPage opened Settings during combat.", seen(ctx))
+				ctx:fail("Clicking 'Open Wappi settings' on WappiOptionsPage opened Settings during combat.", seen(ctx))
 			end
 			if not msg or not msg:find("In combat", 1, true) then
-				ctx:fail("Clicking 'Open Wuber settings' during combat did not show the combat message.", tostring(msg))
+				ctx:fail("Clicking 'Open Wappi settings' during combat did not show the combat message.", tostring(msg))
 			end
 		end,
 	}
 
-	-- 7. Pages: WuberOptionsPage opens Settings out of combat
+	-- 7. Pages: WappiOptionsPage opens Settings out of combat
 	promise{
 		id = "b5settings.pages_options_frame_opens_settings",
 		area = "Settings",
-		text = "Out of combat, clicking 'Open Wuber settings' on the game's AddOns Wuber page opens Wuber's Settings panel.",
-		source = "Wuber/UI/Settings/Pages.lua:166-178",
+		text = "Out of combat, clicking 'Open Wappi settings' on the game's AddOns Wappi page opens Wappi's Settings panel.",
+		source = "Wappi/UI/Settings/Pages.lua:166-178",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "in" end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local Pages = ctx:mod("UI.Settings.Pages")
 			local f = Pages and Pages.optionsFrame and Pages.optionsFrame()
-			if not f or not f.openBtn then ctx:na("no WuberOptionsPage") end
+			if not f or not f.openBtn then ctx:na("no WappiOptionsPage") end
 			local UI = ctx.W.UI
 			if UI.SettingsShown() then UI.CloseSettings(true) ctx:advance(0.4) end
 			if UI.IsShown() then UI.Toggle(false) ctx:advance(0.4) end
@@ -240,7 +240,7 @@ return function(Hunt)
 			ctx:advance(0.3)
 			if hit ~= f.openBtn then ctx:na("options page button covered by another frame") end
 			if not opened then
-				ctx:fail("Clicking 'Open Wuber settings' out of combat did not open Wuber's Settings.", seen(ctx))
+				ctx:fail("Clicking 'Open Wappi settings' out of combat did not open Wappi's Settings.", seen(ctx))
 			end
 		end,
 	}
@@ -250,7 +250,7 @@ return function(Hunt)
 		id = "b5settings.pages_may_travel_only_folded_open",
 		area = "Settings",
 		text = "Pages.mayTravel is false when the window was closed or unfolded, and true when the window was already open and folded.",
-		source = "Wuber/UI/Settings/Pages.lua:70-78",
+		source = "Wappi/UI/Settings/Pages.lua:70-78",
 		kind = "scenario",
 		check = function(ctx)
 			local Pages = ctx:mod("UI.Settings.Pages")
@@ -268,7 +268,7 @@ return function(Hunt)
 		id = "b5settings.panel_open_alias_drive_and_bell",
 		area = "Settings",
 		text = "Opening Settings with 'drive' or 'bell' opens the Driving section directly.",
-		source = "Wuber/UI/Settings/Panel.lua:23-25",
+		source = "Wappi/UI/Settings/Panel.lua:23-25",
 		kind = "scenario",
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
@@ -290,8 +290,8 @@ return function(Hunt)
 	promise{
 		id = "b5settings.panel_open_help_and_close_help",
 		area = "Settings",
-		text = "Opening Help shows 'How Wuber finds drivers' over Settings, and opening Settings while Help is up closes Help.",
-		source = "Wuber/UI/Settings/Panel.lua:753-754,1148",
+		text = "Opening Help shows 'How Wappi finds drivers' over Settings, and opening Settings while Help is up closes Help.",
+		source = "Wappi/UI/Settings/Panel.lua:753-754,1148",
 		kind = "scenario",
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
@@ -301,7 +301,7 @@ return function(Hunt)
 			ctx:advance(0.6)
 			local helpUp = UI.HelpShown()
 			local settingsKept = UI.SettingsShown()
-			local titleOk = hasText(ctx, "How Wuber finds drivers", true)
+			local titleOk = hasText(ctx, "How Wappi finds drivers", true)
 			UI.OpenSettings()
 			ctx:advance(0.4)
 			local helpClosedBySettings = not UI.HelpShown()
@@ -321,7 +321,7 @@ return function(Hunt)
 		id = "b5settings.panel_escape_closes_settings_and_help",
 		area = "Settings",
 		text = "Pressing Escape while Help is open closes Help cleanly.",
-		source = "Wuber/UI/Settings/Panel.lua:13-16",
+		source = "Wappi/UI/Settings/Panel.lua:13-16",
 		kind = "scenario",
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
@@ -343,7 +343,7 @@ return function(Hunt)
 		id = "b5settings.panel_advanced_toggle_updates_sections",
 		area = "Settings",
 		text = "Toggling Advanced mode while Settings is open updates the visible Settings sections and rows cleanly.",
-		source = "Wuber/UI/Settings/Panel.lua:29",
+		source = "Wappi/UI/Settings/Panel.lua:29",
 		kind = "scenario",
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end

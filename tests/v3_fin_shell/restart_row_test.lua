@@ -2,13 +2,13 @@
 -- row for as long as it is so, and no longer.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
-local WORDS = "Restart the game to finish updating Wuber."
+local WORDS = "Restart the game to finish updating Wappi."
 
 -- the file list the game kept from before the update: the newest picture list is not in it
 local function before()
 	local out = {}
-	for _, f in ipairs((H.tocFiles("Wuber"))) do if not f:find("Theme[/\\]Pictures%.lua$") then out[#out + 1] = f end end
-	return { Wuber = out }
+	for _, f in ipairs((H.tocFiles("Wappi"))) do if not f:find("Theme[/\\]Pictures%.lua$") then out[#out + 1] = f end end
+	return { Wappi = out }
 end
 -- how often the words stand on the screen under f
 local function count(f, words)
@@ -22,7 +22,7 @@ local function count(f, words)
 end
 local function login(w, o)
 	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "WARRIOR", tocOrder = o.old and before() or nil, saved = o.saved
-		or { Wuber = { coach = true, sizeAsked = true, advanced = o.advanced == true } } })
+		or { Wappi = { coach = true, sizeAsked = true, advanced = o.advanced == true } } })
 	w:advance(60) -- (the note at login has come and gone)
 	if o.wide then
 		c.wide = true

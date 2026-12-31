@@ -37,13 +37,13 @@ test("v292 pi HeadPush updates drag strip inset after toggling gear visibility",
 	pushedPage:Show()
 	UI.HeadPush()
 	T.ok(not ui.gear:IsShown(), "gear button is hidden while pushed page is visible")
-	T.eq(ui.top.wuberHitLeft, maxWithGear + 20, "inset uses the freed room when gear hides")
+	T.eq(ui.top.wappiHitLeft, maxWithGear + 20, "inset uses the freed room when gear hides")
 
 	-- Closing the pushed page shows the gear button again; HeadPush must clamp inset short of the gear.
 	pushedPage:Hide()
 	UI.HeadPush()
 	T.ok(ui.gear:IsShown(), "gear button is shown again when pushed page hides")
-	T.eq(ui.top.wuberHitLeft, maxWithGear, "inset clamps back short of the gear when gear returns")
+	T.eq(ui.top.wappiHitLeft, maxWithGear, "inset clamps back short of the gear when gear returns")
 
 	T.clean(w)
 end)

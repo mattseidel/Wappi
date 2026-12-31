@@ -8,7 +8,7 @@ test("fr a: ING-01 the big Drive button paints fully when GetLeft/GetRight give 
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
 	local DR = d.W.Drive
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	ok(b and b.title and b.sub, "control: the button and its words")
 	-- the real game: a bare return, no nil
 	b.title.GetLeft = function() end
@@ -48,7 +48,7 @@ test("fr a: HUNT-129 the Share pill is as wide as 'Share after combat' in a figh
 	W.Theme.Reserve(pill, { "Tell the guild", "Share after combat" })
 	local wide = pill:GetWidth()
 	W.UI.Share.Register(pill, function() return "a line" end, { label = "Tell the guild" })
-	w:group({ "Wuber TestCharacter", "Sly Fox" })
+	w:group({ "Wappi TestCharacter", "Sly Fox" })
 	w:advance(1.5)
 	W.UI.RefreshNow()
 	eq(pill:GetWidth(), wide, "its width")

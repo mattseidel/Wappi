@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/UI/Driver/{Rows,Draw,Wizard,Demand}.lua.
+-- Mutation run guards for Wappi/UI/Driver/{Rows,Draw,Wizard,Demand}.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -21,15 +21,15 @@ local function setupDriver(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Driver/Rows.lua guards
+-- Wappi/UI/Driver/Rows.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Rows.lua:56 (return -> nil: due() returns nil instead of remaining fare)
--- guards Wuber/UI/Driver/Rows.lua:191 (if cond negated: RowAction 'next' skips DR.SetPriority)
--- guards Wuber/UI/Driver/Rows.lua:198 (cmp ==->~=: RowAction 'paid' skips DR.MarkPaid)
--- guards Wuber/UI/Driver/Rows.lua:205 (drop statement: RowAction 'block' omits blocked toast)
--- guards Wuber/UI/Driver/Rows.lua:209 (return false->true: RowAction returns true for unknown action)
--- guards Wuber/UI/Driver/Rows.lua:211 (drop statement: RowAction omits DR.Changed)
+-- guards Wappi/UI/Driver/Rows.lua:56 (return -> nil: due() returns nil instead of remaining fare)
+-- guards Wappi/UI/Driver/Rows.lua:191 (if cond negated: RowAction 'next' skips DR.SetPriority)
+-- guards Wappi/UI/Driver/Rows.lua:198 (cmp ==->~=: RowAction 'paid' skips DR.MarkPaid)
+-- guards Wappi/UI/Driver/Rows.lua:205 (drop statement: RowAction 'block' omits blocked toast)
+-- guards Wappi/UI/Driver/Rows.lua:209 (return false->true: RowAction returns true for unknown action)
+-- guards Wappi/UI/Driver/Rows.lua:211 (drop statement: RowAction omits DR.Changed)
 test("mutation b5 ui driver rows: Due and RowAction handle next, paid, block, and unknown actions", function()
 	local w, a, W, D, DR, getToast = setupDriver()
 	local origDue = DR.Due
@@ -67,7 +67,7 @@ test("mutation b5 ui driver rows: Due and RowAction handle next, paid, block, an
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Rows.lua:229 (cmp ==->~=: RowClick skips invite for queued rider when ClickInvites is true)
+-- guards Wappi/UI/Driver/Rows.lua:229 (cmp ==->~=: RowClick skips invite for queued rider when ClickInvites is true)
 test("mutation b5 ui driver rows: RowClick invites queued rider when ClickInvites is true", function()
 	local w, a, W, D, DR = setupDriver()
 	local c = { name = "Dan Miller", key = "dan miller", state = "queued" }
@@ -83,11 +83,11 @@ test("mutation b5 ui driver rows: RowClick invites queued rider when ClickInvite
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Rows.lua:274 (return -> nil: ToggleGetApp returns nil instead of boolean)
--- guards Wuber/UI/Driver/Rows.lua:306 (return -> nil: RaidAction returns nil instead of true)
+-- guards Wappi/UI/Driver/Rows.lua:274 (return -> nil: ToggleGetApp returns nil instead of boolean)
+-- guards Wappi/UI/Driver/Rows.lua:306 (return -> nil: RaidAction returns nil instead of true)
 test("mutation b5 ui driver rows: ToggleGetApp and RaidAction return expected booleans and toasts", function()
 	local w, a, W, D, DR, getToast = setupDriver()
-	local c = { name = "Dan Miller", key = "dan miller", state = "joined", wuberRide = "abcdef" }
+	local c = { name = "Dan Miller", key = "dan miller", state = "joined", wappiRide = "abcdef" }
 	DR.customers = DR.customers or {}
 	DR.customers[c.key] = c
 

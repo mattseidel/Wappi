@@ -106,7 +106,7 @@ test("v300 rank: one summon a day for each rider, by the server's day, whatever 
 	local function land()
 		n = n + 1
 		local list = d.W.Drive.customers
-		list["dan miller"] = { key = "dan miller", name = DAN, wuberRide = "r" .. n, tries = 1, state = "arrived" }
+		list["dan miller"] = { key = "dan miller", name = DAN, wappiRide = "r" .. n, tries = 1, state = "arrived" }
 		local counted = d.W.Mod("Drive.Rank").heard("Dan Miller", "Dan Miller", "dan miller", { "r" .. n })
 		list["dan miller"] = nil
 		return counted
@@ -129,19 +129,19 @@ end)
 
 test("v300 alert character: the game cannot show the question now: that is no No, and it is asked again", function()
 	local w = T.newWorld()
-	local c = T.rider(w, "Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
+	local c = T.rider(w, "Wappi Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	c.answersAlert = false
 	T.settle(w)
-	local function hello() c:fire("CHAT_MSG_ADDON", "WUBERT", "BH~1~Taxi~ana smith~Swap Here~2.9.6", "WHISPER", T.ANA) end
+	local function hello() c:fire("CHAT_MSG_ADDON", "WAPPIT", "BH~1~Taxi~ana smith~Swap Here~2.9.6", "WHISPER", T.ANA) end
 	local show = c.env.StaticPopup_Show
 	c.env.StaticPopup_Show = function(which, _, _, data) c.env.StaticPopupDialogs[which].OnCancel(nil, data) return nil end
 	hello()
 	c.env.StaticPopup_Show = show
 	hello()
-	ok(c.env.StaticPopup_FindVisible("WUBER_ALERT_WINDOW"), "asked again")
-	c.env.StaticPopup_Hide("WUBER_ALERT_WINDOW")
-	c.env.StaticPopupDialogs["WUBER_ALERT_WINDOW"].OnCancel(nil, nil, "clicked")
+	ok(c.env.StaticPopup_FindVisible("WAPPI_ALERT_WINDOW"), "asked again")
+	c.env.StaticPopup_Hide("WAPPI_ALERT_WINDOW")
+	c.env.StaticPopupDialogs["WAPPI_ALERT_WINDOW"].OnCancel(nil, nil, "clicked")
 	hello()
-	eq(c.env.StaticPopup_FindVisible("WUBER_ALERT_WINDOW"), nil, "a real No stands")
+	eq(c.env.StaticPopup_FindVisible("WAPPI_ALERT_WINDOW"), nil, "a real No stands")
 	T.clean(w)
 end)

@@ -10,7 +10,7 @@ local function screenOf(S) return S.r.W.UI.state.screens end
 local function begin(S, way)
 	if way == "stuck" then C.fightStuck(S) elseif way == "drawn" then C.fight(S) end
 	S.w:advance(0.5)
-	local over, button = S.r.env.WuberCancelButton, screenOf(S)[S.r.W.UI.state.screen].cancel
+	local over, button = S.r.env.WappiCancelButton, screenOf(S)[S.r.W.UI.state.screen].cancel
 	if way == "drawn" then
 		ok(S.r:topAt(button) ~= over, "control: the invisible button is away in the fight")
 	else

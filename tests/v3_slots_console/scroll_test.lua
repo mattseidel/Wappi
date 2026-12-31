@@ -29,7 +29,7 @@ test("slots-console: Kick & Block takes the Mage the screen names out of the gro
 	local other = "Hal Reed"
 	ok(P.sees(s.d, "Cora"), "the warning names them")
 	local b = s:need(s:kick(), "Kick & Block")
-	eq(s.d:clickOn(b), s.env.WuberScrollKickButton, "the click goes to the invisible button")
+	eq(s.d:clickOn(b), s.env.WappiScrollKickButton, "the click goes to the invisible button")
 	s.w:advance(1)
 	eq(s:inGroup(CORA), false, "out of the group")
 	ok(s:blockedName(CORA), "and blocked")
@@ -44,7 +44,7 @@ end)
 for _, name in ipairs({ "Cora Frost", CORA }) do
 	test("slots-console: Kick & Block on " .. name .. " sends \"/uninvite " .. name .. "\", and they are out and blocked", function()
 		local s = scene({ "casting", name })
-		eq(s.d:clickOn(s:need(s:kick(), "Kick & Block")), s.env.WuberScrollKickButton, "the click goes to the invisible button")
+		eq(s.d:clickOn(s:need(s:kick(), "Kick & Block")), s.env.WappiScrollKickButton, "the click goes to the invisible button")
 		s.w:advance(1)
 		eq(#s.w.macros, 1, "one click, one macro")
 		eq(s.w.macros[1].text, "/uninvite " .. name, "the line")
@@ -171,7 +171,7 @@ end)
 
 test("slots-console: with a page, a sheet or another tab over the warning the invisible kick is gone at once", function()
 	local s = scene({ "casting", CORA })
-	local kick = s.env.WuberScrollKickButton
+	local kick = s.env.WappiScrollKickButton
 	ok(kick and H.visible(kick), "control: it is up")
 	local x, y = s:middle(s:kick())
 	for _, way in ipairs({ { "the page Crew", function() s.UI.ShowDrive("crew") end, function() s.UI.ShowDrive("console") end },
@@ -214,7 +214,7 @@ test("slots-console: two Mages cast: one Kick & Block stands at the page's foot 
 	for i, name in ipairs({ CORA, DORA }) do
 		local all = s:buttons("Kick & Block")
 		eq(#all, 1, "round " .. i .. ": one button")
-		eq(s.d:topAt(all[1]), s.env.WuberScrollKickButton, "round " .. i .. ": its invisible button lies on it")
+		eq(s.d:topAt(all[1]), s.env.WappiScrollKickButton, "round " .. i .. ": its invisible button lies on it")
 		local bar = H.rect(all[1])
 		local beside
 		for _, f in ipairs(s.d:findText(name)) do
@@ -244,7 +244,7 @@ test("slots-console: a click already on its way kicks nobody when the button has
 	eq(#s.w.macros, 0, "a tenth of a second after it came: nothing is sent")
 	eq(s:inGroup(CORA), true, "Cora is still there")
 	s.w:advance(0.6)
-	eq(s.d:topAt(b), s.env.WuberScrollKickButton, "half a second later it can be pressed")
+	eq(s.d:topAt(b), s.env.WappiScrollKickButton, "half a second later it can be pressed")
 	-- it goes: whatever comes to lie there takes no click for as long
 	s.DR.ScrollDismiss(X.R.key(CORA))
 	s.D.RefreshNow()

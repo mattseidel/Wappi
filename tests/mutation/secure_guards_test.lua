@@ -23,7 +23,7 @@ local function booked()
 	T.requestVia(r, AKEY)
 	w:advance(1)
 	r.W.UI.SyncSecure()
-	return w, r, d, Mod, r.env.WuberCancelButton
+	return w, r, d, Mod, r.env.WappiCancelButton
 end
 
 local function lastWhisper(w)
@@ -45,7 +45,7 @@ local function counter(tbl, name, ret)
 end
 
 
--- guards Wuber/UI/Secure.lua:80,82,83 (mutation run, mutants 23248, 31227, 17890: and->or, and->or, drop statement)
+-- guards Wappi/UI/Secure.lua:80,82,83 (mutation run, mutants 23248, 31227, 17890: and->or, and->or, drop statement)
 test("mutation secure: without the Rides macro helper the Request macro is built from the whisper text, or from the driver's own record", function()
 	local w, r = setup()
 	local W = r.W
@@ -61,7 +61,7 @@ test("mutation secure: without the Rides macro helper the Request macro is built
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:92,94,95,100 (mutation run, mutants 422, 18820, 25417, 32159: cmp, if negated, and->or, if negated)
+-- guards Wappi/UI/Secure.lua:92,94,95,100 (mutation run, mutants 422, 18820, 25417, 32159: cmp, if negated, and->or, if negated)
 test("mutation secure: Cancel sends the whisper Rides gives, else the standard line to the driver's name", function()
 	local w, r, _, _, b = booked()
 	local _, n0 = lastWhisper(w)
@@ -84,7 +84,7 @@ test("mutation secure: Cancel sends the whisper Rides gives, else the standard l
 	T.clean(w2)
 end)
 
--- guards Wuber/UI/Secure.lua:100,101,103 (mutation run, mutants 32159, 2348, 29185: if negated, or->and, return nil)
+-- guards Wappi/UI/Secure.lua:100,101,103 (mutation run, mutants 32159, 2348, 29185: if negated, or->and, return nil)
 test("mutation secure: a Cancel line that reads like a request is replaced by the standard line, never sent as it is", function()
 	local w, r, _, _, b = booked()
 	local _, n0 = lastWhisper(w)
@@ -97,7 +97,7 @@ test("mutation secure: a Cancel line that reads like a request is replaced by th
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:333,334,343,344,345 (mutation run, mutants 26193, 27277, 31678, 24966, 25308; line 335 / mutant 9691 is guarded by the "armed quiet with an empty macro" test)
+-- guards Wappi/UI/Secure.lua:333,334,343,344,345 (mutation run, mutants 26193, 27277, 31678, 24966, 25308; line 335 / mutant 9691 is guarded by the "armed quiet with an empty macro" test)
 test("mutation secure: the Cancel overlay is armed only by a real click out of combat, and then holds the whisper macro", function()
 	local w, r, _, _, b = booked()
 	local pre = b:GetScript("PreClick")
@@ -125,7 +125,7 @@ test("mutation secure: the Cancel overlay is armed only by a real click out of c
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:335,340 (mutation run, mutants 9691, 21352: drop statement, drop statement)
+-- guards Wappi/UI/Secure.lua:335,340 (mutation run, mutants 9691, 21352: drop statement, drop statement)
 test("mutation secure: a Cancel that cannot whisper is armed quiet with an empty macro; once the ride cannot be cancelled nothing is armed", function()
 	local w, r, _, _, b = booked()
 	local pre = b:GetScript("PreClick")
@@ -144,7 +144,7 @@ test("mutation secure: a Cancel that cannot whisper is armed quiet with an empty
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:110 (mutation run, mutant 5801: drop statement)
+-- guards Wappi/UI/Secure.lua:110 (mutation run, mutant 5801: drop statement)
 test("mutation secure: cancelling with no ride to cancel says it is too late and calls nothing off", function()
 	local w, r, _, Mod = setup()
 	local got = toasts(r)
@@ -155,7 +155,7 @@ test("mutation secure: cancelling with no ride to cancel says it is too late and
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:113,114,115 (mutation run, mutants 22449, 6540, 20026)
+-- guards Wappi/UI/Secure.lua:113,114,115 (mutation run, mutants 22449, 6540, 20026)
 test("mutation secure: a cancel the ride refuses tells the rider and keeps the ride; an accepted one is sent once", function()
 	local w, r, _, Mod = booked()
 	local got = toasts(r)
@@ -172,7 +172,7 @@ test("mutation secure: a cancel the ride refuses tells the rider and keeps the r
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:118,119,120,121,122,124,126 (mutation run, mutants 25326, 10890, 29161, 2145, 17788, 27295, 15082)
+-- guards Wappi/UI/Secure.lua:118,119,120,121,122,124,126 (mutation run, mutants 25326, 10890, 29161, 2145, 17788, 27295, 15082)
 test("mutation secure: a cancelled ride is dismissed, cleared, the rider sent home and told whether the whisper went", function()
 	local w, r, _, Mod = booked()
 	local ui = r.W.Mod("UI.Kit").ui
@@ -199,11 +199,11 @@ test("mutation secure: a cancelled ride is dismissed, cleared, the rider sent ho
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:228 (mutation run, mutant 24922: local value -> nil)
+-- guards Wappi/UI/Secure.lua:228 (mutation run, mutant 24922: local value -> nil)
 test("mutation secure: a click in combat on a driver who has gone books nothing", function()
 	local w, r = setup()
 	T.openConfirm(r, AKEY)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	ok(b and H.visible(b), "setup: up")
 	local got = toasts(r)
 	local req = counter(r.W, "RequestRide")
@@ -216,11 +216,11 @@ test("mutation secure: a click in combat on a driver who has gone books nothing"
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:235 (mutation run, mutant 32190: drop statement)
+-- guards Wappi/UI/Secure.lua:235 (mutation run, mutant 32190: drop statement)
 test("mutation secure: a request booked in combat sends the rider home", function()
 	local w, r = setup()
 	T.openConfirm(r, AKEY)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	ok(b and H.visible(b), "setup: up")
 	local ui = r.W.Mod("UI.Kit").ui
 	r.player.combat = true
@@ -232,11 +232,11 @@ test("mutation secure: a request booked in combat sends the rider home", functio
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:282 (mutation run, mutant 24815: drop statement)
+-- guards Wappi/UI/Secure.lua:282 (mutation run, mutant 24815: drop statement)
 test("mutation secure: a Request click that throws is reported, not swallowed", function()
 	local w, r = setup()
 	T.openConfirm(r, AKEY)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local errs = counter(r.W, "Error")
 	r.W.UI.Driver = function() error("boom") end
 	b:GetScript("PreClick")(b, "LeftButton", false)
@@ -246,10 +246,10 @@ test("mutation secure: a Request click that throws is reported, not swallowed", 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Secure.lua:399 (mutation run, mutant 30458: drop statement)
+-- guards Wappi/UI/Secure.lua:399 (mutation run, mutant 30458: drop statement)
 test("mutation secure: a Share click that lost the combat race tells the rider to share after combat", function()
 	local w, r = setup()
-	local b = r.env.WuberShareButton
+	local b = r.env.WappiShareButton
 	local got = toasts(r)
 	b:GetScript("PostClick")(b, "LeftButton", false)
 	eq(#got, 0, "out of combat nothing is said")

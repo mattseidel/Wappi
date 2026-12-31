@@ -70,7 +70,7 @@ test("v300 row menu: over a seller's Whisper the menu takes the click", function
 	end })
 	local W = c.W
 	local whisper = s.heardPool[1].button
-	local over = c.env.WuberHeardButton
+	local over = c.env.WappiHeardButton
 	c:moveMouse(1, 1)
 	w:advance(1)
 	ok(over and H.visible(over), "control: Whisper has its button")

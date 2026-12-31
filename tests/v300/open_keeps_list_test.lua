@@ -6,7 +6,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local Swarm = dofile(T.dir .. "/lib/swarm.lua")(T.H)
 local PLACES = { "Orgrimmar", "Gadgetzan", "Everlook", "Booty Bay", "Cenarion Hold", "Thunder Bluff" }
 
--- 18 drivers who are on their channel, and a Warlock with the whole of Wuber who comes online among them with the window open
+-- 18 drivers who are on their channel, and a Warlock with the whole of Wappi who comes online among them with the window open
 local function evening()
 	local w = T.newWorld({ seed = 3, frameStep = 1 })
 	Swarm.fastClock(w)

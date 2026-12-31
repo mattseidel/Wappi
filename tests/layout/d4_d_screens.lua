@@ -1,4 +1,4 @@
--- Layout scenes for Wuber's own tooltip, the frame WuberTip (design round 4, group D). Installed by
+-- Layout scenes for Wappi's own tooltip, the frame WappiTip (design round 4, group D). Installed by
 -- tests/layout/extra_screens.lua at its end (X.install calls this file's install), so they work alone
 -- (--screen tip_) and inside a whole sweep.
 --   tip_edge   the driver's console with the tip of the control nearest the screen's right edge showing. Unfolded,
@@ -38,13 +38,13 @@ end
 -- the visible controls of the window that have a tip, each with its box in the window's own units
 local function tipped(w)
 	local env = type(getfenv) == "function" and type(w.Theme.Tip) == "function" and getfenv(w.Theme.Tip)
-	local win = type(env) == "table" and rawget(env, "WuberFrame")
+	local win = type(env) == "table" and rawget(env, "WappiFrame")
 	local list = {}
 	if type(win) ~= "table" then return list end
 	for _, f in ipairs(children(win, {})) do
 		-- (a control: the window's thin drag edges have a tip too and are no place to show one)
-		if type(f.wuberTip) == "table" and f:IsVisible() and f:GetRight() and f:GetLeft()
-			and (f:GetWidth() or 0) >= 16 and (f:GetHeight() or 0) >= 16 and (said(f.wuberTip.title, f) or "Wuber") ~= "Wuber" then
+		if type(f.wappiTip) == "table" and f:IsVisible() and f:GetRight() and f:GetLeft()
+			and (f:GetWidth() or 0) >= 16 and (f:GetHeight() or 0) >= 16 and (said(f.wappiTip.title, f) or "Wappi") ~= "Wappi" then
 			list[#list + 1] = f
 		end
 	end
@@ -53,7 +53,7 @@ end
 
 local function show(w, frame)
 	if not frame then return "no control with a tip shows" end
-	frame.wuberTipShown = true
+	frame.wappiTipShown = true
 	w.Theme.RefreshTip(frame)
 	if w.Theme.TipOwner() ~= frame then return "the tip did not show" end
 	return true
@@ -72,7 +72,7 @@ function X.install(L, W)
 		if reset then return reset(w, ...) end
 	end
 	L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "tip_edge", side = "driver", unfold = true,
-		title = "Wuber's tooltip at the screen's edge: the tip of the control nearest the right edge, beside it and on the screen",
+		title = "Wappi's tooltip at the screen's edge: the tip of the control nearest the right edge, beside it and on the screen",
 		run = function(w) return base.run(w) end,
 		post = function(w)
 			local best
@@ -83,12 +83,12 @@ function X.install(L, W)
 		end }
 	added[#added + 1] = "tip_edge"
 	L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "tip_long", side = "driver", unfold = true,
-		title = "Wuber's tooltip with many words: it wraps at the card's width and nothing is cut",
+		title = "Wappi's tooltip with many words: it wraps at the card's width and nothing is cut",
 		run = function(w) return base.run(w) end,
 		post = function(w)
 			local best, most = nil, 0
 			for _, f in ipairs(tipped(w)) do
-				local text = f.wuberTip.text
+				local text = f.wappiTip.text
 				if type(text) == "function" then
 					local ok, got = pcall(text, f)
 					text = ok and got or nil
@@ -100,11 +100,11 @@ function X.install(L, W)
 	added[#added + 1] = "tip_long"
 	-- (group I2) a driver row whose name is cut: hovering it shows the name whole, first, on the same card
 	L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "tip_whole", side = "driver", unfold = true,
-		title = "Wuber's tooltip over a cut driver-row name: the whole name first, then the row's own words, beside the row",
+		title = "Wappi's tooltip over a cut driver-row name: the whole name first, then the row's own words, beside the row",
 		run = function(w) return base.run(w) end,
 		post = function(w)
 			local env = type(getfenv) == "function" and getfenv(w.Theme.Tip)
-			local win = type(env) == "table" and rawget(env, "WuberFrame")
+			local win = type(env) == "table" and rawget(env, "WappiFrame")
 			if type(win) ~= "table" then return "no window" end
 			local D = w.Driver
 			if type(D) ~= "table" or type(D.PaintRow) ~= "function" or type(D.Row) ~= "function" then return "no driver rows" end
@@ -133,7 +133,7 @@ function X.install(L, W)
 			-- (3.0.0) a row gives a long name a second line, so no name is cut there: held to one line for this picture, as a label is
 			-- that has room for no more
 			local name = row.name
-			local was = { wuberWrapOn = name.wuberWrapOn, wuberWrapped = name.wuberWrapped, wuberLines = name.wuberLines, wuberMaxLines = name.wuberMaxLines }
+			local was = { wappiWrapOn = name.wappiWrapOn, wappiWrapped = name.wappiWrapped, wappiLines = name.wappiLines, wappiMaxLines = name.wappiMaxLines }
 			local wide = name:GetWidth()
 			for k in pairs(was) do name[k] = nil end
 			name:SetWordWrap(false)
@@ -148,7 +148,7 @@ function X.install(L, W)
 				put()
 			end
 			w.Theme.WholeOnHover(row.name) -- (T.Fit sets it a moment after layout; a scene does not wait)
-			local owner = row.name.wuberWhole
+			local owner = row.name.wappiWhole
 			if not owner then return "the long name got no hover" end
 			if not w.Theme.CutOneLine(row.name) then return "the long name is not cut here" end
 			return show(w, owner)
@@ -168,7 +168,7 @@ function X.install(L, W)
 				local mark = (post and #post >= #(pre or "")) and post or pre
 				local pick
 				for _, f in ipairs(list) do
-					local got = said(f.wuberTip.text, f)
+					local got = said(f.wappiTip.text, f)
 					if got and mark and mark ~= "" and got:find(mark, 1, true) then pick = pick or f end
 				end
 				return show(w, pick)

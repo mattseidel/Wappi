@@ -20,11 +20,11 @@ end
 -- UI.Minimap
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Minimap.lua:89 (cmp ==->~=: placeMinimap does not move button in combat lockdown)
+-- guards Wappi/UI/Minimap.lua:89 (cmp ==->~=: placeMinimap does not move button in combat lockdown)
 test("mutation b17 minimap placeMinimap does not move button during combat lockdown", function()
 	local w, c, W = setupClient()
 	local Mod = W.Mod("UI.Minimap")
-	local b = c.env.WuberMinimapButton
+	local b = c.env.WappiMinimapButton
 	ok(b ~= nil, "minimap button exists")
 	W.db.minimapAngle = 215
 	Mod.placeMinimap(b)
@@ -40,11 +40,11 @@ test("mutation b17 minimap placeMinimap does not move button during combat lockd
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:88 (cmp ~=->==: placeMinimap leaves button alone when reparented by collector)
+-- guards Wappi/UI/Minimap.lua:88 (cmp ~=->==: placeMinimap leaves button alone when reparented by collector)
 test("mutation b17 minimap placeMinimap leaves reparented button untouched", function()
 	local w, c, W = setupClient()
 	local Mod = W.Mod("UI.Minimap")
-	local b = c.env.WuberMinimapButton
+	local b = c.env.WappiMinimapButton
 	local collector = c.env.CreateFrame("Frame", "FakeMinimapCollector", c.env.UIParent)
 	b:SetParent(collector)
 	b:ClearAllPoints()
@@ -59,7 +59,7 @@ test("mutation b17 minimap placeMinimap leaves reparented button untouched", fun
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:101 (cmp ~=->==: MayPause respects Driver.CanPause)
+-- guards Wappi/UI/Minimap.lua:101 (cmp ~=->==: MayPause respects Driver.CanPause)
 test("mutation b17 minimap MayPause respects Driver CanPause", function()
 	local w, c, W, _, UI = setupClient()
 	W.Driver = W.Driver or {}
@@ -72,10 +72,10 @@ test("mutation b17 minimap MayPause respects Driver CanPause", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:132 (cmp ==->~=: left-click toggles window rather than opening drive tab)
+-- guards Wappi/UI/Minimap.lua:132 (cmp ==->~=: left-click toggles window rather than opening drive tab)
 test("mutation b17 minimap left click toggles main window", function()
 	local w, c, W, _, UI = setupClient()
-	local b = c.env.WuberMinimapButton
+	local b = c.env.WappiMinimapButton
 	eq(UI.IsShown(), false, "window starts hidden")
 	c:clickOn(b)
 	eq(UI.IsShown(), true, "left-click opens main window")
@@ -85,10 +85,10 @@ test("mutation b17 minimap left click toggles main window", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:204 (cmp ~=->==: FlashMinimap updates pulse colour when colour changes)
+-- guards Wappi/UI/Minimap.lua:204 (cmp ~=->==: FlashMinimap updates pulse colour when colour changes)
 test("mutation b17 minimap FlashMinimap switches pulse colour from magenta to gold", function()
 	local w, c, W, _, UI = setupClient()
-	local b = c.env.WuberMinimapButton
+	local b = c.env.WappiMinimapButton
 	UI.FlashMinimap(true, "magenta")
 	eq(b.pulseColour, "magenta", "pulse starts magenta")
 	UI.FlashMinimap(true, "gold")
@@ -97,10 +97,10 @@ test("mutation b17 minimap FlashMinimap switches pulse colour from magenta to go
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Minimap.lua:234 (cmp ==->~=: RefreshMinimap shows badge only when an open driver exists)
+-- guards Wappi/UI/Minimap.lua:234 (cmp ==->~=: RefreshMinimap shows badge only when an open driver exists)
 test("mutation b17 minimap RefreshMinimap shows badge only when a driver is open", function()
 	local w, c, W, _, UI = setupClient()
-	local b = c.env.WuberMinimapButton
+	local b = c.env.WappiMinimapButton
 	local origDrivers = UI.Drivers
 	UI.Drivers = function() return { { state = "closed" } } end
 	UI.RefreshMinimap()

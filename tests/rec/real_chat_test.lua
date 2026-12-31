@@ -5,7 +5,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local L = dofile(T.dir .. "/rec/real_lib.lua")
 
-local RIDER = "Wuber Rocks"
+local RIDER = "Wappi Rocks"
 local SYS = L.set({ "CHAT_MSG_SYSTEM", "GROUP_ROSTER_UPDATE", "CANCEL_SUMMON" })
 
 local function lines(rec)
@@ -25,9 +25,9 @@ local function world()
 	return w, d, f, r
 end
 
--- Recorded, verbatim (a party of three, Anita Lift leading, Wuber Rocks joins; 20 Nov 12:58:07):
---   Wuber Rocks sys Looting set to Group Loot.        then GROUP_ROSTER_UPDATE (same ms)
---   Farra Way   sys Wuber Rocks joins the party.      then GROUP_ROSTER_UPDATE (same ms)
+-- Recorded, verbatim (a party of three, Anita Lift leading, Wappi Rocks joins; 20 Nov 12:58:07):
+--   Wappi Rocks sys Looting set to Group Loot.        then GROUP_ROSTER_UPDATE (same ms)
+--   Farra Way   sys Wappi Rocks joins the party.      then GROUP_ROSTER_UPDATE (same ms)
 -- and the leader of a group just made (20 Nov 01:23:53, P1 joining):
 --   sys Looting set to Group Loot. / sys P1 joins the party. / GROUP_ROSTER_UPDATE (same ms)
 -- ("Looting set to Group Loot." 49 times, "X joins the party." about 30.)
@@ -42,13 +42,13 @@ test("rec: real: joining a group: the loot line and 'X joins the party.' (chat.s
 	w:join(d.player, r.player)
 	eq(lines(rr), "Looting set to Group Loot. | <GROUP_ROSTER_UPDATE>", "the rider joins")
 	eq(rd.names(n + 1):gsub("%(.-%)", ""), "CHAT_MSG_SYSTEM GROUP_ROSTER_UPDATE", "the leader: one line and the roster")
-	eq(rd.list[n + 1][3], "Wuber Rocks joins the party.")
+	eq(rd.list[n + 1][3], "Wappi Rocks joins the party.")
 	T.clean(w)
 end)
 
--- Recorded (20 Nov 13:58:43, Wuber Rocks leaves a party of four):
---   Farra Way / Hayley Cab / Anita Lift  sys Wuber Rocks leaves the party.  then GROUP_ROSTER_UPDATE (same ms)
---   Wuber Rocks  GROUP_ROSTER_UPDATE members=0;  +37 ms  sys You leave the group.  + CANCEL_SUMMON
+-- Recorded (20 Nov 13:58:43, Wappi Rocks leaves a party of four):
+--   Farra Way / Hayley Cab / Anita Lift  sys Wappi Rocks leaves the party.  then GROUP_ROSTER_UPDATE (same ms)
+--   Wappi Rocks  GROUP_ROSTER_UPDATE members=0;  +37 ms  sys You leave the group.  + CANCEL_SUMMON
 -- and when the leader goes (19 Nov 10:05-10:06): "X leaves the party." and "Y is now the group leader."
 -- 50 ms before or 100-150 ms after it (3 samples).
 test("rec: real: leaving: 'You leave the group.' and 'X leaves the party.' (chat.system.lines)", function()
@@ -59,12 +59,12 @@ test("rec: real: leaving: 'You leave the group.' and 'X leaves the party.' (chat
 	r.env.C_PartyInfo.LeaveParty()
 	w:advance(1)
 	eq(lines(rr), "<GROUP_ROSTER_UPDATE> | You leave the group. | <CANCEL_SUMMON>", "the one who leaves")
-	eq(lines(rd), "Wuber Rocks leaves the party. | <GROUP_ROSTER_UPDATE>", "the others")
+	eq(lines(rd), "Wappi Rocks leaves the party. | <GROUP_ROSTER_UPDATE>", "the others")
 	T.clean(w)
 end)
 
 -- Recorded: "You have been removed from the group." 13 times (each with CANCEL_SUMMON), e.g. 21 Nov 00:07:54
--- (Farra Way, Hayley Cab, Anita Lift: "Wuber Rocks leaves the party." in the same 150 ms).
+-- (Farra Way, Hayley Cab, Anita Lift: "Wappi Rocks leaves the party." in the same 150 ms).
 test("rec: real: removed: 'You have been removed from the group.' (chat.system.lines)", function()
 	local w, d, f, r = world()
 	w:group({ T.ANITA, "Farra Way", RIDER })
@@ -73,7 +73,7 @@ test("rec: real: removed: 'You have been removed from the group.' (chat.system.l
 	w:uninvite(d, RIDER)
 	w:advance(1)
 	eq(lines(rr), "<GROUP_ROSTER_UPDATE> | You have been removed from the group. | <CANCEL_SUMMON>", "the one removed")
-	eq(lines(rf), "Wuber Rocks leaves the party. | <GROUP_ROSTER_UPDATE>", "the others")
+	eq(lines(rf), "Wappi Rocks leaves the party. | <GROUP_ROSTER_UPDATE>", "the others")
 	T.clean(w)
 end)
 
@@ -108,7 +108,7 @@ test("rec: real: opening a trade: 'You have requested to trade with X.' (chat.sy
 	local w, d, f, r = world()
 	local rd, rr = L.record(w, d, L.set({ "CHAT_MSG_SYSTEM", "TRADE_SHOW" })), L.record(w, r, L.set({ "CHAT_MSG_SYSTEM", "TRADE_SHOW" }))
 	ok(w:openTrade(d, r), "the trade opens")
-	eq(lines(rd), "You have requested to trade with Wuber Rocks. | <TRADE_SHOW>", "the side that opened it")
+	eq(lines(rd), "You have requested to trade with Wappi Rocks. | <TRADE_SHOW>", "the side that opened it")
 	eq(lines(rr), "<TRADE_SHOW>", "the other side: no line")
 	w:tradeCancel(d)
 	T.clean(w)

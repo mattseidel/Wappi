@@ -138,14 +138,14 @@ TOUR[#TOUR + 1] = { at = 100, install = function(L, W, X, added)
 				local dial = s and s.dial
 				if not (dial and dial:IsShown()) then return "the Fly or summon dial is not showing" end
 				local fs = dial.verdict
-				local said = fs.wuberText or ""
+				local said = fs.wappiText or ""
 				-- (the client's own words: the zeppelin verdict with any time in it)
 				local want = W.Lf("The zeppelin costs nothing, about %s slower", "\1")
 				local pre, post = want:match("^(.-)\1(.*)$")
 				if not (pre and said:sub(1, #pre) == pre and (post == "" or said:sub(-#post) == post)) then return "the verdict is: " .. said end
 				-- (text fit) dial.drop: the verdict moved under the side lines, room that is not a verdict line
-				if ((dial.extra or 0) - (dial.drop or 0) > 0) ~= (fs.wuberWrapped == true) then
-					return "the verdict at " .. tostring(fs.wuberPx) .. " px has room for the wrong number of lines (extra "
+				if ((dial.extra or 0) - (dial.drop or 0) > 0) ~= (fs.wappiWrapped == true) then
+					return "the verdict at " .. tostring(fs.wappiPx) .. " px has room for the wrong number of lines (extra "
 						.. tostring(dial.extra) .. "): " .. said
 				end
 				return true

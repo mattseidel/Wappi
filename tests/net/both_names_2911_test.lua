@@ -564,10 +564,10 @@ test("both names 2911: a second name where the driver's copies come back counts 
 			if s.key == "ok" then seen = seen + 1 end
 		end
 		if back then
-			eq(named, 0, "looks at which the driver's Wuber held the other name for the one most are on")
+			eq(named, 0, "looks at which the driver's Wappi held the other name for the one most are on")
 			ok(seen >= 50, "looks at which it said riders can: " .. seen .. " of 60")
 		else
-			ok(named >= 50, "nothing comes back there: looks at which the driver's Wuber knows it: " .. named .. " of 60")
+			ok(named >= 50, "nothing comes back there: looks at which the driver's Wappi knows it: " .. named .. " of 60")
 			eq(seen, 0, "looks at which the page said riders can see the driver") -- (2.9.16: no warning there, and never a tick)
 		end
 		T.clean(w)

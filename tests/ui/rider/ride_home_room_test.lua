@@ -33,7 +33,7 @@ local function setup(opts)
 	opts = opts or {}
 	local w = T.newWorld()
 	local saved = opts.saved or { coach = true, advanced = true, suggestions = false, groupFinder = false, weeklyRecap = false, tipsOn = false }
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", screenW = 1920, screenH = 1080, saved = { Wuber = saved },
+	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", screenW = 1920, screenH = 1080, saved = { Wappi = saved },
 		locale = opts.locale, languageOn = opts.locale ~= nil and opts.locale ~= "enUS" or nil })
 	T.settle(w)
 	local W, UI = r.W, r.W.UI

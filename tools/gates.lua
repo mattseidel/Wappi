@@ -11,7 +11,7 @@
 --   files    its test files (tests/<folder>/<name>_test.lua): the parts quick-check drops when nothing watched changed
 --   names    the start of every test name in those files (quick-select.lua --skip-prefix): the coverage map selects by name
 --   watches  Lua patterns over repository paths; a changed path that matches one makes the gate run (COMMON is added to each)
---   update   "findings": tools/update-gates.lua runs the gate's tests with WUBER_GATE_FINDINGS set and rewrites the rows they
+--   update   "findings": tools/update-gates.lua runs the gate's tests with WAPPI_GATE_FINDINGS set and rewrites the rows they
 --            report; "tool": a command of its own (cmd); nil: nothing to rewrite, and noUpdate says why
 --   light    the test files of the gate that take a few seconds: the LIGHT gate (quick-check.sh --no-map) runs them when something
 --            the gate watches changed (17 Dec 2026: a new client API call passed the light gate and failed the hosted suite)
@@ -30,7 +30,7 @@ G.GATES = {
 		files = { "tests/fakegame/click_ratchet_test.lua" },
 		names = { "click ratchet" },
 		-- the store counts direct clicks in every test file; the proofs click the back chevron of UI/Window.lua
-		watches = { "^tests/.*%.lua$", "^tests/click%-ratchet%.txt$", "^tools/click%-ratchet%.lua$", "^Wuber/UI/Window%.lua$",
+		watches = { "^tests/.*%.lua$", "^tests/click%-ratchet%.txt$", "^tools/click%-ratchet%.lua$", "^Wappi/UI/Window%.lua$",
 			"^tests/fixtures/old/" },
 		update = "tool", cmd = "tools/click-ratchet.lua --update",
 		about = "tests/click-ratchet.txt: direct clicks per test file (only ever lowered)" },
@@ -48,14 +48,14 @@ G.GATES = {
 		names = { "b4 api gate", "b4 api chat", "b4 api frames", "b4 api units", "b4 api world" }, -- ("b4 api facts" is the Lab's, not this gate)
 		light = { "tests/fakegame/google_b4_api_gate_test.lua" },
 		-- any addon Lua file can call a new client API; the conformance tests read the fake game
-		watches = { "^Wuber/.*%.lua$", "^Wuber/.*%.toc$", "^tests/fixtures/client/api/", "^tests/surface/" },
+		watches = { "^Wappi/.*%.lua$", "^Wappi/.*%.toc$", "^tests/fixtures/client/api/", "^tests/surface/" },
 		update = "findings",
-		about = "tests/fixtures/client/api/*.lua: one row per client API Wuber calls (new rows are stubs to finish by hand)" },
+		about = "tests/fixtures/client/api/*.lua: one row per client API Wappi calls (new rows are stubs to finish by hand)" },
 	{ id = "evidence-ledger",
 		files = { "tests/fakegame/evidence_ledger_test.lua" },
 		names = { "ledger: " },
 		-- its last test runs the back-arrow tests of the addon
-		watches = { "^tests/fixtures/client/rules%.lua$", "^tools/evidence%-report%.lua$", "^tests/fixtures/probe/", "^Wuber/" },
+		watches = { "^tests/fixtures/client/rules%.lua$", "^tools/evidence%-report%.lua$", "^tests/fixtures/probe/", "^Wappi/" },
 		noUpdate = "its rows (tests/fixtures/client/rules.lua) say how well a rule is known: a person decides that, nothing is counted" },
 	{ id = "tour-probes",
 		files = { "tests/buttons/google_b4_button_gate_test.lua", "tests/buttons/google_b4_driver_probes_test.lua",
@@ -63,26 +63,26 @@ G.GATES = {
 		names = { "b4 button gate", "b4 probe" },
 		updateFilter = "gate", -- (the update needs only the gate tests, not the 85 click probes)
 		-- the tour screens are drawn from the addon, the Lab tour and the layout check's extra screens
-		watches = { "^Wuber/", "^tests/buttons/", "^tests/layout/", "^tools/preview/", "^lab/" },
+		watches = { "^Wappi/", "^tests/buttons/", "^tests/layout/", "^tools/preview/", "^lab/" },
 		update = "findings",
 		about = "tests/buttons/probes/*.lua and TODO.lua: a row per tour control (new rows are skip rows or TODO lines to finish)" },
 	{ id = "b20-probes",
 		files = { "tests/probes2/b20_probe_gate_test.lua" },
 		names = { "probes2 b20 gate" },
-		watches = { "^Wuber/", "^tests/buttons/", "^tests/probes2/", "^tests/layout/", "^tools/preview/", "^lab/" },
+		watches = { "^Wappi/", "^tests/buttons/", "^tests/probes2/", "^tests/layout/", "^tools/preview/", "^lab/" },
 		update = "findings",
 		about = "tour controls with no probe get a TODO.lua line; a dynamic button or a Settings row needs a real probe (reported)" },
 	{ id = "lab-auto-coverage",
 		files = { "tests/lessons/l26_lab_auto_coverage_test.lua" },
 		names = { "lab auto coverage" },
-		watches = { "^lab/", "^tests/layout/", "^tools/layout%-check%.lua$", "^tools/preview/", "^Wuber/" },
+		watches = { "^lab/", "^tests/layout/", "^tools/layout%-check%.lua$", "^tools/preview/", "^Wappi/" },
 		noUpdate = "an Auto check row is a hand port of a layout screen (side, title, views, run): nothing can be written for it" },
 	{ id = "fakepins2",
 		files = { "tests/fakepins2/pinned_apis_test.lua" },
 		names = { "fakepins2 " },
 		light = { "tests/fakepins2/pinned_apis_test.lua" },
 		-- it reads the fake game, the API surface, the client API ledgers and the addon files it cites
-		watches = { "^tests/fakepins2/", "^tests/surface/", "^tests/fixtures/client/", "^Wuber/" },
+		watches = { "^tests/fakepins2/", "^tests/surface/", "^tests/fixtures/client/", "^Wappi/" },
 		noUpdate = "its citations are proofs written by hand (moving them from line numbers to statement text is separate work): nothing to recount" },
 }
 

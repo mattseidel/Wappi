@@ -1,6 +1,6 @@
 -- tests/mayopen/lib.lua: helpers of the "may it open now" tests (tests/mayopen/*_test.lua). Not a test file (no _test suffix).
 -- Each test file loads it with  local L = assert(loadfile(T.dir .. "/mayopen/lib.lua"))(T).
--- Everything here only plays the PLAYER's side (a cinematic, the world map opened by the player); nothing touches Wuber's frames.
+-- Everything here only plays the PLAYER's side (a cinematic, the world map opened by the player); nothing touches Wappi's frames.
 local T = ...
 local H = T.H
 local L = {}
@@ -8,7 +8,7 @@ local L = {}
 -- a rider who has logged in, finished the guide and settled (past the two-second login delay)
 function L.settled(saved)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wappi = { coach = true } } })
 	w:advance(15)
 	return w, c
 end
@@ -16,7 +16,7 @@ end
 -- a rider just logged in (inside the login delay)
 function L.fresh(saved)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wappi = { coach = true } } })
 	return w, c
 end
 
@@ -26,7 +26,7 @@ function L.cinematic(c, on)
 	c:fire(on and "CINEMATIC_START" or "CINEMATIC_STOP")
 end
 
--- the PLAYER opens or shuts the world map (the test is not Wuber's code, so the harness's map taint rule does not blame Wuber)
+-- the PLAYER opens or shuts the world map (the test is not Wappi's code, so the harness's map taint rule does not blame Wappi)
 function L.playerMap(w, c, on)
 	local wm = c.env.WorldMapFrame
 	if on then w:openMap(c) else wm:Hide() end

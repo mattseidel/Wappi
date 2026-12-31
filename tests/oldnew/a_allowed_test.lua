@@ -54,7 +54,7 @@ test("allowed changes: a change on the allowed list, and only that change, is le
 	X.withOld(function()
 		local function run(more)
 			local w = X.world({ all = "old" }, { rewrite = function(addon, name, text)
-				if addon ~= "Wuber" or name:gsub("\\", "/") ~= "Net/Rides.lua" then return text end
+				if addon ~= "Wappi" or name:gsub("\\", "/") ~= "Net/Rides.lua" then return text end
 				local n, m
 				text, n = text:gsub('W%.SendTo%(r%.addr, "T", r%.id, stars%)', 'W.SendTo(r.addr, "T", r.id, stars, "x")')
 				eq(n, 1, "the stars' message is there")
@@ -82,7 +82,7 @@ test("allowed changes: a change on the allowed list, and only that change, is le
 		-- a message only this tree sends, taken out
 		rec = { old = main(), new = main() }
 		local rows = rec.new.rows[P.RIDER .. ", addon messages"]
-		table.insert(rows, 2, { at = rows[1].at, words = "WUBER | WHISPER | NEW~1" })
+		table.insert(rows, 2, { at = rows[1].at, words = "WAPPI | WHISPER | NEW~1" })
 		ok(X.differ(rec.old, rec.new), "one message more")
 		X.allow("one", rec, { { script = "one", side = "new", road = "addon messages", words = "NEW~1$", why = "a test of the list" } })
 		eq(X.differ(rec.old, rec.new), nil, "taken out")

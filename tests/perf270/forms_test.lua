@@ -1,4 +1,4 @@
--- Proof tests for 2.7.0 performance fixes in Wuber/Theme/Forms.lua (hot spots 1 & 7).
+-- Proof tests for 2.7.0 performance fixes in Wappi/Theme/Forms.lua (hot spots 1 & 7).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

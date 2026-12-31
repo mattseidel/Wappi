@@ -25,7 +25,7 @@ for _, p in ipairs(PAGES) do
 		-- (3.0.0) Ride home says "Searching..." for the first seconds on the channel and then "No drivers online": that is the clock, not the arrow
 		local waited = 0
 		while ctx.W.NotListenedYet() and waited < 30 do ctx.w:advance(1) waited = waited + 1 end
-		T.ok(not ctx.W.NotListenedYet(), "control: Wuber has listened long enough")
+		T.ok(not ctx.W.NotListenedYet(), "control: Wappi has listened long enough")
 		ctx.w:advance(2)
 		if from == "home" then T.ok(#ctx.c:findText("No drivers online", false, true) == 1, "control: Ride home says that nobody is online") end
 		local before = Lib.signature(ctx)

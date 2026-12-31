@@ -20,7 +20,7 @@ local function setupDriver(opts)
 	return w, a, a.W, a.W.Driver, a.W.Drive, function() return lastToast end
 end
 
--- guards Wuber/UI/Driver/Draw.lua:915 (drop statement: rr lock view omits old addon title)
+-- guards Wappi/UI/Driver/Draw.lua:915 (drop statement: rr lock view omits old addon title)
 test("mutation b5 ui driver draw: rr lock view shows old addon title", function()
 	local w, a, W, D, DR = setupDriver()
 	local origLock, origRetire, origDretire = DR.Lock, D.screens.retire, D.retire

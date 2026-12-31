@@ -15,7 +15,7 @@
 -- tools/forbidden.lua: the harness raises on them like on anything else of that list.
 --
 -- World helpers (w = the World, c = a client):
---   w:mail(c, { sender = "Dan Miller", money = 50000, subject = "Wuber", cod = 0, daysLeft = 30,
+--   w:mail(c, { sender = "Dan Miller", money = 50000, subject = "Wappi", cod = 0, daysLeft = 30,
 --               returned = false, gm = false, secret = false })
 --                             puts a mail into c's mailbox (returns the mail); with the mailbox open,
 --                             MAIL_INBOX_UPDATE fires

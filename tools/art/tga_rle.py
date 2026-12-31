@@ -2,7 +2,7 @@
 """Lossless TGA (32-bit BGRA) RLE compressor and pixel-exact decoder/comparer.
 
 Usage:
-    python tools/art/tga_rle.py --compress-dir Wuber/Media
+    python tools/art/tga_rle.py --compress-dir Wappi/Media
     python tools/art/tga_rle.py --compare <before_dir> <after_dir>
 """
 import argparse

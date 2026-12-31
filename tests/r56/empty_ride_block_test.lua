@@ -20,7 +20,7 @@ end
 
 local function rider(w, opts)
 	opts = opts or {}
-	local saved = opts.saved or { Wuber = { coach = false, advanced = opts.advanced ~= false } }
+	local saved = opts.saved or { Wappi = { coach = false, advanced = opts.advanced ~= false } }
 	local r = T.rider(w, TESTCHAR, { screenW = 1365, screenH = 768, saved = saved })
 	w:advance(15)
 	if opts.advanced ~= false then r.W.SetAdvanced(true) end
@@ -92,12 +92,12 @@ end)
 test("10a empty ride: minimap hover at zero drivers names place seen earlier, or stays as today without one", function()
 	local w = T.newWorld()
 	local r = rider(w)
-	local mm = r.env.WuberMinimapButton
+	local mm = r.env.WappiMinimapButton
 	ok(mm and H.visible(mm), "minimap button visible")
 
 	-- Without any seen-earlier row: stays as today ("0 drivers open now")
 	r:hoverOn(mm)
-	local card = r.env.WuberTip
+	local card = r.env.WappiTip
 	local line1 = card and card.lines and card.lines[1] and card.lines[1]:GetText() or ""
 	ok(line1:find("0 drivers open now", 1, true), "without seen row stays as today: " .. tostring(line1))
 	r:moveMouse(0, 0)
@@ -107,7 +107,7 @@ test("10a empty ride: minimap hover at zero drivers names place seen earlier, or
 	w:advance(200)
 	r.W.db.seenDrivers["org one"].at = r.env.time() - 600
 	r:hoverOn(mm)
-	card = r.env.WuberTip
+	card = r.env.WappiTip
 	line1 = card and card.lines and card.lines[1] and card.lines[1]:GetText() or ""
 	eq(line1, "No driver open. Seen earlier: Orgrimmar.", "hover names place seen earlier")
 	r:moveMouse(0, 0)
@@ -115,7 +115,7 @@ test("10a empty ride: minimap hover at zero drivers names place seen earlier, or
 	-- With an open driver: stays as today ("1 driver open now")
 	beacon(w, "Live One", { dest = "Ratchet", price = 5000 })
 	r:hoverOn(mm)
-	card = r.env.WuberTip
+	card = r.env.WappiTip
 	line1 = card and card.lines and card.lines[1] and card.lines[1]:GetText() or ""
 	ok(line1:find("1 driver open now", 1, true), "with open driver stays as today: " .. tostring(line1))
 	r:moveMouse(0, 0)

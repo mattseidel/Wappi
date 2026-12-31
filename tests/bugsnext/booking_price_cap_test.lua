@@ -51,7 +51,7 @@ local function onHome()
 end
 
 local function overlayUp(r, button)
-	eq(r:topAt(button), r.env.WuberRequestButton, "setup: the secure button takes the click")
+	eq(r:topAt(button), r.env.WappiRequestButton, "setup: the secure button takes the click")
 end
 local function fightOverlayLeft(w, r, button) -- the lockdown comes first: the secure button stays over the pill
 	r.player.combat = true
@@ -60,7 +60,7 @@ local function fightOverlayLeft(w, r, button) -- the lockdown comes first: the s
 end
 local function fightDrawn(w, r, button) -- the secure button is put away as the fight begins
 	w:enterCombat(r)
-	ok(r:topAt(button) ~= r.env.WuberRequestButton, "setup: the drawn button takes the click")
+	ok(r:topAt(button) ~= r.env.WappiRequestButton, "setup: the drawn button takes the click")
 end
 local function calm(_, r, button) overlayUp(r, button) end
 
@@ -123,7 +123,7 @@ end
 
 test("booking price cap: the drawn button out of combat says the price changed, not click again", function()
 	local w, r, toasts, button = onPlace()
-	r.env.WuberRequestButton:Hide()
+	r.env.WappiRequestButton:Hide()
 	for _, who in ipairs({ ANA, BEA, CAL }) do heardAt(r, who, 20000) end
 	r:clickOn(button)
 	eq(toasts[#toasts], CHANGED, "the player is told")
@@ -158,7 +158,7 @@ test("booking price cap: an armed button that says no price keeps the limit from
 	T.clean(w)
 end)
 
-test("booking price cap: a limit an older Wuber saved is not read: what the button said is what counts", function()
+test("booking price cap: a limit an older Wappi saved is not read: what the button said is what counts", function()
 	local w, r, toasts, button = onPlace()
 	for _, who in ipairs({ ANA, BEA, CAL }) do heardAt(r, who, 30000) end
 	r.W.UI.RefreshNow()

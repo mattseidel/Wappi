@@ -104,7 +104,7 @@ test("toasts clear: the driver's big button in the way: the toast goes somewhere
 	d.W.Char().wizard = true
 	T.goOnline(d)
 	w:advance(12)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	ok(b and H.visible(b), "control: the big button is up")
 	local sw, sh = d.env.UIParent:GetSize()
 	b:ClearAllPoints()
@@ -123,7 +123,7 @@ test("toasts clear: on a screen that is all button a click on the toast asks nob
 	b:SetSize(sw, sh)
 	S.UI.Slot("request", b, S.offer)
 	X.settle(S)
-	ok(H.visible(S.env.WuberRequestButton), "control: the invisible button is up")
+	ok(H.visible(S.env.WappiRequestButton), "control: the invisible button is up")
 	local ran = 0
 	local t = S.UI.Toast(WORDS, "warn", function() ran = ran + 1 end)
 	S.w:advance(0.5)
@@ -139,7 +139,7 @@ test("toasts clear: on a screen that is all button a click on the toast asks nob
 	T.clean(S.w)
 end)
 
-test("toasts clear: it steps aside for Wuber's own cards", function()
+test("toasts clear: it steps aside for Wappi's own cards", function()
 	local w, r, W = rider(1365, 768)
 	local card = box(r, W.UI.SELF_CARDS[1], 1365 / 2 - 150, 768 - 120, 300, 110)
 	local t = W.UI.Toast(WORDS, "info")

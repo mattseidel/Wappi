@@ -1,4 +1,4 @@
--- Tests for lab/WuberLab/ApiFacts3.lua:
+-- Tests for lab/WappiLab/ApiFacts3.lua:
 --   1. Every `evidence = "guess"` row in tests/fixtures/client/api/{units,world}.lua has a check in ApiFacts3.lua.
 --   2. Each check runs in the fake game beside the Lab without error, writes its fact, and sends nothing.
 --   3. Combat guard blocks RunApiFacts3() when InCombatLockdown() is true.
@@ -6,13 +6,13 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 local API_FACTS3 = LAB_DIR .. "/ApiFacts3.lua"
 if not H.exists(API_FACTS3) then
 	test("b5 api facts 3: ApiFacts3.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local function guessRows()
 	local byName, ordered = {}, {}
@@ -34,12 +34,12 @@ local function guessRows()
 end
 
 local function loadApiFacts3(w)
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" } })
 	settle(w)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	local chunk = assert(loadfile(API_FACTS3))
 	setfenv(chunk, c.env)
-	chunk("WuberLab", L)
+	chunk("WappiLab", L)
 	return c, L
 end
 
@@ -80,7 +80,7 @@ test("b5 api facts 3: all checks run in fake game, write facts, send nothing, an
 	eq(ran, true, "RunApiFacts3 succeeded")
 	eq(count, #G.API_CHECKS3, "ran every check")
 
-	local facts = c.env.WuberLabDB and c.env.WuberLabDB.facts or {}
+	local facts = c.env.WappiLabDB and c.env.WappiLabDB.facts or {}
 	local notReadOnly = {}
 	for _, check in ipairs(G.API_CHECKS3) do
 		local list = facts[check.id]

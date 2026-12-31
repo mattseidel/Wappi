@@ -3,12 +3,12 @@
 local NONE = {} -- "no value" in an override
 local GOOD = {
 	open = true, listed = true, bstate = "open", seats = 3, price = 10000, maxGroup = 5, groupSize = 2, canInvite = true,
-	age = 600, live = "WuberRideH", speaking = "WuberRideH", joinedLive = true, joinedAny = true,
-	echoLive = true, echoAge = 100, echoOn = "WuberRideH", othersLive = 60,
+	age = 600, live = "WappiRideH", speaking = "WappiRideH", joinedLive = true, joinedAny = true,
+	echoLive = true, echoAge = 100, echoOn = "WappiRideH", othersLive = 60,
 }
 local AWAY = { joinedLive = false, echoLive = false }
 -- what the game says over GOOD
-local FULL = { seats = 0, bstate = "busy", groupSize = 5, joinedLive = false, echoLive = false, echoOn = "WuberNet", othersLive = NONE }
+local FULL = { seats = 0, bstate = "busy", groupSize = 5, joinedLive = false, echoLive = false, echoOn = "WappiNet", othersLive = NONE }
 local function with(more, extra)
 	local f = {}
 	for _, from in ipairs({ GOOD, more, extra or {} }) do for k, v in pairs(from) do if v == NONE then f[k] = nil else f[k] = v end end end
@@ -31,7 +31,7 @@ row("limit", "too many channels", with({ limit = true }, AWAY))
 row("refused", "every channel name refused the driver", with({ shutOut = true }, AWAY))
 row("fight", "joins after the fight", with({ combat = true }, AWAY))
 row("pending", "rejoining", with({ pending = true, age = 20 }, AWAY))
-row("elsewhere", "more voices name another channel name: nothing is said of it (2.9.16)", with({ most = { name = "WuberRideA", place = 2 } }), "Riders can see you")
+row("elsewhere", "more voices name another channel name: nothing is said of it (2.9.16)", with({ most = { name = "WappiRideA", place = 2 } }), "Riders can see you")
 row("noproof", "nobody else heard yet", with({ othersLive = NONE }))
 row("echo", "messages do not come back", with({ echoLive = false, doubt = true, echoOn = NONE, othersLive = NONE }))
 row("type", "others here say another server type", with({ types = { "RP-PvP", "Hardcore" } }))
@@ -93,9 +93,9 @@ return {
 	end,
 	states = states,
 	allow = {
-		{ kind = "clipped", state = "sheet_type", locale = "frFR,ptBR,ruRU", words = { "Other Wuber heard", "A rider asked you", "%s ago, on %s" }, reason =
+		{ kind = "clipped", state = "sheet_type", locale = "frFR,ptBR,ruRU", words = { "Other Wappi heard", "A rider asked you", "%s ago, on %s" }, reason =
 			"the check's wider words make the list a few points too long: it scrolls, and the line over the buttons says so" },
-		{ kind = "clipped", state = "sheet_full", locale = "deDE,esES,esMX,ptBR,koKR,zhCN,zhTW", words = { "Other Wuber heard", "not yet this shift", "Your messages come back" }, reason = "the list scrolls here, and the line over the buttons says so" },
+		{ kind = "clipped", state = "sheet_full", locale = "deDE,esES,esMX,ptBR,koKR,zhCN,zhTW", words = { "Other Wappi heard", "not yet this shift", "Your messages come back" }, reason = "the list scrolls here, and the line over the buttons says so" },
 		{ kind = "clipped", state = "sheet_away", locale = "ptBR,koKR", words = { "A rider asked you", "%s ago, on %s" }, reason = "as sheet_type: the list scrolls, and the line over the buttons says so" },
 	},
 }

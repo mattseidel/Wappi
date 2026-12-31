@@ -10,7 +10,7 @@ local function setup(opts)
 	opts = opts or {}
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR, { screenW = opts.sw or 1920, screenH = opts.sh or 1080, simple = opts.simple,
-		saved = { Wuber = { coach = true } } })
+		saved = { Wappi = { coach = true } } })
 	w:advance(15)
 	local UI = c.W.UI
 	if opts.openMap then UI.HasOpenMap = function() return true end end

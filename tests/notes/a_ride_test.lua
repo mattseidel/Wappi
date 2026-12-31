@@ -1,5 +1,5 @@
 -- Local trust notes, step 1: facts from the rider's own rides (Net.Notes listens to the RIDE message). Only what the
--- rider's own Wuber saw is written: "paid and did not arrive" and "ride did not finish". When it cannot tell, nothing.
+-- rider's own Wappi saw is written: "paid and did not arrive" and "ride did not finish". When it cannot tell, nothing.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

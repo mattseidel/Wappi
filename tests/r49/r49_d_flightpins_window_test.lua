@@ -1,7 +1,7 @@
--- r49 D (F030-F032, F053): nothing of the flight map's price pins is drawn over or under Wuber's window.
--- The hunt's layout check named the 38 x 38 marker ring (a box) meeting WuberFrame; the tag already stepped aside.
--- Promise: with Wuber's window shown over the map, no shown marker and no shown tag meets it, at every place
--- the window can sit over the flight point; with Wuber closed the pin sits as before.
+-- r49 D (F030-F032, F053): nothing of the flight map's price pins is drawn over or under Wappi's window.
+-- The hunt's layout check named the 38 x 38 marker ring (a box) meeting WappiFrame; the tag already stepped aside.
+-- Promise: with Wappi's window shown over the map, no shown marker and no shown tag meets it, at every place
+-- the window can sit over the flight point; with Wappi closed the pin sits as before.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -26,20 +26,20 @@ local function pinsClear(Mod, winRect, what)
 	for _, p in ipairs(Mod.Pins()) do
 		if p.marker and H.visible(p.marker) then
 			seen = seen + 1
-			ok(not overlaps(H.rect(p.marker), winRect), what .. ": the marker ring is not over Wuber's window")
+			ok(not overlaps(H.rect(p.marker), winRect), what .. ": the marker ring is not over Wappi's window")
 		end
 		if p.tag and H.visible(p.tag) then
 			seen = seen + 1
-			ok(not overlaps(H.rect(p.tag), winRect), what .. ": the price tag is not over Wuber's window")
+			ok(not overlaps(H.rect(p.tag), winRect), what .. ": the price tag is not over Wappi's window")
 		end
 	end
 	return seen
 end
 
-test("r49 d: marker rings and tags step aside from Wuber's window at every offset over the flight point", function()
+test("r49 d: marker rings and tags step aside from Wappi's window at every offset over the flight point", function()
 	local w, r, Mod = setup()
 	local pin = Mod.Pins()[1]
-	ok(pin and pin.marker and H.visible(pin.marker), "the marker shows with Wuber closed")
+	ok(pin and pin.marker and H.visible(pin.marker), "the marker shows with Wappi closed")
 	local mr = H.rect(pin.marker)
 	local mcx, mcy = mr.l + mr.w / 2, mr.b + mr.h / 2
 	r.W.UI.Toggle(true)
@@ -80,10 +80,10 @@ test("r49 d: after a window move the marker and tag are clear at 1 s and at 5 s 
 	end
 end)
 
--- Promise: no pin ring or tag meets ANY shown Wuber frame (the drive mini card, the drive button, the news card...),
+-- Promise: no pin ring or tag meets ANY shown Wappi frame (the drive mini card, the drive button, the news card...),
 -- not only the window; at 1 s and 5 s steps, when it appears, moves and goes.
-test("r49 d: pins step aside from the drive mini card and every other shown Wuber frame, at 1 s and 5 s steps", function()
-	for _, name in ipairs({ "WuberDriveMini", "WuberDriveButton", "WuberCrewOffer" }) do
+test("r49 d: pins step aside from the drive mini card and every other shown Wappi frame, at 1 s and 5 s steps", function()
+	for _, name in ipairs({ "WappiDriveMini", "WappiDriveButton", "WappiCrewOffer" }) do
 		for _, step in ipairs({ 1, 5 }) do
 			local w, r, Mod = setup()
 			local mr = H.rect(Mod.Pins()[1].marker)
@@ -113,8 +113,8 @@ test("r49 d: pins step aside from the drive mini card and every other shown Wube
 	end
 end)
 
--- guard: with Wuber closed the marker ring and the tag place as before (this also passes on the base)
-test("r49 d: with Wuber closed the marker sits on the flight point and the tag shows beside it", function()
+-- guard: with Wappi closed the marker ring and the tag place as before (this also passes on the base)
+test("r49 d: with Wappi closed the marker sits on the flight point and the tag shows beside it", function()
 	local w, r, Mod = setup()
 	local pin = Mod.Pins()[1]
 	ok(pin.tag and H.visible(pin.tag), "the tag shows")
@@ -124,7 +124,7 @@ test("r49 d: with Wuber closed the marker sits on the flight point and the tag s
 	r.W.UI.Toggle(false)
 	w:advance(1.1)
 	pin = Mod.Pins()[1]
-	ok(pin.tag and H.visible(pin.tag), "the tag returns when Wuber closes")
-	ok(pin.marker and H.visible(pin.marker), "the marker returns when Wuber closes")
+	ok(pin.tag and H.visible(pin.tag), "the tag returns when Wappi closes")
+	ok(pin.marker and H.visible(pin.marker), "the marker returns when Wappi closes")
 	T.clean(w)
 end)

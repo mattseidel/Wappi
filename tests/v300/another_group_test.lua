@@ -7,7 +7,7 @@ local SPOT = "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local function window(w, n, crew, captain)
-	return w:addClient(n, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(n)] = {
+	return w:addClient(n, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(n)] = {
 		crew = crew, captain = captain or "", wizard = true, price = 10000 } } } } })
 end
 
@@ -28,7 +28,7 @@ test("v300 another group: a captain met in the last group is asked into the crew
 	b.W.Drive.RemoveCrew(CAL)
 	w:advance(3)
 	eq(A.CaptainToo(key(BEA)), false, "the group is over")
-	a.W.Char().crew = { { name = BEA, role = "lock", app = false } } -- (she is on Ana's list, taken without a word from her Wuber)
+	a.W.Char().crew = { { name = BEA, role = "lock", app = false } } -- (she is on Ana's list, taken without a word from her Wappi)
 	w:group({ ANA, BEA, DEE })
 	w:advance(20)
 	ok(b.W.Drive.pendingOffers[key(ANA)], "now her window has the question")

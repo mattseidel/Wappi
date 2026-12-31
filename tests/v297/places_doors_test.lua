@@ -64,7 +64,7 @@ local function crew(anaSpot, beaSpot, bea)
 	for _, me in ipairs({ ANITA, BEA }) do
 		c[me] = w:addClient(me, { spot = me == BEA and beaSpot or anaSpot, class = "WARLOCK", shards = 10,
 			version = me == BEA and bea.version or VER, addonDirs = me == BEA and bea.addonDirs or nil,
-			saved = { Wuber = { chars = { [me:lower()] = { wizard = true, price = 50000,
+			saved = { Wappi = { chars = { [me:lower()] = { wizard = true, price = 50000,
 				crew = { { name = me == ANITA and BEA or ANITA, role = "lock", app = true }, { name = CAL, role = "helper", app = false } }, captain = me == BEA and ANITA or "" } } } } })
 	end
 	w:group({ ANITA, BEA, CAL })
@@ -82,7 +82,7 @@ end
 test("298 doors: a crew at an entrance beside a 2.9.8 window is one station in both", function()
 	local dir, why = release("v2.9.6") -- (2.9.8 has the place table of 2.9.6: its files, under the number 2.9.8)
 	if not dir then print("SKIP 298 doors, beside 2.9.8: " .. tostring(why)) return end
-	local w, a, b = crew(DOORS[1][4], DOORS[1][4], { version = "2.9.8", addonDirs = { Wuber = dir } })
+	local w, a, b = crew(DOORS[1][4], DOORS[1][4], { version = "2.9.8", addonDirs = { Wappi = dir } })
 	eq(stations(a), "Ragefire Chasm", "the new window")
 	eq(stations(b), "Orgrimmar", "the 2.9.8 window")
 	T.clean(w)

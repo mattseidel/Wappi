@@ -1,4 +1,4 @@
--- Promises about the Driver Customers and Crew pages (Wuber/UI/Driver/Customers.lua, Crew.lua).
+-- Promises about the Driver Customers and Crew pages (Wappi/UI/Driver/Customers.lua, Crew.lua).
 return function(Hunt)
 	local function strip(t)
 		return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|H.-|h(.-)|h", "%1"))
@@ -78,8 +78,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4customers.empty_message",
 		area = "Customers",
-		text = "On the Customers screen with no paying riders yet, Wuber tells you that riders who pay you show here, latest first, with your notes and gifts.",
-		source = "Wuber/UI/Driver/Customers.lua:882",
+		text = "On the Customers screen with no paying riders yet, Wappi tells you that riders who pay you show here, latest first, with your notes and gifts.",
+		source = "Wappi/UI/Driver/Customers.lua:882",
 		kind = "scenario",
 		needs = { phone = "drive_customers", ride = "none" },
 		when = function(sit) return sit.role == "warlock" and (sit.saved == nil or sit.saved == "fresh") end,
@@ -99,7 +99,7 @@ return function(Hunt)
 		id = "b4customers.search_filters_and_missing",
 		area = "Customers",
 		text = "Typing part of a customer's name in Search on Customers shows matching customers and hides others; typing a name nobody has shows 'Nobody by that name.'.",
-		source = "Wuber/UI/Driver/Customers.lua:832-834,882",
+		source = "Wappi/UI/Driver/Customers.lua:832-834,882",
 		kind = "scenario",
 		needs = { phone = "drive_customers", ride = "none" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -134,7 +134,7 @@ return function(Hunt)
 		id = "b4customers.empty_note_nothing_to_save",
 		area = "Customers",
 		text = "Clicking Save when the note box is empty and the customer has no saved note says 'Nothing to save: the note is empty'.",
-		source = "Wuber/UI/Driver/Customers.lua:406-409",
+		source = "Wappi/UI/Driver/Customers.lua:406-409",
 		kind = "scenario",
 		needs = { phone = "drive_customers", ride = "paid" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -161,7 +161,7 @@ return function(Hunt)
 		id = "b4customers.unchanged_note_no_changes",
 		area = "Customers",
 		text = "Clicking Save without changing a customer's existing note says 'No changes to save'.",
-		source = "Wuber/UI/Driver/Customers.lua:406-409",
+		source = "Wappi/UI/Driver/Customers.lua:406-409",
 		kind = "scenario",
 		needs = { phone = "drive_customers", ride = "paid" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -185,7 +185,7 @@ return function(Hunt)
 		id = "b4customers.note_capped_at_200",
 		area = "Customers",
 		text = "Typing more than 200 characters into a customer's note box caps the kept note at 200 bytes.",
-		source = "Wuber/UI/Driver/Customers.lua:509,514",
+		source = "Wappi/UI/Driver/Customers.lua:509,514",
 		kind = "scenario",
 		needs = { phone = "drive_customers", ride = "paid" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -214,7 +214,7 @@ return function(Hunt)
 		id = "b4customers.note_remove_ask_expires",
 		area = "Customers",
 		text = "Emptying a saved note and clicking Save once asks 'Remove note?'; waiting five seconds without a second click returns the button to 'Save' and keeps the note.",
-		source = "Wuber/UI/Driver/Customers.lua:415,429 (inferred)",
+		source = "Wappi/UI/Driver/Customers.lua:415,429 (inferred)",
 		kind = "scenario",
 		needs = { phone = "drive_customers", ride = "paid" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -249,7 +249,7 @@ return function(Hunt)
 		id = "b4customers.serve_hold_for_owing_rider",
 		area = "Customers",
 		text = "In Advanced mode, a rider who left owing shows 'Don't serve again until <date>' on their note pane, and clicking it sets and lifts the hold.",
-		source = "Wuber/UI/Driver/Customers.lua:447-475,657",
+		source = "Wappi/UI/Driver/Customers.lua:447-475,657",
 		kind = "scenario",
 		needs = { phone = "drive_customers", ride = "none" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -289,7 +289,7 @@ return function(Hunt)
 		id = "b4customers.unfolded_side_pane_switches",
 		area = "Customers",
 		text = "When Customers is unfolded, clicking another customer on the left switches the right pane to show their name and facts.",
-		source = "Wuber/UI/Driver/Customers.lua:653-690,735-737,861-867",
+		source = "Wappi/UI/Driver/Customers.lua:653-690,735-737,861-867",
 		kind = "scenario",
 		needs = { phone = "drive_customers", fold = "unfolded", ride = "none" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -312,7 +312,7 @@ return function(Hunt)
 		id = "b4customers.latest_ride_first",
 		area = "Customers",
 		text = "When two customers paid you at different times, Customers lists the one who paid more recently first.",
-		source = "Wuber/UI/Driver/Customers.lua:882",
+		source = "Wappi/UI/Driver/Customers.lua:882",
 		kind = "scenario",
 		needs = { phone = "drive_customers", ride = "none" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -334,12 +334,12 @@ return function(Hunt)
 		end,
 	}
 
-	-- 10. Invite to Wuber pill for live stranger in queue on unfolded Customers
+	-- 10. Invite to Wappi pill for live stranger in queue on unfolded Customers
 	Hunt.promise{
-		id = "b4customers.invite_to_wuber_for_live_stranger",
+		id = "b4customers.invite_to_wappi_for_live_stranger",
 		area = "Customers",
-		text = "When a customer is in your queue without Wuber and whispers are on, the unfolded Customers right pane offers 'Invite to Wuber', and clicking it changes the button to 'Next click sends'.",
-		source = "Wuber/UI/Driver/Customers.lua:608-621,658-671",
+		text = "When a customer is in your queue without Wappi and whispers are on, the unfolded Customers right pane offers 'Invite to Wappi', and clicking it changes the button to 'Next click sends'.",
+		source = "Wappi/UI/Driver/Customers.lua:608-621,658-671",
 		kind = "scenario",
 		needs = { phone = "drive_customers", fold = "unfolded", ride = "none" },
 		when = function(sit) return sit.role == "warlock" and sit.opt_whisperMode ~= "off" end,
@@ -357,14 +357,14 @@ return function(Hunt)
 			pickCustomer(ctx, name)
 			local state = dr(ctx).GetAppState and dr(ctx).GetAppState({ name = name, key = ctx.W.Key(name) }, true)
 			if state ~= "ok" then ctx:na("GetAppState is " .. tostring(state)) end
-			if not find(ctx, "^Invite to Wuber$") then
-				ctx:fail("Unfolded Customers does not offer 'Invite to Wuber' for a live stranger in the queue.")
+			if not find(ctx, "^Invite to Wappi$") then
+				ctx:fail("Unfolded Customers does not offer 'Invite to Wappi' for a live stranger in the queue.")
 			end
-			local ok = pcall(ctx.me.clickText, ctx.me, "^Invite to Wuber$", { pattern = true })
-			if not ok then ctx:cannot("could not click Invite to Wuber") end
+			local ok = pcall(ctx.me.clickText, ctx.me, "^Invite to Wappi$", { pattern = true })
+			if not ok then ctx:cannot("could not click Invite to Wappi") end
 			ctx:advance(0.3)
 			if not find(ctx, "^Next click sends$") then
-				ctx:fail("Clicking 'Invite to Wuber' on Customers did not change the button to 'Next click sends'.")
+				ctx:fail("Clicking 'Invite to Wappi' on Customers did not change the button to 'Next click sends'.")
 			end
 		end,
 	}
@@ -374,7 +374,7 @@ return function(Hunt)
 		id = "b4customers.non_captain_sees_leave_not_add",
 		area = "Crew",
 		text = "When you are in another driver's crew, the Crew screen names the captain, shows 'Leave this crew', and hides the add-by-name box and Fair split.",
-		source = "Wuber/UI/Driver/Crew.lua:252-271,376-388",
+		source = "Wappi/UI/Driver/Crew.lua:252-271,376-388",
 		kind = "scenario",
 		needs = { phone = "drive_crew", ride = "none" },
 		when = function(sit) return sit.role == "crew" end,
@@ -399,7 +399,7 @@ return function(Hunt)
 		id = "b4customers.fair_split_equal_hides_caster_slider",
 		area = "Crew",
 		text = "In Advanced mode on the Crew screen, switching Fair split to Equal hides the Warlocks' part slider, and switching back to By clicks shows it again.",
-		source = "Wuber/UI/Driver/Crew.lua:224-247,346-370",
+		source = "Wappi/UI/Driver/Crew.lua:224-247,346-370",
 		kind = "scenario",
 		needs = { phone = "drive_crew", ride = "none" },
 		when = function(sit) return sit.role == "warlock" or sit.role == "friend" end,
@@ -426,8 +426,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4customers.crew_my_window_toggle",
 		area = "Crew",
-		text = "When a crew mate uses Wuber and note sharing with your own accounts is on, toggling 'my window' on their Crew card tells you whether notes go to them.",
-		source = "Wuber/UI/Driver/Customers.lua:300-316",
+		text = "When a crew mate uses Wappi and note sharing with your own accounts is on, toggling 'my window' on their Crew card tells you whether notes go to them.",
+		source = "Wappi/UI/Driver/Customers.lua:300-316",
 		kind = "scenario",
 		needs = { phone = "drive_crew", ride = "none" },
 		when = function(sit) return sit.role == "friend" and sit.opt_shareNotes ~= "off" end,
@@ -439,7 +439,7 @@ return function(Hunt)
 			local card = lbls and lbls[1] and lbls[1]:GetParent()
 			local toggle = card and card.own
 			if not toggle then
-				ctx:fail("A crew mate with Wuber does not show the 'my window' switch on the Crew screen.")
+				ctx:fail("A crew mate with Wappi does not show the 'my window' switch on the Crew screen.")
 			end
 			ctx.me:clickOn(toggle)
 			ctx:note("click my window toggle")

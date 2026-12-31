@@ -3,10 +3,10 @@
 --   the captain's screen (add by name, setup again; no Leave) and the member's (Leave; no adding, no split);
 --   Leave takes two clicks, the first turns the label to "Click again to leave" and wears off after 4 s;
 --   Remove on a member's card takes them out of the crew on both windows, with a toast;
---   a member card's line: captain / no Wuber / not heard lately / not in your group / shards; the role words go
+--   a member card's line: captain / no Wappi / not heard lately / not in your group / shards; the role words go
 --   when there is news; Fair split only for a captain with Advanced on; the caster's part only with By clicks.
 -- Why it matters to a player: a member who leaves by one stray click, a captain who cannot remove a member, or a
---   card that hides "no Wuber" or "not in your group" makes the crew call the wrong people to the portal.
+--   card that hides "no Wappi" or "not in your group" makes the crew call the wrong people to the portal.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -78,7 +78,7 @@ test("ui.driver.crew: contract (registered, deps = Screens + Wizard, header, D.s
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.driver.crew: a member card says what matters (captain, clicks by hand, no Wuber, not heard, not in group, shards); never me", function()
+test("ui.driver.crew: a member card says what matters (captain, clicks by hand, no Wappi, not heard, not in group, shards); never me", function()
 	local w, a, W = stubbed({
 		{ name = "Dru Oak", key = "dru oak", role = "helper", app = false, captain = true, here = true },
 		{ name = "Fay Moss", key = "fay moss", role = "lock", app = true, here = true, shards = 1 },
@@ -94,7 +94,7 @@ test("ui.driver.crew: a member card says what matters (captain, clicks by hand, 
 	eq(rows[3].sub:GetText(), "Clicks the portal", "no news: the role words stay (Wizard.lua ROLE_TEXT)")
 	-- (3.0.0) two parts that do not fit beside each other stand on two lines, and the dot between them goes
 	eq((rows[4].sub:GetText():gsub("\n", " \194\183 ")), "not heard lately \194\183 not in your group", "a silent Warlock out of the group")
-	eq(rows[5].sub:GetText(), "no Wuber", "a Warlock: no Wuber wins over not heard lately") -- Crew.lua: elseif m.silent
+	eq(rows[5].sub:GetText(), "no Wappi", "a Warlock: no Wappi wins over not heard lately") -- Crew.lua: elseif m.silent
 	for i = 1, 5 do
 		ok(rows[i].person and rows[i].person.key ~= W.myKey, "row " .. i .. " is not me")
 	end

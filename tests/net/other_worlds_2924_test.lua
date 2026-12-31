@@ -1,5 +1,5 @@
 -- 2.9.24: the hidden channel carries players of other realm types, whom no whisper of mine reaches. They stood in the list of a player
--- whose own type Wuber did not know, and every Mage of theirs did (a Mage's word named no type at all).
+-- whose own type Wappi did not know, and every Mage of theirs did (a Mage's word named no type at all).
 -- What must hold: they go by themselves, with nothing to answer; nobody who can be reached goes.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -34,11 +34,11 @@ local function driver(w, r, name, rs, server)
 	local f = { "Ratchet", "1413", "620", "380", "10000", "", "open", "1", "3", "A", "2.9.11", "", "0", "0", "", "1" }
 	for i = 17, 32 do f[i] = "" end
 	if rs then f[29], f[32] = CODE[rs], CODE[rs] .. server end
-	w:inject(name, "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WUBER", r.W.CHANNEL)
+	w:inject(name, "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WAPPI", r.W.CHANNEL)
 end
 local function mage(w, r, name, rs, server)
 	local tail = rs and "~~~~" .. CODE[rs] .. server or ""
-	w:inject(name, "E~1~e1~1~A~40~40~5000~1453~0" .. tail, "CHANNEL", r, "WUBER", r.W.CHANNEL)
+	w:inject(name, "E~1~e1~1~A~40~40~5000~1453~0" .. tail, "CHANNEL", r, "WAPPI", r.W.CHANNEL)
 end
 local function listed(r, name) return r.W.drivers[r.W.Key(name)] ~= nil end
 local function sells(r, name)
@@ -94,7 +94,7 @@ test("other worlds 2924: with my type not known, drivers who name one are checke
 	T.clean(w)
 end)
 
-test("other worlds 2924: Mages who name no type (every version before) are checked once while Wuber is open", function()
+test("other worlds 2924: Mages who name no type (every version before) are checked once while Wappi is open", function()
 	local w, r = rider(7401, "EU-RP")
 	w:addBot("Near Mage", { faction = "Alliance" })
 	mage(w, r, "Far Mage")

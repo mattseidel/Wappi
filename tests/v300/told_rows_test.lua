@@ -39,7 +39,7 @@ test("v300 told rows: the channel leaves the chat windows also when only the win
 	r.env.ChatFrame_RemoveChannel = false
 	r.env.ChatFrameUtil = {}
 	r.env.ChatFrame1.RemoveChannel = function(_, name) gone[#gone + 1] = name end
-	r.W.HideChannel("WuberNet")
-	eq(gone[1], "WuberNet")
+	r.W.HideChannel("WappiNet")
+	eq(gone[1], "WappiNet")
 	T.clean(w)
 end)

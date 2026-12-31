@@ -31,7 +31,7 @@ end
 
 test("r47 i: no search-results scroll bar draws over Help (unfolded Settings, results showing)", function()
   local w = T.newWorld()
-  local c = w:addClient(T.TESTCHAR, { spot = "Ratchet", class = "WARLOCK", wide = true, saved = { Wuber = { coach = false } } })
+  local c = w:addClient(T.TESTCHAR, { spot = "Ratchet", class = "WARLOCK", wide = true, saved = { Wappi = { coach = false } } })
   T.settle(w)
   local W, UI = c.W, c.W.UI
   UI.Toggle(true) w:advance(2.5)
@@ -72,7 +72,7 @@ end)
 for _, unfold in ipairs({ true }) do
 test("r47 i: search results scroll bar does not draw over Help (" .. (unfold and "unfolded" or "folded") .. ")", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = false } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = false } } })
 	w:advance(2)
 	local W = c.W
 	local UI = W.UI

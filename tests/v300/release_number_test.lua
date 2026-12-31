@@ -25,7 +25,7 @@ local function world(sides, tradeOrder)
 	local add = w.addClient
 	w.addClient = function(self, name, o)
 		local c = add(self, name, o)
-		eq(c.W.VERSION, SAYS[c.side], "control: " .. name .. "'s Wuber")
+		eq(c.W.VERSION, SAYS[c.side], "control: " .. name .. "'s Wappi")
 		return c
 	end
 	return w
@@ -44,7 +44,7 @@ local function joined(a, b, open)
 	P.request(w, r, P.DRIVER)
 	P.reach(w, r, "ingroup")
 	w:advance(1)
-	eq(P.row(d, P.RIDER).wuberVer, SAYS[b], "the driver reads the rider's version")
+	eq(P.row(d, P.RIDER).wappiVer, SAYS[b], "the driver reads the rider's version")
 	return w, d, r
 end
 -- nobody owes, is listed or blocked for this ride
@@ -73,7 +73,7 @@ each("a cancel during the cast", function(a, b)
 	P.wait(w, 5, "the rider sees the cast", function() return P.state(r) == "summoning" end)
 	P.cancel(w, r)
 	w:advance(2)
-	eq(#X.sent(w, P.RIDER, "WUBER", "C"), 1, "the cancel is sent once")
+	eq(#X.sent(w, P.RIDER, "WAPPI", "C"), 1, "the cancel is sent once")
 	local row = P.row(d, P.RIDER)
 	ok(row == nil or row.cancelled == "app" or row.calledOff, "and the driver heard it") -- (calledOff: 2.9.31's name for it)
 	w:cancelRitual(P.DRIVER)

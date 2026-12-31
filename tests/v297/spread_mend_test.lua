@@ -22,7 +22,7 @@ end
 -- the first eighteen names and the bridge's cannot be used: the game asks for a password
 local function shutFirst(w, c)
 	for i = 1, 18 do w.channels[chan(c).Name(i):lower()] = { name = chan(c).Name(i), members = {}, password = "x" } end
-	w.channels["wubernet"] = { name = "WuberNet", members = {}, password = "x" }
+	w.channels["wappinet"] = { name = "WappiNet", members = {}, password = "x" }
 end
 local function driver(w, i)
 	local d = T.driver(w, "Dri" .. string.char(96 + (i or 1)) .. " Ashvale")

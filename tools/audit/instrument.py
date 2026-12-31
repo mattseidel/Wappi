@@ -6,7 +6,7 @@ Usage: python tools/audit/instrument.py <scratch tree> <cand.json> <cand-ok.json
 import sys, os, json, subprocess
 
 scratch, cj, okj = sys.argv[1:4]
-LUA = os.environ.get('WUBER_LUA', 'lua5.1')
+LUA = os.environ.get('WAPPI_LUA', 'lua5.1')
 cands = json.load(open(cj))
 
 def parses(path):

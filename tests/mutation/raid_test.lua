@@ -59,7 +59,7 @@ end
 local function count(w, kind, pattern)
 	local n = 0
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.result == 0 and not e.dropped and e.text:match("^([^~]*)") == kind
+		if e.prefix == "WAPPIT" and e.result == 0 and not e.dropped and e.text:match("^([^~]*)") == kind
 			and (not pattern or e.text:find(pattern, 1, true)) then n = n + 1 end
 	end
 	return n
@@ -73,7 +73,7 @@ local function failTry(w, cal, name)
 	w:advance(2)
 end
 
--- guards Wuber/Drive/Raid.lua:407 (mutation run 2765, mutant 15929: cmp ==->~=)
+-- guards Wappi/Drive/Raid.lua:407 (mutation run 2765, mutant 15929: cmp ==->~=)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation raid: with two summoners free, the second one's button offers the second raider, not the first summoner's", function()
 	local w, dru, cal, bea = raidWorld(true)
@@ -83,7 +83,7 @@ test("mutation raid: with two summoners free, the second one's button offers the
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:404 and :408 (mutation run 2765, mutants 16341: cmp ==->~=, 32476: swap and->or)
+-- guards Wappi/Drive/Raid.lua:404 and :408 (mutation run 2765, mutants 16341: cmp ==->~=, 32476: swap and->or)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation raid: a summoner who is busy with a raider is skipped, so the next summoner's button offers the first free raider", function()
 	local w, dru, cal, bea = raidWorld(true)
@@ -95,7 +95,7 @@ test("mutation raid: a summoner who is busy with a raider is skipped, so the nex
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:306 (mutation run 2765, mutant 9369: swap and->or)
+-- guards Wappi/Drive/Raid.lua:306 (mutation run 2765, mutant 9369: swap and->or)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation raid: a crew window that is not the order keeper never lists a raider's request itself", function()
 	local w, dru, cal = raidWorld()
@@ -110,7 +110,7 @@ test("mutation raid: a crew window that is not the order keeper never lists a ra
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:437 (mutation run 2765, mutant 19070: cmp ==->~=)
+-- guards Wappi/Drive/Raid.lua:437 (mutation run 2765, mutant 19070: cmp ==->~=)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation raid: when the order keeper gives up on a raider, it tells every window the raider is dropped", function()
 	local w, dru, cal = raidWorld()
@@ -128,7 +128,7 @@ test("mutation raid: when the order keeper gives up on a raider, it tells every 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:333 (mutation run 2765, mutant 23974: swap and->or)
+-- guards Wappi/Drive/Raid.lua:333 (mutation run 2765, mutant 23974: swap and->or)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation raid: a reloaded window is told the claim only of raiders being summoned or waiting, never of a queued one", function()
 	local w, dru, cal = raidWorld()
@@ -146,7 +146,7 @@ test("mutation raid: a reloaded window is told the claim only of raiders being s
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:280 (mutation run 2765, mutant 346: cmp >=-><)
+-- guards Wappi/Drive/Raid.lua:280 (mutation run 2765, mutant 346: cmp >=-><)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation raid: a raider whose summon failed once stays queued; after the second failure the raider is dropped after the give-up time", function()
 	local w, dru, cal = raidWorld()
@@ -168,7 +168,7 @@ test("mutation raid: a raider whose summon failed once stays queued; after the s
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:454 (mutation run 2765, mutant 9798: cmp >=-><)
+-- guards Wappi/Drive/Raid.lua:454 (mutation run 2765, mutant 9798: cmp >=-><)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation raid: a crew window keeps raid summons running for a few seconds after the runner leaves, then stops them", function()
 	local w, dru, cal = raidWorld()

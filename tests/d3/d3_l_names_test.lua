@@ -55,7 +55,7 @@ test("d3 l: a pill's label is named by its height: 50 high heading, 40 high body
 	for h, want in pairs({ [50] = "heading", [40] = "body", [30] = "sub" }) do
 		local b = Th.Pill(P, "Go", "dark", 160, h)
 		eq(sizeOf(b.label), Th.SIZE[want], h .. " high: " .. want)
-		eq(b.label.wuberPx, Th.SIZE[want], h .. " high: remembered as " .. want)
+		eq(b.label.wappiPx, Th.SIZE[want], h .. " high: remembered as " .. want)
 	end
 end)
 

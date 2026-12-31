@@ -6,7 +6,7 @@ local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local ok, eq = T.ok, T.eq
 
--- greet: a greeting of the driver's own (nil: Wuber's)
+-- greet: a greeting of the driver's own (nil: Wappi's)
 local function script(w, greet)
 	local d, r = P.driver(w), P.rider(w)
 	T.settle(w)
@@ -29,7 +29,7 @@ local function script(w, greet)
 	P.knows(w, r, P.DRIVER)
 	P.request(w, r, P.DRIVER)
 	P.reach(w, r, "ingroup")
-	r.W.db.autoLeave = false -- (after the cancel they stay in the group, as with a Wuber before 2.9.31; tests/v2931/cancel_test.lua has the others)
+	r.W.db.autoLeave = false -- (after the cancel they stay in the group, as with a Wappi before 2.9.31; tests/v2931/cancel_test.lua has the others)
 	P.cancel(w, r)
 	P.idle(w, 20)
 end
@@ -39,6 +39,6 @@ X.same("a paid ride and a cancelled one in German", function(w) script(w) end, W
 	{ "the Request button only where the tab is called Ride", "UI/Secure.lua", '	if ui.tab ~= "Ride" then return nil end\n	local scr =', '	if ui.tab ~= W.L["Ride"] then return nil end\n	local scr =' },
 	{ "the big button docks only where the tab is called Drive", "UI/Driver/Console.lua", 'st.tab ~= "Drive"', 'st.tab ~= W.L["Drive"]' },
 })
--- (Wuber's Russian greeting has no room beside the cast. From 3.0.0 on the cast goes first and the greeting follows while the portal
+-- (Wappi's Russian greeting has no room beside the cast. From 3.0.0 on the cast goes first and the greeting follows while the portal
 -- opens, tests/v300/next_first_test.lua; so this ride has a short one, and every message stays comparable)
 X.same("a paid ride and a cancelled one in Russian", function(w) script(w, "{name}, призываю в {dest}. Цена {price}.") end, WANT, { locale = "ruRU" })

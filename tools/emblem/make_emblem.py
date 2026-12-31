@@ -1,4 +1,4 @@
-"""Wuber's Pioneer emblem atlases (BRIEF16, portal art): renders the portal in Blender
+"""Wappi's Pioneer emblem atlases (BRIEF16, portal art): renders the portal in Blender
 (tools/emblem/portal_blend.py), then packs each colour into a game atlas the way the founder's crown
 is packed (tools/make_fx.py: the same downsample, bloom halo, dilated straight alpha and 32-bit TGA
 writer), with gold star glints laid over the flung sparks and twinkles flashing round the ring
@@ -7,8 +7,8 @@ writer), with gold star glints laid over the flung sparks and twinkles flashing 
     python tools/emblem/make_emblem.py [--no-render] [--blender PATH]
 
 Writes:
-    Wuber/Media/fx/emblem.tga        1024x512  8x4 cells of 128, 32 frames, BLEND (violet: Pioneer riders)
-    Wuber/Media/fx/emblem_teal.tga   1024x512  8x4 cells of 128, 32 frames, BLEND (teal: Pioneer Drivers)
+    Wappi/Media/fx/emblem.tga        1024x512  8x4 cells of 128, 32 frames, BLEND (violet: Pioneer riders)
+    Wappi/Media/fx/emblem_teal.tga   1024x512  8x4 cells of 128, 32 frames, BLEND (teal: Pioneer Drivers)
     tools/emblem/contact_portal.png  every frame of both colours, plus each at the in-game size (64 px)
                                      over dark and light grounds and a mock nameplate
     tools/emblem/emblem_portal.gif   both colours looping, 2x, on dark and on light
@@ -35,8 +35,8 @@ import make_fx as F  # noqa: E402
 import portal_sparks as S  # noqa: E402
 
 BLENDER = __import__("os").environ.get("BLENDER", "blender")
-WORK = os.path.join(os.environ.get("TEMP", "/tmp"), "wuber_emblem_portal")
-OUT = os.path.join(ROOT, "Wuber", "Media", "fx")
+WORK = os.path.join(os.environ.get("TEMP", "/tmp"), "wappi_emblem_portal")
+OUT = os.path.join(ROOT, "Wappi", "Media", "fx")
 FRAMES, RES, SAMPLES = 32, 384, 96
 CELL, COLS, ROWS = 128, 8, 4
 CONTENT = CELL - 2 * F.GUTTER

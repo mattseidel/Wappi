@@ -1,7 +1,7 @@
 -- Promises about paying and the tip (tests/promises/payment.lua; owner RIDEPAY).
 -- Written from what the player is told: the pay card ("TYPE IN TRADE WINDOW"), the tip buttons and their tooltips
--- ("rounded up to whole silver", "Wuber remembers your choice"), the strip under the trade window, the Done screen,
--- and the rule that Wuber never puts gold in a trade and never claims one click pays.
+-- ("rounded up to whole silver", "Wappi remembers your choice"), the strip under the trade window, the Done screen,
+-- and the rule that Wappi never puts gold in a trade and never claims one click pays.
 return function(Hunt)
 	-- the fold dial's "folded_click" needs a phone that is open on a wide page; a promise that takes the default
 	-- (closed) phone would only get cannot-build, so it stays out of that situation
@@ -25,7 +25,7 @@ return function(Hunt)
 	local function isRider(sit) return sit.role == nil or sit.role == "rider" end
 	local function asRider(sit) return isRider(sit) and sit.net ~= "none" and sit.net ~= "oldpeer" end
 	local function asDriver(sit) return sit.role ~= nil and sit.role ~= "rider" end
-	-- phone values that do not toggle the phone: with an arrived or paid ride the phone opens by itself, so a /wuber
+	-- phone values that do not toggle the phone: with an arrived or paid ride the phone opens by itself, so a /wappi
 	-- to open it (the phone dial's way for the other values) would shut it again (cannot-build, not a bug)
 	local OPENS = { closed = true, trips_direct = true, drive_direct = true }
 	local function phoneOk(sit) return sit.phone == nil or OPENS[sit.phone] == true end
@@ -101,7 +101,7 @@ return function(Hunt)
 		return ctx.me.player.trade ~= nil or (tf and tf.IsShown and tf:IsShown())
 	end
 
-	-- the driver opens a trade with me (he clicks me, as his Wuber does after I land)
+	-- the driver opens a trade with me (he clicks me, as his Wappi does after I land)
 	local function driverTrades(ctx)
 		if ctx.me.player.trade then ctx.w:tradeCancel(ctx.me.player) ctx:advance(0.5) end
 		local ok = ctx.w:openTrade(driverPlayer(ctx), ctx.me.player)
@@ -112,7 +112,7 @@ return function(Hunt)
 	end
 
 	local function strip(ctx)
-		for _, t in ipairs(ctx:texts()) do if t:find("^Wuber: ") then return t end end
+		for _, t in ipairs(ctx:texts()) do if t:find("^Wappi: ") then return t end end
 		return nil
 	end
 
@@ -189,8 +189,8 @@ return function(Hunt)
 	promise{
 		id = "pay.tip_remembered",
 		area = "Payment",
-		text = "Wuber remembers your tip choice: after a /reload the amount to type still includes it.",
-		source = "Tip buttons' tooltips (Wuber remembers your choice)",
+		text = "Wappi remembers your tip choice: after a /reload the amount to type still includes it.",
+		source = "Tip buttons' tooltips (Wappi remembers your choice)",
 		kind = "scenario",
 		needs = { ride = "arrived" },
 		when = function(sit) return asRider(sit) and phoneOk(sit) end,
@@ -202,7 +202,7 @@ return function(Hunt)
 			ctx:advance(3)
 			local pct = ctx.W.UI.TipPct and ctx.W.UI.TipPct()
 			if pct ~= 20 then
-				ctx:fail("You choose a 20% tip, /reload, and Wuber has forgotten it (it now offers " .. tostring(pct) .. "%).", seen(ctx))
+				ctx:fail("You choose a 20% tip, /reload, and Wappi has forgotten it (it now offers " .. tostring(pct) .. "%).", seen(ctx))
 			end
 		end,
 		gap = "a /reload puts the fake player back in Orgrimmar, so an arrived ride ends on login; only the saved choice can be checked, not the pay card after the reload",
@@ -271,7 +271,7 @@ return function(Hunt)
 	promise{
 		id = "pay.never_puts_gold",
 		area = "Payment",
-		text = "Wuber never puts gold in the trade for you: you type it yourself, even after you click the pay card's button.",
+		text = "Wappi never puts gold in the trade for you: you type it yourself, even after you click the pay card's button.",
 		source = "Driver found screen tooltips (The game only lets you put gold in a trade yourself); CLAUDE.md hard rule",
 		kind = "scenario",
 		needs = { ride = "arrived" },
@@ -283,7 +283,7 @@ return function(Hunt)
 			showRide(ctx)
 			for _, label in ipairs({ "Type", "Trade", "Put" }) do
 				for _, t in ipairs(ctx:texts()) do
-					if t:find("^" .. label) and t:find("click Trade", 1, true) and not t:find("^Wuber: ") then
+					if t:find("^" .. label) and t:find("click Trade", 1, true) and not t:find("^Wappi: ") then
 						pcall(ctx.me.clickText, ctx.me, t)
 						ctx:note("click " .. t)
 						break
@@ -293,7 +293,7 @@ return function(Hunt)
 			ctx:advance(2)
 			local tr = ctx.me.player.trade
 			if tr and (tr.money[ctx.name] or 0) ~= 0 then
-				ctx:fail("You have not typed anything in the trade window and Wuber has put gold in your side of it.", "gold in my side: " .. tostring(tr.money[ctx.name]))
+				ctx:fail("You have not typed anything in the trade window and Wappi has put gold in your side of it.", "gold in my side: " .. tostring(tr.money[ctx.name]))
 			end
 		end,
 	}
@@ -301,7 +301,7 @@ return function(Hunt)
 	promise{
 		id = "pay.stranger_trade",
 		area = "Payment",
-		text = "If someone who is not your driver opens a trade with you during your ride, Wuber does not tell you what to type for them and warns you not to pay them.",
+		text = "If someone who is not your driver opens a trade with you during your ride, Wappi does not tell you what to type for them and warns you not to pay them.",
 		source = "Pay.lua (Don't pay this trade: pay your driver); Net.Rides (only the driver, payee or crew count)",
 		kind = "scenario",
 		needs = { ride = "arrived" },
@@ -319,10 +319,10 @@ return function(Hunt)
 			tradeFrame(ctx, true)
 			ctx:advance(1.5)
 			if strip(ctx) and strip(ctx):find("Type", 1, true) then
-				ctx:fail("A stranger opens a trade with you mid-ride and Wuber tells you what to type for him.", strip(ctx))
+				ctx:fail("A stranger opens a trade with you mid-ride and Wappi tells you what to type for him.", strip(ctx))
 			end
 			if not has(ctx, "Don't pay this trade", true) then
-				ctx:fail("A stranger opens a trade with you mid-ride and Wuber does not warn you not to pay him.", seen(ctx))
+				ctx:fail("A stranger opens a trade with you mid-ride and Wappi does not warn you not to pay him.", seen(ctx))
 			end
 		end,
 	}
@@ -352,7 +352,7 @@ return function(Hunt)
 	}
 
 	---------------------------------------------------------------------------
-	-- paying by trade, as the rider types it (Wuber only says what to type)
+	-- paying by trade, as the rider types it (Wappi only says what to type)
 	local function payBy(ctx, copper)
 		local me, d = ctx.me.player, driverPlayer(ctx)
 		if me.trade then ctx.w:tradeCancel(me) end
@@ -381,7 +381,7 @@ return function(Hunt)
 			if half <= 0 or half >= fare then ctx:na("fare too small to split") end
 			payBy(ctx, half)
 			if riderState(ctx) == "done" then
-				ctx:fail("You pay half the fare and Wuber already says the ride is paid.", seen(ctx))
+				ctx:fail("You pay half the fare and Wappi already says the ride is paid.", seen(ctx))
 			end
 			ctx:advance(5)
 			showRide(ctx)
@@ -412,7 +412,7 @@ return function(Hunt)
 			ctx:advance(3)
 			payBy(ctx, fare - half)
 			if riderState(ctx) ~= "done" then
-				ctx:fail("You pay the fare in two trades that add up to the whole fare and Wuber does not finish the ride as paid (it says " .. tostring(riderState(ctx)) .. ").", seen(ctx))
+				ctx:fail("You pay the fare in two trades that add up to the whole fare and Wappi does not finish the ride as paid (it says " .. tostring(riderState(ctx)) .. ").", seen(ctx))
 			end
 		end,
 	}
@@ -445,7 +445,7 @@ return function(Hunt)
 	promise{
 		id = "pay.stops_asking",
 		area = "Payment",
-		text = "Once you have paid, Wuber stops asking you to pay: no pay card, no Trade prompt.",
+		text = "Once you have paid, Wappi stops asking you to pay: no pay card, no Trade prompt.",
 		source = "inferred (the ride is paid)",
 		kind = "scenario",
 		needs = { ride = "paid" },
@@ -456,7 +456,7 @@ return function(Hunt)
 			showRide(ctx)
 			for _, pat in ipairs({ "to pay now", "^Trade ", "Time to pay", "Waiting for .* to trade", "^Pay .* %d+[gsc]", "Go to .* to pay", "Put .* in the trade window" }) do
 				local t = has(ctx, pat)
-				if t then ctx:fail("You paid the fare in full and Wuber still says: " .. t, seen(ctx)) end
+				if t then ctx:fail("You paid the fare in full and Wappi still says: " .. t, seen(ctx)) end
 			end
 		end,
 	}
@@ -482,7 +482,7 @@ return function(Hunt)
 			ctx:note("tap star 4")
 			ctx:advance(1)
 			if not has(ctx, "You gave 4 stars", true) then
-				ctx:fail("You tap the fourth star and Wuber does not say you gave 4 stars.", seen(ctx))
+				ctx:fail("You tap the fourth star and Wappi does not say you gave 4 stars.", seen(ctx))
 			end
 			ctx.me:clickOn(stars[2])
 			ctx:note("tap star 2")
@@ -496,7 +496,7 @@ return function(Hunt)
 	promise{
 		id = "pay.unpaid_end",
 		area = "Payment",
-		text = "If you end the ride without paying through Wuber, the Done screen says Ride ended, offers no stars, and says Not paid, so no level progress.",
+		text = "If you end the ride without paying through Wappi, the Done screen says Ride ended, offers no stars, and says Not paid, so no level progress.",
 		source = "Done screen (Ride ended; Not paid, so no level progress.)",
 		kind = "scenario",
 		needs = { ride = "arrived" },
@@ -514,7 +514,7 @@ return function(Hunt)
 				ctx:fail("You ended the ride without paying and the screen still asks you to rate it.", seen(ctx))
 			end
 			if not has(ctx, "Not paid, so no level progress", true) then
-				ctx:fail("You ended the ride without paying and Wuber does not say Not paid, so no level progress.", seen(ctx))
+				ctx:fail("You ended the ride without paying and Wappi does not say Not paid, so no level progress.", seen(ctx))
 			end
 		end,
 	}
@@ -532,7 +532,7 @@ return function(Hunt)
 		check = function(ctx)
 			ctx:advance(1)
 			local function paidShown() return has(ctx, "paid", true) ~= nil or ctx.me:said("paid") end
-			-- the player looks at his queue: Wuber's Drive tab. Settings text also says "paid" ("Count a smaller
+			-- the player looks at his queue: Wappi's Drive tab. Settings text also says "paid" ("Count a smaller
 			-- payment as paid"), so close Settings and open the Drive tab before judging, not only when "paid" is missing.
 			if not phoneShown(ctx) then ctx.W.UI.Toggle(true) ctx:note("open the phone") ctx:advance(2.5) end
 			if uiState(ctx).settingsOpen and ctx.W.UI.CloseSettings then ctx.W.UI.CloseSettings(true) ctx:advance(0.5) end

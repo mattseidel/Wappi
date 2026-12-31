@@ -53,7 +53,7 @@ local function hoverBody(c, region)
 	return text
 end
 
--- guards Wuber/UI/Rider/Confirm.lua:391 (return -> nil: Request tooltip returns nil out of combat)
+-- guards Wappi/UI/Rider/Confirm.lua:391 (return -> nil: Request tooltip returns nil out of combat)
 test("mutation b5 ui rider confirm: Request button tooltip describes whisper and pay-after-arrival out of combat", function()
 	local w, d, r = setupRiderAndDriver()
 	local s = openConfirm(w, r, d.W.myKey)

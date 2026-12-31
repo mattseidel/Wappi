@@ -20,7 +20,7 @@ end
 local function inside(c, fs, scale)
 	local C, R = H.rect(c), H.rect(fs)
 	-- the fake game measures one line: a font string that wraps to n lines is n lines tall
-	local h = math.min((fs.wuberLines or 1) * (fs:GetStringHeight() or 0) * scale, math.max(R.h, (fs.wuberLines or 1) * (fs:GetStringHeight() or 0) * scale))
+	local h = math.min((fs.wappiLines or 1) * (fs:GetStringHeight() or 0) * scale, math.max(R.h, (fs.wappiLines or 1) * (fs:GetStringHeight() or 0) * scale))
 	-- the drawn lines are centred in the font string's box (SetJustifyV MIDDLE)
 	local mid = R.b + R.h / 2
 	return mid - h / 2 - C.b, C.b + C.h - (mid + h / 2)

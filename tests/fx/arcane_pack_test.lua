@@ -9,7 +9,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local FXDIR = T.dir .. "/../Wuber/Media/fx"
+local FXDIR = T.dir .. "/../Wappi/Media/fx"
 
 local function tgaPixels(s, idLen, kind, w, h)
 	local off, want = 18 + idLen, w * h * 4
@@ -265,7 +265,7 @@ end)
 
 -- (2.6.0, N1) the arcane tether left the addon (tests/fx/look_removed_test.lua): its strip and cap checks went with it
 
-test("arcane fx: the existing Wuber/Media/fx TGA sheets decode byte-identical to baseline", function()
+test("arcane fx: the existing Wappi/Media/fx TGA sheets decode byte-identical to baseline", function()
 	for name, want in pairs(EXISTING_BASELINE) do
 		local raw = tgaUncompressed(T.readFile(FXDIR .. "/" .. name))
 		ok(raw, name .. " still exists and decodes")

@@ -1,5 +1,5 @@
 -- Somebody the driver invited by hand while a rider waited ("came with Dan?") and who stands far away: with nothing else to do the big
--- button offers them, "Add rider" and their name. One click makes them a rider, as the small button on their row does (Wuber/Drive/Plan.lua,
+-- button offers them, "Add rider" and their name. One click makes them a rider, as the small button on their row does (Wappi/Drive/Plan.lua,
 -- DR.FriendAway in Drive/Queue.lua). Nobody is a rider, or asked for gold, without that click.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

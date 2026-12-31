@@ -10,7 +10,7 @@ end
 
 test("fly or summon dial: the knob never sits on the verdict, at any knob position or dial size", function()
 	local w = T.newWorld()
-	local wub = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
+	local wub = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	w:advance(5)
 	local Booking = wub.W.Mod("UI.Rider.Booking")
 	for _, size in ipairs({ { 324, 88 }, { 324, 96 }, { 324, 62 }, { 280, 88 } }) do

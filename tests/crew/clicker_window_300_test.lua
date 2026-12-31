@@ -8,17 +8,17 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local ANA, BOB, CAM, DAN = "Ana Smith", "Bob Helper", "Cam Helper", "Dan Rider"
 local SPOT = "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
--- how many WUBERT messages of this kind that player's window sent (to: whispered to that player)
+-- how many WAPPIT messages of this kind that player's window sent (to: whispered to that player)
 local function sent(w, from, kind, to)
 	local n = 0
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.from == from and e.text:match("^%u+") == kind and (not to or e.target == to) then n = n + 1 end
+		if e.prefix == "WAPPIT" and e.from == from and e.text:match("^%u+") == kind and (not to or e.target == to) then n = n + 1 end
 	end
 	return n
 end
 
 -- o: class (of the two clickers), can (they know the summoning spell), old (they are on Ana's list from an evening before), app (with their
--- own Wuber, as the list has it), sends (their messages do leave), open (false: Ana stays closed), crewRule (false: she needs nobody),
+-- own Wappi, as the list has it), sends (their messages do leave), open (false: Ana stays closed), crewRule (false: she needs nobody),
 -- level, no group (later)
 local function world(o)
 	local w = T.newWorld()
@@ -57,13 +57,13 @@ local function open(w, ana)
 	w:advance(10)
 end
 local function texts(c)
-	local b, m = c.env.WuberDriveButton, c.env.WuberDriveMini
+	local b, m = c.env.WappiDriveButton, c.env.WappiDriveMini
 	if not (b and b:IsVisible()) then return nil, nil, "" end
 	local out = {}
 	for _, k in ipairs({ "pause", "close", "skip", "gift", "stop", "main" }) do
-		if m and m[k]:IsVisible() then out[#out + 1] = m[k].label.wuberText ~= "" and m[k].label.wuberText or k end
+		if m and m[k]:IsVisible() then out[#out + 1] = m[k].label.wappiText ~= "" and m[k].label.wappiText or k end
 	end
-	return b.title.wuberText, b.sub.wuberText, table.concat(out, ", "), m
+	return b.title.wappiText, b.sub.wappiText, table.concat(out, ", "), m
 end
 -- nothing on that window offers anybody here as crew: not the small window, not the Drive tab, not the crew page, not the setup
 local function offersNobody(w, c, when)
@@ -119,10 +119,10 @@ local function reload(w, c)
 	c.crewRule, w:player(n).knowsRitual = true, false
 	return c
 end
-local function cards(c) return c.env.WuberCrewOffer and c.env.WuberCrewOffer:IsVisible() and 1 or 0 end
+local function cards(c) return c.env.WappiCrewOffer and c.env.WappiCrewOffer:IsVisible() and 1 or 0 end
 
 for _, app in ipairs({ true, false }) do
-	test("clicker window: on the list from an evening before (" .. (app and "with" or "without") .. " their own Wuber): asked once by itself, one Yes, and they click", function()
+	test("clicker window: on the list from an evening before (" .. (app and "with" or "without") .. " their own Wappi): asked once by itself, one Yes, and they click", function()
 		local w, ana, bob, cam = world({ old = true, app = app })
 		local D = ana.W.Drive
 		local said = #ana.chat

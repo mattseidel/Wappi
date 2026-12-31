@@ -5,7 +5,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local FAKE = {
-	{ id = "fly_or_summon", text = "Fly or summon? Wuber shows what flying costs and how long, before you book. It also shows the cheaper way, and so on, and on.", driver = false, screen = "home" },
+	{ id = "fly_or_summon", text = "Fly or summon? Wappi shows what flying costs and how long, before you book. It also shows the cheaper way, and so on, and on.", driver = false, screen = "home" },
 	{ id = "world_view", text = "Tap World to see every driver on the whole map.", driver = false, screen = "world" },
 }
 
@@ -19,7 +19,7 @@ local function setup(w, withDriver, sc, wide)
 		d.W.Driver.SetOnline(true)
 		w:advance(3)
 	end
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	w:advance(2)
 	local W = c.W
 	local m = W.Mod("UI.TipTexts")
@@ -32,7 +32,7 @@ local function setup(w, withDriver, sc, wide)
 	return c, W
 end
 
--- every visible Wuber frame under Home, and the secure buttons, other than the card itself
+-- every visible Wappi frame under Home, and the secure buttons, other than the card itself
 local function others(c, W, card)
 	local out = {}
 	local home = W.Mod("UI.Window").screens.home
@@ -43,7 +43,7 @@ local function others(c, W, card)
 	for id, part in pairs(home.parts or {}) do add(part, "part " .. id) end
 	add(home.main, "main button")
 	for name, f in pairs(c.env) do
-		if type(name) == "string" and name:find("^Wuber") and type(f) == "table" and f ~= card and f.GetObjectType
+		if type(name) == "string" and name:find("^Wappi") and type(f) == "table" and f ~= card and f.GetObjectType
 			and (name:find("Button") or name:find("Secure") or name:find("Go") or name:find("Book")) then
 			add(f, name)
 		end

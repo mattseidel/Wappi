@@ -18,7 +18,7 @@ from PIL import Image, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 OVER = {"night": (24, 26, 32), "black": (0, 0, 0), "snow": (214, 222, 230), "grass": (74, 96, 58)}
-LUA = shutil.which(os.environ.get("WUBER_LUA") or "lua5.1")
+LUA = shutil.which(os.environ.get("WAPPI_LUA") or "lua5.1")
 
 spec = importlib.util.spec_from_file_location("living_shots", os.path.join(ROOT, "tools", "living-shots.py"))
 S = importlib.util.module_from_spec(spec)

@@ -1,4 +1,4 @@
--- Wuber 2.4 fix round 3, group L (stage B, surface 2): the crew offer popup takes its height from its text.
+-- Wappi 2.4 fix round 3, group L (stage B, surface 2): the crew offer popup takes its height from its text.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -10,12 +10,12 @@ local function rectOf(f) return { l = f:GetLeft(), r = f:GetRight(), t = f:GetTo
 
 test("v24 f3l: the crew offer holds a very long service line whole; the card grows, the buttons stay inside, on screen", function()
 	local w = T.newWorld()
-	local wub = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "WARLOCK" })
+	local wub = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "WARLOCK" })
 	w:advance(5)
 	local UI = wub.W.UI
 	ok(UI.CrewOffer("Anaid-Realm", SERVICE), "the offer shows")
 	w:advance(2)
-	local f = wub.env.WuberCrewOffer
+	local f = wub.env.WappiCrewOffer
 	ok(f and f:IsShown(), "the card is up")
 	ok(f.text:GetText():find(SERVICE, 1, true), "the text is whole")
 	local tr = H.truncation(f.text, true)
@@ -31,10 +31,10 @@ end)
 
 test("v24 f3l: a real crew offer keeps its size (168 high)", function()
 	local w = T.newWorld()
-	local wub = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "WARLOCK" })
+	local wub = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "WARLOCK" })
 	w:advance(5)
 	wub.W.UI.CrewOffer("Anaid-Realm", "Orgrimmar to Stormwind")
 	w:advance(2)
-	eq(wub.env.WuberCrewOffer:GetHeight(), 168, "unchanged height")
+	eq(wub.env.WappiCrewOffer:GetHeight(), 168, "unchanged height")
 	T.clean(w)
 end)

@@ -28,7 +28,7 @@ local function backButtons(a)
 		local ok1, ot = pcall(f.GetObjectType, f)
 		local g = ok1 and ot == "Button" and rawget(f, "glyph") or nil
 		-- (3.0.0: with the new pictures the arrow is no file called "back" any more; the button says what it is, as it does in the game)
-		if (isBackTex(g, atlas) or ok1 and ot == "Button" and rawget(f, "wuberBackArrow") == true) and H.visible(f) then out[#out + 1] = f end
+		if (isBackTex(g, atlas) or ok1 and ot == "Button" and rawget(f, "wappiBackArrow") == true) and H.visible(f) then out[#out + 1] = f end
 	end
 	return out
 end
@@ -206,12 +206,12 @@ test("#36 back arrow guard: the x and the cog take their real clicks", function(
 	eq(W.UI.SettingsShown(), true, "the cog opened Settings")
 	eq(a:clickOn(ui.close) == ui.close, true, "the x takes the click while Settings shows")
 	w:advance(2)
-	eq(ui.win:IsShown(), false, "the x closed Wuber")
+	eq(ui.win:IsShown(), false, "the x closed Wappi")
 	W.UI.Toggle(true) w:advance(3)
 	W.UI.SelectTab("Ride") w:advance(2)
 	eq(a:clickOn(ui.close) == ui.close, true, "the x takes the click on Ride/home")
 	w:advance(2)
-	eq(ui.win:IsShown(), false, "the x closed Wuber again")
+	eq(ui.win:IsShown(), false, "the x closed Wappi again")
 	T.clean(w)
 end)
 

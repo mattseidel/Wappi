@@ -11,7 +11,7 @@ local LOW, HIGH = 10000, 90000
 
 local function row(S, mine)
 	for _, f in ipairs(S.r.widgets) do
-		if H.state[f].otype == "Button" and type(f.wuberShown) == "table" and f:IsVisible() and mine(f.wuberShown) then return f end
+		if H.state[f].otype == "Button" and type(f.wappiShown) == "table" and f:IsVisible() and mine(f.wappiShown) then return f end
 	end
 end
 local WAYS = {

@@ -110,7 +110,7 @@ def main():
             var btn = document.getElementById('btnPaidBurst');
             if (btn) {
                 btn.click();
-                window.__wuberBurstIv = setInterval(function () { btn.click(); }, 750);
+                window.__wappiBurstIv = setInterval(function () { btn.click(); }, 750);
             }
         }""")
         burst_t0 = time.monotonic()
@@ -138,7 +138,7 @@ def main():
                 page.wait_for_timeout(step_ms)
 
         page.evaluate("""() => {
-            if (window.__wuberBurstIv) { clearInterval(window.__wuberBurstIv); }
+            if (window.__wappiBurstIv) { clearInterval(window.__wappiBurstIv); }
         }""")
         browser.close()
 

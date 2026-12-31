@@ -1,4 +1,4 @@
-# CODE-RULES.md: code and test rules for Wuber
+# CODE-RULES.md: code and test rules for Wappi
 
 Read AGENTS.md first. Its "Hard rules" (personal data, player text, secure clicks, addon messages, forbidden calls, payment, drivers, founders, Mages, public names) come before everything here and are not repeated.
 
@@ -15,13 +15,13 @@ You almost never need to read more than one or two modules.
 - **Locals: check.lua fails at 170 per chunk or function (warns at 150); the game's own limit is 200.** Lots of constants: put them in a table. Upvalues per function: fail at 60.
 - **Read the game before logout, never at PLAYER_LOGOUT** (the game answers wrongly there), and treat saved data as preferences that may load empty: work state out again from the live game.
 - **Never Scale-animate a frame that holds text.** Use alpha, translation, or width/height of non-text containers.
-- **Forbidden in this client:** `COMBAT_LOG_EVENT_UNFILTERED` (register/unregister), `CombatLogGetCurrentEventInfo`, `C_Club.SendCharacterInvitation` (each pops "blocked from an action only available to the Blizzard UI") and the frame method `RegisterAllEvents`. check.lua fails on them, in Wuber and the lab addon, and the test harness raises on them. The one list is `tools/forbidden.lua` (it also holds Wuber's own mail rules); add new ones there.
+- **Forbidden in this client:** `COMBAT_LOG_EVENT_UNFILTERED` (register/unregister), `CombatLogGetCurrentEventInfo`, `C_Club.SendCharacterInvitation` (each pops "blocked from an action only available to the Blizzard UI") and the frame method `RegisterAllEvents`. check.lua fails on them, in Wappi and the lab addon, and the test harness raises on them. The one list is `tools/forbidden.lua` (it also holds Wappi's own mail rules); add new ones there.
 - **Taint:** hook with `hooksecurefunc` / `HookScript`. Never replace Blizzard globals or insert into shared Blizzard tables or dropdowns.
 - **Trust only the event's sender** of an addon message, never a name in the payload.
 - **Once per player, not per window:** one person may run several game windows with separate SavedVariables. For anything automatic (auto-whispers, sync) only one window acts per target, and cooldowns persist in SavedVariables so a `/reload` does not reset them. Sync only between windows the player marks as their own accounts.
 - **No user-visible mention of the old summoning addon.** No "ritual" in the TOC, in file or module names, or in any text the player can see. (Internal compatibility code that reads its saved data is the only exception.)
-- **Wuber never mentions the lab addon** (the separate in-game test addon in `lab/`), in code, text or docs.
-- Handlers run under `pcall` (`W.On`, `W.After`, `W.Safe`); API values go through `W.Plain/W.Str/W.Num`. No new globals except frames named `Wuber*`. Unknown numbers are hidden; estimates are labelled "about".
+- **Wappi never mentions the lab addon** (the separate in-game test addon in `lab/`), in code, text or docs.
+- Handlers run under `pcall` (`W.On`, `W.After`, `W.Safe`); API values go through `W.Plain/W.Str/W.Num`. No new globals except frames named `Wappi*`. Unknown numbers are hidden; estimates are labelled "about".
 - **Player-facing wording:** short plain British English, every control has a tooltip (`T.Tip`). The word "free" is allowed everywhere, in the addon, every translation and all marketing: never strip, flag or test for it.
 
 ## Module rules
@@ -36,14 +36,14 @@ You almost never need to read more than one or two modules.
 
 ## Add a new feature
 
-One folder, `Wuber/Features/<Name>/`, that declares itself once: `docs/FEATURES.md`. `lua5.1 tools/features.lua --write` puts it in the load order and in the list behind the restart notice. The steps below are for a part of Wuber itself.
+One folder, `Wappi/Features/<Name>/`, that declares itself once: `docs/FEATURES.md`. `lua5.1 tools/features.lua --write` puts it in the load order and in the list behind the restart notice. The steps below are for a part of Wappi itself.
 
 ## Add a new module
 
-1. Create `Wuber/<Folder>/<Name>.lua` starting with the header block (copy one: Module, Purpose, API, Internals, Uses, Later, Events, Standalone, Test, From), then `local _, W = ...` and `local Mod = W.Module("<Folder.Name>", { ...deps })`. The module name is the path with dots.
-2. Add it to `Wuber/Wuber.toc` after every module it uses (Windows `\` separators), and to `tests/fixtures/toc-order.txt` in the same commit (a test compares the TOC to it). If it adds event handlers, mind handler order.
+1. Create `Wappi/<Folder>/<Name>.lua` starting with the header block (copy one: Module, Purpose, API, Internals, Uses, Later, Events, Standalone, Test, From), then `local _, W = ...` and `local Mod = W.Module("<Folder.Name>", { ...deps })`. The module name is the path with dots.
+2. Add it to `Wappi/Wappi.toc` after every module it uses (Windows `\` separators), and to `tests/fixtures/toc-order.txt` in the same commit (a test compares the TOC to it). If it adds event handlers, mind handler order.
 3. Write its test (the file named by `Test:`, `tests/<area>/<name>_test.lua`) and wire it like the others.
-4. Give it a nil-safe fallback for a `/reload` with the old file list, its entry in `W.MissingParts` (`Wuber/UI/Commands.lua`) and a `docs/MODULE-GUIDE.md` entry.
+4. Give it a nil-safe fallback for a `/reload` with the old file list, its entry in `W.MissingParts` (`Wappi/UI/Commands.lua`) and a `docs/MODULE-GUIDE.md` entry.
 5. Run `tools/check.lua`. The maintainer or lead regenerates `ARCHITECTURE.md` after the last merge (`lua5.1 tools/map.lua --write`).
 6. Say in the pull request that players must restart the game once.
 

@@ -15,9 +15,9 @@ local function lock(n, app) return { name = n, role = "lock", app = app ~= false
 local function two(o)
 	local w = H.NewWorld({ latency = 0.1 })
 	w.helperEvents = false
-	local a = w:addClient(A, { spot = "Undercity", class = o.class or "WARLOCK", shards = 20, saved = { Wuber = { coach = true, drive = o.drive,
+	local a = w:addClient(A, { spot = "Undercity", class = o.class or "WARLOCK", shards = 20, saved = { Wappi = { coach = true, drive = o.drive,
 		chars = { [key(A)] = o.own or { wizard = true, price = 10000 }, [key(ALT)] = o.alt } } } })
-	local b = w:addClient(B, { spot = "Undercity", class = "WARLOCK", shards = 20, saved = { Wuber = { coach = true,
+	local b = w:addClient(B, { spot = "Undercity", class = "WARLOCK", shards = 20, saved = { Wappi = { coach = true,
 		chars = { [key(B)] = o.b or { wizard = true, price = 10000, captain = A, crew = { lock(A) } } } } } })
 	w:addBot("Pat One", { spot = "Undercity", class = "ROGUE" })
 	if not o.apart then w:group({ A, B, "Pat One" }) end
@@ -25,7 +25,7 @@ local function two(o)
 end
 local function blocks(n) return { [key(n)] = { reason = "rude", at = "1 Dec", hand = true } } end
 
-test("v300 crew words: one added without Wuber whose window says it is in the crew is linked, but not while they are blocked", function()
+test("v300 crew words: one added without Wappi whose window says it is in the crew is linked, but not while they are blocked", function()
 	for _, blocked in ipairs({ false, true }) do
 		local w, a = two({ own = { wizard = true, price = 10000, crew = { lock(B, false) } }, drive = blocked and { blocklist = blocks(B) } or nil })
 		w:advance(35)

@@ -29,7 +29,7 @@ local function openDriver(w)
 	return T.driver(w, T.ANITA, { spot = "Undercity" })
 end
 
--- guards Wuber/Drive/Queue.lua:366 and :367 (mutation run, mutants 26260 and 31092: drop statement, return -> nil)
+-- guards Wappi/Drive/Queue.lua:366 and :367 (mutation run, mutants 26260 and 31092: drop statement, return -> nil)
 test("mutation queue: a second sign of life from a listed lead replaces their words, refreshes the window and returns the same lead", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -47,7 +47,7 @@ test("mutation queue: a second sign of life from a listed lead replaces their wo
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:399-404 (mutation run, mutants 4206, 28319, 27623, 12722, 23773)
+-- guards Wappi/Drive/Queue.lua:399-404 (mutation run, mutants 4206, 28319, 27623, 12722, 23773)
 test("mutation queue: a rider held back by the driver is only ever listed as a lead, never queued for an invite", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -72,7 +72,7 @@ test("mutation queue: a rider held back by the driver is only ever listed as a l
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:484 and :486 (mutation run, mutants 21945, 14079: drop statement)
+-- guards Wappi/Drive/Queue.lua:484 and :486 (mutation run, mutants 21945, 14079: drop statement)
 test("mutation queue: putting a rider first marks only that rider and redraws the window", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -91,7 +91,7 @@ test("mutation queue: putting a rider first marks only that rider and redraws th
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:406 (mutation run, mutant 11677: drop statement)
+-- guards Wappi/Drive/Queue.lua:406 (mutation run, mutant 11677: drop statement)
 test("mutation queue: new words from a held-back rider already listed redraw the driver's window", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -107,7 +107,7 @@ test("mutation queue: new words from a held-back rider already listed redraw the
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:728-729, :744 and :745 (mutation run, mutants 19123, 1059, 20539, 22588)
+-- guards Wappi/Drive/Queue.lua:728-729, :744 and :745 (mutation run, mutants 19123, 1059, 20539, 22588)
 test("mutation queue: when a party must become a raid the driver is told once, in the game's own words for the question", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -126,7 +126,7 @@ test("mutation queue: when a party must become a raid the driver is told once, i
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:729 and :744 (mutation run, mutants 1059, 20539)
+-- guards Wappi/Drive/Queue.lua:729 and :744 (mutation run, mutants 1059, 20539)
 test("mutation queue: a game that gives the raid question no wording still gets the driver's hint, and only once per session", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -155,7 +155,7 @@ test("mutation queue: a game that gives the raid question no wording still gets 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:690, :694, :704, :714 (mutation run, mutants 1688, 21583, 15821, 6529)
+-- guards Wappi/Drive/Queue.lua:690, :694, :704, :714 (mutation run, mutants 1688, 21583, 15821, 6529)
 test("mutation queue: a helper who leads the group hands the lead to the captain first and goes through", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -186,7 +186,7 @@ test("mutation queue: a helper who leads the group hands the lead to the captain
 end)
 
 
--- guards Wuber/Drive/Queue.lua:693 and :699 (mutation run, mutants 31026, 16962)
+-- guards Wappi/Drive/Queue.lua:693 and :699 (mutation run, mutants 31026, 16962)
 test("mutation queue: with no captain in the group a helper hands the lead to a Warlock, never to a fellow helper", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -208,7 +208,7 @@ test("mutation queue: with no captain in the group a helper hands the lead to a 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1071, :1083 and :1084 (mutation run, mutants 19421, 30527, 11163)
+-- guards Wappi/Drive/Queue.lua:1071, :1083 and :1084 (mutation run, mutants 19421, 30527, 11163)
 test("mutation queue: a group invite is accepted for you only from your own windows, and the game's pop-up is closed at once and again after a moment", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -238,7 +238,7 @@ test("mutation queue: a group invite is accepted for you only from your own wind
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1342-1349 (mutation run, mutants 26376, 3952, 19806, 19613)
+-- guards Wappi/Drive/Queue.lua:1342-1349 (mutation run, mutants 26376, 3952, 19806, 19613)
 test("mutation queue: a crew window's rider arrives at the leader on the station that window chose, and a later change of station follows", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -267,7 +267,7 @@ test("mutation queue: a crew window's rider arrives at the leader on the station
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1665 (mutation run, mutant 1866: drop statement)
+-- guards Wappi/Drive/Queue.lua:1665 (mutation run, mutant 1866: drop statement)
 test("mutation queue: a lead nobody answered is dropped from the list after its time is up", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -282,7 +282,7 @@ test("mutation queue: a lead nobody answered is dropped from the list after its 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1673 (mutation run, mutant 5643: cmp == -> ~=)
+-- guards Wappi/Drive/Queue.lua:1673 (mutation run, mutant 5643: cmp == -> ~=)
 test("mutation queue: the 'invite by hand' hint comes on the third unanswered invite only, not on the others", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -298,7 +298,7 @@ test("mutation queue: the 'invite by hand' hint comes on the third unanswered in
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:889 (mutation run, mutant 30021: drop statement)
+-- guards Wappi/Drive/Queue.lua:889 (mutation run, mutant 30021: drop statement)
 test("mutation queue: a rider whose ride is done is taken off the list when they leave the group", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -317,7 +317,7 @@ test("mutation queue: a rider whose ride is done is taken off the list when they
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1583 (mutation run, mutant 11478: drop statement)
+-- guards Wappi/Drive/Queue.lua:1583 (mutation run, mutant 11478: drop statement)
 test("mutation queue: when a driver who typed a place leaves it, the settings screen is told the place is cleared", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -338,7 +338,7 @@ test("mutation queue: when a driver who typed a place leaves it, the settings sc
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:417, :418 and :426 (mutation run, mutants 5286, 20545, 22223)
+-- guards Wappi/Drive/Queue.lua:417, :418 and :426 (mutation run, mutants 5286, 20545, 22223)
 test("mutation queue: a rider who names only another place is listed as a lead, and keeps that place when they say 'summon pls' later", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -363,7 +363,7 @@ test("mutation queue: a rider who names only another place is listed as a lead, 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1609 and :1610 (mutation run, mutants 29669, 3294)
+-- guards Wappi/Drive/Queue.lua:1609 and :1610 (mutation run, mutants 29669, 3294)
 test("mutation queue: a queued rider who turns out to want a place the driver does not serve goes back to a lead, and the window is told", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -391,7 +391,7 @@ test("mutation queue: a queued rider who turns out to want a place the driver do
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:877 and :879 (mutation run, mutants 18838, 5081)
+-- guards Wappi/Drive/Queue.lua:877 and :879 (mutation run, mutants 18838, 5081)
 test("mutation queue: a window that is neither the leader nor in a trusted leader's group still decides on a rider who walks out owing, if it is the captain", function()
 	local w = T.newWorld()
 	local b = T.driver(w, T.BEA, { spot = "Orgrimmar" })
@@ -410,7 +410,7 @@ test("mutation queue: a window that is neither the leader nor in a trusted leade
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1389-1390 (mutation run, mutants 28370, 4927)
+-- guards Wappi/Drive/Queue.lua:1389-1390 (mutation run, mutants 28370, 4927)
 test("mutation queue: when a crew window serves a rider who rode before and is in the group again, the leader starts a fresh ride for them", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -439,7 +439,7 @@ test("mutation queue: when a crew window serves a rider who rode before and is i
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:91 (mutation run, mutant 2593: drop statement)
+-- guards Wappi/Drive/Queue.lua:91 (mutation run, mutant 2593: drop statement)
 test("mutation queue: a first name alone finds the one rider it belongs to, and nobody when two riders share it", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -452,7 +452,7 @@ test("mutation queue: a first name alone finds the one rider it belongs to, and 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:565 (mutation run, mutant 22219: drop statement)
+-- guards Wappi/Drive/Queue.lua:565 (mutation run, mutant 22219: drop statement)
 test("mutation queue: words from a rider whose ride is done are kept on their row without making them a lead again", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -473,7 +473,7 @@ test("mutation queue: words from a rider whose ride is done are kept on their ro
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1365 (mutation run, mutant 11601: drop statement)
+-- guards Wappi/Drive/Queue.lua:1365 (mutation run, mutant 11601: drop statement)
 test("mutation queue: when the leader lists a rider a crew window had only as a lead, that window starts the ride fresh", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -524,7 +524,7 @@ local function crewOfTwo()
 	return w, a, DR, hideBo, showBo
 end
 
--- guards Wuber/Drive/Queue.lua:946 and :948 (mutation run, mutants 18858, 21130: drop statement)
+-- guards Wappi/Drive/Queue.lua:946 and :948 (mutation run, mutants 18858, 21130: drop statement)
 test("mutation queue: a name that stays unreadable for good stops holding the list, and a rider who left is dropped", function()
 	local w, a, DR, hideBo = crewOfTwo()
 	hideBo()
@@ -536,7 +536,7 @@ test("mutation queue: a name that stays unreadable for good stops holding the li
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:951 (mutation run, mutant 31529: drop statement)
+-- guards Wappi/Drive/Queue.lua:951 (mutation run, mutant 31529: drop statement)
 test("mutation queue: many roster events while the roster is short ask for one look, not one each", function()
 	local function looksAfter(events)
 		local w, a, DR, hideBo = crewOfTwo()
@@ -570,7 +570,7 @@ local function twoStations()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = (i == 1) and "Orgrimmar" or "Undercity", class = "WARLOCK", saved = { Wuber = crewSavedFor(n, names, ANA) } })
+		cs[i] = w:addClient(n, { spot = (i == 1) and "Orgrimmar" or "Undercity", class = "WARLOCK", saved = { Wappi = crewSavedFor(n, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(2)
@@ -579,7 +579,7 @@ local function twoStations()
 	return w, cs[1]
 end
 
--- guards Wuber/Drive/Queue.lua:463 (mutation run, mutant 28419: swap or->and; :464 is the same value, equivalent)
+-- guards Wappi/Drive/Queue.lua:463 (mutation run, mutant 28419: swap or->and; :464 is the same value, equivalent)
 test("mutation queue: a lead the driver adds who named a place no station serves goes to the first open station", function()
 	local w, ana = twoStations()
 	local DR = ana.W.Drive
@@ -611,7 +611,7 @@ local function recordAsks(DR)
 	return asks
 end
 
--- guards Wuber/Drive/Queue.lua:517 (mutation run, mutant 26304: local value -> nil)
+-- guards Wappi/Drive/Queue.lua:517 (mutation run, mutant 26304: local value -> nil)
 test("mutation queue: an answer to 'Where to?' that names the station already set tells the crew nothing new", function()
 	local w, ana = twoStations()
 	local DR, c = askedWhere(w, ana)
@@ -635,7 +635,7 @@ test("mutation queue: an answer to 'Where to?' naming another station moves the 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:521 (mutation run, mutant 23028: swap and->or)
+-- guards Wappi/Drive/Queue.lua:521 (mutation run, mutant 23028: swap and->or)
 test("mutation queue: with only one station left open an answer moves the rider but not the place the request remembers", function()
 	local w, ana = twoStations()
 	local DR, c = askedWhere(w, ana)
@@ -649,7 +649,7 @@ test("mutation queue: with only one station left open an answer moves the rider 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:783 (mutation run, mutant 3754: return -> nil)
+-- guards Wappi/Drive/Queue.lua:783 (mutation run, mutant 3754: return -> nil)
 test("mutation queue: inviting a queued rider by hand gives the rider's row back, invited", function()
 	local w = T.newWorld()
 	local a = openDriver(w)
@@ -669,7 +669,7 @@ test("mutation queue: inviting a queued rider by hand gives the rider's row back
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:839 (mutation run, mutant 195: if cond negated)
+-- guards Wappi/Drive/Queue.lua:839 (mutation run, mutant 195: if cond negated)
 test("mutation queue: the game's 'declined' line changes nobody who is already riding, and nobody it does not know", function()
 	local w = T.newWorld()
 	local a = openDriver(w)

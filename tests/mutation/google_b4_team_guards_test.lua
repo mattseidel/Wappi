@@ -1,4 +1,4 @@
--- Guard tests for Wuber/Drive/Team.lua (Batch 4, lane d2).
+-- Guard tests for Wappi/Drive/Team.lua (Batch 4, lane d2).
 -- Each test guards a line from the mutation audit that no other test protected.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -15,7 +15,7 @@ local function firedCount(a, name, arg)
 	return n
 end
 
--- guards Wuber/Drive/Team.lua:156 (if cond negated: coalescing LATEST only replaces same kind)
+-- guards Wappi/Drive/Team.lua:156 (if cond negated: coalescing LATEST only replaces same kind)
 test("mutation b4 team: queuing CFG while PAU is waiting keeps both in the outbox", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -49,7 +49,7 @@ test("mutation b4 team: queuing CFG while PAU is waiting keeps both in the outbo
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:157 (drop statement: LATEST replaces queued older item in-place)
+-- guards Wappi/Drive/Team.lua:157 (drop statement: LATEST replaces queued older item in-place)
 test("mutation b4 team: queuing a newer PAU while throttled sends the latest pause state", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -82,7 +82,7 @@ test("mutation b4 team: queuing a newer PAU while throttled sends the latest pau
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:158 (drop statement: LATEST replace triggers FlushComm)
+-- guards Wappi/Drive/Team.lua:158 (drop statement: LATEST replace triggers FlushComm)
 test("mutation b4 team: replacing a queued PAU flushes immediately once chat lock clears", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -110,7 +110,7 @@ test("mutation b4 team: replacing a queued PAU flushes immediately once chat loc
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:166 (drop statement: ST replaces queued older ST for same rider)
+-- guards Wappi/Drive/Team.lua:166 (drop statement: ST replaces queued older ST for same rider)
 test("mutation b4 team: queuing a newer ST for the same rider replaces the stale state", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -143,7 +143,7 @@ test("mutation b4 team: queuing a newer ST for the same rider replaces the stale
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:167 (drop statement: ST replace triggers FlushComm)
+-- guards Wappi/Drive/Team.lua:167 (drop statement: ST replace triggers FlushComm)
 test("mutation b4 team: replacing a queued ST flushes immediately once chat lock clears", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -171,7 +171,7 @@ test("mutation b4 team: replacing a queued ST flushes immediately once chat lock
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:295 (cmp ==->~=: StationsWire emits :0 only for disabled off-list stations)
+-- guards Wappi/Drive/Team.lua:295 (cmp ==->~=: StationsWire emits :0 only for disabled off-list stations)
 test("mutation b4 team: StationsWire includes disabled saved stations as :0 and ignores enabled ones", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -188,7 +188,7 @@ test("mutation b4 team: StationsWire includes disabled saved stations as :0 and 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:336 (swap or->and: sendBlockBatch gives up waiting after 90 retries)
+-- guards Wappi/Drive/Team.lua:336 (swap or->and: sendBlockBatch gives up waiting after 90 retries)
 test("mutation b4 team: SendBlocklist sends remaining batch after 90 bulk-backlog retries", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -215,7 +215,7 @@ test("mutation b4 team: SendBlocklist sends remaining batch after 90 bulk-backlo
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:342 (swap or->and: sendBlockBatch includes block reason in BLK)
+-- guards Wappi/Drive/Team.lua:342 (swap or->and: sendBlockBatch includes block reason in BLK)
 test("mutation b4 team: SendBlocklist preserves the block reason in BLK messages", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -238,7 +238,7 @@ test("mutation b4 team: SendBlocklist preserves the block reason in BLK messages
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:445 (drop statement: heardHello fires DRIVE_STATIONS when peer place changes)
+-- guards Wappi/Drive/Team.lua:445 (drop statement: heardHello fires DRIVE_STATIONS when peer place changes)
 test("mutation b4 team: heardHello fires DRIVE_STATIONS when a peer changes place", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -256,7 +256,7 @@ test("mutation b4 team: heardHello fires DRIVE_STATIONS when a peer changes plac
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:458 (drop statement: heardHello fires DRIVE_REMOVED for stale customer)
+-- guards Wappi/Drive/Team.lua:458 (drop statement: heardHello fires DRIVE_REMOVED for stale customer)
 test("mutation b4 team: heardHello fires DRIVE_REMOVED with crew when clearing a stale customer", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -277,7 +277,7 @@ test("mutation b4 team: heardHello fires DRIVE_REMOVED with crew when clearing a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:462 (drop statement: versionHint prevents repeating version mismatch print)
+-- guards Wappi/Drive/Team.lua:462 (drop statement: versionHint prevents repeating version mismatch print)
 test("mutation b4 team: version mismatch hint is printed only once per session", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -301,7 +301,7 @@ test("mutation b4 team: version mismatch hint is printed only once per session",
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:609 (drop statement: RestoreOwnConfig fires SETTINGS drive)
+-- guards Wappi/Drive/Team.lua:609 (drop statement: RestoreOwnConfig fires SETTINGS drive)
 test("mutation b4 team: RestoreOwnConfig fires SETTINGS drive for the UI", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -315,7 +315,7 @@ test("mutation b4 team: RestoreOwnConfig fires SETTINGS drive for the UI", funct
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:631 (drop statement: AnswerOffer restores own config before KeepOwnConfig)
+-- guards Wappi/Drive/Team.lua:631 (drop statement: AnswerOffer restores own config before KeepOwnConfig)
 test("mutation b4 team: accepting a new captain restores own config before snapshotting it", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -331,8 +331,8 @@ test("mutation b4 team: accepting a new captain restores own config before snaps
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:662 (local value -> nil: RemoveCrew checks m.app before whispering TL)
-test("mutation b4 team: RemoveCrew does not whisper TL to a plain helper without Wuber", function()
+-- guards Wappi/Drive/Team.lua:662 (local value -> nil: RemoveCrew checks m.app before whispering TL)
+test("mutation b4 team: RemoveCrew does not whisper TL to a plain helper without Wappi", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
 	T.settle(w)
@@ -349,11 +349,11 @@ test("mutation b4 team: RemoveCrew does not whisper TL to a plain helper without
 			sentTL = true
 		end
 	end
-	eq(sentTL, false, "plain helper without Wuber is not whispered TL")
+	eq(sentTL, false, "plain helper without Wappi is not whispered TL")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:666 (drop statement: RemoveCrew clears DR.offers[k])
+-- guards Wappi/Drive/Team.lua:666 (drop statement: RemoveCrew clears DR.offers[k])
 test("mutation b4 team: captain RemoveCrew clears any pending offer for that player", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -368,7 +368,7 @@ test("mutation b4 team: captain RemoveCrew clears any pending offer for that pla
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:680 (drop statement: LeaveCrew clears captain from DR.peers)
+-- guards Wappi/Drive/Team.lua:680 (drop statement: LeaveCrew clears captain from DR.peers)
 test("mutation b4 team: LeaveCrew clears the captain from DR.peers", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -382,7 +382,7 @@ test("mutation b4 team: LeaveCrew clears the captain from DR.peers", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:694 (return true->false: LeaveCrew returns true)
+-- guards Wappi/Drive/Team.lua:694 (return true->false: LeaveCrew returns true)
 test("mutation b4 team: LeaveCrew returns true", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -392,8 +392,8 @@ test("mutation b4 team: LeaveCrew returns true", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:721 (drop statement: applyCrew clears crew member from DR.customers)
--- guards Wuber/Drive/Team.lua:722 (drop statement: applyCrew fires DRIVE_REMOVED with crew)
+-- guards Wappi/Drive/Team.lua:721 (drop statement: applyCrew clears crew member from DR.customers)
+-- guards Wappi/Drive/Team.lua:722 (drop statement: applyCrew fires DRIVE_REMOVED with crew)
 test("mutation b4 team: captain CRW removes matching crew member from customers and fires DRIVE_REMOVED", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -409,7 +409,7 @@ test("mutation b4 team: captain CRW removes matching crew member from customers 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:757 (drop statement: full crew marks late TY offer as no)
+-- guards Wappi/Drive/Team.lua:757 (drop statement: full crew marks late TY offer as no)
 test("mutation b4 team: TY whisper when crew is full marks the offer no and whispers TL", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -437,8 +437,8 @@ test("mutation b4 team: TY whisper when crew is full marks the offer no and whis
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:790 (drop statement: captain hearing TL clears DR.offers[key])
--- guards Wuber/Drive/Team.lua:791 (drop statement: captain hearing TL broadcasts updated CRW)
+-- guards Wappi/Drive/Team.lua:790 (drop statement: captain hearing TL clears DR.offers[key])
+-- guards Wappi/Drive/Team.lua:791 (drop statement: captain hearing TL broadcasts updated CRW)
 test("mutation b4 team: captain hearing TL clears the member offer and broadcasts CRW", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -464,7 +464,7 @@ test("mutation b4 team: captain hearing TL clears the member offer and broadcast
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:869 (drop statement: stopping raid mode clears raidRows and fires DRIVE_RAID)
+-- guards Wappi/Drive/Team.lua:869 (drop statement: stopping raid mode clears raidRows and fires DRIVE_RAID)
 test("mutation b4 team: CFG ending raid mode clears mirrored raidRows and fires DRIVE_RAID", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -484,7 +484,7 @@ test("mutation b4 team: CFG ending raid mode clears mirrored raidRows and fires 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:900 (drop statement: system offline message drops offer and fires DRIVE_CREW)
+-- guards Wappi/Drive/Team.lua:900 (drop statement: system offline message drops offer and fires DRIVE_CREW)
 test("mutation b4 team: system offline message drops waiting offer and fires DRIVE_CREW", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -502,7 +502,7 @@ test("mutation b4 team: system offline message drops waiting offer and fires DRI
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:911 (drop statement: OfferTick fires DRIVE_CREW when offer becomes noapp)
+-- guards Wappi/Drive/Team.lua:911 (drop statement: OfferTick fires DRIVE_CREW when offer becomes noapp)
 test("mutation b4 team: OfferTick fires DRIVE_CREW when an unanswered offer becomes noapp", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -517,7 +517,7 @@ test("mutation b4 team: OfferTick fires DRIVE_CREW when an unanswered offer beco
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:916 (drop statement: OfferTick fires DRIVE_CREW when offer expires)
+-- guards Wappi/Drive/Team.lua:916 (drop statement: OfferTick fires DRIVE_CREW when offer expires)
 test("mutation b4 team: OfferTick fires DRIVE_CREW when an answered offer expires past OFFER_TTL", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -535,7 +535,7 @@ test("mutation b4 team: OfferTick fires DRIVE_CREW when an answered offer expire
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:919 (drop statement: OfferTick prunes old non-waiting offers)
+-- guards Wappi/Drive/Team.lua:919 (drop statement: OfferTick prunes old non-waiting offers)
 test("mutation b4 team: OfferTick prunes old non-waiting offers after 4x OFFER_TTL", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)

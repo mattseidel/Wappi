@@ -1,6 +1,6 @@
 -- tools/evidence-report.lua: the evidence ledger report (job 2882). Lua 5.1.
 --   lua5.1 tools/evidence-report.lua --help
--- Rules: tests/fixtures/client/rules.lua. Library: tests/lib/evidence.lua. Hits come from tests/run.lua with WUBER_RULE_LOG=<file> (the harness's H.rule calls).
+-- Rules: tests/fixtures/client/rules.lua. Library: tests/lib/evidence.lua. Hits come from tests/run.lua with WAPPI_RULE_LOG=<file> (the harness's H.rule calls).
 local dir = (arg and arg[0] or "tools/evidence-report.lua"):gsub("\\", "/"):match("^(.*)/[^/]*$") or "."
 local root = dir .. "/.."
 local WIN = package.config:sub(1, 1) == "\\"
@@ -10,11 +10,11 @@ usage: lua5.1 tools/evidence-report.lua [options]
 Prints the evidence ledger: every fake-game rule by how well it is known (measured, one-real-case, docs, borrowed, guess), the tests that lean on each
 rule, and "N tests lean on guessed rules". "measured" needs a probe fixture with source = "game"; a "sim" or "synthetic" fixture never counts.
   --run <filter>      run tests/run.lua with that name filter first (one lua process) and read the hits it records (default: no run)
-  --hits <file>       read a hits file written by tests/run.lua with WUBER_RULE_LOG=<file> (repeatable; several shards add up)
+  --hits <file>       read a hits file written by tests/run.lua with WAPPI_RULE_LOG=<file> (repeatable; several shards add up)
   --rules <file>      the rules table (default tests/fixtures/client/rules.lua)
   --fixtures <dir>    probe fixtures to learn from (default tests/fixtures/probe; every .lua in it is loaded, only source = "game" counts)
   --tests <n>         show at most n tests per rule (default 6; 0 = none, all = every one)
-  --check-build       compare the newest game fixture's build with the client build in the newest WuberProbe.lua under --wtf; prints STALE or OK
+  --check-build       compare the newest game fixture's build with the client build in the newest WappiProbe.lua under --wtf; prints STALE or OK
   --wtf <dir>         WTF folder for --check-build (default C:\Program Files (x86)\World of Warcraft\_forever_\WTF; only read)
   --build <n>         use this as the installed client build (instead of reading --wtf); rules measured on another build print "measured, old"
   --lua <exe>         the lua 5.1 to run tests with (default: the one running this tool)
@@ -75,12 +75,12 @@ if o.build then installed = o.build end
 if o.check and not installed then
 	local cmd
 	if WIN then
-		cmd = 'powershell -NoProfile -Command "Get-ChildItem -Recurse -Filter WuberProbe.lua -LiteralPath \'' .. o.wtf:gsub("'", "''") .. '\' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName"'
+		cmd = 'powershell -NoProfile -Command "Get-ChildItem -Recurse -Filter WappiProbe.lua -LiteralPath \'' .. o.wtf:gsub("'", "''") .. '\' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName"'
 	else
-		cmd = 'find "' .. o.wtf .. '" -name WuberProbe.lua -printf "%T@ %p\\n" 2>/dev/null | sort -rn | head -1 | cut -d" " -f2-'
+		cmd = 'find "' .. o.wtf .. '" -name WappiProbe.lua -printf "%T@ %p\\n" 2>/dev/null | sort -rn | head -1 | cut -d" " -f2-'
 	end
 	installedFile = popen(cmd):gsub("[\r\n]+$", "")
-	if installedFile == "" then installedFile = nil installedWhy = "no WuberProbe.lua found under " .. o.wtf
+	if installedFile == "" then installedFile = nil installedWhy = "no WappiProbe.lua found under " .. o.wtf
 	else
 		local f = io.open(installedFile, "rb")
 		if not f then installedWhy = "cannot read " .. installedFile else
@@ -98,7 +98,7 @@ for _, h in ipairs(o.hits) do hitFiles[#hitFiles + 1] = h end
 if o.run then
 	local tmp = os.tmpname()
 	if WIN and tmp:sub(1, 1) == "\\" then tmp = (os.getenv("TEMP") or ".") .. tmp end
-	local cmd = (WIN and 'set "WUBER_RULE_LOG=' .. tmp .. '"&& ' or ('WUBER_RULE_LOG="' .. tmp .. '" ')) .. '"' .. o.lua .. '" "' .. root .. '/tests/run.lua" "' .. o.run .. '" 2>&1'
+	local cmd = (WIN and 'set "WAPPI_RULE_LOG=' .. tmp .. '"&& ' or ('WAPPI_RULE_LOG="' .. tmp .. '" ')) .. '"' .. o.lua .. '" "' .. root .. '/tests/run.lua" "' .. o.run .. '" 2>&1'
 	local out = popen(cmd)
 	local tail = {}
 	for line in out:gmatch("[^\r\n]+") do tail[#tail + 1] = line end

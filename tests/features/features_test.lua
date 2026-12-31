@@ -1,11 +1,11 @@
 -- The feature folders (docs/FEATURES.md): one folder that declares itself once. The declarations and the tool that holds everybody to
 -- them (tools/features.lua), and what W.Feature makes of one in the game (Core/Registry.lua), shown on a made-up feature with one of
--- everything (tests/fixtures/features/Sample). The bag mark's own test is in its folder: Wuber/Features/BagMarks/tests.
+-- everything (tests/fixtures/features/Sample). The bag mark's own test is in its folder: Wappi/Features/BagMarks/tests.
 local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local ROOT = T.dir .. "/.."
 local FE = assert(loadfile(ROOT .. "/tools/features.lua"))("--lib")
-local FIX = "../tests/fixtures/features/Sample/" -- from the Wuber folder, as a TOC line
+local FIX = "../tests/fixtures/features/Sample/" -- from the Wappi folder, as a TOC line
 
 local function read(path)
 	local f = assert(io.open(ROOT .. "/" .. path, "rb"), path)
@@ -30,7 +30,7 @@ test("features: the shipped folders pass their check, and their tests are found"
 end)
 
 test("features: the bag mark is its own folder and nothing else (the files that knew it in 2.9.5)", function()
-	for _, path in ipairs({ "Wuber/Wuber.toc", "Wuber/Core/Registry.lua", "Wuber/UI/Commands.lua", "tests/run.lua", "tests/lib/files.lua",
+	for _, path in ipairs({ "Wappi/Wappi.toc", "Wappi/Core/Registry.lua", "Wappi/UI/Commands.lua", "tests/run.lua", "tests/lib/files.lua",
 		"tests/fixtures/toc-order.txt", "tools/globals-baseline.txt", "docs/MODULE-GUIDE.md", "docs/THIRD-PARTY.md" }) do
 		local text = read(path)
 		text = FE.rewrite(text, "") or text -- (without the list the tool writes)
@@ -43,7 +43,7 @@ end)
 -- by path from the root, any other file; drop / add: files of the folder
 local function checkWith(change, more)
 	more = more or {}
-	local base = "Wuber/Features/Sample/"
+	local base = "Wappi/Features/Sample/"
 	local files, texts = {}, {}
 	for _, f in ipairs(FE.scan(ROOT)) do for path in pairs(f.disk) do files[#files + 1] = f.folder .. "/" .. path end end
 	for _, name in ipairs({ "Feature.lua", "Main.lua", "tests/sample_test.lua" }) do
@@ -71,7 +71,7 @@ local function add(line) return function(text) return text .. line .. "\n" end e
 
 test("features: a new folder is all a new feature needs; each mistake in one is named", function()
 	eq(list(checkWith(), "\n"), "", "the made-up feature, not finished yet")
-	local D, M, TEST, INBOX = "Feature.lua", "Main.lua", "tests/sample_test.lua", "Wuber/Net/Inbox.lua"
+	local D, M, TEST, INBOX = "Feature.lua", "Main.lua", "tests/sample_test.lua", "Wappi/Net/Inbox.lua"
 	for _, c in ipairs({
 		{ "its list of features is behind the folders", nil, { behind = true } },
 		{ "unknown field `colour`", { [D] = sub('id = "sample"', 'id = "sample", colour = "red"') } },
@@ -84,7 +84,7 @@ test("features: a new folder is all a new feature needs; each mistake in one is 
 		{ "`on` says whether", { [D] = sub("unfinished = true,", "") } },
 		{ "words: frFR: missing key \"Sample feature\"", { [D] = sub("unfinished = true,", "on = true,") } },
 		{ "format places differ", { [D] = sub('"%%d Beispiele"', '"%%%%s Beispiele"') } },
-		{ "is in Wuber/Locales already", { [D] = sub("deDE = { ", 'deDE = { ["Sounds"] = "Krach", ') } },
+		{ "is in Wappi/Locales already", { [D] = sub("deDE = { ", 'deDE = { ["Sounds"] = "Krach", ') } },
 		{ "extra key", { [D] = sub("deDE = { ", 'deDE = { ["Nobody says this"] = "x", ') } },
 		{ "is not in `files`", nil, { add = "Spare.lua" } },
 		{ "has no test", nil, { drop = "tests/sample_test.lua" } },
@@ -97,8 +97,8 @@ test("features: a new folder is all a new feature needs; each mistake in one is 
 		{ "the key mapPins is already used in ", { [D] = sub("sampleLoud", "mapPins") } },
 		{ "the letter Y is already used by Net/Base.lua", { [D] = sub("\twords = {", '\tmessages = { { kind = "Y", heard = "Heard", limit = "one" } },\n\twords = {') } },
 		{ "names the feature BagMarks", { [M] = sub("Mod%.heard = Mod%.heard %+ 1", 'W.Mod("Features.BagMarks.Marks").Start()') } },
-		{ "UI/Bird.lua:0 names a feature's file", { ["Wuber/UI/Bird.lua"] = function(t) return t .. '\nW.Mod("Features.Sample.Main").Start()\n' end } },
-		{ "Net/Inbox.lua:0 switches a feature", { ["Wuber/Net/Inbox.lua"] = function(t) return t .. '\nW.SetFeature("sample", true)\n' end } },
+		{ "UI/Bird.lua:0 names a feature's file", { ["Wappi/UI/Bird.lua"] = function(t) return t .. '\nW.Mod("Features.Sample.Main").Start()\n' end } },
+		{ "Net/Inbox.lua:0 switches a feature", { ["Wappi/Net/Inbox.lua"] = function(t) return t .. '\nW.SetFeature("sample", true)\n' end } },
 		{ "Net/Inbox.lua:0 switches a feature", { [INBOX] = add("W.db.features = {}") } },
 		{ "Net/Inbox.lua:0 switches a feature", { [INBOX] = add("local d = W.db d.features = { bagmarks = false }") } },
 		{ "Net/Inbox.lua:0 switches a feature", { [INBOX] = add('W.db["features"] = nil') } },
@@ -117,7 +117,7 @@ test("features: a new folder is all a new feature needs; each mistake in one is 
 		-- its test
 		{ "holds no test", { [TEST] = function() return "-- test(1)\n" end } },
 		{ "sample_test.lua:0 does not compile", { [TEST] = add("end") } },
-		-- its code: nothing while the file loads, nothing in another part of Wuber
+		-- its code: nothing while the file loads, nothing in another part of Wappi
 		{ "Main.lua:24 calls W.OnLogin while the file loads", { [M] = add("W.OnLogin(function() end)") } },
 		{ "calls W.On while the file loads", { [M] = add('W.On("CHAT_MSG_SAY", function() end)') } },
 		{ "calls W.Listen while the file loads", { [M] = add('local hear = W.Listen hear("SETTINGS", function() end)') } },
@@ -164,7 +164,7 @@ end
 	local saved = sub('files = { "Main" }', 'files = { "Main" }, saved = { "sampleCups", "sampleLog" }')
 	eq(list(checkWith({ [D] = saved, [M] = add(fine) }), "\n"), "", "its own tables, frames and saved settings")
 	-- a comment that names a feature is no use of it, whatever is in the comment
-	eq(list(checkWith({ ["Wuber/UI/Bird.lua"] = add("local x = 1 -- it's Features.BagMarks's\n--[[ Features.BagMarks\nW.SetFeature ]]") }), "\n"), "", "comments")
+	eq(list(checkWith({ ["Wappi/UI/Bird.lua"] = add("local x = 1 -- it's Features.BagMarks's\n--[[ Features.BagMarks\nW.SetFeature ]]") }), "\n"), "", "comments")
 end)
 
 test("features: a finished one holds no plain English, an unfinished one still may", function()
@@ -175,10 +175,10 @@ test("features: a finished one holds no plain English, an unfinished one still m
 end)
 
 test("features: two branches that each add one clash only inside the written list, and writing it again settles that", function()
-	local toc = read("Wuber/Wuber.toc")
+	local toc = read("Wappi/Wappi.toc")
 	local clash = toc:gsub("(BEGIN FEATURES[^\n]*\n)", "%1<<<<<<< ours\nFeatures\\A\\Feature.lua\n=======\nFeatures\\B\\Feature.lua\n>>>>>>> theirs\n", 1)
 	ok(clash ~= toc, "a clash")
-	eq(FE.rewrite(clash, FE.lists(FE.scan(ROOT))["Wuber/Wuber.toc"]), toc, "written again: whole")
+	eq(FE.rewrite(clash, FE.lists(FE.scan(ROOT))["Wappi/Wappi.toc"]), toc, "written again: whole")
 	eq(FE.rewrite("no marks here", "x"), nil, "without the marks nothing is written")
 end)
 
@@ -186,20 +186,20 @@ end)
 -- In the game
 ---------------------------------------------------------------------------
 
--- a rider whose Wuber also has the made-up feature. opts: saved, locale, unfinished, files(list) -> list (another file list)
+-- a rider whose Wappi also has the made-up feature. opts: saved, locale, unfinished, files(list) -> list (another file list)
 local function login(opts)
 	opts = opts or {}
 	local w = T.newWorld()
 	local real = H.tocFiles
 	H.tocFiles = function(addon, dir)
 		local files, d = real(addon, dir)
-		if addon ~= "Wuber" then return files, d end
+		if addon ~= "Wappi" then return files, d end
 		if opts.files then return opts.files(files), d end
 		files[#files + 1], files[#files + 2] = FIX .. "Feature.lua", FIX .. "Main.lua"
 		return files, d
 	end
-	local okd, c = pcall(T.rider, w, T.TESTCHAR, { saved = opts.saved and { Wuber = opts.saved }, locale = opts.locale,
-		addonDirs = opts.files and { Wuber = H.ADDONS.Wuber } or nil,
+	local okd, c = pcall(T.rider, w, T.TESTCHAR, { saved = opts.saved and { Wappi = opts.saved }, locale = opts.locale,
+		addonDirs = opts.files and { Wappi = H.ADDONS.Wappi } or nil,
 		prepare = function(_, client)
 			client.rewrite = function(_, file, text)
 				if file == "Net/Base.lua" and not opts.taken then return (text:gsub('\nW%.NetKind%("Y"[^\n]*', "\n")) end -- a free letter for its message
@@ -282,7 +282,7 @@ test("features: its message is heard while it is on, and a switched-off feature 
 	local w, c, W, Main = login()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
-	local function send() d.env.C_ChatInfo.SendAddonMessage("WUBER", "Y~1~hello", "WHISPER", T.TESTCHAR:gsub(" ", "-")) w:advance(3) end
+	local function send() d.env.C_ChatInfo.SendAddonMessage("WAPPI", "Y~1~hello", "WHISPER", T.TESTCHAR:gsub(" ", "-")) w:advance(3) end
 	send()
 	eq(Main.heard, 1, "heard")
 	W.SetFeature("sample", false)
@@ -304,7 +304,7 @@ test("features: a message that has an owner stays the owner's (Y: the rider acce
 	Queue.heard = function() n = n + 1 end
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
-	d.env.C_ChatInfo.SendAddonMessage("WUBER", "Y~1~hello", "WHISPER", T.TESTCHAR:gsub(" ", "-"))
+	d.env.C_ChatInfo.SendAddonMessage("WAPPI", "Y~1~hello", "WHISPER", T.TESTCHAR:gsub(" ", "-"))
 	w:advance(3)
 	Queue.heard = real
 	eq(n, 1, "the queue heard it")
@@ -322,7 +322,7 @@ test("features: an unfinished one ships off, shows nothing, and only the player'
 	eq(st.controls.sampleLoud, nil, "no setting either")
 	eq(#W.Mod("UI.Settings.Find").match("sample"), 0, "the search doesn't know it")
 	eq(Main.card, nil, "no card")
-	c:slash("/wuber feature sample on")
+	c:slash("/wappi feature sample on")
 	eq(W.FeatureOn("sample"), true, "the command switches it on")
 	eq(Main.starts, 1, "started")
 	eq(W.db.features.sample, true, "saved on this PC")
@@ -333,7 +333,7 @@ test("features: an unfinished one ships off, shows nothing, and only the player'
 	local w2, c2, W2, Main2 = login({ unfinished = true, saved = { features = { sample = true } } })
 	eq(Main2.starts, 1, "on at the next login")
 	ok(settings(w2, c2).controls["feature.sample"], "and now its rows show")
-	c2:slash("/wuber feature sample off")
+	c2:slash("/wappi feature sample off")
 	ok(list(c2.chatLines, "\n"):find("sample: off (/reload)", 1, true), "Settings still has the rows")
 	eq(W2.db.features, nil, "off, as it ships: nothing saved, so it comes on by itself once it is finished")
 	-- a word that is no feature is a place, as before
@@ -361,7 +361,7 @@ test("features: its words are its own, in the client's language; a shared text k
 	end
 end)
 
-test("features: a /reload with the 2.9.5 file list (no feature file loads) leaves a working Wuber that asks for a restart", function()
+test("features: a /reload with the 2.9.5 file list (no feature file loads) leaves a working Wappi that asks for a restart", function()
 	local w, c, W = login({ files = function(files)
 		local old = {}
 		for _, f in ipairs(files) do
@@ -377,7 +377,7 @@ test("features: a /reload with the 2.9.5 file list (no feature file loads) leave
 	c.W.UI.CloseSettings()
 	W.UI.Refresh(true)
 	w:advance(2)
-	c:slash("/wuber feature bagmarks off")
+	c:slash("/wappi feature bagmarks off")
 	eq(W.db.features, nil, "nothing to switch")
 	T.clean(w)
 end)

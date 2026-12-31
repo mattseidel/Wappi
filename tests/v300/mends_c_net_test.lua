@@ -64,7 +64,7 @@ local function town()
 	local s = { w = w, crew = {} }
 	for i, me in ipairs({ ANA, BEA }) do
 		local mate = i == 1 and BEA or ANA
-		s.crew[i] = w:addClient(me, { spot = i == 1 and "Orgrimmar" or "Ratchet", class = i == 1 and "MAGE" or "WARLOCK", shards = 20, saved = { Wuber = { chars = {
+		s.crew[i] = w:addClient(me, { spot = i == 1 and "Orgrimmar" or "Ratchet", class = i == 1 and "MAGE" or "WARLOCK", shards = 20, saved = { Wappi = { chars = {
 			[key(me)] = { captain = i == 1 and "" or ANA, summoners = i == 1 and { key(BEA) } or nil, wizard = true, price = 10000,
 				crew = { { name = mate, role = i == 1 and "lock" or "helper", app = true }, { name = CAM, role = "helper", app = false },
 					{ name = DEE, role = "helper", app = false } } } } } } })

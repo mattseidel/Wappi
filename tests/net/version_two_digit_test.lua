@@ -1,7 +1,7 @@
 -- Two-digit version audit proof test (2.9.10, 2.10.0, 3.0.0, 2.99.99, and prereleases).
 -- Loaded by tests/run.lua with its helper table T.
 -- Explicitly proves plain text comparison fails ("2.9.10" > "2.9.9" is false) and verifies
--- every Wuber / WuberLab / WuberLabBar version comparison path handles multi-digit parts and
+-- every Wappi / WappiLab / WappiLabBar version comparison path handles multi-digit parts and
 -- optional prerelease suffixes properly.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -213,7 +213,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local m = T.driver(w, BOB, {
 			spot = "Orgrimmar",
 			version = "2.9.9",
-			saved = { Wuber = { chars = { [key(BOB)] = { captain = ANITA, crew = {}, wizard = true } } } },
+			saved = { Wappi = { chars = { [key(BOB)] = { captain = ANITA, crew = {}, wizard = true } } } },
 		})
 		T.settle(w)
 		w:advance(120)
@@ -222,7 +222,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 			m.W.drivers[ak] = { dest = "Orgrimmar", state = "open", ver = cv }
 			local mark = #w.addonLog
 			local speaker = "Ask Er" .. string.char(64 + i)
-			m.W.HeardChatLine("anyone using wuber?", speaker, "General - Orgrimmar", "general")
+			m.W.HeardChatLine("anyone using wappi?", speaker, "General - Orgrimmar", "general")
 			w:advance(20)
 			local sent = 0
 			for j = mark + 1, #w.addonLog do
@@ -233,7 +233,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		end
 		m.W.drivers[ak] = { dest = "Orgrimmar", state = "open", ver = "2.9.8" }
 		local markPos = #w.addonLog
-		m.W.HeardChatLine("anyone using wuber?", "Ask Pos", "General - Orgrimmar", "general")
+		m.W.HeardChatLine("anyone using wappi?", "Ask Pos", "General - Orgrimmar", "general")
 		w:advance(20)
 		local sentPos = 0
 		for j = markPos + 1, #w.addonLog do
@@ -251,13 +251,13 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local leader = T.driver(w, ANITA, {
 			spot = "Orgrimmar",
 			version = "2.9.10",
-			saved = { Wuber = { chars = { [key(ANITA)] = { crew = { { name = clickerName, role = "clicker", app = true } }, captain = "", wizard = true } } } },
+			saved = { Wappi = { chars = { [key(ANITA)] = { crew = { { name = clickerName, role = "clicker", app = true } }, captain = "", wizard = true } } } },
 		})
 		local clicker = w:addClient(clickerName, {
 			spot = "Undercity",
 			class = "WARRIOR",
 			faction = "Horde",
-			saved = { Wuber = { chars = { [key(clickerName)] = { crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true } } } },
+			saved = { Wappi = { chars = { [key(clickerName)] = { crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true } } } },
 		})
 		w:group({ ANITA, clickerName })
 		T.settle(w)
@@ -302,7 +302,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 		local a = T.driver(w, ANITA, {
 			spot = "Orgrimmar",
 			version = "2.9.10",
-			saved = { Wuber = { chars = { [key(ANITA)] = { crew = { { name = BOB, role = "lock", app = true } }, captain = "", wizard = true } } } },
+			saved = { Wappi = { chars = { [key(ANITA)] = { crew = { { name = BOB, role = "lock", app = true } }, captain = "", wizard = true } } } },
 		})
 		T.driver(w, BOB, { spot = "Orgrimmar", version = "2.9.10" })
 		w:group({ ANITA, BOB })
@@ -348,7 +348,7 @@ test("version two-digit: Net.Outreach mention turn, Drive.AutoReply ReplyTurn, D
 	end
 end)
 
-test("version two-digit: Drive.Kitchen, Net.Flights, UI.Bug.NetReport, WuberLab.Versions, and WuberLabBar.Bar", function()
+test("version two-digit: Drive.Kitchen, Net.Flights, UI.Bug.NetReport, WappiLab.Versions, and WappiLabBar.Bar", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { netOnly = true, version = "2.9.10" })
 	T.settle(w)
@@ -394,10 +394,10 @@ test("version two-digit: Drive.Kitchen, Net.Flights, UI.Bug.NetReport, WuberLab.
 		"Bug.NetReport orders equal-count versions numerically descending: " .. tostring(report))
 	T.clean(w)
 
-	-- lab/WuberLab/Versions.lua
+	-- lab/WappiLab/Versions.lua
 	local lv = { On = function() end }
-	local vChunk = assert(loadfile(H.root .. "/lab/WuberLab/Versions.lua"))
-	vChunk("WuberLab", lv)
+	local vChunk = assert(loadfile(H.root .. "/lab/WappiLab/Versions.lua"))
+	vChunk("WappiLab", lv)
 	for _, v in ipairs({ "2.9.10", "2.10.0", "3.0.0", "2.99.99", "2.9.10-rc1" }) do
 		local role, got = lv.Versions.Read("D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. v)
 		local expect = v:gsub("%-.*$", "")
@@ -405,8 +405,8 @@ test("version two-digit: Drive.Kitchen, Net.Flights, UI.Bug.NetReport, WuberLab.
 		eq(got, expect, "Lab Versions parsed " .. v)
 	end
 
-	-- lab/WuberLabBar/Bar.lua versionMatches (extracted directly from file)
-	local f = assert(io.open(H.root .. "/lab/WuberLabBar/Bar.lua", "r"))
+	-- lab/WappiLabBar/Bar.lua versionMatches (extracted directly from file)
+	local f = assert(io.open(H.root .. "/lab/WappiLabBar/Bar.lua", "r"))
 	local barSrc = f:read("*a")
 	f:close()
 	local fnSrc = barSrc:match("(local function versionMatches%(have, want%).-\nend)")

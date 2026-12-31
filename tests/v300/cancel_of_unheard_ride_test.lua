@@ -1,4 +1,4 @@
--- 3.0.0: a rider books, and the request itself is lost: only the chat line of their Wuber reaches the driver, who invites them for it.
+-- 3.0.0: a rider books, and the request itself is lost: only the chat line of their Wappi reaches the driver, who invites them for it.
 -- Their cancel does arrive. It is about that row, so they are not summoned any more; a cancel that is about nothing here changes nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -14,12 +14,12 @@ local function booked(lose)
 	P.knows(w, r, P.DRIVER)
 	local real = w.sendAddon
 	function w:sendAddon(client, prefix, text, ...)
-		if lose and client == r and prefix == "WUBER" and text:find("^R~") then return 0 end
+		if lose and client == r and prefix == "WAPPI" and text:find("^R~") then return 0 end
 		return real(self, client, prefix, text, ...)
 	end
 	P.request(w, r, P.DRIVER)
 	P.wait(w, 40, "in the group", function() return P.rowState(d, P.RIDER) == "joined" end)
-	eq(P.row(d, P.RIDER).wuberRide == nil, lose, "control: the request itself is lost: " .. tostring(lose))
+	eq(P.row(d, P.RIDER).wappiRide == nil, lose, "control: the request itself is lost: " .. tostring(lose))
 	return w, d, r
 end
 local function says(w, r, id) ok(r.W.SendTo(P.DRIVER, "C", id), "sent") w:advance(3) end

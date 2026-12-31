@@ -1,4 +1,4 @@
--- Wuber 2.4 fix round 3, group G: PST-05 (the flight estimate's speed) and PST-03 (an edit box's own font object).
+-- Wappi 2.4 fix round 3, group G: PST-05 (the flight estimate's speed) and PST-03 (an edit box's own font object).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -19,7 +19,7 @@ test("v24 f3g: an uncalibrated flight estimate flies at 30 yards a second (4,558
 	T.clean(w)
 end)
 
-test("v24 f3g: Wuber's two text fields give their edit box a font of its own, so the chat box keeps its font", function()
+test("v24 f3g: Wappi's two text fields give their edit box a font of its own, so the chat box keeps its font", function()
 	H.shareEditFont = true
 	local okRun, err = pcall(function()
 		local w = T.newWorld()

@@ -41,7 +41,7 @@ local function page(w, W)
 	W.UI.Refresh(true)
 end
 
--- one open driver, so the list is not the empty state (there "Drive with Wuber" comes first)
+-- one open driver, so the list is not the empty state (there "Drive with Wappi" comes first)
 local function open(W)
 	W.drivers.Zappi = { key = "Zappi", name = "Zappi", short = "Zappi", addr = "Zappi", dest = "Ratchet", state = "open",
 		price = 20000, heard = W.Now() }

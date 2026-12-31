@@ -21,7 +21,7 @@ local function landed(order)
 	P.takeSummon(w, r)
 	P.reach(w, r, "arrived")
 	w:advance(26)
-	eq(d.env.WuberDriveButton.title:GetText(), "Remind Wuber", "control: a rider who has not paid is due for a reminder")
+	eq(d.env.WappiDriveButton.title:GetText(), "Remind Wappi", "control: a rider who has not paid is due for a reminder")
 	return w, d, r
 end
 
@@ -30,7 +30,7 @@ local function clicks(w, d, seconds)
 	local asked, thanked = 0, 0
 	for _ = 1, seconds * 10 do
 		local n = #w.macros
-		d:clickOn(d.env.WuberDriveButton)
+		d:clickOn(d.env.WappiDriveButton)
 		for i = n + 1, #w.macros do
 			local m = w.macros[i]
 			m = tostring(type(m) == "table" and m.text or m)
@@ -107,7 +107,7 @@ test("v300 reminder: a trade with another rider does not hold the reminder back"
 	w:tradeAccept(p)
 	w:advance(0.3)
 	w:tradeAccept(d)
-	eq(d.env.WuberDriveButton.title:GetText(), "Remind Wuber", "at once")
+	eq(d.env.WappiDriveButton.title:GetText(), "Remind Wappi", "at once")
 	T.clean(w)
 end)
 

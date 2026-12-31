@@ -5,7 +5,7 @@
 --      beside the pill and every click fell on the pill. (The Drive button's dock had the same sum.)
 --   2. the window lifted itself over a stale Drive button (DRIVE_BUTTON_STALE: same layer as the overlays, a higher level):
 --      the first click on Request fell on its pill.
--- And the status line: /wuber status says "Request button: ready." or what keeps the overlay off the button.
+-- And the status line: /wappi status says "Request button: ready." or what keeps the overlay off the button.
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
 local P = dofile(T.dir .. "/lib/player.lua")(T) -- what the player sees and presses
@@ -43,7 +43,7 @@ local AGAIN = "One moment - click again"
 local function firstClickBooks(label, prep)
 	test("2.9.1 request again: the first click on Request books (" .. label .. ")", function()
 		local w, r, _, toasts = setup(prep)
-		local b = r.env.WuberRequestButton
+		local b = r.env.WappiRequestButton
 		local pill = P.request(r)
 		ok(b and b:IsShown(), "the Request overlay is shown")
 		eq(r:topAt(pill), b, "the frame on top at the Request button is its secure overlay")
@@ -75,7 +75,7 @@ test("2.9.1 request again: the window lifted over a stale Drive button leaves Re
 	local w, r, _, toasts = setup()
 	r.W.Fire("DRIVE_BUTTON_STALE", true)
 	w:advance(0.2)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local pill = P.request(r)
 	eq(r:topAt(pill), b, "the overlay is still on top after the window lifted itself")
 	eq(r.W.UI.RequestButtonState(), "ready", "the Request button says ready")
@@ -88,7 +88,7 @@ end)
 
 test("2.9.1 request again: the overlay follows the game's UI scale change at once", function()
 	local w, r = setup(function(rr) offsetUIParent(rr, 240, 0) end)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local pill = P.request(r)
 	r.env.UIParent:SetScale(0.8)
 	offsetUIParent(r, 180, 0)
@@ -118,7 +118,7 @@ test("2.9.1 request again: a drag the game never ended is let go by the first cl
 	T.clean(w)
 end)
 
-test("2.9.1 request again: /wuber status has the Request button line", function()
+test("2.9.1 request again: /wappi status has the Request button line", function()
 	local w, r = setup()
 	local lines = {}
 	local real = r.W.Print
@@ -149,7 +149,7 @@ test("2.9.1 request again: the Drive button docks on its slot with UIParent move
 		W.UI.Toggle(true) w:advance(1)
 		W.UI.SelectTab("Drive") w:advance(1.5)
 		ok(W.Drive.Button.Docked(), "docked on the Drive slot")
-		local b, win = d.env.WuberDriveButton, W.UI.state.win
+		local b, win = d.env.WappiDriveButton, W.UI.state.win
 		local dx = b:GetLeft() * b:GetEffectiveScale() - win:GetLeft() * win:GetEffectiveScale()
 		T.clean(w)
 		return dx

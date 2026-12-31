@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Wuber earnings heatmap: reads the driver's earnings log (WuberDB.drive.log) from every
+// Wappi earnings heatmap: reads the driver's earnings log (WappiDB.drive.log) from every
 // account's saved variables - and the old summon log (RitualRidesDB.log) if it is still
-// there - and writes report\wuber-report.html (and report\rides.csv), then opens the report.
+// there - and writes report\wappi-report.html (and report\rides.csv), then opens the report.
 //
-// Each account is one game window. Inside an account the two logs are one: Wuber 2.0 copied
+// Each account is one game window. Inside an account the two logs are one: Wappi 2.0 copied
 // the old log over once, so a ride or ask line found in both is counted once, and an hour's
 // minutes or counts are the larger of the two. Across accounts payments add up, an hour is as
-// open as its most open window, a buyer several windows saw is one buyer, Wuber requests add
+// open as its most open window, a buyer several windows saw is one buyer, Wappi requests add
 // up (each reaches one window) and rival drivers are the most any window saw.
 //
 //   tools\heatmap.cmd                     the usual way (double-click; finds the game's WTF
@@ -26,7 +26,7 @@ const { exec } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_WTF = 'C:\\Program Files (x86)\\World of Warcraft\\_forever_\\WTF';
 
-// The game's WTF folder: when the tool runs from inside the game (Interface\AddOns\Wuber\tools
+// The game's WTF folder: when the tool runs from inside the game (Interface\AddOns\Wappi\tools
 // or any folder under the game's _forever_), the WTF beside that Interface folder; else the
 // usual install place. --wtf always wins.
 function findWtf(start) {
@@ -214,14 +214,14 @@ function readLicences(wtf) {
 	const out = [];
 	for (const name of fs.readdirSync(accounts)) {
 		const dir = path.join(accounts, name, 'SavedVariables');
-		const wFile = path.join(dir, 'Wuber.lua');
+		const wFile = path.join(dir, 'Wappi.lua');
 		const rFile = path.join(dir, 'RitualRides.lua');
-		const wdb = readFile(wFile, 'WuberDB', name);
+		const wdb = readFile(wFile, 'WappiDB', name);
 		const rdb = readFile(rFile, 'RitualRidesDB', name);
 		if (wdb === undefined && rdb === undefined) continue;
 		const wlog = wdb && wdb.drive && isHourMap(wdb.drive.log) ? wdb.drive.log : null;
 		const rlog = rdb && isHourMap(rdb.log) ? rdb.log : null;
-		if (wdb !== undefined && !wlog && rdb === undefined) continue; // a rider's Wuber: nothing to read
+		if (wdb !== undefined && !wlog && rdb === undefined) continue; // a rider's Wappi: nothing to read
 		const log = joinLogs([wlog, rlog].filter(Boolean));
 		const files = [wdb !== undefined && wFile, rdb !== undefined && rFile].filter(Boolean);
 		out.push({
@@ -231,7 +231,7 @@ function readLicences(wtf) {
 			modified: new Date(Math.max(...files.map((f) => fs.statSync(f).mtime.getTime()))),
 			...log,
 			hasLog: !!(wlog || rlog),
-			from: [wlog && 'Wuber', rlog && 'old log'].filter(Boolean),
+			from: [wlog && 'Wappi', rlog && 'old log'].filter(Boolean),
 			price: (rdb && rdb.price) || null,
 			dest: (rdb && rdb.dest) || null,
 		});
@@ -262,7 +262,7 @@ function merge(licences) {
 			const p = line.split(',');
 			const at = Number(p[0]);
 			if (!at) continue;
-			// (Wuber 2.0 adds a 6th field: the price charged; a tip is copper - price)
+			// (Wappi 2.0 adds a 6th field: the price charged; a tip is copper - price)
 			const price = Number(p[5]) || 0;
 			const copper = Number(p[1]) || 0;
 			rides.push({ ...stamp(at), copper, name: p[2] || '', dest: p[3] || '', how: p[4] || 't', price, tip: (p[4] === 'g') ? copper : (price > 0 ? Math.max(0, copper - price) : 0), licence: L.licence });
@@ -282,7 +282,7 @@ function merge(licences) {
 				hours.set(key, h);
 			}
 		}
-		// a Wuber request reaches one window: the windows' counts add up
+		// a Wappi request reaches one window: the windows' counts add up
 		for (const kind of ['wreq', 'wdec']) {
 			for (const [key, n] of Object.entries(L[kind] || {})) {
 				if (!/^\d{10}$/.test(key)) continue;
@@ -401,11 +401,11 @@ function main() {
 		console.log('Made-up demo data (21 days).');
 	} else {
 		licences = readLicences(wtf);
-		if (licences.length === 0) throw new Error(`No driver's log found under ${path.join(wtf, 'Account')}. Have you driven with Wuber, and logged out or typed /reload since?`);
+		if (licences.length === 0) throw new Error(`No driver's log found under ${path.join(wtf, 'Account')}. Have you driven with Wappi, and logged out or typed /reload since?`);
 		data = merge(licences);
 		for (const L of licences) {
 			const wreq = Object.values(L.wreq || {}).reduce((t, n) => t + (Number(n) || 0), 0);
-			console.log(`  ${L.licence}: ${L.rides.length} rides, ${L.asks.length} buyers seen, ${wreq} Wuber requests, ${Object.keys(L.open).length} hours logged${L.hasLog ? ' (' + L.from.join(' + ') + ')' : ' (no log yet: drive a while, then /reload)'}`);
+			console.log(`  ${L.licence}: ${L.rides.length} rides, ${L.asks.length} buyers seen, ${wreq} Wappi requests, ${Object.keys(L.open).length} hours logged${L.hasLog ? ' (' + L.from.join(' + ') + ')' : ' (no log yet: drive a while, then /reload)'}`);
 		}
 	}
 
@@ -420,7 +420,7 @@ function main() {
 	const json = JSON.stringify(payload).replace(/</g, '\\u003c');
 	const html = template.replace('/*DATA*/null', json);
 	fs.mkdirSync(outDir, { recursive: true });
-	const name = isDemo ? 'wuber-report-demo.html' : 'wuber-report.html';
+	const name = isDemo ? 'wappi-report-demo.html' : 'wappi-report.html';
 	const file = path.join(outDir, name);
 	fs.writeFileSync(file, html);
 	if (!isDemo) fs.writeFileSync(path.join(outDir, 'rides.csv'), csv(data.rides));
@@ -434,7 +434,7 @@ if (require.main === module) {
 	try {
 		main();
 	} catch (e) {
-		console.error('Wuber heatmap: ' + e.message);
+		console.error('Wappi heatmap: ' + e.message);
 		process.exit(1);
 	}
 }

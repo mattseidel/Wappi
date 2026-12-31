@@ -1,9 +1,9 @@
--- fga f (A3 dead events): events Wuber listens to must be known to the fake and fired by a helper. Adapted from proposal 14.
+-- fga f (A3 dead events): events Wappi listens to must be known to the fake and fired by a helper. Adapted from proposal 14.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local H, S = T.H, T.S
 
--- Every event name Wuber's source asks for (static scan of the TOC's .lua files for W.On("X"), RegisterEvent("X"), RegisterUnitEvent("X")),
+-- Every event name Wappi's source asks for (static scan of the TOC's .lua files for W.On("X"), RegisterEvent("X"), RegisterUnitEvent("X")),
 -- plus the ones that are asked through a variable (a loop or a constant), which the scan cannot read:
 --   Net/Transport.lua:39 ASK.EVENT (CAN_LOCAL_WHISPER_TARGET_RESPONSE; known to the fake only in a world with whisperCheck, by design:
 --   harness.lua:2842-2845), Net/Inbox.lua:182-184 (the nine CLUB_ events), Drive/Raid.lua:505-507 (CHAT_MSG_RAID, _RAID_LEADER, _PARTY, _PARTY_LEADER),
@@ -16,7 +16,7 @@ local DYNAMIC = { "CAN_LOCAL_WHISPER_TARGET_RESPONSE", "CLUB_ADDED", "CLUB_REMOV
 local BY_DESIGN = { CAN_LOCAL_WHISPER_TARGET_RESPONSE = "only with w.whisperCheck (harness.lua:1657)" }
 
 -- Each event name -> where Blizzard documents it (Interface/AddOns/Blizzard_APIDocumentationGenerated/<file>:<line>, Gethe/wow-ui-source @734f065,
--- found with: grep -n 'LiteralName = "X"'). A new event in Wuber needs a line here, which is the point: someone has read the docs for it.
+-- found with: grep -n 'LiteralName = "X"'). A new event in Wappi needs a line here, which is the point: someone has read the docs for it.
 local DOCUMENTED = {
 	ADDON_ACTION_BLOCKED = "RestrictedActionsDocumentation.lua:77",
 	ADDON_ACTION_FORBIDDEN = "RestrictedActionsDocumentation.lua:88",
@@ -116,8 +116,8 @@ local DOCUMENTED = {
 	PLAYER_GUILD_UPDATE = "GuildInfoDocumentation.lua:652",
 }
 
-local function wuberEventNames()
-	local files, dir = H.tocFiles("Wuber")
+local function wappiEventNames()
+	local files, dir = H.tocFiles("Wappi")
 	local seen, out = {}, {}
 	local function add(name)
 		if not seen[name] then
@@ -164,12 +164,12 @@ end
 local function listOf(t) return table.concat(t, ", ") end
 
 ---------------------------------------------------------------------------------------------------------------
--- Gate 1a: what Wuber asks for is documented (a guard: passes today)
+-- Gate 1a: what Wappi asks for is documented (a guard: passes today)
 ---------------------------------------------------------------------------------------------------------------
 
--- guard: every event name in Wuber's source is documented by Blizzard for this client (the DOCUMENTED table above)
-test("fga f: every event Wuber registers is in the real client's API documentation", function()
-	local names = wuberEventNames()
+-- guard: every event name in Wappi's source is documented by Blizzard for this client (the DOCUMENTED table above)
+test("fga f: every event Wappi registers is in the real client's API documentation", function()
+	local names = wappiEventNames()
 	local missing = {}
 	for _, name in ipairs(names) do
 		if not DOCUMENTED[name] then missing[#missing + 1] = name end
@@ -183,13 +183,13 @@ end)
 ---------------------------------------------------------------------------------------------------------------
 
 -- guard: infra, failed before because the fake (tests/harness.lua, not reverted by failing-first; proved by hand on the base harness: 11 of 14 fail) lacked it
-test("fga f: every game event Wuber's source asks for is known to the fake", function()
-	local names = wuberEventNames()
+test("fga f: every game event Wappi's source asks for is known to the fake", function()
+	local names = wappiEventNames()
 	local unknown = {}
 	for _, name in ipairs(names) do
 		if not H.KNOWN_EVENTS[name] and not BY_DESIGN[name] then unknown[#unknown + 1] = name end
 	end
-	print("      fga f: Wuber asks for " .. #names .. " events; unknown to the fake: " .. (#unknown > 0 and listOf(unknown) or "none"))
+	print("      fga f: Wappi asks for " .. #names .. " events; unknown to the fake: " .. (#unknown > 0 and listOf(unknown) or "none"))
 	ok(#unknown == 0, "documented in the real game, unknown to the fake (RegisterEvent raises, W.On hides it): " .. listOf(unknown))
 end)
 
@@ -224,11 +224,11 @@ end)
 ---------------------------------------------------------------------------------------------------------------
 
 -- Real: GLOBAL_MOUSE_DOWN(button), documented in SystemDocumentation.lua:64-72 (payload button, SynchronousEvent); Blizzard's own code closes
--- things on it the same way Wuber does (Blizzard_ColorPickerFrame/Mainline/ColorPickerFrame.lua:61-84:
+-- things on it the same way Wappi does (Blizzard_ColorPickerFrame/Mainline/ColorPickerFrame.lua:61-84:
 -- https://github.com/Gethe/wow-ui-source/blob/734f065/Interface/AddOns/Blizzard_ColorPickerFrame/Mainline/ColorPickerFrame.lua#L76-L85).
--- The real client accepted the registration: the recorder asked for 76 of Wuber's events (GLOBAL_MOUSE_DOWN and TRADE_UPDATE among them,
--- WuberRec/Data.lua) and its unknownEvents list is empty (triage/item13.md:7).
--- Wuber: UI/Window.lua:1161-1164 "the splash ends at any click"; UI/Phone.lua:55 (the splash is click-through).
+-- The real client accepted the registration: the recorder asked for 76 of Wappi's events (GLOBAL_MOUSE_DOWN and TRADE_UPDATE among them,
+-- WappiRec/Data.lua) and its unknownEvents list is empty (triage/item13.md:7).
+-- Wappi: UI/Window.lua:1161-1164 "the splash ends at any click"; UI/Phone.lua:55 (the splash is click-through).
 local MOUSE = {}
 
 local function openOnSplash()
@@ -266,7 +266,7 @@ test("fga f: a real click anywhere ends the opening splash", function()
 	T.clean(w)
 end)
 
--- Wuber/UI/Rider/Cards.lua:142-144: the right-click menu on a driver card closes on a press that is not on it.
+-- Wappi/UI/Rider/Cards.lua:142-144: the right-click menu on a driver card closes on a press that is not on it.
 local function openCardMenu(r)
 	local card = dofile(T.dir .. "/v3_drivers/row.lua")(r)
 	card:GetScript("OnClick")(card, "RightButton")
@@ -319,7 +319,7 @@ end)
 ---------------------------------------------------------------------------------------------------------------
 
 -- Real: TRADE_UPDATE, documented in TradeInfoDocumentation.lua:156-161; Blizzard's trade window re-reads everything on it
--- (Blizzard_UIPanels_Game/Mainline/TradeFrame.lua:8 and 37-45). Wuber: Drive/Trade.lua:137 W.On("TRADE_UPDATE", update), update =
+-- (Blizzard_UIPanels_Game/Mainline/TradeFrame.lua:8 and 37-45). Wappi: Drive/Trade.lua:137 W.On("TRADE_UPDATE", update), update =
 -- re-read the other side's money and recompute "ready" (Drive/Trade.lua:96-110). NOT proven: that the real client fires it when the other
 -- player changes their money (the one full trade the recorder saw had TRADE_SHOW, 22 TRADE_TARGET_ITEM_CHANGED, 2 TRADE_CLOSED and no
 -- TRADE_UPDATE: triage/item13.md:7). So this test fires it by hand; the fake's own trade helpers need not fire it.
@@ -334,12 +334,12 @@ test("fga f: TRADE_UPDATE makes the driver read the trade window again", functio
 	A.customers["dan miller"] = { name = "Dan Miller", key = "dan miller", state = "arrived", price = 5000, paid = 0, at = 0, tries = 1 }
 	ok(w:openTrade(dan, a.player), "control: the trade opens")
 	w:advance(0.5)
-	ok(A.trade, "control: Wuber noticed the trade window (TRADE_SHOW)")
+	ok(A.trade, "control: Wappi noticed the trade window (TRADE_SHOW)")
 	eq(A.trade.money, 0, "control: nothing in the window yet")
 	-- the other side's gold changes with no other event (what TRADE_UPDATE is for): the fake's trade state is player.trade.money[name]
 	a.player.trade.money[dan.name] = 5000
-	a:fire("TRADE_UPDATE") -- today: the harness refuses the event ("doesn't list"), and Wuber's registration was refused too
-	eq(A.trade.money, 5000, "Wuber read the new amount")
+	a:fire("TRADE_UPDATE") -- today: the harness refuses the event ("doesn't list"), and Wappi's registration was refused too
+	eq(A.trade.money, 5000, "Wappi read the new amount")
 	T.clean(w)
 end)
 

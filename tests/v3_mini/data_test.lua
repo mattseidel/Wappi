@@ -77,7 +77,7 @@ test("mini data: that word in every language, and its tooltip starts with it", f
 		local w, a, W, Mod, D, DR = driver({ locale = loc })
 		DR.IsOpen = function() return true end
 		local word = Mod.Data({ view = "mini" }).toggle.label
-		local tip = W.L["Stop driving: take no more riders. Open: take riders again. The full console is in Wuber's Drive tab."]
+		local tip = W.L["Stop driving: take no more riders. Open: take riders again. The full console is in Wappi's Drive tab."]
 		eq(tip:sub(1, #word), word, loc .. ": the tooltip names the button as it is")
 		eq(word == "Stop driving", loc == "enUS", loc .. ": translated")
 		T.clean(w)
@@ -100,7 +100,7 @@ end)
 
 test("mini data: the group is full, or riders see the driver as paused: said in the place of YOU ARE OPEN", function()
 	local w, a, W, Mod, D, DR = driver()
-	local facts = { open = true, listed = true, bstate = "open", seats = 3, groupSize = 2, maxGroup = 5, live = "WuberA", joinedLive = true, echoLive = true, rider = 10, age = 600 }
+	local facts = { open = true, listed = true, bstate = "open", seats = 3, groupSize = 2, maxGroup = 5, live = "WappiA", joinedLive = true, echoLive = true, rider = 10, age = 600 }
 	local asked = 0
 	D.ReachFacts = function() asked = asked + 1 return facts end
 	DR.IsOpen, DR.Mode = function() return true end, function() return "sell" end

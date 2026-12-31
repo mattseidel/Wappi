@@ -1,4 +1,4 @@
--- Promises from the bug hunt's third lead list (owner: LEADS-3). Each is a review lead (two places of Wuber that disagree)
+-- Promises from the bug hunt's third lead list (owner: LEADS-3). Each is a review lead (two places of Wappi that disagree)
 -- that a read of the code showed to be a real player-facing difference. Ids: leads.c###_short_name.
 return function(Hunt)
 	local function shown(ctx)
@@ -8,10 +8,10 @@ return function(Hunt)
 	local function openPhone(ctx)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/wappi")
+			ctx:note("/wappi")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wuber") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /wappi") end
 			ctx:advance(2.2)
 		end
 	end
@@ -89,9 +89,9 @@ return function(Hunt)
 				ctx.me:clickOn(open)
 				ctx:advance(1.5)
 				local env = ctx.me and ctx.me.env
-				if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then
-					local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-					env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+				if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS") then
+					local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+					env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 					local yes = dlg and (dlg.OnAlt or dlg.OnAccept)
 					if yes then yes() end
 					ctx:advance(1)
@@ -126,7 +126,7 @@ return function(Hunt)
 			if not K.settingsOpen then ctx:cannot("Settings did not open") end
 			-- 2.4: the Driving page lists rows such as "Invite riders who whisper me" (section headings drop the page name)
 			for _, t in ipairs(plain(ctx)) do
-				if t:find("Invite riders who whisper me", 1, true) or t:find("Whispers and Wuber app requests", 1, true) then return end
+				if t:find("Invite riders who whisper me", 1, true) or t:find("Whispers and Wappi app requests", 1, true) then return end
 			end
 			ctx:fail("You are on the Drive tab, tap Settings (its tooltip says every driving option is there) and no driving option is on the page.", onScreen(ctx))
 		end,
@@ -135,7 +135,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c136_toast_dodges_closed_phone",
 		area = "Toasts",
-		text = "With Wuber closed, a toast appears in its usual place at the top of the screen, not moved aside for a window that is not there.",
+		text = "With Wappi closed, a toast appears in its usual place at the top of the screen, not moved aside for a window that is not there.",
 		source = "Google lead C136: UI/Toasts.lua:243-251 (toasts only dodge the open window) vs UI/Phone.lua:328-233 (ui.phone is a child that stays shown when the window closes)",
 		kind = "scenario",
 		needs = { phone = "closed", size = "1920x1080@1.5", combat = "no" },
@@ -150,9 +150,9 @@ return function(Hunt)
 			local ph = kitUi(ctx).phone
 			if not ph then ctx:na("the phone frame is not built") end
 			local x, top = UI.ToastPlace()
-			ctx:note("toast spot with Wuber closed: x " .. tostring(x) .. ", top " .. tostring(top))
+			ctx:note("toast spot with Wappi closed: x " .. tostring(x) .. ", top " .. tostring(top))
 			if x ~= 0 or top ~= -18 then
-				ctx:fail("Wuber is closed and a toast turns up beside or above where the window would be, instead of at the top of the screen.", "toast offset x " .. tostring(x) .. ", top " .. tostring(top) .. " (usual 0, -18)")
+				ctx:fail("Wappi is closed and a toast turns up beside or above where the window would be, instead of at the top of the screen.", "toast offset x " .. tostring(x) .. ", top " .. tostring(top) .. " (usual 0, -18)")
 			end
 		end,
 	}
@@ -160,7 +160,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c118_largest_group_number",
 		area = "Settings",
-		text = "Settings > Driving > Largest group shows the group size Wuber really uses.",
+		text = "Settings > Driving > Largest group shows the group size Wappi really uses.",
 		source = "Google lead C118: UI/Settings/Rows.lua:574-582 (#DR.Crew() >= 4 means 10) vs Drive/Core.lua:797-802 (DR.MaxGroup: me + crew >= 3 means 10)",
 		kind = "scenario",
 		needs = { role = "warlock", combat = "no" },
@@ -186,7 +186,7 @@ return function(Hunt)
 			end
 			if not n then ctx:cannot("the Largest group value is not on screen") end
 			if n ~= used then
-				ctx:fail(("You have two helpers; Wuber keeps your group to %d people, but Settings > Driving > Largest group says %d people."):format(used, n), onScreen(ctx))
+				ctx:fail(("You have two helpers; Wappi keeps your group to %d people, but Settings > Driving > Largest group says %d people."):format(used, n), onScreen(ctx))
 			end
 		end,
 	}
@@ -254,7 +254,7 @@ return function(Hunt)
 			for _, t in ipairs(plain(ctx)) do if t:find("Window back in its usual place", 1, true) then said = true end end
 			if not said then ctx:na("the toast did not show") end
 			if pt() == before then
-				ctx:fail("You press Reset on Window position during a fight, Wuber says the window is back in its usual place, and it has not moved.", "window point still " .. before .. "; " .. onScreen(ctx))
+				ctx:fail("You press Reset on Window position during a fight, Wappi says the window is back in its usual place, and it has not moved.", "window point still " .. before .. "; " .. onScreen(ctx))
 			end
 		end,
 	}
@@ -301,7 +301,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c148_ride_here_after_ride",
 		area = "Window",
-		text = "The world map's Ride here opens Wuber on that place's drivers, even when your last ride's Done screen has not been dismissed.",
+		text = "The world map's Ride here opens Wappi on that place's drivers, even when your last ride's Done screen has not been dismissed.",
 		source = "Google lead C148: UI/Map/Map.lua:413 (Ride here tooltip) vs UI/Window.lua:304-317,642-652 (UI.Show(\"book\") sets no ui.peek, so the ride screen wins)",
 		kind = "scenario",
 		needs = { role = "rider", ride = "ended", combat = "no" },
@@ -318,7 +318,7 @@ return function(Hunt)
 			ctx:note("Ride here on the world map: UI.Show(book, Orgrimmar)")
 			local K = kitUi(ctx)
 			if K.screen ~= "home" then
-				ctx:fail("You press Ride here on the world map after a ride and Wuber opens on the old ride's screen (" .. tostring(K.screen) .. "), not on the drivers to that place.", onScreen(ctx))
+				ctx:fail("You press Ride here on the world map after a ride and Wappi opens on the old ride's screen (" .. tostring(K.screen) .. "), not on the drivers to that place.", onScreen(ctx))
 			end
 		end,
 	}

@@ -2,7 +2,7 @@
 -- it is (Mod.tourShow: no setting changed, nothing held, nothing saved) and alone (the window and cards put away), so the
 -- sweep and the languages pass judge its own words.
 -- Installed by tests/layout/extra_screens.lua so they work alone (--screen yd_) and in a sweep. The Lab's Auto check has the
--- same rows (lab/WuberLab/AutoLayout2.lua).
+-- same rows (lab/WappiLab/AutoLayout2.lua).
 --   yd_first    the page (Done)
 --   yd_open     the page while an Open waits for it (Start driving)
 --   yd_grip     the floating driver window with its grip and the first-time "Drag to move"
@@ -12,7 +12,7 @@
 -- Returns install(L, W): adds the screens, returns the ids it added.
 local X = {}
 
--- the setup alone (as the Wuber Eats scenes stage their card, tests/layout/eats_screens.lua): the coach, the Wuber window,
+-- the setup alone (as the Wappi Eats scenes stage their card, tests/layout/eats_screens.lua): the coach, the Wappi window,
 -- the mid-flight and weekly cards and the big button put away first; the button's saved "shown" choice is
 -- given back by restore
 local shownWas, stageGame

@@ -1,4 +1,4 @@
--- Wuber 2.4 fix round 3, group D (LRN-06): a public chat line carrying a game link is never a lead, never an invite and never gets a reply whisper. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4 fix round 3, group D (LRN-06): a public chat line carrying a game link is never a lead, never an invite and never gets a reply whisper. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

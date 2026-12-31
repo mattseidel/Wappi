@@ -170,7 +170,7 @@ end)
 
 for _, side in ipairs({ "m", "b" }) do
 	local other = side == "m" and "b" or "m"
-	test("v3 eats lost words: Wuber Eats stops after three errors of its own: the other side's order ends too: " .. (side == "m" and "the Mage's stops" or "the buyer's stops"), function()
+	test("v3 eats lost words: Wappi Eats stops after three errors of its own: the other side's order ends too: " .. (side == "m" and "the Mage's stops" or "the buyer's stops"), function()
 		local S = X.scene()
 		X.accepted(S)
 		for _ = 1, 3 do S[side].W.Eats.Safe("test", function() error("eats boom") end) end

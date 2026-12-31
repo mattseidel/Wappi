@@ -28,7 +28,7 @@ test("m270 eats.handover: ActiveOrder lookup, targetIsBuyer, inRange, put hide/s
 	ok(ho and H.visible(ho), "handover holder shown for accepted order")
 
 	-- L52 & L82: ActiveOrder drives handover by-hand text; empty text hides note
-	local h = ho.wuberHandover
+	local h = ho.wappiHandover
 	ok(h and h.byHand and H.visible(h.byHand), "by-hand line shown")
 	ok(E.text(h.byHand):find(T.BEA, 1, true) ~= nil, "by-hand line names buyer")
 	ok(h.noteLine and not H.visible(h.noteLine), "empty note line is hidden")

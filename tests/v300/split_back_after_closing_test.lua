@@ -7,7 +7,7 @@ local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local function crew()
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == ANA and "" or ANA, wizard = true } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == ANA and "" or ANA, wizard = true } } } }
 	end
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 20, saved = saved(ANA, BEA) })
 	local b = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", shards = 20, saved = saved(BEA, ANA) })

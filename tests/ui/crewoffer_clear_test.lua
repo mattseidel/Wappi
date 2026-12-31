@@ -50,12 +50,12 @@ for _, size in ipairs(SIZES) do
 		if W.UI.IsShown() then W.UI.Toggle(false) end
 		w:advance(1.5)
 		local env = d.env
-		ok(shown(env.WuberDriveButton) ~= nil, size[1] .. ": the big button shows")
+		ok(shown(env.WappiDriveButton) ~= nil, size[1] .. ": the big button shows")
 		W.UI.CrewOffer("Vexember-Realm", "Vex's portals")
 		w:advance(0.5)
-		local card = shown(env.WuberCrewOffer)
+		local card = shown(env.WappiCrewOffer)
 		ok(card ~= nil, size[1] .. ": the crew offer shows")
-		local btn, mini = shown(env.WuberDriveButton), shown(env.WuberDriveMini)
+		local btn, mini = shown(env.WappiDriveButton), shown(env.WappiDriveMini)
 		if card and btn then
 			ok(not hits(card, btn), ("%s: the card (%.0f,%.0f %.0fx%.0f) is over the big button (%.0f,%.0f %.0fx%.0f)")
 				:format(size[1], card.l, card.b, card.w, card.h, btn.l, btn.b, btn.w, btn.h))
@@ -78,7 +78,7 @@ for _, size in ipairs({ SIZES[4], SIZES[6] }) do
 		local env = d.env
 		if W.UI.IsShown() then W.UI.Toggle(false) end
 		w:advance(1.5)
-		local btn, mini = env.WuberDriveButton, env.WuberDriveMini
+		local btn, mini = env.WappiDriveButton, env.WappiDriveMini
 		ok(btn ~= nil and btn:IsVisible(), size[1] .. ": the big button shows")
 		btn:Hide()
 		if mini then mini:Hide() end
@@ -87,7 +87,7 @@ for _, size in ipairs({ SIZES[4], SIZES[6] }) do
 		btn:Show()
 		if mini then mini:Show() end
 		w:advance(1.5)
-		local card, b, m = shown(env.WuberCrewOffer), shown(btn), shown(mini)
+		local card, b, m = shown(env.WappiCrewOffer), shown(btn), shown(mini)
 		ok(card ~= nil, size[1] .. ": the crew offer shows")
 		if card and b then ok(not hits(card, b), size[1] .. ": the card is over the big button") end
 		if card and m then ok(not hits(card, m), size[1] .. ": the card is over the console") end
@@ -102,22 +102,22 @@ test("UI crew offer 102: the card does not move from under the mouse", function(
 	local env = d.env
 	if W.UI.IsShown() then W.UI.Toggle(false) end
 	w:advance(1.5)
-	local btn, mini = env.WuberDriveButton, env.WuberDriveMini
+	local btn, mini = env.WappiDriveButton, env.WappiDriveMini
 	btn:Hide()
 	if mini then mini:Hide() end
 	W.UI.CrewOffer("Vexember-Realm", "Vex's portals")
 	w:advance(0.5)
-	local before = shown(env.WuberCrewOffer)
+	local before = shown(env.WappiCrewOffer)
 	ok(before ~= nil, "the crew offer shows")
-	d.mouseOver = env.WuberCrewOffer.yes
+	d.mouseOver = env.WappiCrewOffer.yes
 	btn:Show()
 	if mini then mini:Show() end
 	w:advance(1.5)
-	local held = shown(env.WuberCrewOffer)
+	local held = shown(env.WappiCrewOffer)
 	ok(held and before and held.l == before.l and held.b == before.b, "the card stays where it is while the mouse is over it")
 	d.mouseOver = nil
 	w:advance(1)
-	local after, b = shown(env.WuberCrewOffer), shown(btn)
+	local after, b = shown(env.WappiCrewOffer), shown(btn)
 	ok(after and b and not hits(after, b), "the card moves clear of the big button once the mouse has left")
 	T.clean(w)
 end)

@@ -1,6 +1,6 @@
 local T = ...
--- Round 32 group O2 (HUNT-105, HUNT-106): /wuber drive status marks only real problems with the red
--- !!, and /wuber drive bell tells the refusal, not "Your alert character is ...", when it saves nothing.
+-- Round 32 group O2 (HUNT-105, HUNT-106): /wappi drive status marks only real problems with the red
+-- !!, and /wappi drive bell tells the refusal, not "Your alert character is ...", when it saves nothing.
 local test, eq, ok = T.test, T.eq, T.ok
 
 local function capture(W)
@@ -9,7 +9,7 @@ local function capture(W)
 	return lines
 end
 
-test("r32 o2: /wuber drive status: an information line (how whispers go out) is not marked !!", function()
+test("r32 o2: /wappi drive status: an information line (how whispers go out) is not marked !!", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -24,7 +24,7 @@ test("r32 o2: /wuber drive status: an information line (how whispers go out) is 
 	ok(not found:find("!!", 1, true), "plain information has no !! mark: " .. tostring(found))
 end)
 
-test("r32 o2: /wuber drive status: a real problem still gets the !! mark", function()
+test("r32 o2: /wappi drive status: a real problem still gets the !! mark", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -41,7 +41,7 @@ test("r32 o2: /wuber drive status: a real problem still gets the !! mark", funct
 	ok(good and not good:find("!!", 1, true), "ok line not marked")
 end)
 
-test("r32 o2: /wuber drive bell with a refused name prints the refusal, not the success line", function()
+test("r32 o2: /wappi drive bell with a refused name prints the refusal, not the success line", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -56,7 +56,7 @@ test("r32 o2: /wuber drive bell with a refused name prints the refusal, not the 
 	ok(not all:find("Your alert character is", 1, true), "no success line: " .. all)
 end)
 
-test("r32 o2: /wuber drive bell with an accepted name still says it is set", function()
+test("r32 o2: /wappi drive bell with an accepted name still says it is set", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)

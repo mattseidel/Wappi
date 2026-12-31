@@ -528,7 +528,7 @@ test("vig seen: who holds the row as it is gets the proof alone; the row goes ag
 	said.x, said.y = 0.51, 0.49
 	goes("a few steps on: the same row", text, "VG")
 	for _, c in ipairs({ { "price", (b.price or 0) + 5000 }, { "state", "busy" }, { "dest", "Kargath" }, { "team", 3 }, { "seats", 1 }, { "queue", 7 },
-		{ "onCall", true }, { "wuberHour", true }, { "guildHouse", true }, { "unlisted", true }, { "danger", 2 }, { "glow", "9" }, { "service", "Other Rides" } }) do
+		{ "onCall", true }, { "wappiHour", true }, { "guildHouse", true }, { "unlisted", true }, { "danger", 2 }, { "glow", "9" }, { "service", "Other Rides" } }) do
 		local was = said[c[1]]
 		said[c[1]] = c[2]
 		goes("another " .. c[1], text, "D VG")

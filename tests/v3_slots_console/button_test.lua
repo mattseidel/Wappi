@@ -30,7 +30,7 @@ local STATES = {
 	{ "the longest fare", { price = 125000, dest = "Light's Hope Chapel", today = { 16, 1234500 } } },
 	{ "Skip on the line", { next = RIDER(DAN, "joined"), plan = { title = "Summon %s", who = { "Dan" }, sub = "", color = "go" } } },
 	{ "last ride", { last = 3, price = 15000 } },
-	{ "WUBER HOUR", { hour = true, price = 6700, today = { 3, 15000 } } },
+	{ "WAPPI HOUR", { hour = true, price = 6700, today = { 3, 15000 } } },
 	{ "15 minutes after a raid", { left = 13 } },
 	{ "two places", { places = 2, price = 15000 } },
 	{ "a scroll warning", { warn = { X.scene.warning("casting", "Cora Frost") } } },
@@ -174,8 +174,8 @@ test("slots-console: two Warlocks at two places: each button names and summons a
 		c.W.UI.ShowDrive("console")
 		w:advance(1.5)
 		local short = rider:match("^%S+")
-		R.wait(w, 40, c.player.name .. ": a summon is due", function() return (P.plain(c.env.WuberDriveButton.title:GetText() or "")):find("^Summon ") end)
-		eq(P.plain(c.env.WuberDriveButton.title:GetText()), "Summon " .. short, c.player.name .. ": the words")
+		R.wait(w, 40, c.player.name .. ": a summon is due", function() return (P.plain(c.env.WappiDriveButton.title:GetText() or "")):find("^Summon ") end)
+		eq(P.plain(c.env.WappiDriveButton.title:GetText()), "Summon " .. short, c.player.name .. ": the words")
 		c:clickOn(c.W.UI.DriveSlot())
 		w:advance(0.3)
 		local r = w.rituals and w.rituals[c.player.name]

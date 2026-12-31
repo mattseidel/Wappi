@@ -77,7 +77,7 @@ test("d2 f: Summon me is the one main button, in the main button's place", funct
 	local UI = r.W.UI
 	UI.SelectTab("Ride") UI.Show("confirm", d.W.myKey) w:advance(2)
 	local scr = UI.state.screens.confirm
-	oneMain("confirm", r.env.WuberFrame, scr.frame, scr.request)
+	oneMain("confirm", r.env.WappiFrame, scr.frame, scr.request)
 end)
 
 test("d2 f: the ride screen's action is the one main button, in the same place", function()
@@ -86,12 +86,12 @@ test("d2 f: the ride screen's action is the one main button, in the same place",
 	withRide(r, w, "invited")
 	UI.Show("found") w:advance(2)
 	local scr = UI.state.screens.found
-	oneMain("ride (invite)", r.env.WuberFrame, scr.frame, scr.action)
+	oneMain("ride (invite)", r.env.WappiFrame, scr.frame, scr.action)
 	withRide(r, w, "arrived", { arrived = true })
 	UI.Show("found") w:advance(2)
 	-- (3.0.0) the pay look's sentence stands where the main button was: the page's foot
 	ok(scr.action:IsVisible(), "ride (pay): the sentence is there")
-	oneMain("ride (pay)", r.env.WuberFrame, scr.frame, scr.action, r.W.Theme)
+	oneMain("ride (pay)", r.env.WappiFrame, scr.frame, scr.action, r.W.Theme)
 end)
 
 test("d2 f: Done and Try another driver are the one main button, in the same place", function()
@@ -100,10 +100,10 @@ test("d2 f: Done and Try another driver are the one main button, in the same pla
 	withRide(r, w, "done", { paid = 5000, saved = 840, savedHow = "own" })
 	UI.Show("done") w:advance(3)
 	local scr = UI.state.screens.done
-	oneMain("done (paid)", r.env.WuberFrame, scr.frame, scr.done)
+	oneMain("done (paid)", r.env.WappiFrame, scr.frame, scr.done)
 	withRide(r, w, "done", { paid = 0, unpaid = true })
 	UI.Show("done") w:advance(3)
-	oneMain("done (unpaid)", r.env.WuberFrame, scr.frame)
+	oneMain("done (unpaid)", r.env.WappiFrame, scr.frame)
 end)
 
 -- (3.0.0) a click there never paid and only seemed to: under the trade window stands a sentence that says what to type
@@ -207,7 +207,7 @@ end)
 -- the main button's words are the bold weight, whatever the screen, and stay so through SetLabel and SetStyle
 local function isBold(b, what)
 	local path = b.label:GetFont()
-	ok(b.label.wuberWeight == "bold" and tostring(path):find("Bold", 1, true), what .. ": bold words (" .. tostring(b.label.wuberWeight) .. ", " .. tostring(path) .. ")")
+	ok(b.label.wappiWeight == "bold" and tostring(path):find("Bold", 1, true), what .. ": bold words (" .. tostring(b.label.wappiWeight) .. ", " .. tostring(path) .. ")")
 end
 
 test("d2 f: the main button's words are bold on Confirm, the ride screen and the Messages editor", function()

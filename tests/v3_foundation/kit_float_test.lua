@@ -31,11 +31,11 @@ local function needColumn(c)
 	end
 end
 
--- a rider with Wuber's window open; covers: what UI.Cover was told last about each card
+-- a rider with Wappi's window open; covers: what UI.Cover was told last about each card
 local function rider(opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = true, sizeAsked = true, tipsOn = false } }
+	opts.saved = { Wappi = { coach = true, sizeAsked = true, tipsOn = false } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	w:advance(15)
 	needColumn(c)
@@ -71,8 +71,8 @@ end
 test("v3 kit float: it asks before it opens, is as tall as its content and says once how it went", function()
 	local w, c, UI, covers = rider()
 	local closed = {}
-	local f, part = card(c, "WuberTestCard", { what = "bird", near = "top", title = "A title", onClose = function(by) closed[#closed + 1] = by end })
-	eq(c.env.WuberTestCard, f, "the name others look for") eq(UI.Float("WuberTestCard"), f, "asked again: the same card")
+	local f, part = card(c, "WappiTestCard", { what = "bird", near = "top", title = "A title", onClose = function(by) closed[#closed + 1] = by end })
+	eq(c.env.WappiTestCard, f, "the name others look for") eq(UI.Float("WappiTestCard"), f, "asked again: the same card")
 	ok(not H.visible(f), "made, not opened")
 	c.W.db.onlyWhenOpened = true
 	local fine, why = f:Open()
@@ -105,7 +105,7 @@ test("v3 kit float: beside the window, and it moves with it", function()
 	UI.Show("home")
 	w:advance(1)
 	local win = UI.state.win
-	local f = card(c, "WuberTestCard", { near = "window", title = "Beside" })
+	local f = card(c, "WappiTestCard", { near = "window", title = "Beside" })
 	win:ClearAllPoints()
 	win:SetPoint("CENTER", c.env.UIParent, "CENTER", 0, 0)
 	ok(f:Open()) w:advance(1)
@@ -127,11 +127,11 @@ end)
 test("v3 kit float: it stands clear of a slot's drawn button and of the big button, and moves off one that comes under it", function()
 	local w, c, UI, covers = rider({ screenW = 1600, screenH = 900 })
 	UI.Toggle(false)
-	local f = card(c, "WuberTestCard", { near = "top", title = "Top" })
+	local f = card(c, "WappiTestCard", { near = "top", title = "Top" })
 	ok(f:Open()) w:advance(1)
 	local r = H.rect(f)
 	ok(math.abs(r.l + r.w / 2 - 800) < 1, "the top middle when nothing is there: " .. r.l)
-	local slot = c.env.WuberShareButton
+	local slot = c.env.WappiShareButton
 	ok(slot, "the slot's invisible button is there")
 	local was = slot.pill
 	slot.pill = plain(c, 200, 40, 700, 200)
@@ -151,17 +151,17 @@ end)
 
 test("v3 kit float: a driver's big button and small console stay clear", function()
 	local w = T.newWorld()
-	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1024, screenH = 768, saved = { Wuber = { tipsOn = false } } })
+	local d = w:addClient("D1", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1024, screenH = 768, saved = { Wappi = { tipsOn = false } } })
 	d.W.Char().frontDoor = true
 	w:advance(15)
 	d.W.Driver.SetOnline(true)
 	w:advance(20)
 	needColumn(d)
-	local big, mini = d.env.WuberDriveButton, d.env.WuberDriveMini
+	local big, mini = d.env.WappiDriveButton, d.env.WappiDriveMini
 	ok(H.visible(big), "the big button floats")
 	big:ClearAllPoints()
 	big:SetPoint("TOP", d.env.UIParent, "TOP", 0, -170 / (big:GetScale() or 1))
-	local f = card(d, "WuberTestCard", { near = "top", title = "Top" })
+	local f = card(d, "WappiTestCard", { near = "top", title = "Top" })
 	ok(f:Open(true))
 	ok(not over(f, big), "clear of the big button") ok(whole(d, f), "on the screen")
 	if mini and H.visible(mini) then ok(not over(f, mini), "and of the console") end
@@ -172,7 +172,7 @@ test("v3 kit float: beside a given frame, or not at all", function()
 	local w, c, UI = rider({ screenW = 1200, screenH = 768 })
 	UI.Toggle(false)
 	local map = plain(c, 500, 500, 100, 100)
-	local f = card(c, "WuberTestCard", { near = function() return map end, title = "Map" })
+	local f = card(c, "WappiTestCard", { near = function() return map end, title = "Map" })
 	ok(f:Open()) w:advance(1)
 	ok(not over(f, map), "beside it") ok(whole(c, f))
 	f:Close() w:advance(1)
@@ -185,7 +185,7 @@ end)
 test("v3 kit float: no room anywhere: drawn above what it lies over, and the slots are told", function()
 	local w, c, UI, covers = rider({ screenW = 1024, screenH = 768 })
 	UI.Show("home") w:advance(1)
-	local f = card(c, "WuberTestCard", { near = "window", title = "Big", width = 700 }, 400)
+	local f = card(c, "WappiTestCard", { near = "window", title = "Big", width = 700 }, 400)
 	ok(f:Open()) w:advance(1)
 	ok(over(f, UI.state.win), "it can't stand clear of the window here") ok(whole(c, f), "but on the screen")
 	local rank = c.W.Mod("UI.Kit").strataRank
@@ -198,7 +198,7 @@ test("v3 kit float: the place the player dragged it to is kept while it is on th
 	local w, c, UI = rider({ screenW = 1600, screenH = 900 })
 	UI.Toggle(false)
 	local x, y = 200, 300
-	local f = card(c, "WuberTestCard", { near = "top", title = "Mine", at = function() return x, y end })
+	local f = card(c, "WappiTestCard", { near = "top", title = "Mine", at = function() return x, y end })
 	ok(f:Open())
 	local r = H.rect(f)
 	ok(math.abs(r.l - 200) < 1 and math.abs(r.b - 300) < 1, "there: " .. r.l .. ", " .. r.b)
@@ -214,7 +214,7 @@ test("v3 kit float: the Don't show again link acts and then the card goes; an ac
 	local got, answer = {}, false
 	local mod = { Acts = { hush = function(arg) got[#got + 1] = arg return answer, "locked" end } }
 	local by
-	local f = card(c, "WuberTestCard", { near = "top", title = "Tip", never = { label = L["Don't show again"], act = "hush", arg = "tip7" }, mod = mod,
+	local f = card(c, "WappiTestCard", { near = "top", title = "Tip", never = { label = L["Don't show again"], act = "hush", arg = "tip7" }, mod = mod,
 		onClose = function(p) by = p end })
 	ok(f:Open()) w:advance(1)
 	ok(H.rect(f.link).b >= H.rect(f).b, "the link is inside the card")
@@ -233,7 +233,7 @@ local function asking(opts)
 	local d = T.driver(w, "Mia Runner", { spot = "Ratchet", netOnly = true })
 	T.goOnline(d, { price = 5000 })
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = true, scale = 1, sizeAsked = true } }
+	opts.saved = { Wappi = { coach = true, scale = 1, sizeAsked = true } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	T.settle(w)
 	w:advance(15)
@@ -252,16 +252,16 @@ test("v3 kit float: the second click of a double click on its x never reaches th
 	local on, sync = {}, UI.SyncSecure
 	function UI.SyncSecure()
 		for f in pairs(on) do
-			if H.visible(f) then return c.env.WuberRequestButton:Hide() end
+			if H.visible(f) then return c.env.WappiRequestButton:Hide() end
 		end
 		sync()
 	end
 	function UI.Cover(f, yes) on[f] = yes or nil UI.SyncSecure() end
 	T.openConfirm(c, MIA)
-	local over, request = c.env.WuberRequestButton, UI.state.screens.confirm.request
+	local over, request = c.env.WappiRequestButton, UI.state.screens.confirm.request
 	eq(c:topAt(request), over, "control: a click on Request asks")
 	local r = H.rect(request)
-	local f = card(c, "WuberTestCard", { near = "top", title = "Tip", at = function(self) -- its x in the middle of Request
+	local f = card(c, "WappiTestCard", { near = "top", title = "Tip", at = function(self) -- its x in the middle of Request
 		return r.l + r.w / 2 + 20 - self.wide, r.b + r.h / 2 + 20 - self.tall
 	end })
 	ok(f:Open(true)) w:advance(1)
@@ -280,7 +280,7 @@ test("v3 kit float: opened again while it fades, it never stops covering", funct
 	local w, c, UI, covers = rider()
 	local said = {}
 	UI.Cover = function(f, on) covers[f] = on said[#said + 1] = tostring(on) end
-	local f = card(c, "WuberTestCard", { near = "top", title = "Tip" })
+	local f = card(c, "WappiTestCard", { near = "top", title = "Tip" })
 	ok(f:Open()) w:advance(1)
 	f:Close() w:advance(0.1)
 	eq(covers[f], true, "still there: still covering")
@@ -294,9 +294,9 @@ end)
 test("v3 kit float: with the mouse on it, new words, more content and a second Open change its size, not its place", function()
 	local w, c, UI, covers = rider({ screenW = 1600, screenH = 900 })
 	UI.Toggle(false)
-	local f, part = card(c, "WuberTestCard", { near = "top", title = "Top" })
+	local f, part = card(c, "WappiTestCard", { near = "top", title = "Top" })
 	ok(f:Open()) w:advance(1)
-	local slot = c.env.WuberShareButton
+	local slot = c.env.WappiShareButton
 	local was = slot.pill
 	slot.pill = plain(c, 200, 40, 700, 200)
 	ok(over(f, slot.pill), "control: a slot's drawn button came under the card")
@@ -339,8 +339,8 @@ test("v3 kit float: a Don't show again without its act is seen when the card is 
 		W.lastError = nil
 		ok(e:find(name, 1, true) and e:find("hush", 1, true), "said at once: " .. e)
 	end
-	seen("WuberTestCardA", { near = "top", never = { label = label, act = "hush" } })
-	seen("WuberTestCardB", { near = "top", never = { label = label, act = "hush" }, mod = { Acts = {} } })
+	seen("WappiTestCardA", { near = "top", never = { label = label, act = "hush" } })
+	seen("WappiTestCardB", { near = "top", never = { label = label, act = "hush" }, mod = { Acts = {} } })
 	-- a button that takes offers gets all of it; only the act is the card's own (it closes after it)
 	local real, got, gotMod = Th.Pill, nil, nil
 	Th.Pill = function(...)
@@ -351,7 +351,7 @@ test("v3 kit float: a Don't show again without its act is seen when the card is 
 	local ran = 0
 	local mod = { Acts = { hush = function(arg) ran = ran + arg end } }
 	local offer = { label = label, act = "hush", arg = 7, tip = "Why", foot = "Small", sure = "Sure?" }
-	local f = card(c, "WuberTestCardC", { near = "top", never = offer, mod = mod })
+	local f = card(c, "WappiTestCardC", { near = "top", never = offer, mod = mod })
 	Th.Pill = real
 	for _, k in ipairs({ "label", "arg", "tip", "foot", "sure" }) do eq(got[k], offer[k], k .. " is handed on") end
 	eq(offer.act, "hush", "the offer it was given is not changed")
@@ -365,7 +365,7 @@ test("v3 kit float: a Don't show again that is off says why and does nothing", f
 	local w, c, UI = rider()
 	local said, ran = {}, 0
 	UI.Toast = function(text) said[#said + 1] = text end
-	local f = card(c, "WuberTestCard", { near = "top", title = "Tip", mod = { Acts = { hush = function() ran = ran + 1 end } },
+	local f = card(c, "WappiTestCard", { near = "top", title = "Tip", mod = { Acts = { hush = function() ran = ran + 1 end } },
 		never = { label = c.W.L["Don't show again"], act = "hush", off = "After combat" } })
 	ok(f:Open()) w:advance(1)
 	c:clickOn(f.link) w:advance(1)
@@ -376,10 +376,10 @@ end)
 test("v3 kit float: shown by its name it is a whole card all the same, and that mistake is seen", function()
 	local w, c, UI, covers = rider()
 	local by = {}
-	local f = card(c, "WuberTestCard", { near = "top", title = "Tip", onClose = function(p) by[#by + 1] = p end })
+	local f = card(c, "WappiTestCard", { near = "top", title = "Tip", onClose = function(p) by[#by + 1] = p end })
 	ok(f:Open()) w:advance(1) f:Hide()
-	c.env.WuberTestCard:Show()
-	ok(tostring(c.W.lastError):find("WuberTestCard", 1, true), "said: " .. tostring(c.W.lastError))
+	c.env.WappiTestCard:Show()
+	ok(tostring(c.W.lastError):find("WappiTestCard", 1, true), "said: " .. tostring(c.W.lastError))
 	c.W.lastError = nil
 	ok(H.visible(f)) eq(covers[f], true, "the slots know") eq(f:Why(), nil, "it is open")
 	w:advance(1)
@@ -391,7 +391,7 @@ end)
 test("v3 kit float: the whole interface hidden and back: an open card stays open, one that was leaving stays gone", function()
 	local w, c, UI, covers = rider()
 	local closed = 0
-	local f = card(c, "WuberTestCard", { near = "top", title = "Tip", onClose = function() closed = closed + 1 end })
+	local f = card(c, "WappiTestCard", { near = "top", title = "Tip", onClose = function() closed = closed + 1 end })
 	ok(f:Open()) w:advance(1)
 	c.env.UIParent:Hide() w:advance(3) c.env.UIParent:Show() w:advance(1)
 	ok(H.visible(f), "still open") eq(closed, 0) eq(covers[f], true)
@@ -407,7 +407,7 @@ test("v3 kit float: put away while the whole interface is hidden it is closed li
 	for _, how in ipairs({ "Hide", "Close" }) do
 		local w, c, UI, covers = rider()
 		local by = {}
-		local f = card(c, "WuberTestCard", { what = "bird", near = "top", title = "Tip", onClose = function(p) by[#by + 1] = p end })
+		local f = card(c, "WappiTestCard", { what = "bird", near = "top", title = "Tip", onClose = function(p) by[#by + 1] = p end })
 		ok(f:Open()) w:advance(1)
 		c.env.UIParent:Hide()
 		w:advance(1)
@@ -432,7 +432,7 @@ test("v3 kit float: opened again by its owner the moment it is put away, it stay
 	for _, hidden in ipairs({ false, true }) do
 		local w, c, UI, covers = rider()
 		local f, again
-		f = card(c, "WuberTestCard", { near = "top", title = "Tip", onClose = function() if again then again = nil f:Open(true) end end })
+		f = card(c, "WappiTestCard", { near = "top", title = "Tip", onClose = function() if again then again = nil f:Open(true) end end })
 		ok(f:Open()) w:advance(1)
 		if hidden then c.env.UIParent:Hide() end
 		again = true
@@ -448,7 +448,7 @@ test("v3 kit float: a frame whose scale reads 0 is where UIParent's scale puts i
 	local w, c, UI = rider({ screenW = 1600, screenH = 900 })
 	UI.Toggle(false)
 	local told
-	local f = card(c, "WuberTestCard", { near = "top", title = "Mine", drag = function(l, t) told = { l, t } end })
+	local f = card(c, "WappiTestCard", { near = "top", title = "Mine", drag = function(l, t) told = { l, t } end })
 	ok(f:Open()) w:advance(0.5)
 	local was = H.rect(f)
 	local scale = f.GetEffectiveScale
@@ -463,7 +463,7 @@ end)
 
 test("v3 kit float: the Don't show again words have the same room above and below, and touch nothing", function()
 	local w, c, UI = rider()
-	local f = card(c, "WuberTestCard", { near = "top", title = "Tip", mod = { Acts = { hush = function() end } },
+	local f = card(c, "WappiTestCard", { near = "top", title = "Tip", mod = { Acts = { hush = function() end } },
 		never = { label = c.W.L["Don't show again"], act = "hush" } })
 	local b = c.W.Theme.Pill(f.column.foot, "Go", "primary", 100)
 	f.column:Foot(b)
@@ -484,7 +484,7 @@ local function sameInFight(open, button, before)
 		if before then before(w, c, UI) end
 		if fight then w:enterCombat(c) end
 		local out, cards = {}, {}
-		for i, h in ipairs({ 120, 220, 320, 420 }) do cards[i] = card(c, "WuberTestCard" .. i, { near = "window", title = "Card", width = 320 }, h) end
+		for i, h in ipairs({ 120, 220, 320, 420 }) do cards[i] = card(c, "WappiTestCard" .. i, { near = "window", title = "Card", width = 320 }, h) end
 		open(w, c, UI)
 		local b = button(UI)
 		ok(H.visible(b), "control: the button is drawn")
@@ -521,7 +521,7 @@ test("v3 kit float: Where to? opened in a fight under an open card: the card ste
 	local w, c, UI = asking({ screenW = 1024, screenH = 768 })
 	c.W.SetAdvanced(false)
 	w:enterCombat(c)
-	local f = card(c, "WuberTestCard", { near = "window", title = "Card", width = 320 }, 196)
+	local f = card(c, "WappiTestCard", { near = "window", title = "Card", width = 320 }, 196)
 	ok(f:Open(true)) w:advance(1)
 	UI.state.wherePlace = "Ratchet"
 	UI.Show("home") noSplash(w, UI)
@@ -538,11 +538,11 @@ test("v3 kit float: never lower than the layer it asks for, and over the open wo
 	local w, c, UI = rider({ screenW = 1600, screenH = 900 })
 	UI.Toggle(false)
 	local rank = c.W.Mod("UI.Kit").StrataRank
-	local low = card(c, "WuberTestLow", { near = "top", title = "Low" })
+	local low = card(c, "WappiTestLow", { near = "top", title = "Low" })
 	ok(low:Open())
 	ok(rank(low:GetFrameStrata()) < rank("FULLSCREEN_DIALOG"), "control: by itself it stands low: " .. low:GetFrameStrata())
 	low:Close() w:advance(1)
-	local high = card(c, "WuberTestHigh", { near = "top", title = "High", layer = "FULLSCREEN_DIALOG" })
+	local high = card(c, "WappiTestHigh", { near = "top", title = "High", layer = "FULLSCREEN_DIALOG" })
 	ok(high:Open())
 	eq(high:GetFrameStrata(), "FULLSCREEN_DIALOG", "as asked")
 	high:Close() w:advance(1)
@@ -564,7 +564,7 @@ end)
 test("v3 kit float: with room for its tallest page its upper left corner stays while the pages change", function()
 	local w, c, UI = rider({ screenW = 1600, screenH = 900 })
 	UI.Toggle(true) w:advance(1)
-	local f, part = card(c, "WuberTestCard", { near = "window", title = "Pages", room = 500 }, 300)
+	local f, part = card(c, "WappiTestCard", { near = "window", title = "Pages", room = 500 }, 300)
 	ok(f:Open()) w:advance(0.5)
 	local r = H.rect(f)
 	local top, left = r.b + r.h, r.l
@@ -584,7 +584,7 @@ test("v3 kit float: dragged it stays where the player left it, with its top kept
 	local w, c, UI, covers = rider({ screenW = 1600, screenH = 900 })
 	UI.Toggle(true) w:advance(1)
 	local told
-	local f, part = card(c, "WuberTestCard", { near = "window", title = "Mine", drag = function(l, t) told = { l, t } end }, 100)
+	local f, part = card(c, "WappiTestCard", { near = "window", title = "Mine", drag = function(l, t) told = { l, t } end }, 100)
 	ok(f:Open()) w:advance(0.5)
 	local function drop(l, t)
 		f:GetScript("OnDragStart")(f, "LeftButton")
@@ -621,9 +621,9 @@ end)
 test("v3 kit float: a place that belongs to the window goes along while the window is dragged; any other stays", function()
 	local w, c, UI = rider({ screenW = 1600, screenH = 900 })
 	UI.Toggle(true) w:advance(1)
-	local win = c.env.WuberFrame
+	local win = c.env.WappiFrame
 	local function at() return 900, 200 end
-	local along, stays = card(c, "WuberTestAlong", { near = "window", at = at, follow = true }), card(c, "WuberTestStays", { near = "window", at = function() return 1250, 200 end })
+	local along, stays = card(c, "WappiTestAlong", { near = "window", at = at, follow = true }), card(c, "WappiTestStays", { near = "window", at = function() return 1250, 200 end })
 	ok(along:Open()) ok(stays:Open()) w:advance(0.5)
 	local a, b, p = H.rect(along), H.rect(stays), H.rect(win)
 	ok(math.abs(a.l - 900) < 1 and math.abs(a.b - 200) < 1, "control: its place")
@@ -638,7 +638,7 @@ end)
 test("v3 kit float: a solid one lets nothing through, and an edge it asks for is one colour all round, in every theme", function()
 	local w, c, UI = rider()
 	local Th = c.W.Theme
-	local f = card(c, "WuberTestCard", { near = "top", title = "Whole", solid = true, edge = "gold" })
+	local f = card(c, "WappiTestCard", { near = "top", title = "Whole", solid = true, edge = "gold" })
 	ok(f:Open()) w:advance(0.5)
 	for _, theme in ipairs({ "daylight", "molten", "classic" }) do
 		Th.SetTheme(theme)

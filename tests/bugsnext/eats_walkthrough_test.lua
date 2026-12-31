@@ -1,4 +1,4 @@
--- Wuber Eats walkthrough proof tests (#1039-#1043).
+-- Wappi Eats walkthrough proof tests (#1039-#1043).
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "eats walkthrough"
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -40,7 +40,7 @@ test("eats walkthrough: #1039b Order again shows a note when sending fails", fun
 	local card = E.card(b, 320)
 	card.open(true)
 	w:advance(0.1)
-	local strip = card.shop.holder.wuberStrip
+	local strip = card.shop.holder.wappiStrip
 	ok(strip and strip.again:IsShown(), "Order again is shown after delivery")
 	w:advance(0.6) -- (it came by itself: no click counts before it can be read)
 	-- stub: W.SendTo returns false when the outbox refuses or SendAddonMessage fails (fake game always succeeds otherwise)
@@ -76,8 +76,8 @@ test("eats walkthrough: #1040 After combat note clears when combat ends on Shop 
 	w:advance(0.1)
 	local id = b.W.Eats.PlaceOrder(b.W.Key(MAGE), { { item = "w", stacks = 1 } })
 	w:advance(1)
-	local con = cardM.conHolder.wuberEatsConsole
-	local slot = con.offer and con.offer.wuberOffers and con.offer.wuberOffers[1]
+	local con = cardM.conHolder.wappiEatsConsole
+	local slot = con.offer and con.offer.wappiOffers and con.offer.wappiOffers[1]
 	ok(slot and slot.accept:IsShown(), "Mage sees Accept button")
 	m:clickOn(slot.accept)
 	eq(E.text(con.note), m.W.L["After combat"], "Mage offer shows After combat during combat")
@@ -93,7 +93,7 @@ test("eats walkthrough: #1041 Mage console shows The buyer cancelled the order a
 	cardM.mageOpen = true
 	m.W.Eats.RefreshCard()
 	w:advance(0.1)
-	local con = cardM.conHolder.wuberEatsConsole
+	local con = cardM.conHolder.wappiEatsConsole
 	ok(con and con.offer:IsShown(), "Mage console shows the accepted offer")
 	b.W.Eats.CancelOrder(id)
 	w:advance(1)
@@ -115,8 +115,8 @@ test("eats walkthrough: #1042 Mage tracker explains when buyer is in an instance
 	local cardM0 = E.card(m, 340)
 	cardM0.mageOpen = true
 	m.W.Eats.RefreshCard()
-	local con0 = cardM0.conHolder.wuberEatsConsole
-	local tr0 = con0.track and con0.track.wuberEatsTrack
+	local con0 = cardM0.conHolder.wappiEatsConsole
+	local tr0 = con0.track and con0.track.wappiEatsTrack
 	ok(not (tr0 and tr0.status:IsShown() and E.text(tr0.status) == m.W.L["Position not shared by the game here"]),
 		"Mage tracker does not falsely warn at t=0 before buyer position arrives")
 	b.W.Eats.CancelOrder(idNormal)
@@ -132,8 +132,8 @@ test("eats walkthrough: #1042 Mage tracker explains when buyer is in an instance
 	cardM.mageOpen = true
 	m.W.Eats.RefreshCard()
 	w:advance(0.1)
-	local con = cardM.conHolder.wuberEatsConsole
-	local tr = con.track and con.track.wuberEatsTrack
+	local con = cardM.conHolder.wappiEatsConsole
+	local tr = con.track and con.track.wappiEatsTrack
 	ok(tr and tr.status:IsShown() and E.text(tr.status) ~= "", "Mage tracker shows a status note when buyer has no coordinates")
 	T.clean(w)
 end)
@@ -166,8 +166,8 @@ test("eats walkthrough: #1043 Mage console shows all accepted orders even with 3
 	cardM.mageOpen = true
 	m.W.Eats.RefreshCard()
 	w:advance(0.1)
-	local con = cardM.conHolder.wuberEatsConsole
-	local slots = con.offer and con.offer.wuberOffers or {}
+	local con = cardM.conHolder.wappiEatsConsole
+	local slots = con.offer and con.offer.wappiOffers or {}
 	local shownAccepted = 0
 	for _, slot in ipairs(slots) do
 		if slot.order and not slot.order.waiting and slot.reach and slot.reach:IsShown() then
@@ -192,7 +192,7 @@ test("eats walkthrough: #1041 two buyers: A cancels, B stays live without unname
 	cardM.mageOpen = true
 	m.W.Eats.RefreshCard()
 	w:advance(0.1)
-	local con = cardM.conHolder.wuberEatsConsole
+	local con = cardM.conHolder.wappiEatsConsole
 
 	local ida = a.W.Eats.PlaceOrder(a.W.Key(MAGE), { { item = "w", stacks = 1 } })
 	local idb = b.W.Eats.PlaceOrder(b.W.Key(MAGE), { { item = "w", stacks = 1 } })
@@ -209,7 +209,7 @@ test("eats walkthrough: #1041 two buyers: A cancels, B stays live without unname
 	-- Delivering B's order clears any cancel notice
 	local cardB = E.card(b, 340)
 	w:advance(0.6) -- (I got it has just come: no click counts before it can be read)
-	b:clickOn(cardB.shop.holder.wuberStrip.got)
+	b:clickOn(cardB.shop.holder.wappiStrip.got)
 	w:advance(1)
 	ok(not E.says(con, m.W.L["The buyer cancelled the order"]), "no cancel line after B's order is delivered")
 
@@ -240,7 +240,7 @@ test("eats walkthrough: #1042 open console auto-shows Position not shared within
 	cardM.mageOpen = true
 	m.W.Eats.RefreshCard()
 	w:advance(0.1)
-	local con = cardM.conHolder.wuberEatsConsole
+	local con = cardM.conHolder.wappiEatsConsole
 
 	-- 1.5s lag normal buyer: never falsely shows Position not shared
 	w.latency = 1.5
@@ -249,7 +249,7 @@ test("eats walkthrough: #1042 open console auto-shows Position not shared within
 	m.W.Eats.AcceptOrder(id1)
 	for i = 1, 80 do
 		w:advance(0.1)
-		local tr = con.track and con.track.wuberEatsTrack
+		local tr = con.track and con.track.wappiEatsTrack
 		ok(not (tr and tr.status:IsShown() and E.text(tr.status) == m.W.L["Position not shared by the game here"]),
 			"no false Position not shared at lag 1.5s (t=" .. (i / 10) .. ")")
 	end
@@ -263,7 +263,7 @@ test("eats walkthrough: #1042 open console auto-shows Position not shared within
 	w:advance(1)
 	m.W.Eats.AcceptOrder(id2)
 	w:advance(5)
-	local tr2 = con.track and con.track.wuberEatsTrack
+	local tr2 = con.track and con.track.wappiEatsTrack
 	ok(tr2 and tr2.status:IsShown() and E.text(tr2.status) == m.W.L["Position not shared by the game here"],
 		"open console auto-shows Position not shared within 5s")
 	T.clean(w)

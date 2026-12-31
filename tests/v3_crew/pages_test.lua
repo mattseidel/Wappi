@@ -118,7 +118,7 @@ end)
 test("v3 crew pages: the setup is what the Drive tab shows first: the cog stands in the header and opens Settings; with a way back it steps aside", function()
 	for _, class in ipairs({ "WARLOCK", "MAGE" }) do
 		local w = T.newWorld()
-		local a = w:addClient(T.ANITA, { spot = "Orgrimmar", class = class, saved = { Wuber = { coach = true, sizeAsked = true } } })
+		local a = w:addClient(T.ANITA, { spot = "Orgrimmar", class = class, saved = { Wappi = { coach = true, sizeAsked = true } } })
 		w:advance(8)
 		local W, UI = a.W, a.W.UI
 		W.SetAdvanced(false)

@@ -1,4 +1,4 @@
--- Wuber Lab tests: passive play (WuberLab/Passive.lua, developer only, never shipped). The lab
+-- Wappi Lab tests: passive play (WappiLab/Passive.lua, developer only, never shipped). The lab
 -- watches normal play: rides, trades, summon and portal clicks, crew syncs, logins and blocked
 -- actions mark themselves; the photo tour starts by itself when idle in a city and stops on any
 -- input or combat; and passive play never sends anything or acts for the player.
@@ -9,16 +9,16 @@ local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 local HAVE_UI = T.HAVE_UI
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/Passive.lua") then
-	test("lab passive: Wuber Lab's Passive.lua not found (skipped)", function() end)
+	test("lab passive: Wappi Lab's Passive.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
-local function labOf(c) return c.ns.WuberLab end
+local function labOf(c) return c.ns.WappiLab end
 
--- WuberDB as text, keys sorted: the same text means the same saved file
+-- WappiDB as text, keys sorted: the same text means the same saved file
 local function serialize(v, out)
 	local t = type(v)
 	if t == "string" then
@@ -47,7 +47,7 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.WappiDB, out)
 	return table.concat(out)
 end
 
@@ -72,7 +72,7 @@ local function cameraOn(c)
 end
 
 -- Every API that sends something or acts for the player, wrapped: calls[name] = { n, fromPassive }
--- (fromPassive: calls with WuberLab/Passive.lua anywhere on the stack)
+-- (fromPassive: calls with WappiLab/Passive.lua anywhere on the stack)
 local ACTIONS = { "SendChatMessage", "SendAddonMessage", "CastSpellByName", "CastSpellByID", "TargetUnit", "AssistUnit",
 	"InviteUnit", "AcceptTrade", "InitiateTrade", "AcceptGroup", "DeclineGroup", "ConfirmSummon", "CancelSummon", "LeaveParty",
 	"RunMacroText", "SetTradeMoney", "PickupPlayerMoney", "DoEmote", "JumpOrAscendStart", "MoveForwardStart", "ToggleAutoRun",
@@ -110,7 +110,7 @@ end
 
 -- this session's lines, as { kind, subject, r, why }
 local function lines(c)
-	local p = c.env.WuberLabDB.passive
+	local p = c.env.WappiLabDB.passive
 	local s = p and p.sessions and p.sessions[#p.sessions]
 	local out = {}
 	for _, l in ipairs(s and s.lines or {}) do
@@ -134,7 +134,7 @@ end
 
 local function client(w, name, class, opts)
 	opts = opts or {}
-	local c = w:addClient(name, { spot = opts.spot or "Undercity", class = class or "MAGE", money = 100000, addons = opts.addons or { "Wuber", "WuberLab" },
+	local c = w:addClient(name, { spot = opts.spot or "Undercity", class = class or "MAGE", money = 100000, addons = opts.addons or { "Wappi", "WappiLab" },
 		allowMissing = not HAVE_UI, screenW = 1920, screenH = 1080, saved = opts.saved })
 	return c
 end
@@ -153,21 +153,21 @@ local function city(c, yes) c.env.IsResting = function() return yes ~= false end
 
 test("lab passive: off by default - nothing saved, no keyboard watcher; /lab passive on|off|status and the Tools button", function()
 	local w = newWorld()
-	local c = client(w, "Wuber Rocks")
+	local c = client(w, "Wappi Rocks")
 	settle(w)
 	local L = labOf(c)
 	fresh(L)
 	eq(L.PassiveOn(), false, "off by default")
-	eq(c.env.WuberLabDB.passive, nil, "nothing saved while off")
-	eq(rawget(c.env, "WuberLabPassiveKeys"), nil, "no keyboard watcher while off")
+	eq(c.env.WappiLabDB.passive, nil, "nothing saved while off")
+	eq(rawget(c.env, "WappiLabPassiveKeys"), nil, "no keyboard watcher while off")
 	c:slash("/lab passive status")
 	ok(list(c.chatLines, " / "):find("passive play is off", 1, true), "status while off: " .. list(c.chatLines, " / "))
 	c:slash("/lab passive on")
 	eq(L.PassiveOn(), true, "on")
-	eq(c.env.WuberLabDB.passive.on, true, "saved on")
-	local keys = rawget(c.env, "WuberLabPassiveKeys")
+	eq(c.env.WappiLabDB.passive.on, true, "saved on")
+	local keys = rawget(c.env, "WappiLabPassiveKeys")
 	ok(keys and keys:IsShown(), "the keyboard watcher is shown")
-	ok(type(c.env.WuberLabDB.passive.sessions[1]) == "table", "a session started")
+	ok(type(c.env.WappiLabDB.passive.sessions[1]) == "table", "a session started")
 	c:slash("/lab passive status")
 	ok(list(c.chatLines, " / "):find("passive play is on", 1, true), "status while on: " .. list(c.chatLines, " / "))
 	-- the Tools tab's button says so and turns it off
@@ -192,7 +192,7 @@ end)
 
 test("lab passive: rides mark themselves - done passes, failed fails, cancelled is skipped, a stuck stage fails", function()
 	local w = newWorld()
-	local c = client(w, "Wuber Rocks")
+	local c = client(w, "Wappi Rocks")
 	settle(w)
 	local L = labOf(c)
 	fresh(L)
@@ -223,10 +223,10 @@ test("lab passive: rides mark themselves - done passes, failed fails, cancelled 
 	eq(got[1].r, "pass", "the done ride: " .. show(got))
 	ok(got[1].why:find("paid", 1, true), "it says it was paid: " .. got[1].why)
 	eq(got[2].r, "fail", "the failed ride")
-	ok(got[2].why:find("summon didn't come", 1, true), "with Wuber's reason: " .. got[2].why)
+	ok(got[2].why:find("summon didn't come", 1, true), "with Wappi's reason: " .. got[2].why)
 	eq(got[3].r, "skip", "the cancelled ride")
 	eq(got[4].r, "skip", "the declined ride")
-	-- stuck: one stage too long (the ride is still Wuber's ride)
+	-- stuck: one stage too long (the ride is still Wappi's ride)
 	local r5 = { id = "r5", driver = "Anita Lift", driverKey = "anita lift", dest = "Ratchet", price = 5000, state = "requesting" }
 	c.W.ride = r5
 	L.OnRide(r5)
@@ -240,13 +240,13 @@ test("lab passive: rides mark themselves - done passes, failed fails, cancelled 
 	eq(got[5].r, "fail", "stuck = fail")
 	ok(got[5].why:find("stuck at invited", 1, true), got[5].why)
 	-- the release checklist's evidence
-	local rel = c.env.WuberLabDB.passive.release.ride
+	local rel = c.env.WappiLabDB.passive.release.ride
 	ok(rel and rel.pass and rel.fail and rel.n == 5, "release.ride has the last pass and fail")
 	c.W.ride = nil
 	clean(w)
 end)
 
-test("lab passive: a trade with gold in from a customer passes only when Wuber marks them paid", function()
+test("lab passive: a trade with gold in from a customer passes only when Wappi marks them paid", function()
 	local w = newWorld()
 	local c = client(w, "Anita Lift", "WARLOCK")
 	settle(w)
@@ -286,7 +286,7 @@ end)
 
 test("lab passive: the rider's trade passes when the ride counts the gold, fails when it doesn't", function()
 	local w = newWorld()
-	local c = client(w, "Wuber Rocks")
+	local c = client(w, "Wappi Rocks")
 	settle(w)
 	local L, W = labOf(c), c.W
 	fresh(L)
@@ -321,7 +321,7 @@ test("lab passive: a big-button Summon click passes when a cast starts, fails wh
 	fresh(L)
 	L.PassiveSet(true)
 	w:advance(2) -- (the click hook goes on within a tick)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b, "the big button exists")
 	local plan, refresh = b.plan, W.Drive.Button.Refresh
 	W.Drive.Button.Refresh = function() end -- (the plan stays as the test sets it)
@@ -344,7 +344,7 @@ test("lab passive: a big-button Summon click passes when a cast starts, fails wh
 	clean(w)
 end)
 
-test("lab passive: a portal click on a crew mate's ritual passes when Wuber counts it", function()
+test("lab passive: a portal click on a crew mate's ritual passes when Wappi counts it", function()
 	local w = newWorld()
 	local c = client(w, "Farra Way", "WARLOCK")
 	settle(w)
@@ -368,11 +368,11 @@ test("lab passive: a portal click on a crew mate's ritual passes when Wuber coun
 	clean(w)
 end)
 
-test("lab passive: a crew window joining the group passes when its Wuber says hello", function()
+test("lab passive: a crew window joining the group passes when its Wappi says hello", function()
 	local w = newWorld()
 	local c = client(w, "Anita Lift", "WARLOCK", { spot = "Ratchet" })
-	w:addClient("Farra Way", { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" }, allowMissing = not HAVE_UI })
-	w:addClient("Hayley Cab", { spot = "Ratchet", class = "WARLOCK", addons = {}, allowMissing = true }) -- (her Wuber is off)
+	w:addClient("Farra Way", { spot = "Ratchet", class = "WARLOCK", addons = { "Wappi" }, allowMissing = not HAVE_UI })
+	w:addClient("Hayley Cab", { spot = "Ratchet", class = "WARLOCK", addons = {}, allowMissing = true }) -- (her Wappi is off)
 	settle(w)
 	local L, W = labOf(c), c.W
 	fresh(L)
@@ -388,7 +388,7 @@ test("lab passive: a crew window joining the group passes when its Wuber says he
 	DR.peers = {}
 	w:group({ "Anita Lift", "Farra Way", "Hayley Cab" })
 	w:advance(1)
-	w:advance(25) -- (Farra's Wuber says hello by itself: the real crew sync)
+	w:advance(25) -- (Farra's Wappi says hello by itself: the real crew sync)
 	local got = linesOf(c, "crew")
 	eq(#got, 2, "two crew windows judged: " .. show(got))
 	table.sort(got, function(a, b) return a.subject < b.subject end)
@@ -401,7 +401,7 @@ end)
 
 test("lab passive: login checks, blocked actions and errors are noted; a clean session passes 'blocked' at logout", function()
 	local w = newWorld()
-	local c = client(w, "Wuber Rocks", "MAGE", { saved = { WuberLab = { chars = {}, passive = { on = true } } } })
+	local c = client(w, "Wappi Rocks", "MAGE", { saved = { WappiLab = { chars = {}, passive = { on = true } } } })
 	local L = labOf(c)
 	fresh(L)
 	ok(L.PassiveOn(), "on from the saved setting")
@@ -409,7 +409,7 @@ test("lab passive: login checks, blocked actions and errors are noted; a clean s
 	local got = linesOf(c, "login")
 	eq(#got, 1, "the login checks judged once: " .. show(lines(c)))
 	ok(got[1] and (got[1].r == "pass" or got[1].r == "fail"), "a verdict: " .. show(got))
-	c:fire("ADDON_ACTION_BLOCKED", "Wuber", "CastSpellByName()")
+	c:fire("ADDON_ACTION_BLOCKED", "Wappi", "CastSpellByName()")
 	c.W.Error("test", "something broke")
 	w:advance(1)
 	got = linesOf(c, "blocked")
@@ -417,45 +417,45 @@ test("lab passive: login checks, blocked actions and errors are noted; a clean s
 	eq(got[1].r, "fail", "a fail")
 	ok(got[1].why:find("CastSpellByName", 1, true), got[1].why)
 	local errs = linesOf(c, "error")
-	ok(#errs >= 1 and errs[1].r == "fail" and errs[1].subject == "Wuber", "Wuber's error: " .. show(errs))
+	ok(#errs >= 1 and errs[1].r == "fail" and errs[1].subject == "Wappi", "Wappi's error: " .. show(errs))
 	c.W.lastError = nil
 	clean(w)
 	-- a clean session of 10 minutes or more: "blocked" passes at logout
 	local w2 = newWorld()
-	local c2 = client(w2, "Wuber Rocks", "MAGE", { saved = { WuberLab = { chars = {}, passive = { on = true } } } })
+	local c2 = client(w2, "Wappi Rocks", "MAGE", { saved = { WappiLab = { chars = {}, passive = { on = true } } } })
 	local L2 = labOf(c2)
 	w2:advance(L2.PASSIVE.BLOCK_FREE + 5)
 	c2:fire("PLAYER_LOGOUT")
 	got = linesOf(c2, "blocked")
 	eq(#got, 1, "one line: " .. show(lines(c2)))
 	eq(got[1] and got[1].r, "pass", "no blocked action")
-	ok(c2.env.WuberLabDB.passive.release.blocked.pass, "the release checklist's evidence")
+	ok(c2.env.WappiLabDB.passive.release.blocked.pass, "the release checklist's evidence")
 	clean(w2)
 end)
 
 -- another addon's Lua error (DaylightUI's unit frames, during summoning) was logged as
--- "error fail Wuber" because the lab's own handler (WuberLab/Log.lua) is in its stack. The name comes
+-- "error fail Wappi" because the lab's own handler (WappiLab/Log.lua) is in its stack. The name comes
 -- from the error's own file path (Interface\AddOns\<name>\...): another addon is "other addon: <name>"
--- and only looked at, Wuber's own is a fail, the lab's is the lab.
-test("lab passive: another addon's Lua error is 'other addon: <name>' from its file path, never 'Wuber'", function()
+-- and only looked at, Wappi's own is a fail, the lab's is the lab.
+test("lab passive: another addon's Lua error is 'other addon: <name>' from its file path, never 'Wappi'", function()
 	local w = newWorld()
-	local c = client(w, "Wuber Rocks", "MAGE", { saved = { WuberLab = { chars = {}, passive = { on = true } } } })
+	local c = client(w, "Wappi Rocks", "MAGE", { saved = { WappiLab = { chars = {}, passive = { on = true } } } })
 	local L = labOf(c)
 	fresh(L)
 	ok(L.PassiveOn(), "on")
-	local STACK = " @ [Interface/AddOns/WuberLab/Log.lua]:377: in function <Interface/..."
+	local STACK = " @ [Interface/AddOns/WappiLab/Log.lua]:377: in function <Interface/..."
 	L.Log("err", "[handler] ...nterface/AddOns/DaylightUI_UnitFrames/UnitFrames.lua:3422: bad argument #1 to 'fn' (Usage: local isLeader = UnitIsGroupLeader(unit [, partyCategory])) [C]: in function 'fn' [Interface/AddOns/DaylightUI_UnitFrames/Unit" .. STACK)
 	L.Log("err", "[handler] (seen 10 times) ...nterface/AddOns/DaylightUI_UnitFrames/UnitFrames.lua:3243: bad argument #1 to 'UnitThreatSituation' (Usage: local result = UnitThreatSituation(unit [, mobGUID]))" .. STACK)
 	L.Log("err", "[BugGrabber] Interface\\AddOns\\Bagnon\\core.lua:12: attempt to index a nil value")
-	L.Log("err", "[handler] Interface/AddOns/Wuber/Drive/Queue.lua:10: attempt to index a nil value" .. STACK)
-	L.Log("err", "[handler] Interface/AddOns/WuberLab/Photo.lua:5: attempt to call a nil value" .. STACK)
+	L.Log("err", "[handler] Interface/AddOns/Wappi/Drive/Queue.lua:10: attempt to index a nil value" .. STACK)
+	L.Log("err", "[handler] Interface/AddOns/WappiLab/Photo.lua:5: attempt to call a nil value" .. STACK)
 	L.Log("err", "[handler] [string \"x\"]:1: oops" .. STACK)
 	w:advance(1)
 	local errs = linesOf(c, "error")
 	eq(#errs, 6, "one line each: " .. show(errs))
 	local want = {
 		{ "other addon: DaylightUI_UnitFrames", "look" }, { "other addon: DaylightUI_UnitFrames", "look" },
-		{ "other addon: Bagnon", "look" }, { "Wuber", "fail" }, { "the lab", "look" }, { "another addon", "look" },
+		{ "other addon: Bagnon", "look" }, { "Wappi", "fail" }, { "the lab", "look" }, { "another addon", "look" },
 	}
 	for i, x in ipairs(want) do
 		eq(errs[i] and errs[i].subject, x[1], "line " .. i .. ": " .. show(errs))
@@ -466,7 +466,7 @@ end)
 
 -- the idle tour: a rider in a city, nothing touched
 local function idleClient(w, opts)
-	local c = client(w, "Wuber Rocks", "MAGE", opts)
+	local c = client(w, "Wappi Rocks", "MAGE", opts)
 	settle(w)
 	local L = labOf(c)
 	fresh(L)
@@ -490,7 +490,7 @@ local function untilDone(w, L)
 	end
 end
 
-test("lab passive: idle in a city out of combat, the photo tour starts by itself - nothing sent, WuberDB put back, once per Wuber version", function()
+test("lab passive: idle in a city out of combat, the photo tour starts by itself - nothing sent, WappiDB put back, once per Wappi version", function()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" }) -- someone listening
 	local c, L = idleClient(w)
@@ -500,20 +500,20 @@ test("lab passive: idle in a city out of combat, the photo tour starts by itself
 	local before = dbText(c)
 	w:advance(5)
 	ok(not L.Touring(), "not before the idle time")
-	local sent = sentBy(w, "Wuber Rocks")
+	local sent = sentBy(w, "Wappi Rocks")
 	ok(untilTour(w, L), "the tour started by itself: " .. tostring(L.PassiveTourWhyNot()))
 	ok(list(c.chatLines, " / "):find("photo tour starts in", 1, true), "a countdown first: " .. list(c.chatLines, " / "))
 	untilDone(w, L)
 	ok(#shots > 40, "screenshots taken: " .. #shots)
-	eq(sentBy(w, "Wuber Rocks") - sent, 0, "nothing sent during the tour")
-	eq(dbText(c), before, "WuberDB put back")
+	eq(sentBy(w, "Wappi Rocks") - sent, 0, "nothing sent during the tour")
+	eq(dbText(c), before, "WappiDB put back")
 	w:advance(1)
 	local got = linesOf(c, "tour")
 	eq(#got, 1, "the tour judged: " .. show(lines(c)))
 	eq(got[1] and got[1].r, "pass", show(got))
-	local rec = c.env.WuberLabDB.passive.tours[c.W.VERSION]
-	ok(rec and rec.done, "done for this Wuber version")
-	ok(c.env.WuberLabDB.passive.release.tour.pass, "the release checklist's evidence")
+	local rec = c.env.WappiLabDB.passive.tours[c.W.VERSION]
+	ok(rec and rec.done, "done for this Wappi version")
+	ok(c.env.WappiLabDB.passive.release.tour.pass, "the release checklist's evidence")
 	ok(L.PassiveSeen():find("the photo tour ok", 1, true), "/lab passive status says so: " .. L.PassiveSeen())
 	ok(L.PassiveSeen():find("a trade not yet", 1, true), "and what it hasn't seen: " .. L.PassiveSeen())
 	-- never again for this version, however idle
@@ -542,10 +542,10 @@ test("lab passive: the idle tour waits outside a city, in a group, in combat, an
 	c:fire("PLAYER_REGEN_DISABLED")
 	w:advance(30)
 	ok(not L.Touring(), "in combat: no tour")
-	ok(not c.env.WuberLabPassiveKeys:IsShown(), "the keyboard watcher hides in combat")
+	ok(not c.env.WappiLabPassiveKeys:IsShown(), "the keyboard watcher hides in combat")
 	c.player.combat = false
 	c:fire("PLAYER_REGEN_ENABLED")
-	ok(c.env.WuberLabPassiveKeys:IsShown(), "and comes back after")
+	ok(c.env.WappiLabPassiveKeys:IsShown(), "and comes back after")
 	local inGroup = c.env.IsInGroup
 	c.env.IsInGroup = function() return true end
 	w:advance(30)
@@ -573,11 +573,11 @@ end)
 
 -- each input stops the tour (and the countdown)
 local INPUTS = {
-	{ "a key", function(c) local k = c.env.WuberLabPassiveKeys k:GetScript("OnKeyDown")(k, "W") end },
+	{ "a key", function(c) local k = c.env.WappiLabPassiveKeys k:GetScript("OnKeyDown")(k, "W") end },
 	{ "the mouse moving", function(c) c.cursorX = (c.cursorX or 960) + 40 end },
-	{ "a click", function(c) c:clickOn(c.env.WuberLabPhotoCatcher) end },
+	{ "a click", function(c) c:clickOn(c.env.WappiLabPhotoCatcher) end },
 	{ "moving", function(c) c:fire("PLAYER_STARTED_MOVING") end },
-	{ "chat", function(c) c:fire("CHAT_MSG_SAY", "hello", "Wuber Rocks") end },
+	{ "chat", function(c) c:fire("CHAT_MSG_SAY", "hello", "Wappi Rocks") end },
 	{ "a target", function(c) c:fire("PLAYER_TARGET_CHANGED") end },
 	{ "a modifier key", function(c) c:fire("MODIFIER_STATE_CHANGED", "LSHIFT", 1) end },
 	{ "a cast", function(c) c:fire("UNIT_SPELLCAST_SENT", "player", "", "guid", 1459) end },
@@ -596,11 +596,11 @@ test("lab passive: the auto tour stops at once on any input - a key, the mouse, 
 		case[2](c)
 		w:advance(0.5)
 		ok(not L.Touring(), case[1] .. ": the tour stopped")
-		eq(dbText(c), before, case[1] .. ": WuberDB put back")
+		eq(dbText(c), before, case[1] .. ": WappiDB put back")
 		w:advance(1)
 		local got = linesOf(c, "tour")
 		eq(got[1] and got[1].r, "skip", case[1] .. ": a stopped tour is a skip, tried again later: " .. show(got))
-		local rec = c.env.WuberLabDB.passive.tours[c.W.VERSION]
+		local rec = c.env.WappiLabDB.passive.tours[c.W.VERSION]
 		ok(rec and not rec.done, case[1] .. ": not done yet")
 		c.player.combat = false
 		clean(w)
@@ -626,7 +626,7 @@ test("lab passive: input during the countdown calls the tour off", function()
 	clean(w)
 end)
 
--- (job 4588, the maintainer: "DON'T MAKE IT STOP FOR WHISPERS") a whisper never stops a tour, passive or by hand; Wuber's own
+-- (job 4588, the maintainer: "DON'T MAKE IT STOP FOR WHISPERS") a whisper never stops a tour, passive or by hand; Wappi's own
 -- event frame still does not hear it while the tour holds its demo data (the drop list), the chat frames do as always
 test("lab passive: a real whisper during the auto tour never stops it", function()
 	local w = newWorld()
@@ -646,18 +646,18 @@ test("lab passive: a real whisper during the auto tour never stops it", function
 	c:fire("CHAT_MSG_WHISPER_INFORM", "on my way", "Bob Stone")
 	c:fire("CHAT_MSG_ADDON", "OtherAddon", "x", "WHISPER", "Bob Stone")
 	ok(L.Touring(), "the tour goes on")
-	eq(#heard, 0, "Wuber's own frame did not hear it while the tour holds its data")
+	eq(#heard, 0, "Wappi's own frame did not hear it while the tour holds its data")
 	f:SetScript("OnEvent", orig)
 	-- a manual tour (/lab tour) goes on too
 	local c2w = newWorld()
-	local c2 = client(c2w, "Wuber Rocks")
+	local c2 = client(c2w, "Wappi Rocks")
 	settle(c2w)
 	cameraOn(c2)
 	local L2 = labOf(c2)
 	ok(L2.TourStart(), "a manual tour")
 	c2w:advance(3)
 	c2:fire("CHAT_MSG_WHISPER", "hi", "Bob Stone")
-	c2:fire("CHAT_MSG_ADDON", "WUBER", "x", "WHISPER", "Bob Stone")
+	c2:fire("CHAT_MSG_ADDON", "WAPPI", "x", "WHISPER", "Bob Stone")
 	ok(L2.Touring(), "a manual tour goes on after a whisper")
 	L2.TourStop()
 	clean(c2w)
@@ -669,7 +669,7 @@ local function brokenKeys(c, how)
 	c.env.CreateFrame = (function(make)
 		return function(...)
 			local f = make(...)
-			if select(2, ...) == "WuberLabPassiveKeys" then
+			if select(2, ...) == "WappiLabPassiveKeys" then
 				if how == "error" then f.SetPropagateKeyboardInput = function() error("protected") end
 				elseif how == "no" then f.SetPropagateKeyboardInput = function() end
 				elseif how == "missing" then f.SetPropagateKeyboardInput, f.GetPropagateKeyboardInput = false, false end -- (an old client: no such methods)
@@ -686,7 +686,7 @@ test("lab passive: a keyboard watcher that can't pass keys on is never shown and
 		cameraOn(c)
 		brokenKeys(c, how)
 		L.PassiveSet(true)
-		local keys = rawget(c.env, "WuberLabPassiveKeys")
+		local keys = rawget(c.env, "WappiLabPassiveKeys")
 		ok(keys, how .. ": the watcher was made")
 		eq(keys and keys:IsKeyboardEnabled(), false, how .. ": its keyboard is off again (it would swallow every key)")
 		ok(keys and not keys:IsShown(), how .. ": never shown")
@@ -713,7 +713,7 @@ test("lab passive: the keyboard watcher is made, and its keyboard set, only out 
 	c.env.CreateFrame = (function(make)
 		return function(...)
 			local f = make(...)
-			if select(2, ...) == "WuberLabPassiveKeys" then
+			if select(2, ...) == "WappiLabPassiveKeys" then
 				for _, m in ipairs({ "EnableKeyboard", "SetPropagateKeyboardInput" }) do
 					local orig = f[m]
 					f[m] = function(...)
@@ -728,11 +728,11 @@ test("lab passive: the keyboard watcher is made, and its keyboard set, only out 
 	c.player.combat = true
 	c:fire("PLAYER_REGEN_DISABLED")
 	L.PassiveSet(true)
-	eq(rawget(c.env, "WuberLabPassiveKeys"), nil, "turned on in combat: no watcher yet")
+	eq(rawget(c.env, "WappiLabPassiveKeys"), nil, "turned on in combat: no watcher yet")
 	w:advance(5)
 	c.player.combat = false
 	c:fire("PLAYER_REGEN_ENABLED")
-	local keys = rawget(c.env, "WuberLabPassiveKeys")
+	local keys = rawget(c.env, "WappiLabPassiveKeys")
 	ok(keys and keys:IsShown(), "made and shown after the fight")
 	eq(keys and keys:GetPropagateKeyboardInput(), true, "it passes keys on")
 	c.player.combat = true
@@ -752,7 +752,7 @@ test("lab passive: no auto tour where the game wants a click per shot; a refused
 	local c, L = idleClient(w)
 	cameraOn(c)
 	L.PassiveSet(true)
-	c.env.WuberLabDB.photoClick = true
+	c.env.WappiLabDB.photoClick = true
 	w:advance(40)
 	ok(not L.Touring(), "no tour")
 	eq(L.PassiveTourWhyNot(), "this client needs a click per shot", "why")
@@ -763,7 +763,7 @@ test("lab passive: no auto tour where the game wants a click per shot; a refused
 	local shots = 0
 	c2.env.Screenshot = function()
 		shots = shots + 1
-		c2:fire("ADDON_ACTION_BLOCKED", "WuberLab", "Screenshot()")
+		c2:fire("ADDON_ACTION_BLOCKED", "WappiLab", "Screenshot()")
 	end
 	local before = dbText(c2)
 	L2.PassiveSet(true)
@@ -775,10 +775,10 @@ test("lab passive: no auto tour where the game wants a click per shot; a refused
 	ok(shots > 0, "a shot was tried")
 	w2:advance(0.5)
 	ok(not L2.Touring(), "the refused shot ended the tour")
-	local snap = rawget(c2.env, "WuberLabPhotoSnap")
+	local snap = rawget(c2.env, "WappiLabPhotoSnap")
 	ok(not (snap and snap:IsShown()), "no Snap button to click")
 	eq(L2.lastTour and L2.lastTour.reason, "this client needs a click per shot", "why it ended")
-	eq(dbText(c2), before, "WuberDB put back")
+	eq(dbText(c2), before, "WappiDB put back")
 	w2:advance(1)
 	local got = linesOf(c2, "tour")
 	eq(got[1] and got[1].r, "skip", show(got))
@@ -789,9 +789,9 @@ test("lab passive: no auto tour where the game wants a click per shot; a refused
 	clean(w2)
 end)
 
--- WuberDB is all of it as before; only its log has new rows, and every one of them is of the trade that Wuber heard
+-- WappiDB is all of it as before; only its log has new rows, and every one of them is of the trade that Wappi heard
 local function putBack(c, before)
-	local mine = c.env.WuberDB.log.chars[c.W.myKey]
+	local mine = c.env.WappiDB.log.chars[c.W.myKey]
 	local at, n, had, row = mine.at, mine.n, tonumber(before:match('%["n"%]=(%d+),%["old"%]')), {}
 	ok(had and n > had, "the log has the trade")
 	for i = had * 7 + 1, n * 7 do
@@ -799,12 +799,12 @@ local function putBack(c, before)
 		row[i], mine.live[i] = mine.live[i], nil
 	end
 	mine.n, mine.at = had, tonumber(before:match('%["at"%]=(%d+),%["live"%]'))
-	eq(dbText(c), before, "WuberDB put back")
+	eq(dbText(c), before, "WappiDB put back")
 	for i, v in pairs(row) do mine.live[i] = v end
 	mine.n, mine.at = n, at
 end
 
-test("lab passive: a real trade during the auto tour stops it first, then reaches Wuber; a manual tour too (job 4578)", function()
+test("lab passive: a real trade during the auto tour stops it first, then reaches Wappi; a manual tour too (job 4578)", function()
 	local w = newWorld()
 	local c, L = idleClient(w)
 	cameraOn(c)
@@ -821,15 +821,15 @@ test("lab passive: a real trade during the auto tour stops it first, then reache
 	w:advance(3)
 	c:fire("TRADE_SHOW")
 	ok(not L.Touring(), "the tour stopped")
-	eq(list(heard), "TRADE_SHOW", "Wuber heard the trade, after the tour had put its data back")
+	eq(list(heard), "TRADE_SHOW", "Wappi heard the trade, after the tour had put its data back")
 	putBack(c, before)
 	c:fire("TRADE_CLOSED")
 	f:SetScript("OnEvent", orig)
 	clean(w)
-	-- (job 4578) a manual tour (/lab tour) stops for a real trade as well (it used to go on with Wuber deaf to the trade); Wuber
+	-- (job 4578) a manual tour (/lab tour) stops for a real trade as well (it used to go on with Wappi deaf to the trade); Wappi
 	-- hears the trade only after the tour has put its own data back
 	local w2 = newWorld()
-	local c2 = client(w2, "Wuber Rocks")
+	local c2 = client(w2, "Wappi Rocks")
 	settle(w2)
 	cameraOn(c2)
 	local L2 = labOf(c2)
@@ -846,7 +846,7 @@ test("lab passive: a real trade during the auto tour stops it first, then reache
 	for _, ev in ipairs({ "TRADE_SHOW", "TRADE_MONEY_CHANGED", "TRADE_ACCEPT_UPDATE", "TRADE_CLOSED", "CANCEL_SUMMON" }) do c2:fire(ev) end
 	ok(not L2.Touring(), "a manual tour stops for a real trade")
 	eq(L2.lastTour and L2.lastTour.reason, "a trade", "why")
-	eq(list(heard2), "TRADE_SHOW; TRADE_MONEY_CHANGED; TRADE_ACCEPT_UPDATE; TRADE_CLOSED; CANCEL_SUMMON", "Wuber heard all of it, after the tour had put its data back")
+	eq(list(heard2), "TRADE_SHOW; TRADE_MONEY_CHANGED; TRADE_ACCEPT_UPDATE; TRADE_CLOSED; CANCEL_SUMMON", "Wappi heard all of it, after the tour had put its data back")
 	putBack(c2, before2)
 	f2:SetScript("OnEvent", orig2)
 	clean(w2)
@@ -856,7 +856,7 @@ test("lab passive: on or off, the same play sends the same messages and makes no
 	local function play(on)
 		local w = newWorld()
 		local a = client(w, "Anita Lift", "WARLOCK", { spot = "Ratchet" })
-		local r = client(w, "Wuber Rocks", "MAGE", { spot = "Orgrimmar" })
+		local r = client(w, "Wappi Rocks", "MAGE", { spot = "Orgrimmar" })
 		settle(w)
 		local calls = { a = spyActions(a), r = spyActions(r) }
 		for _, c in ipairs({ a, r }) do
@@ -866,13 +866,13 @@ test("lab passive: on or off, the same play sends the same messages and makes no
 			city(c, false) -- (no tour here: its own test checks it sends nothing)
 			if on then L.PassiveSet(true) end
 		end
-		local sent0 = { a = sentBy(w, "Anita Lift"), r = sentBy(w, "Wuber Rocks") }
+		local sent0 = { a = sentBy(w, "Anita Lift"), r = sentBy(w, "Wappi Rocks") }
 		-- normal play: a ride's moments, trades, clicks, a blocked action, a roster change
 		for _, c in ipairs({ a, r }) do
 			c:fire("TRADE_SHOW")
 			w:advance(1)
 			c:fire("TRADE_CLOSED")
-			c:fire("ADDON_ACTION_BLOCKED", "Wuber", "CastSpellByName()")
+			c:fire("ADDON_ACTION_BLOCKED", "Wappi", "CastSpellByName()")
 			c:fire("UNIT_SPELLCAST_CHANNEL_START", "player", "g", 23598)
 			c:fire("PLAYER_STARTED_MOVING")
 			c.W.Fire("DRIVE_RITUAL", "Dan Rider", "c", { mine = false })
@@ -880,7 +880,7 @@ test("lab passive: on or off, the same play sends the same messages and makes no
 		end
 		labOf(r).OnRide({ id = "x1", driver = "Anita Lift", state = "requesting" })
 		w:advance(60)
-		local out = { a = sentBy(w, "Anita Lift") - sent0.a, r = sentBy(w, "Wuber Rocks") - sent0.r, calls = {} }
+		local out = { a = sentBy(w, "Anita Lift") - sent0.a, r = sentBy(w, "Wappi Rocks") - sent0.r, calls = {} }
 		for who, cs in pairs(calls) do
 			for name, rec in pairs(cs) do out.calls[#out.calls + 1] = who .. ":" .. name .. "=" .. rec.n .. (rec.fromPassive > 0 and ("!" .. rec.fromPassive) or "") end
 		end
@@ -892,7 +892,7 @@ test("lab passive: on or off, the same play sends the same messages and makes no
 	local off, on = play(false), play(true)
 	ok(on.n > 0, "passive play judged things: " .. on.n)
 	eq(on.a, off.a, "Anita sent the same number of messages")
-	eq(on.r, off.r, "Wuber Rocks sent the same number of messages")
+	eq(on.r, off.r, "Wappi Rocks sent the same number of messages")
 	eq(table.concat(on.calls, " "), table.concat(off.calls, " "), "the same send and action calls")
 	ok(not table.concat(on.calls, " "):find("!", 1, true), "none from Passive.lua: " .. table.concat(on.calls, " "))
 end)

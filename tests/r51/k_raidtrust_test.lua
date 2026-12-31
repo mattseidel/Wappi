@@ -11,7 +11,7 @@ local RAIDSPOT = "Blackrock Mountain"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 -- Lea (a bot) leads, Dru (assist) runs raid summons, Cal (Warlock) summons; Raider Ra-Rd wait in
--- Orgrimmar; Ray mirrors the queue; Zed (Wuber, not crew) is the stranger.
+-- Orgrimmar; Ray mirrors the queue; Zed (Wappi, not crew) is the stranger.
 local function raidWorld()
 	local w = H.NewWorld({})
 	w:addBot(LEA, { spot = RAIDSPOT, class = "WARRIOR" })
@@ -47,7 +47,7 @@ local function queueOf(c)
 	return table.concat(out, ",")
 end
 
-local function say(c, text) c.env.C_ChatInfo.SendAddonMessage("WUBERT", text, "RAID") end
+local function say(c, text) c.env.C_ChatInfo.SendAddonMessage("WAPPIT", text, "RAID") end
 
 local function strangerSpeaks(step)
 	local w, dru, cal, ray, zed = raidWorld()

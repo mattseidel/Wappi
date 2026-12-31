@@ -20,7 +20,7 @@ test("r32 l2: asked for a summon, then in another group: the Ride screen says Le
 	w:advance(0.5)
 	ok(r.W.ride, "a ride")
 	-- the rider is pulled into someone else's party before the driver's invite lands
-	w:group({ "Wuber TestCharacter", "Sly Fox" })
+	w:group({ "Wappi TestCharacter", "Sly Fox" })
 	w:advance(0.5)
 	r.W.ride.state = "accepted"
 	r.W.UI.Toggle(true)

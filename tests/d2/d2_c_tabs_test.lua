@@ -61,7 +61,7 @@ test("d2 c: the tabs are in a 56-high bar at the bottom of the screen, a glyph o
 		ok(gr.w >= 20 and gr.w <= 24, tab.name .. "'s glyph is about 22: " .. gr.w)
 		ok(gr.b >= lr.b + lr.h - 0.5, tab.name .. "'s glyph is over its word")
 		eq(b.label:GetText(), tab.name, "the word is the tab's name")
-		ok(b.wuberTip ~= nil, tab.name .. " has a tooltip")
+		ok(b.wappiTip ~= nil, tab.name .. " has a tooltip")
 	end
 	eq(table.concat(names, " "), "Ride Trips Drive", "Ride, Trips, Drive")
 	-- the body is above the bar, from the top of the screen, as high as before

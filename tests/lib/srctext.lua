@@ -7,7 +7,7 @@
 --     fake game's widget source tag (lcSrc, "Window.lua:833"): "Window%.lua:833%f[%D]". S.src never throws (a probe
 --     file is read while the suite loads): a missing statement gives a pattern that matches no control and names why.
 --   S.pieces(src) -> the string literals and comments of Lua source, in order: { kind = "string"|"comment", text, line }.
---   S.version() -> W.VERSION as Wuber/Core/Base.lua says it; S.release() -> its x.y.z part (no "-dev").
+--   S.version() -> W.VERSION as Wappi/Core/Base.lua says it; S.release() -> its x.y.z part (no "-dev").
 local S = {}
 
 local me = debug.getinfo(1, "S").source:gsub("^@", "")
@@ -126,12 +126,12 @@ function S.hasWord(text, word)
 end
 
 function S.version()
-	local ls = assert(linesOf("Wuber/Core/Base.lua"), "cannot read Wuber/Core/Base.lua")
+	local ls = assert(linesOf("Wappi/Core/Base.lua"), "cannot read Wappi/Core/Base.lua")
 	for _, l in ipairs(ls) do
 		local v = l:match('^W%.VERSION%s*=%s*"([^"]+)"')
 		if v then return v end
 	end
-	error("srctext: Wuber/Core/Base.lua sets no W.VERSION")
+	error("srctext: Wappi/Core/Base.lua sets no W.VERSION")
 end
 
 function S.release() return (S.version():match("^(%d+%.%d+%.%d+)")) end

@@ -22,7 +22,7 @@ test("pi282 mail: MailScan ignores and prunes expired mailOwed records", functio
 	c.W.db.drive.mailOwed = {
 		["testchar"] = { name = "Testchar", due = 5000, at = c.env.time() - DR.MAIL.KEEP - 10 },
 	}
-	w:mail(c, { sender = "Testchar", money = 5000, subject = "Wuber" })
+	w:mail(c, { sender = "Testchar", money = 5000, subject = "Wappi" })
 	w:openMailbox(c)
 	w:advance(1)
 	eq(DR.MailNote("Testchar"), nil, "expired record does not produce a mail note")

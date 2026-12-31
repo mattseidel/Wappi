@@ -5,7 +5,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
-local NOTE = "Wuber summons to Ashenvale"
+local NOTE = "Wappi summons to Ashenvale"
 local SEARCH = "Search the Group Finder"
 
 local function world(on)
@@ -115,7 +115,7 @@ test("gf c2.2: GetSearchResults raising an error: no error escapes, the search i
 end)
 
 -- ---- 3. own listing, realm suffix
-test("gf c3.1: the rider's own listing with a Wuber note is neither listed nor counted", function()
+test("gf c3.1: the rider's own listing with a Wappi note is neither listed nor counted", function()
 	local w, d, r = world(true)
 	r:lfgPost(NOTE, 1001, "Ashenvale")
 	search(r)
@@ -240,7 +240,7 @@ sessionBody = function(on, mtRef)
 			return function(self, ...)
 				hooks.script = hooks.script + 1
 				local nm = type(self.GetName) == "function" and self:GetName() or nil
-				if nm and not tostring(nm):find("^Wuber") then hooks.foreign[#hooks.foreign + 1] = "HookScript " .. tostring(nm) end
+				if nm and not tostring(nm):find("^Wappi") then hooks.foreign[#hooks.foreign + 1] = "HookScript " .. tostring(nm) end
 				return v(self, ...)
 			end
 		end
@@ -280,7 +280,7 @@ test("gf c5.1: a whole Group Finder session sends no whisper, invite, chat line 
 	eq(on.addon, off.addon, "addon messages")
 	eq(on.sent, off.sent, "addon messages sent")
 	eq(hOn.secure, hOff.secure, "hooksecurefunc calls")
-	eq(table.concat(hOn.foreign, ","), table.concat(hOff.foreign, ","), "hooks on frames or functions that are not Wuber's own")
+	eq(table.concat(hOn.foreign, ","), table.concat(hOff.foreign, ","), "hooks on frames or functions that are not Wappi's own")
 	eq(calls(wOn, "CreateListing") + calls(wOn, "UpdateListing"), 0)
 	T.clean(wOn)
 end)
@@ -363,7 +363,7 @@ test("gf c8.1: the List me sheet's note with no known destination uses a DRAFT_W
 	w:advance(1.5)
 	local sh = d.W.Driver.ui.sheets.gflist
 	ok(sh and sh.note, "the sheet opens")
-	local dest = sh.note:GetText():match("^Wuber summons to (.*)$")
+	local dest = sh.note:GetText():match("^Wappi summons to (.*)$")
 	ok(dest and dest ~= "", "a destination word stands in the note")
 	T.clean(w)
 end)

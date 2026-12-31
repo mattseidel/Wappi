@@ -1,5 +1,5 @@
--- Wuber Eats E5, the Mage's lowly titles (Wuber/Eats/Titles.lua): the ladder at 0/1/5/15/30/60/120 verified deliveries;
--- each promotion toast once; the crew-rule twin (a delivery counts only for a buyer who ordered through Wuber, once per
+-- Wappi Eats E5, the Mage's lowly titles (Wappi/Eats/Titles.lua): the ladder at 0/1/5/15/30/60/120 verified deliveries;
+-- each promotion toast once; the crew-rule twin (a delivery counts only for a buyer who ordered through Wappi, once per
 -- buyer per day, never for the Mage's own group, guild or known alts); the beacon carries the rank number only (each
 -- client shows the title in its own language); the rank 5 title wraps in the console in nine languages.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats titles"
@@ -87,7 +87,7 @@ test("eats titles: the ladder at 0/1/5/15/30/60/120 and its toasts", function()
 	end
 	eq(Em.TitleToast(0), nil, "rank 0 has no toast")
 	for r = 1, 6 do eq(Em.TitleToast(r), TOASTS[r], "rank " .. r .. ": its toast") end
-	eq(Em.TitleTip(), "Counted by the Mage's own Wuber.", "the tooltip")
+	eq(Em.TitleTip(), "Counted by the Mage's own Wappi.", "the tooltip")
 	eq(Em.TitleName(9), nil, "no title outside 0-6")
 	T.clean(w)
 end)
@@ -194,7 +194,7 @@ local NINE = { "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "
 test("eats titles: the rank 5 title wraps in the Mage's console in nine languages (nothing cut)", function()
 	for _, loc in ipairs(NINE) do
 		local w = T.newWorld()
-		local m = E.mage(w, MAGE, { locale = loc, saved = { Wuber = { languageTest = true } },
+		local m = E.mage(w, MAGE, { locale = loc, saved = { Wappi = { languageTest = true } },
 			prepare = function(env) env.GetLocale = function() return loc end end })
 		T.settle(w)
 		local Em = m.W.Eats

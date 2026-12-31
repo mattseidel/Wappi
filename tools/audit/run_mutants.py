@@ -12,7 +12,7 @@ ap.add_argument('--out'); ap.add_argument('--sample'); ap.add_argument('--n', ty
 ap.add_argument('--zero', type=int, default=30); ap.add_argument('--maxhit', type=int, default=150)
 ap.add_argument('--hours', type=float, default=2.0); ap.add_argument('--workers', type=int, default=4)
 ap.add_argument('--seed', type=int, default=11); ap.add_argument('--timeout', type=int, default=420)
-ap.add_argument('--lua', default=os.environ.get('WUBER_LUA', 'lua5.1'))
+ap.add_argument('--lua', default=os.environ.get('WAPPI_LUA', 'lua5.1'))
 ap.add_argument('--times', help='times.txt (seconds TAB name) of an unmutated run'); ap.add_argument('--defs', help='defs.tsv: test name TAB file:line')
 ap.add_argument('--skip', help='a mutants csv whose ids are left out of the sample (an earlier batch)')
 ap.add_argument('--rename', help='merge-map.tsv (old name, merged name, merged file): after a merge, run the merged test where an old one ran')
@@ -87,7 +87,7 @@ w = csv.writer(outf)
 
 def worker(k):
     d = os.path.join(a.work, 'mut-%d' % k)
-    env = dict(os.environ, WUBER_LAB_DIR=os.path.join(d, 'lab', 'WuberLab'))
+    env = dict(os.environ, WAPPI_LAB_DIR=os.path.join(d, 'lab', 'WappiLab'))
     while True:
         with lock:
             if not queue or time.time() > deadline: return

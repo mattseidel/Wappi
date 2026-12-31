@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Contract checker for Wuber: extracts registered WoW events and game value
-assumptions from repo/Wuber/**/*.lua and cross-checks them against real
-WuberRec recordings and lab-real-facts fixtures.
+"""Contract checker for Wappi: extracts registered WoW events and game value
+assumptions from repo/Wappi/**/*.lua and cross-checks them against real
+WappiRec recordings and lab-real-facts fixtures.
 
 Exits non-zero when critical contract violations are found (default / --strict).
 
@@ -10,10 +10,10 @@ the recordings, a value the recordings show unusable, an API the client lacks) i
 in FALLBACKS covers it or tools/contract-known.txt lists it (name<TAB>reason). Exit 0 pass / 1 fail / 2 could not
 run. Last line: GAUNTLET recordings result=<pass|fail|error> unseen= covered= known= events= values=
 
-Where the recordings come from: the real WuberRec SavedVariables (--wtf, default the game's _forever_/WTF
-Account/*/SavedVariables/WuberRec.lua; --rec adds files) plus the fixtures folder (--fixtures; default
+Where the recordings come from: the real WappiRec SavedVariables (--wtf, default the game's _forever_/WTF
+Account/*/SavedVariables/WappiRec.lua; --rec adds files) plus the fixtures folder (--fixtures; default
 <target>/../tests/fixtures/rec when the target has its own, else this tool's repo): lab-real-facts.lua and any
-game-*.lua. sim-*.lua (the fake game) never counts. A bare copy of an addon (only Wuber/) therefore borrows
+game-*.lua. sim-*.lua (the fake game) never counts. A bare copy of an addon (only Wappi/) therefore borrows
 the recordings of the repo this tool lives in.
 """
 
@@ -31,7 +31,7 @@ from typing import Any
 
 
 DEFAULT_WTF = Path("C:/Program Files (x86)/World of Warcraft/_forever_/WTF")
-DEFAULT_WUBERREC_DATA = Path("lab/WuberRec/Data.lua")
+DEFAULT_WAPPIREC_DATA = Path("lab/WappiRec/Data.lua")
 
 # Paired events: if the counterpart is observed in real recordings while the
 # target event is never observed, that is a critical contract violation.
@@ -47,7 +47,7 @@ EVENT_COUNTERPARTS: dict[str, list[str]] = {
     "CONFIRM_SUMMON": ["CANCEL_SUMMON"],
 }
 
-# Key game value / API contracts that Wuber relies on.
+# Key game value / API contracts that Wappi relies on.
 KEY_APIS = [
     "GetRealmName",
     "GetNormalizedRealmName",
@@ -64,7 +64,7 @@ KEY_APIS = [
 
 
 # Known fallbacks (job 206, after the in-game run 1 fixes). A contract the real client breaks is only CRITICAL
-# while some place that relies on it has no fallback. Each entry says, per source file (path under Wuber/), a regex
+# while some place that relies on it has no fallback. Each entry says, per source file (path under Wappi/), a regex
 # that must match the comment-stripped code of that file; a file that matches is covered, a file that does not
 # (or is not listed) stays CRITICAL. A covered finding is still printed, as [INFO] COVERED_BY_FALLBACK, never hidden.
 # Add an entry only when the code really has the fallback, and say which commit made it.
@@ -74,7 +74,7 @@ FALLBACKS: dict[str, dict[str, str]] = {
     "GetRealmName()": {
         "Core/Base.lua": r"UnitFullName",
         "Core/Runtime.lua": r"IsRealmTail[\s\S]*?%d",
-        # RealmHere is only shown by /wuber status (the header says "" when unknown, "no logic"; code is matched, not comments): an empty name costs nothing
+        # RealmHere is only shown by /wappi status (the header says "" when unknown, "no logic"; code is matched, not comments): an empty name costs nothing
         "Net/Beacons.lua": r"W\.RealmHere[\s\S]*?CleanRealm[\s\S]*?return \"\"",
     },
     # in-game run 1: the real client fires TAXIMAP_CLOSED, never TAXIMAP_OPENED; the map frame's OnShow opens it too.
@@ -86,10 +86,10 @@ FALLBACKS: dict[str, dict[str, str]] = {
 }
 
 
-def split_by_fallback(symbol: str, locs: list[dict[str, Any]], wuber_dir: Path | None) -> tuple[list, list]:
+def split_by_fallback(symbol: str, locs: list[dict[str, Any]], wappi_dir: Path | None) -> tuple[list, list]:
     """Split locations into (uncovered, covered) by FALLBACKS[symbol] (see above)."""
     table = FALLBACKS.get(symbol)
-    if not table or wuber_dir is None:
+    if not table or wappi_dir is None:
         return list(locs), []
     uncovered: list[dict[str, Any]] = []
     covered: list[dict[str, Any]] = []
@@ -100,7 +100,7 @@ def split_by_fallback(symbol: str, locs: list[dict[str, Any]], wuber_dir: Path |
         if pat:
             if loc["file"] not in cache:
                 try:
-                    cache[loc["file"]] = strip_lua_comments((wuber_dir / loc["file"]).read_text(encoding="utf-8", errors="replace"))
+                    cache[loc["file"]] = strip_lua_comments((wappi_dir / loc["file"]).read_text(encoding="utf-8", errors="replace"))
                 except OSError:
                     cache[loc["file"]] = ""
             ok = re.search(pat, cache[loc["file"]]) is not None
@@ -176,11 +176,11 @@ def line_number_at(src: str, pos: int) -> int:
     return src.count("\n", 0, pos) + 1
 
 
-def scan_wuber_source(wuber_dir: Path) -> dict[str, Any]:
-    """Scan repo/Wuber/**/*.lua for registered WoW events and key game value/API uses."""
+def scan_wappi_source(wappi_dir: Path) -> dict[str, Any]:
+    """Scan repo/Wappi/**/*.lua for registered WoW events and key game value/API uses."""
     events: dict[str, list[dict[str, Any]]] = defaultdict(list)
     api_uses: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    lua_files = sorted(wuber_dir.rglob("*.lua"))
+    lua_files = sorted(wappi_dir.rglob("*.lua"))
 
     re_direct_ev = re.compile(
         r"""\b(?:W\.On|RegisterEvent|RegisterUnitEvent)\s*\(\s*["']([A-Z][A-Z0-9_]+)["']"""
@@ -193,7 +193,7 @@ def scan_wuber_source(wuber_dir: Path) -> dict[str, Any]:
     )
 
     for path in lua_files:
-        rel = path.relative_to(wuber_dir).as_posix()
+        rel = path.relative_to(wappi_dir).as_posix()
         raw = path.read_text(encoding="utf-8", errors="replace")
         cleaned = strip_lua_comments(raw)
 
@@ -257,8 +257,8 @@ def _extract_balanced_block(text: str, start_brace: int) -> str:
     return text[start_brace:]
 
 
-def parse_wuberrec_sv(path: Path) -> dict[str, Any]:
-    """Parse a real WuberRec.lua SavedVariables file (read-only) for seen events,
+def parse_wappirec_sv(path: Path) -> dict[str, Any]:
+    """Parse a real WappiRec.lua SavedVariables file (read-only) for seen events,
     unknownEvents, realmGot, and missing APIs."""
     text = path.read_text(encoding="utf-8", errors="replace")
     seen_counts: dict[str, int] = defaultdict(int)
@@ -362,7 +362,7 @@ def collect_recordings(
     rec_files: list[Path],
     include_sim: bool = False,
 ) -> dict[str, Any]:
-    """Aggregate real recording evidence from WuberRec.lua files and fixtures."""
+    """Aggregate real recording evidence from WappiRec.lua files and fixtures."""
     seen_real: dict[str, int] = defaultdict(int)
     seen_sim: dict[str, int] = defaultdict(int)
     unknown_events: set[str] = set()
@@ -373,7 +373,7 @@ def collect_recordings(
 
     sv_paths: list[Path] = list(rec_files)
     if wtf_dir and wtf_dir.exists():
-        for p in sorted(wtf_dir.glob("Account/*/SavedVariables/WuberRec.lua")):
+        for p in sorted(wtf_dir.glob("Account/*/SavedVariables/WappiRec.lua")):
             if p not in sv_paths:
                 sv_paths.append(p)
 
@@ -381,7 +381,7 @@ def collect_recordings(
         if not p.exists():
             continue
         sources.append(str(p))
-        parsed = parse_wuberrec_sv(p)
+        parsed = parse_wappirec_sv(p)
         for ev, cnt in parsed["seen"].items():
             seen_real[ev] += cnt
         unknown_events.update(parsed["unknown_events"])
@@ -423,18 +423,18 @@ def collect_recordings(
 
 
 def evaluate_contracts(
-    wuber_scan: dict[str, Any],
+    wappi_scan: dict[str, Any],
     recordings: dict[str, Any],
     fail_on_all_unseen: bool = False,
-    wuber_dir: Path | None = None,
+    wappi_dir: Path | None = None,
 ) -> dict[str, Any]:
-    """Cross-check Wuber's extracted events and API assumptions against real recordings."""
+    """Cross-check Wappi's extracted events and API assumptions against real recordings."""
     violations: list[dict[str, Any]] = []
     warnings: list[dict[str, Any]] = []
     covered_notes: list[dict[str, Any]] = []
     unseen_events: list[str] = []
 
-    reg_events: dict[str, list[dict[str, Any]]] = wuber_scan["events"]
+    reg_events: dict[str, list[dict[str, Any]]] = wappi_scan["events"]
     seen_real: dict[str, int] = recordings["seen_real"]
     seen_sim: dict[str, int] = recordings["seen_sim"]
     unknown_events: set[str] = set(recordings["unknown_events"])
@@ -456,7 +456,7 @@ def evaluate_contracts(
                     "severity": "CRITICAL",
                     "kind": "UNKNOWN_EVENT",
                     "symbol": ev,
-                    "message": f"{ev} is registered by Wuber ({loc_str}) but refused by real client (unknownEvents).",
+                    "message": f"{ev} is registered by Wappi ({loc_str}) but refused by real client (unknownEvents).",
                     "locations": locs,
                 }
             )
@@ -469,7 +469,7 @@ def evaluate_contracts(
             seen_counterparts = [c for c in counterparts if seen_real.get(c, 0) > 0]
             sim_count = seen_sim.get(ev, 0)
 
-            uncovered, covered = split_by_fallback(ev, locs, wuber_dir)
+            uncovered, covered = split_by_fallback(ev, locs, wappi_dir)
             if covered and (seen_counterparts or fail_on_all_unseen):
                 covered_notes.append(
                     {
@@ -512,7 +512,7 @@ def evaluate_contracts(
                 )
 
     # 2. Game value / API contract checks
-    api_uses: dict[str, list[dict[str, Any]]] = wuber_scan["api_uses"]
+    api_uses: dict[str, list[dict[str, Any]]] = wappi_scan["api_uses"]
 
     # 2a. GetRealmName() returning "" / unusable
     if "GetRealmName" in api_uses:
@@ -522,7 +522,7 @@ def evaluate_contracts(
         fact_empty = lab_facts.get("realm.name.empty71037")
         if empty_samples or fact_empty:
             all_locs = api_uses["GetRealmName"]
-            locs, covered = split_by_fallback("GetRealmName()", all_locs, wuber_dir)
+            locs, covered = split_by_fallback("GetRealmName()", all_locs, wappi_dir)
             if covered:
                 covered_notes.append(
                     {
@@ -575,7 +575,7 @@ def evaluate_contracts(
                 }
             )
 
-    # 2c. APIs missing in real client that Wuber references
+    # 2c. APIs missing in real client that Wappi references
     for api in sorted(missing_apis):
         if api in api_uses:
             locs = api_uses[api]
@@ -585,7 +585,7 @@ def evaluate_contracts(
                     "severity": "WARN",
                     "kind": "MISSING_API",
                     "symbol": api,
-                    "message": f"API {api} is missing on real client (WuberRec once.client.missing); referenced at {loc_str}.",
+                    "message": f"API {api} is missing on real client (WappiRec once.client.missing); referenced at {loc_str}.",
                     "locations": locs,
                 }
             )
@@ -620,8 +620,8 @@ def _locs(locs: list[dict[str, Any]]) -> str:
     return s + (f" (+{len(locs) - 3} more)" if len(locs) > 3 else "")
 
 
-def gate_findings(wuber_scan: dict[str, Any], recordings: dict[str, Any], result: dict[str, Any],
-                  wuber_dir: Path, known: dict[str, str]) -> dict[str, Any]:
+def gate_findings(wappi_scan: dict[str, Any], recordings: dict[str, Any], result: dict[str, Any],
+                  wappi_dir: Path, known: dict[str, str]) -> dict[str, Any]:
     """Classify every unseen event / unusable value as fail, covered (fallback) or known (listed)."""
     fails: list[str] = []
     n_known = 0
@@ -637,10 +637,10 @@ def gate_findings(wuber_scan: dict[str, Any], recordings: dict[str, Any], result
             return
         fails.append(
             f"FAIL {symbol}: {what} at {_locs(locs)}; {why}. Clear it: add a fallback (FALLBACKS in "
-            f"tools/contract-check.py), record it with WuberRec, or add '{symbol}<TAB>reason' to tools/contract-known.txt."
+            f"tools/contract-check.py), record it with WappiRec, or add '{symbol}<TAB>reason' to tools/contract-known.txt."
         )
 
-    reg = wuber_scan["events"]
+    reg = wappi_scan["events"]
     for v in result["violations"]:
         sym = v["symbol"]
         if v["kind"] == "UNKNOWN_EVENT":
@@ -650,40 +650,40 @@ def gate_findings(wuber_scan: dict[str, Any], recordings: dict[str, Any], result
         else:
             judge(sym, v["locations"], "event never fires in the real client (its pair does)", "the feature waits for it forever")
     for ev in result["unseen_events"]:
-        uncovered, _covered = split_by_fallback(ev, reg[ev], wuber_dir)
+        uncovered, _covered = split_by_fallback(ev, reg[ev], wappi_dir)
         if uncovered:
             judge(ev, uncovered, "registered event never seen in the recordings", "it may never fire, so the code behind it is untested against the real client")
     for w in result["warnings"]:
         if w["kind"] == "MISSING_API":
             judge(w["symbol"], w["locations"], "API missing on the real client", "calling it errors unless guarded")
     covered = len({c["symbol"] for c in result["covered"]})
-    values = sum(1 for a in KEY_APIS if wuber_scan["api_uses"].get(a))
+    values = sum(1 for a in KEY_APIS if wappi_scan["api_uses"].get(a))
     return {"fails": fails, "covered": covered, "known": n_known,
             "unseen": len(fails), "events": len(reg), "values": values}
 
 
 def main(argv: list[str] | None = None) -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    parser = argparse.ArgumentParser(description="Check Wuber event & game-value contracts against real recordings.")
-    parser.add_argument("--wuber", type=Path, default=repo_root / "Wuber", help="Path to Wuber addon source directory.")
+    parser = argparse.ArgumentParser(description="Check Wappi event & game-value contracts against real recordings.")
+    parser.add_argument("--wappi", type=Path, default=repo_root / "Wappi", help="Path to Wappi addon source directory.")
     parser.add_argument(
         "--fixtures",
         type=Path,
         default=None,
-        help="Recording fixtures directory (lab-real-facts.lua, game-*.lua). Default: <wuber>/../tests/fixtures/rec if it exists, else this repo's.",
+        help="Recording fixtures directory (lab-real-facts.lua, game-*.lua). Default: <wappi>/../tests/fixtures/rec if it exists, else this repo's.",
     )
     parser.add_argument(
         "--wtf",
         type=Path,
         default=DEFAULT_WTF if DEFAULT_WTF.exists() else None,
-        help="Optional WoW _forever_/WTF directory containing Account/*/SavedVariables/WuberRec.lua.",
+        help="Optional WoW _forever_/WTF directory containing Account/*/SavedVariables/WappiRec.lua.",
     )
     parser.add_argument(
         "--rec",
         type=Path,
         action="append",
         default=[],
-        help="Explicit path to a WuberRec.lua SavedVariables file (can be repeated).",
+        help="Explicit path to a WappiRec.lua SavedVariables file (can be repeated).",
     )
     parser.add_argument(
         "--include-sim",
@@ -711,13 +711,13 @@ def main(argv: list[str] | None = None) -> int:
             print("GAUNTLET recordings result=error unseen=0 covered=0 known=0 events=0 values=0")
         return 2
 
-    if not args.wuber.is_dir() or not any(args.wuber.rglob("*.lua")):
-        return fail_run(f"Wuber source directory not found or has no .lua files: {args.wuber}")
+    if not args.wappi.is_dir() or not any(args.wappi.rglob("*.lua")):
+        return fail_run(f"Wappi source directory not found or has no .lua files: {args.wappi}")
     if args.fixtures is None:
-        own = args.wuber.resolve().parent / "tests" / "fixtures" / "rec"
+        own = args.wappi.resolve().parent / "tests" / "fixtures" / "rec"
         args.fixtures = own if own.is_dir() else repo_root / "tests" / "fixtures" / "rec"
 
-    wuber_scan = scan_wuber_source(args.wuber)
+    wappi_scan = scan_wappi_source(args.wappi)
     recordings = collect_recordings(
         fixtures_dir=args.fixtures,
         wtf_dir=args.wtf,
@@ -725,18 +725,18 @@ def main(argv: list[str] | None = None) -> int:
         include_sim=args.include_sim,
     )
     result = evaluate_contracts(
-        wuber_scan,
+        wappi_scan,
         recordings,
         fail_on_all_unseen=args.fail_on_all_unseen,
-        wuber_dir=args.wuber,
+        wappi_dir=args.wappi,
     )
 
     if args.gate and not recordings["seen_real"]:
-        return fail_run("no real event recordings found (WuberRec.lua under --wtf, --rec, or game-*.lua in --fixtures)")
+        return fail_run("no real event recordings found (WappiRec.lua under --wtf, --rec, or game-*.lua in --fixtures)")
 
     payload = {
-        "wuber_files_scanned": wuber_scan["files_scanned"],
-        "registered_events_count": len(wuber_scan["events"]),
+        "wappi_files_scanned": wappi_scan["files_scanned"],
+        "registered_events_count": len(wappi_scan["events"]),
         "recording_sources": recordings["sources"],
         "real_events_distinct": len(recordings["seen_real"]),
         "violations": result["violations"],
@@ -749,7 +749,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(payload, indent=2))
     else:
         print(
-            f"contract-check: scanned {payload['wuber_files_scanned']} Lua files, "
+            f"contract-check: scanned {payload['wappi_files_scanned']} Lua files, "
             f"{payload['registered_events_count']} registered events, "
             f"{len(payload['recording_sources'])} recording source(s)."
         )
@@ -766,7 +766,7 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     if args.gate:
-        g = gate_findings(wuber_scan, recordings, result, args.wuber, load_known(args.known))
+        g = gate_findings(wappi_scan, recordings, result, args.wappi, load_known(args.known))
         for line in g["fails"]:
             print(line)
         res = "fail" if g["fails"] else "pass"

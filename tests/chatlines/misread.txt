@@ -1,8 +1,8 @@
-# Lines that really fooled Wuber, one per row, with the answer it must give now.
+# Lines that really fooled Wappi, one per row, with the answer it must give now.
 # Row: expect<TAB>line<TAB>why (the why is for people, the test ignores it). Lines starting with # are skipped.
 # expect is what DR.Careful(line, "public") answers for a driver open in Orgrimmar with watch public chat on:
 #   ignore = not a buyer (nothing logged or listed, no reply)   lead = waits as a clickable lead   invite = a clear request
-# To add a row: when a real line fooled Wuber and you have fixed it, add it here with the answer it should give.
+# To add a row: when a real line fooled Wappi and you have fixed it, add it here with the answer it should give.
 # Use the neutral names the tests use (Orgrimmar, Undercity), never a real player or character name.
 # Not the chat gauntlet (tests/fixtures/gauntlet): that is a big generated sample; this is the short kept list.
 ignore	Port Orgrimmar	the bare place name in Trade (an example the author gave)
@@ -11,7 +11,7 @@ ignore	LF sleeping bag summons	real line: a summon of a thing, not a ride; no pl
 ignore	LF MAGE portal	real line (Trade, 1 Dec 2026): asks a mage for a portal and names no place; never listed
 ignore	WTS summons to Orgrimmar 1g, whisper me inv	a seller's advert taken for a buyer
 ignore	WTS summons to Orgrimmar 1g, w me	a seller's advert, short form
-ignore	[Wuber] Summons to Orgrimmar, whisper me	another driver's tagged advert is never a buyer
+ignore	[Wappi] Summons to Orgrimmar, whisper me	another driver's tagged advert is never a buyer
 ignore	wtb support org	AUD-61: support holds the letters of port, it is not a topic word
 ignore	lf important org	AUD-61: a plain word that holds sum or port
 ignore	WTB summon to Undercity	a buyer for a place this driver does not serve: logged as demand, never listed

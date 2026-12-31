@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Net/Inbox.lua.
+-- Mutation run guards for Wappi/Net/Inbox.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -11,12 +11,12 @@ local function setupClient(name, spot)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/Net/Inbox.lua guards
+-- Wappi/Net/Inbox.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Net/Inbox.lua:52 (drop statement: community channel own echo does not update comm.echoAt)
--- guards Wuber/Net/Inbox.lua:69 (drop statement: community channel peer message does not update comm.othersAt)
--- guards Wuber/Net/Inbox.lua:70 (drop statement: community channel peer message does not increment comm.heard)
+-- guards Wappi/Net/Inbox.lua:52 (drop statement: community channel own echo does not update comm.echoAt)
+-- guards Wappi/Net/Inbox.lua:69 (drop statement: community channel peer message does not update comm.othersAt)
+-- guards Wappi/Net/Inbox.lua:70 (drop statement: community channel peer message does not increment comm.heard)
 test("mutation b5 net inbox: community channel updates comm.echoAt on own echo and comm.othersAt/heard on peer", function()
 	local w, c, W = setupClient()
 	local comm = W.Mod("Net.Community").comm
@@ -34,10 +34,10 @@ test("mutation b5 net inbox: community channel updates comm.echoAt on own echo a
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Inbox.lua:142 (swap or->and: CHAT_MSG_WHISPER WTB summon from self is accepted)
--- guards Wuber/Net/Inbox.lua:144 (local value -> nil: CHAT_MSG_WHISPER ignores recent lastR[key])
--- guards Wuber/Net/Inbox.lua:145 (cmp <->>=: CHAT_MSG_WHISPER drops when lastR is old or accepts when recent)
--- guards Wuber/Net/Inbox.lua:147 (cmp ==->~=: CHAT_MSG_WHISPER duplicates rider already in W.incoming)
+-- guards Wappi/Net/Inbox.lua:142 (swap or->and: CHAT_MSG_WHISPER WTB summon from self is accepted)
+-- guards Wappi/Net/Inbox.lua:144 (local value -> nil: CHAT_MSG_WHISPER ignores recent lastR[key])
+-- guards Wappi/Net/Inbox.lua:145 (cmp <->>=: CHAT_MSG_WHISPER drops when lastR is old or accepts when recent)
+-- guards Wappi/Net/Inbox.lua:147 (cmp ==->~=: CHAT_MSG_WHISPER duplicates rider already in W.incoming)
 test("mutation b5 net inbox: CHAT_MSG_WHISPER WTB skips self, recent lastR, and existing incoming rider", function()
 	local w, d, W = setupClient(T.ANITA, "Orgrimmar")
 	local origBeacon = W.DriverBeacon
@@ -69,7 +69,7 @@ test("mutation b5 net inbox: CHAT_MSG_WHISPER WTB skips self, recent lastR, and 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Inbox.lua:160 (cmp ==->~=: non-PASSWORD_CHANGED notice clears channelPassword or PASSWORD_CHANGED ignored)
+-- guards Wappi/Net/Inbox.lua:160 (cmp ==->~=: non-PASSWORD_CHANGED notice clears channelPassword or PASSWORD_CHANGED ignored)
 test("mutation b5 net inbox: CHAT_MSG_CHANNEL_NOTICE_USER clears channelPassword only on PASSWORD_CHANGED", function()
 	local w, c, W = setupClient()
 	local BaseMod = W.Mod("Net.Base")
@@ -86,8 +86,8 @@ test("mutation b5 net inbox: CHAT_MSG_CHANNEL_NOTICE_USER clears channelPassword
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Inbox.lua:185 (swap and->or: CLUB_ADDED calls CommunityCheck when comm.startAt is nil)
--- guards Wuber/Net/Inbox.lua:186 (drop statement: CLUB_ADDED does not fire COMMUNITY)
+-- guards Wappi/Net/Inbox.lua:185 (swap and->or: CLUB_ADDED calls CommunityCheck when comm.startAt is nil)
+-- guards Wappi/Net/Inbox.lua:186 (drop statement: CLUB_ADDED does not fire COMMUNITY)
 test("mutation b5 net inbox: CLUB_ADDED fires COMMUNITY and guards CommunityCheck with comm.startAt", function()
 	local w, c, W = setupClient()
 	local comm = W.Mod("Net.Community").comm

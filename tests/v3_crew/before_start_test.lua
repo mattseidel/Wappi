@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local C = assert(loadfile(T.dir .. "/v3_crew/setup.lua"))(T)
 local TWO = { "Eve Moss", "Finn Oakley" }
 local EVE, FINN = "eve moss", "finn oakley"
-local READY = "1g to Orgrimmar\nWuber invites and whispers riders for you."
+local READY = "1g to Orgrimmar\nWappi invites and whispers riders for you."
 
 local function driver(o)
 	o = o or {}
@@ -35,7 +35,7 @@ test("v3 before Start: a friend leads the group: Start rests, and the page says 
 	eq(d.head, "Riders can't see you")
 	eq(d.text, "Eve Moss leads the group: only the leader can invite. Ask Eve Moss to make you leader.")
 	eq(d.main.label, "Start") eq(d.main.off, d.text, "a click on it says why")
-	-- a leader with Wuber is asked for the lead by Start itself
+	-- a leader with Wappi is asked for the lead by Start itself
 	DR.apps[EVE] = true
 	d = page()
 	eq(d.main.off, nil) eq(d.head, "You're ready to drive!")

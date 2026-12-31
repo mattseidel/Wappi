@@ -21,7 +21,7 @@ test("rec: real: NumTaxiNodes counts every node of the continent; REACHABLE only
 	for _, s in ipairs(DATA.seen) do
 		local w = T.newWorld()
 		local spot = s.here == "Undercity" and "Undercity" or s.here
-		local r = T.rider(w, "Wuber Rocks", { spot = spot })
+		local r = T.rider(w, "Wappi Rocks", { spot = spot })
 		w:advance(1)
 		local cont = s.here == "Undercity" and "Eastern Kingdoms" or "Kalimdor"
 		w:openTaxiMap(r, H.realTaxi(cont, s.here, { known = s.known }))
@@ -41,7 +41,7 @@ end)
 -- and -> Camp Taurajo 0 (a real answer, not a missing one), -> Crossroads 99
 test("rec: real: TaxiNodeCost as recorded, 0 included (taxi.reachable)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	w:advance(1)
 	w:openTaxiMap(r, H.realTaxi("Kalimdor", "Orgrimmar", { known = { "Crossroads", "Ratchet", "Camp Taurajo" } }))
 	local got = {}
@@ -55,7 +55,7 @@ end)
 test("rec: real: TaxiNodePosition gives the recorded positions (taxi.positions)", function()
 	local pos = fact("taxi.positions").value
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks", { spot = "Thunder Bluff" })
+	local r = T.rider(w, "Wappi Rocks", { spot = "Thunder Bluff" })
 	w:advance(1)
 	local nodes = H.realTaxi("Kalimdor", "Thunder Bluff")
 	w:openTaxiMap(r, nodes)
@@ -77,7 +77,7 @@ end)
 -- taxi.frame: "bird: the flight map is TaxiFrame" (Anita Lift, 20 Nov); size and place from SHOT-FACTS.md
 test("rec: real: the flight map is TaxiFrame, about 603 x 638 at 16, -118 (taxi.frame)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks", { spot = "Thunder Bluff" })
+	local r = T.rider(w, "Wappi Rocks", { spot = "Thunder Bluff" })
 	w:advance(1)
 	w:openTaxiMap(r, H.realTaxi("Kalimdor", "Thunder Bluff"))
 	local f = r.env.TaxiFrame
@@ -88,24 +88,24 @@ test("rec: real: the flight map is TaxiFrame, about 603 x 638 at 16, -118 (taxi.
 	eq(p .. " " .. rp .. " " .. x .. "," .. y, "TOPLEFT TOPLEFT " .. DATA.frame.x .. "," .. DATA.frame.y, "the measured place")
 	T.clean(w)
 	local w2 = T.newWorld()
-	local r2 = T.rider(w2, "Wuber Rocks")
+	local r2 = T.rider(w2, "Wappi Rocks")
 	w2:advance(1)
 	w2:openTaxiMap(r2, H.realTaxi("Kalimdor", "Orgrimmar"), { frameSize = "old" })
 	eq(r2.env.TaxiFrame:GetWidth() .. "x" .. r2.env.TaxiFrame:GetHeight(), "384x512", "the old size on request")
 	T.clean(w2)
 end)
 
--- The author's case of 21 Nov (00:08:28 to 00:10:51, eleven opens): Wuber Rocks at Thunder Bluff after a
+-- The author's case of 21 Nov (00:08:28 to 00:10:51, eleven opens): Wappi Rocks at Thunder Bluff after a
 -- ride to Orgrimmar, Orgrimmar the only place known ("1 of 22 nodes reachable"), Anita Lift open in
 -- Orgrimmar: no Skip the bird card showed then (the 2.3.3-dev build). With today's code and the real map:
 local function authorsCase(screenW, screenH)
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks", { spot = "Thunder Bluff", screenW = screenW, screenH = screenH })
+	local r = T.rider(w, "Wappi Rocks", { spot = "Thunder Bluff", screenW = screenW, screenH = screenH })
 	w:advance(15)
 	local W = r.W
 	W.drivers = W.drivers or {}
 	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3,
-		service = "Wuber", heard = r.env.GetTime() }
+		service = "Wappi", heard = r.env.GetTime() }
 	W.ride = { id = "gJBrSi", state = "done", driver = "anita lift", driverKey = "anita lift", dest = "Orgrimmar", price = 5000 }
 	w:openTaxiMap(r, H.realTaxi("Kalimdor", "Thunder Bluff", { known = { "Orgrimmar" } }))
 	w:advance(0.5)
@@ -126,7 +126,7 @@ end)
 test("rec: real: Core/Flights.lua learns the right things from the 22 real nodes (taxi.nodeids, taxi.positions)", function()
 	local w, r, W = authorsCase(1365, 768)
 	local e = W.db.flights["H|thunder bluff|orgrimmar"]
-	eq(e and e.c, 50, "the cost, as the real WuberDB.flights has it")
+	eq(e and e.c, 50, "the cost, as the real WappiDB.flights has it")
 	local n = 0
 	for k in pairs(W.db.flights) do if k:find("^H|thunder bluff|") then n = n + 1 end end
 	eq(n, 1, "only the one known route")
@@ -144,7 +144,7 @@ test("rec: real: Core/Flights.lua learns the right things from the 22 real nodes
 	local pts = 0
 	for _ in pairs(cal and cal.pts or {}) do pts = pts + 1 end
 	eq(pts, 21, "21 positions, as the real mapCal[1].pts")
-	-- the real fit (WuberDB.mapCal[1], 21 Nov 00:12): c = 0.45069867942054, f = 0.5123252224478,
+	-- the real fit (WappiDB.mapCal[1], 21 Nov 00:12): c = 0.45069867942054, f = 0.5123252224478,
 	-- b = d = -4.108e-05
 	ok(math.abs(cal.c - 0.45069867942054) < 1e-6 and math.abs(cal.f - 0.5123252224478) < 1e-6, "the same fit: " .. cal.c .. ", " .. cal.f)
 	ok(math.abs(cal.b + 4.1084571100005e-05) < 1e-9 and math.abs(cal.d + 4.1084591833974e-05) < 1e-9, "the same scale")

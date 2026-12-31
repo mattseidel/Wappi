@@ -81,7 +81,7 @@ test("setrows data: the other ways of saving", function()
 	db.thankWhisper = false eq(Rows.Value("thankText"), "", "off is an empty box")
 	put("thankText", "") eq(db.thankWhisper, false, "left empty it stays off")
 	put("thankText", "Cheers!") eq(db.thankWhisper, true) eq(db.thankText, "Cheers!")
-	db.thankWhisper = false UI.Act(Rows, "thankReset") eq(db.thankWhisper, true, "Reset puts Wuber's own words back, and sends them")
+	db.thankWhisper = false UI.Act(Rows, "thankReset") eq(db.thankWhisper, true, "Reset puts Wappi's own words back, and sends them")
 	-- Eats and Stowaways have their own switches
 	UI.Act(Rows, "set", { id = "eatsOff", on = false }) eq(c.W.Eats.IsOn(), false) UI.Act(Rows, "set", { id = "eatsOff", on = true }) eq(c.W.Eats.IsOn(), true)
 	UI.Act(Rows, "set", { id = "stowOff", on = false }) eq(Rows.Value("stowOff"), false) UI.Act(Rows, "set", { id = "stowOff", on = true }) eq(Rows.Value("stowOff"), true)
@@ -107,8 +107,8 @@ test("setrows data: which rows a page has: the switches of what is there, for th
 	eq(list[1], "groupShare")
 	ok(adv.autoAccept and adv.autoLeave and adv.thankText and adv.sending, "Advanced has the rest")
 	ok(not adv.timeValue and not adv.thankWhisper, "(3.0.0) no price for the player's time, no second row for the thank-you")
-	eq(adv.sending.sub, Rows.SENDING.text, "all of what Wuber sends")
-	-- a part of Wuber that is not built has no row
+	eq(adv.sending.sub, Rows.SENDING.text, "all of what Wappi sends")
+	-- a part of Wappi that is not built has no row
 	local eats, stow = c.W.Eats, c.W.Stow
 	c.W.Eats, c.W.Stow = nil, nil
 	rows = rowsOf(Rows.Data("riding"))
@@ -123,12 +123,12 @@ test("setrows data: which rows a page has: the switches of what is there, for th
 	T.clean(w2)
 end)
 
-test("setrows data: a row that only says what Wuber does anyway stands for whoever changed it", function()
+test("setrows data: a row that only says what Wappi does anyway stands for whoever changed it", function()
 	local w, c, Rows = player()
 	local db, st = c.W.db, c.W.UI.settings
 	local function hidden(page, id) return rowsOf(Rows.Data(page))[id].hidden and true or false end
 	for id, page in pairs({ eatsMark = "riding", ballerOthers = "riding", glowOthers = "riding" }) do
-		eq(hidden(page, id), true, id .. ": as Wuber does it")
+		eq(hidden(page, id), true, id .. ": as Wappi does it")
 		db[id] = false
 		eq(hidden(page, id), false, id .. ": switched off in an older version, so it can be switched on")
 		st.open = true
@@ -165,9 +165,9 @@ test("setrows data: what the check says", function()
 	local w, c, Rows = player()
 	eq(Rows.CheckData(nil).head, "The check isn't available in this version")
 	local good = Rows.CheckData({ { name = "Drawing", ok = true }, { name = "Map", ok = true } })
-	eq(good.good, true) eq(good.head, "All 2 checks passed. Your game runs Wuber fully.") eq(#good.lines, 2)
+	eq(good.good, true) eq(good.head, "All 2 checks passed. Your game runs Wappi fully.") eq(#good.lines, 2)
 	local bad = Rows.CheckData({ { name = "Drawing", ok = true }, { name = "Map", ok = false, detail = "no map" } })
-	eq(bad.good, false) eq(bad.head, "1 passed, 1 not working (Wuber works around them)") eq(bad.lines[2].detail, "no map")
+	eq(bad.good, false) eq(bad.head, "1 passed, 1 not working (Wappi works around them)") eq(bad.lines[2].detail, "no map")
 	-- a driver's own lines
 	c.W.Drive.Role = function() return "driver" end
 	c.W.Drive.Readiness = function() return { { text = "Shards: 0", ok = false }, { text = "Open", ok = true } } end

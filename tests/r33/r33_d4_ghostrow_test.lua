@@ -1,7 +1,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wuber TestCharacter"
+local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wappi TestCharacter"
 local SPOT = "Undercity"
 local FARE = 10000
 
@@ -20,7 +20,7 @@ local function scene()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:group(names)
@@ -60,6 +60,6 @@ test("r33 d4 AUD-106: a refused app request drops the ghost invited row the chat
 	local row = DR.customers[key(TESTCHAR)]
 	eq(#s.accepts, 0, "control: the app request was never accepted")
 	ok(row == nil or row.state ~= "invited",
-		"Wuber is still listed as '" .. tostring(row and row.state) .. "' after the refusal")
+		"Wappi is still listed as '" .. tostring(row and row.state) .. "' after the refusal")
 	T.clean(s.w)
 end)

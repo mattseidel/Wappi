@@ -10,7 +10,7 @@ local function drops(w, from)
 	local out = {}
 	for i = (from or 0) + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBERT" and e.result == 0 and e.text:match("^DROP~") then out[#out + 1] = e.text end
+		if e.prefix == "WAPPIT" and e.result == 0 and e.text:match("^DROP~") then out[#out + 1] = e.text end
 	end
 	return out
 end
@@ -18,7 +18,7 @@ end
 local function row(c, name) return c.W.Drive.customers[key(name)] end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b and H.visible(b), "the big button is drawn")
 	return c:click(b)
 end
@@ -29,7 +29,7 @@ local function reloadWith(w, client, between, edit)
 	client:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(client.allAddons or client.addons) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local sv = addon == "Wappi" and "WappiDB" or (addon .. "DB")
 		local v = rawget(client.env, sv)
 		if v == nil then v = client.saved[addon] end
 		saved[addon] = v
@@ -116,7 +116,7 @@ test("r28 AUD-49b: a saved queue from before (no came-with list) still brings th
 	local w, lock = story(true)
 	local had
 	lock = reloadWith(w, lock, nil, function(saved)
-		for _, ch in pairs(saved.Wuber.chars or {}) do
+		for _, ch in pairs(saved.Wappi.chars or {}) do
 			if type(ch) == "table" and type(ch.queue) == "table" then had = true; ch.queue.with = nil end
 		end
 	end)

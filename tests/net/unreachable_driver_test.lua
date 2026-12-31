@@ -31,7 +31,7 @@ local function makeBeaconText(overrides)
 end
 
 local function channelOf(c)
-	return c.W.CHANNEL or (c.player.channels[1] and c.player.channels[1].name) or "WuberNet"
+	return c.W.CHANNEL or (c.player.channels[1] and c.player.channels[1].name) or "WappiNet"
 end
 
 test("unreachable driver: channel beacon with no realm type -> 1 ping -> bounce drops from list/map/hidden, and their word alone lists nobody", function()
@@ -49,7 +49,7 @@ test("unreachable driver: channel beacon with no realm type -> 1 ping -> bounce 
 	W.Listen("DRIVERS", function() driversFired = driversFired + 1 end)
 
 	-- Channel beacon with no realm type (f[15] = "", f[29] = nil)
-	w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+	w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 	ok(W.drivers[ghostKey] ~= nil, "driver initially listed on channel beacon")
 	w:advance(0.2)
 
@@ -66,24 +66,24 @@ test("unreachable driver: channel beacon with no realm type -> 1 ping -> bounce 
 	-- Another channel beacon within 30 minutes (at +60s and +1700s) lists nobody. (2.9.14: it earns a question, 45 s, 5 and 30 minutes
 	-- after the bounces in a row, so that who was only logged out is back at once; it was none for 30 minutes, and then the row again.)
 	w:advance(60)
-	w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+	w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 	w:advance(0.2)
 	eq(W.drivers[ghostKey], nil, "driver stays rejected at +60s")
 	eq(countWhispers(w, T.TESTCHAR, "Q", ghost), 2, "asked again at +60s")
 	w:advance(60)
-	w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+	w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 	w:advance(20)
 	eq(countWhispers(w, T.TESTCHAR, "Q", ghost), 2, "not again a minute after the second bounce")
 	eq(W.drivers[ghostKey], nil, "and not listed")
 
 	w:advance(1560) -- total ~1700s (< 1800s)
-	w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+	w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 	w:advance(0.2)
 	eq(W.drivers[ghostKey], nil, "driver stays rejected at +1700s (< 30m)")
 	eq(countWhispers(w, T.TESTCHAR, "Q", ghost), 3, "a third question, 5 minutes after the second")
 	for _ = 1, 20 do
 		w:advance(120)
-		w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+		w:inject(ghost, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 		w:advance(0.2)
 		eq(W.drivers[ghostKey], nil, "never listed again on the channel's word")
 	end
@@ -94,7 +94,7 @@ test("unreachable driver: channel beacon with no realm type -> 1 ping -> bounce 
 	local hiddenKey = W.Key(hiddenName)
 	W.db.hidden = W.db.hidden or {}
 	W.db.hidden[hiddenKey] = true
-	w:inject(hiddenName, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+	w:inject(hiddenName, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 	w:advance(0.2)
 	ok(W.hiddenDrivers[hiddenKey] ~= nil, "hidden driver stored in W.hiddenDrivers")
 	r:fire("CHAT_MSG_SYSTEM", ("No player named '%s' is currently playing."):format(hiddenName))
@@ -117,33 +117,33 @@ test("unreachable driver: reachable channel driver with no realm type stays list
 	w:addBot(oldName) -- online on same realm, no bounce
 
 	-- Channel beacon with no realm type -> 1 ping Q
-	w:inject(oldName, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+	w:inject(oldName, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 	w:advance(0.2)
 	ok(W.drivers[oldKey] ~= nil, "reachable driver is listed")
 	eq(countWhispers(w, T.TESTCHAR, "Q", oldName), 1, "1 reachability ping Q sent on first channel beacon")
 
 	-- Repeated channel beacons within 30 minutes do not send another ping
 	w:advance(60)
-	w:inject(oldName, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+	w:inject(oldName, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 	w:advance(0.2)
 	eq(countWhispers(w, T.TESTCHAR, "Q", oldName), 1, "still 1 ping at +60s")
 
 	w:advance(1640) -- ~1700s
-	w:inject(oldName, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+	w:inject(oldName, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 	w:advance(0.2)
 	ok(W.drivers[oldKey] ~= nil, "reachable driver stays listed")
 	eq(countWhispers(w, T.TESTCHAR, "Q", oldName), 1, "still 1 ping at +1700s (< 30m)")
 
 	-- After 30 minutes (>= 1800s), at most 1 more ping is allowed
 	w:advance(120) -- ~1820s (> 1800s)
-	w:inject(oldName, makeBeaconText(), "CHANNEL", r, "WUBER", chan)
+	w:inject(oldName, makeBeaconText(), "CHANNEL", r, "WAPPI", chan)
 	w:advance(0.2)
 	eq(countWhispers(w, T.TESTCHAR, "Q", oldName), 2, "at most 1 ping per 30 minutes")
 
 	-- Driver WITH realm type (field 29 = "A") does NOT trigger reachability ping
 	local knownName = "Known Realm"
 	w:addBot(knownName)
-	w:inject(knownName, makeBeaconText({ [29] = "A" }), "CHANNEL", r, "WUBER", chan)
+	w:inject(knownName, makeBeaconText({ [29] = "A" }), "CHANNEL", r, "WAPPI", chan)
 	w:advance(0.2)
 	ok(W.drivers[W.Key(knownName)] ~= nil, "driver with field 29 listed")
 	eq(countWhispers(w, T.TESTCHAR, "Q", knownName), 0, "no reachability ping when field 29 is present")

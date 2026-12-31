@@ -1,4 +1,4 @@
--- Wuber Eats 2.6.4 step 09b: one counted Eats rating per (buyer, Mage) pair per day (Wuber/Eats/Handover.lua).
+-- Wappi Eats 2.6.4 step 09b: one counted Eats rating per (buyer, Mage) pair per day (Wappi/Eats/Handover.lua).
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "eats rating limit"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -97,9 +97,9 @@ test("eats rating limit: second Mage character on same account counts same buyer
 	w:advance(1)
 	eq(m1.W.Eats.Tally().rated, 1, "first Mage counted")
 
-	-- second Mage character on the same account (shares WuberDB)
-	local sharedDB = m1.env.WuberDB
-	local m2 = E.mage(w, MAGE2, { saved = { Wuber = sharedDB } })
+	-- second Mage character on the same account (shares WappiDB)
+	local sharedDB = m1.env.WappiDB
+	local m2 = E.mage(w, MAGE2, { saved = { Wappi = sharedDB } })
 	T.settle(w)
 	m2:setBag(5350, 40)
 	m2:setBag(5349, 20)

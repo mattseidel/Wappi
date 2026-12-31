@@ -88,11 +88,11 @@ test("v300 middle: with a gamepad's interface the quick setup leaves the game's 
 	W.GamepadUI = function() return true end
 	local function listed(name) for _, n in ipairs(c.env.UISpecialFrames) do if n == name then return true end end return false end
 	W.UI.QuickSetup.Open() w:advance(1)
-	ok(c.env.WuberQuickSetupFrame:IsShown(), "control: it is open")
-	eq(listed("WuberQuickSetupFrame"), false)
+	ok(c.env.WappiQuickSetupFrame:IsShown(), "control: it is open")
+	eq(listed("WappiQuickSetupFrame"), false)
 	W.UI.ThemePicker.RunTest() w:advance(0.2)
-	ok(c.env.WuberThemeTestFrame, "control: the show")
-	eq(listed("WuberThemeTestFrame"), false)
+	ok(c.env.WappiThemeTestFrame, "control: the show")
+	eq(listed("WappiThemeTestFrame"), false)
 	T.clean(w)
 end)
 

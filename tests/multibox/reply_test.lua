@@ -131,7 +131,7 @@ test("multibox reply: the crew turn counts only crew Warlocks that can answer: a
 	ok(counted > 0 and counted < 40, "control: with Ana counted the turns are shared (" .. counted .. " of 40 are Anita's)")
 	local was = app.version
 	app.version = "2.3.9"
-	eq(turns(), 40, "an older Wuber never answers: every turn is Anita's")
+	eq(turns(), 40, "an older Wappi never answers: every turn is Anita's")
 	app.version = was
 	A.apps[bKey] = nil
 	eq(turns(), 40, "no hello from the window: it holds no turn")
@@ -150,7 +150,7 @@ test("multibox reply: three crew windows: a stranger is whispered once, the crew
 	w:advance(5)
 	local stamped = 0
 	for _, c in ipairs(cs) do
-		local r = c.env.WuberDB.drive.replied
+		local r = c.env.WappiDB.drive.replied
 		if type(r) == "table" and r[M.key("Dan Miller")] then stamped = stamped + 1 end
 	end
 	eq(stamped, 3, "all three own windows hold the stamp")
@@ -174,7 +174,7 @@ test("multibox reply: the stamp is in the saved variables, so the hour survives 
 	M.ask(w, "Dan Miller")
 	eq(total(w, "Dan Miller"), 1, "setup: one whisper")
 	local nc = M.reload(w, cs[1])
-	local saved = nc.env.WuberDB and nc.env.WuberDB.drive and nc.env.WuberDB.drive.replied
-	ok(type(saved) == "table" and type(saved[M.key("Dan Miller")]) == "number", "the reply stamp is in WuberDB.drive.replied after the reload")
+	local saved = nc.env.WappiDB and nc.env.WappiDB.drive and nc.env.WappiDB.drive.replied
+	ok(type(saved) == "table" and type(saved[M.key("Dan Miller")]) == "number", "the reply stamp is in WappiDB.drive.replied after the reload")
 	T.clean(w)
 end)

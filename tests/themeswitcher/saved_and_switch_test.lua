@@ -22,7 +22,7 @@ test("themeswitcher: saved choice handles missing, unknown and valid values safe
 
 	-- Unknown saved value -> falls back to classic
 	local w2 = T.newWorld()
-	local c2 = T.rider(w2, T.ANA, { saved = { Wuber = { theme = "rainbow" } } })
+	local c2 = T.rider(w2, T.ANA, { saved = { Wappi = { theme = "rainbow" } } })
 	T.settle(w2)
 	eq(c2.W.db.theme, "classic", "unknown saved theme falls back to classic in InitDB")
 	eq(c2.W.Theme.ThemeId(), "classic", "ThemeId falls back to classic")
@@ -32,7 +32,7 @@ test("themeswitcher: saved choice handles missing, unknown and valid values safe
 
 	-- Valid saved value -> preserved and applied at login
 	local w3 = T.newWorld()
-	local c3 = T.rider(w3, T.ANA, { saved = { Wuber = { theme = "daylight" } } })
+	local c3 = T.rider(w3, T.ANA, { saved = { Wappi = { theme = "daylight" } } })
 	T.settle(w3)
 	eq(c3.W.db.theme, "daylight", "valid saved theme 'daylight' is preserved")
 	eq(c3.W.Theme.ThemeId(), "daylight", "ThemeId is daylight at login")
@@ -105,9 +105,9 @@ test("themeswitcher: clicking each theme choice in Settings via Client:clickOn s
 	eq(#ctl.buttons, #c.W.Theme.THEME_ORDER, "one button per theme")
 
 	-- (3.0.0: short words; not how the art is made)
-	ok(st.themeRow and st.themeRow.wuberTip, "Theme row has a tooltip")
-	local tipBody = tostring(st.themeRow.wuberTip.text or st.themeRow.wuberTip[2] or "")
-	eq(tipBody, "Changes the colours of the Wuber window at once.", "what it does")
+	ok(st.themeRow and st.themeRow.wappiTip, "Theme row has a tooltip")
+	local tipBody = tostring(st.themeRow.wappiTip.text or st.themeRow.wappiTip[2] or "")
+	eq(tipBody, "Changes the colours of the Wappi window at once.", "what it does")
 
 	-- Search finds Theme row
 	local Find = c.W.Mod("UI.Settings.Find")
@@ -127,7 +127,7 @@ test("themeswitcher: clicking each theme choice in Settings via Client:clickOn s
 		w:advance(0.2)
 		c:clickOn(btn)
 		w:advance(0.2)
-		eq(c.W.db.theme, id, id .. ": saved to WuberDB.theme after clickOn")
+		eq(c.W.db.theme, id, id .. ": saved to WappiDB.theme after clickOn")
 		eq(c.W.Theme.activeTheme, id, id .. ": activeTheme updated after clickOn")
 		eq(ctl.value, id, id .. ": control value updated")
 		ok(btn.on == true and btn.ring.parts.TL:IsShown(), id .. ": clicked button marked chosen")

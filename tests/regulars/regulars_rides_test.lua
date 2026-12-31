@@ -1,6 +1,6 @@
 -- Regulars (2.9.13): which rides count towards the lower price. Every ride with a fare does, also three in one evening; one ride
 -- paid in parts, or with a tip after it, is one; a ride on the house is none. Old log lines cannot tell and go by the clock.
--- And: whose window's rule counts, and a deal in WUBER HOUR. Loaded by tests/run.lua.
+-- And: whose window's rule counts, and a deal in WAPPI HOUR. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, RIDER = T.ANITA, T.TESTCHAR
@@ -31,7 +31,7 @@ local function pay(w, d, r, copper)
 	w:advance(3)
 end
 
--- one ride booked in Wuber; the fare both sides show; paid as given (nil: in full)
+-- one ride booked in Wappi; the fare both sides show; paid as given (nil: in full)
 local function ride(w, d, r, parts, before)
 	r.W.RequestRide("anita lift")
 	w:advance(1)
@@ -123,7 +123,7 @@ test("regulars rides 4: a ride on the house, a stranger's gold and a guild ride 
 	T.clean(w)
 end)
 
-test("regulars rides 5: old log lines go by the clock as before, and a new line is read by an older Wuber", function()
+test("regulars rides 5: old log lines go by the clock as before, and a new line is read by an older Wappi", function()
 	local w, d = world()
 	local DR, l = d.W.Drive, d.W.Drive.Log()
 	local t = d.env.time() - 90000
@@ -143,16 +143,16 @@ test("regulars rides 5: old log lines go by the clock as before, and a new line 
 	T.clean(w)
 end)
 
-test("regulars rides 6: in WUBER HOUR a regular never pays more than everybody else", function()
+test("regulars rides 6: in WAPPI HOUR a regular never pays more than everybody else", function()
 	local w, d = world()
 	local DR = d.W.Drive
 	for i = 1, 3 do DR.Log().rides[i] = table.concat({ d.env.time() - i * 86400, 20000, "Dan Miller", "Ratchet", "t", 20000 }, ",") end
 	eq(DR.RegularPrice("Dan Miller", "Ratchet"), 18000)
-	DR.WuberHourActive = function() return true end
+	DR.WappiHourActive = function() return true end
 	w:addBot("Dan Miller", { spot = "Orgrimmar" })
 	w:group({ ANITA, "Dan Miller" })
 	w:advance(3)
-	eq(DR.customers["dan miller"].price, d.W.WUBER_HOUR_PRICE)
+	eq(DR.customers["dan miller"].price, d.W.WAPPI_HOUR_PRICE)
 	T.clean(w)
 end)
 
@@ -189,10 +189,10 @@ test("regulars rides 8: a regular invited by hand costs the same in every crew w
 		local w = T.newWorld()
 		local names, cs = { ANITA, T.BOB }, {}
 		for i, n in ipairs(names) do
-			cs[i] = T.driver(w, n, { spot = "Ratchet", saved = { Wuber = { chars = { [key(n)] = {
+			cs[i] = T.driver(w, n, { spot = "Ratchet", saved = { Wappi = { chars = { [key(n)] = {
 				crew = { { name = names[3 - i], role = "lock", app = true }, { name = "Cam Helper", role = "helper", app = true } }, captain = i == 2 and ANITA or "", wizard = true, price = 2 * GOLD } } } } })
 		end
-		local mage = w:addClient("Cam Helper", { spot = "Ratchet", class = "MAGE", saved = { Wuber = { chars = { [key("Cam Helper")] = {
+		local mage = w:addClient("Cam Helper", { spot = "Ratchet", class = "MAGE", saved = { Wappi = { chars = { [key("Cam Helper")] = {
 			crew = { { name = ANITA, role = "lock", app = true } }, captain = ANITA, wizard = true, price = GOLD } } } } })
 		w:group({ names[lead], names[3 - lead], "Cam Helper" })
 		T.settle(w)

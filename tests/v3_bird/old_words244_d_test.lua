@@ -15,6 +15,6 @@ local function has(p, s) ok(src(p):find(s, 1, true) ~= nil, p .. " has: " .. s) 
 local function hasnt(p, s) ok(src(p):find(s, 1, true) == nil, p .. " still has: " .. s) end
 
 test("words244 d: Skip the bird off line", function()
-	has("Wuber/UI/Bird.lua", "Skip the bird: off. Turn Flight offers on in Settings, Riding.")
-	hasnt("Wuber/UI/Bird.lua", "off in Settings (Riding, Flight offers)")
+	has("Wappi/UI/Bird.lua", "Skip the bird: off. Turn Flight offers on in Settings, Riding.")
+	hasnt("Wappi/UI/Bird.lua", "off in Settings (Riding, Flight offers)")
 end)

@@ -5,9 +5,9 @@ setting `groupFinder` (off by default). Every player-facing word in this feature
 `Net/GroupFinder.lua` `DRAFT_WORDS`); none is approved wording. Nothing here is proven in the real game.
 
 ## The problem
-Riders hear drivers only through beacons on Wuber's hidden channel. When the channel splits into copies, or riders sit on
-another layer, they miss drivers and hear at most the [Wuber] chat advert. The game's own Group Finder list is
-realm-wide: it shows each listed player's zone and the listing's note, to every player, with or without Wuber.
+Riders hear drivers only through beacons on Wappi's hidden channel. When the channel splits into copies, or riders sit on
+another layer, they miss drivers and hear at most the [Wappi] chat advert. The game's own Group Finder list is
+realm-wide: it shows each listed player's zone and the listing's note, to every player, with or without Wappi.
 
 ## What the game allows (read from the game's own UI code for build 71037 and from LFG Forever; text only)
 | Fact | Source |
@@ -29,30 +29,30 @@ pick and tightened three of them; its advice is followed below. Its words, short
 
 | # | Question | Built here (Claude's choice) | Other option(s) | Fable |
 |---|---|---|---|---|
-| Q1 | How a driver gets listed | **A.** Wuber shows a "List me in the Group Finder" sheet with the draft note to copy and the steps; the driver posts with **Blizzard's own Post button**. Wuber never calls CreateListing, never writes a Blizzard field, never hooks Blizzard's listing frames. "Listed / not listed" comes only from `LFG_LIST_ACTIVE_ENTRY_UPDATE` + `HasActiveEntryInfo`. | B: Wuber calls CreateListing itself (unproven from addon code; cannot write the note) | A: "the only route the evidence supports". Guard: Wuber never writes, selects or hooks anything of Blizzard's. |
-| Q2 | How riders find listed drivers | **A, tightened by Fable.** A "Search the Group Finder" button (real click) runs `C_LFGList.Search`. A result marks a driver card only when its leader is a driver Wuber **already knows** (`W.drivers`) **and** its note mentions Wuber. Unknown leaders whose note mentions Wuber only add to a count line; no names, no cards. | B: unknown leaders as "unconfirmed" cards (breaks "only [Wuber] drivers"). C: read-only hook on Blizzard's browse list. | A + "known AND note mentions Wuber", else a driver listed for a dungeon looks like he offers summons. |
-| Q3 | Delisting | **A.** Only on the driver's own clicks: "Remove my listing", and the driver's Go offline click while the setting is on. Never from a timer or event. When the driver goes offline any other way while still listed, Wuber shows a "still listed" reminder with the Remove button. | B: also auto-delist from events | A: "/run is still a hardware event; it says nothing about timers". |
-| Q4 | Applicants | **A.** Wuber ignores applicants: no applicant event, no applicant API, never invites or declines from the Group Finder, never sets auto-accept. | B: a soft "X applied" hint | A; B is a later call for the maintainer. |
+| Q1 | How a driver gets listed | **A.** Wappi shows a "List me in the Group Finder" sheet with the draft note to copy and the steps; the driver posts with **Blizzard's own Post button**. Wappi never calls CreateListing, never writes a Blizzard field, never hooks Blizzard's listing frames. "Listed / not listed" comes only from `LFG_LIST_ACTIVE_ENTRY_UPDATE` + `HasActiveEntryInfo`. | B: Wappi calls CreateListing itself (unproven from addon code; cannot write the note) | A: "the only route the evidence supports". Guard: Wappi never writes, selects or hooks anything of Blizzard's. |
+| Q2 | How riders find listed drivers | **A, tightened by Fable.** A "Search the Group Finder" button (real click) runs `C_LFGList.Search`. A result marks a driver card only when its leader is a driver Wappi **already knows** (`W.drivers`) **and** its note mentions Wappi. Unknown leaders whose note mentions Wappi only add to a count line; no names, no cards. | B: unknown leaders as "unconfirmed" cards (breaks "only [Wappi] drivers"). C: read-only hook on Blizzard's browse list. | A + "known AND note mentions Wappi", else a driver listed for a dungeon looks like he offers summons. |
+| Q3 | Delisting | **A.** Only on the driver's own clicks: "Remove my listing", and the driver's Go offline click while the setting is on. Never from a timer or event. When the driver goes offline any other way while still listed, Wappi shows a "still listed" reminder with the Remove button. | B: also auto-delist from events | A: "/run is still a hardware event; it says nothing about timers". |
+| Q4 | Applicants | **A.** Wappi ignores applicants: no applicant event, no applicant API, never invites or declines from the Group Finder, never sets auto-accept. | B: a soft "X applied" hint | A; B is a later call for the maintainer. |
 | Q5 | Search category | **A, modified by Fable.** One resolver `GF.SearchCategory()`: the driver's own active entry first, then the probed constant `CATEGORY` (nil until the Lab probe), then Blizzard's own default rule (the first category among the available activities). No matching of activity names. No category: the search button is disabled with a reason and no Search call is made. | B: hard-code one id | A-modified. Risk: driver and rider categories differ; the steps name the category to choose. |
 | Q6 | Scope | **A.** Driver side and rider side both, separable (rider search + match in `Net/GroupFinder.lua`; screens in their own commits). | B: rider side only | A: "the two halves only prove out together". |
 
-One change from Q1 as asked: Wuber does **not** open Blizzard's window from its own code. Opening it from a tainted
+One change from Q1 as asked: Wappi does **not** open Blizzard's window from its own code. Opening it from a tainted
 path (`ShowUIPanel` / `LFGVanilla_ShowFrame` from addon code) is exactly the risk Fable puts first in the Lab list (it
 can taint the listing tab's state so Blizzard's Post is refused, as LFG Forever saw). The sheet says how to open it
 (the Group Finder key or the minimap eye). A one-click opener (a secure button that clicks Blizzard's eye button) is a
 follow-up once the Lab probe has the frame's name and proves the Post still works after it.
 
-## How it works (API contract, `Wuber/Net/GroupFinder.lua`, module `Net.GroupFinder`)
+## How it works (API contract, `Wappi/Net/GroupFinder.lua`, module `Net.GroupFinder`)
 - Setting `W.db.groupFinder` (default `false`), Settings toggle row (draft label). Off: every handler returns at once,
   no C_LFGList call at all, the screens look exactly as in 2.4.2.
 - `GF.On()` -> boolean.
 - **Rider:** `GF.Search()` is called only from the button's OnClick. Returns `true` or `false, reason`
   (`"off"`, `"busy"`, `"nocategory"`, `"nolfg"`). It sets a pending flag; a 15 s timer gives up.
-  `LFG_LIST_SEARCH_RESULTS_RECEIVED` is handled only while Wuber's own search is pending (a search made by Blizzard's
-  window or another addon is not Wuber's). Each result: skip any field `canaccessvalue` refuses; leader key
-  `W.Key(leaderName)`; listed when `W.drivers[key]` exists and the note contains "wuber" (any case). The listed table
+  `LFG_LIST_SEARCH_RESULTS_RECEIVED` is handled only while Wappi's own search is pending (a search made by Blizzard's
+  window or another addon is not Wappi's). Each result: skip any field `canaccessvalue` refuses; leader key
+  `W.Key(leaderName)`; listed when `W.drivers[key]` exists and the note contains "wappi" (any case). The listed table
   is replaced on every search (a driver missing from the new results is cleared) and entries expire after 10 minutes.
-  `GF.ListedZone(key)` -> zone text or nil; `GF.ExtraCount()` -> listings that mention Wuber with an unknown leader.
+  `GF.ListedZone(key)` -> zone text or nil; `GF.ExtraCount()` -> listings that mention Wappi with an unknown leader.
   `LFG_LIST_SEARCH_FAILED` ends the pending search. Fires `W.Fire("GROUPFINDER")` after each change.
 - **Driver:** `GF.MyListing()` -> boolean, from `C_LFGList.HasActiveEntryInfo()`, refreshed on
   `LFG_LIST_ACTIVE_ENTRY_UPDATE`. `GF.Delist()` only from a click: calls `C_LFGList.RemoveListing()` (in pcall) when
@@ -61,24 +61,24 @@ follow-up once the Lab probe has the frame's name and proves the Post still work
 - **Never:** CreateListing, UpdateListing, applicant calls, invites, whispers, chat, hooks on Blizzard frames.
 
 ## Draft words (for the maintainer; none is final)
-Kept in `DRAFT_WORDS` in `Net/GroupFinder.lua`. The note the driver types by hand (the game's Note box refuses paste): "Wuber summons to <dest>".
+Kept in `DRAFT_WORDS` in `Net/GroupFinder.lua`. The note the driver types by hand (the game's Note box refuses paste): "Wappi summons to <dest>".
 Buttons: "List me in the Group Finder", "Remove my listing", "Search the Group Finder". Card line: "In the Group Finder,
-<zone>". Count line: "<n> more listings mention Wuber: open the Group Finder". Reminder: "You are offline but still
+<zone>". Count line: "<n> more listings mention Wappi: open the Group Finder". Reminder: "You are offline but still
 listed in the Group Finder". Settings: "Group Finder (preview)" / "Find and be found through the game's Group Finder".
 
 ## In-game proof (the Lab step list, for the maintainer; none of this is automatable, it needs clicks and two characters)
 1. Lab probe: `/dump C_LFGList.GetAvailableActivities()` and each activity's `categoryID`; note which category a solo
    Warlock can list in. Put that id into `CATEGORY`.
 2. On the driver: turn the setting on, open Blizzard's Group Finder by its key, go to List yourself, choose the Custom category, type the draft note by hand,
-   press List me. Wuber's driver tab says Listed. No "blocked" message, and Blizzard's own follow-up search shows the listing.
-3. On a second character with Wuber: press "Search the Group Finder". The driver's card shows the Group Finder line with
+   press List me. Wappi's driver tab says Listed. No "blocked" message, and Blizzard's own follow-up search shows the listing.
+3. On a second character with Wappi: press "Search the Group Finder". The driver's card shows the Group Finder line with
    the driver's zone. Blizzard's own browse panel still works after it.
 4. Driver presses Go offline: the listing disappears (Blizzard's eye stops). Repeat with "Remove my listing".
 5. Open question (Fable): what happens to the listing when the driver invites a rider for a summon, or is not the
-   leader of his group. Watch Blizzard's eye and Wuber's status during one real ride.
+   leader of his group. Watch Blizzard's eye and Wappi's status during one real ride.
 
 ## What was built and how it is tested
-- `Wuber/Net/GroupFinder.lua` (module `Net.GroupFinder`, API above, plus `GF.Pending()`), the setting `groupFinder`
+- `Wappi/Net/GroupFinder.lua` (module `Net.GroupFinder`, API above, plus `GF.Pending()`), the setting `groupFinder`
   (Settings, Driving), the driver console's Group Finder card and its sheet, and the rider's search row, card line
   and count line (Home). Going offline by a click on the Open pill or the mini console's Close also removes the listing.
 - A fake Group Finder in the test game (`tests/lib/fake_lfglist.lua`): Search refused without a hardware click,

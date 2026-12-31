@@ -60,25 +60,25 @@ end)
 
 -- Idea 12: a blocked action: where it came from, in the report; the game's error handler at most once in 30 s
 local STACK = "[string \"=[C]\"]: in function 'x'\n" ..
-	"Interface\\AddOns\\Wuber\\Core\\Runtime.lua:480: in function <Interface\\AddOns\\Wuber\\Core\\Runtime.lua:470>\n" ..
-	"Interface\\AddOns\\Wuber\\Drive\\Invite.lua:212: in function 'go'\n" ..
+	"Interface\\AddOns\\Wappi\\Core\\Runtime.lua:480: in function <Interface\\AddOns\\Wappi\\Core\\Runtime.lua:470>\n" ..
+	"Interface\\AddOns\\Wappi\\Drive\\Invite.lua:212: in function 'go'\n" ..
 	"Interface\\AddOns\\Other\\Thing.lua:9: in main chunk"
 
-test("dec k: a blocked action is kept with the first Wuber file:line (the last five), listed in the bug report", function()
+test("dec k: a blocked action is kept with the first Wappi file:line (the last five), listed in the bug report", function()
 	local w = T.newWorld()
 	local r = T.rider(w, nil, { spot = "Undercity" })
 	T.settle(w)
 	r.env.debugstack = function() return STACK end
 	r.env.geterrorhandler = function() return function() end end
 	for i = 1, 7 do
-		r:fire("ADDON_ACTION_BLOCKED", "Wuber", "Func" .. i .. "()")
+		r:fire("ADDON_ACTION_BLOCKED", "Wappi", "Func" .. i .. "()")
 		w:advance(1)
 	end
 	eq(#w.errors, 0, table.concat(w.errors, "\n"))
 	local list = r.W.blockedAt
 	eq(#list, 5, "the last five")
 	eq(list[5].func, "Func7()")
-	eq(list[5].where, "Drive/Invite.lua:212", "the first frame in Wuber's own code, not the dispatch in Runtime.lua")
+	eq(list[5].where, "Drive/Invite.lua:212", "the first frame in Wappi's own code, not the dispatch in Runtime.lua")
 	local text = r.W.UI.Bug.Report("x")
 	ok(text:find("\nStopped by the game: ", 1, true), "the report has the line")
 	ok(text:find("Func7() from Drive/Invite.lua:212", 1, true), "and the call")
@@ -93,17 +93,17 @@ test("dec k: the game's error handler gets a blocked action at most once in 30 s
 	local got = {}
 	r.env.debugstack = function() return STACK end
 	r.env.geterrorhandler = function() return function(m) got[#got + 1] = m end end
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "A()")
+	r:fire("ADDON_ACTION_BLOCKED", "Wappi", "A()")
 	w:advance(10)
-	r:fire("ADDON_ACTION_FORBIDDEN", "Wuber", "B()")
+	r:fire("ADDON_ACTION_FORBIDDEN", "Wappi", "B()")
 	w:advance(10)
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "C()")
+	r:fire("ADDON_ACTION_BLOCKED", "Wappi", "C()")
 	eq(#got, 1, "once in the first 30 s")
 	ok(got[1]:find("A()", 1, true) and got[1]:find("Drive/Invite.lua:212", 1, true), got[1])
 	w:advance(15)
-	r:fire("ADDON_ACTION_BLOCKED", "Wuber", "D()")
+	r:fire("ADDON_ACTION_BLOCKED", "Wappi", "D()")
 	eq(#got, 2, "again after 30 s")
 	r:fire("ADDON_ACTION_BLOCKED", "SomeoneElse", "E()")
-	eq(#got, 2, "another addon's block is not Wuber's")
+	eq(#got, 2, "another addon's block is not Wappi's")
 	eq(#w.errors, 0, table.concat(w.errors, "\n"))
 end)

@@ -9,7 +9,7 @@ local function driver()
 	local w = T.newWorld()
 	local crew = { { name = "Bea Jones", role = "helper", app = false }, { name = "Cat Hill", role = "helper", app = false } }
 	local d = w:addClient(T.ANITA, { spot = "Orgrimmar", class = "WARLOCK", shards = 20, screenW = 2209, screenH = 1182, wide = true,
-		saved = { Wuber = { coach = true, chars = { [T.ANITA:lower()] = { captain = "", crew = crew } } } } })
+		saved = { Wappi = { coach = true, chars = { [T.ANITA:lower()] = { captain = "", crew = crew } } } } })
 	d.W.Char().frontDoor = true
 	w:addBot("Bea Jones", { spot = "Orgrimmar", class = "MAGE" })
 	w:group({ T.ANITA, "Bea Jones" })

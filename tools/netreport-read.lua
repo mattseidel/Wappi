@@ -1,4 +1,4 @@
--- tools/netreport-read.lua: reads a pasted /wuber netreport (its first line starts "WNR1") into a table. Lua 5.1.
+-- tools/netreport-read.lua: reads a pasted /wappi netreport (its first line starts "WNR1") into a table. Lua 5.1.
 --   lua5.1 tools/netreport-read.lua report.txt        prints every figure, one "key = value" a line
 --   loadfile("tools/netreport-read.lua")("--lib")     the functions, for tests/ui/netreport_test.lua
 -- Text around the report (a chat message, code fences) is ignored.

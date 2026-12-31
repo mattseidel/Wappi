@@ -1,4 +1,4 @@
--- Tests for DR.OopsMigrate in Wuber/Drive/Book.lua.
+-- Tests for DR.OopsMigrate in Wappi/Drive/Book.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

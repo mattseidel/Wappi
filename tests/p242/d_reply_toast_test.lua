@@ -27,7 +27,7 @@ test("p242 D: a refused auto-reply is answered after Retry (db and session recor
 	local w, a, DR, faction = openOrgDriver()
 	local ci = a.env.C_ChatInfo
 	local real = ci.SendChatMessage
-	ci.SendChatMessage = function() a:fire("ADDON_ACTION_BLOCKED", "Wuber", "SendChatMessage()") end
+	ci.SendChatMessage = function() a:fire("ADDON_ACTION_BLOCKED", "Wappi", "SendChatMessage()") end
 	sayInTrade(w, faction, "Dan Miller", "WTB summon to Orgrimmar")
 	local r = a.W.db and a.W.db.drive and a.W.db.drive.replied or {}
 	for k in pairs(r) do ok(false, "refused reply still recorded for " .. tostring(k)) end

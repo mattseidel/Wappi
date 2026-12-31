@@ -1,6 +1,6 @@
 -- Driver: "What riders want", the sheet the bounty line opens (UI/Driver/Demand.lua).
 local function bounty(place, riders, low, high, newest) return { place = place, riders = riders, low = low, high = high, newest = newest } end
-local WORDS = { "What riders want", "Places nobody summons to right now", "Riders still pay your price. Wuber never moves gold." }
+local WORDS = { "What riders want", "Places nobody summons to right now", "Riders still pay your price. Wappi never moves gold." }
 local function with(...)
 	local out = { unpack(WORDS) }
 	for _, s in ipairs({ ... }) do out[#out + 1] = s end

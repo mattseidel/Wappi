@@ -140,7 +140,7 @@ for _, step in ipairs({ 1, 5 }) do
 		ok(C.RaidOn(), "Cal's window runs raid summons before the runner leaves")
 		w:leave(DRU)
 		for _ = 1, math.ceil(20 / step) do w:advance(step) end
-		ok(not C.RaidOn(), "the runner left and Lea (no Wuber) leads: Cal's window no longer says raid summons run")
+		ok(not C.RaidOn(), "the runner left and Lea (no Wappi) leads: Cal's window no longer says raid summons run")
 		ok(next(C.raidRows) == nil, "Cal's window lists nobody: no window keeps that queue")
 		local told = 0
 		for _, t in ipairs(said) do if t:find("Raid summons stopped: the driver left", 1, true) then told = told + 1 end end

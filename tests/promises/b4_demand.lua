@@ -1,5 +1,5 @@
 -- Promises about the driver's demand view, raid view, and floating mini console.
--- New promises for Wuber/UI/Driver/Demand.lua, Raid.lua, and Mini.lua.
+-- New promises for Wappi/UI/Driver/Demand.lua, Raid.lua, and Mini.lua.
 return function(Hunt)
 	local function canDrive(sit)
 		return (sit.saved == nil or sit.saved == "fresh") and sit.group ~= "raid"
@@ -182,7 +182,7 @@ return function(Hunt)
 		id = "b4demand.folded_line_sorts_and_truncates",
 		area = "DriverDemand",
 		text = "On the folded Drive console, the demand line names the most-wanted place first with +N more, and clicking it opens the What riders want sheet showing at most 5 places.",
-		source = "Wuber/UI/Driver/Demand.lua:44-67,162-196,206-246",
+		source = "Wappi/UI/Driver/Demand.lua:44-67,162-196,206-246",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -203,7 +203,7 @@ return function(Hunt)
 			if not (v and v.demand and ctx:visible(v.demand)) then
 				ctx:fail("With active bounties on the folded Drive console, the demand summary line is not shown.", allText(ctx))
 			end
-			local txt = v.demand.text and v.demand.text.wuberText or ""
+			local txt = v.demand.text and v.demand.text.wappiText or ""
 			if not txt:find("3 riders want Gadgetzan", 1, true) or not txt:find("+4 more", 1, true) then
 				ctx:fail("The folded demand line does not show the top place and +4 more: got '" .. txt .. "'.", allText(ctx))
 			end
@@ -228,7 +228,7 @@ return function(Hunt)
 		id = "b4demand.serve_away_vs_here",
 		area = "DriverDemand",
 		text = "Clicking Serve it for a place where you are not standing keeps you on the demand sheet and tells you to go there, while clicking Serve it for where you stand opens the price and place sheet.",
-		source = "Wuber/UI/Driver/Demand.lua:89-96,108-114,135-154",
+		source = "Wappi/UI/Driver/Demand.lua:89-96,108-114,135-154",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -268,7 +268,7 @@ return function(Hunt)
 		id = "b4demand.hidden_when_watch_off_or_raid",
 		area = "DriverDemand",
 		text = "Turning Show what riders want off, or switching to raid mode, hides both the folded demand line and the unfolded Wanted nearby card.",
-		source = "Wuber/UI/Driver/Demand.lua:45-48,163-167,283",
+		source = "Wappi/UI/Driver/Demand.lua:45-48,163-167,283",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -308,7 +308,7 @@ return function(Hunt)
 		id = "b4demand.unfolded_wanted_nearby_card",
 		area = "DriverDemand",
 		text = "On the unfolded Drive console with active bounties, the Wanted nearby card shows each place's rider count, fare range (or single price when low equals high), and newest age.",
-		source = "Wuber/UI/Driver/Demand.lua:71-105,146-154,253-290",
+		source = "Wappi/UI/Driver/Demand.lua:71-105,146-154,253-290",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -329,8 +329,8 @@ return function(Hunt)
 			if not (r1 and r1:IsShown() and r2 and r2:IsShown()) then
 				ctx:fail("Wanted nearby card did not show both bounty rows.", allText(ctx))
 			end
-			local sub1 = r1.sub and r1.sub.wuberText or ""
-			local sub2 = r2.sub and r2.sub.wuberText or ""
+			local sub1 = r1.sub and r1.sub.wappiText or ""
+			local sub2 = r2.sub and r2.sub.wappiText or ""
 			if not sub1:find("3 riders", 1, true) or not sub1:find("50s", 1, true) or not sub1:find("1g", 1, true) or not sub1:find("newest", 1, true) then
 				ctx:fail("First Wanted nearby row detail is missing count/range/age: '" .. sub1 .. "'.")
 			end
@@ -344,7 +344,7 @@ return function(Hunt)
 		id = "b4demand.empty_demand_sheet",
 		area = "DriverDemand",
 		text = "When no bounties are active, the What riders want sheet says Nobody is asking for a place right now and explains that a bounty is a wish, not a payment.",
-		source = "Wuber/UI/Driver/Demand.lua:211-245",
+		source = "Wappi/UI/Driver/Demand.lua:211-245",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -373,7 +373,7 @@ return function(Hunt)
 		id = "b4demand.raid_not_here_toggle",
 		area = "DriverRaid",
 		text = "On the folded Raid page, Not here (N) starts collapsed and clicking it opens the list of absent raid members with their zones; clicking it again collapses the list.",
-		source = "Wuber/UI/Driver/Raid.lua:158-174,434-480",
+		source = "Wappi/UI/Driver/Raid.lua:158-174,434-480",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -408,7 +408,7 @@ return function(Hunt)
 		id = "b4demand.raid_not_here_plus_button",
 		area = "DriverRaid",
 		text = "On a Not here row, the + button is dimmed and does not queue the raider while raid summons are stopped, and is full brightness and queues them once raid summons are started.",
-		source = "Wuber/UI/Driver/Raid.lua:78-80,104-115",
+		source = "Wappi/UI/Driver/Raid.lua:78-80,104-115",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -459,7 +459,7 @@ return function(Hunt)
 		id = "b4demand.raid_not_here_empty_text",
 		area = "DriverRaid",
 		text = "When everyone in your raid is at the summoners' place, expanding Not here (0) says Everyone in your raid is here.",
-		source = "Wuber/UI/Driver/Raid.lua:342-347,466-475",
+		source = "Wappi/UI/Driver/Raid.lua:342-347,466-475",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -487,7 +487,7 @@ return function(Hunt)
 		id = "b4demand.raid_empty_state_and_tonight",
 		area = "DriverRaid",
 		text = "On the folded Raid page with nobody waiting, the empty card says Raid summons are stopped when stopped and Nobody waiting when started, with Summoned tonight shown below.",
-		source = "Wuber/UI/Driver/Raid.lua:414-429,481-484",
+		source = "Wappi/UI/Driver/Raid.lua:414-429,481-484",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -519,7 +519,7 @@ return function(Hunt)
 		id = "b4demand.raid_wide_side_pane",
 		area = "DriverRaid",
 		text = "When the Drive console is unfolded in raid mode, the side pane shows Raiders (N), Not here (N), and Summoners, while the folded raid list and cue are hidden.",
-		source = "Wuber/UI/Driver/Raid.lua:322-339,541-637",
+		source = "Wappi/UI/Driver/Raid.lua:322-339,541-637",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -570,7 +570,7 @@ return function(Hunt)
 		id = "b4demand.mini_shows_when_floating_and_open_close",
 		area = "DriverMini",
 		text = "When the big Drive button floats while closed, the mini console hides Pause and shows Open; clicking Open opens your service and shows both Pause and Stop driving.",
-		source = "Wuber/UI/Driver/Mini.lua:206-243,287-309,405-433",
+		source = "Wappi/UI/Driver/Mini.lua:206-243,287-309,405-433",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,
@@ -584,15 +584,15 @@ return function(Hunt)
 			if m.pause:IsShown() then
 				ctx:fail("While closed, the floating mini console still shows Pause.")
 			end
-			if m.close.label.wuberText ~= "Open" then
-				ctx:fail("While closed, the floating mini console button says '" .. tostring(m.close.label.wuberText) .. "' instead of Open.")
+			if m.close.label.wappiText ~= "Open" then
+				ctx:fail("While closed, the floating mini console button says '" .. tostring(m.close.label.wappiText) .. "' instead of Open.")
 			end
 			ctx.me:clickOn(m.close)
 			ctx:advance(0.5)
 			if not DR(ctx).IsOpen() then
 				ctx:fail("Clicking Open on the floating mini console did not open your service.")
 			end
-			if not m.pause:IsShown() or m.close.label.wuberText ~= "Stop driving" then
+			if not m.pause:IsShown() or m.close.label.wappiText ~= "Stop driving" then
 				ctx:fail("After clicking Open on the mini console, Pause is not shown or the other button does not say Stop driving.")
 			end
 		end,
@@ -602,7 +602,7 @@ return function(Hunt)
 		id = "b4demand.mini_pause_toggles_resume",
 		area = "DriverMini",
 		text = "On the floating mini console while open, clicking Pause pauses your service and changes the button to Resume, and clicking Resume resumes it.",
-		source = "Wuber/UI/Driver/Mini.lua:220-229,335,419-420",
+		source = "Wappi/UI/Driver/Mini.lua:220-229,335,419-420",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,
@@ -617,14 +617,14 @@ return function(Hunt)
 				ctx:advance(0.5)
 			end
 			local m = ensureFloatingMini(ctx)
-			if m.pause.label.wuberText ~= "Pause" then ctx:cannot("mini Pause button did not say Pause") end
+			if m.pause.label.wappiText ~= "Pause" then ctx:cannot("mini Pause button did not say Pause") end
 			ctx.me:clickOn(m.pause)
 			ctx:advance(0.5)
 			if not DR(ctx).IsPaused() then
 				ctx:fail("Clicking Pause on the floating mini console did not pause your service.")
 			end
-			if m.pause.label.wuberText ~= "Resume" then
-				ctx:fail("After pausing on the mini console, the button reads '" .. tostring(m.pause.label.wuberText) .. "' instead of Resume.")
+			if m.pause.label.wappiText ~= "Resume" then
+				ctx:fail("After pausing on the mini console, the button reads '" .. tostring(m.pause.label.wappiText) .. "' instead of Resume.")
 			end
 			ctx.me:clickOn(m.pause)
 			ctx:advance(0.5)
@@ -637,8 +637,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4demand.mini_caps_at_four_and_shows_more",
 		area = "DriverMini",
-		text = "With more than 4 riders in your queue, the floating mini console shows at most 4 rider rows and displays +N more in Wuber's Drive tab.",
-		source = "Wuber/UI/Driver/Mini.lua:368-404",
+		text = "With more than 4 riders in your queue, the floating mini console shows at most 4 rider rows and displays +N more in Wappi's Drive tab.",
+		source = "Wappi/UI/Driver/Mini.lua:368-404",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,
@@ -663,9 +663,9 @@ return function(Hunt)
 			if shown > 4 or shown == 0 then
 				ctx:fail("Floating mini console showed " .. shown .. " rows for 6 queued riders.")
 			end
-			local expectedMore = "+" .. (6 - shown) .. " more in Wuber's Drive tab"
-			if not (m.more and m.more:IsShown() and m.more.wuberText == expectedMore) then
-				ctx:fail("Floating mini console did not show '" .. expectedMore .. "' (got '" .. tostring(m.more and m.more.wuberText) .. "').")
+			local expectedMore = "+" .. (6 - shown) .. " more in Wappi's Drive tab"
+			if not (m.more and m.more:IsShown() and m.more.wappiText == expectedMore) then
+				ctx:fail("Floating mini console did not show '" .. expectedMore .. "' (got '" .. tostring(m.more and m.more.wappiText) .. "').")
 			end
 		end,
 	}
@@ -674,7 +674,7 @@ return function(Hunt)
 		id = "b4demand.drive_summary_reflects_state",
 		area = "DriverMini",
 		text = "UI.DriveSummary returns nil for a rider, Driving: closed when closed with no activity, Driving: Open or Paused when open, and Raid summons: ... in raid mode.",
-		source = "Wuber/UI/Driver/Mini.lua:533-551",
+		source = "Wappi/UI/Driver/Mini.lua:533-551",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,
@@ -718,7 +718,7 @@ return function(Hunt)
 		id = "b4demand.crew_offer_yes_no_hide",
 		area = "DriverMini",
 		text = "When a crew offer arrives, clicking No thanks dismisses it without joining, and clicking Hide them dismisses it and adds that player to your hidden list.",
-		source = "Wuber/UI/Driver/Mini.lua:46-110,147-197,491",
+		source = "Wappi/UI/Driver/Mini.lua:46-110,147-197,491",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", phone = "closed" },
 		when = canDrive,

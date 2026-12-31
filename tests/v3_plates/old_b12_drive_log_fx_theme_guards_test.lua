@@ -12,10 +12,10 @@ local function setupRider()
 end
 
 ---------------------------------------------------------------------------
--- Wuber/FX/Emblem.lua
+-- Wappi/FX/Emblem.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/FX/Emblem.lua:157 (if cond negated: heardOff expires after HEARD_TTL)
+-- guards Wappi/FX/Emblem.lua:157 (if cond negated: heardOff expires after HEARD_TTL)
 test("mutation b12 fx: emblem heard hide flag expires after 6 hours", function()
 	local w, r, W = setupRider()
 	local origP = W.PIONEERS
@@ -28,7 +28,7 @@ test("mutation b12 fx: emblem heard hide flag expires after 6 hours", function()
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Emblem.lua:177 (swap or->and: EmblemHeard ignores non-pioneers)
+-- guards Wappi/FX/Emblem.lua:177 (swap or->and: EmblemHeard ignores non-pioneers)
 test("mutation b12 fx: EmblemHeard never grants an emblem to a non-pioneer", function()
 	local w, r, W = setupRider()
 	local origP = W.PIONEERS
@@ -39,7 +39,7 @@ test("mutation b12 fx: EmblemHeard never grants an emblem to a non-pioneer", fun
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Emblem.lua:200 (cmp ==->~=: EmblemFlag returns 0 only when pioneer hid their own emblem)
+-- guards Wappi/FX/Emblem.lua:200 (cmp ==->~=: EmblemFlag returns 0 only when pioneer hid their own emblem)
 test("mutation b12 fx: EmblemFlag returns 0 only when pioneer sets myEmblem to false", function()
 	local w, r, W = setupRider()
 	local origP = W.PIONEERS
@@ -52,7 +52,7 @@ test("mutation b12 fx: EmblemFlag returns 0 only when pioneer sets myEmblem to f
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Emblem.lua:369 (cmp ==->~=: preview shows emblem only on target unit, not other plates)
+-- guards Wappi/FX/Emblem.lua:369 (cmp ==->~=: preview shows emblem only on target unit, not other plates)
 test("mutation b12 fx: emblem preview attaches only to target plate when emblems are off", function()
 	local w, r, W = setupRider()
 	w:addBot("Dee Nobody", { spot = "Orgrimmar", class = "MAGE" })
@@ -70,7 +70,7 @@ test("mutation b12 fx: emblem preview attaches only to target plate when emblems
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Emblem.lua:420 (swap and->or: preview stays active until preview.till expires)
+-- guards Wappi/FX/Emblem.lua:420 (swap and->or: preview stays active until preview.till expires)
 test("mutation b12 fx: emblem preview stays active before 120s and ends after 120s", function()
 	local w, r, W = setupRider()
 	W.Emblem.Preview(true, "rider")
@@ -84,10 +84,10 @@ test("mutation b12 fx: emblem preview stays active before 120s and ends after 12
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/FX/Nameplates.lua
+-- Wappi/FX/Nameplates.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/FX/Nameplates.lua:105 (swap and->or: hidden drivers do not get a nameplate badge)
+-- guards Wappi/FX/Nameplates.lua:105 (swap and->or: hidden drivers do not get a nameplate badge)
 test("mutation b12 fx: hidden driver does not get a nameplate badge", function()
 	local w, r, W = setupRider()
 	local key = W.Key(CAL)
@@ -98,7 +98,7 @@ test("mutation b12 fx: hidden driver does not get a nameplate badge", function()
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Nameplates.lua:139 (cmp ~=->==: GetPlate skips forbidden nameplates)
+-- guards Wappi/FX/Nameplates.lua:139 (cmp ~=->==: GetPlate skips forbidden nameplates)
 test("mutation b12 fx: GetPlate returns nil for forbidden plates and returns normal plates", function()
 	local w, r, W = setupRider()
 	local normalPlate = { IsForbidden = function() return false end }
@@ -111,7 +111,7 @@ test("mutation b12 fx: GetPlate returns nil for forbidden plates and returns nor
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Nameplates.lua:224 (cmp ==->~=: OnPlateAdded skips player unit)
+-- guards Wappi/FX/Nameplates.lua:224 (cmp ==->~=: OnPlateAdded skips player unit)
 test("mutation b12 fx: OnPlateAdded ignores player unit and attaches to other units", function()
 	local w, r, W = setupRider()
 	w:addBot(CAL, { spot = "Orgrimmar", class = "MAGE" })
@@ -123,7 +123,7 @@ test("mutation b12 fx: OnPlateAdded ignores player unit and attaches to other un
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Nameplates.lua:415 (if cond negated: TurnOnFriendlyPlates refuses in combat)
+-- guards Wappi/FX/Nameplates.lua:415 (if cond negated: TurnOnFriendlyPlates refuses in combat)
 test("mutation b12 fx: TurnOnFriendlyPlates refuses in combat and succeeds out of combat", function()
 	local w, r, W = setupRider()
 	r.player.combat = true
@@ -133,7 +133,7 @@ test("mutation b12 fx: TurnOnFriendlyPlates refuses in combat and succeeds out o
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Nameplates.lua:477 (cmp ~=->==: tooltip hook only adds line to GameTooltip)
+-- guards Wappi/FX/Nameplates.lua:477 (cmp ~=->==: tooltip hook only adds line to GameTooltip)
 test("mutation b12 fx: tooltip hook adds line to GameTooltip for driver mouseover", function()
 	local w, r, W = setupRider()
 	w:addBot(CAL, { spot = "Orgrimmar", class = "MAGE" })
@@ -142,7 +142,7 @@ test("mutation b12 fx: tooltip hook adds line to GameTooltip for driver mouseove
 	local lines = r:hover(CAL)
 	local found = false
 	for _, txt in ipairs(lines) do
-		if tostring(txt):find("Wuber driver", 1, true) then found = true end
+		if tostring(txt):find("Wappi driver", 1, true) then found = true end
 	end
 	ok(found, "GameTooltip receives driver line")
 	T.clean(w)

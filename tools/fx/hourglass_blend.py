@@ -1,4 +1,4 @@
-"""Wuber Hourglass of Stars (Item 6 / R2): 3D enchanted crystal hourglass in Blender Cycles.
+"""Wappi Hourglass of Stars (Item 6 / R2): 3D enchanted crystal hourglass in Blender Cycles.
 
 24-frame seamless BLEND flipbook (64x64 cell -> 60x60 content, rendered at 448x448 @ 160spp):
 - Frames  0..15: Upright hourglass gently levitating; deep cosmic indigo-and-gold star-sand

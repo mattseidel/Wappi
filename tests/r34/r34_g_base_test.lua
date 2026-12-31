@@ -18,7 +18,7 @@ local function login(w, name, saved, unknownAtLogin)
 end
 
 local function seed(key)
-	return { WuberDB = { chars = { [key] = { price = 7000, queue = { at = 1, list = {} } } } } }
+	return { WappiDB = { chars = { [key] = { price = 7000, queue = { at = 1, list = {} } } } } }
 end
 
 test("r34 g: AUD-142 character settings and saved queue missed when the name is unknown at login", function()
@@ -35,7 +35,7 @@ test("r34 g: AUD-142 character settings and saved queue missed when the name is 
 	local r = login(w, T.TESTCHAR, seed(key), true)
 	T.settle(w)
 	eq(r.W.myKey, key, "the name is learnt at PLAYER_ENTERING_WORLD")
-	ok(r.W.db.chars["?"] == nil, "a stray '?' character was saved in WuberDB.chars (Drive.Core ran W.Char() at login with key '?')")
+	ok(r.W.db.chars["?"] == nil, "a stray '?' character was saved in WappiDB.chars (Drive.Core ran W.Char() at login with key '?')")
 	ok(r.W.db.chars[key].queue == nil, "the character's saved rider queue was not restored at login: it was looked up under '?'")
 end)
 

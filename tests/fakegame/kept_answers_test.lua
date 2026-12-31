@@ -218,14 +218,14 @@ test("kept answers: a global replaced, hooked or broken after its first use is t
 	w.missing = nil T.clean(w)
 end)
 
-test("kept answers: a name a test asked for first is still noted when the addon asks (the lists of the API Wuber uses rest on it)", function()
+test("kept answers: a name a test asked for first is still noted when the addon asks (the lists of the API Wappi uses rest on it)", function()
 	local w, _, env = bare()
 	local used = H.used.api
 	local was = used.UnitLevel
 	used.UnitLevel = nil
 	env.UnitLevel("player") env.UnitLevel("player")
 	eq(used.UnitLevel, nil, "a test's own question is not the addon's")
-	local chunk = assert(loadstring("return UnitLevel('player')", "@" .. H.ADDONS.Wuber .. "/KeptAnswers.lua"))
+	local chunk = assert(loadstring("return UnitLevel('player')", "@" .. H.ADDONS.Wappi .. "/KeptAnswers.lua"))
 	setfenv(chunk, env) chunk()
 	local noted = used.UnitLevel
 	used.UnitLevel = was or used.UnitLevel

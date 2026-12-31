@@ -1,5 +1,5 @@
 -- The hands of the scripted rides in tests/oldnew/: what a rider, a driver, a clicker and the game do, through things that
--- both Wubers have: a click where the words are drawn (whatever lies on top there gets it, as in the game), a trade typed by
+-- both Wappis have: a click where the words are drawn (whatever lies on top there gets it, as in the game), a trade typed by
 -- hand, the game's own summon box, or a public W.* name. Not a test file itself. local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 return function(T)
 	local P = {}
@@ -42,7 +42,7 @@ return function(T)
 		return "^" .. words .. "$"
 	end
 
-	-- what an older Wuber says where 3.0 says these words (both are played)
+	-- what an older Wappi says where 3.0 says these words (both are played)
 	P.WAS = {
 		["Summon me · %s"] = "Request summon · %s", ["Summon me · %s (busy)"] = "Request summon · %s (busy)",
 		["Summon me · up to %s"] = "Request summon · up to %s", ["Summon me"] = "Request a summon", ["Stop driving"] = "Close",
@@ -102,7 +102,7 @@ return function(T)
 	end
 
 	-- the window's own tips and questions (its size, a friend with a Warlock ...) lie over Ride home until they are answered: put away.
-	-- How many there are is each Wuber's own (3.0.0 asks less), so this takes the same time with either and the script goes on at the same moment
+	-- How many there are is each Wappi's own (3.0.0 asks less), so this takes the same time with either and the script goes on at the same moment
 	function P.answer(w, c)
 		local till = w.time + 6
 		for _ = 1, 8 do
@@ -119,7 +119,7 @@ return function(T)
 	-- Drivers and crews
 	---------------------------------------------------------------------------
 
-	-- a Warlock on their own at spot, with two friends without Wuber who click the portal, open for riders
+	-- a Warlock on their own at spot, with two friends without Wappi who click the portal, open for riders
 	function P.driver(w, name, o)
 		o = o or {}
 		local d = T.driver(w, name or P.DRIVER, { spot = o.spot or P.SPOT, saved = o.saved, shards = o.shards or 20 })
@@ -153,7 +153,7 @@ return function(T)
 		eq(d.W.Drive.IsOpen(), true, d.player.name .. " is open")
 	end
 
-	-- WuberDB of a crew member, as the wizard leaves it: lock1 is the captain
+	-- WappiDB of a crew member, as the wizard leaves it: lock1 is the captain
 	function P.crewSaved(me, locks, helpers, extra)
 		local crew = {}
 		for i, list in ipairs({ locks, helpers }) do
@@ -161,10 +161,10 @@ return function(T)
 		end
 		local ch = { crew = crew, captain = me == locks[1] and "" or locks[1], wizard = true, price = 10000 }
 		for k, v in pairs(extra or {}) do ch[k] = v end
-		return { Wuber = { chars = { [key(me)] = ch } } }
+		return { Wappi = { chars = { [key(me)] = ch } } }
 	end
 
-	-- a whole crew of Wuber windows, grouped, the captain (locks[1]) open. o.extra: more saved fields of the captain
+	-- a whole crew of Wappi windows, grouped, the captain (locks[1]) open. o.extra: more saved fields of the captain
 	function P.crew(w, locks, helpers, o)
 		o = o or {}
 		local cs, names = {}, {}
@@ -186,7 +186,7 @@ return function(T)
 	-- One click on the big button, with the mouse, or with the driver's key when the script gave c.key. True when it did
 	-- something the game saw (a cast, a macro, a trade accepted).
 	function P.press(c)
-		local b = c.env.WuberDriveButton
+		local b = c.env.WappiDriveButton
 		ok(b and H.visible(b), c.player.name .. ": the big button is hidden")
 		-- a driver presses what the button says: a step that is due this very moment is drawn first (a click does only what the words say)
 		if b.plan and b.plan.title ~= c.W.Drive.Plan().title then c.world:advance(0.1) end
@@ -209,7 +209,7 @@ return function(T)
 		return r
 	end
 
-	-- these players have no Wuber Eats, on both sides. When Ride home asks for Mages changed in 3.0.0, and whoever hears that ask
+	-- these players have no Wappi Eats, on both sides. When Ride home asks for Mages changed in 3.0.0, and whoever hears that ask
 	-- says so in the next question. A script about something else leaves it out; the scripts of Eats count it (j_home_test.lua)
 	function P.noEats(...) for _, c in ipairs({ ... }) do c.W.db.eatsCard = false end end
 
@@ -229,7 +229,7 @@ return function(T)
 		r.W.UI.Show("confirm", key(name))
 		w:advance(3)
 		if first then first() end
-		P.clickWords(r, P.REQUEST, "WuberRequestButton")
+		P.clickWords(r, P.REQUEST, "WappiRequestButton")
 		w:advance(0.3)
 		ok(r.W.ride and r.W.ride.driverKey == key(name), r.player.name .. ": the click asked " .. name)
 		return r.W.ride
@@ -240,7 +240,7 @@ return function(T)
 		r.W.UI.Show("place", place)
 		w:advance(3)
 		if first then first() end
-		P.clickWords(r, "Summon me · up to %s", "WuberRequestButton")
+		P.clickWords(r, "Summon me · up to %s", "WappiRequestButton")
 		w:advance(0.3)
 		ok(r.W.Booking.State().active and r.W.ride, r.player.name .. ": the click started a booking for " .. place)
 		return r.W.ride
@@ -263,7 +263,7 @@ return function(T)
 		if not good then error(err .. "; it would ask " .. table.concat(got, ", "), 2) end
 	end
 
-	-- the whole ride after "in the group": summoned by d, two clickers without Wuber, landed, paid, five stars
+	-- the whole ride after "in the group": summoned by d, two clickers without Wappi, landed, paid, five stars
 	function P.finish(w, d, r, copper, stars)
 		P.reach(w, r, "ingroup")
 		P.cast(w, d, r.player.name)
@@ -278,7 +278,7 @@ return function(T)
 	function P.cancel(w, r)
 		if not r.W.UI.IsShown() then r.W.UI.Toggle(true) end
 		w:advance(1)
-		P.clickWords(r, { "Cancel request", "Cancel ride" }, "WuberCancelButton")
+		P.clickWords(r, { "Cancel request", "Cancel ride" }, "WappiCancelButton")
 		w:advance(1)
 		ok(not r.W.RideActive(), r.player.name .. ": the click on Cancel ended the ride (" .. tostring(P.state(r)) .. ")")
 	end
@@ -303,11 +303,11 @@ return function(T)
 		end)
 	end
 
-	-- the game's own summon box: Accept. wuber: Wuber's "Accept summon" button instead
-	function P.takeSummon(w, r, wuber)
+	-- the game's own summon box: Accept. wappi: Wappi's "Accept summon" button instead
+	function P.takeSummon(w, r, wappi)
 		P.wait(w, 20, r.player.name .. " gets the summon box", function() return r.player.pendingSummon end)
 		w:advance(2)
-		if wuber then
+		if wappi then
 			if not r.W.UI.IsShown() then r.W.UI.Toggle(true) w:advance(1) end
 			P.clickWords(r, "Accept summon")
 		elseif r.player.pendingSummon then r.env.C_SummonInfo.ConfirmSummon() end
@@ -336,7 +336,7 @@ return function(T)
 	-- again after a /reload.
 	P.oneRide = dofile(T.dir .. "/lib/old_ways.lua").oneRide
 
-	-- both clickers click (names of players without Wuber, or windows)
+	-- both clickers click (names of players without Wappi, or windows)
 	function P.portal(w, a, b)
 		ok(w:clickPortal(a), "the first clicker clicks the portal")
 		w:advance(1)

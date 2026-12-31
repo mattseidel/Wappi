@@ -138,7 +138,7 @@ test("chatgpt 265 item 3: a retry over a slow link, a cancel and a new booking w
 	T.settle(w)
 	T.goOnline(d)
 	w:advance(2)
-	w.latency = 9 -- every message takes 9 s: the rider's own Wuber sends its retry at 8 s, before any answer
+	w.latency = 9 -- every message takes 9 s: the rider's own Wappi sends its retry at 8 s, before any answer
 	T.requestVia(bob, "anita lift")
 	local idA = bob.W.ride and bob.W.ride.id
 	ok(idA, "setup: ride A asked for")
@@ -155,7 +155,7 @@ test("chatgpt 265 item 3: a retry over a slow link, a cancel and a new booking w
 	eq(bob.W.ride and bob.W.ride.id, idB, "Bob's ride is still B")
 	ok(bob.W.RideActive(), "ride B is still on: " .. tostring(T.rideState(bob)) .. " " .. tostring(bob.W.ride and bob.W.ride.reason))
 	local cb = d.W.Drive.customers[key(T.BOB)]
-	eq(cb and cb.wuberRide, idB, "the driver's card for Bob is ride B")
+	eq(cb and cb.wappiRide, idB, "the driver's card for Bob is ride B")
 	T.clean(w)
 end)
 

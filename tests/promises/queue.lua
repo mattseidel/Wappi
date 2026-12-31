@@ -103,7 +103,7 @@ return function(Hunt)
 		return ok, err
 	end
 
-	-- a stranger without Wuber whispers the driver
+	-- a stranger without Wappi whispers the driver
 	local function strangerWhisper(ctx, name, text)
 		local w = ctx.w
 		if not w:player(name) then w:addBot(name, {}) end
@@ -139,9 +139,9 @@ return function(Hunt)
 
 	local function confirmClose(ctx)
 		local env = ctx.me and ctx.me.env
-		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then
-			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-			env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS") then
+			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+			env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 			local yes = dlg and (dlg.OnAlt or dlg.OnAccept)
 			if yes then yes() end
 			ctx:advance(1)
@@ -165,7 +165,7 @@ return function(Hunt)
 		if not d.IsOpen() then ctx:na("not open") end
 		if d.IsPaused() then ctx:na("paused") end
 	end
-	-- a stranger without Wuber writes in a public channel (a real player standing somewhere: invites can reach them)
+	-- a stranger without Wappi writes in a public channel (a real player standing somewhere: invites can reach them)
 	local function publicLine(ctx, name, text, chan)
 		if not ctx.w:player(name) then ctx.w:addBot(name, {}) end
 		ctx.w:chatFrom(name, text, "CHANNEL", chan or "Trade")
@@ -298,7 +298,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "queue.adverts_not_buyers",
 		area = "Queue",
-		text = "A seller's line in public chat (another driver's [Wuber] advert, or 'wts summon to UC 70s') is never listed as a buyer.",
+		text = "A seller's line in public chat (another driver's [Wappi] advert, or 'wts summon to UC 70s') is never listed as a buyer.",
 		source = "BRIEF18 (seller adverts are ignored); universal rule: an advert is never a buyer",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
@@ -308,7 +308,7 @@ return function(Hunt)
 			free(ctx, "Sam Seller", "Ada Advert")
 			openDrive(ctx)
 			publicLine(ctx, "Sam Seller", "wts summon to ratchet 70s, whisper me")
-			publicLine(ctx, "Ada Advert", "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver, get the Wuber addon on CurseForge")
+			publicLine(ctx, "Ada Advert", "[Wappi] Summons to Ratchet 50s - I'm a Wappi driver, get the Wappi addon on GitHub")
 			ctx:advance(3)
 			for _, n in ipairs({ "Sam Seller", "Ada Advert" }) do
 				if stateOf(ctx, n) then
@@ -563,7 +563,7 @@ return function(Hunt)
 				if not c0 or c0.thanked then ctx:na("the click that opened the Drive tab hit the big button and thanked the rider") end
 			end
 			if not has(ctx, "^Thank ") then ctx:fail("A rider has paid you by trade and the big button does not say Thank.", allText(ctx)) end
-			local b = ctx.me.env.WuberDriveButton
+			local b = ctx.me.env.WappiDriveButton
 			if not (b and ctx:visible(b)) then ctx:na("no big button on screen") end
 			local before = #myWhispers(ctx, rider)
 			ctx.me:click(b)
@@ -575,7 +575,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "queue.away_guard_pauses",
 		area = "Queue",
-		text = "If a rider sits in your group for 4 minutes with no summon, Wuber pauses you and rings, so nobody waits for nothing.",
+		text = "If a rider sits in your group for 4 minutes with no summon, Wappi pauses you and rings, so nobody waits for nothing.",
 		source = "Settings tooltip (Pause me if I'm away)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
@@ -589,7 +589,7 @@ return function(Hunt)
 			ctx:advance(270)
 			if not inGroup(ctx, "Zed Quick") then ctx:na("the rider left") end
 			if not DR(ctx).IsPaused() then
-				ctx:fail("A rider sat in your group for over four minutes and you never summoned them: with 'Pause me if I'm away' on, Wuber has not paused you.", allText(ctx))
+				ctx:fail("A rider sat in your group for over four minutes and you never summoned them: with 'Pause me if I'm away' on, Wappi has not paused you.", allText(ctx))
 			end
 		end,
 	}
@@ -641,7 +641,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "queue.careful_auto",
 		area = "Queue",
-		text = "Wuber never invites a seller by itself: every rider it invited by itself asked in words the careful rule calls a clear request when it invited them. (job 146: a rider who carries the Oops mark was invited before the Oops taught Wuber those words as a wrong invite, so they are skipped.)",
+		text = "Wappi never invites a seller by itself: every rider it invited by itself asked in words the careful rule calls a clear request when it invited them. (job 146: a rider who carries the Oops mark was invited before the Oops taught Wappi those words as a wrong invite, so they are skipped.)",
 		source = "Drive.Careful (DR.Careful)",
 		kind = "always",
 		check = function(ctx)

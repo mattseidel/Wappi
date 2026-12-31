@@ -7,7 +7,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function openTrade()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	w:advance(2)
 	ok(w:openTrade(r, d), "the trade opens")
 	w:advance(1)

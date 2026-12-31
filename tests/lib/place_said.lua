@@ -1,4 +1,4 @@
--- What players call the places, for tests/localisation/place_words_old_test.lua and place_chat_test.lua, and the two Wubers those hold
+-- What players call the places, for tests/localisation/place_words_old_test.lua and place_chat_test.lua, and the two Wappis those hold
 -- side by side: today's and the last release's.
 --   local S = dofile(T.dir .. "/lib/place_said.lua")(T, G)   S.TAG, S.SAID, S.each(list, fn), S.pair(side, lang), S.lacks(why)
 return function(T, G)

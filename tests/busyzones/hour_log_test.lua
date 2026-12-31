@@ -84,7 +84,7 @@ test("hourlog: opening Home with no open driver marks empty; opening with an ope
 	local W = r.W
 	local hk = hourKeyAt(r.env.time())
 
-	-- Open Home with no open drivers (3.0.0: Home says "Searching..." until Wuber has listened long enough, W.NotListenedYet; only then is it empty)
+	-- Open Home with no open drivers (3.0.0: Home says "Searching..." until Wappi has listened long enough, W.NotListenedYet; only then is it empty)
 	r.W.UI.Show("home")
 	w:advance(95)
 	local b = (W.db.hourLog or {})[hk]
@@ -132,7 +132,7 @@ test("hourlog: old buckets (>35 days) are dropped on login, traffic cannot excee
 	local oldBucket = hourKeyAt(todayNoon - 40 * 86400)
 
 	local saved = {
-		Wuber = {
+		Wappi = {
 			hourLog = {
 				[oldBucket] = { drivers = 5, asks = 5, nobody = 5, empty = 5 },
 				[yesterday20] = { drivers = 2, asks = 4, nobody = 1, empty = 3 },

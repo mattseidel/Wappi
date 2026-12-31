@@ -67,7 +67,7 @@ test("living contrast: with the look picked before the window first opens, Ride 
 		eq(#w.errors, 0, id .. ": Lua errors (" .. table.concat(w.errors, "; ") .. ")")
 		T.clean(w)
 	end
-	ok(counted.n > #LOOKS * 17, "texts measured (" .. counted.n .. ")") -- (the tab of Wuber Eats is a painted sign: one text less a look; 3.0.0: Home has no OpenMap line and no "looking for drivers" line: two less)
+	ok(counted.n > #LOOKS * 17, "texts measured (" .. counted.n .. ")") -- (the tab of Wappi Eats is a painted sign: one text less a look; 3.0.0: Home has no OpenMap line and no "looking for drivers" line: two less)
 	eq(#bad, 0, #bad .. " texts under " .. MIN .. ":1 -- " .. table.concat(bad, "; ", 1, math.min(#bad, 40)))
 end)
 
@@ -191,7 +191,7 @@ test("living contrast: Glass 0 and 40 percent keep every text on Ride, Drive and
 			W.Theme.SetTheme(id)
 			w:advance(0.5)
 			eq(W.Theme.GlassPercent(), glass, id .. ": Glass " .. glass)
-			local art = win.wuberPhoneArt
+			local art = win.wappiPhoneArt
 			ok(art ~= nil, id .. ": the phone art is made")
 			local gf = art and art.glassFrame
 			if glass > 0 then
@@ -201,7 +201,7 @@ test("living contrast: Glass 0 and 40 percent keep every text on Ride, Drive and
 					ok(gf:GetFrameLevel() > W.UI.state.win:GetFrameLevel(), id .. ": the backdrop is above the screen fill")
 					ok(rideBody and gf:GetFrameLevel() < rideBody:GetFrameLevel(), id .. ": the backdrop is under every page")
 					local layers = 0
-					for _, lt in ipairs(art.glassLayers) do if lt:IsShown() and lt.wuberWrap == "REPEAT" then layers = layers + 1 end end
+					for _, lt in ipairs(art.glassLayers) do if lt:IsShown() and lt.wappiWrap == "REPEAT" then layers = layers + 1 end end
 					eq(layers, 3, id .. ": the skin's three repeating material layers drift on the backdrop")
 				end
 			else
@@ -240,7 +240,7 @@ test("living contrast: Glass 0 and 40 percent keep every text on Ride, Drive and
 	w:advance(0.5)
 	eq(W.Theme.GlassPercent(), 0, "classic: Glass has no effect")
 	eq(W.Theme.glassK, 1, "classic: card fills stay solid")
-	local art = win.wuberPhoneArt
+	local art = win.wappiPhoneArt
 	ok(not (art and art.glassFrame and art.glassFrame:IsShown()), "classic: no drifting backdrop")
 	eq(#w.errors, 0, "Lua errors (" .. table.concat(w.errors, "; ") .. ")")
 	T.clean(w)
@@ -263,8 +263,8 @@ test("living glass: slider rules (named Glass, 0-40%, default 20, no tooltip/sub
 	ok(gr ~= nil, "Glass slider row exists")
 	eq(gr.titleText, "Glass", "slider row named exactly 'Glass'")
 	eq(gr.subText, "", "no explaining text on Glass row")
-	ok(gr.wuberTip == nil, "no tooltip on Glass row")
-	ok(gs.wuberTip == nil, "no tooltip on Glass slider")
+	ok(gr.wappiTip == nil, "no tooltip on Glass row")
+	ok(gs.wappiTip == nil, "no tooltip on Glass slider")
 	eq(gr:IsShown(), false, "Glass row hidden on classic")
 
 	-- Static theme (daylight): still 0% effect and hidden
@@ -302,7 +302,7 @@ test("living glass: slider rules (named Glass, 0-40%, default 20, no tooltip/sub
 	ok(math.abs(midAlpha(flatSolid.bg) - 1.0) < 0.01, "opts.solid T.FlatCard stays opaque")
 	eq(glassCard:GetAlpha(), 1, "card frame alpha is never lowered")
 	eq(txt:GetEffectiveAlpha(), 1, "child text alpha stays 1.0")
-	local art = W.UI.state.win.wuberPhoneArt
+	local art = W.UI.state.win.wappiPhoneArt
 	local dlGrad = art and art.glassBase and S[art.glassBase] and S[art.glassBase].gradient
 	ok(dlGrad ~= nil, "daylight_deluxe glassBase has gradient")
 	if dlGrad then
@@ -393,7 +393,7 @@ end
 
 local function texName(tx)
 	local o = tx.obj
-	return tostring(tx.s.texture):gsub("^.*[/\\]", "") .. "/" .. tostring(o.wuberColor or (o:GetParent() and o:GetParent().bg and o:GetParent().bg.colour) or "fixed")
+	return tostring(tx.s.texture):gsub("^.*[/\\]", "") .. "/" .. tostring(o.wappiColor or (o:GetParent() and o:GetParent().bg and o:GetParent().bg.colour) or "fixed")
 		.. "@L" .. tostring(tx.z[2]) .. "/" .. tostring(tx.s.layer) .. tostring(tx.s.sublevel or 0)
 end
 
@@ -411,7 +411,7 @@ local function under(list, z, x, y, top)
 	for i = #list, 1, -1 do
 		local tx = list[i]
 		if E.above(z, tx.z) and tx.z[2] < top and x >= tx.box.l and x <= tx.box.r and y >= tx.box.b and y <= tx.box.t then
-			if tx.obj.wuberGlass then return "layer" end
+			if tx.obj.wappiGlass then return "layer" end
 			local blend = tx.s.blend
 			if blend ~= "ADD" and blend ~= "MOD" and solidAt(tx, x, y) >= 0.5 then return texName(tx) end
 		end
@@ -498,7 +498,7 @@ test("living glass stack: Glass 0 draws no layers and keeps every card solid; Re
 	local client = S[c.env.UIParent].client
 	local layers = 0
 	for _, obj in ipairs(client.widgets) do
-		if obj.wuberGlass and shown(obj) then layers = layers + 1 end
+		if obj.wappiGlass and shown(obj) then layers = layers + 1 end
 	end
 	eq(layers, 0, "Glass 0: no drifting layer is shown")
 	eq(W.Theme.glassK, 1, "Glass 0: card fills solid")
@@ -510,7 +510,7 @@ test("living glass stack: Glass 0 draws no layers and keeps every card solid; Re
 	client = S[c.env.UIParent].client
 	local list, coords = {}, {}
 	for _, obj in ipairs(client.widgets) do
-		if obj.wuberGlass and shown(obj) then list[#list + 1] = obj coords[obj] = table.concat(S[obj].texCoord or {}, ",") end
+		if obj.wappiGlass and shown(obj) then list[#list + 1] = obj coords[obj] = table.concat(S[obj].texCoord or {}, ",") end
 	end
 	ok(#list >= 3, "Reduce motion: the layers stay shown (" .. #list .. ")")
 	w:advance(2)
@@ -577,7 +577,7 @@ local function phoneScene(W, client, pr, id)
 end
 
 test("living glass stack: shots of Home at Glass 0, 20 and 40 in two skins are written for the picture tool", function()
-	local dir = os.getenv("WUBER_SHOTS_DIR")
+	local dir = os.getenv("WAPPI_SHOTS_DIR")
 	local written = 0
 	for _, skin in ipairs({ "arcane_plasma", "daylight_deluxe" }) do
 		for _, glass in ipairs({ 0, 20, 40 }) do

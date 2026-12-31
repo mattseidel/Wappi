@@ -1,11 +1,11 @@
--- Tests: every event in H.KNOWN_EVENTS that Wuber listens to fires its handler when fired through the fake.
+-- Tests: every event in H.KNOWN_EVENTS that Wappi listens to fires its handler when fired through the fake.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 -- Minimal valid arguments for events whose handlers expect non-nil parameters.
 local ARGS = {
-	ADDON_LOADED = { "Wuber" },
-	CHAT_MSG_ADDON = { "WUBER", "PING", "WHISPER", "Mia Runner" },
+	ADDON_LOADED = { "Wappi" },
+	CHAT_MSG_ADDON = { "WAPPI", "PING", "WHISPER", "Mia Runner" },
 	CHAT_MSG_CHANNEL = { "hello", "Mia Runner", "", "", "", "", 0, 1, "General" },
 	CHAT_MSG_CHANNEL_NOTICE = { "YOU_JOINED", "", "", "", "", "", 0, 1, "General" },
 	CHAT_MSG_CHANNEL_NOTICE_USER = { "OWNER_CHANGED", "Mia Runner", "", "", "", "", 0, 1, "General" },
@@ -34,7 +34,7 @@ local ARGS = {
 	UNIT_SPELLCAST_SUCCEEDED = { "player", "cast1", 698 },
 }
 
-test("fakegame b7: every H.KNOWN_EVENTS event Wuber listens to runs its handler when fired", function()
+test("fakegame b7: every H.KNOWN_EVENTS event Wappi listens to runs its handler when fired", function()
 	local w = T.newWorld()
 	local c = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -60,8 +60,8 @@ test("fakegame b7: every H.KNOWN_EVENTS event Wuber listens to runs its handler 
 		end
 	end
 
-	ok(#listened > 30, "Wuber listens to >30 H.KNOWN_EVENTS (got " .. #listened .. ")")
-	ok(#notListened > 0, "some H.KNOWN_EVENTS are not listened to by Wuber (" .. #notListened .. ")")
+	ok(#listened > 30, "Wappi listens to >30 H.KNOWN_EVENTS (got " .. #listened .. ")")
+	ok(#notListened > 0, "some H.KNOWN_EVENTS are not listened to by Wappi (" .. #notListened .. ")")
 
 	local fired = {}
 	local hooked = {}

@@ -1,5 +1,5 @@
--- Review of 2.8.1, note 6: the closed (idle) driver console redraws only every 30 s since 2.8.1 (Wuber/Drive/Ready.lua,
--- DR.Tick). The crew's "silent" mark (a crew member not heard for 45 s, Wuber/Drive/Core.lua) and the Soul Shard
+-- Review of 2.8.1, note 6: the closed (idle) driver console redraws only every 30 s since 2.8.1 (Wappi/Drive/Ready.lua,
+-- DR.Tick). The crew's "silent" mark (a crew member not heard for 45 s, Wappi/Drive/Core.lua) and the Soul Shard
 -- counts must still show on time: the console is redrawn on those changes, not on a fast full timer.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

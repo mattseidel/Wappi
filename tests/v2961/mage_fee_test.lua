@@ -1,4 +1,4 @@
--- 2.9.9, Wuber Eats: an order asks at most the fee the buyer could read. A fee that has only just risen under the player's hand
+-- 2.9.9, Wappi Eats: an order asks at most the fee the buyer could read. A fee that has only just risen under the player's hand
 -- orders nothing: the sheet says so and shows the new one, and the next press orders at it. "Order again" begins with the fee
 -- just paid; a dearer one is told first. (3.0.0: its button always says the fee of now, so a dearer one that has stood there counts.)
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "2961 mage fee"
@@ -114,10 +114,10 @@ local function served()
 	c.again = nil
 	local function find(f)
 		for _, kid in ipairs({ f:GetChildren() }) do
-			if kid.wuberStrip then c.again = kid.wuberStrip.again end
+			if kid.wappiStrip then c.again = kid.wappiStrip.again end
 			find(kid)
 		end
-		if f.wuberStrip then c.again = f.wuberStrip.again end
+		if f.wappiStrip then c.again = f.wappiStrip.again end
 	end
 	find(c.card)
 	ok(c.again and T.H.visible(c.again), "setup: Order again shows")

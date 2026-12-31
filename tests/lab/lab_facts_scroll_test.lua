@@ -1,11 +1,11 @@
--- Tests for WuberLabFactsPanel height cap, scrolling, wheel/slider sync, and unconditional OnDragStop
--- in lab/WuberLab/GameFacts.lua.
+-- Tests for WappiLabFactsPanel height cap, scrolling, wheel/slider sync, and unconditional OnDragStop
+-- in lab/WappiLab/GameFacts.lua.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-H.ADDONS.WuberLab = LAB_DIR
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+H.ADDONS.WappiLab = LAB_DIR
 
 local function setup(screenH)
 	local w = newWorld({})
@@ -14,7 +14,7 @@ local function setup(screenH)
 		class = "WARLOCK",
 		level = 60,
 		money = 100000,
-		addons = { "Wuber", "WuberLab" },
+		addons = { "Wappi", "WappiLab" },
 	})
 	settle(w)
 	if screenH then
@@ -35,9 +35,9 @@ end
 
 test("facts_scroll: panel height is capped at 0.78 * screenH with positive scroll range and visible slider", function()
 	local _, c, done = setup(768)
-	c.ns.WuberLab.GameFacts.Open()
-	local panel = c.env.WuberLabFactsPanel
-	ok(panel ~= nil, "WuberLabFactsPanel created")
+	c.ns.WappiLab.GameFacts.Open()
+	local panel = c.env.WappiLabFactsPanel
+	ok(panel ~= nil, "WappiLabFactsPanel created")
 
 	local screenH = c.env.UIParent:GetHeight()
 	local panelH = panel:GetHeight()
@@ -61,9 +61,9 @@ end)
 
 test("facts_scroll: tall screen with no overflow hides slider and clamps scroll to 0", function()
 	local _, c, done = setup(3000)
-	c.ns.WuberLab.GameFacts.Open()
-	local panel = c.env.WuberLabFactsPanel
-	ok(panel ~= nil, "WuberLabFactsPanel created")
+	c.ns.WappiLab.GameFacts.Open()
+	local panel = c.env.WappiLabFactsPanel
+	ok(panel ~= nil, "WappiLabFactsPanel created")
 
 	local scroll, sb = findChildrenByType(panel)
 	ok(scroll ~= nil and sb ~= nil, "ScrollFrame and Slider created")
@@ -82,8 +82,8 @@ end)
 
 test("facts_scroll: mouse wheel and slider stay in sync and clamp to [0, maxScroll]", function()
 	local _, c, done = setup(768)
-	c.ns.WuberLab.GameFacts.Open()
-	local panel = c.env.WuberLabFactsPanel
+	c.ns.WappiLab.GameFacts.Open()
+	local panel = c.env.WappiLabFactsPanel
 	local scroll, sb = findChildrenByType(panel)
 	local _, maxScroll = sb:GetMinMaxValues()
 	ok(maxScroll > 0, "positive scroll range")
@@ -136,8 +136,8 @@ end)
 
 test("facts_scroll: OnDragStop calls StopMovingOrSizing even if combat starts mid-drag", function()
 	local _, c, done = setup(768)
-	c.ns.WuberLab.GameFacts.Open()
-	local panel = c.env.WuberLabFactsPanel
+	c.ns.WappiLab.GameFacts.Open()
+	local panel = c.env.WappiLabFactsPanel
 
 	local starts, stops = 0, 0
 	local origStart = panel.StartMoving

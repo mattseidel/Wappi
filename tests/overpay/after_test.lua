@@ -1,5 +1,5 @@
 -- UI.Overpay after the trade (version 3): the note and the chat line of the rider who paid far too much and of the driver whose window got the
--- gold, once a trade, gone by itself. And the chat line of a rider blocked by Wuber itself for not paying. Loaded by tests/run.lua.
+-- gold, once a trade, gone by itself. And the chat line of a rider blocked by Wappi itself for not paying. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local ANITA, TESTCHAR = T.ANITA, T.TESTCHAR
@@ -31,7 +31,7 @@ local function trade(w, a, b, copper, cancel)
 	w:advance(4)
 end
 
--- a driver and a rider with Wuber, the rider in the group (landed: at the driver's)
+-- a driver and a rider with Wappi, the rider in the group (landed: at the driver's)
 local function both(order, landed, prepare)
 	local w = T.newWorld()
 	w.tradeOrder = order
@@ -63,7 +63,7 @@ local function both(order, landed, prepare)
 	return w, d, r, ride
 end
 
--- a driver alone and riders with no Wuber, in the group
+-- a driver alone and riders with no Wappi, in the group
 local function plain(names)
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -91,11 +91,11 @@ test("overpay after: 85g for 1g - a note and one chat line for each of the two, 
 		local M = r.W.Money
 		local a, b = note(r), note(d)
 		ok(a, order .. ": the rider's note") ok(b, order .. ": the driver's note")
-		eq(a.gold.text.wuberText, M(850000)) eq(b.gold.text.wuberText, M(850000))
-		eq(a.line.text.wuberText, "You paid Anita Lift 85g, not 1g.", order)
-		eq(a.ask.text.wuberText, "Not a tip? Ask for 84g back.", order)
-		eq(b.line.text.wuberText, r.W.ShowName(TESTCHAR, "rider", "as") .. " paid you 85g, not 1g.", order)
-		eq(b.ask.text.wuberText, "Not a tip? Hand back 84g.", order)
+		eq(a.gold.text.wappiText, M(850000)) eq(b.gold.text.wappiText, M(850000))
+		eq(a.line.text.wappiText, "You paid Anita Lift 85g, not 1g.", order)
+		eq(a.ask.text.wappiText, "Not a tip? Ask for 84g back.", order)
+		eq(b.line.text.wappiText, r.W.ShowName(TESTCHAR, "rider", "as") .. " paid you 85g, not 1g.", order)
+		eq(b.ask.text.wappiText, "Not a tip? Hand back 84g.", order)
 		local n, line = lines(r, PAID)
 		eq(n, 1, order .. ": one line in the rider's chat")
 		ok(line:find("85g", 1, true) and line:find("1g", 1, true) and line:find("84g", 1, true) and line:find("Anita", 1, true), line)
@@ -154,9 +154,9 @@ test("overpay after: a fare paid in two parts - the second is held against what 
 	trade(w, d, r, 5000)
 	eq(note(r), nil, "a part") eq(note(d), nil)
 	trade(w, d, r, 350000)
-	eq(note(r).line.text.wuberText, "You paid Anita Lift 35g, not 50s.")
-	eq(note(r).ask.text.wuberText, "Not a tip? Ask for 34g 50s back.")
-	eq(note(d).ask.text.wuberText, "Not a tip? Hand back 34g 50s.")
+	eq(note(r).line.text.wappiText, "You paid Anita Lift 35g, not 50s.")
+	eq(note(r).ask.text.wappiText, "Not a tip? Ask for 34g 50s back.")
+	eq(note(d).ask.text.wappiText, "Not a tip? Hand back 34g 50s.")
 	T.clean(w)
 	w, d, r = both(nil, false)
 	trade(w, d, r, 850000)
@@ -178,12 +178,12 @@ test("overpay after: a second trade once the fare is paid is a gift, not a slip 
 	T.clean(w)
 end)
 
-test("overpay after: a rider without Wuber - the driver's note works alone", function()
+test("overpay after: a rider without Wappi - the driver's note works alone", function()
 	local w, d, DR = plain({ DAN })
 	trade(w, d, w:player(DAN), 850000)
 	eq(DR.customers[key(DAN)] and DR.customers[key(DAN)].paid, 850000, "control: counted")
-	eq(note(d).line.text.wuberText, "Dan Miller paid you 85g, not 1g.")
-	eq(note(d).ask.text.wuberText, "Not a tip? Hand back 84g.")
+	eq(note(d).line.text.wappiText, "Dan Miller paid you 85g, not 1g.")
+	eq(note(d).ask.text.wappiText, "Not a tip? Hand back 84g.")
 	eq(lines(d, GOT), 1)
 	T.clean(w)
 end)
@@ -207,10 +207,10 @@ test("overpay after: two at once are shown one after the other", function()
 	local w, d = plain({ DAN, EVE })
 	trade(w, d, w:player(DAN), 850000)
 	trade(w, d, w:player(EVE), 950000)
-	ok(note(d).line.text.wuberText:find("Dan", 1, true), "the first stays")
+	ok(note(d).line.text.wappiText:find("Dan", 1, true), "the first stays")
 	eq(lines(d, GOT), 2, "both in the chat at once")
 	w:advance(18)
-	ok(note(d).line.text.wuberText:find("Eve", 1, true), "then the second")
+	ok(note(d).line.text.wappiText:find("Eve", 1, true), "then the second")
 	w:advance(22)
 	eq(note(d), nil, "then none")
 	T.clean(w)
@@ -225,7 +225,7 @@ test("overpay after: BALLER MODE and a chosen tip are what the rider meant to pa
 	trade(w, d, r, r.W.UI.PayTotal(ride))
 	eq(note(r), nil, "the rider") eq(note(d), nil, "the driver")
 	T.clean(w)
-	-- (half of the fare is paid: the rest and the 5g on top are 11 times what is left, and just what their Wuber asked for)
+	-- (half of the fare is paid: the rest and the 5g on top are 11 times what is left, and just what their Wappi asked for)
 	w, d, r, ride = both(nil, true)
 	trade(w, d, r, 5000)
 	ok(r.W.SetBaller(true), "BALLER MODE")
@@ -269,7 +269,7 @@ test("overpay after: a crew - only the window that got the gold says so", functi
 	local ANA, BEA = "Ana Smith", "Bea Jones"
 	local w = H.NewWorld({})
 	local function member(name, other, captain)
-		return w:addClient(name, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(name)] = {
+		return w:addClient(name, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(name)] = {
 			crew = { { name = other, role = "lock", app = true } }, captain = captain, wizard = true } } } } })
 	end
 	local a, b = member(ANA, BEA, ""), member(BEA, ANA, ANA)
@@ -293,8 +293,8 @@ test("overpay after: a crew - only the window that got the gold says so", functi
 	T.clean(w)
 end)
 
-test("overpay after: Wuber types, changes and presses nothing", function()
-	local f = assert(io.open(T.dir .. "/../Wuber/UI/Overpay.lua", "rb"))
+test("overpay after: Wappi types, changes and presses nothing", function()
+	local f = assert(io.open(T.dir .. "/../Wappi/UI/Overpay.lua", "rb"))
 	local code = f:read("*a"):gsub("%-%-[^\n]*", "")
 	f:close()
 	for _, name in ipairs({ "SetTradeMoney", "AcceptTrade", "CancelTrade", "CloseTrade", "MoneyInputFrame", "SendChatMessage", "%.Send%(" }) do
@@ -335,7 +335,7 @@ test("blocked for not paying: one line in the driver's own chat says who, how mu
 	eq(lines(a, BLOCKED), 1, "never again")
 	T.clean(w)
 end)
-test("blocked for not paying: no line when nobody was blocked by Wuber itself", function()
+test("blocked for not paying: no line when nobody was blocked by Wappi itself", function()
 	local w, a, DR = unpaid({ autoBlock = false })
 	eq(DR.BlockEntry(key(DAN)), nil, "control: not blocked")
 	eq(lines(a, "blocked now"), 0)

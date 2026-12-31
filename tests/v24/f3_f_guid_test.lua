@@ -1,4 +1,4 @@
--- Wuber 2.4 fix round 3, group F: the sender's GUID (chat event argument 12) is kept beside the name on a
+-- Wappi 2.4 fix round 3, group F: the sender's GUID (chat event argument 12) is kept beside the name on a
 -- rider or lead record, so a later whisper or group fact for the same person under another name shape matches
 -- it. In-memory only. Loaded by tests/run.lua with its helper table T.
 local T = ...

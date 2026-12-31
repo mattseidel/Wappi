@@ -25,7 +25,7 @@ local function driver(n)
 	for i = 1, math.min(2500, n) do asks[i] = ("%d,match,%s,m,Undercity,LF summon"):format(H.EPOCH - (2501 - i) * 700, nameOf(i)) end
 	local w = T.newWorld({ frameStep = 1 })
 	local c = w:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK",
-		saved = { Wuber = { drive = { v = 1, log = { v = 1, rides = rides, asks = asks }, stats = { rides = n, copper = n * 20000, tips = 0 } } } } })
+		saved = { Wappi = { drive = { v = 1, log = { v = 1, rides = rides, asks = asks }, stats = { rides = n, copper = n * 20000, tips = 0 } } } } })
 	w:advance(5)
 	return w, c, c.W.Drive
 end

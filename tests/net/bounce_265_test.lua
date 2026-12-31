@@ -11,16 +11,16 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local ANITA, BOB, TESTCHAR = T.ANITA, T.BOB, T.TESTCHAR
--- WUBER_LIST_SEED=n runs the file with another seed for the world's random numbers (a sweep before a push: the hosted
+-- WAPPI_LIST_SEED=n runs the file with another seed for the world's random numbers (a sweep before a push: the hosted
 -- runners draw other numbers).
-local SEED = tonumber(os.getenv("WUBER_LIST_SEED")) or 5
+local SEED = tonumber(os.getenv("WAPPI_LIST_SEED")) or 5
 
 -- the whispers that left a client for one player since a place in the log (kind nil: any)
 local function whispersTo(w, from, target, since, kind)
 	local n = 0
 	for i = (since or 0) + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == from and e.prefix == "WUBER" and e.chatType == "WHISPER" and e.result == 0 and e.target == target
+		if e.from == from and e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.result == 0 and e.target == target
 			and (not kind or e.text == kind or e.text:find("^" .. kind .. "~")) then
 			n = n + 1
 		end
@@ -208,7 +208,7 @@ end)
 
 -- The second PC's review of #788: a name that bounced and is then online again must not stay held back. Every sign she is
 -- there ends the back-off (Net.Base Mod.backOnline).
-local ADVERT = "[Wuber] Selling summons to Orgrimmar, 50s"
+local ADVERT = "[Wappi] Selling summons to Orgrimmar, 50s"
 
 local function bouncedClient()
 	local w = T.newWorld({ seed = SEED })
@@ -238,7 +238,7 @@ end)
 
 local SIGNS = {
 	{ "a chat whisper", function(_, a) a:fire("CHAT_MSG_WHISPER", "hi", "Gone Driver") end },
-	{ "a public line that names Wuber", function(_, a) a:fire("CHAT_MSG_SAY", "wuber is up", "Gone Driver") end },
+	{ "a public line that names Wappi", function(_, a) a:fire("CHAT_MSG_SAY", "wappi is up", "Gone Driver") end },
 	{ "a D over the channel", function(w, a) w:inject("Gone Driver", "D~1~Gadgetzan~1446~515~285~5000~Rides~open~1~1~H~2.6.4", "CHANNEL", a) end },
 	{ "a Q over the channel", function(w, a) w:inject("Gone Driver", "Q~1~0", "CHANNEL", a) end },
 	{ "a guild message", function(w, a) w:inject("Gone Driver", "Q~1~0", "GUILD", a) end },

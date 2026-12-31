@@ -3,7 +3,7 @@
 -- Unlike Client:clickOn (which only finds the frame that TAKES the click), this reports any visible frame drawn above the button there,
 -- mouse-enabled or not, so a covering card or dim that takes no click is named too.
 -- Checks strata order, frame level, effective alpha, shown parent chain, and bounding rect
--- at a widget's centre (cx, cy). Reports/fails when another visible frame (e.g. WuberTipCard
+-- at a widget's centre (cx, cy). Reports/fails when another visible frame (e.g. WappiTipCard
 -- at FULLSCREEN_DIALOG, a coach ring, or a DIALOG Options panel) covers the button's centre.
 
 local M = {}

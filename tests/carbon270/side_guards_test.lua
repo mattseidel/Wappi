@@ -79,7 +79,7 @@ test("side guards: an other-side town typed whole shows nothing, never a zone th
 	local w, r = rider("Horde")
 	local W = r.W
 	local sent = W.net.sent
-	r:slash("/wuber sentinel hill")
+	r:slash("/wappi sentinel hill")
 	if W.UI.state.splashing then W.UI.EndSplash() end
 	w:advance(0.5)
 	W.UI.RefreshNow()

@@ -1,5 +1,5 @@
 -- 3.0.0: one click on "Invite my crew" invites them, when no more are missing than the portal still needs. With more of them, and where
--- Wuber may not invite, the chat box shows the driver whom it is for.
+-- Wappi may not invite, the chat box shows the driver whom it is for.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANA, BOB, CAM, DEE = "Ana Smith", "Bob Helper", "Cam Helper", "Dee Helper"
@@ -9,7 +9,7 @@ local function setup(names, group)
 	for i, n in ipairs(names) do crew[i] = { name = n, role = "helper", app = false } end
 	local w = T.newWorld()
 	local a = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", shards = 20,
-		saved = { Wuber = { chars = { ["ana smith"] = { captain = "", wizard = true, crew = crew } } } } })
+		saved = { Wappi = { chars = { ["ana smith"] = { captain = "", wizard = true, crew = crew } } } } })
 	a.crewRule = true
 	for _, n in ipairs({ BOB, CAM, DEE }) do w:addBot(n, { spot = "Orgrimmar", class = "MAGE" }) end
 	T.settle(w)
@@ -106,7 +106,7 @@ test("mend crew: a waiting rider's own invite keeps its distance from the crew's
 	T.clean(w)
 end)
 
-test("mend crew: where Wuber may not invite, the chat box has the /invite, one name a click", function()
+test("mend crew: where Wappi may not invite, the chat box has the /invite, one name a click", function()
 	-- somebody else leads the group
 	local w, a, DR = setup({ BOB, CAM }, { DEE, ANA })
 	eq(DR.InviteMissingCrew(), true)
@@ -115,7 +115,7 @@ test("mend crew: where Wuber may not invite, the chat box has the /invite, one n
 	DR.InviteMissingCrew()
 	w:advance(0.1)
 	eq(a.chatBox, "/invite " .. CAM, "the next click, the next name")
-	eq(invited(w), "", "nobody was invited by Wuber")
+	eq(invited(w), "", "nobody was invited by Wappi")
 	T.clean(w)
 	-- the game refused addon invites on this build
 	w, a, DR = setup({ BOB, CAM })

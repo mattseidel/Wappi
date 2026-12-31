@@ -1,10 +1,10 @@
 -- Guard test: no text a player can read holds an invite link to a Discord server: the addon, the website, the README,
--- the streamer kit, the release texts and the CurseForge page.
+-- the streamer kit, the release texts and the GitHub page.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local WIN = package.config:sub(1, 1) == "\\"
-local PLACES = "Wuber site README.md streamer-kit release docs/curseforge-page.md"
+local PLACES = "Wappi site README.md streamer-kit release docs/curseforge-page.md"
 -- (the one file that holds such a link as an example of what the chat filter keeps out)
 local EXAMPLE = "streamer-kit/advanced/tests/test_popup_filter.py"
 
@@ -20,10 +20,10 @@ local function filesWith(...)
 	return out
 end
 
-test("no invite link: none in the addon, the website, the README, the streamer kit, the release texts and the CurseForge page", function()
+test("no invite link: none in the addon, the website, the README, the streamer kit, the release texts and the GitHub page", function()
 	local seen = {}
-	for _, path in ipairs(filesWith("wuber.io")) do seen[path:match("^[^/]+")] = true end
-	for _, place in ipairs({ "Wuber", "site", "README.md", "streamer-kit", "release", "docs" }) do ok(seen[place], "control: the search reads " .. place) end
+	for _, path in ipairs(filesWith("github.com/mattseidel/Wappi")) do seen[path:match("^[^/]+")] = true end
+	for _, place in ipairs({ "Wappi", "site", "README.md", "streamer-kit", "release", "docs" }) do ok(seen[place], "control: the search reads " .. place) end
 	local bad = {}
 	for _, path in ipairs(filesWith("discord.gg", "discord.com/invite", "discordapp.com/invite")) do
 		if path ~= EXAMPLE then bad[#bad + 1] = path end

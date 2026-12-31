@@ -19,7 +19,7 @@ local function crewWorld(pia)
 		for _, n in ipairs({ BEA, MIA, PIA }) do
 			if n ~= me then out[#out + 1] = { name = n, role = (n == BEA or n == PIA and pia == "WARLOCK") and "lock" or "helper", app = true } end
 		end
-		return { Wuber = { chars = { [key(me)] = { crew = out, captain = me == BEA and "" or BEA, wizard = true, price = 20000 } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = out, captain = me == BEA and "" or BEA, wizard = true, price = 20000 } } } }
 	end
 	local all = {}
 	for i, n in ipairs({ BEA, MIA, PIA }) do

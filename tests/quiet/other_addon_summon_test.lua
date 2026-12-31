@@ -1,10 +1,10 @@
--- (2.9.5) Leatrix Plus and Naowh Forever can accept a summon by themselves. A rider who switched Wuber's auto-accept off is told once,
+-- (2.9.5) Leatrix Plus and Naowh Forever can accept a summon by themselves. A rider who switched Wappi's auto-accept off is told once,
 -- when a ride is booked or the summon is up, and where to switch it off; their settings are never written.
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
 
 local function readonly(t)
-	return setmetatable({}, { __index = t, __newindex = function() error("Wuber wrote to another addon's table") end })
+	return setmetatable({}, { __index = t, __newindex = function() error("Wappi wrote to another addon's table") end })
 end
 local function leatrix(c, value)
 	c.addons[#c.addons + 1] = "Leatrix_Plus"
@@ -46,7 +46,7 @@ local function book(w, a, r)
 	eq(r.W.ride.state, "accepted", "setup: booked")
 end
 
-test("other addon's summons: Leatrix Plus on, Wuber's auto-accept off: told once, after the booking, with the way to switch it off", function()
+test("other addon's summons: Leatrix Plus on, Wappi's auto-accept off: told once, after the booking, with the way to switch it off", function()
 	local w, a, r, notes = world()
 	leatrix(r, "On")
 	w:advance(30)
@@ -111,9 +111,9 @@ test("other addon's summons: a note the ride's own news pushed off is said again
 	T.clean(w)
 end)
 
-test("other addon's summons: silent when Wuber's auto-accept is on, their switch is off, or they are absent or changed", function()
+test("other addon's summons: silent when Wappi's auto-accept is on, their switch is off, or they are absent or changed", function()
 	local cases = {
-		{ "Wuber's auto-accept on", true, function(r) leatrix(r, "On") end },
+		{ "Wappi's auto-accept on", true, function(r) leatrix(r, "On") end },
 		{ "Leatrix off", false, function(r) leatrix(r, "Off") end },
 		{ "Leatrix table of another shape", false, function(r) leatrix(r, { "On" }) end },
 		{ "Leatrix table gone", false, function(r) leatrix(r, "On") r.env.LeaPlusDB = "x" end },

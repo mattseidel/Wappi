@@ -42,10 +42,10 @@ local function collectTexts(frame)
 	return table.concat(out, "\n")
 end
 
--- guards Wuber/UI/Map/Pins.lua:59 (swap and->or: FxLevel crashes when W.db is false/nil)
--- guards Wuber/UI/Map/Pins.lua:60 (cmp ==->~=: FxLevel misreads W.db.fx == "off" or "light")
--- guards Wuber/UI/Map/Pins.lua:61 (return -> nil: FxLevel returns nil instead of "full")
--- guards Wuber/UI/Map/Pins.lua:68 (drop statement: AuraMT:Show skips self.frame:Show())
+-- guards Wappi/UI/Map/Pins.lua:59 (swap and->or: FxLevel crashes when W.db is false/nil)
+-- guards Wappi/UI/Map/Pins.lua:60 (cmp ==->~=: FxLevel misreads W.db.fx == "off" or "light")
+-- guards Wappi/UI/Map/Pins.lua:61 (return -> nil: FxLevel returns nil instead of "full")
+-- guards Wappi/UI/Map/Pins.lua:68 (drop statement: AuraMT:Show skips self.frame:Show())
 test("mutation b7 ui.map.pins: the ring turns on fx full only, and Start brings a hidden one back", function()
 	local w, r = mapWithBob()
 	local W = r.W
@@ -69,9 +69,9 @@ test("mutation b7 ui.map.pins: the ring turns on fx full only, and Start brings 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:247 (drop statement: tooltip omits "Busy right now" for busy driver)
--- guards Wuber/UI/Map/Pins.lua:253 (24 Dec: with team >= 3 the tooltip says nothing about clickers; until then "No clickers needed")
--- guards Wuber/UI/Map/Pins.lua:264 (drop statement: tooltip omits "This is you" for own pin)
+-- guards Wappi/UI/Map/Pins.lua:247 (drop statement: tooltip omits "Busy right now" for busy driver)
+-- guards Wappi/UI/Map/Pins.lua:253 (24 Dec: with team >= 3 the tooltip says nothing about clickers; until then "No clickers needed")
+-- guards Wappi/UI/Map/Pins.lua:264 (drop statement: tooltip omits "This is you" for own pin)
 test("mutation b7 ui.map.pins: pin tooltip shows Busy right now and This is you, and no clickers where none are needed", function()
 	local w, r = mapWithBob()
 	local W = r.W
@@ -86,7 +86,7 @@ test("mutation b7 ui.map.pins: pin tooltip shows Busy right now and This is you,
 	local origMyKey = W.myKey
 	W.myKey = pin.key
 	H.state[pin].scripts.OnEnter(pin)
-	local tip = r.env.WuberTip
+	local tip = r.env.WappiTip
 	ok(tip and H.visible(tip), "tooltip is shown")
 	local joined = collectTexts(tip)
 	ok(joined:find("helper", 1, true) == nil and joined:find("clicker", 1, true) == nil and joined:find("Bring ", 1, true) == nil, "tooltip says nothing of clickers: " .. joined)
@@ -99,7 +99,7 @@ test("mutation b7 ui.map.pins: pin tooltip shows Busy right now and This is you,
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:313 (swap and->or: SetLevels skips or breaks non-plain crown level)
+-- guards Wappi/UI/Map/Pins.lua:313 (swap and->or: SetLevels skips or breaks non-plain crown level)
 test("mutation b7 ui.map.pins: SetLevels updates frame level of non-plain FX crown", function()
 	local w, r = mapWithBob()
 	local W = r.W
@@ -118,9 +118,9 @@ test("mutation b7 ui.map.pins: SetLevels updates frame level of non-plain FX cro
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:456 (drop statement: NewPin skips summon glyph texture fallback)
--- guards Wuber/UI/Map/Pins.lua:457 (drop statement: NewPin skips summon glyph size fallback)
--- guards Wuber/UI/Map/Pins.lua:558 (swap and->or: NewPin skips GameFontNormal fallback when SetFont fails)
+-- guards Wappi/UI/Map/Pins.lua:456 (drop statement: NewPin skips summon glyph texture fallback)
+-- guards Wappi/UI/Map/Pins.lua:457 (drop statement: NewPin skips summon glyph size fallback)
+-- guards Wappi/UI/Map/Pins.lua:558 (swap and->or: NewPin skips GameFontNormal fallback when SetFont fails)
 test("mutation b7 ui.map.pins: NewPin falls back to the summon glyph when no portal can be made, and its price has a font", function()
 	local w, r = mapWithBob()
 	local W = r.W
@@ -143,11 +143,11 @@ test("mutation b7 ui.map.pins: NewPin falls back to the summon glyph when no por
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:606 (local value -> nil: Plain skips CreateTexture)
--- guards Wuber/UI/Map/Pins.lua:607 (drop statement: Plain skips plainIcon[t] = true)
--- guards Wuber/UI/Map/Pins.lua:608 (drop statement: Plain skips SetTexture)
--- guards Wuber/UI/Map/Pins.lua:609 (drop statement: Plain skips SetSize)
--- guards Wuber/UI/Map/Pins.lua:611 (return -> nil: Plain returns nil)
+-- guards Wappi/UI/Map/Pins.lua:606 (local value -> nil: Plain skips CreateTexture)
+-- guards Wappi/UI/Map/Pins.lua:607 (drop statement: Plain skips plainIcon[t] = true)
+-- guards Wappi/UI/Map/Pins.lua:608 (drop statement: Plain skips SetTexture)
+-- guards Wappi/UI/Map/Pins.lua:609 (drop statement: Plain skips SetSize)
+-- guards Wappi/UI/Map/Pins.lua:611 (return -> nil: Plain returns nil)
 test("mutation b7 ui.map.pins: creator pin falls back to Plain star texture when W.FX.Crown is absent", function()
 	local w, r = mapWithBob()
 	local W = r.W
@@ -171,11 +171,11 @@ test("mutation b7 ui.map.pins: creator pin falls back to Plain star texture when
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:659 (drop statement: ShowBadge skips CreateTexture fallback)
--- guards Wuber/UI/Map/Pins.lua:660 (drop statement: ShowBadge skips plainIcon[b] = true)
--- guards Wuber/UI/Map/Pins.lua:661 (local value -> nil: ShowBadge skips info.tex)
--- guards Wuber/UI/Map/Pins.lua:662 (swap or->and: ShowBadge skips default badge texture when info.tex missing)
--- guards Wuber/UI/Map/Pins.lua:664 (drop statement: ShowBadge skips SetSize(14, 14))
+-- guards Wappi/UI/Map/Pins.lua:659 (drop statement: ShowBadge skips CreateTexture fallback)
+-- guards Wappi/UI/Map/Pins.lua:660 (drop statement: ShowBadge skips plainIcon[b] = true)
+-- guards Wappi/UI/Map/Pins.lua:661 (local value -> nil: ShowBadge skips info.tex)
+-- guards Wappi/UI/Map/Pins.lua:662 (swap or->and: ShowBadge skips default badge texture when info.tex missing)
+-- guards Wappi/UI/Map/Pins.lua:664 (drop statement: ShowBadge skips SetSize(14, 14))
 test("mutation b7 ui.map.pins: ShowBadge falls back to plain texture when W.FX.Badge is absent", function()
 	local w, r = mapWithBob()
 	local W = r.W

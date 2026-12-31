@@ -1,4 +1,4 @@
--- Ride home (Wuber/UI/Rider/Home.lua with Cards.lua): a refresh of the list with twenty drivers (some paused), when nothing
+-- Ride home (Wappi/UI/Rider/Home.lua with Cards.lua): a refresh of the list with twenty drivers (some paused), when nothing
 -- changed and when only time has passed. What must not change: after drivers come and go, are paused and open again, and a
 -- place is searched and cleared, every text on the page stands where a page opened once on the last list puts it (words,
 -- places, sizes), and a paused row is faded. What must change: the game calls and the garbage of a steady refresh.
@@ -102,8 +102,8 @@ test("perf home: a steady refresh of 20 drivers, and one where only time has pas
 	-- 2.8.1: 238 calls, 190 KB (20 open drivers; a paused row also set a timer and an alpha every refresh)
 	ok(total(steady2) <= 140, "steady calls: " .. total(steady2))
 	ok(total(aged) <= 140, "aged calls: " .. total(aged))
-	-- (under WUBER_SURFACE=1 tests/surface-guard.lua wraps every API call and makes garbage of its own, 15 KB here: the plain run judges this)
-	if os.getenv("WUBER_SURFACE") ~= "1" then ok(kb < 192, ("steady garbage: %.1f KB (nine refreshes: %s)"):format(kb, table.concat(row, " "))) end
+	-- (under WAPPI_SURFACE=1 tests/surface-guard.lua wraps every API call and makes garbage of its own, 15 KB here: the plain run judges this)
+	if os.getenv("WAPPI_SURFACE") ~= "1" then ok(kb < 192, ("steady garbage: %.1f KB (nine refreshes: %s)"):format(kb, table.concat(row, " "))) end
 	eq(steady2.calls.alpha or 0, 0, "no alpha is written again")
 	eq(#w.errors, 0, "no Lua error")
 end)

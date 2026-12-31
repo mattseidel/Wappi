@@ -4,7 +4,7 @@
 -- Pins: D.ShowSheet opens one sheet at a time; PAGE fires on open and close; the Messages page marks messages seen.
 -- Pins: D.Refresh / D.RefreshNow / the OnUpdate throttle (a quarter second when dirty, a second when quiet), the roster event dirties it.
 -- Pins: in combat D.SyncDock leaves the big button alone, ShowScreen swaps at once, and the dock is laid again after the fight.
--- Pins: the crew chip (You / short name / "no Wuber" / shards / whose turn), D.LaySideChips rows and reuse, the unfolded side pane's takings and summons average, D.WideLayout, D.Build, D.Toggle.
+-- Pins: the crew chip (You / short name / "no Wappi" / shards / whose turn), D.LaySideChips rows and reuse, the unfolded side pane's takings and summons average, D.WideLayout, D.Build, D.Toggle.
 -- Why it matters to a player: the driver's console is the one screen they live in. If a page push, a sheet or the dock broke, the big
 -- GO button would sit on top of a page, a price sheet could never be closed, the console would not redraw after a ride was paid, or the
 -- crew list would show the wrong name or shard count.
@@ -298,7 +298,7 @@ test("ui.driver.console: D.Build is the same tab for the same parent; the old na
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.driver.console: Toggle opens the Wuber window on the Drive tab", function()
+test("ui.driver.console: Toggle opens the Wappi window on the Drive tab", function()
 	local w, a, W, D = open()
 	W.UI.Toggle(false)
 	w:advance(2)
@@ -327,7 +327,7 @@ test("ui.driver.console: a class that cannot summon and drives for nobody sees t
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.driver.console: a crew chip says You for me, the short name for others, 'no Wuber' for a Warlock without the app, and stars whose turn it is", function()
+test("ui.driver.console: a crew chip says You for me, the short name for others, 'no Wappi' for a Warlock without the app, and stars whose turn it is", function()
 	local w, a, W, D = open()
 	local parent = D.ui.root
 	local me = { key = W.myKey, name = T.ANITA, role = "lock", shards = 7, app = true }
@@ -343,7 +343,7 @@ test("ui.driver.console: a crew chip says You for me, the short name for others,
 	ok(b.star:IsShown(), "the star shows on whose turn it is")
 	D.PaintSideChip(b, vex, W.myKey)
 	eq(plain(b.name:GetText()), "Vex Shade", "others by their whole name")
-	ok(plain(b.count:GetText()):find("^no Wuber"), "a Warlock without Wuber: nobody sees their shards")
+	ok(plain(b.count:GetText()):find("^no Wappi"), "a Warlock without Wappi: nobody sees their shards")
 	eq(b.turn, false, "not their turn")
 	ok(not b.star:IsShown(), "no star")
 	D.PaintSideChip(b, ann, nil)
@@ -418,4 +418,4 @@ end)
 -- NEEDS FAKE-GAME: the real bits below could not be pinned from the harness as read:
 -- * root OnHide closing every open sheet (Console.lua D.Build OnHide) - needs the harness to fire OnHide on a child when the window shuts;
 --   sketch: ShowSheet("shift"); W.UI.Toggle(false); w:advance(2); eq(D.SheetOpen(), false)
--- * D.Toggle's own "Wuber Drive" window (Console.lua D.Toggle, tabbed == false) - only reachable when W.UI.AddTab is missing at load.
+-- * D.Toggle's own "Wappi Drive" window (Console.lua D.Toggle, tabbed == false) - only reachable when W.UI.AddTab is missing at load.

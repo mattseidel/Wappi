@@ -124,8 +124,8 @@ end
 local function channelSends(w, who, from)
 	local n, kinds, stops = 0, {}, 0
 	for _, e in ipairs(w.addonLog) do
-		if e.chatType == "CHANNEL" and e.prefix == "WUBER" and e.from == who and e.at >= (from or 0) then
-			if (e.channel or ""):lower():find("^wuberstop") then
+		if e.chatType == "CHANNEL" and e.prefix == "WAPPI" and e.from == who and e.at >= (from or 0) then
+			if (e.channel or ""):lower():find("^wappistop") then
 				stops = stops + 1
 				eq((e.text or ""):match("^([^~]*)"), "Q", "nothing but a question on a stop")
 			else
@@ -137,7 +137,7 @@ local function channelSends(w, who, from)
 	return n, kinds, stops
 end
 
--- Drivers settled on name 1 (the faction's first name: WuberNet is no place of the walk any more).
+-- Drivers settled on name 1 (the faction's first name: WappiNet is no place of the walk any more).
 local function onName1(w, drivers)
 	for _, d in ipairs(drivers) do T.goOnline(d) end
 	return until_(w, DIES + 200, function()
@@ -148,7 +148,7 @@ local function onName1(w, drivers)
 	end)
 end
 
--- (failing first: a client joined WuberNet 6 s after login, window or not; v2: a rider stayed in two names until logout)
+-- (failing first: a client joined WappiNet 6 s after login, window or not; v2: a rider stayed in two names until logout)
 test("channel slots 265: B1 v2 nothing at login; a driver holds LIVE and NEXT, a rider one name, while in use and 2 minutes after", function()
 	for seed = 1, 3 do
 		local w = slotWorld(seed)
@@ -160,7 +160,7 @@ test("channel slots 265: B1 v2 nothing at login; a driver holds LIVE and NEXT, a
 		eq((ours(r)), 0, "seed " .. seed .. ": the rider joined nothing at login")
 		eq((ours(d)), 0, "seed " .. seed .. ": the driver joined nothing at login")
 		local before = #r.player.channels
-		-- (her one look at WuberNet was taken in an earlier session and heard no 2.6.4 client: the rider's bridge does not
+		-- (her one look at WappiNet was taken in an earlier session and heard no 2.6.4 client: the rider's bridge does not
 		-- hold it; rider_bridge_265_test)
 		chan(r).state().oldLookAt = 1
 		r.W.Mod("Net.ChannelSlots").K.FEW = 0 -- (2.9.6: with one driver heard she looks round; v296/first_name_test)
@@ -238,7 +238,7 @@ test("channel slots 265: B2 16 other channels: LIVE and NEXT; 17: LIVE only; 18:
 		ok(all <= 18, case.others .. " others: never past 18 (" .. all .. ")")
 		eq(all - n, mine, case.others .. " others: none of the player's channels left")
 		if case.want > 0 then
-			chan(r).state().oldLookAt = 1 -- (her one look at WuberNet was taken before: rider_bridge_265_test)
+			chan(r).state().oldLookAt = 1 -- (her one look at WappiNet was taken before: rider_bridge_265_test)
 			r.W.UI.Show("home")
 			w:advance(60)
 			eq((ours(r)), 1, case.others .. " others at the driver: the rider holds one name")
@@ -502,8 +502,8 @@ test("channel slots 265: B13 v3 a rider with a stale saved name is on the driver
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w, 30)
 	ok(onName1(w, drivers) ~= nil, "the drivers on name 1")
-	-- a stale saved name from an older session: WuberNet
-	chan(r).state().live = "WuberNet"
+	-- a stale saved name from an older session: WappiNet
+	chan(r).state().live = "WappiNet"
 	knows(r, drivers)
 	r.W.UI.Show("home")
 	local n2 = chan(r).Name(1)
@@ -596,7 +596,7 @@ test("channel slots 265: B15 the netreport counts; the test addon's channel log:
 		"xagain=", "riderretries=", "leftovers=" }) do
 		ok(line:find(k, 1, true) ~= nil, "counter " .. k)
 	end
-	ok(not line:lower():find("wuber", 1, true) and not line:find(ANITA, 1, true), "no names in it")
+	ok(not line:lower():find("wappi", 1, true) and not line:find(ANITA, 1, true), "no names in it")
 	ok(not bug or rep:find("channel walk:", 1, true) ~= nil, "the line is in the netreport")
 	d.W.ChannelLogOn = true
 	for i = 1, 600 do d.W.ChannelLog("test", i) end
@@ -607,7 +607,7 @@ test("channel slots 265: B15 the netreport counts; the test addon's channel log:
 	T.clean(w)
 end)
 
--- The Helper reads WuberDB.chanCycle.worlds after logout: per world "ruleset|H" / "ruleset|A" the LIVE name last proven
+-- The Helper reads WappiDB.chanCycle.worlds after logout: per world "ruleset|H" / "ruleset|A" the LIVE name last proven
 -- live (live, liveAt = time()) and the dead names (dead = { [lower name] = time() }).
 test("channel slots 265: saved per world: the LIVE name proven live and when, a dead name with its time; each faction its own key", function()
 	local w = slotWorld(1)
@@ -645,7 +645,7 @@ test("channel slots 265: saved per world: the LIVE name proven live and when, a 
 end)
 
 -- B1 v3: the game brings a crashed session's channels back 2 to 10 s after the first screen: a walk name that appears 8 s
--- after login, while Wuber is not in use, is left within 5 s of appearing. (failing first: v2 looked once, at the first
+-- after login, while Wappi is not in use, is left within 5 s of appearing. (failing first: v2 looked once, at the first
 -- screen)
 test("channel slots 265: B1 v3 a walk name the game rejoins 8 s after login is left within 5 s, nothing said", function()
 	local w = slotWorld(2)
@@ -878,7 +878,7 @@ test("channel slots 265: B11 v4 four alts and two modified clients naming 400 fo
 end)
 
 -- (failing first: v3 had no cap on Net.Channels' held names beside LIVE and NEXT)
-test("channel slots 265: B2 v4 a driver with 16 other channels in a doubt: never three Wuber names, and her control runs in NEXT's slot", function()
+test("channel slots 265: B2 v4 a driver with 16 other channels in a doubt: never three Wappi names, and her control runs in NEXT's slot", function()
 	local w = slotWorld(7)
 	local d = T.driver(w, ANITA)
 	T.settle(w, 30)
@@ -898,7 +898,7 @@ test("channel slots 265: B2 v4 a driver with 16 other channels in a doubt: never
 		most = math.max(most, n)
 		others = math.min(others, all - n)
 	end
-	ok(most <= 2, "never three Wuber names (most at once: " .. most .. ")")
+	ok(most <= 2, "never three Wappi names (most at once: " .. most .. ")")
 	eq(others, mine, "her " .. mine .. " channels were never left")
 	eq(d.W.CHANNEL, n3, "her control ran and she speaks on 3 " .. why(d, d, w))
 	T.clean(w)
@@ -1063,7 +1063,7 @@ test("channel slots 265: v4 a /reload in an open shift: the leftover look leaves
 end)
 
 -- (B2 v4 with room to spare: the cap is the walk's own, not the channel limit's)
-test("channel slots 265: B2 v4 a driver with free slots in a doubt and a control: never three Wuber names", function()
+test("channel slots 265: B2 v4 a driver with free slots in a doubt and a control: never three Wappi names", function()
 	for seed = 1, 3 do
 		local w = slotWorld(20 + seed)
 		local d = T.driver(w, ANITA)
@@ -1089,7 +1089,7 @@ test("channel slots 265: B2 v4 a driver with free slots in a doubt and a control
 				end
 			end
 		end
-		ok(most <= 2, "seed " .. seed .. ": never three Wuber names (most at once: " .. most .. ") " .. tostring(seen))
+		ok(most <= 2, "seed " .. seed .. ": never three Wappi names (most at once: " .. most .. ") " .. tostring(seen))
 		eq(d.W.CHANNEL, n3, "seed " .. seed .. ": she speaks on 3 " .. why(d, d, w))
 		T.clean(w)
 	end

@@ -1,4 +1,4 @@
--- Do the tests of this folder see a broken Wuber? One line of main's Wuber is changed on its way into the windows, and
+-- Do the tests of this folder see a broken Wappi? One line of main's Wappi is changed on its way into the windows, and
 -- X.differ (tests/lib/twin.lua) must part the run from the untouched one, at the message the change is about. A test that
 -- passes on broken code is worse than none, so a line that is not there any more (it changed on main) is a failure too:
 -- put the new one here. Loaded by tests/run.lua with its table T.
@@ -28,7 +28,7 @@ end
 -- { what is broken, the file, its text, what it becomes, words of the message where the two runs must part }
 local BROKEN = {
 	{ "the yes comes a second late", "Net/Requests.lua", 'if not W.SendTo(to, "A", acceptArgs(id, price, eta, sendRec)) then return false end',
-		'local late = acceptArgs W.After(1, function() W.SendTo(to, "A", late(id, price, eta, sendRec)) end)', "WUBER | WHISPER" },
+		'local late = acceptArgs W.After(1, function() W.SendTo(to, "A", late(id, price, eta, sendRec)) end)', "WAPPI | WHISPER" },
 	{ "a name fewer in the crew the rider may pay", "Net/Requests.lua", 'if n and n ~= "" and #args < 9 then', 'if n and n ~= "" and #args < 4 then', "| S~1~" },
 	{ "the rider's landing is not told", "Net/Rides.lua", 'W.SendTo(r.addr, "L", r.id)', "local _ = r.id", "| L~1~" },
 	{ "a star less", "Net/Rides.lua", 'W.SendTo(r.addr, "T", r.id, stars)', 'W.SendTo(r.addr, "T", r.id, stars - 1)', "| T~1~" },
@@ -53,11 +53,11 @@ end
 
 for _, b in ipairs(BROKEN) do
 	local what, file, was, now, where = unpack(b)
-	test("same messages, a broken Wuber is seen: " .. what, function()
+	test("same messages, a broken Wappi is seen: " .. what, function()
 		X.withOld(function()
 			local found = 0
 			local w = X.world({ all = "old" }, { rewrite = function(addon, name, text)
-				if addon ~= "Wuber" or name:gsub("\\", "/") ~= file then return text end
+				if addon ~= "Wappi" or name:gsub("\\", "/") ~= file then return text end
 				local a, z = text:find(was, 1, true)
 				if not a then return text end
 				if text:find(was, z + 1, true) then error(file .. " has this text twice: " .. was, 0) end

@@ -22,7 +22,7 @@ test("b4 api chat: ledger schema, honest evidence, and fake-game conformance", f
 		seen[row.name] = true
 
 		ok(type(row.calls) == "number" and row.calls >= 1, tag .. " has calls >= 1")
-		ok(type(row.first) == "string" and row.first:find("^Wuber/.+:%d+$") ~= nil, tag .. " has valid first path:line")
+		ok(type(row.first) == "string" and row.first:find("^Wappi/.+:%d+$") ~= nil, tag .. " has valid first path:line")
 		ok(type(row.fake) == "string" and row.fake ~= "", tag .. " has fake description")
 		ok(VALID_EVIDENCE[row.evidence], tag .. " has valid evidence word (never measured): " .. tostring(row.evidence))
 		ok(type(row.source) == "string" and row.source ~= "", tag .. " has source")
@@ -45,7 +45,7 @@ test("b4 api chat: ledger schema, honest evidence, and fake-game conformance", f
 	local wc = T.newWorld({ clubs = true })
 	wc:addClub({
 		id = 1001,
-		name = "Wuber",
+		name = "Wappi",
 		streams = { { streamId = 1, name = "General", streamType = 0 } },
 		members = { ["anita lift"] = 4 },
 	})
@@ -79,7 +79,7 @@ test("b4 api chat: ledger schema, honest evidence, and fake-game conformance", f
 
 	eq(type(c.env.C_ChatInfo.SendChatMessage), "function", "C_ChatInfo.SendChatMessage exists")
 	-- Calling SendChatMessage from addon code triggers ADDON_ACTION_BLOCKED, so verify its type without violating clean(w)
-	-- (WUBER_SURFACE=1: tests/surface-guard.lua wraps each name in its own checker, so compare the fake game's own functions)
+	-- (WAPPI_SURFACE=1: tests/surface-guard.lua wraps each name in its own checker, so compare the fake game's own functions)
 	if T.H and T.H.surface then
 		eq(type(c.env.SendChatMessage), "function", "SendChatMessage exists (surface guard on)")
 	end

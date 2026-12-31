@@ -55,12 +55,12 @@ r54 b: a founder can pick Star (label says Star, crown tile off), and the crown 
 r54 b: a founder with no pick shows the crown as the picked tile, named under the row
 r6 review #12: 'Anita Lift' on a US realm gets no crown or top glow from others; the founders' own window keeps it
 rec: real: a founder's summon is gold when the realm is named (the reference for the pending test below)
-rec: real: realm unknown: Wuber knows no ruleset, its own founder character still counts (realm.name.empty71037)
+rec: real: realm unknown: Wappi knows no ruleset, its own founder character still counts (realm.name.empty71037)
 rode with them: tooltip line wording for 0, 1 and 3 rides, and never for a heard seller
 run1 k: no GetRealmName, UnitFullName names the EU PvE realm: the ruleset is found, the founder crowned, the seeds listed
 speed: with the window shut the founder's own crown is the only OnUpdate, and it still turns
-tooltip lines: "Wuber founder" and "Wuber driver · 1g to ..." (legacy)
-tooltip lines: "Wuber founder" and "Wuber driver · 1g to ..." (processor)
+tooltip lines: "Wappi founder" and "Wappi driver · 1g to ..." (legacy)
+tooltip lines: "Wappi founder" and "Wappi driver · 1g to ..." (processor)
 ui.settings.panel: BRIEF22 T2 a founder sees 'Founder (automatic)' in Your badge; others do not; it is not clickable
 v292 top ranks: over-head nameplate boundary 4999 vs 5000/99999, Reduce motion, combat/instance/precedence rules
 v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted vs 5000/99999 gold) and founder precedence

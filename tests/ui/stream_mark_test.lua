@@ -1,4 +1,4 @@
--- (2.7.2) "Streaming: login cover marker" (UI.StreamMark): the Wuber Streamer Kit shows the game on stream only while it
+-- (2.7.2) "Streaming: login cover marker" (UI.StreamMark): the Wappi Streamer Kit shows the game on stream only while it
 -- sees this block in OBS's game picture, so it must be there exactly while the player is in the world with the setting on,
 -- gone at once on the way out (a loading screen, logout), the same number of screen pixels at any UI scale, and exactly
 -- two pure colours.
@@ -48,7 +48,7 @@ test("stream mark: the Settings switch draws the block at once, top left, 32 x 1
 	eq(p, "TOPLEFT", "anchored by its top left")
 	eq(rp, "TOPLEFT", "to the top left of the screen")
 	eq(x, 0, "no gap on the left") eq(y, 0, "no gap on top")
-	eq(f:GetFrameStrata(), "TOOLTIP", "above everything Wuber and the game draw")
+	eq(f:GetFrameStrata(), "TOOLTIP", "above everything Wappi and the game draw")
 	local pw, ph = pixels(r, f)
 	eq(pw, 32, "two 16-pixel blocks wide") eq(ph, 16, "16 pixels tall")
 	local a, b = H.state[f.a].color, H.state[f.b].color

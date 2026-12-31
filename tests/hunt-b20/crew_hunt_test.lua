@@ -43,7 +43,7 @@ end)
 test("hunt b20 crew 2: flow (a) driver pauses - manual toggle, helper blocked, crew sync, in-group ride finishes", function()
 	assertPass("crew20.pause_manual_toggle", { role = "warlock", crew_setup = "plain_helpers", phone = "drive" }, 1)
 	assertPass("crew20.pause_helper_cannot_pause", { role = "crew", crew_setup = "plain_helpers" }, 1)
-	assertPass("crew20.pause_crew_warlock_syncs", { role = "warlock", crew_setup = "wuber_crew" }, 1)
+	assertPass("crew20.pause_crew_warlock_syncs", { role = "warlock", crew_setup = "wappi_crew" }, 1)
 	assertPass("crew20.pause_in_group_ride_finishes", { role = "warlock", crew_setup = "plain_helpers", crew_flow = "paused_manual", ride = "invited" }, 1)
 end)
 
@@ -77,7 +77,7 @@ test("hunt b20 crew 6: flow (e) /reload mid-state - manual pause, crew short, cl
 	assertPass("crew20.reload_keeps_crew_short_autopause", { role = "warlock", crew_setup = "plain_helpers", crew_flow = "member_offline", crew_event = "whisper_then_reload" }, 1)
 	assertPass("crew20.reload_keeps_closed_crew_short", { role = "warlock", crew_setup = "plain_helpers", crew_flow = "closed_one_offline", crew_event = "reload_mid", phone = "drive" }, 1)
 	assertPass("crew20.reload_mid_ride_preserves_crew_and_ride", { role = "warlock", crew_setup = "plain_helpers", crew_flow = "member_left", crew_event = "reload_mid", ride = "arrived" }, 1)
-	assertPass("crew20.reload_crew_window_resyncs_pause_and_open", { role = "crew", crew_setup = "wuber_crew", crew_flow = "paused_manual", crew_event = "reload_mid" }, 1)
+	assertPass("crew20.reload_crew_window_resyncs_pause_and_open", { role = "crew", crew_setup = "wappi_crew", crew_flow = "paused_manual", crew_event = "reload_mid" }, 1)
 	assertPass("crew20.reload_group_full_keeps_queued_rider", { role = "warlock", crew_setup = "plain_helpers", crew_flow = "group_full_party", crew_event = "whisper_then_reload" }, 1)
 end)
 

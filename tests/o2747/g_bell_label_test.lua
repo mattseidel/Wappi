@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 -- i6a (b) Lab Auto check 24 Nov: "Tell me when one opens" cut on the Home search page (the game drew "Tell me when one o...").
--- Promise: the words on the bell button are never cut in the game. Wuber's own fit asks the game (IsTruncated) and shrinks the
+-- Promise: the words on the bell button are never cut in the game. Wappi's own fit asks the game (IsTruncated) and shrinks the
 -- words; the bell's label is re-anchored narrower after the pill fitted it and was not fitted again (until 3.0.0).
 -- The fake draws text 6 per cent wider than the table (H.GAME_TEXT_MARGIN); the author's game drew this one wider still, so the
 -- test lets the fake do the same and asks whether the label is cut.

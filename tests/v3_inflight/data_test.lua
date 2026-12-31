@@ -26,7 +26,7 @@ test("v3 inflight data: the copy box: one line, one sentence, the address, and n
 	local out = {}
 	local d = Mod.Data({ view = "copy" }, out)
 	eq(d, out, "the same table is filled again")
-	eq(d.title, "Get Wuber Helper") eq(d.line, "Press Ctrl+C to copy, then paste in your browser.") eq(d.address, "wuber.io/helper")
+	eq(d.title, "Get Wappi Helper") eq(d.line, "Press Ctrl+C to copy, then paste in your browser.") eq(d.address, "github.com/mattseidel/Wappi")
 	eq(offers(Mod, d), 0)
 	T.clean(w)
 end)
@@ -34,8 +34,8 @@ end)
 test("v3 inflight data: the realm question: shut one line, open its choices, and it marks what others say", function()
 	local w, _, _, Mod = rider()
 	local d = Mod.Data({ view = "realm" })
-	eq(d.title, "Which server type are you on?") eq(d.line, "Click yours and Wuber remembers it here.")
-	eq(d.open, false, "the choices are away") eq(d.region, nil, "and Wuber picks no region of its own")
+	eq(d.title, "Which server type are you on?") eq(d.line, "Click yours and Wappi remembers it here.")
+	eq(d.open, false, "the choices are away") eq(d.region, nil, "and Wappi picks no region of its own")
 	d = Mod.Data({ view = "realm", open = true, saidRegion = "US", saidType = "RP" })
 	eq(d.open, true) eq(d.region, "US")
 	local said = {}
@@ -54,11 +54,11 @@ for _, loc in ipairs({ "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "
 	test("v3 inflight data: in " .. loc .. " the question's sentence divides, and its large line ends in no stop", function()
 		local w = T.newWorld()
 		w:setLocale(loc)
-		local r = w:addClient(T.TESTCHAR, { locale = loc, saved = { Wuber = { languageTest = true } }, prepare = function(env) env.GetLocale = function() return loc end end })
+		local r = w:addClient(T.TESTCHAR, { locale = loc, saved = { Wappi = { languageTest = true } }, prepare = function(env) env.GetLocale = function() return loc end end })
 		T.settle(w)
 		local L, Mod = r.W.L, r.W.Mod("UI.InFlight")
 		eq(r.W.Locale.Code(), loc)
-		local whole = L["The game doesn't say on this server. Click yours and Wuber remembers it here."]
+		local whole = L["The game doesn't say on this server. Click yours and Wappi remembers it here."]
 		local d = Mod.Data({ view = "realm" })
 		ok(#d.line > 5 and #d.line < #whole - 5 and whole:find(d.line, 1, true), "a part of its sentence: " .. d.line)
 		ok(not d.title:find("%.$") and not d.title:find("\227\128\130$"), "no full stop at the end: " .. d.title)

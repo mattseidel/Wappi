@@ -8,7 +8,7 @@ local P = dofile(T.dir .. "/lib/player.lua")(T) -- what the player sees and pres
 local function alone(guild)
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, class = "MAGE", guild = guild or nil,
-		saved = { Wuber = { coach = false, advanced = false } } })
+		saved = { Wappi = { coach = false, advanced = false } } })
 	w:advance(15)
 	r.W.SetAdvanced(false)
 	if guild then w:player(T.TESTCHAR).guild = guild end
@@ -41,7 +41,7 @@ test("empty Home presses: Tell a Warlock posts one line to the guild on the clic
 	w:advance(1)
 	r.W.UI.SyncSecure()
 	w:advance(0.2)
-	eq(r:topAt(b), r.env.WuberShareButton, "the secure button lies over it")
+	eq(r:topAt(b), r.env.WappiShareButton, "the secure button lies over it")
 	r:clickOn(b)
 	w:advance(0.5)
 	eq(#(w.guildPosts or {}), 1, "one line")
@@ -51,7 +51,7 @@ end)
 test("empty Home presses: without a group or a guild nobody is offered to tell, and nothing takes the click", function()
 	local w, r = alone(nil)
 	eq(P.button(r, "Tell a Warlock"), nil, "not offered")
-	local b = r.env.WuberShareButton
+	local b = r.env.WappiShareButton
 	ok(not (b and H.visible(b)), "the secure button is away")
 	T.clean(w)
 end)

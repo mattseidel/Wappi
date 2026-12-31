@@ -1,4 +1,4 @@
--- Tests for B.Clicked in Wuber/Drive/Button.lua: nil-plan guard, macro mark effects,
+-- Tests for B.Clicked in Wappi/Drive/Button.lua: nil-plan guard, macro mark effects,
 -- double-click deduplication, and non-macro plans preserving display fields.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...

@@ -7,7 +7,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local Swarm = dofile(T.dir .. "/lib/swarm.lua")(T.H)
 local V = dofile(T.dir .. "/lib/vig.lua")
 local R = dofile(T.dir .. "/lib/rings.lua")(T)
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(T.H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(T.H)
 
 local GOLD, ME, OTHER = "Vig Lock", "Gold Rider", "Pop Lock"
 local TWIN = "Vig Lock-CAMWOW EU4 Realm 7"
@@ -79,7 +79,7 @@ end
 -- logs out, edit(saved data) changes what is on the disk, logs in again; before(client) runs before the first second
 local function relog(w, r, edit, before)
 	local saved = w:logout(r)
-	if edit then edit(saved.Wuber) end
+	if edit then edit(saved.Wappi) end
 	w:advance(5)
 	local n = client(w, ME, { saved = saved })
 	if before then before(n) end
@@ -109,7 +109,7 @@ local function watch(w, r, name, secs, o)
 	return gold, hidden or false
 end
 local function kept(c)
-	local n, all = 0, rawget(c.env, "WuberDB").vigKept
+	local n, all = 0, rawget(c.env, "WappiDB").vigKept
 	for _, of in pairs(type(all) == "table" and all or {}) do
 		for _ in pairs(type(of) == "table" and of or {}) do n = n + 1 end
 	end
@@ -118,7 +118,7 @@ end
 local function countChecks(r)
 	local real, log = r.W.ProofCheck, { n = 0 }
 	r.W.ProofCheck = function(text, name, ...)
-		if name ~= "wuber" then log.n = log.n + 1 end
+		if name ~= "wappi" then log.n = log.n + 1 end
 		return real(text, name, ...)
 	end
 	return log
@@ -645,7 +645,7 @@ test("marks kept: only what checked out is saved, sixty at most, the ones seen l
 	end
 	w:advance(60)
 	eq(kept(r), 0, "nothing wrong is saved")
-	local db = rawget(r.env, "WuberDB")
+	local db = rawget(r.env, "WappiDB")
 	eq(next(db.hidden or {}), nil, "nor who is left out")
 	-- many real ones (a stand-in check that says yes)
 	r.W.ProofCheck = function(text) return tonumber(tostring(text):match("^%d+")) or false end
@@ -849,7 +849,7 @@ test("marks releases: riders of 2.9.18 and 2.9.6 beside a new driver, a new ride
 		w:advance(20)
 		local rs = {}
 		for i = 1, 6 do
-			rs[i] = client(w, "Old" .. string.char(96 + i) .. " Crowd", { addonDirs = { Wuber = dir } })
+			rs[i] = client(w, "Old" .. string.char(96 + i) .. " Crowd", { addonDirs = { Wappi = dir } })
 			w:advance(0.3)
 		end
 		w:advance(5)
@@ -862,7 +862,7 @@ test("marks releases: riders of 2.9.18 and 2.9.6 beside a new driver, a new ride
 		T.clean(w)
 		-- the old driver, the new rider, and the new rider again after a reload
 		w = T.newWorld()
-		local od = client(w, GOLD, { driver = true, addonDirs = { Wuber = dir } })
+		local od = client(w, GOLD, { driver = true, addonDirs = { Wappi = dir } })
 		ok(V.unlock(od.W), tag .. ": the proof is taken")
 		local r = client(w, ME)
 		T.settle(w)
@@ -886,7 +886,7 @@ test("marks reach: after an update from 2.9.5 with /reload alone, without Net/Vi
 	local names = { "Ann Told", "Bea Told" }
 	for _, gate in ipairs({ true, false }) do
 		local w, how = T.newWorld({ seed = 1 }), gate and "not listed yet: " or "listed: "
-		local r = R.rider(w, ME, { rewrite = R.onLists, packed = true, turn = true, knownFiles = { Wuber = Old.get("2.9.5").known } })
+		local r = R.rider(w, ME, { rewrite = R.onLists, packed = true, turn = true, knownFiles = { Wappi = Old.get("2.9.5").known } })
 		w:splitChannel(r, "lonely")
 		r.W.Mod("Net.Rings").K.MIN_VER, K(r).REACH_GATE = r.W.VERSION, gate
 		T.settle(w)

@@ -13,7 +13,7 @@ end
 local function shut(w, r)
 	local function no(n) w.channels[n:lower()] = { name = n, members = {}, password = "x" } end
 	for i = 1, 40 do no(r.W.Mod("Net.Channels").Name(i)) end
-	no("WuberNet")
+	no("WappiNet")
 end
 local function mine(c)
 	local n = 0
@@ -47,7 +47,7 @@ test("297 late: a join that shows only after the window closed is left within a 
 	T.clean(w)
 end)
 
-test("297 late: an account that cannot send addon messages joins no stop once Wuber knows it", function()
+test("297 late: an account that cannot send addon messages joins no stop once Wappi knows it", function()
 	local w, r = world()
 	r.addonFails = true
 	w:advance(40)
@@ -60,7 +60,7 @@ test("297 late: an account that cannot send addon messages joins no stop once Wu
 	ok(r.W.net.cantSend, "setup: the game takes nothing from this account")
 	local joins = spread(r).status().stats.joins
 	w:advance(300)
-	eq(spread(r).status().stats.joins, joins, "no join once Wuber knows it")
+	eq(spread(r).status().stats.joins, joins, "no join once Wappi knows it")
 	eq(mine(r), 0, "stops")
 	T.clean(w)
 end)

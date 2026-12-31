@@ -61,15 +61,15 @@ test("r8 driver: fold - Messages unfolded: the list left, the editor right; the 
 	ok(left >= 10 and right >= 10, "the field has air at both sides (" .. left .. ", " .. right .. ")")
 	ok(e:GetLeft() >= s.frame:GetRight() - 0.5, "nothing of it is left in the page")
 	eq(s.kind, "greet", "the first one is chosen")
-	eq(e.title.wuberText, "Greeting", "the editor says which")
-	eq(e.when.wuberText, "Sent when you start their summon.", "and when")
-	eq(s.title.wuberText, "Messages", "the title stays")
+	eq(e.title.wappiText, "Greeting", "the editor says which")
+	eq(e.when.wappiText, "Sent when you start their summon.", "and when")
+	eq(s.title.wappiText, "Messages", "the title stays")
 	-- pick another: the editor follows, the list stays
 	a:clickOn(s.rows[2])
 	w:advance(0.5)
 	eq(s.kind, "price", "Price chosen")
 	eq(shownRows(s.rows), #s.rows, "the list stays")
-	eq(e.title.wuberText, "Price")
+	eq(e.title.wappiText, "Price")
 	e.field:SetText("{price}, ask away")
 	s.preview()
 	-- fold: the editor comes back over the list with the draft
@@ -80,7 +80,7 @@ test("r8 driver: fold - Messages unfolded: the list left, the editor right; the 
 	ok(e:GetRight() <= s.frame:GetRight() + 0.5, "the editor stands in the page again")
 	ok(T.H.visible(e), "shows")
 	ok(not T.H.visible(s.cards), "folded editor: no list")
-	eq(s.title.wuberText, "Price", "titled")
+	eq(s.title.wappiText, "Price", "titled")
 	eq(e.field:Text(), "{price}, ask away", "the draft kept")
 	-- Back folded: the list
 	a:clickOn(s.back)

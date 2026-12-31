@@ -219,7 +219,7 @@ test("v3 riding journey: landed in a fight: the page has the sum, its buttons wo
 	T.clean(w)
 end)
 
-test("v3 riding journey: landed in a fight with Wuber shut: it opens after the fight, on the page that asks for the fare", function()
+test("v3 riding journey: landed in a fight with Wappi shut: it opens after the fight, on the page that asks for the fare", function()
 	local w = T.newWorld()
 	local d, r = S.landed(w, { shut = true, asked = function(_, r) r.W.UI.Toggle(false) end })
 	if r.W.UI.IsShown() then r.W.UI.Toggle(false) end

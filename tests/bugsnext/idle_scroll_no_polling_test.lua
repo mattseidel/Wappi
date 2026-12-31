@@ -1,4 +1,4 @@
--- #839: a player leaves a Wuber list open (the Driver console, Customers) and does nothing. The list must not ask
+-- #839: a player leaves a Wappi list open (the Driver console, Customers) and does nothing. The list must not ask
 -- the game for its height on every frame, and a list squeezed to nothing must not refit itself every frame; it
 -- still refits when its size changes, while shown or while hidden.
 local T = ...

@@ -2,7 +2,7 @@
 -- The photo tour shows each screen on its own; the bugs of in-game run 1 (items 1, 2, 12.1, 12.2) were in the MOVES
 -- between pages: Settings drawn over a leftover Trips page, the back chevron covered, Settings clipped when the window
 -- folds. A route walk drives the fake game through the real buttons (tab bar tabs, the cog, the Settings back chevron,
--- Options > AddOns > "Open Wuber settings" through the fake Options window, the fold button, the ride page's back chevron
+-- Options > AddOns > "Open Wappi settings" through the fake Options window, the fold button, the ride page's back chevron
 -- and black pill, the driver's button and console) and after EVERY step checks:
 --   pages    exactly one page shown (a tab body, Settings, or one screen of the Ride tab): none left showing under another
 --   head     the page's back control and title are visible, inside the window and the screen, and nothing is drawn over the
@@ -12,7 +12,7 @@
 --            with tests/layout/allow.lua applied (the shot is named like the tour screen it looks like)
 -- Every problem is printed as "route | <window@size> | <route> step N <what> | <kind>: <detail>" and counts as a route problem.
 --   Routes.main(ctx) -> exit code (0 clean, 1 problems, 2 could not run), prints the lines and a "routes:" summary on stderr.
---     ctx = { root, lua, script, wuber, lab, jobs }; sets Routes.bad (the count of route problems) for tools/layout-check.lua.
+--     ctx = { root, lua, script, wappi, lab, jobs }; sets Routes.bad (the count of route problems) for tools/layout-check.lua.
 --   Routes.child(ctx) -> text: runs the walks in this process (needs the harness; the checker's --routes-child).
 -- Tests may call Routes.walk(H, E, root, cfg) -> { problems = { { route, step, kind, detail, allowed } }, steps, errors }.
 local Routes = { bad = 0 }
@@ -55,9 +55,9 @@ function Routes.walk(H, E, root, cfg)
 	local function client(spec)
 		local w = H.NewWorld({})
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-		local c = w:addClient(spec.name or "Wuber TestCharacter", { spot = spec.spot or "Orgrimmar", class = spec.class or "MAGE", money = 100000,
+		local c = w:addClient(spec.name or "Wappi TestCharacter", { spot = spec.spot or "Orgrimmar", class = spec.class or "MAGE", money = 100000,
 			screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h, simple = true, saved = spec.saved, prepare = spec.prepare,
-			addons = { "Wuber" } })
+			addons = { "Wappi" } })
 		w:advance(15)
 		c.W.db.scale = cfg.scale
 		pcall(c.W.UI.ApplyScale)
@@ -234,7 +234,7 @@ function Routes.walk(H, E, root, cfg)
 		R.step("Ride tab", "tab:Ride/home", "home")
 	end)
 
-	-- run 1 item 1: Options > AddOns > Wuber > "Open Wuber settings" (the game's Options window up, Wuber left on Trips)
+	-- run 1 item 1: Options > AddOns > Wappi > "Open Wappi settings" (the game's Options window up, Wappi left on Trips)
 	walkRoute("options-open", { prepare = function(env, client)
 		H.fakeOptionsList(env, client, "new")
 		local p = env.CreateFrame("Frame", "SettingsPanel", env.UIParent)
@@ -250,13 +250,13 @@ function Routes.walk(H, E, root, cfg)
 		R.UI.Toggle(false)
 		w:advance(1)
 		local cat = c.settingsCats and c.settingsCats[1]
-		if not (cat and cat.frame) then error("the Wuber Options category is not registered") end
+		if not (cat and cat.frame) then error("the Wappi Options category is not registered") end
 		c.env.SettingsPanel:Show()
 		cat.frame:Show()
 		cat.frame.openBtn:Click()
-		R.step("Options > AddOns > Wuber > Open Wuber settings", "settings", "settings")
+		R.step("Options > AddOns > Wappi > Open Wappi settings", "settings", "settings")
 		R.click("the Settings back chevron (over the game's Options window)", c.W.Mod("UI.Settings.Rows").st.back)
-		R.step("back chevron: Wuber stays on Trips", "tab:Trips", "trips")
+		R.step("back chevron: Wappi stays on Trips", "tab:Trips", "trips")
 		R.click("the cog", R.ui.gear)
 		R.step("the cog: Settings again", "settings", "settings")
 	end)
@@ -309,7 +309,7 @@ function Routes.walk(H, E, root, cfg)
 	end)
 
 	-- the first-open coach mark and the login tip are up when Settings opens (their cards sit above the window)
-	walkRoute("coach-settings", { saved = { Wuber = { coach = true } } }, function(R)
+	walkRoute("coach-settings", { saved = { Wappi = { coach = true } } }, function(R)
 		local c, w = R.c, R.w
 		R.UI.Toggle(true)
 		for _ = 1, 400 do
@@ -358,10 +358,10 @@ end
 function Routes.child(ctx)
 	arg = { [0] = ctx.root .. "/tests/run.lua" }
 	local H = require("harness")
-	if ctx.wuber then H.ADDONS.Wuber = ctx.wuber:gsub("\\", "/") end
+	if ctx.wappi then H.ADDONS.Wappi = ctx.wappi:gsub("\\", "/") end
 	local E = assert(loadfile(ctx.root .. "/tests/layout/engine.lua"))(H)
-	-- (every widget knows which addon's code made it: the engine only checks Wuber's)
-	E.tag({ Wuber = H.ADDONS.Wuber })
+	-- (every widget knows which addon's code made it: the engine only checks Wappi's)
+	E.tag({ Wappi = H.ADDONS.Wappi })
 	local lines = {}
 	for _, text in ipairs(ctx.configs or CONFIGS) do
 		local cfg = parseConfig(text)
@@ -385,7 +385,7 @@ end
 function Routes.main(ctx)
 	local function q(s) s = tostring(s):gsub("\\", "/") if s:find("[%s\"]") then return '"' .. s .. '"' end return s end
 	local parts = { q(ctx.lua), q(ctx.script), "--routes-child" }
-	if ctx.wuber then parts[#parts + 1] = "--wuber" parts[#parts + 1] = q(ctx.wuber) end
+	if ctx.wappi then parts[#parts + 1] = "--wappi" parts[#parts + 1] = q(ctx.wappi) end
 	parts[#parts + 1] = "--lab" parts[#parts + 1] = q(ctx.lab)
 	local cmd = table.concat(parts, " ") .. " 2>&1"
 	if package.config:sub(1, 1) == "\\" and cmd:find('"', 1, true) then cmd = '"' .. cmd .. '"' end

@@ -4,7 +4,7 @@ local test = T.test
 -- r50 (job 2609): these bugs are fixed in 2.4.1; their proofs now run as normal tests
 local FIXED = { ["AU24-01"] = true, ["AU24-02"] = true, ["AU24-03"] = true, ["AU24-06"] = true, ["AU24-09"] = true, ["AU24-10"] = true, ["AU24-12"] = true, ["AU24-13"] = true, ["AU24-15"] = true, ["AU24-17"] = true, ["AU24-18"] = true, ["AU24-19"] = true, ["AU24-20"] = true, ["AU24-21"] = true, ["AU24-22"] = true, ["AU24-26"] = true, ["AU24-27"] = true, ["AU24-28"] = true, ["AU24-29"] = true, ["AU24-31"] = true, ["AU24-33"] = true, ["AU24-34"] = true, ["AU24-35"] = true }
 local function proof(id, name, fn)
-	if os.getenv("WUBER_AU24_PROOF") or FIXED[id] then
+	if os.getenv("WAPPI_AU24_PROOF") or FIXED[id] then
 		test(id .. ": " .. name, fn)
 	else
 		test(id .. " (expected fail until fixed): " .. name, function()
@@ -23,7 +23,7 @@ local function printed(W)
 end
 
 -- AU24-27: the "raid" command's answer when no raid exists yet.
-proof("AU24-27", "/wuber drive raid with no raid yet: the answer has no doubled full stop", function()
+proof("AU24-27", "/wappi drive raid with no raid yet: the answer has no doubled full stop", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -81,7 +81,7 @@ local function castSetup()
 	lock.W.Listen("DRIVE_RITUAL", function(name, phase, data)
 		if phase == "h" and type(data) == "table" then helped[#helped + 1] = tostring(data.helperName or data.helper) end
 	end)
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.WappiDriveButton
 	assert(b and H.visible(b), "the big button is not shown")
 	lock:click(b)
 	w:advance(1)
@@ -97,7 +97,7 @@ end
 
 proof("AU24-06", "a group member channelling another spell for 3 s is not credited as a portal helper", function()
 	local w, lock, helped = castSetup()
-	-- Bob (no Wuber) channels Mind Flay (not the ritual) for 3 s while my summon channel runs
+	-- Bob (no Wappi) channels Mind Flay (not the ritual) for 3 s while my summon channel runs
 	lock:fire("UNIT_SPELLCAST_CHANNEL_START", token(lock, "Bob Helper"), "Bob-mf", 15407)
 	w:advance(3)
 	lock:fire("UNIT_SPELLCAST_CHANNEL_STOP", token(lock, "Bob Helper"), "Bob-mf", 15407)
@@ -109,7 +109,7 @@ proof("AU24-06", "a group member channelling another spell for 3 s is not credit
 end)
 
 -- AU24-22: a size typed above the biggest is never read as a tiny percentage.
-proof("AU24-22", "/wuber drive scale with a number just above 3 does not shrink the big button to its smallest", function()
+proof("AU24-22", "/wappi drive scale with a number just above 3 does not shrink the big button to its smallest", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -124,7 +124,7 @@ proof("AU24-22", "/wuber drive scale with a number just above 3 does not shrink 
 end)
 
 -- AU24-28: every typed command that needs a name says what to type when none is given.
-proof("AU24-28", "/wuber drive unblock with no name says how to use it, like block does", function()
+proof("AU24-28", "/wappi drive unblock with no name says how to use it, like block does", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -168,11 +168,11 @@ test("AU24-11: an auto-reply the game blocked does not silence the asker for an 
 	local ci = a.env.C_ChatInfo
 	local real = ci.SendChatMessage
 	-- the client refuses the call, as it does for any addon chat ("only available to the Blizzard UI")
-	ci.SendChatMessage = function() a:fire("ADDON_ACTION_BLOCKED", "Wuber", "SendChatMessage()") end
+	ci.SendChatMessage = function() a:fire("ADDON_ACTION_BLOCKED", "Wappi", "SendChatMessage()") end
 	sayInTrade(w, faction, "Dan Miller", "WTB summon to Orgrimmar")
 	assert(#w:whispersTo("Dan Miller", "reply") == 0, "control: nothing was whispered while blocked")
 	assert(a.W.IsBlocked("chat"), "control: the refusal was noted")
-	-- the player taps Retry (Settings / "/wuber drive retry") and the game lets the call through again
+	-- the player taps Retry (Settings / "/wappi drive retry") and the game lets the call through again
 	ci.SendChatMessage = real
 	DR.Command("retry")
 	assert(not a.W.IsBlocked("chat"), "control: retry cleared the refusal")

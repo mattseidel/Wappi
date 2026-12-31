@@ -73,7 +73,7 @@ test("r8 driver: pvp - 'Danger nearby · riders are warned' on the console at le
 	local v = D.ui.console
 	ok(v.pvp and T.H.visible(v.pvp), "the chip shows")
 	ok(tipOf(a, v.pvp):find("fought enemy players 2 min ago", 1, true), "the tip says when")
-	eq(v.pvp.text.wuberText, "Danger nearby · riders are warned", "its words")
+	eq(v.pvp.text.wappiText, "Danger nearby · riders are warned", "its words")
 	ok(tinted(W, v.pvp.icon, "red"), "red at level 2")
 	level = 1
 	D.RefreshNow()
@@ -106,7 +106,7 @@ local function crewWorld(shards)
 	local cs = {}
 	for i, name in ipairs(names) do
 		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", shards = shards[i],
-			saved = { Wuber = crewSaved(name, names, ANA) } })
+			saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	r.W.VERSION = "2.3.0"
@@ -140,7 +140,7 @@ test("r8 driver e2e: Cal fights an enemy player; Ana's console shows the PvP chi
 	w:advance(8)
 	ana.W.Driver.RefreshNow()
 	ok(v.pvp and H.visible(v.pvp), "the chip shows on Ana's console: " .. texts(ana))
-	eq(v.pvp.text.wuberText, "Danger nearby · riders are warned", "its words")
+	eq(v.pvp.text.wappiText, "Danger nearby · riders are warned", "its words")
 	ok(tinted(ana.W, v.pvp.icon, "red"), "a hot drop: red")
 	T.clean(w)
 end)

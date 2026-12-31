@@ -257,7 +257,7 @@ test("d2 p1: every driver's row shows its price, in gold, right of the name, lef
 		ok(row.price:IsTruncated() ~= true, d.name .. ": price not truncated")
 		ok(P.l + P.w <= Ch.l + 0.01, d.name .. ": left of Ride")
 		ok(P.l >= Tt.l + 20, d.name .. ": right of the name's start")
-		local pw = math.ceil(Th.MeasureText(c.W.Money(d.price), row.price.wuberBase, "bold"))
+		local pw = math.ceil(Th.MeasureText(c.W.Money(d.price), row.price.wappiBase, "bold"))
 		ok(P.w >= pw, d.name .. ": wide enough for its words (" .. P.w .. " for " .. pw .. ")")
 	end
 	T.clean(w)
@@ -268,7 +268,7 @@ test("d2 p1: the main button of Home and of the empty Home use the bold font", f
 		local ps = primaries(home)
 		ok(#ps >= 1, what .. ": a main button shows")
 		for _, b in ipairs(ps) do
-			ok(b.label.wuberWeight == "bold" and tostring(b.label:GetFont()):find("Bold", 1, true), what .. ": bold words (" .. tostring(b.label:GetFont()) .. ")")
+			ok(b.label.wappiWeight == "bold" and tostring(b.label:GetFont()):find("Bold", 1, true), what .. ": bold words (" .. tostring(b.label:GetFont()) .. ")")
 		end
 	end
 	local w, c, home = world(three, { dest = "Thunder Bluff", driverKey = "mia" })

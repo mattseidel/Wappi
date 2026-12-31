@@ -8,7 +8,7 @@ local function setup()
 	w:advance(15)
 	local W = r.W
 	W.drivers = W.drivers or {}
-	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wuber", heard = r.env.GetTime() }
+	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wappi", heard = r.env.GetTime() }
 	W.ride = { id = "gJBrSi", state = "done", driver = "anita lift", driverKey = "anita lift", dest = "Orgrimmar", price = 5000 }
 	return w, r, W
 end
@@ -27,9 +27,9 @@ test("r26b E bird: real 210 s flight (the estimate at 30 yards a second), back i
 	eq(info.back, 210 - W.SUMMON_SECS, "back")
 	local c = Mod.Card()
 	ok(c and H.visible(c), "card visible")
-	eq(c.text.wuberText .. ". " .. c.against.wuberText .. ".", "Summon " .. W.SUMMON_SECS .. " sec. Fly about 4 min.", "the card's short line")
-	eq(c.sub.wuberText .. " · " .. c.fare.wuberText, d.short .. " · " .. d.dest .. " · " .. W.Money(d.price), "the card's second line")
-	ok(c.wuberShown.tip:find(Mod.Message(d, info), 1, true), "the old sentence is the tooltip's second paragraph")
+	eq(c.text.wappiText .. ". " .. c.against.wappiText .. ".", "Summon " .. W.SUMMON_SECS .. " sec. Fly about 4 min.", "the card's short line")
+	eq(c.sub.wappiText .. " · " .. c.fare.wappiText, d.short .. " · " .. d.dest .. " · " .. W.Money(d.price), "the card's second line")
+	ok(c.wappiShown.tip:find(Mod.Message(d, info), 1, true), "the old sentence is the tooltip's second paragraph")
 	T.clean(w)
 end)
 

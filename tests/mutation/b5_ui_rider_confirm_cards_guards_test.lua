@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/UI/Rider/Confirm.lua and Wuber/UI/Rider/Cards.lua.
+-- Mutation run guards for Wappi/UI/Rider/Confirm.lua and Wappi/UI/Rider/Cards.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -43,12 +43,12 @@ local function openConfirm(w, r, driverKey)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Rider/Confirm.lua guards
+-- Wappi/UI/Rider/Confirm.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Rider/Confirm.lua:78 (if cond negated: leaveGroup skips W.LeaveGroup when it is a function)
--- guards Wuber/UI/Rider/Confirm.lua:81 (local value -> nil: leaveGroup skips C_PartyInfo.LeaveParty fallback)
--- guards Wuber/UI/Rider/Confirm.lua:82 (cmp ~=->==: leaveGroup skips LeaveParty global fallback)
+-- guards Wappi/UI/Rider/Confirm.lua:78 (if cond negated: leaveGroup skips W.LeaveGroup when it is a function)
+-- guards Wappi/UI/Rider/Confirm.lua:81 (local value -> nil: leaveGroup skips C_PartyInfo.LeaveParty fallback)
+-- guards Wappi/UI/Rider/Confirm.lua:82 (cmp ~=->==: leaveGroup skips LeaveParty global fallback)
 test("mutation b5 ui rider confirm: Leave group button uses W.LeaveGroup, then C_PartyInfo.LeaveParty, then LeaveParty", function()
 	local w, d, r = setupRiderAndDriver()
 	local origInGroup = r.W.InGroup
@@ -95,14 +95,14 @@ test("mutation b5 ui rider confirm: Leave group button uses W.LeaveGroup, then C
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Confirm.lua:368 (local value -> nil: Request OnClick ignores requestBlock reason)
--- guards Wuber/UI/Rider/Confirm.lua:382 (drop statement: Request OnClick skips warning toast when blocked)
--- guards Wuber/UI/Rider/Confirm.lua:386 (drop statement: Request OnClick skips UI.SyncSecure when not blocked)
+-- guards Wappi/UI/Rider/Confirm.lua:368 (local value -> nil: Request OnClick ignores requestBlock reason)
+-- guards Wappi/UI/Rider/Confirm.lua:382 (drop statement: Request OnClick skips warning toast when blocked)
+-- guards Wappi/UI/Rider/Confirm.lua:386 (drop statement: Request OnClick skips UI.SyncSecure when not blocked)
 test("mutation b5 ui rider confirm: Request button fallback toasts block reason and syncs secure when unblocked", function()
 	local w, d, r = setupRiderAndDriver()
 	openConfirm(w, r, d.W.myKey)
 	-- Hide secure overlay so the click lands on the drawn button itself
-	if r.env.WuberRequestButton then r.env.WuberRequestButton:Hide() end
+	if r.env.WappiRequestButton then r.env.WappiRequestButton:Hide() end
 	local toasts = {}
 	local origToast = r.W.UI.Toast
 	r.W.UI.Toast = function(msg, kind)
@@ -135,11 +135,11 @@ test("mutation b5 ui rider confirm: Request button fallback toasts block reason 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Confirm.lua:377 (swap or->and: in-combat Request failure loses BLOCK_TEXT[no] message)
+-- guards Wappi/UI/Rider/Confirm.lua:377 (swap or->and: in-combat Request failure loses BLOCK_TEXT[no] message)
 test("mutation b5 ui rider confirm: in-combat Request failure shows specific BLOCK_TEXT[no] toast", function()
 	local w, d, r = setupRiderAndDriver()
 	openConfirm(w, r, d.W.myKey)
-	if r.env.WuberRequestButton then r.env.WuberRequestButton:Hide() end
+	if r.env.WappiRequestButton then r.env.WappiRequestButton:Hide() end
 	local toasts = {}
 	local origToast = r.W.UI.Toast
 	r.W.UI.Toast = function(msg, kind)

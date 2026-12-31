@@ -30,7 +30,7 @@ end
 
 -- the names the button shows when there are several riders: each a button of its own
 local function names(s)
-	local f, out = s.env.WuberNames, {}
+	local f, out = s.env.WappiNames, {}
 	for _, r in ipairs(f and f:IsVisible() and f.rows or {}) do if r:IsVisible() then out[#out + 1] = r end end
 	return out
 end

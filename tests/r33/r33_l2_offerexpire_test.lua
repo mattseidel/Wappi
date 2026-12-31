@@ -8,16 +8,16 @@ end
 
 test("r33 l2 AUD-62: an offer nobody answered still says 'Waiting for X to tap Yes' long after it ran out", function()
 	local w = H.NewWorld({})
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, {}) } })
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = crewSaved(ANA, {}) } })
 	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "WARLOCK" })
 	w:group({ ANA, CAL })
 	w:advance(5)
 	local DR = ana.W.Drive
-	ok(DR.apps[key(CAL)], "control: Ana knows Cal runs Wuber")
+	ok(DR.apps[key(CAL)], "control: Ana knows Cal runs Wappi")
 	ok(DR.OfferCrew(CAL), "offer sent")
 	w:advance(2)
 	eq(DR.offers[key(CAL)].state, "waiting", "control: waiting just after the offer")
-	ok(cal.W.Drive.pendingOffers[key(ANA)], "control: Cal (a Warlock with Wuber) got the card and ignores it")
+	ok(cal.W.Drive.pendingOffers[key(ANA)], "control: Cal (a Warlock with Wappi) got the card and ignores it")
 	w:advance(60) w:advance(60) w:advance(60) w:advance(60) w:advance(60) w:advance(60) -- 6 minutes: past the 5 minute life of an offer
 	local o = DR.offers[key(CAL)]
 	ok(not o or o.state ~= "waiting",

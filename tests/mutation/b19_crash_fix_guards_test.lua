@@ -6,7 +6,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function login(saved)
 	local w = T.newWorld()
-	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = saved }, simple = true, allowMissing = true })
+	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = saved }, simple = true, allowMissing = true })
 	w:advance(20)
 	return w, c
 end
@@ -25,8 +25,8 @@ local function stats(w, c)
 	return okc and s or {}
 end
 
--- guards Wuber/Core/Base.lua:427 (and->or: a drivers table alone counts as whole totals)
--- guards Wuber/Core/Base.lua:460 (first load: cut-short totals are counted again)
+-- guards Wappi/Core/Base.lua:427 (and->or: a drivers table alone counts as whole totals)
+-- guards Wappi/Core/Base.lua:460 (first load: cut-short totals are counted again)
 test("mutation b19 crashfix first load with drivers but no places table counts again from the trips", function()
 	local w, c = login({ totals = { paidOnly = true, rides = 9, drivers = {} }, rides = trips() })
 	local s = stats(w, c)
@@ -36,8 +36,8 @@ test("mutation b19 crashfix first load with drivers but no places table counts a
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Base.lua:427 (drivers check dropped: places table alone counts as whole totals)
--- guards Wuber/Core/Base.lua:462 (later load: cut-short totals are counted again)
+-- guards Wappi/Core/Base.lua:427 (drivers check dropped: places table alone counts as whole totals)
+-- guards Wappi/Core/Base.lua:462 (later load: cut-short totals are counted again)
 test("mutation b19 crashfix later load with places but no drivers table counts again from the trips", function()
 	local w, c = login({ progressReady = true, totals = { paidOnly = true, rides = 9, places = {} }, rides = trips() })
 	local s = stats(w, c)
@@ -46,7 +46,7 @@ test("mutation b19 crashfix later load with places but no drivers table counts a
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Base.lua:427 (type check on places: a number is not a places table)
+-- guards Wappi/Core/Base.lua:427 (type check on places: a number is not a places table)
 test("mutation b19 crashfix a places value that is a number is counted again", function()
 	local w, c = login({ progressReady = true, totals = { paidOnly = true, rides = 9, drivers = {}, places = 5 }, rides = trips() })
 	local s = stats(w, c)
@@ -55,8 +55,8 @@ test("mutation b19 crashfix a places value that is a number is counted again", f
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Base.lua:427 (totalsUsable always false: whole totals would be thrown away)
--- guards Wuber/Core/Base.lua:460 and 462 (whole paid-only totals are kept, not counted again)
+-- guards Wappi/Core/Base.lua:427 (totalsUsable always false: whole totals would be thrown away)
+-- guards Wappi/Core/Base.lua:460 and 462 (whole paid-only totals are kept, not counted again)
 for _, ready in ipairs({ false, true }) do
 	test("mutation b19 crashfix whole paid-only totals are kept (progressReady " .. tostring(ready) .. ")", function()
 		local whole = { paidOnly = true, rides = 40, spent = 400000, saved = 0, savedValue = 0, placeCount = 7,

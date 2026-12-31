@@ -4,11 +4,11 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local MIA, BEA, SPOT = "Mia Frost", "Bea Jones", "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Mia (Mage) sells summons; Bea is a Warlock WITHOUT Wuber in her crew. Dan then Eve asked and joined the group
+-- Mia (Mage) sells summons; Bea is a Warlock WITHOUT Wappi in her crew. Dan then Eve asked and joined the group
 -- (both away from Undercity). Dan then goes offline (or not, in the control).
 local function run(danOnline)
 	local w = T.newWorld()
-	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wuber = { chars = { [key(MIA)] = {
+	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wappi = { chars = { [key(MIA)] = {
 		crew = { { name = BEA, role = "lock", app = false } }, captain = "", wizard = true, runner = true, summoners = { BEA } } } } } })
 	w:addBot(BEA, { spot = SPOT, class = "WARLOCK", shards = 10 })
 	w:group({ MIA, BEA })
@@ -38,7 +38,7 @@ test("r32 l: AUD-91: control: both riders online: the first (Dan) is the one Bea
 	T.clean(w)
 end)
 
-test("r32 l: AUD-91: the first joined rider is offline: Bea (no Wuber) is asked to summon the online one instead", function()
+test("r32 l: AUD-91: the first joined rider is offline: Bea (no Wappi) is asked to summon the online one instead", function()
 	local w, mia = run(false)
 	local t = mia.W.Drive.Plan().title
 	ok(t:find("Eve", 1, true) and not t:find("Dan", 1, true), "Dan is offline, Eve is online and waiting, yet the runner's button reads '" .. tostring(t) .. "'")

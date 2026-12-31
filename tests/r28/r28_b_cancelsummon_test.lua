@@ -1,8 +1,8 @@
--- r28 group B: REC-04, CANCEL_SUMMON while out of the group (Wuber/Net/Rides.lua).
+-- r28 group B: REC-04, CANCEL_SUMMON while out of the group (Wappi/Net/Rides.lua).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local RIDER = "Wuber Rocks"
+local RIDER = "Wappi Rocks"
 
 -- A ride up to the summon box: the driver (Anita Lift) at Ratchet, the rider in Orgrimmar.
 local function boxUp()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wuber: the six badges from one green-screen picture or clip.
+"""Wappi: the six badges from one green-screen picture or clip.
 
     python tools/art/badge_split.py stills <in.png> <out folder> [--size 64] [--margin 0.08]
     python tools/art/badge_split.py sheet <bolt.tga> <star.tga> <flame.tga> <moon.tga> <crystal.tga> <skull.tga> --out badges.tga
@@ -11,8 +11,8 @@ boxes (x, y, w, h in source pixels), so the same box can go to flipbook.py --cro
 
 sheet: takes six flipbook sheets of 10 frames each (flipbook.py --frames 10 --cell 64 --green-key, one per badge, in
 the order of BADGE_IDS) and places their runs at frames 0, 10, 20, 30, 40, 50 (row-major, 8 columns of 64) of a
-512 x 512 sheet: the BADGE_FIRST table in Wuber/FX/Effects.lua. Frames 60 to 63 stay clear.
-Needs Python 3, Pillow, numpy. Tool only: it writes nothing into Wuber/.
+512 x 512 sheet: the BADGE_FIRST table in Wappi/FX/Effects.lua. Frames 60 to 63 stay clear.
+Needs Python 3, Pillow, numpy. Tool only: it writes nothing into Wappi/.
 """
 import argparse
 import os

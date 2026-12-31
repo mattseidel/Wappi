@@ -15,11 +15,11 @@ local function makeBoxFrame(l, r, b, t, visible, scale)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Toasts.lua guards
+-- Wappi/UI/Toasts.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Toasts.lua:56 (negate if: hidden undocked DEFAULT_CHAT_FRAME does not fall back to SELECTED_CHAT_FRAME)
--- guards Wuber/UI/Toasts.lua:77 (drop/negate if: ChatBox(true) expands to include visible editBox)
+-- guards Wappi/UI/Toasts.lua:56 (negate if: hidden undocked DEFAULT_CHAT_FRAME does not fall back to SELECTED_CHAT_FRAME)
+-- guards Wappi/UI/Toasts.lua:77 (drop/negate if: ChatBox(true) expands to include visible editBox)
 test("mutation b15 toasts ChatBox checks dock state and includes visible editBox when requested", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -59,8 +59,8 @@ test("mutation b15 toasts ChatBox checks dock state and includes visible editBox
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Toasts.lua:144 (cmp <=-> >: HudBoxes ignores huge holder frames >40% of screen)
--- guards Wuber/UI/Toasts.lua:172 (cmp >-> <: ClearOfHud never places a box over an avoid box)
+-- guards Wappi/UI/Toasts.lua:144 (cmp <=-> >: HudBoxes ignores huge holder frames >40% of screen)
+-- guards Wappi/UI/Toasts.lua:172 (cmp >-> <: ClearOfHud never places a box over an avoid box)
 test("mutation b15 toasts HudBoxes filters huge holders and ClearOfHud respects avoid boxes", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -96,7 +96,7 @@ test("mutation b15 toasts HudBoxes filters huge holders and ClearOfHud respects 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Toasts.lua:472 (cmp ~=->==: held fav toast is queued via WhenMayOpen, update toast is not)
+-- guards Wappi/UI/Toasts.lua:472 (cmp ~=->==: held fav toast is queued via WhenMayOpen, update toast is not)
 test("mutation b15 toasts held fav toast queues for later while update toast is dropped", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -123,8 +123,8 @@ test("mutation b15 toasts held fav toast queues for later while update toast is 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Toasts.lua:492 (cmp ~=->==: undo toast stacks under sticky portal toast, info toast is dropped)
--- guards Wuber/UI/Toasts.lua:577 (return true: UndoPending reflects live undo toast state)
+-- guards Wappi/UI/Toasts.lua:492 (cmp ~=->==: undo toast stacks under sticky portal toast, info toast is dropped)
+-- guards Wappi/UI/Toasts.lua:577 (return true: UndoPending reflects live undo toast state)
 test("mutation b15 toasts undo toast stacks under sticky portal toast and UndoPending tracks it", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

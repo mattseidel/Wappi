@@ -6,21 +6,21 @@ local function mkcard(r, extra)
 	return row, it.view, host
 end
 
-test("r47 n: AUD-164 the card menu stays on screen after Wuber is closed with Escape", function()
+test("r47 n: AUD-164 the card menu stays on screen after Wappi is closed with Escape", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	w:advance(15)
 	r.W.UI.Toggle(true) w:advance(3)
-	ok(H.visible(r.W.UI.win or r.env.WuberWindow or r.env.UIParent), "control: the phone is open")
+	ok(H.visible(r.W.UI.win or r.env.WappiWindow or r.env.UIParent), "control: the phone is open")
 	local c = mkcard(r)
 	c:GetScript("OnClick")(c, "RightButton")
 	w:advance(0.6)
 	local fs = r:findText("Block driver")[1]
 	ok(fs and H.visible(fs), "control: the card menu is open")
 	r:pressEscape() w:advance(1)
-	ok(not (r.W.UI.win and H.visible(r.W.UI.win)), "control: Escape closed Wuber")
+	ok(not (r.W.UI.win and H.visible(r.W.UI.win)), "control: Escape closed Wappi")
 	r:fire("PLAYER_STARTED_MOVING")
-	ok(not H.visible(fs), "Wuber is closed but the Favourite / Block driver menu still floats on screen")
+	ok(not H.visible(fs), "Wappi is closed but the Favourite / Block driver menu still floats on screen")
 	T.clean(w)
 end)
 
@@ -28,13 +28,13 @@ test("r47 n: AUD-168 a busy driver's state text is drawn over the end of a long 
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	w:advance(15)
-	local c, d, parent = mkcard(r, { state = "busy", queue = 3, dest = "Thunder Bluff", summoner = "Wuberwarlockxx" })
+	local c, d, parent = mkcard(r, { state = "busy", queue = 3, dest = "Thunder Bluff", summoner = "Wappiwarlockxx" })
 	parent:ClearAllPoints()
 	parent:SetPoint("CENTER", r.env.UIParent, "CENTER", 0, 0)
 	w:advance(0.5)
 	-- (3.0.0) the place and the state first; what must be said and finds no room before the fare stands on the line below
-	eq(c.subText, "Thunder Bluff · Busy · 3 waiting · Summoned by Wuberwarlockxx", "the state words follow the place, then the Warlock")
-	ok(c.tip():find("Wuberwarlockxx (a Warlock) summons you", 1, true), "the Warlock is in the tooltip: " .. c.tip())
+	eq(c.subText, "Thunder Bluff · Busy · 3 waiting · Summoned by Wappiwarlockxx", "the state words follow the place, then the Warlock")
+	ok(c.tip():find("Wappiwarlockxx (a Warlock) summons you", 1, true), "the Warlock is in the tooltip: " .. c.tip())
 	ok(c.more and H.visible(c.more) and c.more:GetBottom() >= c:GetBottom() - 0.01, "the last line is inside the row")
 	ok(c:GetHeight() >= 14 + 11 + 11, "the row is as tall as its words")
 	-- the price and the heart stand on the name's line or beside the words: never on the words under the name

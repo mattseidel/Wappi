@@ -1,4 +1,4 @@
--- 20261219-063756-H-Wuber-Net-Outreach-lua
+-- 20261219-063756-H-Wappi-Net-Outreach-lua
 local T = ...
 local test, eq = T.test, T.eq
 
@@ -17,14 +17,14 @@ test("pitrickle mention blocked at send time does not suppress sender for an hou
 	w:advance(90)
 
 	local origInCombat = c.W.InCombat
-	w:chatFrom("Test Char", "does anyone use wuber?", "CHANNEL", "Trade", "Horde")
+	w:chatFrom("Test Char", "does anyone use wappi?", "CHANNEL", "Trade", "Horde")
 	c.W.InCombat = function() return true end
 	w:advance(25)
 	eq(qTo(w, c, "Test Char"), 0, "no Q sent while in combat")
 
 	c.W.InCombat = origInCombat
 	w:advance(20)
-	w:chatFrom("Test Char", "does anyone use wuber?", "CHANNEL", "Trade", "Horde")
+	w:chatFrom("Test Char", "does anyone use wappi?", "CHANNEL", "Trade", "Horde")
 	w:advance(40)
 	eq(qTo(w, c, "Test Char"), 1, "second mention sends Q since the first was never sent")
 

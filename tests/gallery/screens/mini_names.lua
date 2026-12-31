@@ -10,7 +10,7 @@ for i, name in ipairs({ "Dan Rider", "Eve Night", "Gus Hill", "Ivy Moss", "Cal B
 end
 local function press(which)
 	return function(g)
-		g.click(g.env.WuberDriveMini[which])
+		g.click(g.env.WappiDriveMini[which])
 		g.wait(1)
 	end
 end
@@ -26,13 +26,13 @@ return {
 	words = { folded = 120 },
 	data = M.data,
 	open = M.open,
-	frame = function(g) return g.env.WuberNames end,
+	frame = function(g) return g.env.WappiNames end,
 	states = {
 		{ id = "gift", title = "Gift ride: one landed, one waits", data = { riders = TWO }, after = press("gift"), shows = { "Gift this ride", { "Dan", part = true }, { "Eve", part = true } } },
 		{ id = "skip", title = "Skip: the same two", data = { riders = TWO }, after = press("skip"), shows = { "Skip this rider", { "Dan", part = true }, { "Eve", part = true } } },
 		{ id = "three", title = "Gift ride: three riders", data = { riders = THREE }, after = press("gift"), shows = { "Gift this ride", { "Eve", part = true }, { "Dan", part = true }, { "Ivy", part = true } } },
 		{ id = "simple", title = "in Simple", data = { simple = true, riders = TWO }, after = press("gift"), shows = { "Gift this ride" } },
-		{ id = "many", title = "more riders than it lists", data = { riders = MANY }, after = press("skip"), shows = { "Skip this rider", "+%d more in Wuber's Drive tab" } },
+		{ id = "many", title = "more riders than it lists", data = { riders = MANY }, after = press("skip"), shows = { "Skip this rider", "+%d more in Wappi's Drive tab" } },
 		{ id = "small", title = "the small size", data = { size = 0.8, riders = TWO }, after = press("gift"), shows = { "Gift this ride" } },
 		{ id = "large", title = "the large size", data = { size = 1.25, riders = THREE }, after = press("skip"), shows = { "Skip this rider" } },
 	},

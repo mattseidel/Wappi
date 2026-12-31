@@ -8,7 +8,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local function near(a, b, eps) return math.abs(a - b) <= (eps or 0.01) end
 
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
-local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
+local function said(time, cost) return cost:IsShown() and time.wappiText .. " · " .. cost.wappiText or time.wappiText end
 -- (3.0.0) the whole price is written in the fare's colour (it was only its number, by a colour code)
 local function inFare(W, fs)
 	local r, g, b = W.Theme.RGB("fare")
@@ -16,7 +16,7 @@ local function inFare(W, fs)
 	return math.abs(r - x) + math.abs(g - y) + math.abs(b - z) < 0.01
 end
 -- (3.0.0) a part of the page measures its words itself: more than one line of them
-local function wraps(fs) return fs.wuberMeasure.height > fs.wuberPx * 2 end
+local function wraps(fs) return fs.wappiMeasure.height > fs.wappiPx * 2 end
 
 -- (the words wrap as in the game)
 local function inRealWords(fn) return function() dofile(T.dir .. "/v3_riderparts/realwords.lua")(T, fn) end end
@@ -79,7 +79,7 @@ test("ui.rider.booking: the dial hides with no data, says about for estimates, m
 	ok(inFare(W, dial.flyCost) and inFare(W, dial.sumCost), "the prices in the fare's colour")
 	eq(said(dial.summonText, dial.sumCost), "30 sec · costing 50s", "summon label: no room for the net")
 	ok(not H.truncation(dial.summonText), "not cut")
-	eq(dial.verdict.wuberText, "Summon wins by about 9 min", "verdict")
+	eq(dial.verdict.wappiText, "Summon wins by about 9 min", "verdict")
 	-- the knob sits on the scale where p says (a page that keeps a low height for the card shows no scale)
 	ok(not H.visible(dial.scale), "88 high: the short form")
 	dial:Fit(324)
@@ -111,17 +111,17 @@ test("ui.rider.booking: the dial hides with no data, says about for estimates, m
 	for _, fs in ipairs({ dial.flyHead, dial.flyText, dial.sumHead, dial.summonText, dial.verdict }) do
 		local fr = H.rect(fs)
 		local rr = H.rect(dial)
-		ok(fr.b >= rr.b - 0.5 and fr.b + fr.h <= rr.b + rr.h + 0.5, "inside the wide dial: " .. tostring(fs.wuberText))
+		ok(fr.b >= rr.b - 0.5 and fr.b + fr.h <= rr.b + rr.h + 0.5, "inside the wide dial: " .. tostring(fs.wappiText))
 	end
 	eq(said(dial.summonText, dial.sumCost), "30 sec · costing 50s (net 27s)", "wide: the net where it has room")
 	ok(not H.truncation(dial.sumCost), "nor the price")
 	-- (2.3.2) where it would need a line more, "(net 27s)" steps aside
 	dial:Fit(200)
-	eq(dial.sumCost.wuberText, "costing 50s", "narrow: no (net) on the summon side")
+	eq(dial.sumCost.wappiText, "costing 50s", "narrow: no (net) on the summon side")
 	dial:SetSize(324, 120)
 	ok(not H.truncation(dial.summonText), "not cut")
 	dial:Set(Mod.DialInfo({ dest = "Undercity", price = 5000, queue = 3 }, 5000))
-	ok(not H.truncation(dial.summonText), "wide, no wait: not cut (" .. tostring(dial.summonText.wuberText) .. ")")
+	ok(not H.truncation(dial.summonText), "wide, no wait: not cut (" .. tostring(dial.summonText.wappiText) .. ")")
 	T.clean(w)
 end)
 
@@ -133,14 +133,14 @@ test("ui.rider.booking: route header (names, truncation, unknown origin, zone fa
 	local h = Mod.RouteHeader(r.env.UIParent, 324)
 	h:SetPoint("TOPLEFT", r.env.UIParent, "TOPLEFT", 10, -10)
 	h:Set("Brill", "Undercity")
-	eq(h.from.wuberText, "Brill", "from")
-	eq(h.to.wuberText, "Undercity", "to")
+	eq(h.from.wappiText, "Brill", "from")
+	eq(h.to.wappiText, "Undercity", "to")
 	ok(H.rect(h).w <= 324, "fits")
 	h:Set("The Stranglethorn Vale Rebel Camp Of The Long Name", "Undercity", "zeppelin")
-	eq(h.from.wuberText, "The Stranglethorn Vale Rebel Camp Of The Long Name", "the origin wraps whole, never cut (2.4 fix round 3)")
-	eq(h.to.wuberText, "Undercity", "the destination stays whole")
+	eq(h.from.wappiText, "The Stranglethorn Vale Rebel Camp Of The Long Name", "the origin wraps whole, never cut (2.4 fix round 3)")
+	eq(h.to.wappiText, "Undercity", "the destination stays whole")
 	ok(H.rect(h).w <= 324.5, "still 324 at most: " .. H.rect(h).w)
-	ok(h.via:IsShown() and h.via.label.wuberText == "zeppelin", "the zeppelin tag")
+	ok(h.via:IsShown() and h.via.label.wappiText == "zeppelin", "the zeppelin tag")
 	-- origin from where the rider stands
 	W.DestHere = function() return "Brill", { name = "Brill", kind = "town" } end
 	eq(Mod.RouteFrom(), "Brill", "the subzone place")
@@ -150,11 +150,11 @@ test("ui.rider.booking: route header (names, truncation, unknown origin, zone fa
 	W.ZoneHere = function() return "Unknown" end
 	eq(Mod.RouteFrom(), "Here", "unknown: Here")
 	h:Update("Undercity")
-	eq(h.from.wuberText, "Here", "Here -> Undercity")
+	eq(h.from.wappiText, "Here", "Here -> Undercity")
 	W.DestHere = function() return "Brill", { name = "Brill", kind = "town" } end
 	r:fire("ZONE_CHANGED")
 	w:advance(0.1)
-	eq(h.from.wuberText, "Brill", "follows ZONE_CHANGED")
+	eq(h.from.wappiText, "Brill", "follows ZONE_CHANGED")
 	T.clean(w)
 end)
 
@@ -178,7 +178,7 @@ test("ui.rider.booking 2.3.2 C8: the route header tooltip has a title, one text 
 	local Mod = r.W.Mod("UI.Rider.Booking")
 	local h = Mod.RouteHeader(r.env.UIParent, 324)
 	h:Set("Orgrimmar", "Undercity", nil)
-	local tip = h.wuberTip
+	local tip = h.wappiTip
 	ok(tip, "has a tooltip")
 	eq(tip.title, "Your trip", "title")
 	eq(tip.anchor, nil, "anchor is not a function")
@@ -203,22 +203,22 @@ test("ui.rider.booking: a long verdict (Flying is 1g 49s 50c cheaper, about 3 mi
 		dial:SetPoint("CENTER", r.env.UIParent, "CENTER")
 		dial:SetSize(size[1], size[2])
 		dial:Set(info)
-		eq(dial.verdict.wuberText, text, "verdict at " .. tag)
+		eq(dial.verdict.wappiText, text, "verdict at " .. tag)
 		ok(not H.truncation(dial.verdict), "verdict not cut at " .. tag)
 		ok(wraps(dial.verdict), "wraps rather than shrinks at " .. tag)
-		ok(dial.verdict.wuberPx >= 11, "not shrunk below 11 at " .. tag)
+		ok(dial.verdict.wappiPx >= 11, "not shrunk below 11 at " .. tag)
 		ok((dial.extra > 0 or size[2] <= 88) and near(dial:GetHeight(), size[2] + dial.extra, 0.01), "the dial is as tall as its words need (the full form grew for the second line) at " .. tag)
 		local dr, vr, lr = H.rect(dial), H.rect(dial.verdict), H.rect(dial.line)
 		ok(vr.b >= dr.b - 0.5 and (not dial.line:IsShown() or lr.b >= dr.b - 0.5), "verdict and line inside the dial at " .. tag .. ": " .. vr.b .. " / " .. lr.b .. " vs " .. dr.b .. " (verdict h " .. vr.h .. ")")
 		-- (the fake game draws a label one line tall: work out where two lines of verdict end)
 		local _, _, _, _, top = dial.verdict:GetPoint(1)
-		ok(-top + dial.verdict.wuberMeasure.height <= dial:GetHeight() + 0.5, "two verdict lines fit the dial at " .. tag .. ": " .. -top .. " + " .. dial.verdict.wuberMeasure.height .. " vs " .. dial:GetHeight())
+		ok(-top + dial.verdict.wappiMeasure.height <= dial:GetHeight() + 0.5, "two verdict lines fit the dial at " .. tag .. ": " .. -top .. " + " .. dial.verdict.wappiMeasure.height .. " vs " .. dial:GetHeight())
 		-- (3.0.0) the short card says it once: "Flying is ... cheaper, ... slower"; the full form and the tooltip keep the other side of it
 		eq(dial.line:IsShown(), size[2] > 88, "the small line only repeats the verdict: on the full form alone, at " .. tag)
 		if dial.line:IsShown() then
 			local _, _, _, _, under = dial.line:GetPoint(1)
-			ok(-under >= -top + dial.verdict.wuberMeasure.height - 0.5, "the small line starts under both verdict lines at " .. tag)
-			ok(-under + dial.line.wuberMeasure.height <= dial:GetHeight() + 0.5, "two verdict lines and the small line fit the dial at " .. tag .. ": " .. -under .. " + " .. dial.line.wuberMeasure.height .. " vs " .. dial:GetHeight())
+			ok(-under >= -top + dial.verdict.wappiMeasure.height - 0.5, "the small line starts under both verdict lines at " .. tag)
+			ok(-under + dial.line.wappiMeasure.height <= dial:GetHeight() + 0.5, "two verdict lines and the small line fit the dial at " .. tag .. ": " .. -under .. " + " .. dial.line.wappiMeasure.height .. " vs " .. dial:GetHeight())
 		end
 	end
 	T.clean(w)
@@ -242,13 +242,13 @@ test("ui.rider.booking 2.8.2: a long German dial head (Auf eigene Faust) on a na
 		dial.sumHead:SetText("Beschwören")
 		dial:SetSize(size[1], size[2])
 		for _, fs in ipairs({ dial.flyHead, dial.sumHead }) do
-			local need = Th.MeasureText(fs.wuberText, fs.wuberPx, fs.wuberWeight)
-			ok(wraps(fs) or need <= fs:GetWidth() + 0.5, tag .. ": '" .. fs.wuberText .. "' fits its " .. fs:GetWidth() .. " (needs " .. need .. ") or wraps")
+			local need = Th.MeasureText(fs.wappiText, fs.wappiPx, fs.wappiWeight)
+			ok(wraps(fs) or need <= fs:GetWidth() + 0.5, tag .. ": '" .. fs.wappiText .. "' fits its " .. fs:GetWidth() .. " (needs " .. need .. ") or wraps")
 		end
 		local dr = H.rect(dial)
 		for _, fs in ipairs({ dial.flyHead, dial.flyText, dial.sumHead, dial.summonText, dial.verdict }) do
 			local fr = H.rect(fs)
-			ok(fr.b >= dr.b - 0.5 and fr.b + fr.h <= dr.b + dr.h + 0.5, tag .. ": inside the dial: " .. tostring(fs.wuberText))
+			ok(fr.b >= dr.b - 0.5 and fr.b + fr.h <= dr.b + dr.h + 0.5, tag .. ": inside the dial: " .. tostring(fs.wappiText))
 		end
 	end
 	T.clean(w)
@@ -265,7 +265,7 @@ test("ui.rider.booking 2.8.2: a destination that wraps onto two lines makes the 
 	h:SetMaxWidth(204)
 	h:Set("Orgrimmar", "Bloodhoof Village")
 	w:advance(0.1)
-	ok(wraps(h.to), "the narrow pill wraps 'Feathermoon Stronghold' (px " .. tostring(h.to.wuberPx) .. ", width " .. tostring(h.to:GetWidth()) .. ")")
+	ok(wraps(h.to), "the narrow pill wraps 'Feathermoon Stronghold' (px " .. tostring(h.to.wappiPx) .. ", width " .. tostring(h.to:GetWidth()) .. ")")
 	local toH = Th.TextHeight(h.to)
 	local rr, tr = H.rect(h), H.rect(h.to)
 	local mid = tr.b + tr.h / 2

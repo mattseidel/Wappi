@@ -32,7 +32,7 @@ return {
 		{ id = "key", title = "Set was pressed: it waits for the key", after = to("drive.key", function(st, g) g.click(st.controls["drive.key"]) end),
 			shows = { "Press...", "Clear" } },
 		{ id = "reset", title = "the question before the earnings go back to 0", after = to("drive.resetEarnings", function(st) st.resetEarningsOpen() end),
-			shows = { "Set your Wuber earnings back to 0? Your settings, badges, titles and trip count stay.", "Reset", "Cancel" } },
+			shows = { "Set your Wappi earnings back to 0? Your settings, badges, titles and trip count stay.", "Reset", "Cancel" } },
 	},
 	allow = {
 		-- (one long page that scrolls: what stands at an edge of the view is cut there, in one language or another)

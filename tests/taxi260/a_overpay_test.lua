@@ -55,7 +55,7 @@ test("taxi A overpay: typing 50g into the driver's trade shows the red line; fix
 	r.W.db.tipPct = 0
 	ride(r)
 	openTradeWith(w, r, MIA)
-	ok(has(r, "Wuber: Pay Mia."), "control: the strip shows: " .. texts(r))
+	ok(has(r, "Wappi: Pay Mia."), "control: the strip shows: " .. texts(r))
 	ok(not has(r, "Check the gold"), "nothing typed: no red line")
 	w:typeTradeMoney(r, 50, 0, 0)
 	w:advance(0.5)
@@ -64,7 +64,7 @@ test("taxi A overpay: typing 50g into the driver's trade shows the red line; fix
 	w:typeTradeMoney(r, 0, 50, 0)
 	w:advance(0.5)
 	ok(not has(r, "Check the gold"), "50s typed: the line is gone")
-	ok(has(r, "Wuber: Pay Mia."), "the strip stays")
+	ok(has(r, "Wappi: Pay Mia."), "the strip stays")
 	w:typeTradeMoney(r, 1, 50, 0)
 	w:advance(0.5)
 	ok(has(r, "Check the gold"), "1g 50s is 3 times 50s: the line again")

@@ -39,8 +39,8 @@ local function hoverBody(c, region)
 	return text
 end
 
--- guards Wuber/UI/Rider/Home.lua:359 (local value -> nil: bounty pill x offset nil)
--- guards Wuber/UI/Rider/Home.lua:408 (return -> nil: Pin button tooltip missing)
+-- guards Wappi/UI/Rider/Home.lua:359 (local value -> nil: bounty pill x offset nil)
+-- guards Wappi/UI/Rider/Home.lua:408 (return -> nil: Pin button tooltip missing)
 test("mutation b5 ui rider home: bounty panel starts hidden, positions picks, and Pin tooltip describes bounty", function()
 	local w, c, W, UI, s = openHome()
 	-- (3.0.0: the page makes it when a place nobody serves is searched for)

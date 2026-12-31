@@ -4,20 +4,20 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
 	test("lab auto big settle: AutoCheck.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 -- one Auto check of one screen: the stand-in lies over the phone's Settings cog, and leaves after `leaves` seconds (nil: never)
 local function run(leaves, hold)
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
-	local L, W, env = c.ns.WuberLab, c.W, c.env
+	local L, W, env = c.ns.WappiLab, c.W, c.env
 	if hold then L.AUTO_HOLD = hold end
 	env.Screenshot = function() env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	W.Char().frontDoor = true -- (the one-time card a new Warlock gets lies over the Settings cog: a covered control is no clash)
@@ -27,7 +27,7 @@ local function run(leaves, hold)
 	L.AUTO_SCREENS[#L.AUTO_SCREENS + 1] = { id = "zz_big", side = "rider", auto = true, title = "big button stand-in",
 		run = function(Wu)
 			Wu.UI.Show()
-			big = big or env.CreateFrame("Button", "WuberDriveButton", env.UIParent)
+			big = big or env.CreateFrame("Button", "WappiDriveButton", env.UIParent)
 			big:SetSize(340, 100)
 			big:SetFrameStrata("MEDIUM")
 			big:ClearAllPoints()

@@ -96,7 +96,7 @@ class ClipCheck(unittest.TestCase):
 
     def need_lua(self):
         if not self.has_lua:
-            self.skipTest("no Lua 5.1 (lua5.1 or WUBER_LUA)")
+            self.skipTest("no Lua 5.1 (lua5.1 or WAPPI_LUA)")
 
     # ----- every file ------------------------------------------------------------------------------
 
@@ -214,10 +214,10 @@ class ClipCheck(unittest.TestCase):
                 self.assertEqual(im.size, (s, s))
                 self.assertGreater(im.getpixel((s // 2, s // 2))[0], 120, "the mark shows in the middle")
 
-    def test_previews_never_into_wuber(self):
-        self.assertEqual(C.preview_dir_for(os.path.join("x", "Wuber", "Media", "a.tga"), None), tempfile.gettempdir())
+    def test_previews_never_into_wappi(self):
+        self.assertEqual(C.preview_dir_for(os.path.join("x", "Wappi", "Media", "a.tga"), None), tempfile.gettempdir())
         self.assertEqual(C.preview_dir_for(self.path("a.tga"), None), self.tmp.name)
-        self.assertEqual(C.preview_dir_for(os.path.join("x", "Wuber", "a.tga"), "given"), "given")
+        self.assertEqual(C.preview_dir_for(os.path.join("x", "Wappi", "a.tga"), "given"), "given")
 
     def test_corners(self):
         p = self.put("clear.tga", tga_bytes(self.still_px()))
@@ -284,7 +284,7 @@ class ClipCheck(unittest.TestCase):
     def test_real_effects_tables(self):
         self.need_lua()
         if not os.path.isfile(C.EFFECTS):
-            self.skipTest("no Wuber/FX/Effects.lua here")
+            self.skipTest("no Wappi/FX/Effects.lua here")
         t = C.read_tables()
         for name, book in t["books"].items():
             self.assertIn(book["sheet"], t["sheets"], "BOOKS.%s names a sheet SHEETS has" % name)

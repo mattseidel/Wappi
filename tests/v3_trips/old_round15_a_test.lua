@@ -5,7 +5,7 @@ local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local ANITA, TESTCHAR, BOB = T.ANITA, T.TESTCHAR, T.BOB
 
 test("r15 a: unforgeable - a beacon, a saved field or a service name claiming Pioneer gives no badge anywhere", function()
-	local saved = { Wuber = { pioneer = true, pioneers = { ["bob stone"] = "driver" },
+	local saved = { Wappi = { pioneer = true, pioneers = { ["bob stone"] = "driver" },
 		PIONEERS = { riders = { ["EU-PvE"] = { TESTCHAR } }, drivers = { ["EU-PvE"] = { "Bob Stone" } } } } }
 	local w = T.newWorld()
 	local d = T.driver(w, BOB, { netOnly = true })

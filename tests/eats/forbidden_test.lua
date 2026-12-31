@@ -1,7 +1,7 @@
--- Wuber Eats E4, the calls Eats never makes (hard rules 2, 3 and 4): no Eats file calls SetTradeMoney, AcceptTrade,
--- InviteUnit, TargetUnit, CastSpellByName, SendChatMessage or UninviteUnit (a static scan of Wuber/Eats and
--- Wuber/UI/Eats with the comments taken out), and a live spy on both clients through one whole order (order, accept,
--- the trade, I got it, the stars) sees none of them called. (2.9.2) The one exception: the Mage's Wuber invites the
+-- Wappi Eats E4, the calls Eats never makes (hard rules 2, 3 and 4): no Eats file calls SetTradeMoney, AcceptTrade,
+-- InviteUnit, TargetUnit, CastSpellByName, SendChatMessage or UninviteUnit (a static scan of Wappi/Eats and
+-- Wappi/UI/Eats with the comments taken out), and a live spy on both clients through one whole order (order, accept,
+-- the trade, I got it, the stars) sees none of them called. (2.9.2) The one exception: the Mage's Wappi invites the
 -- order's buyer once on Accept, W.Invite in Eats/Track.lua only (so the buyer gets a party dot and a portrait); the spy
 -- sees exactly that one invite.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats forbidden"
@@ -23,7 +23,7 @@ end
 test("eats forbidden: no Eats file names a forbidden call", function()
 	local n = 0
 	for _, f in ipairs(E.FILES) do
-		local path = T.dir .. "/../Wuber/" .. f:gsub("\\", "/")
+		local path = T.dir .. "/../Wappi/" .. f:gsub("\\", "/")
 		local src = T.readFile(path)
 		ok(src ~= nil, "read " .. path)
 		if src then

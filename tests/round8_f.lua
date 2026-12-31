@@ -1,4 +1,4 @@
--- Round 8 (Wuber 2.3.0), agent F (engine): two-client scenarios over the real wire.
+-- Round 8 (Wappi 2.3.0), agent F (engine): two-client scenarios over the real wire.
 -- A rider with the app and a 3-window crew: the live portal tracker (G from the engine's facts),
 -- the passphrase in a crew window (ST field 9), the PvP warning from a crew window's fight (HI
 -- field 11 -> beacon D field 18 -> the rider's driver list).
@@ -6,7 +6,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wuber TestCharacter"
+local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wappi TestCharacter"
 local SPOT = "Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
@@ -25,7 +25,7 @@ local function crewAndRider(riderVersion)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	if riderVersion then r.W.VERSION = riderVersion end
@@ -39,7 +39,7 @@ end
 local function gs(w)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBER" and e.from == ANA and e.text:match("^G~") then out[#out + 1] = e.text end
+		if e.prefix == "WAPPI" and e.from == ANA and e.text:match("^G~") then out[#out + 1] = e.text end
 	end
 	return out
 end
@@ -49,10 +49,10 @@ test("r8 F: the live portal tracker: the crew's facts reach a 2.3.0 rider as G, 
 	ok(r.W.RequestRide(key(ANA)), "requested")
 	w:advance(9)
 	local c = ana.W.Drive.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide and c.state == "joined", "Wuber joined Ana's group")
-	eq(c.wuberVer, "2.3.0", "R field 6 reached the engine")
+	ok(c and c.wappiRide and c.state == "joined", "Wappi joined Ana's group")
+	eq(c.wappiVer, "2.3.0", "R field 6 reached the engine")
 	ana.W.Drive.CastWatch = function() end -- stub: (the facts are said by hand: a CAST with no real cast would be taken back)
-	local id = c.wuberRide
+	local id = c.wappiRide
 	local seen = {}
 	r.W.Listen("RITUAL", function(rit) seen[#seen + 1] = rit and rit.phase end)
 	ana.W.Drive.Do("GR", TESTCHAR)
@@ -90,18 +90,18 @@ test("r8 F: the live portal tracker: the crew's facts reach a 2.3.0 rider as G, 
 	T.clean(w)
 end)
 
-test("r8 F: the live portal tracker lives on after the driver's /reload (c.wuberVer back in Net's ride versions)", function()
+test("r8 F: the live portal tracker lives on after the driver's /reload (c.wappiVer back in Net's ride versions)", function()
 	local w, ana, bea, cal, r = crewAndRider("2.3.0")
 	ok(r.W.RequestRide(key(ANA)), "requested")
 	w:advance(9)
 	local c = ana.W.Drive.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide and c.state == "joined", "Wuber joined Ana's group")
-	local id = c.wuberRide
+	ok(c and c.wappiRide and c.state == "joined", "Wappi joined Ana's group")
+	local id = c.wappiRide
 	local ana2 = w:reload(ana)
 	w:advance(5)
 	local c2 = ana2.W.Drive.customers[key(TESTCHAR)]
-	ok(c2 and c2.wuberRide == id, "the ride is back after the /reload")
-	eq(c2.wuberVer, "2.3.0", "with the rider's version")
+	ok(c2 and c2.wappiRide == id, "the ride is back after the /reload")
+	eq(c2.wappiVer, "2.3.0", "with the rider's version")
 	local before = #gs(w)
 	local seen = {}
 	r.W.Listen("RITUAL", function(rit) seen[#seen + 1] = rit and rit.phase end)
@@ -125,9 +125,9 @@ test("r8 F: the passphrase: a crew window learns the ride id from ST and shows t
 	w:advance(9)
 	local c = ana.W.Drive.customers[key(TESTCHAR)]
 	local cb = bea.W.Drive.customers[key(TESTCHAR)]
-	ok(cb, "Bea lists Wuber")
-	eq(cb.rideId, c.wuberRide, "Bea knows the ride id (ST field 9)")
-	eq(cb.wuberRide, nil, "Bea doesn't take the ride over")
+	ok(cb, "Bea lists Wappi")
+	eq(cb.rideId, c.wappiRide, "Bea knows the ride id (ST field 9)")
+	eq(cb.wappiRide, nil, "Bea doesn't take the ride over")
 	local words = bea.W.Passphrase(cb.rideId, key(TESTCHAR))
 	ok(words and words:find(" "), "two words: " .. tostring(words))
 	eq(words, r.W.Passphrase(r.W.ride.id, key(TESTCHAR)), "the rider's words are the same")
@@ -150,7 +150,7 @@ test("r8 F: PvP: Cal fights an enemy player, the crew's beacon carries it, the r
 	eq(d.danger, 2, "the rider sees a hot drop")
 	local last
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBER" and e.from == ANA and e.text:match("^D~") then last = e.text end
+		if e.prefix == "WAPPI" and e.from == ANA and e.text:match("^D~") then last = e.text end
 	end
 	local bare = last and unnumbered({ text = last }).text
 	ok(bare and bare:find("~2:%d+$") and #bare <= 250 and #last <= 255, "D ends with field 18 (its order number aside): " .. tostring(last))

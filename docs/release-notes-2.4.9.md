@@ -4,9 +4,9 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# Wuber 2.4.9
+# Wappi 2.4.9
 
-This update fixes things that went wrong in Wuber 2.4.8. Nothing new is added.
+This update fixes things that went wrong in Wappi 2.4.8. Nothing new is added.
 
 ### Important
 
@@ -25,7 +25,7 @@ This update fixes things that went wrong in Wuber 2.4.8. Nothing new is added.
 
 ### Good to know
 
-* The update notice learns about a new version from other Wuber users you meet, and shows once.
+* The update notice learns about a new version from other Wappi users you meet, and shows once.
 
 ### Behind the scenes
 

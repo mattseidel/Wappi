@@ -1,5 +1,5 @@
 -- (3.0.0) Every driver in the list has a pin on the maps, also one who has not said yet where they stand; the player's own pin is on the
--- game's map while they are open as a driver; Wuber's own map leaves no place out. Loaded by tests/run.lua with its helper table T.
+-- game's map while they are open as a driver; Wappi's own map leaves no place out. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -71,7 +71,7 @@ test("driver pins: the same on OpenMap's map of the whole world", function()
 	T.clean(w)
 end)
 
-test("driver pins: every place Wuber knows gives such a driver a pin", function()
+test("driver pins: every place Wappi knows gives such a driver a pin", function()
 	local w, r = rider()
 	local Base, n = r.W.Mod("UI.Map.Base"), 0
 	for _, p in ipairs(r.W.PLACES) do
@@ -201,7 +201,7 @@ test("driver pins: you and another driver on the same spot: both are seen, the o
 	T.clean(w)
 end)
 
-test("driver pins: Wuber's own map has a pin for every place with a driver, however many there are, and is drawn quickly", function()
+test("driver pins: Wappi's own map has a pin for every place with a driver, however many there are, and is drawn quickly", function()
 	local w, r = rider()
 	r.W.Bounty.Demand = function() return {} end
 	local n, want = 0, {}

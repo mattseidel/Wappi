@@ -1,6 +1,6 @@
 # Korean (`koKR`) Localisation Review
 
-- **Locale file:** `Wuber/Locales/koKR.lua`
+- **Locale file:** `Wappi/Locales/koKR.lua`
 - **Changed keys:** 88
 - **Keys added / removed / renamed:** 0
 
@@ -29,17 +29,17 @@
 | 19 | `Badge` | `Badge` | `배지` | Translate English left by accident, matching "배지" elsewhere in koKR. |
 | 20 | `That's you!` | `바로 당신이에요!` | `본인입니다!` | Replace confrontational/translationese pronoun "당신" with natural polite Korean UI phrasing. |
 | 21 | `You're next` | `다음은 당신입니다` | `다음 순서입니다` | Replace unnatural/confrontational "다음은 당신입니다" with natural Korean queue status "다음 순서입니다". |
-| 22 | `The people who made Wuber. Rides with them are the real deal.` | `Wuber를 만든 사람들입니다. 이들과의 탑승은 진짜입니다.` | `Wuber를 만든 사람들입니다. 믿고 맡길 수 있는 진짜 탑승입니다.` | Replace stiff literal calque "이들과의 탑승은 진짜입니다" with idiomatic Korean while keeping glossary term "탑승". |
+| 22 | `The people who made Wappi. Rides with them are the real deal.` | `Wappi를 만든 사람들입니다. 이들과의 탑승은 진짜입니다.` | `Wappi를 만든 사람들입니다. 믿고 맡길 수 있는 진짜 탑승입니다.` | Replace stiff literal calque "이들과의 탑승은 진짜입니다" with idiomatic Korean while keeping glossary term "탑승". |
 | 23 | `Bounty offers: you are an open driver.` | `현상금 제안: 당신은 예약 가능한 기사입니다.` | `현상금 제안: 현재 예약 가능한 기사 상태입니다.` | Drop awkward translationese pronoun "당신은" in Korean UI status message. |
 | 24 | `Next best to the same place` | `같은 장소로 가는 차선` | `같은 장소로 가는 다음 추천` | Avoid homonym "차선" (which reads as "traffic lane" in a driving theme rather than "second-best"). |
 | 25 | `Next best driver` | `차선 기사` | `다음 추천 기사` | Avoid homonym "차선 기사" ("lane driver"); use clear "다음 추천 기사". |
 | 26 | `theme colour color dark light daylight night classic fel ember warm contrast parchment paper ocean teal blue rose pink plum look appearance skin` | `테마 색 어두운 밝은 한낮 밤 클래식 지옥불 불씨 대비 양피지 종이 바다 청록 파랑 장미 분홍 외형 스킨 theme` | `테마 색 어두운 밝은 한낮 밤 클래식 지옥 마력 지옥불 불씨 대비 양피지 종이 바다 청록 파랑 장미 분홍 외형 스킨 theme` | Include updated Fel theme name "지옥 마력" in Settings search keywords. |
-| 27 | `On: you and a Wuber rider see the same two words, so you know it's the right person. Your crew follows the captain.` | `켬: 나와 Wuber 승객에게 같은 두 단어가 보여서 맞는 사람인지 알 수 있습니다. 크루는 선장의 설정을 따릅니다.` | `켬: 나와 Wuber 승객에게 같은 두 단어가 보여서 맞는 사람인지 알 수 있습니다. 크루는 크루장의 설정을 따릅니다.` | Replace literal "선장" ("ship captain") with "크루장" ("crew leader"), matching lines 2214 and 2218. |
+| 27 | `On: you and a Wappi rider see the same two words, so you know it's the right person. Your crew follows the captain.` | `켬: 나와 Wappi 승객에게 같은 두 단어가 보여서 맞는 사람인지 알 수 있습니다. 크루는 선장의 설정을 따릅니다.` | `켬: 나와 Wappi 승객에게 같은 두 단어가 보여서 맞는 사람인지 알 수 있습니다. 크루는 크루장의 설정을 따릅니다.` | Replace literal "선장" ("ship captain") with "크루장" ("crew leader"), matching lines 2214 and 2218. |
 | 28 | `Follows your captain's setting.` | `선장의 설정을 따릅니다.` | `크루장의 설정을 따릅니다.` | Unify crew leader term on "크루장" instead of "선장" ("ship captain"). |
 | 29 | `For Warlocks and crews: badge, adverts, invites, trades, the shift's split.` | `흑마법사와 크루용: 배지, 홍보, 초대, 거래, 교대 수익 분배.` | `흑마법사와 크루용: 배지, 홍보, 초대, 거래, 근무 수익 분배.` | Unify work "shift" on "근무" (matching Console.lua "이번 근무") rather than "교대" ("handover/swap"). |
 | 30 | `Settings has a new Theme row: Classic, Daylight, Night or Fel. The window changes colour at once.` | `설정에 테마 줄이 생겼습니다: 클래식, 한낮, 밤, 지옥불. 창 색이 즉시 바뀝니다.` | `설정에 테마 줄이 생겼습니다: 클래식, 한낮, 밤, 지옥 마력. 창 색이 즉시 바뀝니다.` | Match updated Fel theme name L["Fel"] = "지옥 마력". |
 | 31 | `New arcane effects on the rider and driver screens. Settings, Sound, "Effects" turns them down (Light) or off.` | `승객 화면과 기사 화면에 새로운 신비한 효과가 생겼습니다. 설정 > 소리의 "효과"에서 약하게 하거나 끌 수 있습니다.` | `승객 화면과 기사 화면에 새로운 비전 효과가 생겼습니다. 설정 > 소리의 "효과"에서 약하게 하거나 끌 수 있습니다.` | Use WoW koKR term "비전 효과" for "arcane effects", matching line 1321 right below it. |
-| 32 | `Wuber reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread` | `Wuber는 공개 대화 채널(Trade, LookingForGroup, Services, World, General)을 읽고 내 장소를 원하는 것 같은 플레이어를 초대합니다. 잘못 읽을 수도 있습니다` | `Wuber는 공개 대화 채널(거래, 파티찾기, 서비스, 월드, 공개)을 읽고 내 장소를 원하는 것 같은 플레이어를 초대합니다. 잘못 읽을 수도 있습니다` | Localise public chat channel names to match Korean WoW client channels. |
+| 32 | `Wappi reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread` | `Wappi는 공개 대화 채널(Trade, LookingForGroup, Services, World, General)을 읽고 내 장소를 원하는 것 같은 플레이어를 초대합니다. 잘못 읽을 수도 있습니다` | `Wappi는 공개 대화 채널(거래, 파티찾기, 서비스, 월드, 공개)을 읽고 내 장소를 원하는 것 같은 플레이어를 초대합니다. 잘못 읽을 수도 있습니다` | Localise public chat channel names to match Korean WoW client channels. |
 | 33 | `too soon after the last whisper back` | `직전 귓속말 답장 후 너무 이름` | `직전 귓속말 답장 후 시간이 너무 짧음` | Avoid homograph "이름" ("name" vs "early"); express "too soon" unambiguously. |
 | 34 | `Thank you, {name}! Enjoy {dest} - {service} is here whenever you need a lift.` | `감사합니다, {name}님! {dest}에서 즐거운 시간 보내세요. 이동이 필요하면 언제든 {service}가 있어요.` | `감사합니다, {name}님! {dest}에서 즐거운 시간 보내세요. 이동이 필요하면 언제든 {service}에서 도와드릴게요.` | Avoid batchim-sensitive subject particle "{service}가" after arbitrary service names; "{service}에서" works for all names. |
 | 35 | `Thank you for the tip, {name}! Enjoy {dest} - {service} is here whenever you need a lift.` | `팁 감사합니다, {name}님! {dest}에서 즐거운 시간 보내세요. 이동이 필요하면 언제든 {service}가 있어요.` | `팁 감사합니다, {name}님! {dest}에서 즐거운 시간 보내세요. 이동이 필요하면 언제든 {service}에서 도와드릴게요.` | Avoid batchim-sensitive subject particle "{service}가" after arbitrary service names. |
@@ -79,14 +79,14 @@
 | 69 | `perf probe` | `perf probe` | `성능 측정` | Translate English left by accident in UI/Bug.lua, matching Core/Perf.lua. |
 | 70 | `changed settings` | `changed settings` | `변경된 설정` | Translate English left by accident in UI/Bug.lua. |
 | 71 | `wrong invites` | `wrong invites` | `잘못된 초대` | Translate English left by accident in UI/Bug.lua. |
-| 72 | `Wuber bug report` | `Wuber bug report` | `Wuber 버그 보고서` | Translate English left by accident in UI/Bug.lua. |
+| 72 | `Wappi bug report` | `Wappi bug report` | `Wappi 버그 보고서` | Translate English left by accident in UI/Bug.lua. |
 | 73 | `What happened:` | `What happened:` | `무슨 일이 있었나요:` | Translate English left by accident in UI/Bug.lua, matching L["What happened?"]. |
 | 74 | `(not filled in)` | `(not filled in)` | `(미입력)` | Translate English left by accident in UI/Bug.lua. |
 | 75 | `Errors (last 10):` | `Errors (last 10):` | `오류 (최근 10개):` | Translate English left by accident in UI/Bug.lua. |
 | 76 | `Events (last 20):` | `Events (last 20):` | `이벤트 (최근 20개):` | Translate English left by accident in UI/Bug.lua. |
-| 77 | `Blocked actions (last 5, the Wuber code that made the call):` | `Blocked actions (last 5, the Wuber code that made the call):` | `차단된 동작 (최근 5개, 호출한 Wuber 코드):` | Translate English left by accident in UI/Bug.lua. |
-| 78 | ` (the last Wuber call before it)` | ` (the last Wuber call before it)` | ` (직전의 마지막 Wuber 호출)` | Translate English left by accident in UI/Bug.lua (preserving leading space). |
-| 79 | `Wuber calls the game may refuse (last 5):` | `Wuber calls the game may refuse (last 5):` | `게임이 거부할 수 있는 Wuber 호출 (최근 5개):` | Translate English left by accident in UI/Bug.lua. |
+| 77 | `Blocked actions (last 5, the Wappi code that made the call):` | `Blocked actions (last 5, the Wappi code that made the call):` | `차단된 동작 (최근 5개, 호출한 Wappi 코드):` | Translate English left by accident in UI/Bug.lua. |
+| 78 | ` (the last Wappi call before it)` | ` (the last Wappi call before it)` | ` (직전의 마지막 Wappi 호출)` | Translate English left by accident in UI/Bug.lua (preserving leading space). |
+| 79 | `Wappi calls the game may refuse (last 5):` | `Wappi calls the game may refuse (last 5):` | `게임이 거부할 수 있는 Wappi 호출 (최근 5개):` | Translate English left by accident in UI/Bug.lua. |
 | 80 | `  none recorded` | `  none recorded` | `  기록 없음` | Translate English left by accident in UI/Bug.lua (preserving two leading spaces). |
 | 81 | `Wrong invites (last 10):` | `Wrong invites (last 10):` | `잘못된 초대 (최근 10개):` | Translate English left by accident in UI/Bug.lua. |
 | 82 | `Changed settings:` | `Changed settings:` | `변경된 설정:` | Translate English left by accident in UI/Bug.lua. |
@@ -111,7 +111,7 @@
    - `Drive/Button.lua` & `Drive/Net.lua`: `secure attribute`, `drive beacon`, `drive request`, `drive cancel`, `drive rating` (internal debug/error tags).
    - `Theme/Tokens.lua`: `uruuru uruuru` (Inter font width measurement probe).
    - `FX/Nameplates.lua`: `Moo`, `Sweep` (addon name / internal hook slot).
-   - `UI/Commands.lua`: `BINDING_NAME_CLICK WuberDriveButton:LeftButton` (`_G` key name; the visible binding label is `L["Key for the big button"]`).
+   - `UI/Commands.lua`: `BINDING_NAME_CLICK WappiDriveButton:LeftButton` (`_G` key name; the visible binding label is `L["Key for the big button"]`).
 
 ## Strings Unsure About for a Native Speaker
 

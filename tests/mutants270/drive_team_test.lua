@@ -1,4 +1,4 @@
--- Mutant-killing tests for Wuber/Drive/Team.lua (Wuber 2.7.0, L2).
+-- Mutant-killing tests for Wappi/Drive/Team.lua (Wappi 2.7.0, L2).
 -- Loaded automatically by tests/run.lua with helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

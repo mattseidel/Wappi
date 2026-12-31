@@ -10,8 +10,8 @@ local function count(c, text)
 	local n = 0
 	for _, cell in ipairs(c.W.UI.state.screens.stowList.cells) do
 		local f = c:hoverOn(cell)
-		while f and not f.wuberTip do f = f:GetParent() end
-		if f == cell and f.wuberTip.title(f) == text then n = n + 1 end
+		while f and not f.wappiTip do f = f:GetParent() end
+		if f == cell and f.wappiTip.title(f) == text then n = n + 1 end
 	end
 	return n
 end

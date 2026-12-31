@@ -1,4 +1,4 @@
--- Localisation of the driver's console words (Wuber/UI/Driver/Build, Draw, Mini, State, Console, Rows, Raid, Demand):
+-- Localisation of the driver's console words (Wappi/UI/Driver/Build, Draw, Mini, State, Console, Rows, Raid, Demand):
 -- the sentences that were English pieces glued together are whole keys with places now. A made-up German pack marks
 -- each key with "[de] " (its places filled in), and an English client reads the old English byte for byte.
 -- Loaded by tests/run.lua with its helper table T.
@@ -7,7 +7,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local KEYS = {
 	"You can advertise again in %d min", "Driving: %s · %s · %s today", "%d rider", "%d riders", "%d shard", "%d shards",
-	"Soul Shards: you %s.", "Whisper word: %s · or the Wuber app", "owes %s", "paid %s", "summoning (%s)", "summon again (try %d)",
+	"Soul Shards: you %s.", "Whisper word: %s · or the Wappi app", "owes %s", "paid %s", "summoning (%s)", "summon again (try %d)",
 	"%s left without paying: blocked. Click to undo.", "%s is unblocked",
 	"Raiders (%d)", "Not here (%d)", "Summoned tonight: %s", "%d waiting", "Today's takings · %s", "Open", "Paused", "you",
 	"click the portal when it opens", "Nobody at %s right now", "Blocked (%d)", "Blocked", "It can take a while. That is normal.",
@@ -54,7 +54,7 @@ test("locale k driverA: words built from pieces read the client's language, plac
 	-- (2.6.0) the strip says the number and shows the soul shard picture; the translated count words are the gauge's tooltip
 	local fuel = D.ui.console.status.fuel
 	ok(shows(d, "10") and not shows(d, "[de] 10 shards"), "Draw: the shard count on the strip is the number alone (" .. seen(d) .. ")")
-	eq(fuel.wuberTip.title(fuel), "[de] 10 shards", "Draw: the translated count words are the gauge's tooltip title")
+	eq(fuel.wappiTip.title(fuel), "[de] 10 shards", "Draw: the translated count words are the gauge's tooltip title")
 	ok(shows(d, "[de] It can take a while. That is normal."), "Draw: the waiting room (" .. seen(d) .. ")")
 	ok(shows(d, "[de] Blocked"), "Draw: the Blocked link (" .. seen(d) .. ")")
 	local origRole = W.Drive.Role
@@ -85,7 +85,7 @@ test("locale k driverA: the same words on an English client are the old English,
 	w:advance(1)
 	local fuel = D.ui.console.status.fuel
 	ok(shows(d, "10") and not shows(d, "10 shards"), "Draw: the shard count is the number alone (" .. seen(d) .. ")")
-	eq(fuel.wuberTip.title(fuel), "10 shards", "Draw: the count words are the gauge's tooltip title, the old English")
+	eq(fuel.wappiTip.title(fuel), "10 shards", "Draw: the count words are the gauge's tooltip title, the old English")
 	ok(shows(d, "It can take a while. That is normal."), "Draw: the waiting room (" .. seen(d) .. ")")
 	local origRole = W.Drive.Role
 	W.Drive.Role = function() return "helper" end

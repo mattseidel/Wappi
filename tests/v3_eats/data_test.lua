@@ -114,7 +114,7 @@ test("v3 eats data: a Mage starts, or reads why not, or has the console", functi
 	T.settle(w)
 	local d = card(m)
 	eq(d.view, "first") eq(d.picture, "mage")
-	eq(d.line, "Deliver it with Wuber Eats: riders order from you, and you set your own fee.")
+	eq(d.line, "Deliver it with Wappi Eats: riders order from you, and you set your own fee.")
 	eq(d.start.label, "Start delivering") eq(d.start.off, nil) eq(d.note, nil)
 	eq(d.water, nil) eq(d.count, nil)
 	eq(card(m, { mage = true }).view, "console", "opened from Settings")

@@ -1,8 +1,8 @@
-"""Wuber's Pioneer emblem: a little summoning portal, face on. An open swirling vortex (Wuber's
+"""Wappi's Pioneer emblem: a little summoning portal, face on. An open swirling vortex (Wappi's
 violet, or the Pioneer Drivers' teal) with three spiral arms pulling into a bright core, a thin
 glowing gold rune ring round it turning the other way, gold sparks flung off the rim, and a soft
 outer glow. Lit like the founder's crown (tools/fx/common_blend.py's studio rig), on a
-transparent background. Matches Wuber's own portal art (tools/make_fx.py's vortex_layers).
+transparent background. Matches Wappi's own portal art (tools/make_fx.py's vortex_layers).
 
 The loop is seamless over FRAMES: the three-armed swirl turns 120 degrees one way, the ring (12
 glyphs, two designs alternating: six-fold) 60 degrees the other, and every spark is periodic
@@ -45,7 +45,7 @@ def lin(hexstr):
     return tuple(out)
 
 
-# Wuber's palette (Theme.Tokens / make_fx.py): portal violet 883FDA, bright violet CD7DF5, magenta
+# Wappi's palette (Theme.Tokens / make_fx.py): portal violet 883FDA, bright violet CD7DF5, magenta
 # E467FC; Pioneer Drivers' teal 33E0CC. The gold is the same for both (F9C53E, deep gold B1873F).
 PALETTES = {
     "violet": {
@@ -173,7 +173,7 @@ class Nodes:
 
 
 def vortex_material(rot_holder):
-    """The swirl on a disc of radius 1 (object space), Wuber's portal_loop look: three log-spiral
+    """The swirl on a disc of radius 1 (object space), Wappi's portal_loop look: three log-spiral
     arms bent by noise, flowing filaments, a calm hot eye, deep colour at the rim. Every pattern is
     three-fold, so a 120 degree turn (rot) brings it back exactly."""
     m = bpy.data.materials.new("vortex")

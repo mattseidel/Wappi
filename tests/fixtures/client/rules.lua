@@ -5,7 +5,7 @@
 -- Fields:
 --   id        the name used in H.rule("<id>")
 --   what      the rule in a sentence (what the fake does, as if the real client did it)
---   evidence  one-real-case | docs | borrowed | guess      (MEASURED IS NEVER WRITTEN HERE: a rule becomes "measured" only when a WuberProbe
+--   evidence  one-real-case | docs | borrowed | guess      (MEASURED IS NEVER WRITTEN HERE: a rule becomes "measured" only when a WappiProbe
 --                     fixture with source = "game" feeds it (fed_by below), with that fixture's build. A fixture made by the simulator
 --                     ("sim") or by hand ("synthetic") never counts. The Lab's recorded samples are one-real-case, not measured.)
 --     one-real-case   seen in a real client once or a few times (a Lab sample, a recording), not swept
@@ -79,7 +79,7 @@ return {
 	{ id = "event.taximap-opened", what = "opening a flight map fires TAXIMAP_OPENED (unless the world sets noTaxiOpened)",
 		evidence = "one-real-case", source = "tests/fixtures/rec/lab-real-facts.lua: 18 flight-map closes on the real client, no TAXIMAP_OPENED at all",
 		build = "71037", bug = "B10", was = "guess", fed_by = "events.TAXIMAP_OPENED",
-		differs = "the real client never fires it; the fake still does by default (Wuber depends on the event offline)" },
+		differs = "the real client never fires it; the fake still does by default (Wappi depends on the event offline)" },
 	{ id = "env.realm-empty", what = "GetRealmName() gives \"\" (no realm)",
 		evidence = "one-real-case", source = "REC realm.name.empty71037: 9 of 9 logins, four accounts", build = "71037", bug = "B10", fed_by = "env.realm" },
 	{ id = "env.project-id", what = "WOW_PROJECT_ID is 18",
@@ -95,7 +95,7 @@ return {
 	{ id = "combat.secure-frozen", what = "a protected frame (a secure button, or a frame holding one) cannot be shown, hidden, moved or changed in combat",
 		evidence = "one-real-case", source = "Logs/taint.log of 19 Nov: 7 blocked actions; the 'Paused during combat' label (B6)", build = "71037", bug = "B6", was = "guess" },
 	{ id = "combat.protected-child", what = "a plain frame parented to a secure frame, or anchored to one, is protected too (IsProtected true, so no Show/Hide/SetPoint in a fight); only when a probe fixture taught it (H.protectRule)",
-		evidence = "guess", source = "job 2908: WuberProbe protprop (own secure button, a plain child, an anchored frame); no real run yet, the stand-in is synthetic", bug = "B6", fed_by = "protect" },
+		evidence = "guess", source = "job 2908: WappiProbe protprop (own secure button, a plain child, an anchored frame); no real run yet, the stand-in is synthetic", bug = "B6", fed_by = "protect" },
 	{ id = "combat.protected-propagation", what = "a plain frame becomes protected when it holds a secure child (the fake: any descendant)",
 		evidence = "guess", source = "FAKE-GAPS job 2860 OPEN 'which frames count as protected'; the pay pill under TradeFrame", bug = "B6" },
 	{ id = "combat.can-change-protected", what = "CanChangeProtectedState(frame) is false for a protected frame while the player is in combat",

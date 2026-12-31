@@ -47,7 +47,7 @@ test("driver page: Open and Advertise that have just changed post nothing, the i
 	local D = s.D
 	local Draw = s.W.Mod("UI.Driver.Draw")
 	if Draw.Rest and not Draw.Rest(v.open) then Draw.Shows("open", v.open, "other") Draw.Shows("open", v.open, "open") end
-	ok(v.open.wuberRest and v.open.wuberRest:IsShown(), "setup: it rests")
+	ok(v.open.wappiRest and v.open.wappiRest:IsShown(), "setup: it rests")
 	eq(D.AdvertTarget("go"), nil, "not yet")
 	s:redraw(1.2)
 	eq(D.AdvertTarget("go"), v.open, "a moment later")
@@ -140,7 +140,7 @@ local function small(closed)
 		w:advance(2)
 		DR.customers["hal reed"] = { name = "Hal Reed", key = "hal reed", state = "arrived", source = "whisper", at = a.env.GetTime(), order = 1, price = 20000, paid = 0, tries = 0 }
 	end
-	local m = a.env.WuberDriveMini
+	local m = a.env.WappiDriveMini
 	m.dirty = true
 	W.Driver.UpdateMini()
 	return w, a, W, DR, m
@@ -191,7 +191,7 @@ test("crew card: answered on the page during a fight, it does not come back afte
 		c.W.Drive.pendingOffers["ana smith"] = { from = T.ANA, service = "Orgrimmar", at = c.env.GetTime() }
 		c.W.UI.CrewOffer(T.ANA, "Orgrimmar")
 		w:advance(0.3)
-		local card = c.env.WuberCrewOffer
+		local card = c.env.WappiCrewOffer
 		ok(card:IsShown(), "setup: the card")
 		w:enterCombat(c)
 		w:advance(1)

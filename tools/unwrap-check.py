@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/unwrap-check.py: proves a localisation step only WRAPPED English text (plan: "unwrap check").
 
-For every Lua file under Wuber/ (not the language files Wuber/Locales/) that the branch changed against --base (default origin/main, through the merge
+For every Lua file under Wappi/ (not the language files Wappi/Locales/) that the branch changed against --base (default origin/main, through the merge
 base), it replaces each W.L["x"] (and W.L['x']) by the plain string "x" in the NEW file and in the OLD one and
 compares the two. A pure wrap gives back the old file byte for byte. Whatever is left is printed as a short diff:
 the list of non-trivial edits (W.Lf, W.LC, W.Plural, comparisons, moved lines), each of which needs a test that
@@ -166,7 +166,7 @@ def main(argv):
             return 0
         print("unwrap-check: no merge base with %s" % base)
         return 2
-    changed = git(repo, "diff", "--name-status", mb, "--", "Wuber") or ""
+    changed = git(repo, "diff", "--name-status", mb, "--", "Wappi") or ""
     files = pure = 0
     noisy = []
     lost = []
@@ -174,7 +174,7 @@ def main(argv):
         parts = line.split("\t")
         status, path = parts[0], parts[-1]
         # the language files are data written by tools/i18n/i18n.lua, not wrapped code
-        if not path.endswith(".lua") or path.startswith("Wuber/Locales/") or (paths and path not in paths):
+        if not path.endswith(".lua") or path.startswith("Wappi/Locales/") or (paths and path not in paths):
             continue
         if status.startswith("A"):
             if not lost_only:

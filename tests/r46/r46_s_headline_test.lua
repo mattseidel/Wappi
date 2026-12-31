@@ -41,7 +41,7 @@ test("r46 s: REV-r46-1: control, a short place keeps one line at the big size", 
 	local w, r, W, s = card("Undercity")
 	local fs = s.title
 	eq(fs:GetText(), "Summon to Undercity")
-	ok(not fs.wuberWrapped, "one line")
+	ok(not fs.wappiWrapped, "one line")
 	local w2, r2, W2, s2 = card("Feathermoon Stronghold")
 	ok(H.rect(s2.title).h >= H.rect(fs).h - 0.5, "the long place has no less room")
 	T.clean(w); T.clean(w2)

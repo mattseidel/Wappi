@@ -10,7 +10,7 @@ local DAN = "Dan Rider"
 local function key(name) return name:lower() end
 
 local function saved(me, captain, crew)
-	return { Wuber = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+	return { Wappi = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 end
 
 local function invitesTo(w, who)

@@ -1,4 +1,4 @@
--- GLOW UP (2.9.0), the bell lines (Wuber/Drive/Bell.lua, DR.GlowBellLine and its DRIVE_GLOW listener): a quiet line on
+-- GLOW UP (2.9.0), the bell lines (Wappi/Drive/Bell.lua, DR.GlowBellLine and its DRIVE_GLOW listener): a quiet line on
 -- this window's chat for a tipped ride that keeps the tier (the progress line), and the SUPERNOVA burn-out (bars never fade below it: no
 -- Cooled, resting or parked line). A tier-up
 -- is the moment's (FX.OnGlow): no bell line. No toast, no sound, nothing rung to the alert character, nothing at all

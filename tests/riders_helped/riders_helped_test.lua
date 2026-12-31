@@ -146,7 +146,7 @@ test("riders_helped: hides at 0 rides, omits +tonight when closed, clamps tonigh
 	D.lastShift = { start = nowSec - 600, stop = nowSec, open = 600, rides = 5, copper = 25000, tips = 0, crewRides = 0, crewCopper = 0 }
 	D.ShowSheet("shift")
 	w:advance(1)
-	ok(plain(s.helped.wuberText) == "Riders you've helped: 2 (+2 tonight)", "clamps tonight to total")
+	ok(plain(s.helped.wappiText) == "Riders you've helped: 2 (+2 tonight)", "clamps tonight to total")
 
 	-- Compacting: when room is tight with Fair split rows + rank countdown, helped drops before rank
 	d.W.Char().rank = { n = 43, seen = {} }

@@ -1,35 +1,35 @@
--- Wuber Lab's Pioneer emblem check (WuberLab/Emblem.lua, BRIEF15 agent B): the scene asks the tester Yes/No
--- about each look of Wuber's local emblem preview and puts his own look back. Developer only; loaded
+-- Wappi Lab's Pioneer emblem check (WappiLab/Emblem.lua, BRIEF15 agent B): the scene asks the tester Yes/No
+-- about each look of Wappi's local emblem preview and puts his own look back. Developer only; loaded
 -- by tests/run.lua, skipped when the lab (or its Emblem.lua) isn't there.
 local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 local newWorld, settle, clean, HAVE_UI = T.newWorld, T.settle, T.clean, T.HAVE_UI
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-if not (H.exists(LAB_DIR .. "/WuberLab.toc") and H.exists(LAB_DIR .. "/Emblem.lua")) then
-	test("lab emblem: this Wuber Lab has no Emblem.lua - skipped", function() end)
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+if not (H.exists(LAB_DIR .. "/WappiLab.toc") and H.exists(LAB_DIR .. "/Emblem.lua")) then
+	test("lab emblem: this Wappi Lab has no Emblem.lua - skipped", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local ANITA, FARRA = "Anita Lift", "Farra Way"
 local IDS = { "em_look1", "em_look2", "em_look3", "em_driver", "em_plate" }
 
 local function result(c, id)
-	local run = c.env.WuberLabDB.run
+	local run = c.env.WappiLabDB.run
 	return run and run.results[id]
 end
 local function step(c)
-	local run = c.env.WuberLabDB.run
+	local run = c.env.WappiLabDB.run
 	return run and not run.ended and run.steps[run.index] or nil
 end
 
 local function labWorld()
 	local w = newWorld()
-	local c = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber", "WuberLab" }, allowMissing = not HAVE_UI })
+	local c = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wappi", "WappiLab" }, allowMissing = not HAVE_UI })
 	w:addBot(FARRA, { spot = "Orgrimmar", class = "MAGE" })
 	settle(w)
-	return w, c, c.ns.WuberLab
+	return w, c, c.ns.WappiLab
 end
 
 test("lab emblem: five Yes/No checks in one loose, one-window scene of its own ('/lab run emblem', not in Start test run), judged where the tester answers", function()
@@ -96,7 +96,7 @@ test("lab emblem: each look is previewed and asked; the answers are kept with th
 	local extra = {}
 	for i = sent + 1, #w.addonLog do extra[#extra + 1] = w.addonLog[i].prefix .. " " .. w.addonLog[i].text end
 	local lab = 0
-	for _, e in ipairs(extra) do if not e:find("^WUBER ") then lab = lab + 1 end end
+	for _, e in ipairs(extra) do if not e:find("^WAPPI ") then lab = lab + 1 end end
 	eq(lab, 0, "the lab sent nothing (one window): " .. list(extra, "; "))
 	clean(w)
 end)

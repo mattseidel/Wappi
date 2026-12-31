@@ -281,7 +281,7 @@ test("tonights_goal: goal survives /reload, new shift starts bar at 0 with same 
 	DR2.Button = DR2.Button or {}
 	DR2.Button.Floating = function() return true end
 	DR2.Button.docked = nil
-	DR2.button = DR2.button or d.env.WuberDriveButton
+	DR2.button = DR2.button or d.env.WappiDriveButton
 	T.H.state[DR2.button].shown = true
 	D2.UpdateMini()
 	local mini = d.W.UI.drive.mini
@@ -324,7 +324,7 @@ test("tonights_goal: unfolded Earnings places goalRow in side pane, and DRIVE_LO
 	e.range = "week"
 	e.update()
 	ok(e.goalRow and e.goalRow:IsShown(), "folded Advanced Earnings shows goalRow")
-	eq(e.goalRow.wuberIn, e.column, "folded Earnings holds goalRow in its one column")
+	eq(e.goalRow.wappiIn, e.column, "folded Earnings holds goalRow in its one column")
 	eq(math.floor(e.goalRow:GetWidth() + 0.5), 324, "folded Earnings sizes goalRow to the column (324)")
 
 	-- Unfold Earnings: goalRow moves to side.content (324 wide), leaving left pane unshifted; folding back restores content (340)
@@ -333,12 +333,12 @@ test("tonights_goal: unfolded Earnings places goalRow in side pane, and DRIVE_LO
 	W.UI.WindowWide(true)
 	w:advance(1)
 	e.update()
-	ok(e.side and e.goalRow.wuberIn == e.side, "unfolded Earnings holds goalRow in the side pane")
+	ok(e.side and e.goalRow.wappiIn == e.side, "unfolded Earnings holds goalRow in the side pane")
 	eq(math.floor(e.goalRow:GetWidth() + 0.5), 324, "unfolded Earnings sizes goalRow to SIDE_W (324)")
 	W.UI.WindowWide(false)
 	w:advance(1)
 	e.update()
-	eq(e.goalRow.wuberIn, e.column, "folding Earnings back brings goalRow back")
+	eq(e.goalRow.wappiIn, e.column, "folding Earnings back brings goalRow back")
 	eq(math.floor(e.goalRow:GetWidth() + 0.5), 324, "folding Earnings back keeps its width")
 
 	-- Floating mini console: DRIVE_LOG marks mini.dirty for next ticker pass without synchronous Sorted() crash inside DR.Oops
@@ -349,7 +349,7 @@ test("tonights_goal: unfolded Earnings places goalRow in side pane, and DRIVE_LO
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
-	DR.button = DR.button or d.env.WuberDriveButton
+	DR.button = DR.button or d.env.WappiDriveButton
 	T.H.state[DR.button].shown = true
 	D.SyncMini()
 	D.UpdateMini()

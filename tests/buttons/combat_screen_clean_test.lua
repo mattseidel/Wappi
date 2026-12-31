@@ -89,7 +89,7 @@ end)
 
 -- (job 2908, Fable item 8) The same scene again, with the protection rule a probe run teaches: a plain frame parented to or anchored to a secure frame is
 -- protected in a fight (tests/lib/probe_learn.lua L.protectRule, H.protectRule). THE FIXTURE IS A STAND-IN (SYNTHETIC-protect.lua, invented answers):
--- until a real WuberProbe run is imported this proves the harness and the code against that rule, not the game. 76b3b5a painted the button's plain child
+-- until a real WappiProbe run is imported this proves the harness and the code against that rule, not the game. 76b3b5a painted the button's plain child
 -- frames and moved its slot in a fight; the old guess did not call those protected, the learned rule does.
 test("#232 K4: the whole fight scene touches no protected frame under the learned protection rule", function()
 	local L = dofile(T.dir .. "/lib/probe_learn.lua")

@@ -1,15 +1,15 @@
 -- The language gate (Core/Locale.lua). From 2.5.0 all nine languages are switched on for players (W.Locale.ON): a
 -- client in one of them reads its language from the first file on. A player who wants English saves that
--- (WuberDB.showEnglish: the Settings row "Show Wuber in English", or /wuber language off); it is read at ADDON_LOADED.
+-- (WappiDB.showEnglish: the Settings row "Show Wappi in English", or /wappi language off); it is read at ADDON_LOADED.
 -- A language taken off W.Locale.ON (its line deleted: the fake game's opts.languageOff does exactly that) behaves as
--- before 2.5.0: English, no row, and the saved test switch (WuberDB.languageTest, /wuber language on) shows it for
+-- before 2.5.0: English, no row, and the saved test switch (WappiDB.languageTest, /wappi language on) shows it for
 -- testing. An English client, and one whose language has no file (itIT), read English and have no row. Also: W.Lf and
 -- W.Plural never fall back quietly (tests/run.lua fails a test that leaves one in W.Locale.fallbacks), and the
 -- English fallback in Core/Base.lua for a /reload without Core/Locale.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- a client whose game is in another language (the fake's GetLocale says so before Wuber loads).
+-- a client whose game is in another language (the fake's GetLocale says so before Wappi loads).
 -- o.saved: its saved settings; o.languageOn: the fake game's "as if switched on"; o.off: the language taken off the gate
 local function client(locale, o)
 	o = o or {}
@@ -29,7 +29,7 @@ end
 local function lastLine(c) return c.chatLines[#c.chatLines] or "" end
 
 local NINE = { "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
-local ROW, ROW_DESC = "Show Wuber in English", "Wuber's own text in English instead of your game's language; a change takes effect after a /reload."
+local ROW, ROW_DESC = "Show Wappi in English", "Wappi's own text in English instead of your game's language; a change takes effect after a /reload."
 
 local function openSettings(c, w)
 	c.W.UI.Toggle(true)
@@ -51,10 +51,10 @@ test("language gate: all nine languages are switched on for players, each on a l
 	local n = 0
 	for _ in pairs(W.Locale.ON) do n = n + 1 end
 	eq(n, #NINE, "nine languages")
-	local src = assert(T.readFile(T.dir .. "/../Wuber/Core/Locale.lua"))
+	local src = assert(T.readFile(T.dir .. "/../Wappi/Core/Locale.lua"))
 	for _, loc in ipairs(NINE) do
 		eq(W.Locale.ON[loc], true, loc .. " is on")
-		ok(W.Locale.LANGUAGES[loc], loc .. " is a language Wuber ships")
+		ok(W.Locale.LANGUAGES[loc], loc .. " is a language Wappi ships")
 		ok(src:find("\n\t" .. loc .. " = true, %-%- [^\n]+\n"), loc .. " has a line of its own with a comment (delete it to take the language off)")
 	end
 	T.clean(w)
@@ -63,11 +63,11 @@ end)
 test("language gate: a German client reads German from the first file on", function()
 	local W, w = client("deDE")
 	eq(W.Locale.Client(), "deDE", "the client's language")
-	eq(W.Locale.Offered(), true, "German is a language Wuber shows to players")
+	eq(W.Locale.Offered(), true, "German is a language Wappi shows to players")
 	eq(W.Locale.Wanted(nil), "deDE", "wanted while the files load, before any saved setting")
 	eq(W.Locale.Code(), "deDE", "the shown language")
 	eq(W.Locale.Active(), true, "a translated client")
-	eq(W.Locale.font, nil, "German draws in Wuber's own font")
+	eq(W.Locale.font, nil, "German draws in Wappi's own font")
 	eq(W.L["Open"], "Offen", "a label, from Locales/deDE.lua")
 	ok(W.L["Settings"] ~= "Settings", "another label is German: " .. W.L["Settings"])
 	eq(W.db.showEnglish, nil, "nobody chose English")
@@ -79,7 +79,7 @@ test("language gate: a German client reads German from the first file on", funct
 	T.clean(w)
 end)
 
-test("language gate: what Wuber wants to show: the gate, the saved choice of English, the saved test switch", function()
+test("language gate: what Wappi wants to show: the gate, the saved choice of English, the saved test switch", function()
 	local W, w = client("deDE")
 	eq(W.Locale.Wanted({}), "deDE", "German, switched on for players")
 	eq(W.Locale.Wanted({ showEnglish = true }), "enUS", "the player's choice of English")
@@ -99,8 +99,8 @@ test("language gate: what Wuber wants to show: the gate, the saved choice of Eng
 	T.clean(w2)
 end)
 
-test("language gate: a German client that saved Show Wuber in English reads English after the saved setting is read", function()
-	local W, w = client("deDE", { saved = { Wuber = { showEnglish = true } } })
+test("language gate: a German client that saved Show Wappi in English reads English after the saved setting is read", function()
+	local W, w = client("deDE", { saved = { Wappi = { showEnglish = true } } })
 	eq(W.db.showEnglish, true, "the choice is kept")
 	eq(W.Locale.Client(), "deDE", "still a German client")
 	eq(W.Locale.Wanted(nil), "deDE", "while the files load nothing is known of the choice: German")
@@ -110,17 +110,17 @@ test("language gate: a German client that saved Show Wuber in English reads Engl
 	eq(W.L["Open"], "Open", "a label")
 	eq(W.Lf("%s is on the way", "Bob"), "Bob is on the way", "a format key")
 	eq(W.Plural(2, "%d ride", "%d rides"), "2 rides", "a plural")
-	eq(W.Locale.font, nil, "Wuber's own font")
+	eq(W.Locale.font, nil, "Wappi's own font")
 	eq(W.Locale.Offered(), true, "the choice stays offered: it is the way back")
 	-- tables of words filled while the files loaded (in German) were filled again in English (W.LWords)
 	local Rows = W.Mod("UI.Settings.Rows")
 	eq(Rows.KEYWORDS["Check my game"], "test diagnose problems broken", "the search words table")
-	eq(Rows.NOTES.replyNote, "Wuber won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride.", "the notes table")
+	eq(Rows.NOTES.replyNote, "Wappi won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride.", "the notes table")
 	eq(Rows.LISTWORDS.noteName, "Note for riders", "the driver list words")
 	T.clean(w)
 end)
 
-test("language gate: Show Wuber in English read by hand: the words and the tables of words change, and back", function()
+test("language gate: Show Wappi in English read by hand: the words and the tables of words change, and back", function()
 	local W, w = client("deDE")
 	local runs = 0
 	local WORDS = W.LWords(function() runs = runs + 1 return { open = W.L["Open"] } end)
@@ -142,12 +142,12 @@ test("language gate: Show Wuber in English read by hand: the words and the table
 end)
 
 test("language gate: a Russian or Korean client that chose English keeps the client's font for it", function()
-	local W, w = client("ruRU", { saved = { Wuber = { showEnglish = true } } })
+	local W, w = client("ruRU", { saved = { Wappi = { showEnglish = true } } })
 	eq(W.Locale.Code(), "enUS", "ruRU: English words")
 	eq(W.L["Open"], "Open", "ruRU: a label")
 	eq(W.Locale.font, "Fonts\\ARIALN.TTF", "ruRU: the font chosen at load stays the client's (it has Latin letters too)")
 	eq(W.Theme.FONT, W.Locale.font, "ruRU: the theme draws with it")
-	local Wko, w2, cko = client("koKR", { saved = { Wuber = { showEnglish = true } } })
+	local Wko, w2, cko = client("koKR", { saved = { Wappi = { showEnglish = true } } })
 	eq(Wko.Locale.Code(), "enUS", "koKR: English words")
 	ok(type(cko.env.STANDARD_TEXT_FONT) == "string", "the fake client names its standard font")
 	eq(Wko.Locale.font, cko.env.STANDARD_TEXT_FONT, "koKR: the font chosen at load stays the client's standard font")
@@ -189,7 +189,7 @@ test("language gate: a language taken off the gate reads English as before, and 
 	W.Locale.Saved({ showEnglish = true, languageTest = true })
 	eq(W.Locale.Code(), "enUS", "the pack was let go: German only after a /reload")
 	eq(W.Locale.Wanted({ showEnglish = true, languageTest = true }), "deDE", "the test switch alone decides")
-	local Wsw, w2 = client("deDE", { off = "deDE", saved = { Wuber = { languageTest = true } } })
+	local Wsw, w2 = client("deDE", { off = "deDE", saved = { Wappi = { languageTest = true } } })
 	eq(Wsw.db.languageTest, true, "the switch is kept")
 	eq(Wsw.Locale.Code(), "deDE", "the saved test switch, read at ADDON_LOADED")
 	eq(Wsw.L["Open"], "Offen", "German words after ADDON_LOADED, from Locales/deDE.lua")
@@ -213,7 +213,7 @@ test("language gate: the fake game's languageOn client wants its language from t
 	T.clean(w2)
 end)
 
-test("language gate: /wuber language off and on save and clear Show Wuber in English, and say what happens", function()
+test("language gate: /wappi language off and on save and clear Show Wappi in English, and say what happens", function()
 	local W, w, c = client("deDE")
 	local function said(key, what)
 		local want = W.Lf(key, "German", "deDE")
@@ -221,50 +221,50 @@ test("language gate: /wuber language off and on save and clear Show Wuber in Eng
 		return want
 	end
 	W.SlashCommand("language")
-	local line = said("Wuber shows %s (%s). /wuber language off shows English instead, after a /reload.", "status")
-	ok(line ~= "Wuber shows German (deDE). /wuber language off shows English instead, after a /reload.", "the reply is in German: " .. line)
+	local line = said("Wappi shows %s (%s). /wappi language off shows English instead, after a /reload.", "status")
+	ok(line ~= "Wappi shows German (deDE). /wappi language off shows English instead, after a /reload.", "the reply is in German: " .. line)
 	eq(W.db.showEnglish, nil, "asking changes nothing")
 	W.SlashCommand("language off")
 	eq(W.db.showEnglish, true, "off: the choice of English is saved")
 	eq(W.db.languageTest, nil, "the test switch is not used for a language that is on")
 	eq(W.Locale.Code(), "deDE", "nothing changes half-way: German until the /reload")
-	said("Wuber shows English after a /reload. /wuber language on keeps %s (%s).", "off")
+	said("Wappi shows English after a /reload. /wappi language on keeps %s (%s).", "off")
 	W.SlashCommand("language on")
 	eq(W.db.showEnglish, nil, "on: the choice is cleared")
 	eq(W.Locale.Code(), "deDE", "German")
-	said("Wuber shows %s (%s). /wuber language off shows English instead, after a /reload.", "on again")
+	said("Wappi shows %s (%s). /wappi language off shows English instead, after a /reload.", "on again")
 	T.clean(w)
 	-- after the /reload: the same client with the choice saved
-	local W2, w2, c2 = client("deDE", { saved = { Wuber = { showEnglish = true } } })
+	local W2, w2, c2 = client("deDE", { saved = { Wappi = { showEnglish = true } } })
 	W2.SlashCommand("language")
-	ok(lastLine(c2):find("Wuber shows English, as you chose. /wuber language on goes back to German (deDE), after a /reload.", 1, true), "status in English: " .. lastLine(c2))
+	ok(lastLine(c2):find("Wappi shows English, as you chose. /wappi language on goes back to German (deDE), after a /reload.", 1, true), "status in English: " .. lastLine(c2))
 	W2.SlashCommand("language on")
 	eq(W2.db.showEnglish, nil, "on: the choice is cleared")
 	eq(W2.Locale.Code(), "enUS", "English until the /reload")
-	ok(lastLine(c2):find("Wuber shows German (deDE) after a /reload. /wuber language off keeps English.", 1, true), "on: " .. lastLine(c2))
+	ok(lastLine(c2):find("Wappi shows German (deDE) after a /reload. /wappi language off keeps English.", 1, true), "on: " .. lastLine(c2))
 	W2.SlashCommand("language off")
 	eq(W2.db.showEnglish, true, "off again")
-	ok(lastLine(c2):find("Wuber shows English, as you chose.", 1, true), "off again: " .. lastLine(c2))
+	ok(lastLine(c2):find("Wappi shows English, as you chose.", 1, true), "off again: " .. lastLine(c2))
 	local Wen, w3, cen = client(nil)
 	Wen.SlashCommand("language off")
-	ok(lastLine(cen):find("The game client is in English: Wuber shows English.", 1, true), "English client: " .. lastLine(cen))
+	ok(lastLine(cen):find("The game client is in English: Wappi shows English.", 1, true), "English client: " .. lastLine(cen))
 	eq(Wen.db.showEnglish, nil, "an English client saves no choice")
 	eq(Wen.Locale.Code(), "enUS", "an English client stays English")
 	T.clean(w2)
 	T.clean(w3)
 end)
 
-test("language gate: /wuber language on and off stay the test switch for a language that is off the gate", function()
+test("language gate: /wappi language on and off stay the test switch for a language that is off the gate", function()
 	local W, w, c = client("deDE", { off = "deDE" })
 	W.SlashCommand("language")
-	ok(lastLine(c):find("Wuber shows English: German (deDE) is not switched on yet", 1, true), "status: " .. lastLine(c))
+	ok(lastLine(c):find("Wappi shows English: German (deDE) is not switched on yet", 1, true), "status: " .. lastLine(c))
 	W.SlashCommand("language on")
 	eq(W.db.languageTest, true, "switch on")
 	eq(W.db.showEnglish, nil, "no choice of English is saved")
-	ok(lastLine(c):find("Language test on: Wuber shows German (deDE) after a /reload.", 1, true), "on, the pack was let go: " .. lastLine(c))
+	ok(lastLine(c):find("Language test on: Wappi shows German (deDE) after a /reload.", 1, true), "on, the pack was let go: " .. lastLine(c))
 	W.Locale.Use("deDE", german)
 	W.SlashCommand("language")
-	ok(lastLine(c):find("Language test on: Wuber shows German (deDE). /wuber language off goes back to English.", 1, true),
+	ok(lastLine(c):find("Language test on: Wappi shows German (deDE). /wappi language off goes back to English.", 1, true),
 		"on, with the pack: " .. lastLine(c))
 	W.SlashCommand("language off")
 	eq(W.db.languageTest, nil, "switch off")
@@ -274,12 +274,12 @@ test("language gate: /wuber language on and off stay the test switch for a langu
 	T.clean(w)
 end)
 
-test("language gate: Settings has the row Show Wuber in English on a German client, in German and in English", function()
+test("language gate: Settings has the row Show Wappi in English on a German client, in German and in English", function()
 	local W, w, c = client("deDE")
 	local st = openSettings(c, w)
 	local sw = st.controls.showEnglish
 	ok(sw, "the switch is built")
-	eq(sw.on, false, "off: Wuber shows German")
+	eq(sw.on, false, "off: Wappi shows German")
 	local e = indexed(st, W.L[ROW])
 	ok(e, "the row is in the search index under its German label")
 	ok(W.L[ROW] ~= ROW and W.L[ROW_DESC] ~= ROW_DESC, "label and description are translated")
@@ -293,9 +293,9 @@ test("language gate: Settings has the row Show Wuber in English on a German clie
 	eq(W.db.showEnglish, nil, "switching it off clears the choice")
 	T.clean(w)
 	-- the same client after it chose English: the row is there, in English, and on
-	local W2, w2, c2 = client("deDE", { saved = { Wuber = { showEnglish = true } } })
+	local W2, w2, c2 = client("deDE", { saved = { Wappi = { showEnglish = true } } })
 	local st2 = openSettings(c2, w2)
-	ok(st2.controls.showEnglish, "the switch is built while Wuber shows English")
+	ok(st2.controls.showEnglish, "the switch is built while Wappi shows English")
 	eq(st2.controls.showEnglish.on, true, "on")
 	local e2 = indexed(st2, ROW)
 	ok(e2, "the row is in the search index under its English label")
@@ -306,7 +306,7 @@ end)
 
 test("language gate: an English client, an Italian one and a language off the gate have no such row", function()
 	for _, case in ipairs({ { nil, nil, "English" }, { "enGB", nil, "British English" }, { "itIT", nil, "Italian (no language file)" }, { "deDE", "deDE", "German off the gate" } }) do
-		local W, w, c = client(case[1], { off = case[2], saved = { Wuber = { showEnglish = true } } })
+		local W, w, c = client(case[1], { off = case[2], saved = { Wappi = { showEnglish = true } } })
 		local what = case[3]
 		eq(W.Locale.Code(), "enUS", what .. ": reads English")
 		eq(W.Locale.Offered(), false, what .. ": not offered")
@@ -319,15 +319,15 @@ test("language gate: an English client, an Italian one and a language off the ga
 	end
 end)
 
-test("language gate: an Italian client reads English (Wuber has no Italian)", function()
+test("language gate: an Italian client reads English (Wappi has no Italian)", function()
 	local W, w = client("itIT")
 	eq(W.Locale.Client(), "itIT", "the client's language")
-	eq(W.Locale.ON.itIT, nil, "not a language Wuber ships")
+	eq(W.Locale.ON.itIT, nil, "not a language Wappi ships")
 	eq(W.Locale.Wanted({ languageTest = true }), "itIT", "the test switch asks for it")
 	W.Locale.Saved({ languageTest = true })
 	eq(W.Locale.Code(), "enUS", "but there is no pack: English")
 	eq(W.Lf("%s is on the way", "Bob"), "Bob is on the way", "a format key")
-	eq(W.Locale.font, nil, "Wuber's own font")
+	eq(W.Locale.font, nil, "Wappi's own font")
 	T.clean(w)
 end)
 
@@ -348,7 +348,7 @@ end)
 
 test("language gate: Core/Base.lua's English fallback when Core/Locale.lua did not load", function()
 	-- the fallback lines of Core/Base.lua, run on an addon table with no W.L (a /reload after an update)
-	local src = assert(T.readFile(T.dir .. "/../Wuber/Core/Base.lua"))
+	local src = assert(T.readFile(T.dir .. "/../Wappi/Core/Base.lua"))
 	local block = src:match("\n(if not W%.L then.-\nend)\n")
 	ok(block, "Core/Base.lua has the fallback block")
 	local W = {}

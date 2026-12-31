@@ -13,7 +13,7 @@ local WAYS = {
 		local p, choices = W.PlaceFromWords(text, true)
 		return p and p.name or choices[1] and choices[1].name, not p and choices.whole and choices[2] and choices[2].name or nil
 	end,
-	["/wuber"] = function(W, text) local p, choices = W.PlaceFromWords(text) return p and p.name or choices[1] and choices[1].name end,
+	["/wappi"] = function(W, text) local p, choices = W.PlaceFromWords(text) return p and p.name or choices[1] and choices[1].name end,
 	find = function(W, text) local p = W.FindPlace(text) return p and p.name end,
 	list = function(W, text) local p = W.SearchPlaces(text, 8, "")[1] return p and p.name end,
 	chat = function(W, text) return W.Drive.DestIn("wtb summon to " .. text) end,
@@ -21,12 +21,12 @@ local WAYS = {
 }
 
 -- every text: fn(place, text, how, ways). how: "name", "said" or "to"; ways: the ones that are asked
-local ALL, BESIDE, TO = { "box", "/wuber", "find", "list", "chat", "chat, no to" }, { "box", "list", "chat", "chat, no to" }, { "box", "list", "chat" }
+local ALL, BESIDE, TO = { "box", "/wappi", "find", "list", "chat", "chat, no to" }, { "box", "list", "chat", "chat, no to" }, { "box", "list", "chat" }
 local function texts(W, fn)
 	for _, p in ipairs(W.PLACES) do
-		fn(p.name, p.name, "name", { "box", "/wuber", "find", "list", "chat" })
+		fn(p.name, p.name, "name", { "box", "/wappi", "find", "list", "chat" })
 		for _, n in ipairs(p.names) do
-			if n ~= "dm" and n ~= "vc" and n ~= "if" then fn(p.name, n, "name", { "box", "/wuber", "find", "list", "chat" }) end
+			if n ~= "dm" and n ~= "vc" and n ~= "if" then fn(p.name, n, "name", { "box", "/wappi", "find", "list", "chat" }) end
 		end
 	end
 	for _, s in ipairs(SAID) do
@@ -59,7 +59,7 @@ test("300 words: every name and nickname of every place, today and in " .. TAG .
 				end
 			end)
 		end
-		if os.getenv("WUBER_WORDS") then print("now " .. now:sum()) print(TAG .. " " .. was:sum()) print("worse " .. worse:sum()) end
+		if os.getenv("WAPPI_WORDS") then print("now " .. now:sum()) print(TAG .. " " .. was:sum()) print("worse " .. worse:sum()) end
 		ok(worse.wrong == 0, "worse than " .. TAG .. ": " .. worse:sum())
 		ok(now.wrong == 0, now:sum())
 	end)
@@ -84,7 +84,7 @@ test("300 words: a name half typed gives the place first that it gave in " .. TA
 				end
 			end
 		end
-		if os.getenv("WUBER_WORDS") then print("half typed: " .. n .. ", " .. right .. " the place already; " .. worse:sum()) end
+		if os.getenv("WAPPI_WORDS") then print("half typed: " .. n .. ", " .. right .. " the place already; " .. worse:sum()) end
 		ok(worse.wrong == 0, worse:sum())
 	end)
 end)
@@ -117,7 +117,7 @@ test("300 words: every place by its name in every language, typed on that client
 				end
 			end
 		end
-		if os.getenv("WUBER_WORDS") then print("languages now " .. now:sum()) print(TAG .. " " .. was:sum()) print("worse " .. worse:sum()) end
+		if os.getenv("WAPPI_WORDS") then print("languages now " .. now:sum()) print(TAG .. " " .. was:sum()) print("worse " .. worse:sum()) end
 		ok(worse.wrong == 0, "worse than " .. TAG .. ": " .. worse:sum())
 		ok(now.wrong == 0, now:sum())
 	end)

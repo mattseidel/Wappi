@@ -10,7 +10,7 @@ local function wait(w, c, seconds)
 end
 local function player(seconds)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	wait(w, c, seconds or 15)
 	return w, c, c.W, c.W.UI
 end
@@ -64,7 +64,7 @@ test("v3 kit gate: a new name waits for what stands before it, holds back what s
 	up = false
 	ok(UI.MayOpen("crew"), "gone again")
 	-- something that stands before it
-	local tip = c.env.CreateFrame("Frame", "WuberTipCard", c.env.UIParent)
+	local tip = c.env.CreateFrame("Frame", "WappiTipCard", c.env.UIParent)
 	tip:Show()
 	may, why, who = UI.MayOpen("newcard")
 	eq(may, false, "it waits for a tip (4)") eq(who, "tip", "by name")
@@ -82,7 +82,7 @@ test("v3 kit gate: without a rank it is last in line; the rules it skips, the qu
 	eq(select(2, UI.MayOpen("lastcard")), "login", "just logged in")
 	ok(UI.MayOpen("early"), "one that skips this rule")
 	wait(w, c, 15)
-	local crew = c.env.CreateFrame("Frame", "WuberCrewOffer", c.env.UIParent)
+	local crew = c.env.CreateFrame("Frame", "WappiCrewOffer", c.env.UIParent)
 	crew:Show()
 	eq(select(3, UI.MayOpen("lastcard")), "crew", "last in line: it waits for the last of today's names")
 	crew:Hide()

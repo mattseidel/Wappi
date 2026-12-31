@@ -1,4 +1,4 @@
--- Wuber 2.4, p2 cd: the careful record of auto-invites and its line in the driver side pane.
+-- Wappi 2.4, p2 cd: the careful record of auto-invites and its line in the driver side pane.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -107,7 +107,7 @@ test("v24 record: unfolded driver side pane hides the line at 0, shows it with t
 	ok(recFs and H.visible(recFs), "record line shown in side pane")
 	local tip = tipOf(d, recFs:GetParent())
 	ok(tip:find("Auto-invites", 1, true), "tooltip title")
-	ok(tip:find("Invites Wuber sent by itself after a clear request, and how many of them you marked as wrong.", 1, true), "tooltip text")
+	ok(tip:find("Invites Wappi sent by itself after a clear request, and how many of them you marked as wrong.", 1, true), "tooltip text")
 
 	local head1 = d:findText("Today's takings", false, true)[1]
 	local top1 = d:findText("Learner", false, true)[1]
@@ -151,7 +151,7 @@ test("v24 record 2.8.2: a record line longer than the side pane wraps whole into
 		local need = Th.MeasureText(long, "sub", "medium")
 		ok(need > lineW, "the line is wider than the pane (" .. need .. " vs " .. lineW .. ")")
 		local lines = Th.ParaLines(long, "sub", "medium", lineW)
-		ok(lines >= 2 and (fs.wuberMaxLines or lines) >= lines, "it may wrap whole, not one cut line: " .. tostring(fs.wuberMaxLines) .. " for " .. lines)
+		ok(lines >= 2 and (fs.wappiMaxLines or lines) >= lines, "it may wrap whole, not one cut line: " .. tostring(fs.wappiMaxLines) .. " for " .. lines)
 		ok(fs:GetNumLines() == lines and not fs:IsTruncated(), "and it does: " .. fs:GetNumLines() .. " of " .. lines)
 		local hitH = fs:GetParent():GetHeight()
 		ok(hitH >= lines * 14 + 2 - 0.5, "the card gives it " .. lines .. " lines: " .. hitH)

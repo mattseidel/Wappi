@@ -12,7 +12,7 @@ local function run(secondR)
 	T.goOnline(d) w:advance(5)
 	local ride = r.W.RequestRide("anita lift") w:advance(1) T.take(d) w:advance(6)
 	local DR = d.W.Drive
-	local key = d.W.Key("Wuber TestCharacter")
+	local key = d.W.Key("Wappi TestCharacter")
 	DR.SetState(DR.customers[key], "summoning") w:advance(1) -- (their summon is under way: a second R does not take its place)
 	if secondR then
 		local f = T.fields(w:messages("R", T.TESTCHAR, "WHISPER")[1])

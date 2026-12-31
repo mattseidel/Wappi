@@ -107,7 +107,7 @@ class Tool(unittest.TestCase):
             code, out, err = run(*args)
             self.assertEqual((code, out), (2, ""), args)
             self.assertIn("--world", err)
-        with open(os.path.join(ROOT, "Wuber/Core/Base.lua"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, "Wappi/Core/Base.lua"), encoding="utf-8") as f:
             table = re.search(r"local RULESETS = \{(.*?)\}", f.read(), re.S).group(1)
         self.assertEqual(sorted(re.findall(r'\["([^"]+)"\]\s*=\s*true', table)), sorted(V.WORLDS))
 

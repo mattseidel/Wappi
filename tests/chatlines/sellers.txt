@@ -69,8 +69,8 @@ never	WTS portal to Orgrimmar 1g	mage portal, not a summon
 never	WTS portals to Stormwind 1g	mage portals
 never	selling ports to Undercity 1g	ports
 never	WTS mage portal Orgrimmar 1g and summons	portal word
-never	[Wuber] Summons to Orgrimmar, whisper me	another driver's tagged advert
-never	[wuber] WTS summons to Undercity 1g	tagged, lower case
+never	[Wappi] Summons to Orgrimmar, whisper me	another driver's tagged advert
+never	[wappi] WTS summons to Undercity 1g	tagged, lower case
 never	WTS summons	no place
 never	WTS summons to 1g	no place, a price
 never	WTS summons to Orgrimmar and Undercity 1g	two places
@@ -158,7 +158,7 @@ never	buying gold summon to Undercity	a buyer
 never	WTB summon to Undercity	a buyer
 never	wtb cheap summon to Stormwind 50s	a buyer with a cheap word
 never	anybody selling a summon to Orgrimmar 1g	a buyer asking who sells
-never	[Wuber] Selling summons to Undercity, 50s. Pay after you land	a driver's own advert
+never	[Wappi] Selling summons to Undercity, 50s. Pay after you land	a driver's own advert
 never	selling gold 1000g summons Orgrimmar	digits still refused
 never	selling g o l d 100 summons Orgrimmar	letters spelling gold
 never	cheap gold www.site.com summon Orgrimmar	a link

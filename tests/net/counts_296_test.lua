@@ -160,7 +160,7 @@ test("counts 296: the saved table is bounded, the one not heard for longest goes
 	for i = 1, 5000 do big["D~x~" .. i] = { n = 1, at = 1, h = 1, d = 1 } end
 	r.W.db.countsHeard = big
 	eq(C(KEY, 8), 8)
-	eq(size(), 1, "far more rows than Wuber writes: started again")
+	eq(size(), 1, "far more rows than Wappi writes: started again")
 	r.W.db.countsHeard = "x"
 	eq(C(KEY, 9), 9)
 	for _, v in ipairs({ -1, 1.5, nan, inf, "12", {}, false }) do C(KEY, v) C(v, 5) C(KEY, 5, v) end
@@ -224,7 +224,7 @@ test("counts 296: a count held back costs a driver nothing else: same place in t
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
 	local sent = 40
-	d.W.Drive.RankCount = function() return sent end -- (what this driver's Wuber says)
+	d.W.Drive.RankCount = function() return sent end -- (what this driver's Wappi says)
 	T.goOnline(d)
 	w:advance(2)
 	local function order()
@@ -274,7 +274,7 @@ test("counts 296: the wire is as in 2.9.5: an old rider reads a new driver's cou
 		print("SKIP counts 296 (2.9.5): " .. tostring(why))
 		return
 	end
-	local OLD = { Wuber = dir }
+	local OLD = { Wappi = dir }
 	for _, oldDriver in ipairs({ false, true }) do
 		local w = T.newWorld()
 		dated(w)

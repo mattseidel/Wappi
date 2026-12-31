@@ -16,7 +16,7 @@ local function setup()
 	w:advance(2)
 	W.UI.Toggle(true) w:advance(1)
 	W.UI.SelectTab("Drive") w:advance(1.2)
-	return w, d, W, d.env.WuberDriveButton
+	return w, d, W, d.env.WappiDriveButton
 end
 
 local function text(fs) return fs and fs.GetText and fs:GetText() or "" end
@@ -80,7 +80,7 @@ test("paused label: floating button shrinks auto-pause title to 17 px, restores 
 	W.Char().wizard = true
 	W.Driver.SetOnline(true)
 	w:advance(2)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	ok(b ~= nil, "big button exists")
 	eq(W.Drive.Button.Docked(), false, "floating when window is closed")
 
@@ -90,24 +90,24 @@ test("paused label: floating button shrinks auto-pause title to 17 px, restores 
 	eq(sa, wa or 1, "b.sub alpha is 1")
 	ok(math.abs(sr - wr) < 0.02 and math.abs(sg - wg) < 0.02 and math.abs(sb - wb) < 0.02, "b.sub is full white")
 
-	-- normal open: display size (28) cached in wuberBig
-	eq(b.title.wuberBase, 28, "open: b.title wuberBase is 28")
-	ok(b.title.wuberPx > 17, "open: b.title wuberPx > 17")
+	-- normal open: display size (28) cached in wappiBig
+	eq(b.title.wappiBase, 28, "open: b.title wappiBase is 28")
+	ok(b.title.wappiPx > 17, "open: b.title wappiPx > 17")
 
-	-- auto-pause: must drop to 17 on 1 line (not stuck on cached wuberBig = 28)
+	-- auto-pause: must drop to 17 on 1 line (not stuck on cached wappiBig = 28)
 	afk = true
 	d:fire("PLAYER_FLAGS_CHANGED", "player")
 	w:advance(0.2)
 	eq(b.title:GetText(), "Paused: away", "paused title shown")
-	eq(b.title.wuberBase, 17, "paused: b.title wuberBase is 17")
-	eq(b.title.wuberPx, 17, "paused: b.title wuberPx is 17")
-	eq(b.title.wuberLines, nil, "paused: b.title fits on 1 line")
+	eq(b.title.wappiBase, 17, "paused: b.title wappiBase is 17")
+	eq(b.title.wappiPx, 17, "paused: b.title wappiPx is 17")
+	eq(b.title.wappiLines, nil, "paused: b.title fits on 1 line")
 
 	-- pause ends: must restore display size (28), not stay stuck on 17
 	afk = false
 	d:fire("PLAYER_FLAGS_CHANGED", "player")
 	w:advance(0.2)
-	eq(b.title.wuberBase, 28, "unpaused: b.title wuberBase back to 28")
-	ok(b.title.wuberPx > 17, "unpaused: b.title wuberPx back above 17")
+	eq(b.title.wappiBase, 28, "unpaused: b.title wappiBase back to 28")
+	ok(b.title.wappiPx > 17, "unpaused: b.title wappiPx back above 17")
 	T.clean(w)
 end)

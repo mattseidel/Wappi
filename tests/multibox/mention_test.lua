@@ -1,4 +1,4 @@
--- Multibox safety, the mention ping (Net.Outreach mentionHeard): a hidden Q to a name that says "wuber" in public chat.
+-- Multibox safety, the mention ping (Net.Outreach mentionHeard): a hidden Q to a name that says "wappi" in public chat.
 -- The author's own windows must together send ONE Q per stranger per hour (also after a /reload, a relog or a lost window),
 -- never ping their own characters or crew, and hold the hourly cap together. Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -23,7 +23,7 @@ end
 
 local function say(w, who, text)
 	if not w:player(who) then w:addBot(who, { spot = "Ratchet", acceptsInvites = false, faction = "Horde" }) end
-	w:chatFrom(who, text or "does anyone use wuber?", "CHANNEL", "Trade", "Horde")
+	w:chatFrom(who, text or "does anyone use wappi?", "CHANNEL", "Trade", "Horde")
 end
 
 -- windows past the login quiet minute; Q traffic from setup (login rounds) is counted away by the callers using before/after
@@ -39,7 +39,7 @@ local function crewWindows(names)
 	return w, cs
 end
 
-test("multibox mention: three own windows, one stranger says wuber: one hidden Q in all", function()
+test("multibox mention: three own windows, one stranger says wappi: one hidden Q in all", function()
 	local w = crewWindows({ ANITA, ANA, BEA })
 	say(w, "Eve Vile")
 	w:advance(40)
@@ -78,7 +78,7 @@ test("multibox mention: a relog of one window and a lost sister window: no secon
 	T.clean(w)
 end)
 
-test("multibox mention: an own character or a crew member who says wuber is never pinged", function()
+test("multibox mention: an own character or a crew member who says wappi is never pinged", function()
 	local w, cs = crewWindows({ ANITA, ANA, BEA })
 	w:group({ ANITA, ANA, BEA }) -- (3.0.0: a crew's Warlock without a group asks the crew who of it is listed)
 	w:advance(30)
@@ -94,10 +94,10 @@ end)
 
 test("multibox mention: an own window that is no crew member (a second account) but sends the line is not pinged by the others when it is a known peer", function()
 	local w, cs = M.windows({ ANITA, ANA }, { settle = 90 })
-	-- each window has heard the other's beacon, so they are known to each other as Wuber users
+	-- each window has heard the other's beacon, so they are known to each other as Wappi users
 	say(w, ANA)
 	w:advance(40)
-	eq(qTo(w, ANA), 0, "a known Wuber window of the author gets no Q")
+	eq(qTo(w, ANA), 0, "a known Wappi window of the author gets no Q")
 	T.clean(w)
 end)
 
@@ -135,7 +135,7 @@ end)
 local function offers(w)
 	local n = 0
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.result == 0 and not e.dropped and e.text:match("^TO~") then n = n + 1 end
+		if e.prefix == "WAPPIT" and e.result == 0 and not e.dropped and e.text:match("^TO~") then n = n + 1 end
 	end
 	return n
 end

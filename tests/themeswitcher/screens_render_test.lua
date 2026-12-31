@@ -1,4 +1,4 @@
--- Tests that every Wuber screen (rider, driver, settings, help) renders cleanly under every theme
+-- Tests that every Wappi screen (rider, driver, settings, help) renders cleanly under every theme
 -- with zero Lua errors.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

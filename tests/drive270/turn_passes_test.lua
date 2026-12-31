@@ -24,7 +24,7 @@ local function setup(opts)
 		for _, n in ipairs(LOCKS) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
 		for _, n in ipairs({ BOB, CAM }) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		c[i] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = 10,
-			saved = { Wuber = { drive = { opts = { chooseCaster = not opts.whoever } }, chars = { [key(me)] = { crew = crew, captain = me == captain and "" or captain, wizard = true } } } } })
+			saved = { Wappi = { drive = { opts = { chooseCaster = not opts.whoever } }, chars = { [key(me)] = { crew = crew, captain = me == captain and "" or captain, wizard = true } } } } })
 		if me == captain then c.cap = c[i] end
 	end
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
@@ -45,7 +45,7 @@ end
 local function title(c) return c.W.Drive.Plan().title end
 local function press(w, c)
 	local before = w.casts
-	c:clickOn(c.env.WuberDriveButton)
+	c:clickOn(c.env.WappiDriveButton)
 	w:advance(1)
 	return w.casts - before
 end
@@ -91,7 +91,7 @@ end)
 for _, lag in ipairs({ 0, 0.5 }) do
 	test(("turn: my own fight is over%s"):format(lag > 0 and ", and the game says so a moment late: my button offers the summon again within a second" or ": my button offers the summon again by itself, at once"), function()
 		local w, c = setup({ ticked = { ANA, BEA, CAL } })
-		local b = c[1].env.WuberDriveButton
+		local b = c[1].env.WappiDriveButton
 		local function offers() return b.title:GetText() == "Summon Dan" and (b:GetAttribute("macrotext") or ""):find("/cast", 1, true) ~= nil end
 		eq(offers(), true, "before the fight")
 		w:enterCombat(c[1])

@@ -1,6 +1,6 @@
 -- Tests of Net.GroupRoute: the hidden guild and group question for drivers (Q and K over GUILD, PARTY and RAID).
 -- Loaded by tests/run.lua with its helper table T. The route never counts a driver by itself: a K only names
--- unconfirmed drivers, a driver answers a Q by whisper with its own D, and old Wuber ignores both over these chats.
+-- unconfirmed drivers, a driver answers a Q by whisper with its own D, and old Wappi ignores both over these chats.
 local T = ...
 local ringsOff = dofile(T.dir .. "/lib/rings_off.lua")(T) -- these pin the closed-window and order rules from before Leylines
 local test, eq, ok = T.test, T.eq, T.ok
@@ -10,7 +10,7 @@ local ZED = "Zed Nobody"
 -- (the game's clock does not start at 0: times are seconds since the world was made)
 local function world() local w = T.newWorld() w.t0 = w.time return w end
 local function upto(w, t) local target = (w.t0 or 0) + t if w.time < target then w:advance(target - w.time) end end
-local function inGuild(c, name) c.player.guild = name or "Wuber" end
+local function inGuild(c, name) c.player.guild = name or "Wappi" end
 local function count(w, kind, from, chat) return #T.msgs(w, kind, from, chat) end
 local function keys(t) local n = 0 for _ in pairs(t) do n = n + 1 end return n end
 
@@ -42,7 +42,7 @@ test("net.grouproute: contract; the setting is on by default; the route never ca
 	for _, k in ipairs({ "GROUP_FIRST", "GROUP_EVERY", "GROUP_JITTER", "GROUP_K_EVERY", "GROUP_SOON", "GROUP_SOON_GAP" }) do
 		eq(type(W.Mod("Net.Base").NETK[k]), "number", "NETK." .. k)
 	end
-	local src = T.readFile(T.dir .. "/../Wuber/Net/GroupRoute.lua") or ""
+	local src = T.readFile(T.dir .. "/../Wappi/Net/GroupRoute.lua") or ""
 	ok(not src:find("SendAddonMessage", 1, true), "no direct send: only the outbox")
 	ok(not src:find("SendChatMessage", 1, true), "no chat line")
 	T.clean(w)
@@ -54,11 +54,11 @@ test("net.grouproute: the harness delivers GUILD addon messages to the guild onl
 	inGuild(a) inGuild(b)
 	T.settle(w)
 	local send = a.env.C_ChatInfo.SendAddonMessage
-	eq(send("WUBER", "Q~1~1", "GUILD"), 0, "in a guild: sent")
+	eq(send("WAPPI", "Q~1~1", "GUILD"), 0, "in a guild: sent")
 	w:advance(1)
 	eq(count(w, "Q", TESTCHAR, "GUILD"), 1, "logged as GUILD")
 	eq(c.player.guild, nil, "Ana has no guild")
-	eq(c.env.C_ChatInfo.SendAddonMessage("WUBER", "Q~1~1", "GUILD"), 10, "no guild: NotInGuild (10)")
+	eq(c.env.C_ChatInfo.SendAddonMessage("WAPPI", "Q~1~1", "GUILD"), 10, "no guild: NotInGuild (10)")
 	T.clean(w)
 end)
 
@@ -72,7 +72,7 @@ test("net.grouproute: the guild ask goes out through the outbox only: first abou
 	upto(w, 100)
 	local sent = T.msgs(w, "Q", TESTCHAR, "GUILD")
 	eq(#sent, 1, "one ask by 100 s")
-	eq(sent[1].prefix, "WUBER", "the Wuber prefix")
+	eq(sent[1].prefix, "WAPPI", "the Wappi prefix")
 	eq(sent[1].target, nil, "no target")
 	ok(#sent[1].text <= 250, "250 bytes at most")
 	eq(count(w, "K", TESTCHAR, "GUILD"), 0, "no drivers heard: a Q, not a K")

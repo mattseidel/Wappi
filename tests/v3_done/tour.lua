@@ -36,8 +36,8 @@ end }
 TOUR[#TOUR + 1] = { at = 540, file = "nobody_screens.lua" }
 
 -- (say thanks) the card after a summon from a seller heard in chat: . Only when asked for (the global
--- WUBER_THANKS_SHOTS): tests/heard/g_thanks_layout_test.lua shoots it in every language. A screen of the whole sweep needs a row in the
+-- WAPPI_THANKS_SHOTS): tests/heard/g_thanks_layout_test.lua shoots it in every language. A screen of the whole sweep needs a row in the
 -- Lab's Auto check first; give it one and take this condition out.
-TOUR[#TOUR + 1] = { at = 920, file = "thanks_screens.lua", only = "WUBER_THANKS_SHOTS" }
+TOUR[#TOUR + 1] = { at = 920, file = "thanks_screens.lua", only = "WAPPI_THANKS_SHOTS" }
 
 return TOUR

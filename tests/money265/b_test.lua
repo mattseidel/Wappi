@@ -4,12 +4,12 @@ local T = ...
 local Old = dofile(T.dir .. "/lib/old_ways.lua")
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local ANA, TESTCHAR = "Ana Smith", "Wuber TestCharacter"
+local ANA, TESTCHAR = "Ana Smith", "Wappi TestCharacter"
 local SPOT = "Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- A solo driver in Undercity and a Wuber rider with money. The driver's price is set before it opens.
+-- A solo driver in Undercity and a Wappi rider with money. The driver's price is set before it opens.
 local function scene(price)
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10 })
@@ -32,10 +32,10 @@ local function invited_then_reloaded()
 	ok(s.r.W.RequestRide(key(ANA)), "requested")
 	w:advance(8)
 	local c = DR.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide, "the driver took the ride")
+	ok(c and c.wappiRide, "the driver took the ride")
 	eq(c.state, "invited", "invited, not joined yet")
 	eq(c.price, 10000, "the fare agreed is 10000")
-	s.ride = c.wuberRide
+	s.ride = c.wappiRide
 	DR.SetPrice(20000)
 	w:advance(1)
 	s.a2 = w:reload(s.a)
@@ -50,7 +50,7 @@ test("money 265: a driver reload while a rider is invited keeps her booking and 
 	w:advance(3)
 	local c = s.a2.W.Drive.customers[key(TESTCHAR)]
 	ok(c, "the driver has a card for her")
-	eq(c and c.wuberRide, s.ride, "it is her booking (same ride id)")
+	eq(c and c.wappiRide, s.ride, "it is her booking (same ride id)")
 	eq(c and c.price, 10000, "the fare agreed when she asked, not today's price")
 	T.clean(w)
 end)
@@ -61,7 +61,7 @@ test("money 265: a driver reload while a rider is invited leaves the driver a ca
 	w:advance(5)
 	local c = s.a2.W.Drive.customers[key(TESTCHAR)]
 	ok(c, "the driver has a card for her")
-	eq(c and c.wuberRide, s.ride, "it is her booking (same ride id)")
+	eq(c and c.wappiRide, s.ride, "it is her booking (same ride id)")
 	eq(c and c.price, 10000, "the fare agreed when she asked")
 	T.clean(w)
 end)

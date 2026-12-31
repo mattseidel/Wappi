@@ -1,4 +1,4 @@
--- Perf tests: count the game calls Wuber makes on a set of frames, and take a snapshot of how they look. A snapshot
+-- Perf tests: count the game calls Wappi makes on a set of frames, and take a snapshot of how they look. A snapshot
 -- of the same screen reached by different roads must be the same text; the count is what a change must lower.
 -- Usage: local CC = dofile(T.dir .. "/lib/callcount.lua"); local objs = CC.collect(root); local n = CC.count(objs);
 -- n.on = true ... n.on = false; n.all is the sum, n[name] one method's count; CC.look(objs) is the snapshot text.

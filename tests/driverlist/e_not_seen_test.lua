@@ -1,8 +1,8 @@
 -- Diagnosis: "my Warlock is open and waiting, but my second account does not list him".
 -- One player, two accounts: the Warlock driver (open, sell mode, the crew rule off as in older tests) and the
 -- second account as a rider who heard him before. Four cases: in the Warlock's group or not, and on the same copy
--- of the Wuber channel (the same internal realm / layer) or another copy (only addon whispers cross).
--- Promise: a rider who has heard an open driver before lists him while the Wuber window is open, in every case.
+-- of the Wappi channel (the same internal realm / layer) or another copy (only addon whispers cross).
+-- Promise: a rider who has heard an open driver before lists him while the Wappi window is open, in every case.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR = T.TESTCHAR
@@ -40,7 +40,7 @@ for _, c in ipairs({
 	test("driver not seen: own second account lists the open Warlock (" .. c.name .. ")", function()
 		local w, d, r = scene(c.grouped, c.split)
 		ok(d.W.DriverBeacon() ~= nil, "the Warlock is open (beaconing)")
-		-- the player looks at the second account's Wuber window a few minutes later
+		-- the player looks at the second account's Wappi window a few minutes later
 		w:advance(170)
 		r.W.UI.Show()
 		w:advance(10)

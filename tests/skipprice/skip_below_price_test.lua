@@ -158,10 +158,10 @@ end)
 
 test("skip price 10: the helper does not relay a below-price ask", function()
 	local w = T.newWorld()
-	local lead = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { chars = {
+	local lead = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = T.BOB, role = "lock", app = true } }, captain = "", wizard = true },
 	} } } })
-	local helper = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wuber = { chars = {
+	local helper = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wappi = { chars = {
 		[key(T.BOB)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	w:group({ T.ANITA, T.BOB })
@@ -191,11 +191,11 @@ end)
 
 test("skip price 11: on for saved data without the key, a saved off stays off", function()
 	local w = T.newWorld()
-	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { drive = { opts = { autoReply = true } } } } })
+	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wappi = { drive = { opts = { autoReply = true } } } } })
 	T.settle(w)
 	eq(a.W.Drive.OPT_DEFAULTS.skipLowOffers, true, "default on")
 	eq(a.W.Drive.opts().skipLowOffers, true, "an old db without the key gets on")
-	local b = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wuber = { drive = { opts = { skipLowOffers = false } } } } })
+	local b = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wappi = { drive = { opts = { skipLowOffers = false } } } } })
 	T.settle(w)
 	eq(b.W.Drive.opts().skipLowOffers, false, "a saved off stays off")
 	T.clean(w)

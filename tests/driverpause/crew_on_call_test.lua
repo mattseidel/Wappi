@@ -23,11 +23,11 @@ local function setup(opts)
 	end
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wuber = { coach = true, chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wappi = { coach = true, chars = chars } } })
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "WARLOCK" }) end
 	local b
 	if opts.withCrewClient then
-		b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wuber = { chars = {
+		b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wappi = { chars = {
 			[key(BEA)] = { captain = ANA, wizard = true, crew = { { name = ANA, role = "lock", app = true }, { name = CAL, role = "lock", app = false } } } } } } })
 	end
 	T.settle(w)
@@ -46,7 +46,7 @@ end
 local function rowSays(a, want)
 	if hasText(a, want) then return true end
 	for _, f in ipairs(a.frames) do
-		local t = f.wuberTip
+		local t = f.wappiTip
 		if type(t) == "table" and H.visible(f) and hasText(a, "Busy") then
 			local text = type(t.text) == "function" and t.text(f) or t.text
 			if type(text) == "string" and text:find(want, 1, true) then return true end
@@ -112,7 +112,7 @@ test("crew on call 2: fewer than two saved crew: row is greyed with tip and Open
 	if sw then
 		eq(sw.inactive, true, "greyed with fewer than two saved crew")
 		local row = sw.row or sw:GetParent()
-		local tipText = type(row.wuberTip.text) == "function" and row.wuberTip.text(row) or row.wuberTip.text
+		local tipText = type(row.wappiTip.text) == "function" and row.wappiTip.text(row) or row.wappiTip.text
 		eq(tipText, NEED_CREW_TIP, "the greyed tip says to save two crew members first")
 	end
 	DR.SetOpt("crewOnCall", true)
@@ -265,9 +265,9 @@ test("crew on call 8: rider Cards and Confirm hide bring-helpers/friends when on
 	ok(not hasText(r, "Bring 2 clickers"), "onCall Confirm does not show Bring 2 clickers")
 	local confirm = r.W.UI.state and r.W.UI.state.screens and r.W.UI.state.screens.confirm
 	local row = confirm and confirm.card -- (3.0.0: the driver's row itself)
-	ok(row ~= nil and row.wuberTip ~= nil, "Confirm driver row has tooltip")
-	if row and row.wuberTip then
-		local tip = type(row.wuberTip.text) == "function" and row.wuberTip.text(row) or row.wuberTip.text
+	ok(row ~= nil and row.wappiTip ~= nil, "Confirm driver row has tooltip")
+	if row and row.wappiTip then
+		local tip = type(row.wappiTip.text) == "function" and row.wappiTip.text(row) or row.wappiTip.text
 		ok(type(tip) == "string" and not tip:find("Bring 2 friends to click the portal.", 1, true),
 			"onCall Confirm tooltip does not tell rider to bring friends")
 	end
@@ -293,8 +293,8 @@ test("crew on call 8: rider Cards and Confirm hide bring-helpers/friends when on
 	r.W.UI.Show("confirm", shortKey)
 	w:advance(1)
 	ok(hasText(r, "Bring 2 clickers"), "normal short-crew Confirm still shows Bring 2 clickers")
-	if row and row.wuberTip then
-		local tip = type(row.wuberTip.text) == "function" and row.wuberTip.text(row) or row.wuberTip.text
+	if row and row.wappiTip then
+		local tip = type(row.wappiTip.text) == "function" and row.wappiTip.text(row) or row.wappiTip.text
 		ok(type(tip) == "string" and tip:find("Bring 2 friends to click the portal.", 1, true) ~= nil,
 			"normal short-crew Confirm tooltip still tells rider to bring 2 friends")
 	end

@@ -10,7 +10,7 @@ local function open(creature)
 	local S = r.W.Stow
 	local f = S.OpenStage({ id = "c1", creature = creature, rarity = "common", place = "The Barrens", kind = "zone" }, S.Day(S.Now()))
 	w:advance(1)
-	return w, r, r.W, f.wuberStage
+	return w, r, r.W, f.wappiStage
 end
 local function near(a, b, what) ok(math.abs(a - b) < 0.01, what .. ": " .. a .. ", not " .. b) end
 local function at(part, area) -- its middle, from the area's bottom left
@@ -101,7 +101,7 @@ local function won(w, W, spot)
 		g.tick = function(self) self.done, self.clean, self.seconds = true, true, 24 return { "done" } end
 		return g
 	end
-	local s = S.OpenStage(spot, S.Day(S.Now())).wuberStage
+	local s = S.OpenStage(spot, S.Day(S.Now())).wappiStage
 	S.NewGame = make
 	w:advance(0.05)
 	ok(s.pay, "won")

@@ -1,4 +1,4 @@
--- Shape tests for the gaps Wuber 2.7.0 found (and closed) in the fake game (tests/harness.lua and tests/lib/*.lua
+-- Shape tests for the gaps Wappi 2.7.0 found (and closed) in the fake game (tests/harness.lua and tests/lib/*.lua
 -- vs Blizzard UI 1.60.1.71037). Every test cites its Blizzard UI source path relative to src/.
 local T = ...
 local H = T.H
@@ -58,19 +58,19 @@ end)
 
 test("fakegaps270 GetChannelName and GetChannelList shapes and numbering [Blizzard_ChatFrameBase/Shared/ChatFrameUtil.lua:147,916 | Blizzard_Channels/Classic/ChannelButton.lua:199]", function()
 	local w, c, env = bare()
-	local id0, name0, inst0, comm0 = env.GetChannelName("Wuber")
+	local id0, name0, inst0, comm0 = env.GetChannelName("Wappi")
 	eq(id0, 0)
 	eq(name0, nil)
 	eq(inst0, 0)
 	eq(comm0, false)
 
 	env.JoinChannelByName("General")
-	env.JoinChannelByName("Wuber")
+	env.JoinChannelByName("Wappi")
 	w:advance(1)
 
-	local id1, name1, inst1, comm1 = env.GetChannelName("Wuber")
+	local id1, name1, inst1, comm1 = env.GetChannelName("Wappi")
 	eq(id1, 2)
-	eq(name1, "Wuber")
+	eq(name1, "Wappi")
 	eq(inst1, 0)
 	eq(comm1, false)
 
@@ -80,7 +80,7 @@ test("fakegaps270 GetChannelName and GetChannelList shapes and numbering [Blizza
 	eq(list[2], "General")
 	eq(list[3], false)
 	eq(list[4], 2)
-	eq(list[5], "Wuber")
+	eq(list[5], "Wappi")
 	eq(list[6], false)
 end)
 

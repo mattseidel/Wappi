@@ -1,4 +1,4 @@
--- (2.7.1) "Streaming: hide names": with it on, Wuber's own windows never draw another player's name. The rider's Home list and
+-- (2.7.1) "Streaming: hide names": with it on, Wappi's own windows never draw another player's name. The rider's Home list and
 -- the driver page, and the driver's console with its rows, are opened in the fake game and every drawn text is read.
 -- Run: lua5.1 tests/run.lua --files=hidenames/drawn_test
 local T = ...
@@ -16,7 +16,7 @@ end
 
 local function riderWorld()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = { coach = false } } })
 	w:advance(15)
 	local W = r.W
 	-- stub: the real W.TravelSaved reads the flight paths the character knows; the fake game has none, and the page only needs a number
@@ -139,10 +139,10 @@ test("hide names: on, the Skip and Gift ride tips, their toast and a 'summoning'
 	W.Driver.ShowNames("skip", "page")
 	cs[1].wantsPrice = nil
 	local names = {}
-	for _, r in ipairs(a.env.WuberNames.rows) do if r:IsVisible() then names[#names + 1] = plain(r.label:GetText() .. " " .. r.sub:GetText()) end end
+	for _, r in ipairs(a.env.WappiNames.rows) do if r:IsVisible() then names[#names + 1] = plain(r.label:GetText() .. " " .. r.sub:GetText()) end end
 	eq(#names, 2, "both are on the list of names")
 	eq(leaks(table.concat(names, " | ")), "", "the list of names leaks: " .. table.concat(names, " | "))
-	a.env.WuberNames:Hide()
+	a.env.WappiNames:Hide()
 	local dan = cs[1]
 	cs[1], cs[2] = dan, nil
 	DR.SkipTarget = function() return dan end
@@ -198,7 +198,7 @@ test("hide names: on, the rider's gifted-ride toasts and the Stowaways card draw
 	-- the driver of a spot is named in its row's tooltip
 	local tips = {}
 	for _, f in ipairs(r.widgets) do
-		local tip = f.wuberTip
+		local tip = f.wappiTip
 		if tip and f.IsVisible and f:IsVisible() then
 			local text = tip.text
 			if type(text) == "function" then text = text(f) end
@@ -236,7 +236,7 @@ test("hide names: on, Eats.StatusText, FirstFareCard, Bell prints, and Wrapped s
 
 	-- 3) FirstFareCard via DRIVE_PAID: keeps raw who so numbering matches W.ShowName("Ferris Wrenlow", "rider", "as")
 	local w2 = T.newWorld()
-	local a = T.driver(w2, T.ANITA, { spot = "Undercity", saved = { Wuber = { coach = false } } })
+	local a = T.driver(w2, T.ANITA, { spot = "Undercity", saved = { Wappi = { coach = false } } })
 	w2:advance(45)
 	local W2 = a.W
 	W2.db.streamHide = true
@@ -264,7 +264,7 @@ test("hide names: on, Eats.StatusText, FirstFareCard, Bell prints, and Wrapped s
 	ok(p1:find("Driver ", 1, true), "Bell offline print numbers the driver: " .. p1)
 
 	printed = {}
-	a:fire("CHAT_MSG_ADDON", "WUBERT", "BH~1~Rides~zebulon quillon,marigold thistle~Zebulon~2.4.4", "WHISPER", "Zebulon Quillon")
+	a:fire("CHAT_MSG_ADDON", "WAPPIT", "BH~1~Rides~zebulon quillon,marigold thistle~Zebulon~2.4.4", "WHISPER", "Zebulon Quillon")
 	w2:advance(1)
 	local p2 = table.concat(printed, " | ")
 	eq(leaks(p2), "", "Bell team print leaks: " .. p2)

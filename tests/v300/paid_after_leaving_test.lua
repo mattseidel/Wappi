@@ -8,7 +8,7 @@ local BEA, CAL, DAN, EVE = "Bea Jones", "Cal Brown", P.RIDER2, P.RIDER3
 local FARE = 10000
 
 -- the driver and two windows: "warlocks" (each may take a fare), "own" (two Mages, marked as the driver's own), "crew" (two Mages of
--- other players), "friends" (two clickers without Wuber). sides: who runs the Wuber of main (tests/lib/twin.lua)
+-- other players), "friends" (two clickers without Wappi). sides: who runs the Wappi of main (tests/lib/twin.lua)
 local function crew(kind, sides, order)
 	local w = sides and X.world(sides, { tradeOrder = "real" }) or T.newWorld({ tradeOrder = order or "real" })
 	local s = { w = w, all = {} }
@@ -31,11 +31,11 @@ local function crew(kind, sides, order)
 	return s
 end
 
--- a rider asks by whisper, or with Wuber, and is summoned: landed, nothing paid
-local function land(s, name, wuber)
+-- a rider asks by whisper, or with Wappi, and is summoned: landed, nothing paid
+local function land(s, name, wappi)
 	local w, d = s.w, s.d
 	local p, r
-	if wuber then
+	if wappi then
 		r = P.rider(w, name)
 		T.settle(w)
 		P.knows(w, r, P.DRIVER)
@@ -99,7 +99,7 @@ end
 
 -- the rider has typed the fare and leaves the group before the driver accepts
 for _, kind in ipairs({ "warlocks", "own", "crew", "friends" }) do
-	-- (friends: without a crew's windows the driver's Wuber waits 2 seconds, not 10)
+	-- (friends: without a crew's windows the driver's Wappi waits 2 seconds, not 10)
 	for _, after in ipairs(kind == "warlocks" and { 0.3, 4 } or { 1 }) do
 		test(("v300 paid after leaving, %s: the driver takes the open trade %s s after the rider left"):format(kind, after), function()
 			local s = crew(kind)
@@ -116,7 +116,7 @@ for _, kind in ipairs({ "warlocks", "own", "crew", "friends" }) do
 	end
 end
 
--- a rider without Wuber leaves first, whispers something and opens the trade
+-- a rider without Wappi leaves first, whispers something and opens the trade
 for _, kind in ipairs({ "warlocks", "crew" }) do
 	for _, word in ipairs({ "ty!", "thanks! where are you?", "summon to Ratchet again pls" }) do
 		test(("v300 paid after leaving, %s: the rider left, whispered '%s' and pays"):format(kind, word), function()
@@ -333,7 +333,7 @@ for _, after in ipairs({ 2, 5, 14 }) do
 	end)
 end
 
--- (the driver's Wuber looks once a second, and counts the gold up to a second after the window closed)
+-- (the driver's Wappi looks once a second, and counts the gold up to a second after the window closed)
 for _, order in ipairs({ "real", "closeMoneyLine" }) do
 	for _, after in ipairs({ 4.2, 4.4, 4.6, 4.8 }) do
 		test(("v300 paid after leaving: the driver takes the open trade %s s after the rider left (%s) and clicks on: nobody is asked for a fare that is there"):format(after, order), function()
@@ -344,7 +344,7 @@ for _, order in ipairs({ "real", "closeMoneyLine" }) do
 			s.w:advance(after)
 			s.w:tradeAccept(s.d)
 			for _ = 1, 20 do
-				s.d:clickOn(s.d.env.WuberDriveButton)
+				s.d:clickOn(s.d.env.WappiDriveButton)
 				s.w:advance(0.1)
 			end
 			for _, n in ipairs(s.notes) do eq(n:find("without paying", 1, true), nil, "said of a rider who paid: " .. n) end
@@ -378,9 +378,9 @@ test("v300 left without paying: the rider leaves and closes the open trade: judg
 	T.clean(s.w)
 end)
 
--- an older Wuber in the crew
+-- an older Wappi in the crew
 for _, old in ipairs({ BEA, CAL }) do
-	test("v300 paid after leaving: " .. old .. " of the crew still has the Wuber before this one: nobody blocks the rider who paid", function()
+	test("v300 paid after leaving: " .. old .. " of the crew still has the Wappi before this one: nobody blocks the rider who paid", function()
 		X.withOld(function()
 			local s = crew("warlocks", { all = "new", [old] = "old" })
 			eq(s.w:clientOf(old).side, "old", "control: the older window")

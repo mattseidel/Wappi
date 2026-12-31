@@ -1,7 +1,7 @@
 -- Second-wave promises about the Warlock DRIVER's deeper parts (owner driver2): raid summons end to end, the crew
--- wizard, several summoning places, the ready-to-drive checks, the alert character (bell), every /wuber drive command
+-- wizard, several summoning places, the ready-to-drive checks, the alert character (bell), every /wappi drive command
 -- and the big button's show / lock / key. Written from what the driver is told: the Raid summons screen, the wizard's
--- own words, the Ready to drive lines, Settings tooltips (Driving: the big button, the alert character), the /wuber
+-- own words, the Ready to drive lines, Settings tooltips (Driving: the big button, the alert character), the /wappi
 -- drive help line, and the file headers where nothing else says it.
 return function(Hunt)
 	local function key(n) return (tostring(n):lower():gsub("[%s%-]+", " ")) end
@@ -115,7 +115,7 @@ return function(Hunt)
 		return out
 	end
 	local function bigButton(ctx)
-		local b = ctx.me.env.WuberDriveButton
+		local b = ctx.me.env.WappiDriveButton
 		if not (b and ctx:visible(b)) then ctx:na("no big button on screen") end
 		return b
 	end
@@ -228,7 +228,7 @@ return function(Hunt)
 		id = "raidsum.whisper_switch_off",
 		area = "Raid summons",
 		text = "With the raid whisper switched off, summoning a raider whispers them nothing.",
-		source = "Messages (Raid: summon coming: whisper to the raider); /wuber drive raidsum off",
+		source = "Messages (Raid: summon coming: whisper to the raider); /wappi drive raidsum off",
 		kind = "scenario",
 		needs = { phone = "drive", role = "warlock", group = "raid", opt_raidsum = "off" },
 		check = function(ctx)
@@ -268,7 +268,7 @@ return function(Hunt)
 		id = "raidsum.click_line_off",
 		area = "Raid summons",
 		text = "With the raid 'click the portal' line switched off, summoning a raider says nothing in raid chat.",
-		source = "Messages (Raid: click the portal: a raid chat line); /wuber drive raidclick off",
+		source = "Messages (Raid: click the portal: a raid chat line); /wappi drive raidclick off",
 		kind = "scenario",
 		needs = { phone = "drive", role = "warlock", group = "raid", opt_raidclick = "off" },
 		check = function(ctx)
@@ -302,7 +302,7 @@ return function(Hunt)
 				end
 			end
 			for _, p in ipairs(myPosts(ctx)) do
-				if tostring(p.text):find("%[Wuber%]") then ctx:fail("You run free raid summons and an advert goes out in chat: " .. tostring(p.text)) end
+				if tostring(p.text):find("%[Wappi%]") then ctx:fail("You run free raid summons and an advert goes out in chat: " .. tostring(p.text)) end
 			end
 			if #(ctx.w.tradeLog or {}) > 0 then ctx:fail("You run free raid summons and a trade is opened.") end
 		end,
@@ -521,7 +521,7 @@ return function(Hunt)
 		for _, t in ipairs(HEADS) do if find(ctx, t) then return end end
 		ctx:cannot("the crew setup is not on screen")
 	end
-	-- a second window with Wuber (any class) standing with me, in my group
+	-- a second window with Wappi (any class) standing with me, in my group
 	local function addFriend(ctx, name, class)
 		if ctx.w:player(name) then ctx:cannot("name taken: " .. name) end
 		local me = ctx.me.player
@@ -704,21 +704,21 @@ return function(Hunt)
 	Hunt.promise{
 		id = "stations.command_lists_places",
 		area = "Stations",
-		text = "/wuber drive stations lists every place your summoners stand, with how many summon and help there.",
-		source = "/wuber drive help (stations)",
+		text = "/wappi drive stations lists every place your summoners stand, with how many summon and help there.",
+		source = "/wappi drive help (stations)",
 		kind = "scenario",
 		needs = { role = "friend" },
 		check = function(ctx)
 			twoStations(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive stations")
+			say2(ctx, "/wappi drive stations")
 			local out = chatSince(ctx, n)
 			for _, st in ipairs(DR(ctx).Stations()) do
 				if not out:find(st.place, 1, true) then
-					ctx:fail("Your two summoners stand in two places, one of them " .. tostring(st.place) .. ", and /wuber drive stations says: " .. out:gsub("\n", " / "))
+					ctx:fail("Your two summoners stand in two places, one of them " .. tostring(st.place) .. ", and /wappi drive stations says: " .. out:gsub("\n", " / "))
 				end
 			end
-			if not out:find("summoner", 1, true) then ctx:fail("/wuber drive stations does not say how many summoners each place has: " .. out:gsub("\n", " / ")) end
+			if not out:find("summoner", 1, true) then ctx:fail("/wappi drive stations does not say how many summoners each place has: " .. out:gsub("\n", " / ")) end
 		end,
 	}
 
@@ -743,20 +743,20 @@ return function(Hunt)
 	Hunt.promise{
 		id = "stations.off_command",
 		area = "Stations",
-		text = "/wuber drive stations <place> off switches a place off: it says so, riders are no longer sent there, and 'on' brings it back.",
-		source = "/wuber drive help (stations Orgrimmar off)",
+		text = "/wappi drive stations <place> off switches a place off: it says so, riders are no longer sent there, and 'on' brings it back.",
+		source = "/wappi drive help (stations Orgrimmar off)",
 		kind = "scenario",
 		needs = { role = "friend" },
 		check = function(ctx)
 			twoStations(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive stations Orgrimmar off")
+			say2(ctx, "/wappi drive stations Orgrimmar off")
 			if not chatSince(ctx, n):find("switched off", 1, true) then ctx:fail("You switch the Orgrimmar place off and the command does not say it is switched off.") end
-			if DR(ctx).MultiStation() then ctx:fail("You switch one of two places off and Wuber still routes riders to both.") end
+			if DR(ctx).MultiStation() then ctx:fail("You switch one of two places off and Wappi still routes riders to both.") end
 			local text
 			for _, l in ipairs(DR(ctx).Readiness()) do if tostring(l.text):find("^Stations:") then text = l.text end end
 			if text and not text:find("Orgrimmar (off)", 1, true) then ctx:fail("You switch Orgrimmar off and the Ready list says: " .. text) end
-			say2(ctx, "/wuber drive stations Orgrimmar on")
+			say2(ctx, "/wappi drive stations Orgrimmar on")
 			if not DR(ctx).MultiStation() then ctx:fail("You switch Orgrimmar off and on again and it is still not a place riders are sent to.") end
 		end,
 	}
@@ -879,9 +879,9 @@ return function(Hunt)
 		kind = "scenario",
 		needs = { role = "friend", phone = "drive" },
 		check = function(ctx)
-			ctx.me:slash("/wuber drive summoners clear")
+			ctx.me:slash("/wappi drive summoners clear")
 			ctx:advance(2)
-			ctx:note("/wuber drive summoners clear")
+			ctx:note("/wappi drive summoners clear")
 			if not lineWith(ctx, "^Choose who summons") then ctx:fail("A Mage runs the service with nobody picked to summon and the Ready list does not say Choose who summons.", allText(ctx)) end
 			if not press(ctx, "^Choose$", { wait = 2 }) then ctx:fail("The list says Choose who summons and shows no Choose button.", allText(ctx)) end
 			if not find(ctx, "^Who summons%?$") then ctx:fail("You tap Choose on the Ready list and the wizard's Who summons? step does not open.", allText(ctx)) end
@@ -906,20 +906,20 @@ return function(Hunt)
 	Hunt.promise{
 		id = "ready.status_command_lists",
 		area = "Ready",
-		text = "/wuber drive status says whether you are open and prints every line of the Ready to drive list.",
-		source = "/wuber drive help (status)",
+		text = "/wappi drive status says whether you are open and prints every line of the Ready to drive list.",
+		source = "/wappi drive help (status)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			local n = #ctx.me.chatLines
-			ctx.me:slash("/wuber drive status")
+			ctx.me:slash("/wappi drive status")
 			ctx:advance(1)
-			ctx:note("/wuber drive status")
+			ctx:note("/wappi drive status")
 			local out = chatSince(ctx, n)
-			if not out:find("Driving open", 1, true) then ctx:fail("You are open and /wuber drive status does not say Driving open: " .. out:gsub("\n", " / ")) end
+			if not out:find("Driving open", 1, true) then ctx:fail("You are open and /wappi drive status does not say Driving open: " .. out:gsub("\n", " / ")) end
 			for _, l in ipairs(lines(ctx)) do
 				if not out:find(tostring(l.text), 1, true) then
-					ctx:fail("/wuber drive status leaves out a line the Ready to drive list shows: " .. tostring(l.text))
+					ctx:fail("/wappi drive status leaves out a line the Ready to drive list shows: " .. tostring(l.text))
 				end
 			end
 		end,
@@ -928,19 +928,19 @@ return function(Hunt)
 	Hunt.promise{
 		id = "ready.status_info_not_alarm",
 		area = "Ready",
-		text = "/wuber drive status marks only real problems with the red !!: a line that is plain information, such as how whispers go out, is not marked as one.",
+		text = "/wappi drive status marks only real problems with the red !!: a line that is plain information, such as how whispers go out, is not marked as one.",
 		source = "inferred (the console shows information lines without a warning mark)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			local n = #ctx.me.chatLines
-			ctx.me:slash("/wuber drive status")
+			ctx.me:slash("/wappi drive status")
 			ctx:advance(1)
-			ctx:note("/wuber drive status")
+			ctx:note("/wappi drive status")
 			for i = n + 1, #ctx.me.chatLines do
 				local raw = ctx.me.chatLines[i]
 				if raw:find("ff5050 !!", 1, true) and raw:find("Whispers go out when you click the big button", 1, true) then
-					ctx:fail("You type /wuber drive status and the line 'Whispers go out when you click the big button' is marked !! as a problem, though nothing is wrong.")
+					ctx:fail("You type /wappi drive status and the line 'Whispers go out when you click the big button' is marked !! as a problem, though nothing is wrong.")
 				end
 			end
 		end,
@@ -964,22 +964,22 @@ return function(Hunt)
 	Hunt.promise{
 		id = "bell.command_sets_and_clears",
 		area = "Alert character",
-		text = "/wuber drive bell <name> makes that character your alert character and says so, a bare /wuber drive bell tells you who it is, and off clears it.",
-		source = "/wuber drive help (bell <name>); Settings (Alert character: Empty: off)",
+		text = "/wappi drive bell <name> makes that character your alert character and says so, a bare /wappi drive bell tells you who it is, and off clears it.",
+		source = "/wappi drive help (bell <name>); Settings (Alert character: Empty: off)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			bellWindow(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive bell Bell Ringer")
-			if key(bellName(ctx)) ~= key("Bell Ringer") then ctx:fail("You type /wuber drive bell Bell Ringer and your alert character is not saved as Bell Ringer.") end
+			say2(ctx, "/wappi drive bell Bell Ringer")
+			if key(bellName(ctx)) ~= key("Bell Ringer") then ctx:fail("You type /wappi drive bell Bell Ringer and your alert character is not saved as Bell Ringer.") end
 			n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive bell")
-			if not chatSince(ctx, n):find("Bell Ringer", 1, true) then ctx:fail("You type /wuber drive bell with an alert character set and it does not tell you who it is.") end
+			say2(ctx, "/wappi drive bell")
+			if not chatSince(ctx, n):find("Bell Ringer", 1, true) then ctx:fail("You type /wappi drive bell with an alert character set and it does not tell you who it is.") end
 			n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive bell off")
-			if bellName(ctx) ~= "" then ctx:fail("You type /wuber drive bell off and you still have an alert character.") end
-			if not chatSince(ctx, n):find("No alert character", 1, true) then ctx:fail("You type /wuber drive bell off and it does not say there is no alert character now.") end
+			say2(ctx, "/wappi drive bell off")
+			if bellName(ctx) ~= "" then ctx:fail("You type /wappi drive bell off and you still have an alert character.") end
+			if not chatSince(ctx, n):find("No alert character", 1, true) then ctx:fail("You type /wappi drive bell off and it does not say there is no alert character now.") end
 		end,
 	}
 
@@ -994,11 +994,11 @@ return function(Hunt)
 			local who = ctx.peers.summoner and ctx.peers.summoner.player.name
 			if not who then ctx:cannot("no crew mate") end
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive bell " .. who)
+			say2(ctx, "/wappi drive bell " .. who)
 			-- (an alert character saved from before stays; only the crew mate being saved is a failure)
-			if key(bellName(ctx)) == key(who) then ctx:fail("You name your own crew mate as the alert character and Wuber accepts it.") end
+			if key(bellName(ctx)) == key(who) then ctx:fail("You name your own crew mate as the alert character and Wappi accepts it.") end
 			if chatSince(ctx, n):find("Your alert character is", 1, true) then
-				ctx:fail("You type /wuber drive bell with your own crew mate's name, Wuber refuses it, and the chat line still says: Your alert character is " .. who .. ".")
+				ctx:fail("You type /wappi drive bell with your own crew mate's name, Wappi refuses it, and the chat line still says: Your alert character is " .. who .. ".")
 			end
 		end,
 	}
@@ -1014,12 +1014,12 @@ return function(Hunt)
 			local bc = bellWindow(ctx)
 			local okSet, why = DR(ctx).BellSet("Bell Ringer")
 			ctx:note("Alert character set to Bell Ringer")
-			if okSet == false then ctx:fail("You set a character on another account as your alert character and Wuber refuses: " .. tostring(why)) end
+			if okSet == false then ctx:fail("You set a character on another account as your alert character and Wappi refuses: " .. tostring(why)) end
 			ctx:advance(3)
 			local okT = DR(ctx).BellTest()
 			ctx:note("Test the alert")
 			ctx:advance(4)
-			if not okT then ctx:fail("You press Test the alert with an alert character set and Wuber says it could not send.") end
+			if not okT then ctx:fail("You press Test the alert with an alert character set and Wappi says it could not send.") end
 			local seen = ""
 			for _, t in ipairs(bc:visibleTexts()) do seen = seen .. strip(t) .. " | " end
 			if not seen:find("Test", 1, true) then ctx:fail("You press Test the alert and the alert character's window shows no banner.", seen) end
@@ -1072,15 +1072,15 @@ return function(Hunt)
 			ctx.w:botWhisper("Zed Quick", ctx.me, "summon pls")
 			ctx:advance(4)
 			for _, e in ipairs(ctx.w.addonLog or {}) do
-				if key(e.from) == key(ctx.name) and e.prefix == "WUBERT" and (tostring(e.text):find("^BE~") or tostring(e.text):find("^BH~")) then
-					ctx:fail("You have no alert character, a rider whispers you, and Wuber still sends an alert message: " .. tostring(e.text):sub(1, 60))
+				if key(e.from) == key(ctx.name) and e.prefix == "WAPPIT" and (tostring(e.text):find("^BE~") or tostring(e.text):find("^BH~")) then
+					ctx:fail("You have no alert character, a rider whispers you, and Wappi still sends an alert message: " .. tostring(e.text):sub(1, 60))
 				end
 			end
 		end,
 	}
 
 	---------------------------------------------------------------------------
-	-- every /wuber drive command does what its help line says
+	-- every /wappi drive command does what its help line says
 	---------------------------------------------------------------------------
 	local function strangerWhisper(ctx, name, text)
 		if not ctx.w:player(name) then ctx.w:addBot(name, {}) end
@@ -1093,41 +1093,41 @@ return function(Hunt)
 	Hunt.promise{
 		id = "drivecmd.pause_resume",
 		area = "Drive commands",
-		text = "/wuber drive pause says nobody new is invited and the console shows Paused; /wuber drive resume says Resumed and the console is open again.",
-		source = "/wuber drive help (pause, resume)",
+		text = "/wappi drive pause says nobody new is invited and the console shows Paused; /wappi drive resume says Resumed and the console is open again.",
+		source = "/wappi drive help (pause, resume)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			noCombat(ctx)
 			openDrive(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive pause")
-			if not DR(ctx).IsPaused() then ctx:fail("You type /wuber drive pause and you are not paused.") end
-			if not chatSince(ctx, n):find("Paused", 1, true) then ctx:fail("You type /wuber drive pause and it does not say you are paused.") end
+			say2(ctx, "/wappi drive pause")
+			if not DR(ctx).IsPaused() then ctx:fail("You type /wappi drive pause and you are not paused.") end
+			if not chatSince(ctx, n):find("Paused", 1, true) then ctx:fail("You type /wappi drive pause and it does not say you are paused.") end
 			ctx:advance(1)
-			if not find(ctx, "^Paused$") then ctx:fail("You type /wuber drive pause and the Drive console does not show Paused.", allText(ctx)) end
+			if not find(ctx, "^Paused$") then ctx:fail("You type /wappi drive pause and the Drive console does not show Paused.", allText(ctx)) end
 			n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive resume")
-			if DR(ctx).IsPaused() then ctx:fail("You type /wuber drive resume and you are still paused.") end
-			if not chatSince(ctx, n):find("Resumed", 1, true) then ctx:fail("You type /wuber drive resume and it does not say Resumed.") end
+			say2(ctx, "/wappi drive resume")
+			if DR(ctx).IsPaused() then ctx:fail("You type /wappi drive resume and you are still paused.") end
+			if not chatSince(ctx, n):find("Resumed", 1, true) then ctx:fail("You type /wappi drive resume and it does not say Resumed.") end
 			ctx:advance(1)
-			if find(ctx, "^Paused$") then ctx:fail("You type /wuber drive resume and the console still shows Paused.", allText(ctx)) end
+			if find(ctx, "^Paused$") then ctx:fail("You type /wappi drive resume and the console still shows Paused.", allText(ctx)) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "drivecmd.price_sets",
 		area = "Drive commands",
-		text = "/wuber drive price 2g sets your price to 2g, says so, and the console shows the new price.",
-		source = "/wuber drive help (price 1g)",
+		text = "/wappi drive price 2g sets your price to 2g, says so, and the console shows the new price.",
+		source = "/wappi drive help (price 1g)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			openDrive(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive price 2g")
-			if ctx.W.Char().price ~= 20000 then say(ctx, "You type /wuber drive price 2g and your price is %s copper.", tostring(ctx.W.Char().price)) end
-			if not chatSince(ctx, n):find("2g", 1, true) then ctx:fail("You type /wuber drive price 2g and the answer does not say 2g: " .. chatSince(ctx, n):gsub("\n", " / ")) end
+			say2(ctx, "/wappi drive price 2g")
+			if ctx.W.Char().price ~= 20000 then say(ctx, "You type /wappi drive price 2g and your price is %s copper.", tostring(ctx.W.Char().price)) end
+			if not chatSince(ctx, n):find("2g", 1, true) then ctx:fail("You type /wappi drive price 2g and the answer does not say 2g: " .. chatSince(ctx, n):gsub("\n", " / ")) end
 			ctx:advance(2)
 			if not find(ctx, "2g to") then ctx:fail("You set your price to 2g and the console does not show 2g.", allText(ctx)) end
 		end,
@@ -1136,37 +1136,37 @@ return function(Hunt)
 	Hunt.promise{
 		id = "drivecmd.dest_sets",
 		area = "Drive commands",
-		text = "/wuber drive dest Orgrimmar makes you summon to Orgrimmar and says so; /wuber drive dest auto goes back to where you stand.",
-		source = "/wuber drive help (dest <place> (or auto))",
+		text = "/wappi drive dest Orgrimmar makes you summon to Orgrimmar and says so; /wappi drive dest auto goes back to where you stand.",
+		source = "/wappi drive help (dest <place> (or auto))",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive dest Orgrimmar")
-			if not chatSince(ctx, n):find("You summon to Orgrimmar", 1, true) then ctx:fail("You type /wuber drive dest Orgrimmar and it does not say you summon to Orgrimmar: " .. chatSince(ctx, n):gsub("\n", " / ")) end
-			if tostring(DR(ctx).Dest()) ~= "Orgrimmar" then say(ctx, "You type /wuber drive dest Orgrimmar and your place is %s.", tostring(DR(ctx).Dest())) end
-			say2(ctx, "/wuber drive dest auto")
-			if tostring(DR(ctx).Dest()) == "Orgrimmar" then ctx:fail("You type /wuber drive dest auto and you still summon to Orgrimmar.") end
+			say2(ctx, "/wappi drive dest Orgrimmar")
+			if not chatSince(ctx, n):find("You summon to Orgrimmar", 1, true) then ctx:fail("You type /wappi drive dest Orgrimmar and it does not say you summon to Orgrimmar: " .. chatSince(ctx, n):gsub("\n", " / ")) end
+			if tostring(DR(ctx).Dest()) ~= "Orgrimmar" then say(ctx, "You type /wappi drive dest Orgrimmar and your place is %s.", tostring(DR(ctx).Dest())) end
+			say2(ctx, "/wappi drive dest auto")
+			if tostring(DR(ctx).Dest()) == "Orgrimmar" then ctx:fail("You type /wappi drive dest auto and you still summon to Orgrimmar.") end
 		end,
 	}
 
 	Hunt.promise{
 		id = "drivecmd.block_unblock",
 		area = "Drive commands",
-		text = "/wuber drive block <name> - <reason> stops a player being served and listed; /wuber drive unblock <name> serves them again.",
-		source = "/wuber drive help (block, unblock)",
+		text = "/wappi drive block <name> - <reason> stops a player being served and listed; /wappi drive unblock <name> serves them again.",
+		source = "/wappi drive help (block, unblock)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		check = function(ctx)
 			if ctx.w:player("Zed Quick") then ctx:na("a name is taken") end
 			ctx.w:addBot("Zed Quick", {})
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive block Zed Quick - never paid")
+			say2(ctx, "/wappi drive block Zed Quick - never paid")
 			if not chatSince(ctx, n):find("won't be served again", 1, true) then ctx:fail("You block a player by command and it does not say they won't be served again: " .. chatSince(ctx, n):gsub("\n", " / ")) end
 			strangerWhisper(ctx, "Zed Quick", "summon pls")
 			if listed(ctx, "Zed Quick") then ctx:fail("You block a player by command and when they whisper 'summon pls' they are put on your list.") end
 			n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive unblock Zed Quick")
+			say2(ctx, "/wappi drive unblock Zed Quick")
 			if not chatSince(ctx, n):find("is served again", 1, true) then ctx:fail("You unblock a player by command and it does not say they are served again: " .. chatSince(ctx, n):gsub("\n", " / ")) end
 			strangerWhisper(ctx, "Zed Quick", "summon pls")
 			if not listed(ctx, "Zed Quick") then ctx:fail("You unblock a player by command and their next whisper 'summon pls' does not put them on your list.") end
@@ -1176,39 +1176,39 @@ return function(Hunt)
 	Hunt.promise{
 		id = "drivecmd.add_drop",
 		area = "Drive commands",
-		text = "/wuber drive add <name> puts a player on your list and invites them; /wuber drive drop <name> takes them off it.",
-		source = "/wuber drive help (add <name> invites a player yourself; drop)",
+		text = "/wappi drive add <name> puts a player on your list and invites them; /wappi drive drop <name> takes them off it.",
+		source = "/wappi drive help (add <name> invites a player yourself; drop)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = function(sit) return sit.group ~= "raid" end,
 		check = function(ctx)
 			if ctx.w:player("Zed Quick") then ctx:na("a name is taken") end
 			ctx.w:addBot("Zed Quick", { spot = "Orgrimmar" })
-			say2(ctx, "/wuber drive add Zed Quick")
+			say2(ctx, "/wappi drive add Zed Quick")
 			ctx:advance(3)
-			if not listed(ctx, "Zed Quick") then ctx:fail("You type /wuber drive add Zed Quick while open and they are not on your list.") end
+			if not listed(ctx, "Zed Quick") then ctx:fail("You type /wappi drive add Zed Quick while open and they are not on your list.") end
 			local invited = ctx.w:player("Zed Quick").group ~= nil
 			if not invited then
 				for _, e in ipairs(ctx.w.invites or {}) do if key(tostring(e.to or e.target or "")) == key("Zed Quick") then invited = true end end
 			end
-			if not invited and not (ctx.me.chatLines and #ctx.me.chatLines > 0) then ctx:fail("You type /wuber drive add Zed Quick and they are not invited.") end
+			if not invited and not (ctx.me.chatLines and #ctx.me.chatLines > 0) then ctx:fail("You type /wappi drive add Zed Quick and they are not invited.") end
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive drop Zed Quick")
-			if listed(ctx, "Zed Quick") then ctx:fail("You type /wuber drive drop Zed Quick and they are still on your list.") end
-			if not chatSince(ctx, n):find("off the list", 1, true) then ctx:fail("You type /wuber drive drop Zed Quick and it does not say they are off the list.") end
+			say2(ctx, "/wappi drive drop Zed Quick")
+			if listed(ctx, "Zed Quick") then ctx:fail("You type /wappi drive drop Zed Quick and they are still on your list.") end
+			if not chatSince(ctx, n):find("off the list", 1, true) then ctx:fail("You type /wappi drive drop Zed Quick and it does not say they are off the list.") end
 		end,
 	}
 
 	Hunt.promise{
 		id = "drivecmd.keywords_change_word",
 		area = "Drive commands",
-		text = "/wuber drive keywords hop makes 'hop' the word riders whisper: a whisper of 'hop' is listed, and the console names the new word.",
-		source = "/wuber drive help (keywords); Drive console (whisper word)",
+		text = "/wappi drive keywords hop makes 'hop' the word riders whisper: a whisper of 'hop' is listed, and the console names the new word.",
+		source = "/wappi drive help (keywords); Drive console (whisper word)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		check = function(ctx)
 			openDrive(ctx)
-			say2(ctx, "/wuber drive keywords hop")
+			say2(ctx, "/wappi drive keywords hop")
 			ctx:advance(2)
 			if not find(ctx, "[Ww]hisper word: hop") then ctx:fail("You set your request word to hop and the console does not say 'whisper word: hop'.", allText(ctx)) end
 			strangerWhisper(ctx, "Zed Quick", "hop")
@@ -1219,32 +1219,32 @@ return function(Hunt)
 	Hunt.promise{
 		id = "drivecmd.raid_sell",
 		area = "Drive commands",
-		text = "/wuber drive raid switches you to raid summons and /wuber drive sell switches back to selling, each with a line saying which.",
-		source = "/wuber drive help (raid / sell (raid summons or selling))",
+		text = "/wappi drive raid switches you to raid summons and /wappi drive sell switches back to selling, each with a line saying which.",
+		source = "/wappi drive help (raid / sell (raid summons or selling))",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		check = function(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive raid")
-			if DR(ctx).Mode() ~= "raid" then ctx:fail("You type /wuber drive raid and you are not on raid summons.") end
-			if not chatSince(ctx, n):find("Raid summons", 1, true) then ctx:fail("You type /wuber drive raid and it does not say raid summons.") end
+			say2(ctx, "/wappi drive raid")
+			if DR(ctx).Mode() ~= "raid" then ctx:fail("You type /wappi drive raid and you are not on raid summons.") end
+			if not chatSince(ctx, n):find("Raid summons", 1, true) then ctx:fail("You type /wappi drive raid and it does not say raid summons.") end
 			n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive sell")
-			if DR(ctx).Mode() == "raid" then ctx:fail("You type /wuber drive sell and you are still on raid summons.") end
-			if not chatSince(ctx, n):find("Selling summons", 1, true) then ctx:fail("You type /wuber drive sell and it does not say you are selling summons.") end
+			say2(ctx, "/wappi drive sell")
+			if DR(ctx).Mode() == "raid" then ctx:fail("You type /wappi drive sell and you are still on raid summons.") end
+			if not chatSince(ctx, n):find("Selling summons", 1, true) then ctx:fail("You type /wappi drive sell and it does not say you are selling summons.") end
 		end,
 	}
 
 	Hunt.promise{
 		id = "drivecmd.help_words_exist",
 		area = "Drive commands",
-		text = "Every command the /wuber drive help lines name is a command: none of them answers Unknown.",
-		source = "/wuber drive help",
+		text = "Every command the /wappi drive help lines name is a command: none of them answers Unknown.",
+		source = "/wappi drive help",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive help")
+			say2(ctx, "/wappi drive help")
 			local words = {}
 			for i = n + 1, #ctx.me.chatLines do
 				for w in ctx.me.chatLines[i]:gmatch("|cffffd200([%a]+)[^|]*|r") do words[#words + 1] = w end
@@ -1254,10 +1254,10 @@ return function(Hunt)
 			for _, w in ipairs(words) do
 				if not skip[w] then
 					local before = #ctx.me.chatLines
-					pcall(ctx.me.slash, ctx.me, "/wuber drive " .. w)
+					pcall(ctx.me.slash, ctx.me, "/wappi drive " .. w)
 					ctx:advance(0.5)
 					if chatSince(ctx, before):find("Unknown: " .. w, 1, true) then
-						ctx:fail("The /wuber drive help names the command '" .. w .. "' and typing it answers Unknown.")
+						ctx:fail("The /wappi drive help names the command '" .. w .. "' and typing it answers Unknown.")
 					end
 				end
 			end
@@ -1267,8 +1267,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "drivecmd.switches_flip",
 		area = "Drive commands",
-		text = "Each switch the /wuber drive help lists (for example autotrade) turns on and off with 'on' and 'off', says which, and the setting really changes.",
-		source = "/wuber drive help (Switches, each with on or off)",
+		text = "Each switch the /wappi drive help lists (for example autotrade) turns on and off with 'on' and 'off', says which, and the setting really changes.",
+		source = "/wappi drive help (Switches, each with on or off)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
@@ -1282,16 +1282,16 @@ return function(Hunt)
 				if name ~= "market" then
 					for _, v in ipairs({ "off", "on" }) do
 						local n = #ctx.me.chatLines
-						pcall(ctx.me.slash, ctx.me, "/wuber drive " .. name .. " " .. v)
+						pcall(ctx.me.slash, ctx.me, "/wappi drive " .. name .. " " .. v)
 						ctx:advance(0.3)
 						local out = chatSince(ctx, n)
 						local now
 						if sw.db then now = ctx.W.db[sw.key] else now = DR(ctx).opts()[sw.key] end
 						if (now ~= false) ~= (v == "on") then
-							ctx:fail("You type /wuber drive " .. name .. " " .. v .. " and the setting is " .. tostring(now ~= false and "on" or "off") .. ".")
+							ctx:fail("You type /wappi drive " .. name .. " " .. v .. " and the setting is " .. tostring(now ~= false and "on" or "off") .. ".")
 						end
 						if not out:find(": " .. v .. ".", 1, true) then
-							ctx:fail("You type /wuber drive " .. name .. " " .. v .. " and the answer does not say " .. v .. ": " .. out:gsub("\n", " / "))
+							ctx:fail("You type /wappi drive " .. name .. " " .. v .. " and the answer does not say " .. v .. ": " .. out:gsub("\n", " / "))
 						end
 					end
 				end
@@ -1302,16 +1302,16 @@ return function(Hunt)
 	Hunt.promise{
 		id = "drivecmd.unknown_word_helps",
 		area = "Drive commands",
-		text = "A /wuber drive word that is not a command says it is unknown and points you to /wuber drive help.",
-		source = "/wuber drive (Unknown: ... lists the commands)",
+		text = "A /wappi drive word that is not a command says it is unknown and points you to /wappi drive help.",
+		source = "/wappi drive (Unknown: ... lists the commands)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive banana")
+			say2(ctx, "/wappi drive banana")
 			local out = chatSince(ctx, n)
-			if not (out:find("Unknown", 1, true) and out:find("/wuber drive help", 1, true)) then
-				ctx:fail("You type /wuber drive banana and the answer does not point you to /wuber drive help: " .. out:gsub("\n", " / "))
+			if not (out:find("Unknown", 1, true) and out:find("/wappi drive help", 1, true)) then
+				ctx:fail("You type /wappi drive banana and the answer does not point you to /wappi drive help: " .. out:gsub("\n", " / "))
 			end
 		end,
 	}
@@ -1320,7 +1320,7 @@ return function(Hunt)
 	-- the floating big button and the mini list
 	---------------------------------------------------------------------------
 	local function bigVisible(ctx)
-		local b = ctx.me.env.WuberDriveButton
+		local b = ctx.me.env.WappiDriveButton
 		return b ~= nil and ctx:visible(b)
 	end
 	local function closePhone(ctx)
@@ -1336,8 +1336,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "button.names_waiting_rider",
 		area = "Big button",
-		text = "With the Wuber window closed and a rider waiting, the floating big button names that rider and the mini list under it shows them.",
-		source = "Settings tooltip (Show the big button: Shows the floating big button (with the mini list under it) while the Wuber window is closed)",
+		text = "With the Wappi window closed and a rider waiting, the floating big button names that rider and the mini list under it shows them.",
+		source = "Settings tooltip (Show the big button: Shows the floating big button (with the mini list under it) while the Wappi window is closed)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = function(sit) return opt(sit, "button_shown") ~= "off" and sit.group ~= "raid" end,
@@ -1346,18 +1346,18 @@ return function(Hunt)
 			closePhone(ctx)
 			strangerWhisper(ctx, "Zed Quick", "summon pls")
 			ctx:advance(2)
-			if not bigVisible(ctx) then ctx:fail("You are open with a rider waiting, the Wuber window is closed and the big button is not on screen.", allText(ctx)) end
+			if not bigVisible(ctx) then ctx:fail("You are open with a rider waiting, the Wappi window is closed and the big button is not on screen.", allText(ctx)) end
 			local seen = false
 			for _, t in ipairs(ctx:texts()) do if strip(t):find("Zed") then seen = true end end
-			if not seen then ctx:fail("A rider waits, the Wuber window is closed and neither the big button nor the mini list names them.", allText(ctx)) end
+			if not seen then ctx:fail("A rider waits, the Wappi window is closed and neither the big button nor the mini list names them.", allText(ctx)) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "button.hide_show_commands",
 		area = "Big button",
-		text = "/wuber drive hide takes the big button and its mini list off the screen, even with a rider waiting; /wuber drive show brings them back.",
-		source = "/wuber drive help (show, hide); Settings tooltip (Show the big button)",
+		text = "/wappi drive hide takes the big button and its mini list off the screen, even with a rider waiting; /wappi drive show brings them back.",
+		source = "/wappi drive help (show, hide); Settings tooltip (Show the big button)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = function(sit) return sit.group ~= "raid" end,
@@ -1367,13 +1367,13 @@ return function(Hunt)
 			strangerWhisper(ctx, "Zed Quick", "summon pls")
 			ctx:advance(2)
 			if not bigVisible(ctx) then ctx:na("the big button is not up to begin with") end
-			say2(ctx, "/wuber drive hide")
-			if bigVisible(ctx) then ctx:fail("You type /wuber drive hide and the big button is still on screen.", allText(ctx)) end
+			say2(ctx, "/wappi drive hide")
+			if bigVisible(ctx) then ctx:fail("You type /wappi drive hide and the big button is still on screen.", allText(ctx)) end
 			for _, t in ipairs(ctx:texts()) do
-				if strip(t):find("^Summon Zed") then ctx:fail("You type /wuber drive hide and the big button's words are still on screen.") end
+				if strip(t):find("^Summon Zed") then ctx:fail("You type /wappi drive hide and the big button's words are still on screen.") end
 			end
-			say2(ctx, "/wuber drive show")
-			if not bigVisible(ctx) then ctx:fail("You type /wuber drive show and the big button does not come back.", allText(ctx)) end
+			say2(ctx, "/wappi drive show")
+			if not bigVisible(ctx) then ctx:fail("You type /wappi drive show and the big button does not come back.", allText(ctx)) end
 		end,
 	}
 
@@ -1388,9 +1388,9 @@ return function(Hunt)
 		check = function(ctx)
 			noCombat(ctx)
 			closePhone(ctx)
-			ctx.me:slash("/wuber drive close")
+			ctx.me:slash("/wappi drive close")
 			ctx:advance(3)
-			ctx:note("/wuber drive close")
+			ctx:note("/wappi drive close")
 			if DR(ctx).IsOpen() then ctx:cannot("still open") end
 			if next(DR(ctx).customers) ~= nil then ctx:na("somebody is on the list") end
 			if bigVisible(ctx) then ctx:fail("You close with nobody on your list and 'Keep it on screen when closed' off, and the big button is still on screen.", allText(ctx)) end
@@ -1408,9 +1408,9 @@ return function(Hunt)
 		check = function(ctx)
 			noCombat(ctx)
 			closePhone(ctx)
-			ctx.me:slash("/wuber drive close")
+			ctx.me:slash("/wappi drive close")
 			ctx:advance(3)
-			ctx:note("/wuber drive close")
+			ctx:note("/wappi drive close")
 			if DR(ctx).IsOpen() then ctx:cannot("still open") end
 			if not bigVisible(ctx) then ctx:fail("'Keep it on screen when closed' is on, you close with nobody on your list and the big button leaves the screen.", allText(ctx)) end
 		end,
@@ -1419,57 +1419,57 @@ return function(Hunt)
 	Hunt.promise{
 		id = "button.lock_stops_drag",
 		area = "Big button",
-		text = "Locked, the big button does not move when you shift-drag it; unlocked it does, and /wuber drive resetpos puts it back where it started.",
-		source = "Settings tooltip (Lock the big button: Locked: shift-drag doesn't move the floating big button); /wuber drive help (lock, unlock, resetpos)",
+		text = "Locked, the big button does not move when you shift-drag it; unlocked it does, and /wappi drive resetpos puts it back where it started.",
+		source = "Settings tooltip (Lock the big button: Locked: shift-drag doesn't move the floating big button); /wappi drive help (lock, unlock, resetpos)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = function(sit) return opt(sit, "button_shown") ~= "off" end,
 		check = function(ctx)
 			noCombat(ctx)
 			closePhone(ctx)
-			local b = ctx.me.env.WuberDriveButton
+			local b = ctx.me.env.WappiDriveButton
 			if not (b and ctx:visible(b)) then ctx:na("no floating big button") end
 			if not (b.IsMovable and b:IsMovable() or b.IsMovable == nil) then ctx:na("the button cannot be moved") end
 			local function pos() return ("%.0f,%.0f"):format(b:GetLeft() or -1, b:GetBottom() or -1) end
-			-- where the button starts: the place /wuber drive resetpos gives (a saved place may differ)
-			say2(ctx, "/wuber drive resetpos")
+			-- where the button starts: the place /wappi drive resetpos gives (a saved place may differ)
+			say2(ctx, "/wappi drive resetpos")
 			local start = pos()
 			ctx.me.mods = ctx.me.mods or {}
 			ctx.me.mods.shift = true
-			say2(ctx, "/wuber drive lock")
+			say2(ctx, "/wappi drive lock")
 			pcall(ctx.me.drag, ctx.me, b, -150, 100)
 			ctx:advance(1)
 			local locked = pos()
-			say2(ctx, "/wuber drive unlock")
+			say2(ctx, "/wappi drive unlock")
 			pcall(ctx.me.drag, ctx.me, b, -150, 100)
 			ctx:advance(1)
 			local moved = pos()
 			ctx.me.mods.shift = false
 			if locked ~= start then ctx:fail("You lock the big button, shift-drag it, and it moves anyway.") end
 			if moved == start then ctx:fail("You unlock the big button, shift-drag it, and it does not move.") end
-			say2(ctx, "/wuber drive resetpos")
-			if pos() ~= start then ctx:fail("You type /wuber drive resetpos after moving the big button and it is not back where resetpos put it before.") end
+			say2(ctx, "/wappi drive resetpos")
+			if pos() ~= start then ctx:fail("You type /wappi drive resetpos after moving the big button and it is not back where resetpos put it before.") end
 		end,
 	}
 
 	Hunt.promise{
 		id = "button.bind_says_key",
 		area = "Big button",
-		text = "/wuber drive bind F5 puts the big button on F5 and says so; /wuber drive bind none removes it and says so.",
-		source = "/wuber drive help (bind F5); Settings (Key for the big button: Clear removes it)",
+		text = "/wappi drive bind F5 puts the big button on F5 and says so; /wappi drive bind none removes it and says so.",
+		source = "/wappi drive help (bind F5); Settings (Key for the big button: Clear removes it)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
 			noCombat(ctx)
 			local n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive bind F5")
-			if not chatSince(ctx, n):find("F5", 1, true) then ctx:fail("You type /wuber drive bind F5 and the answer does not say F5: " .. chatSince(ctx, n):gsub("\n", " / ")) end
+			say2(ctx, "/wappi drive bind F5")
+			if not chatSince(ctx, n):find("F5", 1, true) then ctx:fail("You type /wappi drive bind F5 and the answer does not say F5: " .. chatSince(ctx, n):gsub("\n", " / ")) end
 			local k = ctx.W.db.drive.button and ctx.W.db.drive.button.key
-			if k ~= "F5" then ctx:fail("You type /wuber drive bind F5 and the saved key is " .. tostring(k) .. ".") end
+			if k ~= "F5" then ctx:fail("You type /wappi drive bind F5 and the saved key is " .. tostring(k) .. ".") end
 			n = #ctx.me.chatLines
-			say2(ctx, "/wuber drive bind none")
-			if ctx.W.db.drive.button and ctx.W.db.drive.button.key then ctx:fail("You type /wuber drive bind none and a key is still saved: " .. tostring(ctx.W.db.drive.button.key)) end
-			if not chatSince(ctx, n):find("Key removed", 1, true) then ctx:fail("You type /wuber drive bind none and it does not say the key is removed.") end
+			say2(ctx, "/wappi drive bind none")
+			if ctx.W.db.drive.button and ctx.W.db.drive.button.key then ctx:fail("You type /wappi drive bind none and a key is still saved: " .. tostring(ctx.W.db.drive.button.key)) end
+			if not chatSince(ctx, n):find("Key removed", 1, true) then ctx:fail("You type /wappi drive bind none and it does not say the key is removed.") end
 		end,
 	}
 

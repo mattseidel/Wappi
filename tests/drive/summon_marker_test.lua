@@ -1,5 +1,5 @@
 -- The raid marker on a summoned rider ("Mark the player being summoned", 2.9.5 to 2.9.11) is gone: the client restricts
--- SetRaidTarget, and Wuber called it from the cast's own events, never from a click. Nothing in Wuber sets, clears or reuses a
+-- SetRaidTarget, and Wappi called it from the cast's own events, never from a click. Nothing in Wappi sets, clears or reuses a
 -- marker any more and the switch is not shown. A player who has it saved on keeps the saved value; nothing reads it.
 -- The fake game answers a restricted call outside a click as the game does (tests/lib/restricted.lua).
 local T = ...
@@ -42,7 +42,7 @@ local function watch(c)
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button")
 	return c:clickOn(b)
 end
@@ -50,9 +50,9 @@ end
 local function party(on)
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names, ANA) } })
-	w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names, ANA) } })
-	w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(ANA, names, ANA) } })
+	w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(BEA, names, ANA) } })
+	w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(CAL, names, ANA) } })
 	w:group(names)
 	w:advance(1)
 	if on then ana = savedOn(w, ana) end
@@ -189,7 +189,7 @@ test("drive.marker: the click's macro is the same with the switch saved on or of
 		w:botWhisper(DAN, ana, "summon pls")
 		w:advance(3.5)
 		press(ana)
-		local text = ana.env.WuberDriveButton:GetAttribute("macrotext")
+		local text = ana.env.WappiDriveButton:GetAttribute("macrotext")
 		T.clean(w)
 		return text
 	end

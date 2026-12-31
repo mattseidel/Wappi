@@ -243,7 +243,7 @@ test("net.heading.polestar: worth-it (next table vs TravelSaved 60/180), turnin 
 	eq(calls.target, 0, "Target not called in combat")
 	r.env.InCombatLockdown = function() return false end
 
-	-- Town Wuber lists with next a table -> one "next" suggestion even when TravelSaved is 60
+	-- Town Wappi lists with next a table -> one "next" suggestion even when TravelSaved is 60
 	r.W.TravelSaved = function() return 60 end
 	currentTarget = { map = 1446, x = 0.515, y = 0.285, kind = "accept", next = { map = 1413, x = 0.5, y = 0.5 } }
 	local fy1 = r.W.ForYou()
@@ -302,12 +302,12 @@ test("net.heading.polestar: worth-it (next table vs TravelSaved 60/180), turnin 
 end)
 
 local function reloadHeading(W, env)
-	local fn, err = loadfile("Wuber/Net/Heading.lua")
+	local fn, err = loadfile("Wappi/Net/Heading.lua")
 	if not fn then error("reloadHeading: " .. tostring(err), 0) end
 	setfenv(fn, env)
 	local savedMod = W.Module
 	W.Module = function() return {} end
-	local okLoad, rerr = pcall(fn, "Wuber", W)
+	local okLoad, rerr = pcall(fn, "Wappi", W)
 	W.Module = savedMod
 	if not okLoad then error(rerr, 0) end
 end

@@ -33,7 +33,7 @@ for _, gap in ipairs({ 0.15, 0.3 }) do
 		W.SetAdvanced(true)
 		ok(DR.SetOpen(true) ~= false)
 		w:advance(5)
-		local m = a.env.WuberDriveMini
+		local m = a.env.WappiDriveMini
 		m.dirty = true
 		W.Driver.UpdateMini()
 		local function press()
@@ -52,7 +52,7 @@ for _, gap in ipairs({ 0.15, 0.3 }) do
 	end)
 end
 
-test("v300 screens: only a place Wuber knows is saved as the place, and a name saved before does not stop a new price", function()
+test("v300 screens: only a place Wappi knows is saved as the place, and a name saved before does not stop a new price", function()
 	local w, _, W = driver()
 	local S = W.Mod("UI.Driver.Sheets")
 	local function form(place, price) return { price = price or "1g", mode = "choose", place = place, query = place, name = W.Char().service or "", also = "" } end
@@ -66,7 +66,7 @@ test("v300 screens: only a place Wuber knows is saved as the place, and a name s
 	T.clean(w)
 end)
 
-test("v300 screens: the line test follows the fare in Wuber's own line, as the whisper does", function()
+test("v300 screens: the line test follows the fare in Wappi's own line, as the whisper does", function()
 	local w, a, W, DR = driver()
 	W.Char().price = 20000
 	ok(DR.SetOpen(true) ~= false)

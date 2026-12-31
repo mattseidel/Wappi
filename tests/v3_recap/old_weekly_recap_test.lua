@@ -26,7 +26,7 @@ local function saved(extra)
 		tierSeen = 1,
 	}
 	for k, v in pairs(extra or {}) do db[k] = v end
-	return { Wuber = db }
+	return { Wappi = db }
 end
 
 local function world(extra, opts)
@@ -67,7 +67,7 @@ test("weekly recap 2: the first login of the week opens nothing (3.0.0), a fight
 	ok(mod(r).Show("last"), "asked for")
 	w:advance(1)
 	local c = mod(r).Card()
-	eq(c.heading and c.heading:GetText(), "Your week on Wuber", "its title")
+	eq(c.heading and c.heading:GetText(), "Your week on Wappi", "its title")
 	local lines = lineTexts(r)
 	ok(has(lines, "As a rider"), "the rider block: " .. T.list(lines, " | "))
 	ok(has(lines, "Rides taken: 2"), "rides taken last week")
@@ -178,7 +178,7 @@ test("weekly recap 13 (B2): 2.5.3 catch-up stamps 0 so old medals never show as 
 	end
 	local oct1 = rides[1].at
 	local saved253 = {
-		Wuber = {
+		Wappi = {
 			coach = true, newsSeen = "9.9.9", weeklyRecap = false, progressReady = true, tierSeen = 3,
 			rides = rides,
 			milestones = { first = oct1, rides5 = oct1, rides10 = oct1, rides25 = oct1, tier1 = oct1, tier2 = oct1, tier3 = oct1 },
@@ -232,7 +232,7 @@ test("weekly recap 14 (B2): 2.6.1 one-time repair zeroes 2.6.0 login-stamped med
 		},
 	}
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = db260 } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Wappi = db260 } })
 	T.settle(w)
 	eq(r.W.db.milestones.streak3, 0, "repaired streak3 to 0")
 	eq(r.W.db.milestones.city, 0, "repaired city to 0")
@@ -249,7 +249,7 @@ test("weekly recap 14 (B2): 2.6.1 one-time repair zeroes 2.6.0 login-stamped med
 	savedAfter.milestones.loyal = at(2026, 11, 16, 16, 0) -- synthetic stamp after repair marker is set
 	T.clean(w)
 	local w2 = T.newWorld()
-	local r2 = T.rider(w2, T.TESTCHAR, { saved = { Wuber = savedAfter } })
+	local r2 = T.rider(w2, T.TESTCHAR, { saved = { Wappi = savedAfter } })
 	T.settle(w2)
 	eq(r2.W.db.milestones.loyal, at(2026, 11, 16, 16, 0), "second load changes nothing (repair ran once)")
 	eq(#w2.errors, 0, "no Lua errors")

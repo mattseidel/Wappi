@@ -70,13 +70,13 @@ test("ui.settings.find: folded home - search box and a card per section with its
 	eq(st.view, "home", "the home")
 	ok(H.visible(st.find.box) and H.visible(st.find.home), "the search box and the list")
 	ok(not H.visible(st.clip), "no long scroll of every row")
-	for _, label in ipairs({ "Riding", "Driving", "Map", "Sound and effects", "Look and size", "Help: how Wuber finds drivers" }) do
+	for _, label in ipairs({ "Riding", "Driving", "Map", "Sound and effects", "Look and size", "Help: how Wappi finds drivers" }) do
 		ok(has(c, label), "card " .. label .. ": " .. texts(c))
 	end
 	-- each card: an icon and a line of what it is set to, and a tooltip
 	for _, b in ipairs(st.find.cards) do
 		ok(b.icon and b.desc:GetText() ~= "", "a summary for " .. b.key)
-		ok(b.wuberTip, "a tooltip on " .. b.key)
+		ok(b.wappiTip, "a tooltip on " .. b.key)
 	end
 	ok(card(st, "sound").desc:GetText():find("Sound on", 1, true), "sound summary: " .. card(st, "sound").desc:GetText())
 	c.W.db.sound = false
@@ -146,7 +146,7 @@ test("ui.settings.find: search finds by label, tooltip and hidden word; matches 
 	ok(found(st, "Sounds"), "volume finds Sounds: " .. T.list(shown(st), ", "))
 	c:type(box.edit, "price", false)
 	w:advance(0.5)
-	ok(found(st, "WUBER HOUR"), "price finds WUBER HOUR: " .. T.list(shown(st), ", "))
+	ok(found(st, "WAPPI HOUR"), "price finds WAPPI HOUR: " .. T.list(shown(st), ", "))
 	ok(not found(st, "My time is worth"), "(3.0.0) no price for the player's own time")
 	ok(not found(st, "Your message templates"), "the templates row left Settings: " .. T.list(shown(st), ", "))
 	-- by the tooltip only ("shift-drag" is only in Lock the big button's tooltip)
@@ -187,7 +187,7 @@ test("ui.settings.find: a match opens its section at the row, highlighted by alp
 	ok(row and inside(R(row), R(st.clip), 1), "the row shows (scrolled to it)")
 	ok(st.scroll > st.scrollMin + 100, "scrolled down the section: " .. st.scroll)
 	-- the highlight: a violet wash on the row, fading by alpha (no scale anywhere)
-	local fl = row.wuberFlash
+	local fl = row.wappiFlash
 	ok(fl, "the highlight")
 	T.clean(w)
 	local w2, c2, st2 = open({ warlock = true })
@@ -230,7 +230,7 @@ end)
 
 test("ui.settings.find: a Mage's search never finds Driving rows; the Warlock's does", function()
 	local w, c, st, Find = open()
-	-- (decisions N) the Riding row "What Wuber sends" names the alert character too: what must not be found is a Driving row
+	-- (decisions N) the Riding row "What Wappi sends" names the alert character too: what must not be found is a Driving row
 	for _, m in ipairs(Find.match("alert character")) do ok(m.section ~= "Driving", "no Driving rows for a Mage: " .. tostring(m.label)) end
 	ok(#Find.match("sound") > 0, "the rest is found")
 	T.clean(w)
@@ -245,8 +245,8 @@ test("ui.settings.find: unfolded - the box above a narrow list, matches in the r
 	ok(UI.Fold.IsUnfolded(), "unfolded")
 	local box = st.find.box
 	ok(H.visible(box) and H.visible(st.nav), "the box and the list")
-	local win = R(c.env.WuberFrame)
-	local unit = win.w / c.env.WuberFrame:GetWidth()
+	local win = R(c.env.WappiFrame)
+	local unit = win.w / c.env.WappiFrame:GetWidth()
 	-- the box sits above the first section in the list, inside the list's column
 	local first = st.nav.rows[1]
 	ok(R(box).b >= R(first).b + R(first).h - 0.5, "the box above the list")
@@ -293,7 +293,7 @@ test("ui.settings.find: I30 - a match says why it matched (grey 'matches: price'
 		local box = st.find.box
 		c:type(box.edit, "price", false)
 		w:advance(0.5)
-		local b = found(st, "WUBER HOUR")
+		local b = found(st, "WAPPI HOUR")
 		ok(b, "found: " .. T.list(shown(st), ", "))
 		ok(H.visible(b.why), "the why line shows")
 		eq(b.why:GetText(), "matches: price", "the word it matched")
@@ -310,7 +310,7 @@ test("ui.settings.find: I30 - a match says why it matched (grey 'matches: price'
 			end
 		end
 		-- the tooltip lights the word
-		local tip = b.wuberTip.text(b)
+		local tip = b.wappiTip.text(b)
 		ok(tip:find("Matches: ", 1, true) and tip:find(c.W.Theme.Code("glow") .. "price|r", 1, true), "the tooltip lights it: " .. tip)
 		-- nothing cut short or by a hard edge (folded and unfolded)
 		local bad = check(c, wide and "search unfolded" or "search folded")

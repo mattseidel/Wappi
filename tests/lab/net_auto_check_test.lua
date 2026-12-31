@@ -1,9 +1,9 @@
--- Wuber Lab Bar, Network test, the two "Auto check" buttons (lab/WuberLabBar/NetAuto.lua): two characters run the
+-- Wappi Lab Bar, Network test, the two "Auto check" buttons (lab/WappiLabBar/NetAuto.lua): two characters run the
 -- whole two-account channel check; A only presses Next, B presses once more for the other join, and both save it.
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
 
-local BAR_DIR = H.root .. "/lab/WuberLabBar"
+local BAR_DIR = H.root .. "/lab/WappiLabBar"
 if not H.exists(BAR_DIR .. "/NetAuto.lua") then
 	test("lab auto check: not found (skipped)", function() end)
 	return
@@ -13,20 +13,20 @@ local function load(c)
 	for _, f in ipairs({ "NetTest.lua", "NetAuto.lua" }) do
 		local chunk = assert(loadfile(BAR_DIR .. "/" .. f))
 		setfenv(chunk, c.env)
-		chunk("WuberLabBar", {})
+		chunk("WappiLabBar", {})
 	end
-	c.env.WuberLabNetTest.Toggle()
-	return c.env.WuberLabNetTest
+	c.env.WappiLabNetTest.Toggle()
+	return c.env.WappiLabNetTest
 end
 
--- (17 Dec 2026) the Lab's channel guard (lab/WuberLab/ChanGuard.lua), loaded as the Lab loads it, with the live game's
+-- (17 Dec 2026) the Lab's channel guard (lab/WappiLab/ChanGuard.lua), loaded as the Lab loads it, with the live game's
 -- switch on (/lab chantests on): without it every channel call of the bar is refused
 local function guard(c)
-	local chunk = assert(loadfile(H.root .. "/lab/WuberLab/ChanGuard.lua"))
+	local chunk = assert(loadfile(H.root .. "/lab/WappiLab/ChanGuard.lua"))
 	setfenv(chunk, c.env)
-	chunk("WuberLab", { W = function() return rawget(c.env, "Wuber") end })
-	c.env.WuberLabDB = c.env.WuberLabDB or {}
-	c.env.WuberLabDB.chanTests = true
+	chunk("WappiLab", { W = function() return rawget(c.env, "Wappi") end })
+	c.env.WappiLabDB = c.env.WappiLabDB or {}
+	c.env.WappiLabDB.chanTests = true
 end
 
 test("lab auto check: A and B run the whole check and save every step", function()
@@ -45,7 +45,7 @@ test("lab auto check: A and B run the whole check and save every step", function
 	local clicks, bPresses = 0, 0
 	for _ = 1, 600 do
 		w:advance(1)
-		local runs = a.env.WuberLabNetLog.runs
+		local runs = a.env.WappiLabNetLog.runs
 		if runs[#runs].done then break end
 		if PA.buttons["Next"]:GetText():find("^Next: ") then
 			clicks = clicks + 1
@@ -56,7 +56,7 @@ test("lab auto check: A and B run the whole check and save every step", function
 			PB.actions["Auto check (B)"]()
 		end
 	end
-	local ra, rb = a.env.WuberLabNetLog.runs[1], b.env.WuberLabNetLog.runs[1]
+	local ra, rb = a.env.WappiLabNetLog.runs[1], b.env.WappiLabNetLog.runs[1]
 	ok(ra.done, "A finished")
 	ok(rb.done, "B finished")
 	eq(clicks, 10, "A presses Next once per protected call")
@@ -76,24 +76,24 @@ test("lab auto check: A and B run the whole check and save every step", function
 	eq(#(b.errors or {}), 0, "no errors on B")
 
 	-- Auto check 2: a new run, the first one stays
-	local first = #a.env.WuberLabNetLog.runs
+	local first = #a.env.WappiLabNetLog.runs
 	PB.actions["Auto check 2 (B)"]()
 	w:advance(3)
 	PA.actions["Auto check 2 (A)"]()
 	clicks = 0
 	for _ = 1, 600 do
 		w:advance(1)
-		local runs = a.env.WuberLabNetLog.runs
+		local runs = a.env.WappiLabNetLog.runs
 		if runs[#runs].done then break end
 		if PA.buttons["Next"]:GetText():find("^Next: ") then
 			clicks = clicks + 1
 			PA.actions["Next"]()
 		end
 	end
-	local a2, b2 = a.env.WuberLabNetLog.runs[first + 1], b.env.WuberLabNetLog.runs[#b.env.WuberLabNetLog.runs]
+	local a2, b2 = a.env.WappiLabNetLog.runs[first + 1], b.env.WappiLabNetLog.runs[#b.env.WappiLabNetLog.runs]
 	ok(a2.done and b2.done, "run 2 finished on both")
 	eq(a2.check, 2, "run 2 is marked")
-	ok(a.env.WuberLabNetLog.runs[1] == ra, "run 1 is kept")
+	ok(a.env.WappiLabNetLog.runs[1] == ra, "run 1 is kept")
 	eq(clicks, 3, "A presses Next for kick, ban and unban")
 	local watches = 0
 	for _, s in ipairs(b2.steps) do
@@ -111,7 +111,7 @@ test("lab auto check: A and B run the whole check and save every step", function
 	eq(#(b.errors or {}), 0, "no errors on B in run 2")
 
 	-- Auto check 3: ban with no kick before it; then a kick, with B's joins blocked for 30 s to make it retry
-	local second = #a.env.WuberLabNetLog.runs
+	local second = #a.env.WappiLabNetLog.runs
 	PB.actions["Auto check 3 (B)"]()
 	w:advance(3)
 	PA.actions["Auto check 3 (A)"]()
@@ -119,7 +119,7 @@ test("lab auto check: A and B run the whole check and save every step", function
 	local join, blocked = b.env.JoinTemporaryChannel, nil
 	for _ = 1, 900 do
 		w:advance(1)
-		local runs = a.env.WuberLabNetLog.runs
+		local runs = a.env.WappiLabNetLog.runs
 		if runs[#runs].done then break end
 		local text = PA.buttons["Next"]:GetText()
 		if text:find("^Next: ") then
@@ -135,10 +135,10 @@ test("lab auto check: A and B run the whole check and save every step", function
 			if blocked <= 0 then b.env.JoinTemporaryChannel, blocked = join, nil end
 		end
 	end
-	local a3, b3 = a.env.WuberLabNetLog.runs[second + 1], b.env.WuberLabNetLog.runs[#b.env.WuberLabNetLog.runs]
+	local a3, b3 = a.env.WappiLabNetLog.runs[second + 1], b.env.WappiLabNetLog.runs[#b.env.WappiLabNetLog.runs]
 	ok(a3.done and b3.done, "run 3 finished on both")
 	eq(a3.check, 3, "run 3 is marked")
-	ok(a.env.WuberLabNetLog.runs[1] == ra and a.env.WuberLabNetLog.runs[first + 1] == a2, "runs 1 and 2 are kept")
+	ok(a.env.WappiLabNetLog.runs[1] == ra and a.env.WappiLabNetLog.runs[first + 1] == a2, "runs 1 and 2 are kept")
 	eq(table.concat(pressed, " "), "Ban Unban Kick", "ban first, the kick only at the end")
 	local stuck
 	for _, s in ipairs(b3.steps) do

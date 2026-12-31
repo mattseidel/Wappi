@@ -2,7 +2,7 @@
 -- HUNT-84 second half (Wrapped hides a month-end level that the kept rides cannot prove).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wuber TestCharacter"
+local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wappi TestCharacter"
 local SPOT, FARE = "Undercity", 5000
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
@@ -19,7 +19,7 @@ local function scene()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:group(names)
@@ -37,7 +37,7 @@ test("r46 n: HUNT-45 a ride marked paid by hand adds its gold to the drive stats
 	ok(s.r.W.RequestRide(key(ANA)), "requested")
 	s.w:advance(9)
 	local c = DR.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide, "Ana took the ride")
+	ok(c and c.wappiRide, "Ana took the ride")
 	DR.Do("PAID", TESTCHAR, FARE, "m")
 	s.w:advance(1)
 	local life = DR.Stats()

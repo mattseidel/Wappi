@@ -35,15 +35,15 @@ local function wideWorld(pages)
 end
 
 -- screen units per window unit (the window's scale), and the side pane's left edge on screen
-local function unit(r) return R(r.env.WuberFrame).w / r.env.WuberFrame:GetWidth() end
-local function sideLeft(r) return R(r.env.WuberFrame).l + 360 * unit(r) end
+local function unit(r) return R(r.env.WappiFrame).w / r.env.WappiFrame:GetWidth() end
+local function sideLeft(r) return R(r.env.WappiFrame).l + 360 * unit(r) end
 local function errs(w, r)
 	return " [errors: " .. table.concat(w.errors or {}, " / ") .. ((r and r.W.lastError) and (" / last: " .. r.W.lastError) or "") .. "]"
 end
 
 -- the left (primary) pane of the window: x from its left edge to 360
 local function inLeft(r, f)
-	local win = R(r.env.WuberFrame)
+	local win = R(r.env.WappiFrame)
 	local a = R(f)
 	return a.l >= win.l - 0.5 and a.l + a.w <= sideLeft(r) + 0.5
 end

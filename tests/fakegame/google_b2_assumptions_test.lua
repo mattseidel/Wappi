@@ -29,7 +29,7 @@ local ASSUMPTIONS = {
 		test = "fake assumption: UnitName and UnitFullName return surname and GetUnitName returns full name" },
 	{ key = "Game channel notices (PF-046, Lab GameFacts row L5.notice)",
 		test = "fake assumption: joining a channel fires no CHAT_MSG_CHANNEL_NOTICE_USER" },
-	{ key = "Chat font and label fit (PF-051, PF-053, PF-055, Lab rows L15, L15.wuber, LBL)",
+	{ key = "Chat font and label fit (PF-051, PF-053, PF-055, Lab rows L15, L15.wappi, LBL)",
 		none = "fake has no chat box font or real chat-frame font metrics" },
 	{ key = "Taint log and sound hooks (PF-061, Lab row L18)",
 		test = "fake assumption: taintLog CVar is 1 and hooksecurefunc PlaySound runs on addon calls" },
@@ -244,11 +244,11 @@ test("fake assumption: whispers deliver in order on the world clock", function()
 	local got = {}
 	b.W.On("CHAT_MSG_WHISPER", function(msg) got[#got + 1] = msg end)
 	w:advance(1)
-	a.env.C_ChatInfo.SendAddonMessage("WUBER", "PING1", "WHISPER", "Beta Two")
-	a.env.C_ChatInfo.SendAddonMessage("WUBER", "PING2", "WHISPER", "Beta Two")
+	a.env.C_ChatInfo.SendAddonMessage("WAPPI", "PING1", "WHISPER", "Beta Two")
+	a.env.C_ChatInfo.SendAddonMessage("WAPPI", "PING2", "WHISPER", "Beta Two")
 	local addonGot = {}
 	b.W.On("CHAT_MSG_ADDON", function(prefix, msg)
-		if prefix == "WUBER" and (msg == "PING1" or msg == "PING2") then
+		if prefix == "WAPPI" and (msg == "PING1" or msg == "PING2") then
 			addonGot[#addonGot + 1] = msg
 		end
 	end)
@@ -278,7 +278,7 @@ test("fake assumption: creating a channel fires OWNER_CHANGED and SET_MODERATOR 
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK" })
 	local userNotices = 0
 	c.W.On("CHAT_MSG_CHANNEL_NOTICE_USER", function() userNotices = userNotices + 1 end)
-	c.env.JoinTemporaryChannel("wuber_test_chan")
+	c.env.JoinTemporaryChannel("wappi_test_chan")
 	w:advance(2)
 	eq(userNotices, 2, "OWNER_CHANGED and SET_MODERATOR fired")
 	T.clean(w)
@@ -413,16 +413,16 @@ test("fake assumption: addon messages deliver on world clock without network jit
 	local b = w:addClient("Beta Two", { spot = "Orgrimmar", class = "MAGE" })
 	local seen = 0
 	b.W.On("CHAT_MSG_ADDON", function(prefix, msg)
-		if prefix == "WUBER" and msg == "NET_TEST" then seen = seen + 1 end
+		if prefix == "WAPPI" and msg == "NET_TEST" then seen = seen + 1 end
 	end)
 	w:advance(1)
-	a.env.C_ChatInfo.SendAddonMessage("WUBER", "NET_TEST", "WHISPER", "Beta Two")
+	a.env.C_ChatInfo.SendAddonMessage("WAPPI", "NET_TEST", "WHISPER", "Beta Two")
 	w:advance(0.1)
 	eq(seen, 1, "addon message delivers on world clock step")
 	T.clean(w)
 end)
 
--- In game: full restart after a new file; secure buttons in/out of combat; /wuber emote steps.
+-- In game: full restart after a new file; secure buttons in/out of combat; /wappi emote steps.
 test("fake assumption: CreateFrame succeeds in combat and DoEmote is absent", function()
 	local w, c, env = bare()
 	eq(env.DoEmote, nil, "DoEmote is absent in the fake")
@@ -438,7 +438,7 @@ test("fake assumption: fontReadyAt is nil by default so fonts are ready at login
 	local f = env.CreateFrame("Frame", nil, env.UIParent)
 	f:SetSize(200, 20)
 	local fs = f:CreateFontString(nil, "OVERLAY")
-	fs:SetFont("Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf", 11)
+	fs:SetFont("Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Regular.ttf", 11)
 	fs:SetText("Orgrimmar")
 	fs:SetWidth(200)
 	eq(H.truncation(fs), nil, "no stale font reported when fontReadyAt is nil")

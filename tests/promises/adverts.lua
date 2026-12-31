@@ -1,4 +1,4 @@
--- Promises about adverts in public chat ([Wuber] lines): only from your click on the secure button, the setting that
+-- Promises about adverts in public chat ([Wappi] lines): only from your click on the secure button, the setting that
 -- switches the go-online advert off, the 15-minute gap, never in combat, the line's shape, the reminder that never posts.
 -- Source above all: Settings > Driving > "Post an advert when I go online" tooltip, the Advertise tooltip, the reminder tooltip.
 return function(Hunt)
@@ -103,7 +103,7 @@ return function(Hunt)
 		return ok, err
 	end
 
-	-- a stranger without Wuber whispers the driver
+	-- a stranger without Wappi whispers the driver
 	local function strangerWhisper(ctx, name, text)
 		local w = ctx.w
 		if not w:player(name) then w:addBot(name, {}) end
@@ -139,9 +139,9 @@ return function(Hunt)
 
 	local function confirmClose(ctx)
 		local env = ctx.me and ctx.me.env
-		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then
-			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-			env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS") then
+			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+			env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 			local yes = dlg and (dlg.OnAlt or dlg.OnAccept)
 			if yes then yes() end
 			ctx:advance(1)
@@ -180,7 +180,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "adverts.go_online_posts_one",
 		area = "Adverts",
-		text = "With 'Post an advert when I go online' on, tapping Open also posts one [Wuber] line in public chat (Trade here, not your own Wuber channel).",
+		text = "With 'Post an advert when I go online' on, tapping Open also posts one [Wappi] line in public chat (Trade here, not your own Wappi channel).",
 		source = "Settings tooltip (Post an advert when I go online); Open tooltip (This click also posts one advert line)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
@@ -204,8 +204,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "adverts.line_shape",
 		area = "Adverts",
-		text = "The advert line starts with [Wuber], names your place and your price, says to get the Wuber addon, and is short (200 bytes at most) with no link codes.",
-		source = "Settings tooltip (the line shown in quotes); Advertise tooltip (always starting [Wuber])",
+		text = "The advert line starts with [Wappi], names your place and your price, says to get the Wappi addon, and is short (200 bytes at most) with no link codes.",
+		source = "Settings tooltip (the line shown in quotes); Advertise tooltip (always starting [Wappi])",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = function(sit) return canDrive(sit) and (advertOnlineOn(sit)) end,
@@ -217,7 +217,7 @@ return function(Hunt)
 			local posts = myPosts(ctx)
 			if #posts <= before then ctx:na("no advert went out") end
 			local line = posts[#posts].text
-			if not line:find("^%[Wuber%]") then ctx:fail("Your advert in public chat does not start with [Wuber]: " .. line) end
+			if not line:find("^%[Wappi%]") then ctx:fail("Your advert in public chat does not start with [Wappi]: " .. line) end
 			if #line > 200 then ctx:fail("Your advert in public chat is " .. #line .. " bytes long: " .. line) end
 			if line:find("|", 1, true) or line:find("http", 1, true) then ctx:fail("Your advert in public chat holds a link or colour code: " .. line) end
 			local place = DR(ctx).Dest and DR(ctx).Dest() or ""
@@ -226,7 +226,7 @@ return function(Hunt)
 			local price = DR(ctx).char().price
 			local say = ctx.W.Money and ctx.W.Money(price) or nil
 			if say and not line:find(say, 1, true) then ctx:fail("Your price is " .. say .. " and the advert does not say so: " .. line) end
-			if not line:lower():find("wuber", 5, true) then ctx:fail("The advert does not tell buyers to get the Wuber addon: " .. line) end
+			if not line:lower():find("wappi", 5, true) then ctx:fail("The advert does not tell buyers to get the Wappi addon: " .. line) end
 		end,
 	}
 
@@ -249,7 +249,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "adverts.never_without_click",
 		area = "Adverts",
-		text = "Wuber never posts an advert without your click: going online by the /wuber drive open command posts nothing, and no advert appears by itself over twenty minutes open.",
+		text = "Wappi never posts an advert without your click: going online by the /wappi drive open command posts nothing, and no advert appears by itself over twenty minutes open.",
 		source = "Settings tooltip (never without your click); reminder tooltip (It never posts by itself)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
@@ -257,12 +257,12 @@ return function(Hunt)
 		check = function(ctx)
 			need(ctx)
 			local before = #myPosts(ctx)
-			ctx.me:slash("/wuber drive close")
+			ctx.me:slash("/wappi drive close")
 			ctx:advance(1)
-			ctx.me:slash("/wuber drive open")
-			ctx:note("/wuber drive open")
+			ctx.me:slash("/wappi drive open")
+			ctx:note("/wappi drive open")
 			ctx:advance(2)
-			if #myPosts(ctx) > before then ctx:fail("You go online by typing /wuber drive open and an advert goes out in public chat without a click.", myPosts(ctx)[#myPosts(ctx)].text) end
+			if #myPosts(ctx) > before then ctx:fail("You go online by typing /wappi drive open and an advert goes out in public chat without a click.", myPosts(ctx)[#myPosts(ctx)].text) end
 			for _ = 1, 20 do
 				ctx:advance(60)
 				if #myPosts(ctx) > before then
@@ -298,8 +298,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "adverts.advertise_button",
 		area = "Adverts",
-		text = "Tap Advertise and one [Wuber] line goes out in public chat.",
-		source = "Advertise tooltip (Posts one line in public chat, always starting [Wuber])",
+		text = "Tap Advertise and one [Wappi] line goes out in public chat.",
+		source = "Advertise tooltip (Posts one line in public chat, always starting [Wappi])",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", advertOnline = "off" },
 		when = canDrive,
@@ -312,7 +312,7 @@ return function(Hunt)
 			if not ok then ctx:fail("There is no Advertise button on the Drive tab while you are open.", allText(ctx)) end
 			local posts = myPosts(ctx)
 			if #posts <= before then ctx:fail("You tap Advertise (out of combat, no advert for 15 minutes) and nothing goes out in public chat.", allText(ctx)) end
-			if not posts[#posts].text:find("^%[Wuber%]") then ctx:fail("The advert you post does not start with [Wuber]: " .. posts[#posts].text) end
+			if not posts[#posts].text:find("^%[Wappi%]") then ctx:fail("The advert you post does not start with [Wappi]: " .. posts[#posts].text) end
 		end,
 	}
 
@@ -399,7 +399,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "adverts.own_line_posted_whole",
 		area = "Adverts",
-		text = "An advert line you write in Messages (within the length it allows) is posted whole, with [Wuber] in front.",
+		text = "An advert line you write in Messages (within the length it allows) is posted whole, with [Wappi] in front.",
 		source = "Messages editor (My advert line: in public chat when you click Advertise; the field's own length counter)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", advertOnline = "off" },
@@ -427,7 +427,7 @@ return function(Hunt)
 			local posts = myPosts(ctx)
 			if #posts <= before then ctx:fail("You save your own advert line and tapping Advertise posts nothing.", allText(ctx)) end
 			local line = posts[#posts].text
-			if not line:find("^%[Wuber%] ") then ctx:fail("Your own advert goes out without [Wuber] in front: " .. line) end
+			if not line:find("^%[Wappi%] ") then ctx:fail("Your own advert goes out without [Wappi] in front: " .. line) end
 			if not line:find(mine, 1, true) then
 				ctx:fail("You save an advert line of " .. #mine .. " bytes that Messages accepts, and public chat gets it cut short.", "wrote: " .. mine .. " / posted: " .. line)
 			end

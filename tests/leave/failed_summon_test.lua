@@ -154,7 +154,7 @@ test("failed summon: asking again while the row still says summoning is answered
 	ok(r.W.ride.state ~= "declined", "not declined (" .. tostring(r.W.ride.reason) .. ")")
 	eq(DR.Find(RIDER), c, "the same row")
 	eq(c.state, "joined", "ready to summon")
-	eq(c.wuberRide, r.W.ride.id, "it is the new ride's now")
+	eq(c.wappiRide, r.W.ride.id, "it is the new ride's now")
 	T.clean(w)
 end)
 
@@ -166,7 +166,7 @@ test("failed summon: asking again during the driver's live ritual keeps the ritu
 	book(w, d, r)
 	ok(r.W.ride.state ~= "declined", "not declined (" .. tostring(r.W.ride.reason) .. ")")
 	eq(c.state, "summoning", "the ritual goes on")
-	eq(c.wuberRide, r.W.ride.id)
+	eq(c.wappiRide, r.W.ride.id)
 	T.clean(w)
 end)
 
@@ -190,7 +190,7 @@ test("failed summon: a finished ritual without an offer never says the summon is
 	eq(says(r, ACCEPT), false, "no accept button" .. screen(r))
 	w:advance(30)
 	eq(everUp, false, "never 'portal'")
-	eq(c.state, "joined", "the rider's Wuber said no summon here")
+	eq(c.state, "joined", "the rider's Wappi said no summon here")
 	eq(count(alerts, FAILED_DRIVER), 1, "one line (" .. table.concat(alerts, " | ") .. ")")
 	ok(says(r, FAILED_RIDER), "and the rider is told" .. screen(r))
 	w:advance(120)

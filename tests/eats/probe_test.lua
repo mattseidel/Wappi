@@ -1,7 +1,7 @@
--- Wuber Eats E1, the login probe (design "Answer 1" B and C, U12). At PLAYER_LOGIN + 5 s, never before, Eats checks the
+-- Wappi Eats E1, the login probe (design "Answer 1" B and C, U12). At PLAYER_LOGIN + 5 s, never before, Eats checks the
 -- calls it needs (type() and one pcall each of the read-only ones) and keeps the answer for the session only. A core call
 -- missing, erroring, answering nothing or answering a secret (addon messages, GetItemCount, UnitClass) gives the state
--- "unavailable": the card greyed with "Wuber Eats is unavailable on this client", one plain reason and a Details line. A
+-- "unavailable": the card greyed with "Wappi Eats is unavailable on this client", one plain reason and a Details line. A
 -- non-core call missing gives its fallback flag (Eats.probe.itemNames, position, tradeRead, distance = false) and Eats
 -- stays on. The probe saves nothing and makes no protected or forbidden call (run.lua fails a test that leaves one).
 -- The fake game's switch: Client:probeFail(name, how) (tests/harness.lua). lua tests/run.lua "eats probe"
@@ -24,7 +24,7 @@ local NONCORE = {
 	{ "CheckInteractDistance", "distance" },
 }
 
--- a Mage whose call name fails with how from the login on (put back once the probe has run, so the rest of Wuber goes on)
+-- a Mage whose call name fails with how from the login on (put back once the probe has run, so the rest of Wappi goes on)
 local function probed(name, how)
 	local w = T.newWorld()
 	local c = E.mage(w, T.TESTCHAR)
@@ -71,7 +71,7 @@ for _, core in ipairs(CORE) do
 			local card = E.card(c)
 			ok(card and not H.visible(card), "the card hides when unavailable")
 			noProbeKey(c)
-			-- the core calls failing in the fake can trouble the rest of Wuber in its first seconds: only Eats is checked here
+			-- the core calls failing in the fake can trouble the rest of Wappi in its first seconds: only Eats is checked here
 			w.errors = {}
 			c.W.lastError = nil
 			T.clean(w)
@@ -118,7 +118,7 @@ test("eats probe: a new login probes again (nothing kept from the last session)"
 	w.errors = {}
 	c.W.lastError = nil
 	local w2 = T.newWorld()
-	local c2 = E.mage(w2, T.TESTCHAR, { saved = { Wuber = c.W.db } })
+	local c2 = E.mage(w2, T.TESTCHAR, { saved = { Wappi = c.W.db } })
 	w2:advance(6)
 	ok(type(c2.W.Eats) == "table" and c2.W.Eats.State() == "on", "the next login is on")
 	T.clean(w2)

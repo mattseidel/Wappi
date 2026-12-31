@@ -85,7 +85,7 @@ test("d4 c: the tab bar is hidden on every live ride state and shows on Home, Fi
 		ok(UI.TabsHidden(), st .. ": UI.TabsHidden() says so")
 		for _, tab in ipairs(ui.tabs) do ok(not H.visible(tab.button), st .. ": no " .. tab.name .. " button to click") end
 	end
-	-- another tab during the ride (UI.SelectTab, as /wuber drive does), and the pill back in
+	-- another tab during the ride (UI.SelectTab, as /wappi drive does), and the pill back in
 	for _, name in ipairs({ "Trips", "Drive" }) do
 		eq(UI.SelectTab(name), true, name .. " opens during a ride")
 		w:advance(1)
@@ -223,7 +223,7 @@ test("d4 c: the ride page has the pushed pages' back chevron; Back shows Home wi
 	ok(s.back ~= nil, "the ride page has a back chevron")
 	local like = ui.screens.confirm.back
 	eq(s.back:GetWidth(), like:GetWidth(), "as large as Confirm's")
-	local function say(b, what) local v = b.wuberTip and b.wuberTip[what] if type(v) == "function" then v = v(b) end return v end
+	local function say(b, what) local v = b.wappiTip and b.wappiTip[what] if type(v) == "function" then v = v(b) end return v end
 	local offer = r.W.Mod("UI.Rider.Confirm").Data({ view = "driver", key = "nobody" }).back -- (what Confirm gives its own at each redraw)
 	eq(say(s.back, "title"), offer.tipTitle, "the same tooltip title")
 	eq(say(s.back, "text"), offer.tip, "the same tooltip words")
@@ -406,7 +406,7 @@ test("d4 c: in combat the bar may hide and show; no secure button sits on it, on
 	w:leaveCombat(r)
 	w:advance(2)
 	-- after the fight the Cancel overlay lies on the Cancel link where it stands now
-	local s, b = ui.screens.found, r.env.WuberCancelButton
+	local s, b = ui.screens.found, r.env.WappiCancelButton
 	if H.visible(s.cancel) and b:IsShown() then
 		local a, c = H.rect(s.cancel), H.rect(b)
 		ok(near(a.l, c.l, 1) and near(a.b, c.b, 1), "the Cancel overlay is on the link's new place")
@@ -429,7 +429,7 @@ end)
 
 -- (3.0.0) the cards of the first days stand beside the window: over no part of it, whole on the screen
 local function besideWindow(H, r, card)
-	local a, b, s = H.rect(card), H.rect(r.env.WuberFrame), H.rect(r.env.UIParent)
+	local a, b, s = H.rect(card), H.rect(r.env.WappiFrame), H.rect(r.env.UIParent)
 	return (a.l >= b.l + b.w - 0.5 or a.l + a.w <= b.l + 0.5) and a.l >= s.l - 0.5 and a.l + a.w <= s.l + s.w + 0.5 and a.b >= s.b - 0.5 and a.b + a.h <= s.b + s.h + 0.5
 end
 
@@ -461,7 +461,7 @@ test("d4 c e3b-09: sheets and cards rest on the phone's foot when the tab bar is
 
 	ok(Tips.ShowNow(), "Tips opens on Home")
 	w:advance(1)
-	local tipCard = r.env.WuberTipCard
+	local tipCard = r.env.WappiTipCard
 	ok(tipCard and H.visible(tipCard), "Tips card is visible on Home")
 	ok(besideWindow(H, r, tipCard), "the tip stands beside the window")
 

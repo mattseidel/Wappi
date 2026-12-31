@@ -42,7 +42,7 @@ return {
 		-- (one long page that scrolls: what stands at an edge of the view is cut there, in one language or another)
 		{ kind = "clipped", state = "looks,mixing,changed,kept,themes,picked,skins,size,end,wide", words = { "Choose your look", "Undo", "Reset", "Moving looks" }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "skins", locale = "zhCN,zhTW", words = { "Size" }, reason = "the heading under the skins crosses the lower edge of the page, which scrolls" },
-		{ kind = "clipped", state = "size", words = { "Advanced mode", "Server type", "Choose", "Wuber's own text in English instead of your game's language; a change takes effect after a /reload.", "Other players show as Rider 1 or Driver 2 in Wuber.", "A tiny mark the Wuber Streamer Kit looks for." }, reason = "it crosses an edge of the page, which scrolls" },
-		{ kind = "clipped", state = "end,wide", words = { "Wide pages", "Some pages open out to two panes.", "Auto", "Advanced mode", "Every setting, and Wuber's extra tools." }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "size", words = { "Advanced mode", "Server type", "Choose", "Wappi's own text in English instead of your game's language; a change takes effect after a /reload.", "Other players show as Rider 1 or Driver 2 in Wappi.", "A tiny mark the Wappi Streamer Kit looks for." }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "end,wide", words = { "Wide pages", "Some pages open out to two panes.", "Auto", "Advanced mode", "Every setting, and Wappi's extra tools." }, reason = "it crosses an edge of the page, which scrolls" },
 	},
 }

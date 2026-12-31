@@ -44,7 +44,7 @@ end
 function TC.report(fx, allow)
 	local lines = {}
 	local sweep = fx.taintSweep
-	if type(sweep) ~= "table" then return { "no taint sweep in this fixture (WuberProbe Taint.lua was not part of the run)" } end
+	if type(sweep) ~= "table" then return { "no taint sweep in this fixture (WappiProbe Taint.lua was not part of the run)" } end
 	if sweep.has == false then return { "issecurevariable does not exist on this client: nothing to compare" } end
 	if fx.source ~= "game" then lines[#lines + 1] = "NOT MEASURED: source = " .. tostring(fx.source) .. " (a simulator or stand-in fixture proves the tool, never the game)" end
 	local r = TC.compare(sweep.rows, allow)

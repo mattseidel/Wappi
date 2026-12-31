@@ -7,7 +7,7 @@ local TOUR = {}
 TOUR[#TOUR + 1] = { at = 190, file = "f3_e_screens.lua" }
 
 TOUR[#TOUR + 1] = { at = 250, install = function(L, W, X, added)
-	-- a lead Wuber whispered, and one the driver whispered by hand
+	-- a lead Wappi whispered, and one the driver whispered by hand
 	local base = X.shot(L, "console_open")
 	if base and type(base.run) == "function" then
 		local savedCustomers, savedReplied
@@ -73,7 +73,7 @@ TOUR[#TOUR + 1] = { at = 250, install = function(L, W, X, added)
 	end
 end }
 
--- (design round 4, group D) Wuber's own tooltip at the screen's edge and with many words: the scenes' own file
+-- (design round 4, group D) Wappi's own tooltip at the screen's edge and with many words: the scenes' own file
 TOUR[#TOUR + 1] = { at = 440, file = "d4_d_screens.lua" }
 
 -- Can riders see you? row and check sheet over sixteen states

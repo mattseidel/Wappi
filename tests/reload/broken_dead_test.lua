@@ -8,5 +8,5 @@ local FROM, USE = B.FROM, B.USE
 test("reload broken: a button that does nothing any more, without any Lua error, is caught by the walk", function()
 	local bad = Clicks.walk(FROM, "settings1", copy("UI/Settings/Find.lua", "	safeScript(b, \"OnClick\", function(self)\n",
 		"	safeScript(b, \"OnClick\", function(self)\n		if not W.ReloadNew then return end\n", USE))
-	ok(#bad > 0 and table.concat(bad, "\n"):find("WUBER HOUR <Button> @Find.lua did nothing the player can see", 1, true), "caught: " .. table.concat(bad, "\n"))
+	ok(#bad > 0 and table.concat(bad, "\n"):find("WAPPI HOUR <Button> @Find.lua did nothing the player can see", 1, true), "caught: " .. table.concat(bad, "\n"))
 end)

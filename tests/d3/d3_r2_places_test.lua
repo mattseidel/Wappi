@@ -36,7 +36,7 @@ test("d3 r2: typing 'ea' shows every match whole, in order, wrapping onto a seco
 			got[#got + 1] = h.place
 			local r = H.rect(h)
 			ok(r.l + r.w <= card.l + card.w, h.place .. " hangs over the card's edge")
-			ok(h:GetWidth() >= math.floor(Th.MeasureText(h.place, h.label.wuberBase, h.label.wuberWeight) + 28), h.place .. " is narrower than its text")
+			ok(h:GetWidth() >= math.floor(Th.MeasureText(h.place, h.label.wappiBase, h.label.wappiWeight) + 28), h.place .. " is narrower than its text")
 			tops[math.floor(h:GetBottom())] = true
 		end
 	end

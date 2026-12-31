@@ -1,4 +1,4 @@
--- Wuber 2.4 fix round 3, group E, part 2: the double-summon guard. Before the big button casts on a rider, the game
+-- Wappi 2.4 fix round 3, group E, part 2: the double-summon guard. Before the big button casts on a rider, the game
 -- is asked whether that rider has a summon waiting (another Warlock's, or an earlier one of ours): then the
 -- button holds no cast (nothing harmful to click), says so, and the next rider is summoned instead. No Soul Shard
 -- is wasted on a second summon. Sources (ideas only): the addon-learning notes FAKE-GAME-HINTS 40, LESSONS-FOR-24 section 1
@@ -11,7 +11,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local TITLE = "Dan has a summon waiting"
 local SUB = "no second summon while it is up: it would waste a Soul Shard"
 
--- a Warlock driver with two helpers; Dan (no Wuber) and Wes (another Warlock, no Wuber, far away) in the group
+-- a Warlock driver with two helpers; Dan (no Wappi) and Wes (another Warlock, no Wappi, far away) in the group
 local function setup(opts)
 	opts = opts or {}
 	local w = T.newWorld({ incomingSummon = opts.api ~= false })
@@ -31,7 +31,7 @@ local function setup(opts)
 	w:advance(3)
 	local c = DR.Find("Dan Moss")
 	ok(c and c.state == "joined", "Dan is in the group, ready to summon: " .. tostring(c and c.state))
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.WappiDriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	eq(DR.Plan().title, "Summon Dan", "control: the button offers Dan's summon")
 	return w, lock, DR, c, b
@@ -93,13 +93,13 @@ test("v24 f3 e summon guard: the next rider is summoned instead", function()
 	T.clean(w)
 end)
 
-test("v24 f3 e summon guard: a rider with Wuber is guarded too, and so is the call to a Warlock without Wuber", function()
+test("v24 f3 e summon guard: a rider with Wappi is guarded too, and so is the call to a Warlock without Wappi", function()
 	local w, lock, DR, c, b = setup()
-	c.source, c.wuberRide = "wuber", "abcdef"
+	c.source, c.wappiRide = "wappi", "abcdef"
 	w:summon(w:player("Wes Other"), "Dan Moss")
 	w:advance(2)
 	eq(DR.Plan().title, TITLE, "the game's answer holds the cast for any rider")
-	eq((lock.W.Driver.Describe(c)), "ready to summon", "(their row is Wuber's own, as before)")
+	eq((lock.W.Driver.Describe(c)), "ready to summon", "(their row is Wappi's own, as before)")
 	eq(DR.SummonPending(c), true, "DR.SummonPending: what the plan's call step asks before it asks a Warlock in chat")
 	T.clean(w)
 end)
@@ -135,13 +135,13 @@ test("v24 f3 e summon guard: a secret or missing answer, or a box the game says 
 	T.clean(w)
 end)
 
--- raid summons: Dru (druid) runs them, Ana (Warlock with Wuber) is her summoner, Ra waits in Orgrimmar
+-- raid summons: Dru (druid) runs them, Ana (Warlock with Wappi) is her summoner, Ra waits in Orgrimmar
 test("v24 f3 e summon guard: raid summons hold the cast too, and keep the raider with their summoner", function()
 	local DRU, ANA = "Dru Oak", "Ana Smith"
 	local w = T.newWorld({ incomingSummon = true })
-	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wuber = { chars = { [key(DRU)] = {
+	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID", saved = { Wappi = { chars = { [key(DRU)] = {
 		crew = { { name = ANA, role = "lock", app = true } }, captain = "", wizard = true, runner = true, summoners = { ANA } } } } } })
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = { [key(ANA)] = {
 		crew = { { name = DRU, role = "lock", app = true } }, captain = DRU, wizard = true } } } } })
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })
 	w:addBot("Cid Click", { spot = SPOT })
@@ -167,7 +167,7 @@ test("v24 f3 e summon guard: raid summons hold the cast too, and keep the raider
 	eq(plan.sub, SUB, "and what it saves")
 	local assign = A.RaidAssign()
 	eq(assign[1] and assign[1].row and assign[1].row.name, "Ra Raider", "Ra stays Ana's (every window keeps the same assignment)")
-	local b = ana.env.WuberDriveButton
+	local b = ana.env.WappiDriveButton
 	ana:click(b)
 	w:advance(3)
 	eq(w.casts, 0, "her click cast nothing")

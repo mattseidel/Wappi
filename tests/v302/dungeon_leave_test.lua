@@ -1,4 +1,4 @@
--- (3.0.2) In a dungeon the game answers a leave of a chat channel with "blocked": Wuber keeps the name until the player is out, then leaves it.
+-- (3.0.2) In a dungeon the game answers a leave of a chat channel with "blocked": Wappi keeps the name until the player is out, then leaves it.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -14,7 +14,7 @@ test("v302 dungeon: a spare channel is left once outside, never in there", funct
 	r:fire("PLAYER_ENTERING_WORLD", false, false)
 	w:advance(5)
 	eq(base.leaveShut(), true, "in a dungeon")
-	local slots, name = r.W.Mod("Net.ChannelSlots"), "WuberNet"
+	local slots, name = r.W.Mod("Net.ChannelSlots"), "WappiNet"
 	ok(slots, "control")
 	r.W.UI.Toggle(true) w:advance(3)
 	r.W.UI.Toggle(false)

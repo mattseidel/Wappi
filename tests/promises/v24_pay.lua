@@ -1,5 +1,5 @@
 -- Promises about money and trades on the 2.4 code (tests/promises/v24_pay.lua; job 146, the logic half).
--- What the driver and the rider are told about money and what Wuber records: part payments, tips over the fare,
+-- What the driver and the rider are told about money and what Wappi records: part payments, tips over the fare,
 -- a trade cancelled or closed without gold, paying before the summon, gold from somebody who is not a customer,
 -- two riders paying close together, the earnings record (the amount recorded is the amount traded, once).
 -- Logic only: what happens, what is sent, what is saved, what number is shown. Nothing about layout.

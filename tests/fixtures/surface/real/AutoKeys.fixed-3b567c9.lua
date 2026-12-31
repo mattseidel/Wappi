@@ -1,13 +1,13 @@
--- Wuber Lab (developer only, never shipped): the Auto check "KEYS-SETTINGS" (#203, T243-4).
+-- Wappi Lab (developer only, never shipped): the Auto check "KEYS-SETTINGS" (#203, T243-4).
 -- With Settings open (from Ride and from Drive): a press on the search pill puts the keyboard in the box (the control), then a
--- press on the Settings background must give it back: GetCurrentKeyBoardFocus() is nil and no visible Wuber frame has
+-- press on the Settings background must give it back: GetCurrentKeyBoardFocus() is nil and no visible Wappi frame has
 -- IsKeyboardEnabled() true while it does not pass keys on (SetPropagateKeyboardInput(false)).
 -- (T243 round 2) Settings from Drive opens the DRIVE cog's page ("driving", where the "Key for the big button" row is), as the cog does,
--- and a visible Wuber frame that takes keys there while no key is being set is a look at once, with the frame named.
+-- and a visible Wappi frame that takes keys there while no key is being set is a look at once, with the frame named.
 -- Every game value is read through plain(): a secret boolean cannot be compared (it broke the first run in game).
 -- Local only: nothing is sent, no secure frame is touched, nothing runs in combat; the box focus and the tab are put back.
 -- What it cannot do: press with a real mouse. The pill's own OnMouseDown runs for the first press; the second press is the game's
--- own GLOBAL_MOUSE_DOWN handlers of the Wuber frames run once with the mouse where the player left it (a result with the mouse
+-- own GLOBAL_MOUSE_DOWN handlers of the Wappi frames run once with the mouse where the player left it (a result with the mouse
 -- over the box says skip, since a press there is the player typing). A real press stays a hand step if this says look.
 -- New file: needs a full game restart (a /reload does not find it). Same rules as AutoSteps.lua.
 
@@ -69,10 +69,10 @@ local function describe(f)
 		if pn then return ("an unnamed %s inside %s"):format(kind, pn) end
 		p, d = callm(p, "GetParent"), d + 1
 	end
-	return "an unnamed Wuber " .. kind
+	return "an unnamed Wappi " .. kind
 end
 
--- every visible Wuber frame (the window and the frames named Wuber...) that takes keys and does not pass them on
+-- every visible Wappi frame (the window and the frames named Wappi...) that takes keys and does not pass them on
 local function swallowers(W)
 	local out = {}
 	local up = rawget(_G, "UIParent")
@@ -83,8 +83,8 @@ local function swallowers(W)
 		while type(p) == "table" and d < 60 do
 			if p == win then return true end
 			local nm = str(callm(p, "GetName"))
-			if nm and nm:find("^WuberLab") then return false end
-			if nm and nm:find("^Wuber") then return true end
+			if nm and nm:find("^WappiLab") then return false end
+			if nm and nm:find("^Wappi") then return true end
 			p, d = callm(p, "GetParent"), d + 1
 		end
 		return false
@@ -123,7 +123,7 @@ local function overBox(box)
 	return false
 end
 
--- the second press: every Wuber frame that listens for GLOBAL_MOUSE_DOWN gets the event once
+-- the second press: every Wappi frame that listens for GLOBAL_MOUSE_DOWN gets the event once
 -- -> how many frames hide from us whether they listen (a secret answer: that frame is not pressed)
 local function pressElsewhere(W)
 	local up = rawget(_G, "UIParent")
@@ -139,7 +139,7 @@ local function pressElsewhere(W)
 				elseif reg == true then
 					local ok, h = pcall(c.GetScript, c, "OnEvent")
 					local nm = str(callm(c, "GetName"))
-					if ok and type(h) == "function" and not (nm and nm:find("^WuberLab")) then pcall(h, c, "GLOBAL_MOUSE_DOWN", "LeftButton") end
+					if ok and type(h) == "function" and not (nm and nm:find("^WappiLab")) then pcall(h, c, "GLOBAL_MOUSE_DOWN", "LeftButton") end
 				end
 				walk(c, depth + 1)
 			end
@@ -158,7 +158,7 @@ local function probe(W, origin)
 	pcall(UI.OpenSettings, origin == "Drive" and "drive" or nil)
 	local st = type(UI.settings) == "table" and UI.settings
 	out.page = st and plain(st.view == "section" and st.sec or st.view) or nil
-	-- the page as opened: no key is being set, so no visible Wuber frame may hold the keyboard
+	-- the page as opened: no key is being set, so no visible Wappi frame may hold the keyboard
 	if st and not st.capturing then out.pageSwallowers = swallowers(W) end
 	-- the search pill is on the home page: the cog's page was read above, the press below starts from the home
 	if origin == "Drive" then pcall(UI.OpenSettings) end
@@ -208,19 +208,19 @@ L.AUTO_SCREENS[#L.AUTO_SCREENS + 1] = { id = "a_keys_settings", side = "settings
 			if r.broke then add("look", "the check itself broke: " .. r.broke)
 			elseif r.combat then add("skip", "in combat: nothing was changed")
 			elseif #(r.pageSwallowers or {}) > 0 then
-				add("look", ("Settings is open on the %s page and no key is being set, yet a visible Wuber frame takes keys and does not pass them on (the player cannot move or jump): %s"):format(
+				add("look", ("Settings is open on the %s page and no key is being set, yet a visible Wappi frame takes keys and does not pass them on (the player cannot move or jump): %s"):format(
 					tostring(r.page or "?"), table.concat(r.pageSwallowers, ", ")))
 			elseif origin == "Drive" and r.page ~= nil and r.page ~= "driving" then
 				add("skip", "the Drive cog did not open the driving page here (it shows " .. tostring(r.page) .. "), so its keys were not looked at")
-			elseif r.none then add("skip", "this Wuber has no Settings search box the check knows")
+			elseif r.none then add("skip", "this Wappi has no Settings search box the check knows")
 			elseif r.hidden then add("skip", "the search box is not shown on this page")
 			elseif r.nofn then add("skip", "this game has no GetCurrentKeyBoardFocus")
 			elseif r.mouseOver then add("skip", "the mouse is over the search box: a press there is the player typing; move it away and run again")
 			elseif not r.control then add("skip", "a press on the pill did not put the keyboard in the box, so there is nothing to give back")
 			elseif r.focus ~= nil and (r.regHidden or 0) > 0 then
-				add("skip", "the game hides from the Lab whether Wuber's frames listen for a press elsewhere (secret answers), so that press could not be made")
+				add("skip", "the game hides from the Lab whether Wappi's frames listen for a press elsewhere (secret answers), so that press could not be made")
 			elseif r.focus ~= nil then add("look", "after a press on the Settings background the keyboard is still in a box: every key goes to it, none to the game")
-			elseif #(r.swallowers or {}) > 0 then add("look", "a visible Wuber frame takes keys and does not pass them on: " .. table.concat(r.swallowers, ", "))
+			elseif #(r.swallowers or {}) > 0 then add("look", "a visible Wappi frame takes keys and does not pass them on: " .. table.concat(r.swallowers, ", "))
 			else add("pass", "after a press on the pill and one on the Settings background the keys go to the game (no box focus, no frame holding the keyboard)") end
 		end
 		return out

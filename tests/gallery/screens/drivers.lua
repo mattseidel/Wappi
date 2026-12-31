@@ -87,7 +87,7 @@ local BUSY = {
 local MARKS = {
 	{ "Eva Stone", "Undercity", 15000, { gold = true, rank = 640 } },
 	{ "Max Fern", "Ratchet", 15000, { gold = true, badge = "bolt" } },
-	{ "Sam Moss", "Booty Bay", 12000, { wuberHour = true } },
+	{ "Sam Moss", "Booty Bay", 12000, { wappiHour = true } },
 	{ "Mia Runner", "Thunder Bluff", 14000, { rank = 5400, fav = true } },
 	{ "Bob Stone", "Gadgetzan", 14500, { rank = 33, badge = "star" } },
 	{ "Nia Walker", "Orgrimmar", 16000, { note = "Free cookies on board!" } },
@@ -155,7 +155,7 @@ return {
 		{ id = "few", title = "three drivers", data = { drivers = FEW }, shows = { "Ride" } },
 		{ id = "many", title = "thirty drivers", data = { many = 30 }, shows = { "Ride" } },
 		{ id = "states", title = "open, busy, someone ahead, full, danger, a helper to bring, long not heard, paused", data = { drivers = STATES }, shows = { "Ride" } },
-		{ id = "marks", title = "a VIG, WUBER HOUR, titles, a favourite, a note, someone who summons for them", data = { drivers = MARKS }, shows = { "Ride", "VIG" } },
+		{ id = "marks", title = "a VIG, WAPPI HOUR, titles, a favourite, a note, someone who summons for them", data = { drivers = MARKS }, shows = { "Ride", "VIG" } },
 		{ id = "cheap", title = "two very cheap drivers: last and quiet", data = { drivers = CHEAP }, shows = { "Ride" } },
 		{ id = "ten", title = "an evening's list", data = { drivers = TEN }, shows = { "Ride" } },
 		{ id = "notes", title = "the same evening, a note from every driver", data = { drivers = NOTES }, shows = { "Ride" } },

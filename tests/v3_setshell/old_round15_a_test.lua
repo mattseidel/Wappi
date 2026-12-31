@@ -12,7 +12,7 @@ local function fake(c, riders, drivers)
 	return function() W.PIONEERS = shipped end
 end
 
--- a rider (Wuber) with Bob driving (Net-only), the app open on Home; lists set before the window opens
+-- a rider (Wappi) with Bob driving (Net-only), the app open on Home; lists set before the window opens
 local function riderWorld(riders, drivers, spot)
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local d = T.driver(w, BOB, { netOnly = true })
@@ -37,7 +37,7 @@ test("r15 a: Settings > About credits - short sorted names under 'Thanks to our 
 	ok(h:find("Thanks to our first riders and drivers", 1, true), "the heading: " .. h)
 	local t = st.credits:GetText()
 	ok(t:find("Drivers: Bob, Cal", 1, true), "the drivers, short, sorted: " .. t)
-	ok(t:find("Riders: Mia, Wuber", 1, true), "the riders: " .. t)
+	ok(t:find("Riders: Mia, Wappi", 1, true), "the riders: " .. t)
 	restore()
 	r.W.UI.LayoutSettings()
 	ok(not st.creditsHead:IsShown() and not st.credits:IsShown(), "lists empty: hidden entirely")

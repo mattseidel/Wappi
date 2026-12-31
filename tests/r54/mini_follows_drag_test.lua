@@ -1,4 +1,4 @@
--- The small console under Wuber's floating big button (Pause | shards | Close/Open, the "Driving" words) must stay stuck to the
+-- The small console under Wappi's floating big button (Pause | shards | Close/Open, the "Driving" words) must stay stuck to the
 -- button while the player drags it. It used to be placed by a 0.25 s ticker from the button's coordinates, so it moved AFTER
 -- the button. Promise: in the very frame the button has moved (shift-drag), the console is under it again.
 local T = ...
@@ -12,7 +12,7 @@ local function setup()
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	DR.IsOpen = function() return true end
 	D.UpdateMini()

@@ -61,7 +61,7 @@ test("docs/RUNNING-TESTS.md: paths exist and tool --help knows documented flags"
 	end
 
 	local helpCache = {}
-	local luaExe = os.getenv("WUBER_LUA") or "lua5.1"
+	local luaExe = os.getenv("WAPPI_LUA") or "lua5.1"
 	local pyExe = os.getenv("PYTHON") or "python"
 	local function getHelp(tool)
 		if helpCache[tool] ~= nil then return helpCache[tool] end

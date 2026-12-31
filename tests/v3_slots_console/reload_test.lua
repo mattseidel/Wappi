@@ -18,7 +18,7 @@ local function reload(s, name)
 	w:advance(1.5)
 	return X.hands({ w = w, d = d })
 end
-local function title(c) return P.plain(c.env.WuberDriveButton.title:GetText() or "") end
+local function title(c) return P.plain(c.env.WappiDriveButton.title:GetText() or "") end
 local function target(w, c)
 	local r = w.rituals and w.rituals[c.player.name]
 	return r and r.target and r.target.name or nil

@@ -32,11 +32,11 @@ end
 local function plain(W)
 	local list = {}
 	for _, d in pairs(W.drivers) do list[#list + 1] = d end
-	local function stand(d) return (d.told == true and 2 or 0) + (d.wuberHour == true and d.state == "open" and 0 or 1) end
+	local function stand(d) return (d.told == true and 2 or 0) + (d.wappiHour == true and d.state == "open" and 0 or 1) end
 	table.sort(list, function(a, b)
 		if stand(a) ~= stand(b) then return stand(a) < stand(b) end
 		if W.OrderPrice(a) ~= W.OrderPrice(b) then return W.OrderPrice(a) < W.OrderPrice(b) end
-		if (a.wuberHour == true) ~= (b.wuberHour == true) then return a.wuberHour == true end
+		if (a.wappiHour == true) ~= (b.wappiHour == true) then return a.wappiHour == true end
 		if (a.creator == true) ~= (b.creator == true) then return a.creator == true end
 		if W.TieRank(a.key) ~= W.TieRank(b.key) then return W.TieRank(a.key) < W.TieRank(b.key) end
 		return a.key < b.key
@@ -63,7 +63,7 @@ test("driver order: the same order as the plain rule through 400 changes of a cr
 			elseif what == 3 then d.state = d.state == "open" and "busy" or "open"
 			elseif what == 4 then d.told = not d.told or nil
 			elseif what == 5 then d.creator = not d.creator or nil
-			elseif what == 6 then d.wuberHour = not d.wuberHour or nil
+			elseif what == 6 then d.wappiHour = not d.wappiHour or nil
 			else W.drivers[key] = fresh end -- (a new table for the same driver)
 		end
 		local got, want = text(W.DriversSorted()), text(plain(W))
@@ -119,7 +119,7 @@ test("driver order: best, offer, list and ready give the same order from an unso
 			elseif what == 3 then d.state = ({ "open", "busy", "paused" })[rnd(3)]
 			elseif what == 4 then d.told = not d.told or nil
 			elseif what == 5 then d.creator = not d.creator or nil
-			else d.wuberHour = not d.wuberHour or nil end
+			else d.wappiHour = not d.wappiHour or nil end
 		end
 		for _, order in ipairs({ "best", "offer", "list", "ready" }) do
 			W.DriversSorted = real

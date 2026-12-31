@@ -33,7 +33,7 @@ test("v3 cut driver: each driver file declares a top-level name once (a taken he
 		"show (lines 1 and 5)", "a helper taken from a module and declared again")
 	local bad = {}
 	for _, name in ipairs(FILES) do
-		for _, d in ipairs(declaredTwice((read("Wuber/UI/Driver/" .. name .. ".lua")))) do bad[#bad + 1] = name .. ".lua: " .. d end
+		for _, d in ipairs(declaredTwice((read("Wappi/UI/Driver/" .. name .. ".lua")))) do bad[#bad + 1] = name .. ".lua: " .. d end
 	end
 	eq(#bad, 0, "declared twice:\n  " .. table.concat(bad, "\n  "))
 end)
@@ -41,12 +41,12 @@ end)
 test("v3 cut driver: every source line the text fit known list names stands in its file", function()
 	-- how long each file of the addon is; a name two folders share counts as its longest
 	local long = {}
-	for path in read("Wuber/Wuber.toc"):gmatch("[^\n]+") do
+	for path in read("Wappi/Wappi.toc"):gmatch("[^\n]+") do
 		path = path:match("^%s*([^#%s][^\n]-%.lua)%s*$")
 		if path then
 			path = path:gsub("\\", "/")
 			local name = path:match("([^/]+)$")
-			local _, n = read("Wuber/" .. path):gsub("\n", "\n")
+			local _, n = read("Wappi/" .. path):gsub("\n", "\n")
 			long[name] = math.max(long[name] or 0, n)
 		end
 	end
@@ -89,11 +89,11 @@ test("v3 cut driver: the raid controls' Warlocks pill has Advertise's place and 
 		ok(v.pick:IsVisible() and not v.advert:IsVisible(), loc .. ": Warlocks shows and Advertise does not")
 		eq(v.pick:GetWidth(), v.advert:GetWidth(), loc .. ": it has Advertise's width")
 		local word, label = a.W.L["Warlocks"], v.pick.label
-		eq(label.wuberText, word, loc .. ": its word")
+		eq(label.wappiText, word, loc .. ": its word")
 		-- the word in the label's full font with the row's own margin (1.08), in the label's room: this pill's label is held 10
 		-- from each side, not half the pill's height
-		local probe = a.W.Theme.Text(a.env.UIParent, "body", "white", "LEFT", label.wuberWeight or "medium")
-		a.W.Theme.SetFont(probe, label.wuberBase, label.wuberWeight or "medium")
+		local probe = a.W.Theme.Text(a.env.UIParent, "body", "white", "LEFT", label.wappiWeight or "medium")
+		a.W.Theme.SetFont(probe, label.wappiBase, label.wappiWeight or "medium")
 		local path, px = probe:GetFont()
 		probe:Hide()
 		local need, room = TL.width(path, px, word) * 1.08, label:GetRight() - label:GetLeft()

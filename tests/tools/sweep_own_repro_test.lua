@@ -5,7 +5,7 @@
 -- temporary known folder. The finding must count as NEW (status repro), not known.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local LUA = os.getenv("WUBER_LUA") or "lua5.1"
+local LUA = os.getenv("WAPPI_LUA") or "lua5.1"
 local base = T.dir .. "/out/sweep-own-repro"
 
 local function slurp(path)

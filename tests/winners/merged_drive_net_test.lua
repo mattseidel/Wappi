@@ -42,7 +42,7 @@ test("breakit Drive.Net: a driver grouped with a crew member (2 cases)", functio
 		local C = { select(2, unpack(case)) }
 		local good, err = pcall(function()
 		local w = T.newWorld()
-		local a = T.driver(w, T.ANA, { spot = "Ratchet", saved = { Wuber = { chars = { ["ana smith"] = { crew = { { name = "Bea Jones", role = "lock", app = true } }, captain = "", wizard = true } } } } })
+		local a = T.driver(w, T.ANA, { spot = "Ratchet", saved = { Wappi = { chars = { ["ana smith"] = { crew = { { name = "Bea Jones", role = "lock", app = true } }, captain = "", wizard = true } } } } })
 		w:addBot(T.BEA, { spot = "Ratchet", class = "WARLOCK" })
 		T.settle(w)
 		T.goOnline(a, { price = 100000 })
@@ -135,7 +135,7 @@ test("breakit Drive.Net: a driver from another addon is named in the alert (3 ca
 	local failed = {}
 	local cases = {
 		{ "breakit Drive.Net: a driver from another addon is named in the alert", "Other Rides", "Other Rides drives for you now", "Other Rides drives for you now", "the alert names the other addon" },
-		{ "breakit Drive.Net: the player is told when another addon takes over driving", "Other Rides", "Other Rides drives for you now", "Other Rides drives for you now", "the player sees that Wuber's own driving is off" },
+		{ "breakit Drive.Net: the player is told when another addon takes over driving", "Other Rides", "Other Rides drives for you now", "Other Rides drives for you now", "the player sees that Wappi's own driving is off" },
 		{ "breakit Drive.Net: a rival named Ritual Rides is shown as Another addon", "Ritual Rides", "Another addon drives for you now", "Another addon drives for you now", "the alert says Another addon, not the rival's name" },
 	}
 	for _, case in ipairs(cases) do
@@ -146,7 +146,7 @@ test("breakit Drive.Net: a driver from another addon is named in the alert (3 ca
 		T.settle(w)
 		T.goOnline(d)
 		w:advance(3)
-		d.env.WuberAPI.SetDriver({ name = C[1], beacon = function() return nil end, onRequest = function() end })
+		d.env.WappiAPI.SetDriver({ name = C[1], beacon = function() return nil end, onRequest = function() end })
 		w:advance(2)
 		local shown = d:said(C[2]) or #d:findText(C[3], false, true) > 0
 		ok(shown, C[4])

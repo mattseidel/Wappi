@@ -55,10 +55,10 @@ end
 -- After a refused click the secure button has no line to send: version 3 empties it at the start of each click, and in combat nobody
 -- can write to it, so it has what it had.
 local function silent(c, macro)
-	local has = c.r.env.WuberRequestButton:GetAttribute("macrotext")
+	local has = c.r.env.WappiRequestButton:GetAttribute("macrotext")
 	ok(has == macro or not c.r.player.combat and (has or "") == "", "the secure button carries no new line: " .. tostring(has))
 end
-local function overlayUp(c) eq(c.r:topAt(c.button()), c.r.env.WuberRequestButton, "setup: the secure button takes the click") end
+local function overlayUp(c) eq(c.r:topAt(c.button()), c.r.env.WappiRequestButton, "setup: the secure button takes the click") end
 local WAYS = {
 	{ "secure button", overlayUp },
 	{ "in combat, secure button left over it", function(c)
@@ -68,7 +68,7 @@ local WAYS = {
 	end },
 	{ "in combat, drawn button", function(c)
 		c.w:enterCombat(c.r)
-		ok(c.r:topAt(c.button()) ~= c.r.env.WuberRequestButton, "setup: the drawn button takes the click")
+		ok(c.r:topAt(c.button()) ~= c.r.env.WappiRequestButton, "setup: the drawn button takes the click")
 	end },
 }
 
@@ -81,7 +81,7 @@ for _, way in ipairs(WAYS) do
 		ok(c.says():find("1g", 1, true), "setup: the button says 1g: " .. c.says())
 		ready(c)
 		c.price(ANA, 20000)
-		local macro = c.r.env.WuberRequestButton:GetAttribute("macrotext")
+		local macro = c.r.env.WappiRequestButton:GetAttribute("macrotext")
 		c.r:clickOn(c.button())
 		eq(c.toasts[#c.toasts], CHANGED, "the player is told")
 		eq(#c.toasts, 1, "once")
@@ -122,7 +122,7 @@ end
 
 -- clicks within 0.6 s of the refusal: nothing at all happens; after it one click books the price then shown
 local function doubleClick(c, macroStays)
-	local b = c.r.env.WuberRequestButton
+	local b = c.r.env.WappiRequestButton
 	c.r:clickOn(c.button())
 	eq(#c.toasts, 1, "told once") eq(c.toasts[1], CHANGED, "that the price changed")
 	local macro, kind = b:GetAttribute("macrotext"), b:GetAttribute("type")
@@ -195,12 +195,12 @@ end)
 
 test("296 card price: the drawn button out of combat says the price changed, not click again", function()
 	local c = setup()
-	c.r.env.WuberRequestButton:Hide()
+	c.r.env.WappiRequestButton:Hide()
 	c.price(ANA, 20000)
 	c.r:clickOn(c.button())
 	eq(c.toasts[#c.toasts], CHANGED, "the player is told")
 	c.w:advance(0.1)
-	c.r.env.WuberRequestButton:Hide()
+	c.r.env.WappiRequestButton:Hide()
 	c.r:clickOn(c.button())
 	eq(#c.toasts, 1, "a second click at once says nothing")
 	eq((c.asks()), 0, "nobody is asked")

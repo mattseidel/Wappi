@@ -1,4 +1,4 @@
--- Tests for 2.6.5: what Wuber does when the game refuses our sends to the hidden channel.
+-- Tests for 2.6.5: what Wappi does when the game refuses our sends to the hidden channel.
 -- Real traffic (11 Dec 2026): a driver's every channel message was answered "not in that channel" (result 7) for the
 -- rest of the session, 109 in a row, while the game's own list still showed the channel (so nothing noticed). Two refused
 -- sends in a row give the channel up: left once, then one quiet join after 10 min, 30 min, then hourly, and the find log
@@ -7,9 +7,9 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local ANITA = T.ANITA
--- WUBER_LIST_SEED=n runs the file with another seed for the world's random numbers (a sweep before a push: the hosted
+-- WAPPI_LIST_SEED=n runs the file with another seed for the world's random numbers (a sweep before a push: the hosted
 -- runners draw other numbers).
-local SEED = tonumber(os.getenv("WUBER_LIST_SEED")) or 5
+local SEED = tonumber(os.getenv("WAPPI_LIST_SEED")) or 5
 
 local function entry(c)
 	for _, ch in ipairs(c.player.channels) do
@@ -68,7 +68,7 @@ local function channelSends(w, from, since)
 	local took, refused = 0, 0
 	for i = (since or 0) + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == from and e.prefix == "WUBER" and e.chatType == "CHANNEL" then
+		if e.from == from and e.prefix == "WAPPI" and e.chatType == "CHANNEL" then
 			if e.result == 0 then took = took + 1 elseif e.result == 7 then refused = refused + 1 end
 		end
 	end
@@ -92,7 +92,7 @@ test("channel 2.6.5: sends refused with 'not in that channel' -> given up after 
 	ok(member(w, d), "in the channel to start with")
 	local before = entry(d)
 	ok(ghostChannel(w, d), "the server drops her from the channel; the game's list still shows it")
-	eq(d.W.ChannelIndex(), before.index, "Wuber still sees a channel number")
+	eq(d.W.ChannelIndex(), before.index, "Wappi still sees a channel number")
 	local left0 = d.leftChannels or 0
 	local mark = #w.addonLog
 	w:advance(400)

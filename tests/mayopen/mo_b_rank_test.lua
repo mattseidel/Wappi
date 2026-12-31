@@ -53,7 +53,7 @@ test("mayopen b: P5b a tip a cinematic closes is not seen, and is the next one w
 	local w, c = L.settled()
 	local W = c.W
 	local m = W.Mod("UI.TipTexts")
-	m.list = { { id = "fly_or_summon", text = "Fly or summon? Wuber shows what flying costs and how long, before you book.", driver = false, screen = "home" },
+	m.list = { { id = "fly_or_summon", text = "Fly or summon? Wappi shows what flying costs and how long, before you book.", driver = false, screen = "home" },
 		{ id = "passphrase", text = "Drivers can show a two-word passphrase, so you know you've got the right Warlock.", driver = false, screen = "ride" } }
 	m.Show = function() return true end
 	if W.UI.Fold then W.UI.Fold.Fits = function() return true end end

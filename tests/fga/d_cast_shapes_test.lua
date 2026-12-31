@@ -51,7 +51,7 @@ local CASTING = { "string", "string", "number", "number", "number", "boolean", "
 local CHANNEL = { "string", "string", "number", "number", "number", "boolean", "boolean?", "number", "boolean", "number", "number?" }
 
 -- -- (tests/harness.lua:5516-5527). Real-game support: other addons on this client read it the same way (Polestar Core/Engine.lua:14318-14320 select(9, UnitCastingInfo("player")); ConsolePort
--- Targetring.lua:452-453 positions 1, 4, 5), and our own recorder reads the 9th (WuberRec/Snaps.lua:464). Wuber: DR.Travelling reads the 8th and 9th (Wuber/Drive/Queue.lua:1474-1479).
+-- Targetring.lua:452-453 positions 1, 4, 5), and our own recorder reads the 9th (WappiRec/Snaps.lua:464). Wappi: DR.Travelling reads the 8th and 9th (Wappi/Drive/Queue.lua:1474-1479).
 test("fga d UnitCastingInfo and UnitChannelInfo return the documented 11 values with the spell id in the 9th / 8th", function()
 	local w, d = ritualWorld()
 	local env = d.env
@@ -72,11 +72,11 @@ test("fga d UnitCastingInfo and UnitChannelInfo return the documented 11 values 
 	T.clean(w)
 end)
 
--- PROOF (fails today: FAKE MISSING World:castTravel). The behaviour a player relies on: a driver who casts Hearthstone (or a teleport) is about to leave, and Wuber must see it by the spell id
--- (Wuber/Drive/Queue.lua:1469-1483 DR.Travelling; the name path only works for English clients: "hearthstone", "astral recall", "teleport:"). A German client's Hearthstone is "Ruhestein".
+-- PROOF (fails today: FAKE MISSING World:castTravel). The behaviour a player relies on: a driver who casts Hearthstone (or a teleport) is about to leave, and Wappi must see it by the spell id
+-- (Wappi/Drive/Queue.lua:1469-1483 DR.Travelling; the name path only works for English clients: "hearthstone", "astral recall", "teleport:"). A German client's Hearthstone is "Ruhestein".
 -- The fake has no way to make a client cast anything but the ritual. Proposed: World:castTravel(client, spellID, seconds, localizedName): UnitCastingInfo("player") returns the 11 values
 -- with that id and name for that long, UNIT_SPELLCAST_SENT / START at the start and SUCCEEDED at the end (or INTERRUPTED if the player moves: not needed here).
-test("fga d a driver casting Hearthstone is seen as travelling by Wuber, by the spell id, whatever the client's language", function()
+test("fga d a driver casting Hearthstone is seen as travelling by Wappi, by the spell id, whatever the client's language", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
@@ -85,7 +85,7 @@ test("fga d a driver casting Hearthstone is seen as travelling by Wuber, by the 
 	ok(type(w.castTravel) == "function", "FAKE MISSING: World:castTravel(client, spellID, seconds, localizedName) (README of 15, item e)")
 	w:castTravel(d, 8690, 10, "Ruhestein")
 	w:advance(0.5)
-	eq(DR.Travelling(), true, "DR.Travelling() while the driver casts Hearthstone (8690) under a name Wuber does not know")
+	eq(DR.Travelling(), true, "DR.Travelling() while the driver casts Hearthstone (8690) under a name Wappi does not know")
 	w:advance(11)
 	eq(DR.Travelling(), false, "the cast is over")
 	T.clean(w)
@@ -196,7 +196,7 @@ test("fga d channel stage is seen after one 1 s step and after one 5 s step", fu
 	end
 end)
 
--- guard: GetBuildInfo's first four values are unchanged (Wuber reads the 2nd and 4th)
+-- guard: GetBuildInfo's first four values are unchanged (Wappi reads the 2nd and 4th)
 test("fga d guard: GetBuildInfo still starts 1.60.1 / 71037 / date / 16001", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)

@@ -1,4 +1,4 @@
--- Tests for "Eats facts" in lab/WuberLab/GameFacts6.lua:
+-- Tests for "Eats facts" in lab/WappiLab/GameFacts6.lua:
 --   1. panel row before "Show the answers" and EATS in G.IDS
 --   2. pressing "Eats facts" stores 14 item rows and 14 spell rows; a nil GetItemInfo gives "press again"
 --   3. a secret UnitLevel is stored as "secret"; on a Mage IsPlayerSpell/IsSpellKnown are read; trade calls checked; nothing sent
@@ -6,24 +6,24 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-H.ADDONS.WuberLab = LAB_DIR
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+H.ADDONS.WappiLab = LAB_DIR
 
 local function setup(class)
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = class or "WARLOCK", level = 60, money = 100000, addons = { "Wappi", "WappiLab" } })
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WuberLabDB and c.env.WuberLabDB.facts or {}
+	local f = c.env.WappiLabDB and c.env.WappiLabDB.facts or {}
 	return f[id] or {}
 end
 
 test("lab eats facts: panel row before Show the answers and EATS in G.IDS", function()
 	local w, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	local names = {}
 	for i, row in ipairs(G.PANEL) do names[row[1]] = i end
 	ok(names["Eats facts"], "Eats facts button in the panel")
@@ -36,7 +36,7 @@ end)
 
 test("lab eats facts: 14 items and 14 spells, nil GetItemInfo gives press again, nothing sent", function()
 	local w, c, done = setup("WARLOCK")
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	ok(type(G.EatsPress) == "function", "G.EatsPress exists")
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
@@ -77,7 +77,7 @@ end)
 
 test("lab eats facts: secret UnitLevel is stored as secret, Mage reads spellbook", function()
 	local w, c, done = setup("MAGE")
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	c.env.UnitLevel = function() return H.SECRET end
 	c.env.C_Spell.GetSpellName = function(id) return "Spell " .. tostring(id) end
 	c.env.IsPlayerSpell = function(id) return id == 10140 end

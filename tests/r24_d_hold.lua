@@ -79,7 +79,7 @@ test("r24 hold: the hold covers an animation on the texture itself, a grandparen
 	line:SetStartPoint("LEFT", f)
 	line:SetEndPoint("RIGHT", f)
 	local label = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-	label:SetText("Wuber")
+	label:SetText("Wappi")
 	w:advance(0.3)
 	local ag = fade(outer, 0, 1, 1)
 	ag:Play()
@@ -102,7 +102,7 @@ test("r24 hold: the hold covers an animation on the texture itself, a grandparen
 	done()
 end)
 
-test("r24 hold: WUBER_ALPHA_HOLD modes for SetAlpha: 'off' takes every change, 'drawn' also holds a drawn texture while it is hidden", function()
+test("r24 hold: WAPPI_ALPHA_HOLD modes for SetAlpha: 'off' takes every change, 'drawn' also holds a drawn texture while it is hidden", function()
 	local w, _, f, t, done = setup("off")
 	local ag = fade(f, 0, 1, 1)
 	ag:Play()

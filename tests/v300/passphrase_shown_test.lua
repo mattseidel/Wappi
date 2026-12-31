@@ -24,7 +24,7 @@ end
 -- the two words on the rider's page, or nil
 local function words(r)
 	local hit = r:findText("Passphrase: ", false, true)[1]
-	return hit and (hit.wuberText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")):match("^Passphrase: (%a+ %a+)\n")
+	return hit and (hit.wappiText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")):match("^Passphrase: (%a+ %a+)\n")
 end
 
 test("passphrase: a driver who shows it: the rider reads it all the time in the group, through every beacon, the driver's own two words", function()

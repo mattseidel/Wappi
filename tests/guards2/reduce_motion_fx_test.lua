@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, ANA, TESTCHAR = T.ANITA, T.ANA, T.TESTCHAR
 
--- guards Wuber/FX/Moments.lua:171, Wuber/FX/Effects.lua:307, Wuber/FX/Effects.lua:382, Wuber/FX/Effects.lua:384, Wuber/FX/Effects.lua:387
+-- guards Wappi/FX/Moments.lua:171, Wappi/FX/Effects.lua:307, Wappi/FX/Effects.lua:382, Wappi/FX/Effects.lua:384, Wappi/FX/Effects.lua:387
 test("guards2 b20 motion 1: SETTINGS reduceMotion refreshes live books, overlays hide on Light and Off, and Light keeps non-fullOnly moving", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, {})
@@ -53,7 +53,7 @@ test("guards2 b20 motion 1: SETTINGS reduceMotion refreshes live books, overlays
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:111, Wuber/FX/Effects.lua:114, Wuber/FX/Effects.lua:116, Wuber/FX/Effects.lua:124, Wuber/FX/Effects.lua:129
+-- guards Wappi/FX/Effects.lua:111, Wappi/FX/Effects.lua:114, Wappi/FX/Effects.lua:116, Wappi/FX/Effects.lua:124, Wappi/FX/Effects.lua:129
 test("guards2 b20 motion 2: TitleFirst, TitleForRung clamping and founder override, SheetInfo and BookInfo", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, {})
@@ -85,7 +85,7 @@ test("guards2 b20 motion 2: TitleFirst, TitleForRung clamping and founder overri
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:684, Wuber/FX/Effects.lua:685 (FX.Tether and its checks left with the tether in 2.6.0)
+-- guards Wappi/FX/Effects.lua:684, Wappi/FX/Effects.lua:685 (FX.Tether and its checks left with the tether in 2.6.0)
 test("guards2 b20 motion 3: FX.Clip", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, {})
@@ -107,7 +107,7 @@ test("guards2 b20 motion 3: FX.Clip", function()
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:700, Wuber/FX/Effects.lua:710, Wuber/FX/Effects.lua:732, Wuber/FX/Effects.lua:734
+-- guards Wappi/FX/Effects.lua:700, Wappi/FX/Effects.lua:710, Wappi/FX/Effects.lua:732, Wappi/FX/Effects.lua:734
 test("guards2 b20 motion 4: FX.TitleEmblem SetTitle switching/hiding and FX.MyTitle founder vs needDriven", function()
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local fClient = T.driver(w, ANITA, { spot = "Undercity" })

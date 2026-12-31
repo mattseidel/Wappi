@@ -1,4 +1,4 @@
--- Round 12 (Wuber 2.3.x fix round, TEST-FINDINGS-1119), agent C (rider): items 5, 8 and 9.
+-- Round 12 (Wappi 2.3.x fix round, TEST-FINDINGS-1119), agent C (rider): items 5, 8 and 9.
 -- Test names start "r12 c:". Loaded by run.lua with the module tests' helpers.
 --   5. The Confirm dial: the verdict, the line under it and the knob agree (the author's screenshot:
 --      "Fly about 5 min / Summon ~2 min · 55s" said "Flying wins / 3 min faster").
@@ -16,7 +16,7 @@ local MIA = "Mia Runner"
 local function texts(c) return list(c:visibleTexts(), " | ") end
 
 -- a rider with one open driver to Undercity (50s, empty queue: the summon takes about 2 min),
--- a 10% tip (55s in all, as Wuber's), flying `fly` seconds, the flight's price `cost` (nil: unknown)
+-- a 10% tip (55s in all, as Wappi's), flying `fly` seconds, the flight's price `cost` (nil: unknown)
 local function riderWorld(fly, cost)
 	local w = newWorld()
 	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768 })
@@ -52,7 +52,7 @@ local function dialOf(fly, cost)
 end
 
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
-local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
+local function said(time, cost) return cost:IsShown() and time.wappiText .. " · " .. cost.wappiText or time.wappiText end
 
 -- (3.0.0) the whole price is written in the fare's colour (it was only its number, by a colour code)
 local function inFare(W, fs)
@@ -61,10 +61,10 @@ local function inFare(W, fs)
 	return math.abs(r - x) + math.abs(g - y) + math.abs(b - z) < 0.01
 end
 
--- (3.0.0) Wuber says no more what time is worth. With the summon ahead and no flight price known the verdict has said all: no line under it,
+-- (3.0.0) Wappi says no more what time is worth. With the summon ahead and no flight price known the verdict has said all: no line under it,
 -- and nothing on the page that reads as if flying were the faster one.
 local function noWorth(r, dial)
-	eq(dial.line.wuberText or "", "", "no line under the verdict")
+	eq(dial.line.wappiText or "", "", "no line under the verdict")
 	for _, s in ipairs(r:visibleTexts()) do
 		ok(not s:find("worth", 1, true) and not s:find("faster", 1, true), "nothing about what time is worth, and nobody named faster: " .. s)
 	end
@@ -77,8 +77,8 @@ test("r12 c: confirm dial - the author's 19 Nov state (fly about 5 min, summon ~
 	local w, r, dial = dialOf(280, nil)
 	eq(said(dial.summonText, dial.sumCost), "30 sec · costing 55s", "the summon side (19 Nov screenshot said ~2 min; a ready driver is now W.SUMMON_SECS)")
 	ok(inFare(r.W, dial.sumCost), "its price is gold")
-	eq(dial.flyText.wuberText, "about 5 min", "the fly side as on the screenshot")
-	eq(dial.verdict.wuberText, "Summon wins by about 4 min", "the verdict (a ready driver now takes 30 s, not 2 min)")
+	eq(dial.flyText.wappiText, "about 5 min", "the fly side as on the screenshot")
+	eq(dial.verdict.wappiText, "Summon wins by about 4 min", "the verdict (a ready driver now takes 30 s, not 2 min)")
 	ok(dial.p > 0.5, "the knob leans to Summon: " .. tostring(dial.p))
 	-- the line under it must not read as if flying were the faster one
 	noWorth(r, dial)
@@ -88,7 +88,7 @@ end)
 test("r12 c: confirm dial - summon wins: the headline's time and the line's agree, the knob leans to Summon", function()
 	-- 600 s flying - 120 s wait = 8 min saved, worth about 1g 33s: more than the 55s fare
 	local w, r, dial = dialOf(600, nil)
-	eq(dial.verdict.wuberText, "Summon wins by about 10 min", "the verdict")
+	eq(dial.verdict.wappiText, "Summon wins by about 10 min", "the verdict")
 	ok(dial.p > 0.5, "the knob leans to Summon: " .. tostring(dial.p))
 	noWorth(r, dial)
 	clean(w)
@@ -97,18 +97,18 @@ end)
 test("r12 c: confirm dial - about the same: the knob in the middle, the line names the summon", function()
 	-- 300 s - 120 s = 3 min, worth 50s against 55s: within 10s
 	local w, r, dial = dialOf(210, nil)
-	eq(dial.verdict.wuberText, "About the same", "the verdict")
+	eq(dial.verdict.wappiText, "About the same", "the verdict")
 	ok(dial.p > 0.4 and dial.p < 0.6, "the knob near the middle: " .. tostring(dial.p))
-	eq(dial.line.wuberText, "Summon is about 3 min faster", "the line")
+	eq(dial.line.wappiText, "Summon is about 3 min faster", "the line")
 	clean(w)
 end)
 
 test("r12 c: confirm dial - flying wins with a known flight price: cheaper and slower, the line from the summon's side", function()
 	-- 190 s - 120 s = 70 s ("1 min"), worth about 19s; the summon costs 32s more than the 23s flight
 	local w, r, dial = dialOf(100, 2300)
-	eq(dial.verdict.wuberText, "Flying is 32s cheaper, about 1 min slower", "the verdict (plain money, BRIEF22 C1)")
+	eq(dial.verdict.wappiText, "Flying is 32s cheaper, about 1 min slower", "the verdict (plain money, BRIEF22 C1)")
 	ok(dial.p < 0.5, "the knob leans to Fly: " .. tostring(dial.p))
-	eq(dial.line.wuberText, "Summon is about 1 min faster · Net " .. G("32" .. SI) .. " vs flying", "the line")
+	eq(dial.line.wappiText, "Summon is about 1 min faster · Net " .. G("32" .. SI) .. " vs flying", "the line")
 	clean(w)
 end)
 
@@ -123,7 +123,7 @@ test("r12 c: fold on a 4K-like screen - the window has its scale from login; ope
 	T.settle(w)
 	local W, UI = r.W, r.W.UI
 	W.db.coach = true
-	local win = r.env.WuberFrame
+	local win = r.env.WappiFrame
 	ok(win, "the window is built at login")
 	local want = UI.WantedScale()
 	ok(math.abs(want - UI.DEFAULT_SCALE) < 0.001, "room for the usual 1.15 here: " .. tostring(want))

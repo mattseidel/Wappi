@@ -24,7 +24,7 @@ ADDRESS = "someone" + "@" + "example.org"
 class FakeRunner(pr.Runner):
     """Records every command that would do something; read-only git/gh answers come from the arguments."""
 
-    def __init__(self, repo, dry_run=False, branch="claude/12", files=("Wuber/Core/Base.lua",), deleted=(),
+    def __init__(self, repo, dry_run=False, branch="claude/12", files=("Wappi/Core/Base.lua",), deleted=(),
                  dirty="", main_checkout=False, fail=None, codes=None, open_pr="", gh_ok=True, tree=None, pub=PUB, on_long=False):
         super().__init__(repo, dry_run, io.StringIO())
         self.branch, self.dirty, self.main_checkout = branch, dirty, main_checkout
@@ -34,7 +34,7 @@ class FakeRunner(pr.Runner):
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, "w").close()
         self.fail, self.codes, self.open_pr, self.gh_ok, self.pub = fail, codes or {}, open_pr, gh_ok, pub
-        self.tree = tree if tree is not None else {"Wuber/Core/Base.lua": "local x = 1\n", "README.md": "Wuber\n"}
+        self.tree = tree if tree is not None else {"Wappi/Core/Base.lua": "local x = 1\n", "README.md": "Wappi\n"}
         self.ran, self.queries, self.archived = [], [], []
         self.on_long = on_long
         self.base = "origin/" + LONG if on_long else "origin/main"
@@ -173,7 +173,7 @@ class T(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertEqual(r.kinds(), ["check.lua", "suite-par.sh"] + SENT)
         self.assertEqual(r.ran[1][1][-3:], ["tools/suite-par.sh", ".", "16"])
-        self.assertEqual(r.ran[1][2]["WUBER_LUA"], "lua5.1")
+        self.assertEqual(r.ran[1][2]["WAPPI_LUA"], "lua5.1")
         self.assertEqual(r.archived, [SHA])
         self.assertEqual(r.ran[2][1], ["git", "push", "origin", SHA + ":refs/heads/claude/12"])
         create = r.ran[4][1]
@@ -183,7 +183,7 @@ class T(unittest.TestCase):
         for s in ("## What changed\nThe fold keeps its place.", "## Why\nIt jumped back.", "Fixes #12",
                   "fold_test: keeps its place (failed before).", "4955 passed, 0 failed, 6 pending",
                   "check: 112 files", "public list 0 hits", "rules from the base",
-                  "layout check: not run (no file under Wuber/UI/ changed)", "private list not run"):
+                  "layout check: not run (no file under Wappi/UI/ changed)", "private list not run"):
             self.assertIn(s, r.body)
         self.assertIn("https://github.com/o/r/pull/77", out)
         self.assertFalse(os.path.exists(create[create.index("--body-file") + 1]))   # its temp file is gone
@@ -211,8 +211,8 @@ class T(unittest.TestCase):
             pr.parse_args(args)
 
     def test_refuses_main_checkout_uncommitted_and_untracked_files_and_no_gh(self):
-        for kw, words in (({"main_checkout": True}, "main checkout"), ({"dirty": " M Wuber/Core/Base.lua"}, "uncommitted"),
-                          ({"dirty": "?? Wuber/Core/New.lua"}, "untracked"), ({"gh_ok": False}, "gh is missing"),
+        for kw, words in (({"main_checkout": True}, "main checkout"), ({"dirty": " M Wappi/Core/Base.lua"}, "uncommitted"),
+                          ({"dirty": "?? Wappi/Core/New.lua"}, "untracked"), ({"gh_ok": False}, "gh is missing"),
                           ({"files": ()}, "no commits")):
             code, r, out = self.go(**kw)
             self.assertEqual((code, r.ran), (2, []), kw)
@@ -220,7 +220,7 @@ class T(unittest.TestCase):
 
     def test_every_failing_check_stops_before_the_push(self):
         cases = ((("check.lua",), {}, []), (("suite-par.sh",), {}, ["check.lua"]),
-                 (("layout-check.lua",), {"files": ("Wuber/UI/Fold.lua",)}, ["check.lua", "suite-par.sh"]),
+                 (("layout-check.lua",), {"files": ("Wappi/UI/Fold.lua",)}, ["check.lua", "suite-par.sh"]),
                  (("test_",), {"files": ("tools/x.py", "tools/test_x.py")}, ["check.lua", "suite-par.sh"]))
         for (fail,), kw, before in cases:
             code, r, out = self.go(fail=fail, **kw)
@@ -289,19 +289,19 @@ class T(unittest.TestCase):
         self.assertNothingSent(r)
 
     def test_ui_change_adds_the_layout_check(self):
-        code, r, _ = self.go(files=("Wuber/UI/Fold.lua", "Wuber/Core/Base.lua"))
+        code, r, _ = self.go(files=("Wappi/UI/Fold.lua", "Wappi/Core/Base.lua"))
         self.assertEqual(code, 0)
         self.assertEqual(r.kinds()[:3], ["check.lua", "suite-par.sh", "layout-check.lua"])
         self.assertEqual(r.ran[2][1][-1], "tools/layout-check.lua")
         self.assertIn("layout check: pass", r.body)
         self.assertIn(("layout-check.lua", 1800), r.timeouts)
-        code, r, _ = self.go(["--quick"], files=("Wuber/UI/Fold.lua",))
+        code, r, _ = self.go(["--quick"], files=("Wappi/UI/Fold.lua",))
         self.assertEqual(r.kinds()[:3], ["check.lua", "tests-for.lua", "layout-check.lua"])
-        self.assertEqual(r.ran[1][1][-2:], ["--run", "Wuber/UI/Fold.lua"])
-        self.assertEqual(r.ran[2][1][-2:], ["--files", "Wuber/UI/Fold.lua"])
+        self.assertEqual(r.ran[1][1][-2:], ["--run", "Wappi/UI/Fold.lua"])
+        self.assertEqual(r.ran[2][1][-2:], ["--files", "Wappi/UI/Fold.lua"])
 
-    def test_a_deleted_ui_or_wuber_file_gets_the_full_runs(self):
-        code, r, out = self.go(["--quick"], files=("Wuber/Core/Base.lua",), deleted=("Wuber/UI/Old.lua",))
+    def test_a_deleted_ui_or_wappi_file_gets_the_full_runs(self):
+        code, r, out = self.go(["--quick"], files=("Wappi/Core/Base.lua",), deleted=("Wappi/UI/Old.lua",))
         self.assertEqual(code, 0, out)
         self.assertEqual(r.kinds()[:3], ["check.lua", "suite-par.sh", "layout-check.lua"])
         self.assertEqual(r.ran[2][1][-1], "tools/layout-check.lua")
@@ -326,7 +326,7 @@ class T(unittest.TestCase):
         self.assertIn("already open", out)
 
     def test_dry_run_runs_nothing_and_prints_the_text(self):
-        code, r, out = self.go(["--dry-run", "--issue", "#12", "--draft"], files=("Wuber/UI/Fold.lua",))
+        code, r, out = self.go(["--dry-run", "--issue", "#12", "--draft"], files=("Wappi/UI/Fold.lua",))
         self.assertEqual(code, 0, out)
         self.assertEqual((r.ran, r.archived), ([], []))
         for s in ("would run: lua5.1 tools/check.lua", "would run: bash tools/suite-par.sh . 16",

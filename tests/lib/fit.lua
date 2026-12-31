@@ -5,7 +5,7 @@
 local H = require("harness")
 local S = H.state
 
-local cached = package.loaded["wuber_test_fit"]
+local cached = package.loaded["wappi_test_fit"]
 if cached then return cached end
 
 local E_mod, Run_mod
@@ -32,7 +32,7 @@ local Fit = {}
 local cachedDefaultScale = nil
 local function readDefaultScale()
 	if cachedDefaultScale then return cachedDefaultScale end
-	local path = H.ADDONS.Wuber .. "/UI/Kit.lua"
+	local path = H.ADDONS.Wappi .. "/UI/Kit.lua"
 	local f = assert(io.open(path, "rb"), "Fit.defaultScale: cannot open " .. path)
 	local src = f:read("*a")
 	f:close()
@@ -219,7 +219,7 @@ local function checkOnce(c, root, opts, want, isSweep, prefix)
 	local function tempTag(f)
 		if f and S[f] and E.tagOf(f) == nil then
 			restored[#restored + 1] = { f = f, prev = S[f].lcTag }
-			S[f].lcTag = "Wuber"
+			S[f].lcTag = "Wappi"
 		end
 	end
 	if root then
@@ -229,10 +229,10 @@ local function checkOnce(c, root, opts, want, isSweep, prefix)
 		local ui = c and c.W and c.W.UI and c.W.UI.state
 		if ui and ui.phone then tempTag(ui.phone) end
 		if env then
-			tempTag(env.WuberFrame)
-			tempTag(env.WuberDriveButton)
-			tempTag(env.WuberDriveMini)
-			tempTag(env.WuberTip)
+			tempTag(env.WappiFrame)
+			tempTag(env.WappiDriveButton)
+			tempTag(env.WappiDriveMini)
+			tempTag(env.WappiTip)
 		end
 	end
 
@@ -452,5 +452,5 @@ function Fit.expect(T, c, root, opts)
 	return probs
 end
 
-package.loaded["wuber_test_fit"] = Fit
+package.loaded["wappi_test_fit"] = Fit
 return Fit

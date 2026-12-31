@@ -177,7 +177,7 @@ test("v3 slots eats Mage: Advertise deliveries posts one line with one click, al
 	X.twice(S, S.m, "Advertise deliveries", 1, 0.2)
 	local n, line = posts()
 	eq(n, 1, "one line")
-	ok(line:find("[Wuber Eats]", 1, true) and line:find("50s", 1, true), "about food and water, with the fee: " .. tostring(line))
+	ok(line:find("[Wappi Eats]", 1, true) and line:find("50s", 1, true), "about food and water, with the fee: " .. tostring(line))
 	ok(not line:lower():find("portal", 1, true), "and nothing else for sale")
 	ok(not X.button(S.m, "Advertise deliveries"), "the button says how long until the next: " .. X.words(S.m))
 	X.done(S)

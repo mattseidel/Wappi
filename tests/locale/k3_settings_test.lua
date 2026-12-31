@@ -1,4 +1,4 @@
--- Wave 3 tests of the Settings screen (Wuber/UI/Settings/Rows, Pages, Find, Panel): (1) the tables of words these files
+-- Wave 3 tests of the Settings screen (Wappi/UI/Settings/Rows, Pages, Find, Panel): (1) the tables of words these files
 -- keep from load time (NOTES, KEYWORDS, SENDING, LISTWORDS, HELP, SECTIONS, HINTS) follow the language when it changes
 -- after the files have loaded (W.LWords); (2) sentences, counts and the keys that had two meanings read the client's
 -- language with their values filled in, and an English client reads the exact old English.
@@ -33,10 +33,10 @@ local function germanClient(w, gateOn)
 	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = "deDE",
 		languageOn = gateOn or nil,
 		languageOff = (not gateOn) and "deDE" or nil,
-		saved = (not gateOn) and { Wuber = { languageTest = true } } or nil,
+		saved = (not gateOn) and { Wappi = { languageTest = true } } or nil,
 		allowMissing = not T.HAVE_UI,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
 			return nil
 		end })
 	T.settle(w)
@@ -67,12 +67,12 @@ end
 
 local ENGLISH = {
 	listNote = "Note for riders", why = "it has a long number in it",
-	notes = "Wuber won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride.",
-	sending = "What Wuber sends",
+	notes = "Wappi won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride.",
+	sending = "What Wappi sends",
 	kw = "privacy limits limit hidden messages message whispers sending sent spam rate how many often chat addon thank thanks",
-	helpTitle = "How Wuber finds drivers",
+	helpTitle = "How Wappi finds drivers",
 	help1 = "Nobody there? Click Ping drivers, or Tell me when a driver opens.",
-	helpFoot = "Wuber answers riders and thanks your driver for you. Settings can turn both off.",
+	helpFoot = "Wappi answers riders and thanks your driver for you. Settings can turn both off.",
 	section = "Riding", sectionTip = "Look, size and Check my game.", hint = "Search settings",
 }
 
@@ -124,7 +124,7 @@ test("locale k3 settings: the help page and the search hint show the language af
 	local st = openSettings(c, w)
 	c.W.UI.OpenHelp()
 	w:advance(1)
-	ok(#c:findText(MARK .. "How Wuber finds drivers", false, true) > 0, "the help title is German (" .. table.concat(c:visibleTexts(), " | ") .. ")")
+	ok(#c:findText(MARK .. "How Wappi finds drivers", false, true) > 0, "the help title is German (" .. table.concat(c:visibleTexts(), " | ") .. ")")
 	T.clean(w)
 end)
 
@@ -148,7 +148,7 @@ test("locale k3 settings: sentences, plurals and the keys with two meanings are 
 	Rows.resetDone(2, function() end, "same")
 	w:advance(1)
 	ok(#r:findText("[de] 2 settings reset.", false, true) > 0, "Rows: the reset toast (plural)")
-	eq(Rows.aboutText(), "[de] Wuber " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/wuber opens this app.", "Rows: the footer")
+	eq(Rows.aboutText(), "[de] Wappi " .. tostring(r.W.VERSION or "") .. " · summons on demand\n/wappi opens this app.", "Rows: the footer")
 	-- Pages
 	r.W.PioneerNames = function() return { drivers = { "Ann", "Bob" }, riders = { "Cy" } } end
 	local credits = Pages.creditsText()

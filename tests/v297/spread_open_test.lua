@@ -46,7 +46,7 @@ end
 local function firstDriver(w, ds, seed, refused, limit, dir)
 	local name = "Rid" .. string.char(96 + seed) .. " Er"
 	for i = 1, refused do w:disableChannel(chan(ds[1]).Name(i), function(c) return c.player.name == name end) end
-	local r = Swarm.addClient(w, name, { light = true, addonDirs = dir and { Wuber = dir } or nil })
+	local r = Swarm.addClient(w, name, { light = true, addonDirs = dir and { Wappi = dir } or nil })
 	w:advance(40)
 	eq(lists(r), false, "setup: she knows nobody")
 	Swarm.setWindow(r, true)
@@ -68,7 +68,7 @@ local function found(count, soon, dir)
 	for seed = 1, count do
 		local w, ds = crowd(seed, 20)
 		local s, r = firstDriver(w, ds, seed, 3, 60, dir)
-		if dir then ok(r.W.VERSION ~= ds[1].W.VERSION, "setup: the rider's Wuber is an older one: " .. r.W.VERSION) end
+		if dir then ok(r.W.VERSION ~= ds[1].W.VERSION, "setup: the rider's Wappi is an older one: " .. r.W.VERSION) end
 		said[#said + 1] = s and ("%.1f"):format(s) or "never"
 		if not s then never = never + 1 elseif s <= 15 then n = n + 1 end
 		done(w)

@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Fold (Wuber/UI/Fold.lua).
+-- Bug hunt wave 4 promises for UI.Fold (Wappi/UI/Fold.lua).
 -- Prefix: b7fold.
 return function(Hunt)
 	local function ui(ctx)
@@ -15,7 +15,7 @@ return function(Hunt)
 	local function openHome(ctx)
 		if inCombat(ctx) then ctx:na("in combat") end
 		if not shown(ctx) then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/wappi")
 			ctx:advance(2.2)
 		end
 		if not shown(ctx) then ctx:cannot("window did not open") end
@@ -27,7 +27,7 @@ return function(Hunt)
 		id = "b7fold.simple_mode_never_unfolds",
 		area = "Fold",
 		text = "When Simple mode is active (Advanced off), the window stays narrow and never unfolds.",
-		source = "Wuber/UI/Fold.lua:118-120",
+		source = "Wappi/UI/Fold.lua:118-120",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -50,7 +50,7 @@ return function(Hunt)
 		id = "b7fold.always_narrow_never_unfolds",
 		area = "Fold",
 		text = "Setting WindowWide(false) (Always narrow) keeps the window folded even on foldable pages.",
-		source = "Wuber/UI/Fold.lua:599-607",
+		source = "Wappi/UI/Fold.lua:599-607",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -74,7 +74,7 @@ return function(Hunt)
 		id = "b7fold.toggle_flips_and_saves_page_choice",
 		area = "Fold",
 		text = "Toggling the fold on a foldable page flips IsUnfolded and saves the choice for that page.",
-		source = "Wuber/UI/Fold.lua:578-590",
+		source = "Wappi/UI/Fold.lua:578-590",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -100,7 +100,7 @@ return function(Hunt)
 		id = "b7fold.reset_clears_narrow_and_page_choices",
 		area = "Fold",
 		text = "Fold.Reset clears Always narrow and per-page fold choices back to Auto.",
-		source = "Wuber/UI/Fold.lua:593-597",
+		source = "Wappi/UI/Fold.lua:593-597",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -127,7 +127,7 @@ return function(Hunt)
 		id = "b7fold.combat_blocks_toggle",
 		area = "Fold",
 		text = "In combat, Fold.Toggle does not change the window width.",
-		source = "Wuber/UI/Fold.lua:554-560,578-585",
+		source = "Wappi/UI/Fold.lua:554-560,578-585",
 		kind = "scenario",
 		needs = { phone = "home" },
 		check = function(ctx)
@@ -151,7 +151,7 @@ return function(Hunt)
 		id = "b7fold.fits_reports_combat_in_combat",
 		area = "Fold",
 		text = "While in combat, Fold.Fits returns false with reason 'combat'.",
-		source = "Wuber/UI/Fold.lua:31-34,552",
+		source = "Wappi/UI/Fold.lua:31-34,552",
 		kind = "scenario",
 		check = function(ctx)
 			local F = ctx.W.UI.Fold
@@ -168,8 +168,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b7fold.unfolded_width_is_wide",
 		area = "Fold",
-		text = "When unfolded, the main Wuber window width is wider than the 360-px folded width.",
-		source = "Wuber/UI/Fold.lua:16-18,474",
+		text = "When unfolded, the main Wappi window width is wider than the 360-px folded width.",
+		source = "Wappi/UI/Fold.lua:16-18,474",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -193,8 +193,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b7fold.folded_width_is_narrow",
 		area = "Fold",
-		text = "When folded, the main Wuber window width returns to the narrow phone width.",
-		source = "Wuber/UI/Fold.lua:16-18,497",
+		text = "When folded, the main Wappi window width returns to the narrow phone width.",
+		source = "Wappi/UI/Fold.lua:16-18,497",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -217,7 +217,7 @@ return function(Hunt)
 		id = "b7fold.unfoldable_page_returns_nil_page",
 		area = "Fold",
 		text = "On a page not in the foldable list, Fold.Toggle does nothing and returns false.",
-		source = "Wuber/UI/Fold.lua:76-77,580",
+		source = "Wappi/UI/Fold.lua:76-77,580",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -237,8 +237,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b7fold.hidden_window_folds_on_close",
 		area = "Fold",
-		text = "Closing an unfolded Wuber window hides the side pane.",
-		source = "Wuber/UI/Fold.lua:507-509,563",
+		text = "Closing an unfolded Wappi window hides the side pane.",
+		source = "Wappi/UI/Fold.lua:507-509,563",
 		kind = "scenario",
 		needs = { phone = "home" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -255,7 +255,7 @@ return function(Hunt)
 			if shown(ctx) then ctx:na("window did not close on Escape") end
 			local pane = F.Pane and F.Pane()
 			if pane and pane:IsShown() then
-				ctx:fail("Side pane stayed shown after closing the Wuber window.", "")
+				ctx:fail("Side pane stayed shown after closing the Wappi window.", "")
 			end
 		end,
 	}

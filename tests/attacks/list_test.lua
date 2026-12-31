@@ -2,7 +2,7 @@
 -- proof: every attack below has a test, every green one has a break that turns it red, every known red has a change that turns it
 -- green, and every one of those changes still fits today's source. Run through tests/run.lua.
 local T = ...
-if os.getenv("WUBER_PROVE") == "1" then return end -- (that run is the proof itself: tests/lib/attacks.lua)
+if os.getenv("WAPPI_PROVE") == "1" then return end -- (that run is the proof itself: tests/lib/attacks.lua)
 local A = dofile(T.dir .. "/lib/attacks.lua")(T)
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -128,9 +128,9 @@ test("attacks list: every change of tests/attacks/breaks.lua still fits the addo
 end)
 
 test("attacks list: version 3 is not released with a known red", function()
-	local toc = T.readFile(H.ADDONS.Wuber .. "/Wuber.toc")
+	local toc = T.readFile(H.ADDONS.Wappi .. "/Wappi.toc")
 	local major, rest = toc:match("## Version:%s*(%d+)%.([^\r\n]*)")
-	ok(major, "the version in Wuber.toc")
+	ok(major, "the version in Wappi.toc")
 	if tonumber(major) >= 3 and not rest:find("%a") then eq(next(A.red), nil, "known reds left in " .. major .. "." .. rest) end
 end)
 

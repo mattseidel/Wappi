@@ -50,7 +50,7 @@ real("v3 polish: a verdict of two lines never ends in one word alone, and takes 
 		for wide = 180, 340, 8 do
 			r.W.Theme.FitPart(dial, wide)
 			local fs = dial.verdict
-			local lines, need = fs:GetNumLines(), r.W.Theme.FitWidth(fs, fs.wuberText)
+			local lines, need = fs:GetNumLines(), r.W.Theme.FitWidth(fs, fs.wappiText)
 			ok(lines <= math.max(1, math.ceil(need / (wide - 16) * 1.35)), wide .. ": no line more: " .. lines)
 			if lines == 2 then
 				two = two + 1
@@ -76,22 +76,22 @@ real("v3 polish: the picture of the trade gives the goods the room their names n
 	end
 end)
 
-test("v3 polish: the main button of every page of Wuber Eats is bold, as T.MainButton is, and the one under it is not", function()
+test("v3 polish: the main button of every page of Wappi Eats is bold, as T.MainButton is, and the one under it is not", function()
 	local S = X.scene()
 	X.sheet(S)
 	local page = S.b.W.Mod("UI.Eats.Card").page.frame
 	local order = X.button(S.b, "Order \194\183")
-	eq(order.label.wuberWeight, "bold", "Order")
-	eq(page.shop.cancel.label.wuberWeight, "medium", "Cancel")
+	eq(order.label.wappiWeight, "bold", "Order")
+	eq(page.shop.cancel.label.wappiWeight, "medium", "Cancel")
 	X.press(S, S.b, "Order \194\183")
 	S.w:advance(1)
 	X.press(S, S.m, "Accept")
 	S.w:advance(1)
 	X.near(S)
-	eq((X.button(S.b, "I got it")).label.wuberWeight, "bold", "I got it")
+	eq((X.button(S.b, "I got it")).label.wappiWeight, "bold", "I got it")
 	X.press(S, S.b, "I got it")
 	S.w:advance(1)
-	eq((X.button(S.b, "Order again")).label.wuberWeight, "bold", "Order again")
+	eq((X.button(S.b, "Order again")).label.wappiWeight, "bold", "Order again")
 	X.done(S)
 end)
 
@@ -130,7 +130,7 @@ end)
 test("v3 polish: a time that ends in a shortened word does not give its sentence two full stops", function()
 	local w = T.newWorld()
 	w:setLocale("deDE")
-	local r = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", locale = "deDE", languageOn = true })
+	local r = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE", locale = "deDE", languageOn = true })
 	T.settle(w)
 	local mine, theirs = r.W.Mod("UI.Rider.Booking").OwnLines({ fare = 20000, wait = 30, own = { state = "walk", from = "Thunder Bluff", flight = 420, ride = 660, total = 1080 } })
 	ok(theirs:find("Sek%.$"), "control: the shortened word is at the end: " .. theirs)
@@ -142,8 +142,8 @@ real("v3 polish: words in the middle under the trade and over the button take ev
 	local w, r = booking()
 	local l = r.W.Mod("UI.Rider.Pay").wordsOf(r.env.UIParent, "body", "fare", "CENTER", "bold")
 	l:SetPoint("CENTER", r.env.UIParent, "CENTER", 0, 0)
-	l:Say("Wuber: a guild ride of 50s \194\183 nothing to pay")
-	local need = r.W.Theme.FitWidth(l.text, l.text.wuberText)
+	l:Say("Wappi: a guild ride of 50s \194\183 nothing to pay")
+	local need = r.W.Theme.FitWidth(l.text, l.text.wappiText)
 	local wide = need - 40 -- (the last word alone would not fit)
 	l:Fit(wide)
 	eq(l.text:GetNumLines(), 2)

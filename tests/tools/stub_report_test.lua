@@ -1,4 +1,4 @@
--- Tests of tools/stub-report.lua: the warning-only count of tests that replace one of Wuber's own functions.
+-- Tests of tools/stub-report.lua: the warning-only count of tests that replace one of Wappi's own functions.
 -- A test that sets W.Faction to a function returning "Horde" (the real one says "H") proves nothing about the
 -- addon; the report makes such stubs visible. It never changes a gate's result.
 -- Loaded by tests/run.lua with its helper table T.

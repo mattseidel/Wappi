@@ -16,7 +16,7 @@ local function rider(o)
 	o = o or {}
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", screenW = 1365, screenH = 768,
-		saved = { Wuber = { coach = true, advanced = o.simple ~= true, suggestions = true, groupFinder = false } } })
+		saved = { Wappi = { coach = true, advanced = o.simple ~= true, suggestions = true, groupFinder = false } } })
 	T.settle(w)
 	w:advance(20)
 	local W = r.W
@@ -332,7 +332,7 @@ test("v3 home data: no line about the OpenMap addon on the page, in either mode"
 end)
 
 -- (3.0.0) Every channel refused the player: the one sentence that helps was small and orange over "No drivers online" and a bell that could never ring.
-test("v3 home data: no channel lets Wuber in: the page says that first and offers nothing that cannot work", function()
+test("v3 home data: no channel lets Wappi in: the page says that first and offers nothing that cannot work", function()
 	local w, _, W, Mod = rider()
 	W.ChannelNote = function() return "Leave one channel.", "refused" end
 	W.UI.Share.Hears = function() return "GUILD" end
@@ -353,7 +353,7 @@ test("v3 home data: no channel lets Wuber in: the page says that first and offer
 end)
 
 -- (3.0.0) A few seconds after the login nobody has been heard yet: that is not "nobody is online".
-test("v3 home data: until Wuber has listened the page says Searching, never that nobody is there", function()
+test("v3 home data: until Wappi has listened the page says Searching, never that nobody is there", function()
 	local w, _, W, Mod = rider()
 	local yet = true
 	W.NotListenedYet = function() return yet end

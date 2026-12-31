@@ -37,10 +37,10 @@ local clock, getinfo, floor = os.clock, debug.getinfo, math.floor
 FC.STEP = 1000 -- "deep": instructions between two samples
 local DELIVERY = { ["addon whisper"] = true, ["addon channel"] = true, ["addon group"] = true, ["addon guild"] = true }
 
--- "@.../Wuber/Net/Base.lua" -> "Wuber/Net/Base.lua"; the harness and the test libraries by their place under tests/
+-- "@.../Wappi/Net/Base.lua" -> "Wappi/Net/Base.lua"; the harness and the test libraries by their place under tests/
 local function shortSrc(src)
 	src = tostring(src or "?"):gsub("\\", "/"):gsub("^@", "")
-	return src:match("^.*/(Wuber/.+)$") or src:match("^.*/(tests/.+)$") or src:match("([^/]+)$") or src
+	return src:match("^.*/(Wappi/.+)$") or src:match("^.*/(tests/.+)$") or src:match("([^/]+)$") or src
 end
 FC.shortSrc = shortSrc
 
@@ -220,7 +220,7 @@ function Meter:figures()
 			for k, incl in pairs(s.incl) do
 				local src, line = k:match("^(.*):(%-?%d+)$")
 				local file = shortSrc(src)
-				if file:sub(1, 6) == "Wuber/" then list[#list + 1] = { where = file .. ":" .. line, name = self.fnName[k] or nil, incl = incl } end
+				if file:sub(1, 6) == "Wappi/" then list[#list + 1] = { where = file .. ":" .. line, name = self.fnName[k] or nil, incl = incl } end
 			end
 			table.sort(list, function(a, b) if a.incl ~= b.incl then return a.incl > b.incl end return a.where < b.where end)
 			out.worstSlices[i] = { cost = s.cost, where = s.where, at = s.at - t0, fns = list }
@@ -233,14 +233,14 @@ end
 -- The client's own data
 ---------------------------------------------------------------------------
 -- An estimate in bytes of the Lua data the addon of client c holds, by where it hangs:
---   "saved WuberDB.<key>[.<key>]"   the saved variables (what is written to disk at logout and read at every login)
+--   "saved WappiDB.<key>[.<key>]"   the saved variables (what is written to disk at logout and read at every login)
 --   "W.<field>"                     a table in the addon's own table
 --   "<file>:<name>"                 a table a function of that file keeps as an upvalue (a file's own "local x = {}")
 -- A table or string is counted once, for the first label that reaches it (the saved variables first). The sizes are those
 -- of a 64-bit Lua 5.1: 64 bytes a table, 16 an array slot, 40 a hash slot (rounded up to a power of two), 25 and its
 -- length a string, 40 a function. Not counted: the game's own objects behind frames and textures, the other addons, and
 -- strings shared with them. Compare two snapshots; a single figure is rough.
-local SAVED_NAMES = { "WuberDB" }
+local SAVED_NAMES = { "WappiDB" }
 
 function FC.heap(c)
 	local w = c.world
@@ -254,7 +254,7 @@ function FC.heap(c)
 		local i = getinfo(fn, "S")
 		if not i or i.what == "C" then return false end
 		local src = shortSrc(i.source)
-		return src:sub(1, 6) == "Wuber/", src
+		return src:sub(1, 6) == "Wappi/", src
 	end
 	local function walk(root)
 		local bytes = 0

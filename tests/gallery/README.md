@@ -1,6 +1,6 @@
 # The gallery
 
-Draws Wuber's screens outside the game, from made-up data, and checks their layout.
+Draws Wappi's screens outside the game, from made-up data, and checks their layout.
 
 ```
 python tools/gallery.py trips.            your screen: both widths, English and the nine languages, drawn and checked
@@ -13,7 +13,7 @@ Each picture is drawn twice, over a night scene and over a snowy day (`backdrops
 the darkest and the lightest world. `--over night` draws one of them, `dusk` and `black` are plain. A pixel of the player's screen is 2 x 2
 in the picture (`--zoom`), so a line one pixel thick looks like one; `--on 3840x2160@1` draws another monitor.
 Problems are printed one a line; the last line also counts the known ones. Exit code: 0 no problems, 1 layout problems, 2 something could
-not run (a Lua error in the screen is one, also when Wuber caught it itself).
+not run (a Lua error in the screen is one, also when Wappi caught it itself).
 
 `python tools/gallery.py --parts` draws the shared parts themselves instead of a screen (`parts.lua`): every kind of card, rows, buttons,
 boxes to type in, sheets, floating cards and the portal, on nine pages. `--parts sheet,rows` draws some of them; `--looks`, `--themes`,
@@ -29,9 +29,9 @@ One new file, `tests/gallery/screens/<id>.lua`. There is no list to edit. `trips
 ```lua
 return {
 	id = "trips",                               -- the file's name
-	files = { "UI/Rider/Trips.lua" },           -- the files under Wuber/ that draw it
+	files = { "UI/Rider/Trips.lua" },           -- the files under Wappi/ that draw it
 	open = function(g) g.UI.SelectTab("Trips") end,           -- the way a player gets there
-	frame = function(g) return g.UI.GetTab("Trips") end,      -- the screen's own frame, as Wuber made it
+	frame = function(g) return g.UI.GetTab("Trips") end,      -- the screen's own frame, as Wappi made it
 	data = function(g) g.W.db.rides = {} end,                 -- made-up data, before the window opens
 	states = {
 		{ id = "empty", shows = { "New rider", { "Drive", anywhere = true } } },
@@ -42,7 +42,7 @@ return {
 
 | Field | Meaning |
 |---|---|
-| `parent` | `"window"` (default): inside Wuber's window. `"screen"`: a window of its own. Or a function that returns the frame it must stand in |
+| `parent` | `"window"` (default): inside Wappi's window. `"screen"`: a window of its own. Or a function that returns the frame it must stand in |
 | `views` | `{ "folded" }` or `{ "unfolded" }` for a screen (or a state) with one width only; default both |
 | `files` | what draws the screen. `--files <a changed file>` then checks this screen too. A file that other screens also use (`UI/Kit.lua`) still checks every screen |
 | `side`, `class`, `spot`, `name`, `title` | rider, driver or settings; the made-up player's class, place and name; a title |
@@ -56,7 +56,7 @@ The functions get `g`: `W`, `UI`, `env`, `state`, `view`, `data`, `g.wait(second
 ## The rules it holds you to
 
 - **The real parent.** Open the screen as the player does. A declaration may not make, move, size, show or hide a frame, at once or in a
-  timer, and the frame it names must be Wuber's own (not the whole window), visible, and inside its parent. Otherwise the run fails with
+  timer, and the frame it names must be Wappi's own (not the whole window), visible, and inside its parent. Otherwise the run fails with
   `parent`, or stops.
 - **`shows`** are the words (English keys) a player must be able to see in that state, in every language, theme and look. Covered, hidden or
   scrolled away counts as `missing`. Name each main button here. An entry is a whole text in the screen's own frame, where `%s` stands for
@@ -69,7 +69,7 @@ The functions get `g`: `W`, `UI`, `env`, `state`, `view`, `data`, `g.wait(second
 - Where the window has no room to unfold, the wide form is skipped with a note.
 - A broken declaration stops the run: it is never skipped.
 
-Themes come from `W.Theme.THEMES`. Looks come from `W.Theme.LOOKS`, `LOOK_ORDER` and `SetLook(id)` once Wuber has them; until then
+Themes come from `W.Theme.THEMES`. Looks come from `W.Theme.LOOKS`, `LOOK_ORDER` and `SetLook(id)` once Wappi has them; until then
 `--looks all` draws today's look and naming one is an error.
 
 Round masks, turned pictures and see-through glass are drawn as the game draws them. Not in a picture: 3D models, movement, glows under the

@@ -123,7 +123,7 @@ local function clickersWorld()
 	local crew = { { name = CREW1, role = "helper", app = false }, { name = CREW2, role = "helper", app = false } }
 	local w = slotWorld(4)
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = { chars = chars } } })
 	a.crewRule = true
 	local d = w:addClient(DAN, { spot = "Orgrimmar", class = "MAGE" })
 	for _, n in ipairs({ CREW1, CREW2 }) do w:addBot(n, { spot = "Undercity", class = "MAGE" }) end
@@ -133,7 +133,7 @@ local function clickersWorld()
 	return w, a, d
 end
 
-test("chatgpt 265 #8: a Warlock short of clickers asks on a healthy channel and a player with Wuber open sees it", function()
+test("chatgpt 265 #8: a Warlock short of clickers asks on a healthy channel and a player with Wappi open sees it", function()
 	local w, a, d = clickersWorld()
 	a.W.UI.Show("home")
 	d.W.UI.Show("home")
@@ -197,7 +197,7 @@ test("chatgpt 265 #11: a driver whose faction is not known yet joins no X name; 
 	until_(w, 240, function()
 		for _, ch in ipairs(d.player.channels) do
 			local n = ch.name:lower()
-			if n ~= "wubernet" and chan(d).isName(n) and n:match("x%d*$") then xs = true end
+			if n ~= "wappinet" and chan(d).isName(n) and n:match("x%d*$") then xs = true end
 		end
 		return false
 	end)

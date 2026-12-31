@@ -40,9 +40,9 @@ test("locale stage 1: a German driver's console side pane reads German (Crew, ta
 	local c = card(a, W)
 	ok(c, "the takings card, found by its German heading: " .. table.concat(a:visibleTexts(), " | "))
 	if c then
-		eq(c.wuberTip and c.wuberTip.title, W.L["Today's takings"], "the card's tip title")
-		eq(c.wuberTip and c.wuberTip.text, W.L["What this character was paid since midnight. Earnings has the rest."], "the card's tip")
-		local tip = c.avgHit and c.avgHit.wuberTip
+		eq(c.wappiTip and c.wappiTip.title, W.L["Today's takings"], "the card's tip title")
+		eq(c.wappiTip and c.wappiTip.text, W.L["What this character was paid since midnight. Earnings has the rest."], "the card's tip")
+		local tip = c.avgHit and c.avgHit.wappiTip
 		ok(tip, "the summons line's tip")
 		eq(tip and tip.title, W.L["Your summons"], "its title")
 		eq(tip and tip.text, W.Lf("Request to arrival, averaged over your last %d counted summons. Counted: no queue, arrived, paid by trade. Cast to arrival: %s.", 3, W.Lf("about %s", W.Lf("%d sec", 20))), "its text")
@@ -58,8 +58,8 @@ test("locale stage 1: an English driver's console reads the same English as befo
 	local c = card(a, W)
 	ok(c, "the takings card")
 	if c then
-		eq(c.wuberTip and c.wuberTip.title, "Today's takings")
-		eq(c.avgHit.wuberTip.text, "Request to arrival, averaged over your last 3 counted summons. Counted: no queue, arrived, paid by trade. Cast to arrival: about 20 sec.")
+		eq(c.wappiTip and c.wappiTip.title, "Today's takings")
+		eq(c.avgHit.wappiTip.text, "Request to arrival, averaged over your last 3 counted summons. Counted: no queue, arrived, paid by trade. Cast to arrival: about 20 sec.")
 	end
 	ok(#a:findText("Your summons: about 45 sec", true, true) > 0, "the summons line")
 	T.clean(w)

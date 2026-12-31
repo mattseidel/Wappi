@@ -2,17 +2,17 @@ local T = ...
 -- Round 32 group D wave 2 (AUD-108, a reviewer C48b-2): with two open stations the portal call is rung
 -- by the first helper at the casting station, not by a crew member standing at the other one.
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local BEA, CAL, WUB = "Bea Jones", "Cal Brown", "Wuber Rocks"
+local BEA, CAL, WUB = "Bea Jones", "Cal Brown", "Wappi Rocks"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b and H.visible(b), c.player.name .. ": big button not visible")
 	return c:click(b)
 end
 local function bes(w, from)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.chatType == "WHISPER" and e.result == 0 and (not from or e.from == from) and (e.text or ""):match("^BE~") then
+		if e.prefix == "WAPPIT" and e.chatType == "WHISPER" and e.result == 0 and (not from or e.from == from) and (e.text or ""):match("^BE~") then
 			out[#out + 1] = e.text:match("^BE~1~[^~]*~(.*)$")
 		end
 	end
@@ -21,18 +21,18 @@ end
 
 local function scenario(ANA)
 	local w = T.newWorld()
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = { chars = { [key(ANA)] = {
 		crew = { { name = BEA, role = "lock", app = true }, { name = CAL, role = "helper", app = true } },
 		captain = "", wizard = true, runner = true, summoners = { ANA, BEA } } } } } })
-	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = { chars = { [key(BEA)] = {
+	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = { chars = { [key(BEA)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = CAL, role = "helper", app = true } }, captain = ANA, wizard = true } } } } })
-	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = { chars = { [key(CAL)] = {
+	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = { chars = { [key(CAL)] = {
 		crew = { { name = ANA, role = "lock", app = true }, { name = BEA, role = "lock", app = true } }, captain = ANA, wizard = true } } } } })
 	local wub = w:addClient(WUB, { spot = "Orgrimmar", class = "MAGE" })
 	w:addBot("Oda One", { spot = "Orgrimmar" })
 	w:group({ ANA, BEA, CAL, "Oda One" })
 	w:advance(20)
-	for _, c in ipairs({ ana, bea, cal }) do c:slash("/wuber drive bell " .. WUB) end
+	for _, c in ipairs({ ana, bea, cal }) do c:slash("/wappi drive bell " .. WUB) end
 	w:advance(3)
 	ok(ana.W.Drive.SetOpen(true))
 	w:advance(20)

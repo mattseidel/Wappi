@@ -25,7 +25,7 @@ end
 local function hideAsTheGame(box, ...)
 	box:Hide()
 	for _, f in ipairs({ ... }) do
-		for _, g in pairs(f.wuberAnims or {}) do g:Stop() end
+		for _, g in pairs(f.wappiAnims or {}) do g:Stop() end
 	end
 end
 
@@ -97,7 +97,7 @@ test("v3 motion: a row that is hidden while it leaves and used again in the same
 		w:advance(0.1)
 		-- a list drawn anew: every row away, then the ones that are wanted
 		f:Hide()
-		for _, g in pairs(f.wuberAnims) do g:Stop() end -- (the game drops them)
+		for _, g in pairs(f.wappiAnims) do g:Stop() end -- (the game drops them)
 		log[#log + 1] = "used again"
 		f:SetAlpha(1)
 		f:Show()

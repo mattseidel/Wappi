@@ -2,7 +2,7 @@
 """Turns one still picture (a png) into a game texture: a 32-bit TGA the game can draw with the normal blend.
 
     python tools/art/still.py <in.png> <size> <out.tga>
-    python tools/art/still.py in/portal-still.png 512 Wuber/Media/portal_still.tga
+    python tools/art/still.py in/portal-still.png 512 Wappi/Media/portal_still.tga
 
 The picture is only resized (never repainted). The black around it becomes transparent so no square shows:
 alpha = max(r, g, b) of each pixel, and the colour is divided by that alpha, so the picture drawn over black

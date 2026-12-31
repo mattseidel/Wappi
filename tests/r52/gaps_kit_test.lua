@@ -1,4 +1,4 @@
--- Tests of UI.Kit (Wuber/UI/Kit.lua). Loaded by tests/run.lua with its helper table T.
+-- Tests of UI.Kit (Wappi/UI/Kit.lua). Loaded by tests/run.lua with its helper table T.
 -- Final home: tests/ui/kit_test.lua; add it to the per-module list in tests/run.lua.
 -- Pins:
 --   the contract (W.UI, the window numbers, the helpers every rider screen uses)

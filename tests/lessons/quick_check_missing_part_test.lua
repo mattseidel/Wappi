@@ -12,7 +12,7 @@ local function exists(p)
 	return false
 end
 local function findBash()
-	for _, name in ipairs({ "WUBER_BASH", "BASH" }) do
+	for _, name in ipairs({ "WAPPI_BASH", "BASH" }) do
 		local v = os.getenv(name)
 		if v and v ~= "" then return v end
 	end
@@ -31,7 +31,7 @@ local seq = 0
 local function sh(cmd)
 	seq = seq + 1
 	local base = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/")
-	local path = base .. "/wuber-qc-missing-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = base .. "/wappi-qc-missing-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -57,7 +57,7 @@ local function put(path, text)
 end
 
 local function makeRepo(tag)
-	local d = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") .. "/wuber-qc-repo-" .. tag .. "-" .. os.time()
+	local d = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/") .. "/wappi-qc-repo-" .. tag .. "-" .. os.time()
 	sh('rm -rf "' .. d .. '" && mkdir -p "' .. d .. '/tools" "' .. d .. '/tests/r56"')
 	sh('cp "' .. root() .. '/tools/quick-check.sh" "' .. d .. '/tools/quick-check.sh"')
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { tools = true }\n")
@@ -107,18 +107,18 @@ test("quick-check.sh: skips tests/<folder>/*_test.lua absent from working tree (
 	-- 2. Feature branch from base: modifies an existing test and deletes another
 	sh('cd "' .. d .. '" && git checkout -q -b feat master && git rm -q tests/r56/deleted_test.lua && printf -- "-- edited\n" >> tests/r56/present_test.lua && git add tests/r56/present_test.lua && git commit -q -m "feat"')
 
-	local listOut = sh('cd "' .. d .. '" && WUBER_LUA="' .. d .. '/fakelua.sh" bash tools/quick-check.sh . --since main_ahead --list --no-ratchet')
+	local listOut = sh('cd "' .. d .. '" && WAPPI_LUA="' .. d .. '/fakelua.sh" bash tools/quick-check.sh . --since main_ahead --list --no-ratchet')
 	ok(not listOut:find("added_on_main_test", 1, true), "must not select test added only on diverged --since ref: " .. listOut)
 	ok(not listOut:find("deleted_test", 1, true), "must not select deleted test: " .. listOut)
 	ok(listOut:find("r56/present_test", 1, true), "must still select changed existing test: " .. listOut)
 
-	local runOut = sh('cd "' .. d .. '" && WUBER_LUA="' .. d .. '/fakelua.sh" bash tools/quick-check.sh . --since main_ahead --no-ratchet; echo "exit=$?"')
+	local runOut = sh('cd "' .. d .. '" && WAPPI_LUA="' .. d .. '/fakelua.sh" bash tools/quick-check.sh . --since main_ahead --no-ratchet; echo "exit=$?"')
 	ok(runOut:find("quick-check: PASS", 1, true), "quick-check must PASS when --since has missing test file: " .. runOut)
 	ok(runOut:find("exit=0", 1, true), "exit code must be 0: " .. runOut)
 
 	-- Also check --since HEAD~1 when only a test file was deleted (no other test parts)
 	sh('cd "' .. d .. '" && git checkout -q -b del_only master && git rm -q tests/r56/deleted_test.lua && git commit -q -m "delete only"')
-	local delOut = sh('cd "' .. d .. '" && WUBER_LUA="' .. d .. '/fakelua.sh" bash tools/quick-check.sh . --since HEAD~1 --no-ratchet; echo "exit=$?"')
+	local delOut = sh('cd "' .. d .. '" && WAPPI_LUA="' .. d .. '/fakelua.sh" bash tools/quick-check.sh . --since HEAD~1 --no-ratchet; echo "exit=$?"')
 	ok(delOut:find("quick-check: PASS", 1, true), "quick-check must PASS when a folder test was deleted: " .. delOut)
 	ok(delOut:find("exit=0", 1, true), "exit code must be 0 on deleted test: " .. delOut)
 

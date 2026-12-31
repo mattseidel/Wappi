@@ -1,10 +1,10 @@
 -- Flight recorder, lane B1: a client whose realm name the addon cannot read (WoW Forever build 71037, 20-21 Nov
 -- 2026). Fact realm.name.empty71037 in tests/fixtures/rec/lab-real-facts.lua: "all 9 logins on 20-21 Nov log
 -- realm=?" (the test addon: L.str(GetRealmName()) or "?", so nil, "" or a secret) where the 51 logins before
--- named "CAMWOW EU4 Realm 5 PvE" and the like; Wuber's beacon then carried an empty realm
+-- named "CAMWOW EU4 Realm 5 PvE" and the like; Wappi's beacon then carried an empty realm
 -- ("Anita Lift 21 Nov 00:05:27 msg> 'D C>7 D~1~Orgrimmar~...~2.3.3-dev~star~0~0~~1'" against 20 Nov 17:59
 -- '...~0~0~CAMWOW EU5 Realm 5 PvE~1'), and the summon box of a founder's summon showed the violet portal
--- ("Wuber Rocks 21 Nov 00:06 summon box: ... names Anita Lift, portal violet"; gold on 6 earlier summons).
+-- ("Wappi Rocks 21 Nov 00:06 summon box: ... names Anita Lift, portal violet"; gold on 6 earlier summons).
 -- The fake game's client option realm = false is that client (not the default: one build, cause unknown).
 -- REC_PENDING=1 in the environment runs the pending tests' bodies as tests (they fail until the bug is fixed).
 local T = ...
@@ -27,7 +27,7 @@ local function lastD(w, from)
 	return list[#list] and T.fields(unnumbered(list[#list])) or nil
 end
 
-test("rec: real: realm = false: GetRealmName and GetNormalizedRealmName give nothing, Wuber's beacon an empty realm (realm.name.empty71037)", function()
+test("rec: real: realm = false: GetRealmName and GetNormalizedRealmName give nothing, Wappi's beacon an empty realm (realm.name.empty71037)", function()
 	local w = T.newWorld()
 	local d = make(w, T.ANITA, { driver = true, realm = false })
 	eq(d.env.GetRealmName(), nil, "GetRealmName")
@@ -53,8 +53,8 @@ test("rec: real: realm = false: GetRealmName and GetNormalizedRealmName give not
 	T.clean(w2)
 end)
 
--- What Wuber knows then: no ruleset at all; its own founder character still counts as a founder on its own screen.
-test("rec: real: realm unknown: Wuber knows no ruleset, its own founder character still counts (realm.name.empty71037)", function()
+-- What Wappi knows then: no ruleset at all; its own founder character still counts as a founder on its own screen.
+test("rec: real: realm unknown: Wappi knows no ruleset, its own founder character still counts (realm.name.empty71037)", function()
 	local w = T.newWorld()
 	local r = make(w, T.TESTCHAR, { realm = false })
 	local d = make(w, T.ANITA, { driver = true, realm = false })
@@ -66,7 +66,7 @@ test("rec: real: realm unknown: Wuber knows no ruleset, its own founder characte
 	T.clean(w)
 end)
 
--- REC bug: the founder's look goes. With no realm name Wuber cannot tell the ruleset, so on every rider's screen the
+-- REC bug: the founder's look goes. With no realm name Wappi cannot tell the ruleset, so on every rider's screen the
 -- founders are other people: no gold portal for a founder's summon (seen in the game on 21 Nov), no crown.
 local function founderRide(realm)
 	local w = T.newWorld()
@@ -86,7 +86,7 @@ test("rec: real: a founder's summon is gold when the realm is named (the referen
 end)
 
 pending("rec: real: realm unknown: a founder's summon still shows the gold portal and the crown (REC bug)",
-	"REC-02: Wuber/Core/Base.lua:90 W.Ruleset is nil when GetRealmName gives nothing (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
+	"REC-02: Wappi/Core/Base.lua:90 W.Ruleset is nil when GetRealmName gives nothing (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
 	local w, _, r, ride = founderRide(false)
 	eq(r.W.IsFounder(T.ANITA), true, "the founder is crowned")
 	eq(r.W.FounderSummon(ride), true, "the founder's summon is gold")
@@ -96,7 +96,7 @@ end)
 -- REC bug: the founders stop being seed drivers. A rider with no contacts whispers W.SeedList() at login; with no
 -- ruleset the list is empty and the founders are never asked (nor announced to, nor is the community offered).
 pending("rec: real: realm unknown: a new rider still has the founders as seed drivers (REC bug)",
-	"REC-03: Wuber/Core/Base.lua:135 W.SeedList is {} when W.Ruleset is nil (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
+	"REC-03: Wappi/Core/Base.lua:135 W.SeedList is {} when W.Ruleset is nil (build 71037); the 2.4.1 Lab census: GetRealmName.len=0, GetNormalizedRealmName.len=0, no other call names the realm (lab-latest.txt 228, 410, 423); left pending on purpose", function()
 	local w = T.newWorld()
 	local r = make(w, T.TESTCHAR, { realm = false })
 	T.settle(w)

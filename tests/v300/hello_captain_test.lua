@@ -1,4 +1,4 @@
--- HI carries the captain a window follows (its last field, 3.0.0). An older Wuber does not read it, and the message holds the longest
+-- HI carries the captain a window follows (its last field, 3.0.0). An older Wappi does not read it, and the message holds the longest
 -- names, places and letters of two bytes.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -14,23 +14,23 @@ local MOST = 250 -- (Drive.Team: MAX_BYTES)
 local function crew(captain, old)
 	local w = H.NewWorld({})
 	local function saved(me, other, cap)
-		return { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = cap, wizard = true } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = cap, wizard = true } } } }
 	end
 	local cap = w:addClient(captain, { spot = "Undercity", class = "WARLOCK", shards = 20, saved = saved(captain, BEA, ""),
-		addonDirs = old and { Wuber = old } or nil })
+		addonDirs = old and { Wappi = old } or nil })
 	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", shards = 20, saved = saved(BEA, captain, captain) })
 	w:group({ captain, BEA })
 	w:advance(10)
 	return w, cap, bea
 end
-local function hellos(w) return X.sent(w, BEA, "WUBERT", "HI") end
+local function hellos(w) return X.sent(w, BEA, "WAPPIT", "HI") end
 
 test("HI names the captain: 2.9.12 reads the same from it as from one without the name", function()
 	local dir, why = release("v2.9.12")
 	if not dir then print("SKIP HI beside 2.9.12: " .. tostring(why)) return end
 	local w, cap, bea = crew(LONG, dir)
 	local DR = cap.W.Drive
-	eq(cap.W.VERSION, "2.9.12", "setup: the old Wuber")
+	eq(cap.W.VERSION, "2.9.12", "setup: the old Wappi")
 	bea.W.Drive.Hello()
 	w:advance(3)
 	local list = hellos(w)
@@ -48,7 +48,7 @@ test("HI names the captain: 2.9.12 reads the same from it as from one without th
 	ok(with:find("shards=20", 1, true) and with:find("role=L", 1, true), "it was read: " .. with)
 	local crewWas = DR.CrewEntry(key(BEA)) ~= nil
 	DR.peers[key(BEA)].shards = 3 -- (so the next one is seen to be read too)
-	bea.env.C_ChatInfo.SendAddonMessage("WUBERT", text:sub(1, -#LONG - 2):gsub("~+$", ""), "PARTY")
+	bea.env.C_ChatInfo.SendAddonMessage("WAPPIT", text:sub(1, -#LONG - 2):gsub("~+$", ""), "PARTY")
 	w:advance(3)
 	eq(row(), with, "and the same without it")
 	eq(DR.CrewEntry(key(BEA)) ~= nil, crewWas, "the crew stays as it was")

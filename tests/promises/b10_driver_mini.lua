@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Driver.Mini (Wuber/UI/Driver/Mini.lua).
+-- Bug hunt wave 4 promises for UI.Driver.Mini (Wappi/UI/Driver/Mini.lua).
 -- Prefix: b10mini.
 return function(Hunt)
 	local function D(ctx) return ctx.W.Driver end
@@ -7,17 +7,17 @@ return function(Hunt)
 	local function onScreen(ctx) return table.concat(ctx:texts(), " | ") end
 
 	local function getOfferCard(ctx)
-		return ctx.me.env.WuberCrewOffer or (D(ctx) and D(ctx).kit and D(ctx).kit.offer)
+		return ctx.me.env.WappiCrewOffer or (D(ctx) and D(ctx).kit and D(ctx).kit.offer)
 	end
 	local function getMini(ctx)
-		return ctx.me.env.WuberDriveMini or (D(ctx) and D(ctx).kit and D(ctx).kit.mini)
+		return ctx.me.env.WappiDriveMini or (D(ctx) and D(ctx).kit and D(ctx).kit.mini)
 	end
 
 	Hunt.promise{
 		id = "b10mini.crew_offer_shows_card_with_yes_no_hide",
 		area = "DriverMini",
-		text = "Showing a crew offer displays WuberCrewOffer with Yes, No thanks, and Hide them buttons.",
-		source = "Wuber/UI/Driver/Mini.lua:46-110,150-210",
+		text = "Showing a crew offer displays WappiCrewOffer with Yes, No thanks, and Hide them buttons.",
+		source = "Wappi/UI/Driver/Mini.lua:46-110,150-210",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -42,7 +42,7 @@ return function(Hunt)
 		id = "b10mini.crew_offer_raid_uses_raid_copy",
 		area = "DriverMini",
 		text = "A raid summon offer shows 'Summon for <name>'s raid?' instead of crew offer wording.",
-		source = "Wuber/UI/Driver/Mini.lua:158-163",
+		source = "Wappi/UI/Driver/Mini.lua:158-163",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -63,7 +63,7 @@ return function(Hunt)
 		id = "b10mini.crew_offer_no_thanks_dismisses_card",
 		area = "DriverMini",
 		text = "Clicking 'No thanks' on a crew offer dismisses the card without hiding the sender.",
-		source = "Wuber/UI/Driver/Mini.lua:82-94",
+		source = "Wappi/UI/Driver/Mini.lua:82-94",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -90,7 +90,7 @@ return function(Hunt)
 		id = "b10mini.crew_offer_hide_them_marks_sender_hidden",
 		area = "DriverMini",
 		text = "Clicking 'Hide them' on a crew offer dismisses the card and adds the sender to W.db.hidden.",
-		source = "Wuber/UI/Driver/Mini.lua:96-101",
+		source = "Wappi/UI/Driver/Mini.lua:96-101",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -114,7 +114,7 @@ return function(Hunt)
 		id = "b10mini.crew_offer_expires_after_sixty_visible_seconds",
 		area = "DriverMini",
 		text = "An unanswered crew offer puts itself away after 60 visible seconds.",
-		source = "Wuber/UI/Driver/Mini.lua:182-196",
+		source = "Wappi/UI/Driver/Mini.lua:182-196",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -135,7 +135,7 @@ return function(Hunt)
 		id = "b10mini.show_drive_opens_drive_tab_and_screen",
 		area = "DriverMini",
 		text = "Calling UI.ShowDrive('messages') opens the Drive tab and switches to the Messages screen.",
-		source = "Wuber/UI/Driver/Mini.lua:557-564",
+		source = "Wappi/UI/Driver/Mini.lua:557-564",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -148,7 +148,7 @@ return function(Hunt)
 			local ok = ctx.W.UI.ShowDrive("messages")
 			ctx:advance(0.5)
 			if not ok or not ctx.W.UI.IsShown() then
-				ctx:fail("UI.ShowDrive('messages') did not open the Wuber window.", "")
+				ctx:fail("UI.ShowDrive('messages') did not open the Wappi window.", "")
 			end
 			if D(ctx).CurrentScreen() ~= "messages" then
 				ctx:fail("UI.ShowDrive('messages') did not switch to messages.", "screen=" .. tostring(D(ctx).CurrentScreen()))
@@ -160,7 +160,7 @@ return function(Hunt)
 		id = "b10mini.drive_summary_nil_when_locked_or_non_driver",
 		area = "DriverMini",
 		text = "UI.DriveSummary returns nil when the player is locked out of driving (e.g. a non-Warlock).",
-		source = "Wuber/UI/Driver/Mini.lua:569-572",
+		source = "Wappi/UI/Driver/Mini.lua:569-572",
 		kind = "scenario",
 		needs = { role = "rider" },
 		check = function(ctx)
@@ -176,7 +176,7 @@ return function(Hunt)
 		id = "b10mini.drive_summary_reports_open_paused_closed",
 		area = "DriverMini",
 		text = "For a Warlock driver, UI.DriveSummary reflects Closed, Open, and Paused states.",
-		source = "Wuber/UI/Driver/Mini.lua:569-587",
+		source = "Wappi/UI/Driver/Mini.lua:569-587",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.group ~= "raid" end,
@@ -205,7 +205,7 @@ return function(Hunt)
 		id = "b10mini.drive_wants_click_false_when_paused",
 		area = "DriverMini",
 		text = "UI.DriveWantsClick returns false while the driver is paused.",
-		source = "Wuber/UI/Driver/Mini.lua:590-595",
+		source = "Wappi/UI/Driver/Mini.lua:590-595",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
@@ -222,7 +222,7 @@ return function(Hunt)
 		id = "b10mini.mini_hides_when_world_map_opens",
 		area = "DriverMini",
 		text = "When the floating mini console is shown, opening WorldMapFrame hides it.",
-		source = "Wuber/UI/Driver/Mini.lua:300-307,321-326,633-638",
+		source = "Wappi/UI/Driver/Mini.lua:300-307,321-326,633-638",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -247,7 +247,7 @@ return function(Hunt)
 		id = "b10mini.mini_pause_button_toggles_paused",
 		area = "DriverMini",
 		text = "Clicking Pause on the floating mini console pauses the driver and switches the button label to Resume.",
-		source = "Wuber/UI/Driver/Mini.lua:231-237,354,438",
+		source = "Wappi/UI/Driver/Mini.lua:231-237,354,438",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,

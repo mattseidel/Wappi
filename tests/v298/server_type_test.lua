@@ -24,8 +24,8 @@ local function add(w, name, server, o)
 	o = o or {}
 	local ver = o.ver or "now"
 	local at = { spot = o.driver and "Ratchet" or "Orgrimmar", class = o.driver and "WARLOCK" or "WARRIOR", light = not o.driver,
-		realm = "", saved = o.db and { Wuber = o.db } or nil }
-	if ver ~= "now" then at.addonDirs, at.version = { Wuber = OLD[ver] }, ver end
+		realm = "", saved = o.db and { Wappi = o.db } or nil }
+	if ver ~= "now" then at.addonDirs, at.version = { Wappi = OLD[ver] }, ver end
 	local c = Swarm.addClient(w, name, at)
 	local old = c.env.UnitGUID
 	c.env.UnitGUID = function(unit)
@@ -198,9 +198,9 @@ test("298 server type: a right pick is not put in doubt by few, by another serve
 	for i = 1, 9 do f.W.HeardRealmClaim("liar " .. i, "G6945") end
 	eq(f.W.RulesetSure(), "EU-PvE")
 	-- the Helper's servers table is enough, its one list is not
-	d.env.WuberHelperData = { v = 1, made = 1, [WRONG] = { A = {} } }
+	d.env.WappiHelperData = { v = 1, made = 1, [WRONG] = { A = {} } }
 	eq(W.RulesetDoubt(), nil, "the Helper's one list")
-	d.env.WuberHelperData = { v = 1, made = 1, servers = { [SERVER] = WRONG } }
+	d.env.WappiHelperData = { v = 1, made = 1, servers = { [SERVER] = WRONG } }
 	eq(W.RulesetDoubt(), WRONG, "the Helper's servers table")
 	T.clean(w)
 end)
@@ -208,7 +208,7 @@ end)
 test("298 server type: in doubt it is asked once more with their type marked, and the check page says it", function()
 	local w = T.newWorld({ realm = "", seed = 5 })
 	local function join(db)
-		local c = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK", shards = 28, realm = "", saved = db and { Wuber = db } or nil })
+		local c = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK", shards = 28, realm = "", saved = db and { Wappi = db } or nil })
 		local old = c.env.UnitGUID
 		c.env.UnitGUID = function(unit) if unit == "player" then return "Player-" .. SERVER .. "-0A1B2C3D" end return old(unit) end
 		T.settle(w)
@@ -242,8 +242,8 @@ test("298 server type: in doubt it is asked once more with their type marked, an
 	eq(W.Char().realmRow, RIGHT, "remembered for the next session")
 	eq(W.Ruleset(), WRONG)
 	-- the check page: the last of its lines, as riders do see the driver
-	local base = { open = true, listed = true, bstate = "open", seats = 7, price = 15000, age = 300, live = "WuberRideA", joinedLive = true,
-		echoLive = true, echoOn = "WuberRideA", othersLive = 20 }
+	local base = { open = true, listed = true, bstate = "open", seats = 7, price = 15000, age = 300, live = "WappiRideA", joinedLive = true,
+		echoLive = true, echoOn = "WappiRideA", othersLive = 20 }
 	eq(D.ReachState(0, base).key, "ok")
 	base.saidType, base.myType = "US PvE", "US PvP"
 	local s = D.ReachState(0, base)

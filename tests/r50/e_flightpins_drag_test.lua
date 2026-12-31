@@ -1,4 +1,4 @@
--- r50 E: any drag of the Wuber window re-checks the flight-map price tags at drag stop.
+-- r50 E: any drag of the Wappi window re-checks the flight-map price tags at drag stop.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -13,7 +13,7 @@ local function overlaps(a, b)
 	return not (a.l + a.w <= b.l + 0.5 or b.l + b.w <= a.l + 0.5 or a.b + a.h <= b.b + 0.5 or b.b + b.h <= a.b + 0.5)
 end
 
--- the map open with one tag, Wuber open; returns world, rider, the pins module, the window, the phone and the tag's first rect
+-- the map open with one tag, Wappi open; returns world, rider, the pins module, the window, the phone and the tag's first rect
 local function setup()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
@@ -58,11 +58,11 @@ local function dragVia(pick)
 	return bad
 end
 
-test("r50 E H24-04: a drag by the pill leaves no price tag under Wuber", function()
+test("r50 E H24-04: a drag by the pill leaves no price tag under Wappi", function()
 	ok(not dragVia(function(s) return s.phone.island end), "tag under the window after the pill drag")
 end)
 
-test("r50 E H24-04: a drag by the status bar leaves no price tag under Wuber", function()
+test("r50 E H24-04: a drag by the status bar leaves no price tag under Wappi", function()
 	ok(not dragVia(function(s) return s.phone.status end), "tag under the window after the status bar drag")
 end)
 

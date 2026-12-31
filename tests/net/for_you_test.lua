@@ -67,7 +67,7 @@ test("net.for_you: home only while Hearthstone (6948) is on cooldown; secret/unr
 	eq(#r.W.ForYou(), 0, "missing cooldown API gives nothing")
 	r.env.C_Item.GetItemCooldown, r.env.GetItemCooldown, r.env.C_Container = savedCItem, savedGlobal, savedCont
 
-	-- Bind location Wuber has no place for -> nothing
+	-- Bind location Wappi has no place for -> nothing
 	r:setBindLocation("Nowhere Inn")
 	r:setItemCooldown(6948, r.env.GetTime(), 1800, 1)
 	eq(#r.W.ForYou(), 0, "unknown bind location gives nothing")
@@ -266,17 +266,17 @@ test("net.for_you: Polestar absent, bad API/Compat shapes, and combat never call
 end)
 
 local function loadBareHeading(W, env)
-	local f = assert(io.open("Wuber/Net/Heading.lua", "r"))
+	local f = assert(io.open("Wappi/Net/Heading.lua", "r"))
 	local src = f:read("*a")
 	f:close()
 	src = src:gsub("(%-%- %[reader:[^%]]+%])(.-)(%-%- %[/reader:[^%]]+%])", "%1\n%3")
-	local fn = assert(loadstring(src, "@Wuber/Net/Heading.lua"))
+	local fn = assert(loadstring(src, "@Wappi/Net/Heading.lua"))
 	if env then setfenv(fn, env) end
 	local savedMod = W.Module
 	if type(W.modules) == "table" and W.modules["Net.Heading"] then
 		W.Module = function() return W.Mod("Net.Heading") end
 	end
-	local okLoad, err = pcall(fn, "Wuber", W)
+	local okLoad, err = pcall(fn, "Wappi", W)
 	W.Module = savedMod
 	if not okLoad then error(err, 0) end
 end
@@ -538,7 +538,7 @@ test("net.for_you: top-level OnChange listener before OnLogin sees fresh data (c
 	}
 
 	local okLoad, errLoad = pcall(function()
-		assert(loadfile("Wuber/Net/ForYou.lua"))("Wuber", mockW)
+		assert(loadfile("Wappi/Net/ForYou.lua"))("Wappi", mockW)
 		loadBareHeading(mockW)
 
 		local fire

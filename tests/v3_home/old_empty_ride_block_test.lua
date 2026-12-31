@@ -22,7 +22,7 @@ end
 
 local function rider(w, opts)
 	opts = opts or {}
-	local saved = opts.saved or { Wuber = { coach = false, advanced = opts.advanced ~= false } }
+	local saved = opts.saved or { Wappi = { coach = false, advanced = opts.advanced ~= false } }
 	local r = T.rider(w, TESTCHAR, { screenW = 1365, screenH = 768, saved = saved })
 	w:advance(15)
 	if opts.advanced ~= false then r.W.SetAdvanced(true) end
@@ -189,10 +189,10 @@ test("10a empty ride: SeenToday and minimap hover ignore drivers from another ru
 	ok(not has(r, "Seen earlier today"), "Seen earlier today hidden for other ruleset")
 	ok(not has(r, "Gadgetzan"), "other ruleset place not shown on empty Ride screen")
 
-	local mm = r.env.WuberMinimapButton
+	local mm = r.env.WappiMinimapButton
 	ok(mm and H.visible(mm), "minimap button visible")
 	r:hoverOn(mm)
-	local card = r.env.WuberTip
+	local card = r.env.WappiTip
 	local line1 = card and card.lines and card.lines[1] and card.lines[1]:GetText() or ""
 	ok(line1:find("0 drivers open now", 1, true), "minimap hover ignores other ruleset: " .. tostring(line1))
 	r:moveMouse(0, 0)
@@ -214,7 +214,7 @@ test("10a empty ride: SeenToday and minimap hover ignore drivers from another ru
 	ok(not has(r, "Gadgetzan"), "other ruleset place still absent")
 
 	r:hoverOn(mm)
-	card = r.env.WuberTip
+	card = r.env.WappiTip
 	line1 = card and card.lines and card.lines[1] and card.lines[1]:GetText() or ""
 	eq(line1, "No driver open. Seen earlier: Booty Bay.", "minimap hover names only same-ruleset place")
 	r:moveMouse(0, 0)
@@ -227,7 +227,7 @@ test("12t empty ride: Watch again button fits without truncation in all nine loc
 		local w = T.newWorld()
 		local r = T.rider(w, TESTCHAR, {
 			screenW = 1365, screenH = 768, locale = loc, languageOn = true,
-			saved = { Wuber = { coach = false, advanced = true } },
+			saved = { Wappi = { coach = false, advanced = true } },
 		})
 		w:advance(15)
 		r.W.SetAdvanced(true)

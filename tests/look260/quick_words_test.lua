@@ -15,10 +15,10 @@ test("quick words 1 (C5): network offline message tells player what to do", func
 	-- (2.6.5: a failed join alone is no longer offline, whispers carry the network; the line is for a client that truly
 	-- can't reach it, out of the channel and unable to send addon messages)
 	r.W.net.cantSend = true
-	r:slash("/wuber")
+	r:slash("/wappi")
 	w:advance(30)
 	r.W.UI.Refresh(true)
-	ok(hasVisible(r, "Wuber can't send messages right now. It keeps trying; drivers' adverts in chat still show."), "offline line tells player what to do")
+	ok(hasVisible(r, "Wappi can't send messages right now. It keeps trying; drivers' adverts in chat still show."), "offline line tells player what to do")
 	T.clean(w)
 end)
 
@@ -71,7 +71,7 @@ end)
 
 test("quick words 4 (D12): weekly card driver line reads Verified summons: %s on both cards", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, newsSeen = "9.9.9", weeklyRecap = false } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true, newsSeen = "9.9.9", weeklyRecap = false } } })
 	T.settle(w)
 	local W = r.W
 	local M = W.Mod("UI.Weekly")

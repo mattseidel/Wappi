@@ -1,24 +1,24 @@
--- Wuber Lab (WuberLab/Versions.lua): the small daily table of the Wuber versions other players say they run.
+-- Wappi Lab (WappiLab/Versions.lua): the small daily table of the Wappi versions other players say they run.
 -- Developer only; skipped when the Lab isn't there.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/Versions.lua") then
 	test("lab versions: Versions.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local function world()
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wappi", "WappiLab" }, allowMissing = not T.HAVE_UI })
 	settle(w)
-	return w, c, c.ns.WuberLab
+	return w, c, c.ns.WappiLab
 end
 
--- on the prefix Wuber really uses for that message: the crew hello goes to the group on the crew prefix
+-- on the prefix Wappi really uses for that message: the crew hello goes to the group on the crew prefix
 local function hear(c, sender, text)
 	if text:match("^HI~") then
 		c:fire("CHAT_MSG_ADDON", c.W.Drive.TPREFIX, text, "PARTY", sender)
@@ -29,7 +29,7 @@ end
 
 local function rows(c)
 	local out, n = {}, 0
-	for day, d in pairs((c.env.WuberLabDB.versions or {}).days or {}) do
+	for day, d in pairs((c.env.WappiLabDB.versions or {}).days or {}) do
 		for id, row in pairs(d.rows) do
 			out[id], n = { day = day, first = row[1], last = row[2] }, n + 1
 		end

@@ -52,14 +52,14 @@ test("rec: conform a: the player's own name: UnitName and UnitFullName are the s
 	local r = T.rider(w, T.TESTCHAR)
 	local e = r.env
 	local n1, n2 = e.UnitName("player")
-	eq(n1, "Wuber", "UnitName's first return is the first name only (measured: len 5)")
+	eq(n1, "Wappi", "UnitName's first return is the first name only (measured: len 5)")
 	-- assumption: the second return is the surname, as for other units; not measured (Lab L12.self logs only lengths)
 	eq(n2, "TestCharacter", "UnitName's second return")
 	local f1, f2 = e.UnitFullName("player")
-	eq(f1, "Wuber", "UnitFullName's first return (measured: len 5)")
+	eq(f1, "Wappi", "UnitFullName's first return (measured: len 5)")
 	-- assumption: the second return is the surname, as for other units; not measured (Lab L12.self logs only lengths)
 	eq(f2, "TestCharacter", "UnitFullName's second return")
-	eq(e.GetUnitName("player", true), "Wuber TestCharacter", "GetUnitName(,true): the long form, with a space")
+	eq(e.GetUnitName("player", true), "Wappi TestCharacter", "GetUnitName(,true): the long form, with a space")
 	ok(e.UnitGUID("player"):find("^Player"), "the GUID starts with Player")
 	T.clean(w)
 end)
@@ -71,7 +71,7 @@ test("rec: conform a: a whisper's sender is the long name with a space, its GUID
 	local ana = T.driver(w, T.ANITA)
 	w:advance(5)
 	local list = capture(r, "CHAT_MSG_WHISPER")
-	local fn = assert(loadstring("SendChatMessage('hi', 'WHISPER', nil, ...)", "@" .. H.root .. "/lab/WuberLab/Fake.lua"))
+	local fn = assert(loadstring("SendChatMessage('hi', 'WHISPER', nil, ...)", "@" .. H.root .. "/lab/WappiLab/Fake.lua"))
 	setfenv(fn, ana.env)
 	w.hardware = ana
 	fn(T.TESTCHAR)
@@ -132,15 +132,15 @@ test("rec: conform a: the chat lockdown is false at login (PF-044, L3.read)", fu
 	T.clean(w)
 end)
 
--- guard: PF-045 (L5): Wuber's channel is at slot 7 of 9 / 6 of 7, and there is no GetChannelRosterInfo ("no such call")
-test("rec: conform a: no GetChannelRosterInfo in the game; WuberNet is joined after the game's own channels (PF-045, L5)", function()
+-- guard: PF-045 (L5): Wappi's channel is at slot 7 of 9 / 6 of 7, and there is no GetChannelRosterInfo ("no such call")
+test("rec: conform a: no GetChannelRosterInfo in the game; WappiNet is joined after the game's own channels (PF-045, L5)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	w:advance(12)
 	eq(r.env.GetChannelRosterInfo, nil, "no such call")
 	local list, idx = { r.env.GetChannelList() }, nil
-	for i = 1, #list, 3 do if list[i + 1] == "WuberNet" then idx = list[i] end end
-	ok(idx and idx > 5, "WuberNet's slot follows the game's channels, got " .. tostring(idx))
+	for i = 1, #list, 3 do if list[i + 1] == "WappiNet" then idx = list[i] end end
+	ok(idx and idx > 5, "WappiNet's slot follows the game's channels, got " .. tostring(idx))
 	T.clean(w)
 end)
 
@@ -261,7 +261,7 @@ test("rec: conform a: a whisper sent from another addon's button click goes out 
 	b:SetSize(100, 30)
 	b:SetPoint("CENTER")
 	local chunk = "local to = ...; return function() SendChatMessage('summon pls', 'WHISPER', nil, to) end"
-	local fn = assert(loadstring(chunk, "@" .. H.root .. "/lab/WuberLab/Fake.lua"))
+	local fn = assert(loadstring(chunk, "@" .. H.root .. "/lab/WappiLab/Fake.lua"))
 	setfenv(fn, r.env)
 	b:SetScript("OnClick", fn(T.ANITA))
 	r:clickOn(b)
@@ -289,7 +289,7 @@ test("rec: conform a: a whisper from a click handler written in a test file is s
 	T.clean(w)
 end)
 
--- PF-050 (L13.blocked): the evidence is a CLICK: "BLOCKED WuberLabBar Reload()" from the Lab bar's Reload button
+-- PF-050 (L13.blocked): the evidence is a CLICK: "BLOCKED WappiLabBar Reload()" from the Lab bar's Reload button
 test("rec: conform a: ReloadUI inside a button's click handler is blocked too (PF-050, L13.blocked)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -308,7 +308,7 @@ end)
 
 -- channel.join.timing: "GetChannelList already shows the channel (index=6 channels=7) when the call returns, but the Lab's
 -- CheckChannel(true) is false; 0.1-0.45 s later CHANNEL_UI_UPDATE and CheckChannel true" ("Hayley Cab 20 Nov 10:11:01.099
--- 'JoinTemporaryChannel(WuberNet) called' ... 10:11:01.449 'CheckChannel(false) -> true index=6 channels=7'")
+-- 'JoinTemporaryChannel(WappiNet) called' ... 10:11:01.449 'CheckChannel(false) -> true index=6 channels=7'")
 test("rec: conform a: JoinTemporaryChannel: the list shows the channel at once, GetChannelName and CHANNEL_UI_UPDATE 0.1-0.45 s later (channel.join.timing)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -332,7 +332,7 @@ test("rec: conform a: JoinTemporaryChannel: the list shows the channel at once, 
 	T.clean(w)
 end)
 
--- guard: login.order.login_before_pew ("Wuber Rocks 23:54:52 login line, 'channels=0 wuberIndex=nil (login)', PEW"): PLAYER_LOGIN
+-- guard: login.order.login_before_pew ("Wappi Rocks 23:54:52 login line, 'channels=0 wappiIndex=nil (login)', PEW"): PLAYER_LOGIN
 -- comes before PLAYER_ENTERING_WORLD and the channel list is empty at that moment on a fresh login
 test("rec: conform a: PLAYER_LOGIN comes before PLAYER_ENTERING_WORLD, with no channel yet (login.order.login_before_pew)", function()
 	local w = T.newWorld()
@@ -373,7 +373,7 @@ test("rec: conform a: SetFont with a missing file returns false and GetFont stay
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	local fs = r.env.UIParent:CreateFontString(nil, "OVERLAY")
-	eq(fs:SetFont("Interface\\AddOns\\Wuber\\Media\\Nothing.ttf", 12, ""), false, "missing file")
+	eq(fs:SetFont("Interface\\AddOns\\Wappi\\Media\\Nothing.ttf", 12, ""), false, "missing file")
 	eq(fs:GetFont(), nil, "no font")
 	w.missingFiles = {} -- (the missing file is the point of the test, not a fault of the addon)
 	T.clean(w)

@@ -1,7 +1,7 @@
 -- Layout scenes for the 2.6.0 taxi ideas (A: the "Sort: Best" chip; C: the Price and place sheet with what open drivers ask now). Installed by tests/layout/extra_screens.lua at its
--- end (X.install calls this file's install) ONLY while WUBER_LAYOUT_TAXI260=1 is set (the Lab's Auto check and the
+-- end (X.install calls this file's install) ONLY while WAPPI_LAYOUT_TAXI260=1 is set (the Lab's Auto check and the
 -- button probe gate list every extra scene, so these stay out of the standing sweep, like driverlist_b_screens.lua):
---   WUBER_LAYOUT_TAXI260=1 lua5.1 tools/layout-check.lua --screen home_list_best,sheet_market --locales all
+--   WAPPI_LAYOUT_TAXI260=1 lua5.1 tools/layout-check.lua --screen home_list_best,sheet_market --locales all
 -- (the ids follow the word budget kinds of tests/layout/words.lua: sheet_ is Reading, home_ Working)
 --   home_list_best        Home's driver list sorted Best: the chip reads "Sort: Best"
 --   sheet_market     the Price and place sheet: "Open drivers now: lowest, middle, highest" with the widest sums

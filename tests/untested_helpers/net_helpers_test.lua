@@ -110,7 +110,7 @@ end)
 end
 
 do
--- W.ValidBadge (Wuber/Net/Base.lua): validates and normalises badge IDs against W.BADGE_BY_ID, returning "" for anything invalid.
+-- W.ValidBadge (Wappi/Net/Base.lua): validates and normalises badge IDs against W.BADGE_BY_ID, returning "" for anything invalid.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -154,7 +154,7 @@ test("ChannelTestD returns false when not driving", function()
 		called = true
 		return true
 	end
-	eq(c.W.ChannelTestD("WuberTest"), false, "returns false when not driving")
+	eq(c.W.ChannelTestD("WappiTest"), false, "returns false when not driving")
 	eq(called, false, "does not call SendChannelOn when not driving")
 	T.clean(w)
 end)
@@ -166,21 +166,21 @@ test("ChannelTestD forwards channel and D when driving and checks SendChannelOn 
 	c.W.SetDriving(true)
 
 	c.W.SendChannelOn = nil
-	eq(c.W.ChannelTestD("WuberTest"), false, "returns false when SendChannelOn is not a function")
+	eq(c.W.ChannelTestD("WappiTest"), false, "returns false when SendChannelOn is not a function")
 
 	local gotName, gotTag, gotArgs
 	c.W.SendChannelOn = function(name, tag, ...)
 		gotName, gotTag, gotArgs = name, tag, { ... }
 		return false
 	end
-	eq(c.W.ChannelTestD("WuberTest"), false, "returns false when SendChannelOn returns false")
+	eq(c.W.ChannelTestD("WappiTest"), false, "returns false when SendChannelOn returns false")
 
 	c.W.SendChannelOn = function(name, tag, ...)
 		gotName, gotTag, gotArgs = name, tag, { ... }
 		return true
 	end
-	eq(c.W.ChannelTestD("WuberTest"), true, "returns true when SendChannelOn returns true")
-	eq(gotName, "WuberTest", "passes channel name")
+	eq(c.W.ChannelTestD("WappiTest"), true, "returns true when SendChannelOn returns true")
+	eq(gotName, "WappiTest", "passes channel name")
 	eq(gotTag, "D", "passes D tag")
 	ok(#gotArgs > 0, "passes beacon args")
 

@@ -2,7 +2,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 -- Round 33, group G (HUNT-117): with three jobs owed the big Drive button's title is all of them joined
--- ("Thank Elm, Wuber tip for Birch, Remove Elm") and was cut at the smallest size (14): the third job was
+-- ("Thank Elm, Wappi tip for Birch, Remove Elm") and was cut at the smallest size (14): the third job was
 -- lost. The title now wraps onto a second line (still at 14) instead of being cut.
 
 local function setup()
@@ -16,7 +16,7 @@ local function setup()
 	w:advance(2)
 	W.UI.SelectTab("Drive")
 	w:advance(2)
-	return w, d, W, d.env.WuberDriveButton
+	return w, d, W, d.env.WappiDriveButton
 end
 
 test("r33 g: a three-job title on the big Drive button is whole, on two lines, never cut", function()
@@ -31,7 +31,7 @@ test("r33 g: a three-job title on the big Drive button is whole, on two lines, n
 		end
 		DR.Button.Refresh()
 	end
-	local long = "Thank Elm, Wuber tip for Birch, Remove Elm"
+	local long = "Thank Elm, Wappi tip for Birch, Remove Elm"
 	show(long)
 	eq(b.title:GetText(), long, "the whole title is set")
 	local tr = H.truncation(b.title)
@@ -40,7 +40,7 @@ test("r33 g: a three-job title on the big Drive button is whole, on two lines, n
 	ok(not n or n <= 2, "at most two lines (" .. tostring(n) .. ")")
 	-- a short title keeps its big single line
 	show("Summon Dan")
-	ok((b.title.wuberPx or 0) > 14, "a short title stays big (" .. tostring(b.title.wuberPx) .. ")")
+	ok((b.title.wappiPx or 0) > 14, "a short title stays big (" .. tostring(b.title.wappiPx) .. ")")
 	show(long)
 	ok(not H.truncation(b.title), "long again: not cut")
 	DR.Plan = real

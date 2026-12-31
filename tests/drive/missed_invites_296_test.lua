@@ -1,4 +1,4 @@
--- 2.9.6: a player who lets two of Wuber's own invites run out within 30 minutes is not invited by itself for 10 minutes: listed as
+-- 2.9.6: a player who lets two of Wappi's own invites run out within 30 minutes is not invited by itself for 10 minutes: listed as
 -- a lead, one click of the driver invites and ends it. Loaded by tests/run.lua.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -109,7 +109,7 @@ test("missed invites 296: a rider in the group is served whatever they missed be
 	T.clean(w)
 end)
 
-test("missed invites 296: the rider's Wuber hears that they are held, not that they are blocked", function()
+test("missed invites 296: the rider's Wappi hears that they are held, not that they are blocked", function()
 	local w, a, A = driver()
 	missOne(w, a)
 	missOne(w, a)

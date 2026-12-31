@@ -107,7 +107,7 @@ test("v300 one ride, two trades: only a line that says so goes on with a ride, a
 	line(0, 5000, "Dan Miller", "1")
 	line(5, 10000, "Eve Moss", "1")
 	line(60, 5000, "Dan Miller", "0") -- the rest of Dan's
-	line(70, 10000, "Eve Moss") -- an older Wuber's line says nothing: a ride, as before
+	line(70, 10000, "Eve Moss") -- an older Wappi's line says nothing: a ride, as before
 	line(80, 10000, "Cam Helper", "0") -- nobody's second payment
 	line(3600, 10000, "Dan Miller", "0") -- an hour later
 	eq(DR.LogTotals(0).rides, 5)

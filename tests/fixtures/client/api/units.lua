@@ -5,7 +5,7 @@ return {
 	{
 		name = "AcceptGroup",
 		calls = 9,
-		first = "Wuber/Core/Runtime.lua:406",
+		first = "Wappi/Core/Runtime.lua:406",
 		fake = "function: accepts pending group invite from timers or clicks (unless w.acceptGroupNeedsClick) and returns nil",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:93-100 (acceptGroup without click succeeded 30/30, returned nil)",
@@ -15,7 +15,7 @@ return {
 	{
 		name = "C_PartyInfo.InviteUnit",
 		calls = 3,
-		first = "Wuber/Net/Transport.lua:640",
+		first = "Wappi/Net/Transport.lua:640",
 		fake = "function: sends a group invite to the named player and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_PartyInfo.InviteUnit flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -25,7 +25,7 @@ return {
 	{
 		name = "C_PartyInfo.LeaveParty",
 		calls = 5,
-		first = "Wuber/Net/Transport.lua:648",
+		first = "Wappi/Net/Transport.lua:648",
 		fake = "function: removes the player from their current group and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_PartyInfo.LeaveParty flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -35,7 +35,7 @@ return {
 	{
 		name = "C_PartyInfo.PromoteToLeader",
 		calls = 1,
-		first = "Wuber/Drive/Queue.lua:713",
+		first = "Wappi/Drive/Queue.lua:713",
 		fake = "function: promotes the named group member to leader when player is leader and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_PartyInfo.PromoteToLeader flags aut=true, hr=true (RequiresHardwareEvent)",
@@ -45,7 +45,7 @@ return {
 	{
 		name = "C_Spell.GetSpellCooldown",
 		calls = 2,
-		first = "Wuber/Drive/Core.lua:838",
+		first = "Wappi/Drive/Core.lua:838",
 		fake = "function: returns { startTime, duration, isEnabled } table for Ritual of Summoning (698) or nil for unknown spells",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Spell.GetSpellCooldown flags sr=true, sw=CooldownsRestricted",
@@ -55,7 +55,7 @@ return {
 	{
 		name = "C_Spell.GetSpellInfo",
 		calls = 1,
-		first = "Wuber/Drive/Core.lua:765",
+		first = "Wappi/Drive/Core.lua:765",
 		fake = "function: returns { name, spellID } table for Ritual of Summoning (698) when known, or nil",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.ns.C_Spell.GetSpellInfo (no flags); fake shape in tests/harness.lua:6147-6151",
@@ -65,7 +65,7 @@ return {
 	{
 		name = "C_Spell.GetSpellName",
 		calls = 2,
-		first = "Wuber/Drive/Core.lua:798",
+		first = "Wappi/Drive/Core.lua:798",
 		fake = "function: returns spell name string for id 698, or nil for other ids",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.ns.C_Spell.GetSpellName (no flags); fake shape in tests/harness.lua:6152",
@@ -75,7 +75,7 @@ return {
 	{
 		name = "CheckInteractDistance",
 		calls = 2,
-		first = "Wuber/Drive/Trade.lua:246",
+		first = "Wappi/Drive/Trade.lua:246",
 		fake = "function: returns boolean whether the unit exists in the same zone as the player",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.CheckInteractDistance flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -85,7 +85,7 @@ return {
 	{
 		name = "GetNormalizedRealmName",
 		calls = 3,
-		first = "Wuber/Core/Base.lua:114",
+		first = "Wappi/Core/Base.lua:114",
 		fake = "function: returns realm string with spaces stripped (or nil if client.realm is false)",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.globals.GetNormalizedRealmName (no flags); fake shape in tests/harness.lua:5778-5783",
@@ -95,7 +95,7 @@ return {
 	{
 		name = "GetNumGroupMembers",
 		calls = 4,
-		first = "Wuber/Core/Runtime.lua:372",
+		first = "Wappi/Core/Runtime.lua:372",
 		fake = "function: returns integer count of members in the player's group (0 when solo)",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.GetNumGroupMembers; fake shape in tests/harness.lua:6099",
@@ -105,7 +105,7 @@ return {
 	{
 		name = "GetNumSubgroupMembers",
 		calls = 1,
-		first = "Wuber/Drive/Core.lua:693",
+		first = "Wappi/Drive/Core.lua:693",
 		fake = "function: returns integer count of other members in the player's party (0 when solo)",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.GetNumSubgroupMembers; fake shape in tests/harness.lua:6100",
@@ -115,7 +115,7 @@ return {
 	{
 		name = "GetRaidRosterInfo",
 		calls = 1,
-		first = "Wuber/Drive/Raid.lua:82",
+		first = "Wappi/Drive/Raid.lua:82",
 		fake = "function: returns 9 values (name, rank, subgroup, level, className, fileName, zone, online, isDead) in a raid, or nil",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.GetRaidRosterInfo; the maintainer's field notes, section 10",
@@ -125,7 +125,7 @@ return {
 	{
 		name = "GetRealmName",
 		calls = 4,
-		first = "Wuber/Core/Base.lua:109",
+		first = "Wappi/Core/Base.lua:109",
 		fake = "function: returns realm string (empty string by default; nil if client.realm is false)",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:77-84 (9 of 9 logins on build 71037 returned unusable/empty realm)",
@@ -135,7 +135,7 @@ return {
 	{
 		name = "GetSpellCooldown",
 		calls = 2,
-		first = "Wuber/Drive/Core.lua:841",
+		first = "Wappi/Drive/Core.lua:841",
 		fake = "not modelled: returns nil",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.GetSpellCooldown (not defined in tests/harness.lua)",
@@ -145,7 +145,7 @@ return {
 	{
 		name = "InCombatLockdown",
 		calls = 8,
-		first = "Wuber/Core/Runtime.lua:367",
+		first = "Wappi/Core/Runtime.lua:367",
 		fake = "function: returns boolean whether the player is currently in combat",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.InCombatLockdown; fake shape in tests/harness.lua:5792",
@@ -155,7 +155,7 @@ return {
 	{
 		name = "InviteUnit",
 		calls = 4,
-		first = "Wuber/Core/Runtime.lua:407",
+		first = "Wappi/Core/Runtime.lua:407",
 		fake = "not modelled: returns nil; the old global is gone, C_PartyInfo.InviteUnit does the job (H.GONE)",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.curated.InviteUnit (ev=brief, mode=hw); fake shape in tests/harness.lua:6363",
@@ -165,7 +165,7 @@ return {
 	{
 		name = "IsInGroup",
 		calls = 1,
-		first = "Wuber/Core/Runtime.lua:371",
+		first = "Wappi/Core/Runtime.lua:371",
 		fake = "function: returns boolean whether the player is in a group",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.IsInGroup; fake shape in tests/harness.lua:6096",
@@ -175,7 +175,7 @@ return {
 	{
 		name = "IsInRaid",
 		calls = 8,
-		first = "Wuber/Net/Outreach.lua:343",
+		first = "Wappi/Net/Outreach.lua:343",
 		fake = "function: returns boolean whether the player is in a raid group",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.IsInRaid; fake shape in tests/harness.lua:6097",
@@ -185,7 +185,7 @@ return {
 	{
 		name = "IsPlayerSpell",
 		calls = 2,
-		first = "Wuber/Drive/Core.lua:784",
+		first = "Wappi/Drive/Core.lua:784",
 		fake = "function: returns boolean whether the player knows the spell id (686 for Warlock, 698 when knowsRitual)",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.IsPlayerSpell; fake shape in tests/harness.lua:6160",
@@ -195,7 +195,7 @@ return {
 	{
 		name = "IsSpellKnown",
 		calls = 2,
-		first = "Wuber/Drive/Core.lua:784",
+		first = "Wappi/Drive/Core.lua:784",
 		fake = "function: returns boolean whether the spell id is known (false during client.bookBlankUntil)",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.IsSpellKnown; fake shape in tests/harness.lua:6161-6165",
@@ -205,7 +205,7 @@ return {
 	{
 		name = "LeaveParty",
 		calls = 7,
-		first = "Wuber/Core/Runtime.lua:407",
+		first = "Wappi/Core/Runtime.lua:407",
 		fake = "not modelled: returns nil; the old global is gone, C_PartyInfo.LeaveParty does the job (H.GONE)",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.called.g.LeaveParty; fake shape in tests/harness.lua:6461",
@@ -215,7 +215,7 @@ return {
 	{
 		name = "PromoteToLeader",
 		calls = 1,
-		first = "Wuber/Drive/Queue.lua:713",
+		first = "Wappi/Drive/Queue.lua:713",
 		fake = "function: promotes the named group member to leader when player is leader and returns nil",
 		evidence = "guess",
 		source = "tests/surface/apisurface.lua S.blizz.PromoteToLeader; the maintainer's field notes, section 10",
@@ -225,7 +225,7 @@ return {
 	{
 		name = "PlayerCanTeleport",
 		calls = 1,
-		first = "Wuber/Net/Transport.lua:1193",
+		first = "Wappi/Net/Transport.lua:1193",
 		fake = "not modelled: returns nil (read as \"can\"); tests set env.PlayerCanTeleport",
 		evidence = "docs",
 		source = "Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua:1535; Blizzard_StaticPopup_Game/GameDialogDefs.lua:2469 (the summon box has no Accept without it; client 1.60.1.71037)",
@@ -235,7 +235,7 @@ return {
 	{
 		name = "UnitAffectingCombat",
 		calls = 1,
-		first = "Wuber/Drive/Danger.lua:99",
+		first = "Wappi/Drive/Danger.lua:99",
 		fake = "function: returns boolean whether the unit is in combat",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitAffectingCombat flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -245,7 +245,7 @@ return {
 	{
 		name = "UnitCanAttack",
 		calls = 1,
-		first = "Wuber/Drive/Danger.lua:94",
+		first = "Wappi/Drive/Danger.lua:94",
 		fake = "function: returns boolean whether unit a can attack unit b",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitCanAttack flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -255,7 +255,7 @@ return {
 	{
 		name = "UnitCastingInfo",
 		calls = 3,
-		first = "Wuber/Drive/Queue.lua:1508",
+		first = "Wappi/Drive/Queue.lua:1508",
 		fake = "function: returns nil when idle, or 11 values describing the active spell cast",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitCastingInfo flags aut=true, sr=true, sw=UnitSpellCastRestricted",
@@ -265,7 +265,7 @@ return {
 	{
 		name = "UnitChannelInfo",
 		calls = 1,
-		first = "Wuber/Drive/Cast.lua:840",
+		first = "Wappi/Drive/Cast.lua:840",
 		fake = "function: returns nil when idle, or 11 values describing the active channeled spell",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitChannelInfo flags aut=true, sr=true, sw=UnitSpellCastRestricted",
@@ -275,7 +275,7 @@ return {
 	{
 		name = "UnitClass",
 		calls = 11,
-		first = "Wuber/Net/Transport.lua:696",
+		first = "Wappi/Net/Transport.lua:696",
 		fake = "function: returns 3 values (localizedName, classToken, classId) for an existing unit, or nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitClass flags aut=true, sr=true, sw=UnitIdentityRestricted",
@@ -285,7 +285,7 @@ return {
 	{
 		name = "UnitExists",
 		calls = 5,
-		first = "Wuber/Drive/Places.lua:867",
+		first = "Wappi/Drive/Places.lua:867",
 		fake = "function: returns boolean whether the unit token resolves to a unit",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitExists flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -295,7 +295,7 @@ return {
 	{
 		name = "UnitFactionGroup",
 		calls = 3,
-		first = "Wuber/Net/Base.lua:356",
+		first = "Wappi/Net/Base.lua:356",
 		fake = "function: returns 2 strings (englishFaction, localizedFaction) for an existing unit, or nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitFactionGroup flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -305,7 +305,7 @@ return {
 	{
 		name = "UnitFullName",
 		calls = 2,
-		first = "Wuber/Core/Base.lua:119",
+		first = "Wappi/Core/Base.lua:119",
 		fake = "function: returns 2 strings (first, surname) for an existing unit, or nil",
 		evidence = "one-real-case",
 		source = "tests/README.md:218,257 (UnitFullName gives first name and surname; second return on player unmeasured)",
@@ -315,7 +315,7 @@ return {
 	{
 		name = "UnitGUID",
 		calls = 3,
-		first = "Wuber/Core/Base.lua:145",
+		first = "Wappi/Core/Base.lua:145",
 		fake = "function: returns GUID string 'Player-1-<key>' for an existing unit, or nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitGUID flags aut=true, sr=true, sw=UnitIdentityRestricted",
@@ -325,7 +325,7 @@ return {
 	{
 		name = "UnitIsConnected",
 		calls = 2,
-		first = "Wuber/Drive/Core.lua:733",
+		first = "Wappi/Drive/Core.lua:733",
 		fake = "function: returns boolean whether the unit exists and is online",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitIsConnected flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -335,7 +335,7 @@ return {
 	{
 		name = "UnitIsEnemy",
 		calls = 1,
-		first = "Wuber/Drive/Danger.lua:93",
+		first = "Wappi/Drive/Danger.lua:93",
 		fake = "function: returns boolean whether two existing units are hostile to each other",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitIsEnemy flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -345,7 +345,7 @@ return {
 	{
 		name = "UnitIsGroupLeader",
 		calls = 8,
-		first = "Wuber/Drive/Core.lua:661",
+		first = "Wappi/Drive/Core.lua:661",
 		fake = "function: returns boolean whether the unit is leader of its group (false for unknown unit; real client raises on bad unit)",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:261-268 (real client raised bad argument #1 on invalid unit)",
@@ -355,7 +355,7 @@ return {
 	{
 		name = "UnitIsPlayer",
 		calls = 4,
-		first = "Wuber/Drive/Danger.lua:93",
+		first = "Wappi/Drive/Danger.lua:93",
 		fake = "function: returns boolean whether the unit token resolves to a player unit",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitIsPlayer flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -365,7 +365,7 @@ return {
 	{
 		name = "UnitIsUnit",
 		calls = 5,
-		first = "Wuber/Drive/Danger.lua:99",
+		first = "Wappi/Drive/Danger.lua:99",
 		fake = "function: returns boolean whether two unit tokens resolve to the same unit",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitIsUnit flags aut=true, sr=true, sw=UnitComparisonRestricted",
@@ -375,7 +375,7 @@ return {
 	{
 		name = "UnitIsVisible",
 		calls = 2,
-		first = "Wuber/Drive/Core.lua:700",
+		first = "Wappi/Drive/Core.lua:700",
 		fake = "function: returns boolean whether the unit is online and in the same zone as the player",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitIsVisible flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -385,7 +385,7 @@ return {
 	{
 		name = "UnitLevel",
 		calls = 1,
-		first = "Wuber/UI/Bug.lua:353",
+		first = "Wappi/UI/Bug.lua:353",
 		fake = "function: returns integer unit level (0 for unknown unit)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitLevel flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -395,7 +395,7 @@ return {
 	{
 		name = "UnitName",
 		calls = 5,
-		first = "Wuber/Core/Runtime.lua:230",
+		first = "Wappi/Core/Runtime.lua:230",
 		fake = "function: returns 2 strings (first, surname) for an existing unit, or nil",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:237-244 (UnitName returns first and surname on nameplate1)",
@@ -405,7 +405,7 @@ return {
 	{
 		name = "UnitOnTaxi",
 		calls = 1,
-		first = "Wuber/Core/FlightTimes.lua:232",
+		first = "Wappi/Core/FlightTimes.lua:232",
 		fake = "function: returns boolean whether the unit is currently on a flight path",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitOnTaxi flag aut=true (SecretArguments=AllowedWhenUntainted)",
@@ -415,7 +415,7 @@ return {
 	{
 		name = "UnitIsAFK",
 		calls = 2,
-		first = "Wuber/Drive/Service.lua:98",
+		first = "Wappi/Drive/Service.lua:98",
 		fake = "function: returns boolean whether the unit is flagged away from keyboard (a test sets c.player.afk)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitIsAFK flag aut=true (SecretArguments=AllowedWhenUntainted); the result is read through W.Plain",
@@ -425,7 +425,7 @@ return {
 	{
 		name = "DeclineGroup",
 		calls = 2,
-		first = "Wuber/Core/Runtime.lua:429",
+		first = "Wappi/Core/Runtime.lua:429",
 		fake = "function: declines pending group invite and returns nil",
 		evidence = "one-real-case",
 		source = "lab/report/lab-latest.txt:719 (INVITE: DeclineGroup from code on pending invite: result=ok blocked=0)",
@@ -434,7 +434,7 @@ return {
 	{
 		name = "UnitIsDeadOrGhost",
 		calls = 1,
-		first = "Wuber/Net/Heading.lua:470",
+		first = "Wappi/Net/Heading.lua:470",
 		fake = "function: returns boolean whether the unit is dead or a ghost (default false in harness; tests override env.UnitIsDeadOrGhost)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitIsDeadOrGhost flag aut=true (SecretArguments=AllowedWhenUntainted); the result is read through plain()",
@@ -444,7 +444,7 @@ return {
 	{
 		name = "UnitPowerMax",
 		calls = 1,
-		first = "Wuber/UI/Eats/Offer.lua:147",
+		first = "Wappi/UI/Eats/Offer.lua:147",
 		fake = "UnitPowerMax(unit, 0) returns the player's most mana (manaMax, 100 when unset) for a class with mana, 0 for any other class or power type",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitPowerMax flags aut=true, sr=true, sw=UnitPowerMaxRestricted (the client's own surface dump)",
@@ -454,7 +454,7 @@ return {
 	{
 		name = "UnitPower",
 		calls = 1,
-		first = "Wuber/UI/Eats/Offer.lua:147",
+		first = "Wappi/UI/Eats/Offer.lua:147",
 		fake = "UnitPower(unit, 0) returns the player's mana (mana, else manaMax, else 100) for a class with mana, 0 for any other class or power type",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitPower flags aut=true, sr=true, sw=UnitPowerRestricted (the client's own surface dump)",
@@ -464,28 +464,28 @@ return {
 	{
 		name = "UnitHealthMax",
 		calls = 1,
-		first = "Wuber/UI/Eats/Offer.lua:143",
+		first = "Wappi/UI/Eats/Offer.lua:143",
 		fake = "UnitHealthMax(unit) returns the unit's most health (healthMax, 100 when unset)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitHealthMax flags aut=true, sr=true, sw=UnitHealthMaxRestricted (the client's own surface dump)",
 		build = nil,
-		offline = "tests/eats/listen_ask_283_test.lua: low on health with no food, Wuber listens for Mages; not low, it does not",
+		offline = "tests/eats/listen_ask_283_test.lua: low on health with no food, Wappi listens for Mages; not low, it does not",
 	},
 	{
 		name = "UnitHealth",
 		calls = 1,
-		first = "Wuber/UI/Eats/Offer.lua:143",
+		first = "Wappi/UI/Eats/Offer.lua:143",
 		fake = "UnitHealth(unit) returns the unit's health (health, else healthMax, else 100)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitHealth flags aut=true, sr=true, sra=true (the client's own surface dump)",
 		build = nil,
-		offline = "tests/eats/listen_ask_283_test.lua: low on health with no food, Wuber listens for Mages; not low, it does not",
+		offline = "tests/eats/listen_ask_283_test.lua: low on health with no food, Wappi listens for Mages; not low, it does not",
 	},
 	{
 		name = "UnitRace",
 		calls = 1,
-		first = "Wuber/FX/Nameplates.lua:2270",
-		fake = "not modelled: returns nil in the base fake game (tests/lib/locales.lua adds it for the language tests; glow tests stub it); Wuber reads nil as a medium height",
+		first = "Wappi/FX/Nameplates.lua:2270",
+		fake = "not modelled: returns nil in the base fake game (tests/lib/locales.lua adds it for the language tests; glow tests stub it); Wappi reads nil as a medium height",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitRace flags aut=true, sr=true, sw=UnitIdentityRestricted",
 		build = nil,
@@ -494,7 +494,7 @@ return {
 	{
 		name = "UnitInRange",
 		calls = 1,
-		first = "Wuber/Drive/Cast.lua:1374",
+		first = "Wappi/Drive/Cast.lua:1374",
 		fake = "function: returns boolean whether the unit exists in the same zone as the player, and true (it was checked)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitInRange flags aut=true sr=true (its answer can be hidden: the addon then does without it)",
@@ -504,11 +504,11 @@ return {
 	{
 		name = "C_PartyInfo.UninviteUnit",
 		calls = 1,
-		first = "Wuber/Drive/Queue.lua:246",
-		fake = "never called by Wuber, only watched (hooksecurefunc): the driver takes somebody out of the group with the game's own menu",
+		first = "Wappi/Drive/Queue.lua:246",
+		fake = "never called by Wappi, only watched (hooksecurefunc): the driver takes somebody out of the group with the game's own menu",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_PartyInfo.UninviteUnit (aut=true hr=true: a real click only)",
 		build = nil,
-		offline = "without it Wuber does not hear who was taken out by hand; the rider's row goes as with anybody who leaves",
+		offline = "without it Wappi does not hear who was taken out by hand; the rider's row goes as with anybody who leaves",
 	},
 }

@@ -22,7 +22,7 @@ test("r33 h4: HUNT-42: the first-open tips run on one narrow pane, then the wind
 	w:advance(3)
 	ok(W.UI.state.coaching, "the first-open tips are showing")
 	eq(W.UI.Fold.IsUnfolded(), false, "tips showing: not opened out to two panes")
-	eq(c.env.WuberFrame:GetWidth(), 360, "tips showing: one narrow pane")
+	eq(c.env.WappiFrame:GetWidth(), 360, "tips showing: one narrow pane")
 	W.UI.EndCoach()
 	w:advance(3)
 	eq(W.UI.state.coaching, false, "the tips are done")

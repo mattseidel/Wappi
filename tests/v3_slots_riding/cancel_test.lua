@@ -89,7 +89,7 @@ test("v3 riding cancel: a place was asked for: Cancel takes the whole booking ba
 	d.W.Drive.opts().autoInvite = false
 	P.requestPlace(w, r, P.SPOT, function() w:closeClient(d, false) end) -- (the first never answers)
 	w:advance(3)
-	P.clickWords(r, S.words.cancelAsk, "WuberCancelButton")
+	P.clickWords(r, S.words.cancelAsk, "WappiCancelButton")
 	w:advance(1)
 	ok(not r.W.RideActive() and not r.W.Booking.State().active, "the booking is off")
 	P.idle(w, 60)
@@ -204,7 +204,7 @@ test("v3 riding cancel: a paid ride that was cancelled never comes up again: the
 	for _, way in ipairs(ways) do
 		local w = T.newWorld()
 		local d, r = early(w, S.FARE)
-		P.clickWords(r, S.words.cancel, "WuberCancelButton")
+		P.clickWords(r, S.words.cancel, "WappiCancelButton")
 		w:advance(1.5)
 		ok(not r.W.RideActive(), way[1] .. ": control: the ride is off")
 		r = way[2](w, r) or r
@@ -228,7 +228,7 @@ test("v3 riding cancel: not paid, a part or all of the fare: Cancel goes Home as
 	for _, copper in ipairs({ 0, S.FARE / 2, S.FARE }) do
 		local w = T.newWorld()
 		local d, r = early(w, copper)
-		P.clickWords(r, S.words.cancel, "WuberCancelButton")
+		P.clickWords(r, S.words.cancel, "WappiCancelButton")
 		w:advance(0.6)
 		ok(P.sees(r, OVER), copper .. ": it says so")
 		eq(r.W.UI.state.screen, "home", copper .. ": Home")

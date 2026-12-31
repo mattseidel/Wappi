@@ -15,7 +15,7 @@ end
 -- (the cut for 3.0: the pages frame, its moves, the Options page and the credits came here from Pages.lua; the rows went
 -- to the files of their sections: a new row belongs there)
 test("settings panel: Panel.lua keeps to its size limit", function()
-	local n = lineCount("Wuber/UI/Settings/Panel.lua")
+	local n = lineCount("Wappi/UI/Settings/Panel.lua")
 	ok(n ~= nil, "Panel.lua is found from the repository root")
 	ok(n and n <= 1500, "Panel.lua has " .. tostring(n) .. " lines, its limit is 1,500")
 end)
@@ -34,7 +34,7 @@ test("settings panel: the pages frame and the section moves are on UI.Settings.P
 	T.clean(w)
 end)
 
--- (the cut for 3.0) The rows of This window went to ThemePicker.lua, a file of 2.9.0. A player who updates from an older Wuber
+-- (the cut for 3.0) The rows of This window went to ThemePicker.lua, a file of 2.9.0. A player who updates from an older Wappi
 -- and types /reload gets the changed old files and not that one until he restarts the game. That costs him this one page; it
 -- must not put red error lines in his chat, and every other page and the old names must work.
 test("settings panel: a file list without ThemePicker.lua (a /reload after an update from before 2.9.0) costs one page, no error", function()
@@ -43,7 +43,7 @@ test("settings panel: a file list without ThemePicker.lua (a /reload after an up
 	local left = false
 	local d = T.driver(w, T.BOB, { prepare = function(_, c)
 		c.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == GONE then left = true return "" end
+			if addon == "Wappi" and file:gsub("\\", "/") == GONE then left = true return "" end
 			return text
 		end
 	end })

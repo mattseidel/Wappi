@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Builds the Wuber Streamer Kit zip from streamer-kit/, adding the Wuber logo from brand/ and the licence text.
+"""Builds the Wappi Streamer Kit zip from streamer-kit/, adding the Wappi logo from brand/ and the licence text.
 
-    python tools/build-streamer-kit.py <version> [--out FOLDER]     writes Wuber-Streamer-Kit-<version>.zip (default: tests/out)
+    python tools/build-streamer-kit.py <version> [--out FOLDER]     writes Wappi-Streamer-Kit-<version>.zip (default: tests/out)
 
 Only files git knows about (or would add) go in. It publishes nothing.
 """
@@ -13,8 +13,8 @@ import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TOP = "Wuber-Streamer-Kit/"
-EXTRA = {"overlay/wuber-logo.png": "brand/Wuberlogo-square-512.png", "LICENSE": "LICENSE"}   # one copy each in the repository
+TOP = "Wappi-Streamer-Kit/"
+EXTRA = {"overlay/wappi-logo.png": "brand/Wappilogo-square-512.png", "LICENSE": "LICENSE"}   # one copy each in the repository
 
 
 def build(version, out):
@@ -25,7 +25,7 @@ def build(version, out):
     files = {p[len("streamer-kit/"):]: p for p in listed if p}
     files.update(EXTRA)
     os.makedirs(out, exist_ok=True)
-    path = os.path.join(out, "Wuber-Streamer-Kit-%s.zip" % version)
+    path = os.path.join(out, "Wappi-Streamer-Kit-%s.zip" % version)
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for name in sorted(files):
             z.write(os.path.join(ROOT, files[name]), TOP + name)

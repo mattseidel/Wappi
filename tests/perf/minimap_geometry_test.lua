@@ -3,7 +3,7 @@
 local T = ...
 local test, ok = T.test, T.ok
 
-local NAMES = { "WuberDriveButton", "WuberDriveMini" }
+local NAMES = { "WappiDriveButton", "WappiDriveMini" }
 
 -- the reference: the dodge written the long way, one getter per value
 local function expectedDeg(env, b, baseDeg, r)
@@ -70,11 +70,11 @@ end
 
 test("perf: the minimap button takes the same spot as before, after every change of its inputs, with fewer calls", function()
 	local w = T.newWorld()
-	local c = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local c = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wappi" } })
 	w:advance(2)
 	local W, env = c.W, c.env
 	local Mod = W.Mod("UI.Minimap")
-	local b = env.WuberMinimapButton
+	local b = env.WappiMinimapButton
 	-- stand-ins for the two drive frames, moved about by hand
 	local saved = {}
 	for _, name in ipairs(NAMES) do
@@ -96,7 +96,7 @@ test("perf: the minimap button takes the same spot as before, after every change
 		local r = env.Minimap:GetWidth() / 2 + 10
 		local base = W.db.minimapAngle or 215
 		local deg = expectedDeg(env, b, base, r)
-		b.wuberAt = nil
+		b.wappiAt = nil
 		counted[what] = calls(env, b, function() Mod.placeMinimap(b) end)
 		local _, _, _, x, y = b:GetPoint(1)
 		local ex, ey = math.cos(math.rad(deg)) * r, math.sin(math.rad(deg)) * r
@@ -112,16 +112,16 @@ test("perf: the minimap button takes the same spot as before, after every change
 	local mw = env.Minimap:GetWidth()
 	local r = mw / 2 + 10
 	local hx, hy = math.cos(math.rad(215)) * r, math.sin(math.rad(215)) * r
-	put("WuberDriveButton", hx, hy, 40, 40)
+	put("WappiDriveButton", hx, hy, 40, 40)
 	ok(check("one") ~= 215, "the button on the icon's spot: dodged")
-	put("WuberDriveButton", hx, hy, 90, 60, 1.6)
+	put("WappiDriveButton", hx, hy, 90, 60, 1.6)
 	check("one, bigger and scaled")
-	put("WuberDriveMini", 0, -r, 120, 30, 0.8)
+	put("WappiDriveMini", 0, -r, 120, 30, 0.8)
 	check("two")
 	env.Minimap:SetSize(mw + 60, mw + 60)
 	check("two, a bigger minimap")
-	env.WuberDriveButton:Hide()
-	env.WuberDriveMini:Hide()
+	env.WappiDriveButton:Hide()
+	env.WappiDriveMini:Hide()
 	ok(check("hidden again") == 215, "both hidden: the saved angle")
 	env.Minimap:SetSize(mw, mw)
 

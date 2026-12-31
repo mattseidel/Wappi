@@ -1,4 +1,4 @@
--- Wuber 2.4, part 5a: the turning ring round map pins and flight map markers (3.0.0: a fine line in the theme's colour with a light that
+-- Wappi 2.4, part 5a: the turning ring round map pins and flight map markers (3.0.0: a fine line in the theme's colour with a light that
 -- runs round it, UI.Map.Pins Mod.Ring). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -23,8 +23,8 @@ local function hasScaleAnim(obj)
 			end
 		end
 	end
-	if type(obj.wuberAnims) == "table" then
-		for _, g in pairs(obj.wuberAnims) do
+	if type(obj.wappiAnims) == "table" then
+		for _, g in pairs(obj.wappiAnims) do
 			if type(g) == "table" then groups[#groups + 1] = g end
 		end
 	end

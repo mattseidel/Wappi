@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/Commands.lua.
+-- Mutation run guards for Wappi/Drive/Commands.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -10,8 +10,8 @@ local function setupDriver()
 	return w, a, a.W.Drive
 end
 
--- guards Wuber/Drive/Commands.lua:57 (swap and->or: show() indexes nil W.Driver when UI.ShowDrive is absent)
--- guards Wuber/Drive/Commands.lua:58 (return false->true: show() returns true when UI.ShowDrive is absent)
+-- guards Wappi/Drive/Commands.lua:57 (swap and->or: show() indexes nil W.Driver when UI.ShowDrive is absent)
+-- guards Wappi/Drive/Commands.lua:58 (return false->true: show() returns true when UI.ShowDrive is absent)
 test("mutation b5 drive commands: team command handles missing ShowDrive and Driver cleanly", function()
 	local w, a, DR = setupDriver()
 	local origUI, origDriver = a.W.UI, a.W.Driver
@@ -23,7 +23,7 @@ test("mutation b5 drive commands: team command handles missing ShowDrive and Dri
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:129 (swap and->or: open() omits trailing period on reason without punctuation)
+-- guards Wappi/Drive/Commands.lua:129 (swap and->or: open() omits trailing period on reason without punctuation)
 test("mutation b5 drive commands: on command appends a period when SetOpen reason lacks punctuation", function()
 	local w, a, DR = setupDriver()
 	local origSetOpen = DR.SetOpen
@@ -37,11 +37,11 @@ test("mutation b5 drive commands: on command appends a period when SetOpen reaso
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:153 (return false->true: helper is allowed to pause/resume)
+-- guards Wappi/Drive/Commands.lua:153 (return false->true: helper is allowed to pause/resume)
 test("mutation b5 drive commands: helper cannot pause or resume via slash command", function()
 	local w = T.newWorld()
 	local h = T.rider(w, T.BEA, { spot = "Orgrimmar", class = "MAGE", saved = {
-		Wuber = { chars = { ["bea jones"] = { captain = T.ANITA } } },
+		Wappi = { chars = { ["bea jones"] = { captain = T.ANITA } } },
 	} })
 	T.settle(w)
 	local DR = h.W.Drive
@@ -55,7 +55,7 @@ test("mutation b5 drive commands: helper cannot pause or resume via slash comman
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:176 (drop statement: price below MIN_PRICE does not tell player lowest fare)
+-- guards Wappi/Drive/Commands.lua:176 (drop statement: price below MIN_PRICE does not tell player lowest fare)
 test("mutation b5 drive commands: price below minimum prints lowest fare notice", function()
 	local w, a, DR = setupDriver()
 	DR.Command("price 1s")
@@ -63,7 +63,7 @@ test("mutation b5 drive commands: price below minimum prints lowest fare notice"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:228 (drop statement: ad <channels> does not confirm advert channels)
+-- guards Wappi/Drive/Commands.lua:228 (drop statement: ad <channels> does not confirm advert channels)
 -- "ad <channels>" is a setting only: it confirms the channels and never plans an advert (nothing for the chat box)
 test("mutation b5 drive commands: ad <channels> confirms channels and posts nothing", function()
 	local w, a, DR = setupDriver()
@@ -78,8 +78,8 @@ test("mutation b5 drive commands: ad <channels> confirms channels and posts noth
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:244 (cmp ==->~=: ad command drops NextAd channel index)
--- guards Wuber/Drive/Commands.lua:255 (drop statement: ad says nothing when AdvertPlan fails)
+-- guards Wappi/Drive/Commands.lua:244 (cmp ==->~=: ad command drops NextAd channel index)
+-- guards Wappi/Drive/Commands.lua:255 (drop statement: ad says nothing when AdvertPlan fails)
 test("mutation b5 drive commands: plain ad passes NextAd channel to AdvertPlan and reports a failed plan", function()
 	local w, a, DR = setupDriver()
 	local origNextAd = DR.NextAd
@@ -98,7 +98,7 @@ test("mutation b5 drive commands: plain ad passes NextAd channel to AdvertPlan a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:381 (drop statement: mode command does not confirm new whisper mode)
+-- guards Wappi/Drive/Commands.lua:381 (drop statement: mode command does not confirm new whisper mode)
 test("mutation b5 drive commands: mode command confirms whisper mode change", function()
 	local w, a, DR = setupDriver()
 	DR.Command("mode box")
@@ -106,7 +106,7 @@ test("mutation b5 drive commands: mode command confirms whisper mode change", fu
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:392 (swap or->and: max command prints nil when DR.MaxGroup is absent)
+-- guards Wappi/Drive/Commands.lua:392 (swap or->and: max command prints nil when DR.MaxGroup is absent)
 test("mutation b5 drive commands: max command falls back to opts().maxGroup when DR.MaxGroup is nil", function()
 	local w, a, DR = setupDriver()
 	local origMax = DR.MaxGroup
@@ -117,9 +117,9 @@ test("mutation b5 drive commands: max command falls back to opts().maxGroup when
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:396 (swap and->or: msgs crashes when W.db.drive is nil)
--- guards Wuber/Drive/Commands.lua:398 (drop statement: msgs does not print template lines)
--- guards Wuber/Drive/Commands.lua:400 (swap or->and: msgs crashes or prints wrong placeholders when PLACEHOLDERS is nil)
+-- guards Wappi/Drive/Commands.lua:396 (swap and->or: msgs crashes when W.db.drive is nil)
+-- guards Wappi/Drive/Commands.lua:398 (drop statement: msgs does not print template lines)
+-- guards Wappi/Drive/Commands.lua:400 (swap or->and: msgs crashes or prints wrong placeholders when PLACEHOLDERS is nil)
 test("mutation b5 drive commands: msgs prints templates and placeholders even without drive db or PLACEHOLDERS", function()
 	local w, a, DR = setupDriver()
 	DR.Command("msgs")
@@ -136,8 +136,8 @@ test("mutation b5 drive commands: msgs prints templates and placeholders even wi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:405 (drop statement: msg command does not lowercase kind)
--- guards Wuber/Drive/Commands.lua:407 (drop statement: msg command does not list valid kinds on unknown kind)
+-- guards Wappi/Drive/Commands.lua:405 (drop statement: msg command does not lowercase kind)
+-- guards Wappi/Drive/Commands.lua:407 (drop statement: msg command does not list valid kinds on unknown kind)
 test("mutation b5 drive commands: msg command lowercases kind and lists kinds on unknown kind", function()
 	local w, a, DR = setupDriver()
 	DR.Command("msg GREET")
@@ -147,7 +147,7 @@ test("mutation b5 drive commands: msg command lowercases kind and lists kinds on
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:437 (drop statement: keywords command does not save keywords option)
+-- guards Wappi/Drive/Commands.lua:437 (drop statement: keywords command does not save keywords option)
 test("mutation b5 drive commands: keywords command saves cleaned keywords", function()
 	local w, a, DR = setupDriver()
 	DR.Command("keywords port, taxi")
@@ -155,10 +155,10 @@ test("mutation b5 drive commands: keywords command saves cleaned keywords", func
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:476 (drop statement: bell off does not call BellSet(''))
--- guards Wuber/Drive/Commands.lua:477 (drop statement: bell off does not print 'No alert character.')
--- guards Wuber/Drive/Commands.lua:482 (drop statement: bell forget does not call BellForget)
--- guards Wuber/Drive/Commands.lua:483 (drop statement: bell forget does not print confirmation)
+-- guards Wappi/Drive/Commands.lua:476 (drop statement: bell off does not call BellSet(''))
+-- guards Wappi/Drive/Commands.lua:477 (drop statement: bell off does not print 'No alert character.')
+-- guards Wappi/Drive/Commands.lua:482 (drop statement: bell forget does not call BellForget)
+-- guards Wappi/Drive/Commands.lua:483 (drop statement: bell forget does not print confirmation)
 test("mutation b5 drive commands: bell off and bell forget call engine helpers and confirm", function()
 	local w, a, DR = setupDriver()
 	local setArg, forgot = "unset", false
@@ -175,8 +175,8 @@ test("mutation b5 drive commands: bell off and bell forget call engine helpers a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:492 (drop statement: stats reset does not call ResetStats)
--- guards Wuber/Drive/Commands.lua:493 (drop statement: stats reset does not print 'Counts reset.')
+-- guards Wappi/Drive/Commands.lua:492 (drop statement: stats reset does not call ResetStats)
+-- guards Wappi/Drive/Commands.lua:493 (drop statement: stats reset does not print 'Counts reset.')
 test("mutation b5 drive commands: stats reset calls ResetStats and confirms", function()
 	local w, a, DR = setupDriver()
 	local resetCalled = false
@@ -189,8 +189,8 @@ test("mutation b5 drive commands: stats reset calls ResetStats and confirms", fu
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:510 (drop statement: raid prints nothing when SetMode is absent)
--- guards Wuber/Drive/Commands.lua:520 (swap and->or: raid prints CanRunRaid reason even when can is true)
+-- guards Wappi/Drive/Commands.lua:510 (drop statement: raid prints nothing when SetMode is absent)
+-- guards Wappi/Drive/Commands.lua:520 (swap and->or: raid prints CanRunRaid reason even when can is true)
 test("mutation b5 drive commands: raid handles missing SetMode and omits Not yet when CanRunRaid is true", function()
 	local w, a, DR = setupDriver()
 	local origSetMode, origCan = DR.SetMode, DR.CanRunRaid
@@ -206,11 +206,11 @@ test("mutation b5 drive commands: raid handles missing SetMode and omits Not yet
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:613 (swap and->or: hide crashes when DR.Button is nil)
--- guards Wuber/Drive/Commands.lua:614 (drop statement: hide does not print hidden notice)
--- guards Wuber/Drive/Commands.lua:618 (drop statement: lock does not print locked notice)
--- guards Wuber/Drive/Commands.lua:622 (drop statement: unlock does not print unlocked notice)
--- guards Wuber/Drive/Commands.lua:626 (drop statement: resetpos does not print centered notice)
+-- guards Wappi/Drive/Commands.lua:613 (swap and->or: hide crashes when DR.Button is nil)
+-- guards Wappi/Drive/Commands.lua:614 (drop statement: hide does not print hidden notice)
+-- guards Wappi/Drive/Commands.lua:618 (drop statement: lock does not print locked notice)
+-- guards Wappi/Drive/Commands.lua:622 (drop statement: unlock does not print unlocked notice)
+-- guards Wappi/Drive/Commands.lua:626 (drop statement: resetpos does not print centered notice)
 test("mutation b5 drive commands: hide, lock, unlock, and resetpos print notices and handle nil Button", function()
 	local w, a, DR = setupDriver()
 	local origBtn = DR.Button
@@ -227,7 +227,7 @@ test("mutation b5 drive commands: hide, lock, unlock, and resetpos print notices
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:671 (cmp ==->~=: market on stays silent when SetAutoPublic returns nil)
+-- guards Wappi/Drive/Commands.lua:671 (cmp ==->~=: market on stays silent when SetAutoPublic returns nil)
 test("mutation b5 drive commands: market on reports when warning cannot be shown", function()
 	local w, a, DR = setupDriver()
 	local origAuto = DR.SetAutoPublic

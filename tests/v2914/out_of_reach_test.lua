@@ -11,14 +11,14 @@ local FAR = { "Far Aa", "Far Bb", "Far Cc", "Far Dd", "Far Ee", "Far Ff" }
 local NEAR = { "Near Aa", "Near Bb", "Near Cc" }
 
 -- One rider; type: the server type they picked (nil: never asked, not known). The game's "No player named" takes its way to the server.
--- helper: what the servers table of the Wuber Helper says about the rider's server (an old file may be wrong).
+-- helper: what the servers table of the Wappi Helper says about the rider's server (an old file may be wrong).
 local function rider(pick, helper)
 	local w = T.newWorld({ seed = 1, realm = "" })
 	w.serverNo = MINE
 	local function server(env)
 		local real = env.UnitGUID
 		env.UnitGUID = function(u) if u == "player" then return "Player-" .. w.serverNo .. "-0A1B2C3D" end return real(u) end
-		if helper then env.WuberHelperData = { v = 1, servers = { [MINE] = helper } } end
+		if helper then env.WappiHelperData = { v = 1, servers = { [MINE] = helper } } end
 	end
 	local add = w.addClient -- (a /reload makes the client anew: on the same server)
 	function w.addClient(self, name, o)
@@ -47,7 +47,7 @@ local function say(w, r, name, o)
 	local code = o.type and CODE[o.type]
 	f[29] = code or ""
 	f[32] = code and o.server and code .. o.server or ""
-	w:inject(name, "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WUBER", r.W.CHANNEL)
+	w:inject(name, "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WAPPI", r.W.CHANNEL)
 end
 local function row(r, name) return r.W.drivers[r.W.Key(name)] end
 local function questions(w, name)
@@ -59,7 +59,7 @@ local function offered(r)
 	for _, d in ipairs(r.W.DriverList.Sorted("offer")) do if d.state == "open" then return d end end
 end
 
--- The rider asks the driver Wuber puts first, and the next one after a no, `clicks` times; every driver speaks once a minute.
+-- The rider asks the driver Wappi puts first, and the next one after a no, `clicks` times; every driver speaks once a minute.
 -- (Fares within 1g of each other share the riders, so the prices lie further apart.)
 -- far: nobody any whisper gets to; near: on, and a whisper gets there. Returns how many requests went to somebody out of reach.
 local function play(w, r, far, near, clicks)
@@ -160,8 +160,8 @@ test("out of reach 2914: after a /reload whoever was out of reach stays out unti
 	end
 end)
 
--- (My Wuber goes on asking the names it knows, whoever is offline: none of that says that they are out of reach.)
-test("out of reach 2914: a driver who was offline while my Wuber whispered them again and again is listed at once when they are back, also after a /reload", function()
+-- (My Wappi goes on asking the names it knows, whoever is offline: none of that says that they are out of reach.)
+test("out of reach 2914: a driver who was offline while my Wappi whispered them again and again is listed at once when they are back, also after a /reload", function()
 	for _, c in ipairs({ { nil, false }, { nil, true }, { "EU-RPPvP", true }, { "EU-RPPvP", false, 65 } }) do
 		local w, r = rider("EU-RPPvP")
 		local n, key = NEAR[1], r.W.Key(NEAR[1])
@@ -328,13 +328,13 @@ test("out of reach 2914: right after the login the opening round's questions lea
 	T.clean(w)
 end)
 
-test("out of reach 2914: a public [Wuber] line of a driver no whisper gets to does not bring the row back", function()
+test("out of reach 2914: a public [Wappi] line of a driver no whisper gets to does not bring the row back", function()
 	local w, r = rider("EU-RPPvP")
 	say(w, r, FAR[1])
 	w:advance(5)
 	eq(row(r, FAR[1]), nil, "setup: asked, and no such player")
 	for m = 1, 40 do
-		if m % 7 == 1 then r:fire("CHAT_MSG_CHANNEL", "[Wuber] Selling summons to Ratchet, 1g", FAR[1], "", "2. Trade - City", "", "", 2, 2, "Trade - City") end
+		if m % 7 == 1 then r:fire("CHAT_MSG_CHANNEL", "[Wappi] Selling summons to Ratchet, 1g", FAR[1], "", "2. Trade - City", "", "", 2, 2, "Trade - City") end
 		w:advance(10)
 		say(w, r, FAR[1])
 		for _ = 1, 50 do w:advance(1) eq(row(r, FAR[1]), nil, "minute " .. m) end
@@ -400,7 +400,7 @@ end)
 
 test("out of reach 2914: the new words are in all nine languages", function()
 	for _, code in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
-		local f = assert(io.open(T.dir .. "/../Wuber/Locales/" .. code .. ".lua", "rb"))
+		local f = assert(io.open(T.dir .. "/../Wappi/Locales/" .. code .. ".lua", "rb"))
 		local s = f:read("*a")
 		f:close()
 		local at = s:find("\nL[\"They can't be reached from here right now.\"] = \"", 1, true)

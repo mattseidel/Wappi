@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wuber: turns a still on a green screen (#00FF00) into a game texture with a clean transparent edge.
+"""Wappi: turns a still on a green screen (#00FF00) into a game texture with a clean transparent edge.
 
     python tools/art/greenkey.py <in.png> <size pow2> <out.tga>
 
@@ -10,7 +10,7 @@ How the key works (shared with flipbook.py --green-key and badge_split.py):
   max(r, b), so no green fringe shows over a dark window.
 A picture that is not square is first padded to a square with green (nothing is cut off), then resized.
 Writes a 32-bit TGA the way tools/make_media.py does (uncompressed, 8 alpha bits, rows bottom-up).
-Needs Python 3, Pillow, numpy. Tool only: it writes nothing into Wuber/.
+Needs Python 3, Pillow, numpy. Tool only: it writes nothing into Wappi/.
 """
 import os
 import struct

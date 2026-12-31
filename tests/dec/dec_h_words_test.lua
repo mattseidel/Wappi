@@ -31,7 +31,7 @@ local function show(w, r, screen, key)
 end
 
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
-local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
+local function said(time, cost) return cost:IsShown() and time.wappiText .. " · " .. cost.wappiText or time.wappiText end
 -- (3.0.0) the whole price is written in the fare's colour (it was only its number, by a colour code)
 local function inFare(W, fs)
 	local r, g, b = W.Theme.RGB("fare")
@@ -44,9 +44,9 @@ test("dec h: the Fly or summon card's sides read time, then costing and the gold
 	local s = show(w, r, "confirm", "mia runner")
 	local d = s.dial
 	eq(said(d.summonText, d.sumCost), "30 sec · costing 55s", "the summon side's words")
-	ok(inFare(r.W, d.sumCost), "the summon price is gold: " .. d.sumCost.wuberText)
+	ok(inFare(r.W, d.sumCost), "the summon price is gold: " .. d.sumCost.wappiText)
 	ok(said(d.flyText, d.flyCost):find("^%d+ min · costing 23s$"), "the fly side's words: " .. said(d.flyText, d.flyCost))
-	ok(inFare(r.W, d.flyCost), "the fly price is gold: " .. d.flyCost.wuberText)
+	ok(inFare(r.W, d.flyCost), "the fly price is gold: " .. d.flyCost.wappiText)
 	ok(not H.truncation(d.summonText) and not H.truncation(d.flyText), "neither side is cut")
 	ok(not H.truncation(d.sumCost) and not H.truncation(d.flyCost), "nor its price")
 	T.clean(w)
@@ -61,7 +61,7 @@ test("dec h: a time alone keeps about, a price alone gets no costing", function(
 	eq(said(dial.flyText, dial.flyCost), "about 5 min", "a flight time with no price: about stays")
 	eq(said(dial.summonText, dial.sumCost), "50s", "a price with no wait we can back: the price alone")
 	dial:Set({ flySecs = 300, flyAbout = true, flightCost = 0, fare = 5000, wait = 30, waitKnown = true })
-	ok(dial.flyText.wuberText:find("^about 5 min"), "a crossing without a price: about stays: " .. dial.flyText.wuberText)
+	ok(dial.flyText.wappiText:find("^about 5 min"), "a crossing without a price: about stays: " .. dial.flyText.wappiText)
 	ok(not said(dial.flyText, dial.flyCost):find("costing", 1, true), "and no costing")
 	dial:Set({ flightCost = 2300, fare = 5000, wait = 120, waitKnown = true })
 	eq(said(dial.flyText, dial.flyCost), "23s", "a flight price with no time: the price alone")
@@ -88,8 +88,8 @@ local function readTip(r, btn)
 			elseif type(ln) == "table" and type(ln[1]) == "string" then parts[#parts + 1] = ln[1] end
 		end
 	end
-	if #parts == 0 and type(btn.wuberTip) == "table" then
-		local t = btn.wuberTip
+	if #parts == 0 and type(btn.wappiTip) == "table" then
+		local t = btn.wappiTip
 		parts[1] = tostring(type(t.title) == "function" and t.title(btn) or t.title or "")
 		parts[2] = tostring(type(t.text) == "function" and t.text(btn) or t.text or "")
 	end
@@ -126,7 +126,7 @@ test("dec h: Confirm writes Favourite with the heart, clear of the driver's word
 	ok(wr.l >= hr.l + hr.w - 1 and wr.l - hr.l - hr.w <= 10, "the word right beside the heart: " .. wr.l - hr.l - hr.w)
 	ok(math.abs((wr.b + wr.h / 2) - (hr.b + hr.h / 2)) <= 2, "on its middle")
 	ok(wr.b + wr.h <= card.b + 0.5 and hr.b + hr.h <= card.b + 0.5, "under the driver's name, service and price, over none of them")
-	ok(fav.heart.wuberTip ~= nil, "the heart keeps its tooltip")
+	ok(fav.heart.wappiTip ~= nil, "the heart keeps its tooltip")
 	T.clean(w)
 end)
 
@@ -148,7 +148,7 @@ test("dec h: Settings writes the chosen badge's name under the badge row", funct
 	W.Char().badge = first.id
 	local st = openSettings(d, w, "driving")
 	ok(st.badgeName, "the name line exists")
-	eq(st.badgeName.wuberText or st.badgeName:GetText(), first.name, "it names the chosen badge")
+	eq(st.badgeName.wappiText or st.badgeName:GetText(), first.name, "it names the chosen badge")
 	ok(H.visible(st.badgeName), "it shows")
 	local nr = H.rect(st.badgeName)
 	for _, b in ipairs(st.badges) do
@@ -160,7 +160,7 @@ test("dec h: Settings writes the chosen badge's name under the badge row", funct
 	d:scrollIntoView(none)
 	d:click(none)
 	w:advance(0.5)
-	eq(st.badgeName.wuberText or st.badgeName:GetText(), "None", "no badge: None, the tile's own name")
+	eq(st.badgeName.wappiText or st.badgeName:GetText(), "None", "no badge: None, the tile's own name")
 	T.clean(w)
 end)
 
@@ -173,7 +173,7 @@ test("dec h: the founder's floating crown has no tooltip and takes no click", fu
 	P.EnsureSelf() w:advance(1)
 	local h = P.SelfCrown()
 	ok(h ~= nil, "the founder's own crown exists")
-	eq(h.wuberTip, nil, "it has no tooltip")
+	eq(h.wappiTip, nil, "it has no tooltip")
 	eq(h:GetScript("OnEnter"), nil, "and does not listen to the mouse")
 	ok(not h:IsMouseEnabled(), "a click goes through it to the game world")
 	T.clean(w)

@@ -48,7 +48,7 @@ local function silentJoins(w, bad)
 	end
 end
 
--- M1: a driver whose beacon comes from another addon (WuberAPI.SetDriver, or Net's own plain driver with the engine
+-- M1: a driver whose beacon comes from another addon (WappiAPI.SetDriver, or Net's own plain driver with the engine
 -- locked off: the simulations' light drivers) is an open driver for the slots (the beacon) but was never one for the walk
 -- (W.Drive.IsOpen): on a world whose first name is dead she held the dead name for ever and never reached name 2.
 test("fable 265 M1: a driver whose addon drives for her on a world whose first name is dead speaks on name 2", function()
@@ -66,8 +66,8 @@ test("fable 265 M1: a driver whose addon drives for her on a world whose first n
 	T.clean(w)
 end)
 
--- M4: WuberNet works; the standby name (place 2) refuses every join, by the game's notice or silently. v1 read the failed
--- join of NEXT as a doubt about the name she speaks on: her control moved her voice off WuberNet, where the 2.6.4 riders
+-- M4: WappiNet works; the standby name (place 2) refuses every join, by the game's notice or silently. v1 read the failed
+-- join of NEXT as a doubt about the name she speaks on: her control moved her voice off WappiNet, where the 2.6.4 riders
 -- listen (B4). A sign about a name she does not speak on is no doubt: that name is stepped over and NEXT is the one after.
 for _, case in ipairs({ { tag = "refused with a notice", silent = false }, { tag = "a join that does nothing", silent = true } }) do
 	test("fable 265 M4 (" .. case.tag .. "): a driver whose standby name cannot be joined keeps speaking on the first name", function()
@@ -92,7 +92,7 @@ for _, case in ipairs({ { tag = "refused with a notice", silent = false }, { tag
 end
 
 -- M11: a returning rider's saved name (the last name she heard a driver on) never aged and was never left while silent:
--- her world's drivers had moved back to WuberNet, she sat alone on the old name and listed nobody.
+-- her world's drivers had moved back to WappiNet, she sat alone on the old name and listed nobody.
 local function savedRider(w, place, age)
 	local r = T.rider(w, TESTCHAR)
 	local s = chan(r).state()
@@ -134,8 +134,8 @@ test("fable 265 M11: a rider whose saved name stays silent falls back to the fir
 	T.clean(w)
 end)
 
--- M11, place 1: her saved name is place 1 (WuberNet; under faction first, her faction's name), where her walk falls
--- back to anyway. A returning rider who opened Wuber while no driver was online had place 1 set aside after 60 s and was
+-- M11, place 1: her saved name is place 1 (WappiNet; under faction first, her faction's name), where her walk falls
+-- back to anyway. A returning rider who opened Wappi while no driver was online had place 1 set aside after 60 s and was
 -- moved onto place 2 for ten minutes, away from where her drivers come online.
 test("fable 265 M11 (place 1): a rider whose saved name is place 1 stays there while no driver is online", function()
 	local w = slotWorld(16)
@@ -155,11 +155,11 @@ test("fable 265 M11 (place 1): a rider whose saved name is place 1 stays there w
 end)
 
 -- M11, the cold ask: her two cold Qs went on the silent saved name; once moved off it, her cold ask stayed on its
--- 120 s wait and she listed nobody on WuberNet until a driver's periodic beacon came. A new name is a new cold ask.
-test("fable 265 M11 (cold ask): a rider moved off her silent saved name asks at once on WuberNet", function()
+-- 120 s wait and she listed nobody on WappiNet until a driver's periodic beacon came. A new name is a new cold ask.
+test("fable 265 M11 (cold ask): a rider moved off her silent saved name asks at once on WappiNet", function()
 	local w = slotWorld(14)
 	local d = T.driver(w, ANITA)
-	local one = chan(d).Name(1) -- (place 1: WuberNet, or under faction first her faction's name)
+	local one = chan(d).Name(1) -- (place 1: WappiNet, or under faction first her faction's name)
 	local r = savedRider(w, 3, 3600)
 	T.settle(w, 30)
 	r.W.UI.Show("home")

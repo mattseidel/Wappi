@@ -20,7 +20,7 @@ local ANITA = T.ANITA
 local function left(w, from, kind, to)
 	local out, pat = {}, "^" .. kind .. "~"
 	for _, e in ipairs(w.addonLog) do
-		if e.from == from and e.prefix == "WUBER" and e.chatType == "WHISPER" and e.result == 0 and e.text and e.text:find(pat)
+		if e.from == from and e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.result == 0 and e.text and e.text:find(pat)
 			and (not to or H.key(e.target) == H.key(to)) then
 			out[#out + 1] = e
 		end
@@ -170,7 +170,7 @@ test("names for peers: a rider on 2.6.3 learns every open driver from a founder'
 	T.goOnline(anita)
 	T.goOnline(bob)
 	w:advance(20)
-	local r = Swarm.addClient(w, "Old Rider", { light = true, addonDirs = { Wuber = old } })
+	local r = Swarm.addClient(w, "Old Rider", { light = true, addonDirs = { Wappi = old } })
 	eq(tostring(r.W.VERSION), "2.6.3", "the rider runs the release")
 	w:splitChannel(r, "alone") -- she hears nothing on the channel: every driver comes to her by whisper
 	local keys = { anita = r.W.Key(ANITA), bob = r.W.Key("Bob Stone"), cara = r.W.Key("Cara Lock") }

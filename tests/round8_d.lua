@@ -1,4 +1,4 @@
--- Wuber 2.3.0 round eight, agent D (driver UI): the fuel gauge (5.4),
+-- Wappi 2.3.0 round eight, agent D (driver UI): the fuel gauge (5.4),
 -- the cut UI (5.5), the demand line and sheet (5.3), the passphrase on queue rows (5.7), the PvP
 -- chip (5.6), and the driver pages' unfolded
 -- layouts (2.8). Loaded by run.lua with the round-six helpers. Test names start "r8 driver:".
@@ -81,7 +81,7 @@ test("r8 driver: fuel - the gauge's number and colour at 25 / 6 / 3 / unknown (l
 		local n, colour = D.FuelInfo()
 		eq(n, x[1], "the number for " .. tostring(x[1]))
 		eq(colour, x[4], "the colour for " .. tostring(x[1]))
-		eq(g.num.wuberText, x[2], "the number on the gauge")
+		eq(g.num.wappiText, x[2], "the number on the gauge")
 		eq(g.shardText, x[3], "the words the gauge keeps for its tooltip")
 		eq(g.crystal ~= nil and g.crystal:IsShown() or false, x[1] ~= nil, "the picture shows with a known count only")
 		eq(g.colour, x[4], "the gauge painted " .. x[4])
@@ -91,7 +91,7 @@ test("r8 driver: fuel - the gauge's number and colour at 25 / 6 / 3 / unknown (l
 	D.RefreshNow()
 	ok(g:GetWidth() > 34, "wide enough for the number and its picture: " .. g:GetWidth())
 	eq(g:GetHeight(), 16, "16 high")
-	eq(g.num.wuberPx, 11, "the number is 11 pt")
+	eq(g.num.wappiPx, 11, "the number is 11 pt")
 	clean(w)
 end)
 
@@ -107,7 +107,7 @@ test("r8 driver: fuel - a runner who isn't a Warlock, and raid summons, show the
 	eq(colour, "accent", "violet")
 	ok(tip:find("your summoners 13", 1, true), tip)
 	D.RefreshNow()
-	eq(D.ui.console.status.fuel.num.wuberText, "13", "on the raid console's gauge")
+	eq(D.ui.console.status.fuel.num.wappiText, "13", "on the raid console's gauge")
 	eq(D.ui.console.status.fuel.shardText, "13 shards", "with its words for the tooltip")
 	-- a runner who isn't a Warlock: the crew's Warlocks
 	DR.Mode = function() return "sell" end
@@ -124,7 +124,7 @@ test("r8 driver: fuel - the floating mini console has a small gauge (words, 12 h
 	local w, a, W, DR = console({ shards = 5 })
 	local D = W.Driver
 	DR.opts().lowShards = 3
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
@@ -135,9 +135,9 @@ test("r8 driver: fuel - the floating mini console has a small gauge (words, 12 h
 	ok(mini.fuel:GetWidth() > 24, "as wide as its number and picture")
 	-- (design 3: the smallest text is 11, and the gauge is 16 high to hold it; the test keeps its name)
 	eq(mini.fuel:GetHeight(), 16, "16 high")
-	eq(mini.fuel.num.wuberPx, 11, "11 pt")
+	eq(mini.fuel.num.wappiPx, 11, "11 pt")
 	ok(mini.fuel.num:GetStringHeight() <= mini.fuel:GetHeight() + 0.01, "the number is no taller than the gauge")
-	eq(mini.fuel.num.wuberText, "5", "the count as a number")
+	eq(mini.fuel.num.wappiText, "5", "the count as a number")
 	ok(mini.fuel.crystal and mini.fuel.crystal:IsShown(), "and the soul shard picture after it")
 	eq(mini.fuel.shardText, "5 shards", "the count in words for its tooltip")
 	eq(mini.fuel.colour, "amber", "5 <= 2 x 3: amber")
@@ -176,7 +176,7 @@ test("r8 driver: cut - the crew chips' tips and Earnings' Crew view show this sh
 	eq(clicks, 9)
 	-- the console's crew chip: the tip says it
 	local chip
-	for _, b in ipairs(D.ui.console.chips) do if b:IsShown() and b.wuberShown and b.wuberShown.id == key(FARRA) then chip = b end end
+	for _, b in ipairs(D.ui.console.chips) do if b:IsShown() and b.wappiShown and b.wappiShown.id == key(FARRA) then chip = b end end
 	ok(chip, "Farra's chip")
 	local tip = tipOf(a, chip)
 	ok(tip:find("This shift: 9 clicks.", 1, true), tip)
@@ -186,7 +186,7 @@ test("r8 driver: cut - the crew chips' tips and Earnings' Crew view show this sh
 	local s = W.UI.drive.screens.earnings
 	-- (2.3.2, S4) folded too, the Me view shows the fair split card (as unfolded)
 	ok(s.cut and T.H.visible(s.cut), "Me view: the fair split card, folded")
-	eq(s.cut.title.wuberText, "Fair split, this shift", "its title")
+	eq(s.cut.title.wappiText, "Fair split, this shift", "its title")
 	-- "Crew" is never cut to "Cre..."
 	ok(not T.H.truncation(s.who.buttons[2].label), "the Crew pill is not truncated")
 	-- the target label keeps clear of a bar that rises above the line
@@ -228,13 +228,13 @@ test("r8 driver: cut - the shift card's fair split, the rule, 'never moves gold'
 	ok(s and s.frame.open, "the shift card opened")
 	local p = s.split
 	ok(p and T.H.visible(p.head), "Fair split")
-	eq(p.lines[1].name.wuberText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""), "You · 5 summons", "my row")
-	eq(p.lines[1].what.wuberText, "2g 10s", "my share")
-	eq(p.lines[2].what.wuberText, "1g 40s", "Farra's share")
-	ok(p.rule.wuberText:find("Warlocks 40%, clickers 60%.", 1, true), p.rule.wuberText)
-	eq(p.note.wuberText, "Pay your clickers by trade.", "the note")
+	eq(p.lines[1].name.wappiText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""), "You · 5 summons", "my row")
+	eq(p.lines[1].what.wappiText, "2g 10s", "my share")
+	eq(p.lines[2].what.wappiText, "1g 40s", "Farra's share")
+	ok(p.rule.wappiText:find("Warlocks 40%, clickers 60%.", 1, true), p.rule.wappiText)
+	eq(p.note.wappiText, "Pay your clickers by trade.", "the note")
 	ok(T.H.visible(p.post), "Post to party shows in a group")
-	eq(p.post.label.wuberText, "Post to party", "its words")
+	eq(p.post.label.wappiText, "Post to party", "its words")
 	-- registered with UI.Share; its line is the split, <= 240 and clean
 	eq(#registered, 1, "one share pill registered")
 	eq(registered[1].pill, p.post, "the pill")
@@ -293,7 +293,7 @@ end)
 ---------------------------------------------------------------------------
 
 test("r8 driver: pass - an app rider's row shows '· Violet Otter' on its second line, in its tip and the menu", function()
-	local dan = { name = DAN, key = key(DAN), state = "joined", at = 0, source = "wuber", wuberRide = "ride42", wuberBuyer = DAN }
+	local dan = { name = DAN, key = key(DAN), state = "joined", at = 0, source = "wappi", wappiRide = "ride42", wappiBuyer = DAN }
 	local eve = { name = EVE, key = key(EVE), state = "queued", at = 0, source = "whisper" }
 	local asked = {}
 	local w, a, W, DR = console({ queue = { dan, eve }, prepare = function(_, W2)
@@ -303,14 +303,14 @@ test("r8 driver: pass - an app rider's row shows '· Violet Otter' on its second
 	local D = W.Driver
 	local r1, r2 = D.ui.console.rows[1], D.ui.console.rows[2]
 	ok(r1.pass and T.H.visible(r1.pass), "the passphrase shows")
-	ok(r1.pass.label.wuberText:find("Violet Otter", 1, true), "its words: " .. r1.pass.label.wuberText)
+	ok(r1.pass.label.wappiText:find("Violet Otter", 1, true), "its words: " .. r1.pass.label.wappiText)
 	eq(asked[1], "ride42|dan rider", "asked with the ride id and the rider's key")
 	ok(r1.pass:GetTop() < r1.name:GetBottom() + 1, "on the second line")
 	ok(not (r2.pass and r2.pass:IsShown()), "not for a whisper rider")
 	ok(D.RowTip(dan):find("Passphrase: Violet Otter", 1, true), "in the tip")
 	D.OpenMenu(dan)
 	w:advance(1)
-	ok(W.UI.drive.menu.frame.sub.wuberText:find("Violet Otter", 1, true), "in the menu's header")
+	ok(W.UI.drive.menu.frame.sub.wappiText:find("Violet Otter", 1, true), "in the menu's header")
 	-- an old network (no words): nothing
 	W.Passphrase = function() return nil end
 	D.RefreshNow()
@@ -345,7 +345,7 @@ test("r8 driver: fold - the unfolded console: no rows left (round 13, I4); the f
 	local D, UI = W.Driver, W.UI
 	eq(UI.Fold.Page(), "console", "the console page")
 	ok(UI.Fold.IsUnfolded(), "unfolded")
-	eq(a.env.WuberFrame:GetWidth(), 720, "720 wide")
+	eq(a.env.WappiFrame:GetWidth(), 720, "720 wide")
 	ok(D.Wide("console"), "drawn wide")
 	local v = D.ui.console
 	-- (r18, the author 00:33) the riders are on the left under the buttons, once; the right has crew, takings, best hours
@@ -417,13 +417,13 @@ test("r8 driver e2e: a rider's bounty reaches the console: the line folded, Want
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	local r = T.rider(w)
 	T.settle(w)
-	eq(r.W.Bounty.Pin("Gadgetzan", 7500), true, "Wuber pins a bounty for Gadgetzan")
+	eq(r.W.Bounty.Pin("Gadgetzan", 7500), true, "Wappi pins a bounty for Gadgetzan")
 	w:advance(2)
 	openConsole(d)
 	local D = d.W.Driver
 	local v = D.ui.console
 	ok(v.demand and H.visible(v.demand), "the demand line shows: " .. texts(d))
-	ok(v.demand.text.wuberText:find("Gadgetzan", 1, true), v.demand.text.wuberText)
+	ok(v.demand.text.wappiText:find("Gadgetzan", 1, true), v.demand.text.wappiText)
 	-- unfolded: the card on the right instead
 	d.wide = true
 	d.W.UI.WindowWide(true)

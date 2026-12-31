@@ -1,12 +1,12 @@
 # Regrouping tests by feature
 
-Many tests sit in folders named for the round that wrote them (r24 to r54, round*, run1*, v24, d1 to d4, dec, p242, fr, bs, au24, h24, fga, winners). The folder name says when, not what. The goal is tests/<area>/<module>_test.lua, one file per Wuber module (for example tests/ui/rider_test.lua). Do it one folder per pull request.
+Many tests sit in folders named for the round that wrote them (r24 to r54, round*, run1*, v24, d1 to d4, dec, p242, fr, bs, au24, h24, fga, winners). The folder name says when, not what. The goal is tests/<area>/<module>_test.lua, one file per Wappi module (for example tests/ui/rider_test.lua). Do it one folder per pull request.
 
 ## Steps for one folder
 
 1. Pick the next folder from the table below. Make sure no open pull request edits that folder.
-2. Record the count before. Run the full suite once on the unchanged branch and note the total number of tests. Also run `lua5.1 tools/tests-for.lua <Wuber file>` for each module the folder tests and save the list of test parts it prints. It finds a module's tests by the "Test:" line in the module's own header (in Wuber/), by a test file named <module>_test, and by test files that name the module or its path. So a moved file must be named <module>_test.lua for the first lookup to keep working.
-3. For each file, find the module it mainly tests (the Wuber/ files its tests run; tools/coverage-map.lua shows this). Tests with no clear module go to the area's misc file, not to a new round-named file.
+2. Record the count before. Run the full suite once on the unchanged branch and note the total number of tests. Also run `lua5.1 tools/tests-for.lua <Wappi file>` for each module the folder tests and save the list of test parts it prints. It finds a module's tests by the "Test:" line in the module's own header (in Wappi/), by a test file named <module>_test, and by test files that name the module or its path. So a moved file must be named <module>_test.lua for the first lookup to keep working.
+3. For each file, find the module it mainly tests (the Wappi/ files its tests run; tools/coverage-map.lua shows this). Tests with no clear module go to the area's misc file, not to a new round-named file.
 4. Move the tests into tests/<area>/<module>_test.lua. Append to the file if it exists. Keep every test body and every test name as it is.
 5. If a file's tests use one local helper or setup, copy that helper to the top of the target file once. Do not rewrite it.
 6. Update tests/run.lua in the same pull request. Folders from /r27 onward are in the folder list (the ipairs list near the end): remove the emptied folder from it, and make sure the new area folder is in it. Root files (r24_*, r25_*, r26*, round*, run1*) are not in that list: each has its own explicit loadfile line in tests/run.lua. Delete that line when the file moves, and make sure the target folder is in the folder list. A test file in a folder the runner does not load never runs, and the suite count would silently drop.

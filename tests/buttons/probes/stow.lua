@@ -4,8 +4,8 @@ local function screen(ctx) return ctx.W.UI.state.screen end
 -- the game page a control sits on
 local function stage(ctx)
 	local f = ctx.ctl.f
-	while f and not f.wuberStage do f = f:GetParent() end
-	return f and f.wuberStage
+	while f and not f.wappiStage do f = f:GetParent() end
+	return f and f.wappiStage
 end
 
 return {
@@ -51,8 +51,8 @@ return {
 			for _, ctl in ipairs(ctx.Lib.controls(ctx)) do
 				if ctl.id == "[circle] <Button> @Stage.lua" then
 					local f = ctl.f
-					while f and not f.wuberStage do f = f:GetParent() end
-					s = f and f.wuberStage
+					while f and not f.wappiStage do f = f:GetParent() end
+					s = f and f.wappiStage
 					break
 				end
 			end

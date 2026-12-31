@@ -24,7 +24,7 @@ local CASES = {
 local function page(loc, c)
 	local w = T.newWorld()
 	if loc then w:setLocale(loc) end
-	local r = loc and w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", locale = loc, languageOn = true }) or T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
+	local r = loc and w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE", locale = loc, languageOn = true }) or T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w) w:advance(10)
 	T.needUI(r)
 	local W = r.W

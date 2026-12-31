@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local Fit = dofile(T.dir .. "/lib/fit.lua")
-local CLICK = "Interface\\AddOns\\Wuber\\Media\\sound\\tap.ogg"
+local CLICK = "Interface\\AddOns\\Wappi\\Media\\sound\\tap.ogg"
 
 local function theme()
 	local w = T.newWorld()
@@ -23,7 +23,7 @@ local function group(Th, env, width)
 	g:SetPoint("TOPLEFT", h, "TOPLEFT", 16, -60)
 	return g, h
 end
-local LONG = "Largest group Wuber may build for the riders who whisper you or post in a public channel you watch"
+local LONG = "Largest group Wappi may build for the riders who whisper you or post in a public channel you watch"
 
 test("d2 a: T.RowGroup is one card with corner 14 in the card colour; a two-line row is taller than a one-line row", function()
 	local w, Th, env = theme()
@@ -138,8 +138,8 @@ test("d2 a: the control at the right: a grey chevron, T.Toggle, a grey value, a 
 	ok(btn.button and btn.button.label:GetText() == "Reset", "one small button with its words")
 	btn.button:Click()
 	eq(clicks, 1, "the button runs onClick")
-	eq(btn.button.wuberTip.text, "Puts the window back in the middle.", "the control carries the row's tooltip")
-	eq(btn.wuberTip.text, "Puts the window back in the middle.", "and so does the row")
+	eq(btn.button.wappiTip.text, "Puts the window back in the middle.", "the control carries the row's tooltip")
+	eq(btn.wappiTip.text, "Puts the window back in the middle.", "and so does the row")
 	val:SetValue("120%")
 	eq(val.value:GetText(), "120%", "SetValue changes the words")
 	-- the controls stay inside the card
@@ -156,11 +156,11 @@ test("d2 a: a row that clicks is pressed like every control: the pressed fill an
 	local row = g:Row({ title = "Riding", sub = "Auto-accept on", icon = "ride", right = "chevron", onClick = function() n = n + 1 end })
 	local still = g:Row({ title = "Version", right = "value", value = "2.4" })
 	g:Layout()
-	ok(type(row.wuberPress) == "table", "T.Press is on the row")
-	ok(still.wuberPress == nil, "a row with no onClick is not pressable")
+	ok(type(row.wappiPress) == "table", "T.Press is on the row")
+	ok(still.wappiPress == nil, "a row with no onClick is not pressable")
 	local before = #c.sounds
 	row:GetScript("OnMouseDown")(row, "LeftButton")
-	ok(row.wuberPressed, "pressed on mouse down")
+	ok(row.wappiPressed, "pressed on mouse down")
 	local heard = 0
 	for i = before + 1, #c.sounds do if c.sounds[i] == CLICK then heard = heard + 1 end end
 	eq(heard, 1, "one click sound, on mouse down")

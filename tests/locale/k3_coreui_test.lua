@@ -12,9 +12,9 @@ local KEYS = {
 	"Bronze", "Silver", "Gold", "Learner", "Cabbie", "Black Cab", "Chauffeur", "Has The Knowledge",
 	"First Ride", "Take your first ride.", "Weekend Warrior",
 	"Classic", "Night-sky violet and gold.", "Rose",
-	"Pioneer", "Pioneer: one of Wuber's first riders", "New rider",
+	"Pioneer", "Pioneer: one of Wappi's first riders", "New rider",
 	"Where to?", "Type where you want to go.",
-	"Fly or summon? Wuber shows what flying costs and how long, before you book.",
+	"Fly or summon? Wappi shows what flying costs and how long, before you book.",
 	"That driver has gone offline", "Ring", "Wide", "Narrow",
 }
 
@@ -33,10 +33,10 @@ end
 local function client(w)
 	return w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = "deDE", languageOff = "deDE",
 		allowMissing = not T.HAVE_UI,
-		saved = { Wuber = { languageTest = true } },
+		saved = { Wappi = { languageTest = true } },
 		prepare = function(env) env.GetLocale = function() return "deDE" end end,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
 			return nil
 		end })
 end
@@ -53,11 +53,11 @@ local function tables(W)
 		{ "Theme.THEMES", function() return { W.Theme.THEMES.classic.name, W.Theme.THEMES.classic.desc, W.Theme.THEMES.rose.name } end,
 			{ "Classic", "Night-sky violet and gold.", "Rose" } },
 		{ "Theme.PIONEER and TIER", function() return { W.Theme.PIONEER.rider.word, W.Theme.PIONEER.rider.tip, W.Theme.TIER[0].name } end,
-			{ "Pioneer", "Pioneer: one of Wuber's first riders", "New rider" } },
+			{ "Pioneer", "Pioneer: one of Wappi's first riders", "New rider" } },
 		{ "UI.COACH", function() return { W.UI.COACH[1].title, W.UI.COACH[1].text } end,
 			{ "Where to?", "Type where you want to go." } },
 		{ "UI.TipTexts.list", function() return { TT.list[1].text } end,
-			{ "Fly or summon? Wuber shows what flying costs and how long, before you book." } },
+			{ "Fly or summon? Wappi shows what flying costs and how long, before you book." } },
 		{ "UI.Secure.BLOCK_TEXT", function() return { SEC.BLOCK_TEXT.gone } end, { "That driver has gone offline" } },
 	}
 end
@@ -100,7 +100,7 @@ test("locale k3 coreui: a client that loads in English with no switch keeps the 
 	local c = w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = "deDE", languageOff = "deDE", allowMissing = not T.HAVE_UI,
 		prepare = function(env) env.GetLocale = function() return "deDE" end end,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
 			return nil
 		end })
 	T.settle(w)

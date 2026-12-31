@@ -1,11 +1,11 @@
--- Wuber 2.4, driver ranks part 2 and 3: what riders and drivers see (the list chip, the pin tooltip and ring, the Drive page line) and the new-title card with its guild brag. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, driver ranks part 2 and 3: what riders and drivers see (the list chip, the pin tooltip and ring, the Drive page line) and the new-title card with its guild brag. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local H = T.H
 local S = H.state
 
 local KEY = "anita lift"
-local TIP_BODY = "73 verified summons. A summon is verified when a rider who asked through Wuber arrives by it."
+local TIP_BODY = "73 verified summons. A summon is verified when a rider who asked through Wappi arrives by it."
 
 local function resolve(v, f)
 	if type(v) == "function" then return v(f) end
@@ -27,7 +27,7 @@ local function apart(a, b, what)
 	ok(a.l + a.w <= b.l + 0.5 or b.l + b.w <= a.l + 0.5 or a.b + a.h <= b.b + 0.5 or b.b + b.h <= a.b + 0.5, what)
 end
 
--- a driver (Anita) online with a verified count, and a rider (Wuber) with the window open on Home who has heard the beacon
+-- a driver (Anita) online with a verified count, and a rider (Wappi) with the window open on Home who has heard the beacon
 local function world(n, opts)
 	opts = opts or {}
 	local w = T.newWorld()
@@ -54,12 +54,12 @@ end
 -- 1. the chip in the rider's list
 ---------------------------------------------------------------------------
 
-test("v24 ranks ui: a driver with 73 summons has the Black Cab medal, and 73 in the tooltip; count 0 or an old Wuber has none", function()
+test("v24 ranks ui: a driver with 73 summons has the Black Cab medal, and 73 in the tooltip; count 0 or an old Wappi has none", function()
 	local w, d, r = world(73)
 	local c = card(r)
 	ok(c and c.medal and H.visible(c.medal), "the row has the title's medal")
 	ok(c.tip():find("Black Cab: " .. TIP_BODY, 1, true), "its tooltip has the title, the count and what counts: " .. c.tip())
-	eq(c.title.wuberColor, "white", "the name is plain, not gold")
+	eq(c.title.wappiColor, "white", "the name is plain, not gold")
 	T.clean(w)
 	-- count 0: the beacon has no field, no chip
 	local w0, d0, r0 = world(nil)
@@ -67,7 +67,7 @@ test("v24 ranks ui: a driver with 73 summons has the Black Cab medal, and 73 in 
 	ok(c0, "a row")
 	ok(not (c0.medal and c0.medal:IsShown()), "no chip at 0")
 	T.clean(w0)
-	-- an older Wuber that sends no field: the driver has no rank, the chip goes if it was there
+	-- an older Wappi that sends no field: the driver has no rank, the chip goes if it was there
 	local w1, d1, r1 = world(5)
 	local c1 = card(r1)
 	ok(c1 and c1.medal and c1.medal:IsShown(), "the chip at 5")
@@ -239,8 +239,8 @@ test("v24 ranks ui: the driver's own line on the wide Drive page, with its words
 		-- the card: the frame with the tip "Your title"
 		local card
 		for _, f in ipairs(a.frames) do
-			if S[f].tip ~= nil or f.wuberTip then
-				if f.wuberTip and f.wuberTip.title == "Your title" and H.visible(f) then card = f end
+			if S[f].tip ~= nil or f.wappiTip then
+				if f.wappiTip and f.wappiTip.title == "Your title" and H.visible(f) then card = f end
 			end
 		end
 		ok(card, case[1] .. ": the card with its tooltip")
@@ -250,8 +250,8 @@ test("v24 ranks ui: the driver's own line on the wide Drive page, with its words
 				local Tr = H.rect(line)
 				ok(Tr.l >= C.l - 0.5 and Tr.l + Tr.w <= C.l + C.w + 0.5 and Tr.b >= C.b - 0.5 and Tr.b + Tr.h <= C.b + C.h + 0.5, case[1] .. ": the line is inside its card")
 			end
-			local body = resolve(card.wuberTip.text, card)
-			ok(body:find("Verified summons count once a rider who asked through Wuber arrives by your summon", 1, true), case[1] .. ": the tip's words")
+			local body = resolve(card.wappiTip.text, card)
+			ok(body:find("Verified summons count once a rider who asked through Wappi arrives by your summon", 1, true), case[1] .. ": the tip's words")
 			if case[1] == 99999 then
 				ok(not body:find("next title", 1, true), "no next title on the top rung")
 			else
@@ -413,13 +413,13 @@ test("v24 ranks ui: a real click where the pill is posts the brag line to the gu
 	local w, d = cardUp(10, 2, "Cabbie", "Night Watch")
 	local pill = pillOf(d)
 	ok(pill, "the pill shows")
-	local b = d.env.WuberShareButton
+	local b = d.env.WappiShareButton
 	ok(b:IsVisible(), "the secure button is over the card's pill")
 	local hit = d:clickOn(pill)
 	eq(hit, b, "a click where the pill is lands on the secure share button")
 	eq(#posts(w), 1, "one guild post")
 	local p = posts(w)[1]
-	eq(p.text, "[Wuber] Anita has summoned 10 riders and is now a Cabbie.", "the line")
+	eq(p.text, "[Wappi] Anita has summoned 10 riders and is now a Cabbie.", "the line")
 	eq(p.guild, "Night Watch", "to the guild")
 	eq(p.how, "macro", "from the secure macro")
 	eq(publicPosts(w), 0, "nothing to a public channel, party or raid")
@@ -440,14 +440,14 @@ test("v24 ranks ui: on rung 5 the line is Has The Knowledge and on top rung Lite
 	shownTexts(d, "New title", "Has The Knowledge", "1000 verified summons", "Tell the guild")
 	d:clickOn(pillOf(d))
 	eq(#posts(w), 1, "one guild post")
-	eq(posts(w)[1].text, "[Wuber] Anita has summoned 1,000 riders and Has The Knowledge.", "rung 5 line")
+	eq(posts(w)[1].text, "[Wappi] Anita has summoned 1,000 riders and Has The Knowledge.", "rung 5 line")
 	eq(d.W.Char().rank.bragRung, 5, "bragRung 5")
 	T.clean(w)
 	local w2, d2 = cardUp(99999, 16, "Literally Uber", "Night Watch")
 	shownTexts(d2, "New title", "Literally Uber", "99999 verified summons", "Tell the guild")
 	d2:clickOn(pillOf(d2))
 	eq(#posts(w2), 1, "one guild post at top rung")
-	eq(posts(w2)[1].text, "[Wuber] Anita has summoned 99,999 riders and is Literally Uber.", "top rung line")
+	eq(posts(w2)[1].text, "[Wappi] Anita has summoned 99,999 riders and is Literally Uber.", "top rung line")
 	eq(d2.W.Char().rank.bragRung, 16, "bragRung 16")
 	T.clean(w2)
 end)
@@ -460,7 +460,7 @@ test("v24 ranks ui: a rung already bragged about shows the card without the pill
 	openCard(w, d)
 	shownTexts(d, "New title", "Cabbie")
 	ok(not pillOf(d), "no pill")
-	ok(not d.env.WuberShareButton:IsVisible(), "no overlay")
+	ok(not d.env.WappiShareButton:IsVisible(), "no overlay")
 	T.clean(w)
 end)
 
@@ -476,7 +476,7 @@ test("v24 ranks ui: not in a guild but in a party, the pill posts the line to th
 	eq(#posts(w), 0, "nothing to a guild")
 	eq(#(w.groupPosts or {}), 1, "one party post")
 	eq(w.groupPosts[1].kind, "PARTY", "to the party")
-	eq(w.groupPosts[1].text, "[Wuber] Anita has summoned 10 riders and is now a Cabbie.", "the line")
+	eq(w.groupPosts[1].text, "[Wappi] Anita has summoned 10 riders and is now a Cabbie.", "the line")
 	local toast
 	for _, t in ipairs(d:visibleTexts()) do if t == "Shared with your party" then toast = true end end
 	ok(toast, "the toast says party")
@@ -486,7 +486,7 @@ end)
 test("v24 ranks ui: in combat nothing is posted and the secure button is not shown, hidden or moved; a card due waits for the fight to end", function()
 	-- the card up, then the fight
 	local w, d = cardUp(10, 2, "Cabbie", "Night Watch")
-	local b = d.env.WuberShareButton
+	local b = d.env.WappiShareButton
 	local pill = sharePill(d)
 	ok(pill and b:IsVisible(), "the card and its overlay are up")
 	local function snap()
@@ -521,7 +521,7 @@ test("v24 ranks ui: in combat nothing is posted and the secure button is not sho
 	T.clean(w)
 	-- the card due in a fight
 	local w2, d2 = driver(10, "Night Watch")
-	local b2 = d2.env.WuberShareButton
+	local b2 = d2.env.WappiShareButton
 	-- (fga B) GetCenter gives no value on an unplaced frame, so it is parenthesised for tostring
 	local before2 = ("%s|%s"):format(tostring(b2:IsShown()), tostring((b2:GetCenter())))
 	w2:enterCombat(d2)
@@ -554,7 +554,7 @@ test("v24 ranks ui: a share pill registered without opts.guild still posts to th
 	local pill = W.Theme.Pill(tab, "Share", "dark", 140, 40)
 	pill:SetPoint("BOTTOM", tab, "BOTTOM", 0, 20)
 	pill:SetFrameLevel(tab:GetFrameLevel() + 50)
-	local LINE = "Summoned to Undercity by Anita with Wuber - 9 min saved."
+	local LINE = "Summoned to Undercity by Anita with Wappi - 9 min saved."
 	W.UI.Share.Register(pill, function() return LINE end, { label = "Share" })
 	w:group({ T.TESTCHAR, "Sly Fox" })
 	w:advance(1.5)
@@ -562,7 +562,7 @@ test("v24 ranks ui: a share pill registered without opts.guild still posts to th
 	eq(W.UI.Share.Macro(pill), "/p " .. LINE, "the party macro, not /g")
 	r:hoverOn(pill) -- (3.0.0: the page has a share button of its own; the overlay goes to the one the player points at)
 	w:advance(0.1)
-	r:click(r.env.WuberShareButton)
+	r:click(r.env.WappiShareButton)
 	eq(#(w.groupPosts or {}), 1, "one party post")
 	eq(w.groupPosts[1].text, LINE, "the line")
 	eq(#posts(w), 0, "nothing to the guild")

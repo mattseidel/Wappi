@@ -28,7 +28,7 @@ test("warlock simple door: Simple-mode Warlock with no crew sees the setup on se
 	eq(D.Mode(), "setup", "Simple-mode Warlock with no crew and welcomed=true still sees the setup")
 	ok(setupUp(W), "it is on the screen on second open")
 
-	-- Close Wuber, mark wizard=true (still no crew), reopen Drive tab
+	-- Close Wappi, mark wizard=true (still no crew), reopen Drive tab
 	W.UI.Toggle(false)
 	w:advance(0.2)
 	c.wizard = true
@@ -45,7 +45,7 @@ test("warlock simple door: Simple-mode Warlock with a crew sees console; Advance
 	local w = T.newWorld()
 	local key = T.ANITA:lower()
 	local saved = {
-		Wuber = {
+		Wappi = {
 			chars = {
 				[key] = {
 					captain = "",
@@ -109,7 +109,7 @@ test("warlock simple door: SetOnline(true) with no crew in Simple mode leads to 
 	local res = D.SetOnline(true)
 	eq(res, false, "SetOnline refused when no crew")
 	w:advance(0.2)
-	eq(W.UI.IsShown(), true, "Wuber window opens")
+	eq(W.UI.IsShown(), true, "Wappi window opens")
 	eq(W.UI.state.tab, "Drive", "switches to Drive tab")
 	ok(setupUp(W), "leads to the setup instead of only a toast")
 	T.clean(w)

@@ -5,7 +5,7 @@
 #   bash tests/attacks/prove.sh cancel     one file
 # Run it after a change to these tests, to breaks.lua, or to a screen or engine file they name.
 cd "$(dirname "$0")/../.." || exit 1
-export WUBER_PROVE=1
+export WAPPI_PROVE=1
 bad=0
 for f in tests/attacks/${1:-*}_test.lua; do
 	n=$(basename "$f" .lua)

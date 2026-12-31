@@ -1,5 +1,5 @@
--- Version 3, slots-eats: the handover. The trade is the players' own: Wuber says who, what and how much, and sees what was handed over. That it
--- also puts the ordered stacks in is fill_test.lua's; where a case here is about goods put in by hand, Wuber cannot take anything out of
+-- Version 3, slots-eats: the handover. The trade is the players' own: Wappi says who, what and how much, and sees what was handed over. That it
+-- also puts the ordered stacks in is fill_test.lua's; where a case here is about goods put in by hand, Wappi cannot take anything out of
 -- the bags (byHand). Every click is the player's own, on the words they read. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -48,7 +48,7 @@ test("v3 slots eats trade: each side reads its half, the right stacks put in by 
 	w:advance(0.3)
 	eq(count(X.words(m), TICK), 1, "taken out again: no tick")
 	w:tradeItem(m, 1, X.WATER, 20)
-	eq(m.player.trade.money[b.player.name], 0, "Wuber put no gold in")
+	eq(m.player.trade.money[b.player.name], 0, "Wappi put no gold in")
 	eq(m.player.trade.money[m.player.name], 0, "on neither side")
 	w:typeTradeMoney(b, 0, 70, 0)
 	local gold, had = m.player.money, b.player.money

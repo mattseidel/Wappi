@@ -5,7 +5,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local MIA, BOB = "Mia Runner", "Bob Stone"
 local KEY = "mia runner"
 
-local function words(b) return b and b:IsVisible() and (b.label.wuberText or b.label:GetText()) or nil end
+local function words(b) return b and b:IsVisible() and (b.label.wappiText or b.label:GetText()) or nil end
 -- a rider who never saw a setting, the window open on the whole list: Mia and Bob go to Ratchet, Mia is the cheaper one
 local function rider(o)
 	o = o or {}
@@ -75,7 +75,7 @@ test("v300 block driver: one click on the driver's page, then the same button is
 	eq(listed(W, KEY), false, "not in the list")
 	eq(W.UI.state.screen, "confirm", "the page stays")
 	eq(words(s.block), "Undo")
-	eq(s.sub.wuberText or s.sub:GetText(), "Mia is blocked")
+	eq(s.sub.wappiText or s.sub:GetText(), "Mia is blocked")
 	eq(words(s.request), "See all drivers", "the big button asks nobody")
 	ok(math.abs(s.block:GetCenter() - x) < 1, "Undo stands where the first button stood")
 	r:clickOn(s.block)
@@ -109,7 +109,7 @@ end)
 test("v300 block driver: the menu of the row works without Advanced, and its words have the way back", function()
 	local w, r, W = rider()
 	local row = mias(W)
-	local tip = type(row.wuberTip.text) == "function" and row.wuberTip.text(row) or row.wuberTip.text
+	local tip = type(row.wappiTip.text) == "function" and row.wappiTip.text(row) or row.wappiTip.text
 	ok(tip:find("Right-click to favourite or block.", 1, true), tip)
 	r:clickOn(row, "RightButton")
 	w:advance(0.5)
@@ -199,7 +199,7 @@ test("v300 block driver: not while a ride goes on, on no page and in no menu", f
 end)
 
 test("v300 block driver: somebody hidden in 2.9 stays blocked, and Settings brings everybody back", function()
-	local w, r, W = rider({ saved = { Wuber = { hidden = { [KEY] = true } } } })
+	local w, r, W = rider({ saved = { Wappi = { hidden = { [KEY] = true } } } })
 	eq(W.HiddenByMe(KEY), true)
 	eq(plan(W), "bob stone")
 	eq(listed(W, KEY), false)

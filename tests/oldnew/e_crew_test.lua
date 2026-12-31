@@ -1,15 +1,15 @@
--- The same messages as main: a crew of four Wuber windows (two Warlocks, two clickers) and their riders: a summon the
--- rider's game never showed (V nosummon, FAIL to the crew), both Warlocks at work, WUBER HOUR (the settings' field 17), a
+-- The same messages as main: a crew of four Wappi windows (two Warlocks, two clickers) and their riders: a summon the
+-- rider's game never showed (V nosummon, FAIL to the crew), both Warlocks at work, WAPPI HOUR (the settings' field 17), a
 -- crew window that reloads in the middle. Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
 local T = ...
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local ok, eq = T.ok, T.eq
 
--- the settings messages (WUBERT CFG) whose field n says v, from a player
+-- the settings messages (WAPPIT CFG) whose field n says v, from a player
 local function cfgSaid(w, from, n, v)
 	local seen = 0
-	for _, e in ipairs(X.sent(w, from, "WUBERT", "CFG")) do if T.fields(e)[n + 2] == v then seen = seen + 1 end end
+	for _, e in ipairs(X.sent(w, from, "WAPPIT", "CFG")) do if T.fields(e)[n + 2] == v then seen = seen + 1 end end
 	return seen
 end
 
@@ -27,7 +27,7 @@ X.same("a crew ride with clickers: a summon that never came (FAIL), cast again, 
 	P.cast(w, cap, P.RIDER)
 	P.portal(w, crew[3], crew[4])
 	w.summon = summon
-	P.wait(w, 40, "the crew hears that the summon did not go through", function() return #X.sent(w, P.DRIVER, "WUBERT", "FAIL") > 0 end)
+	P.wait(w, 40, "the crew hears that the summon did not go through", function() return #X.sent(w, P.DRIVER, "WAPPIT", "FAIL") > 0 end)
 	w:advance(2)
 	for _, c in ipairs(crew) do eq(P.rowState(c, P.RIDER), "joined", c.player.name .. ": ready to summon again") end
 	P.knows(w, r2, P.DRIVER)
@@ -48,12 +48,12 @@ X.same("a crew ride with clickers: a summon that never came (FAIL), cast again, 
 	for _, c in ipairs(crew) do ok(P.rowState(c, P.RIDER2) == nil or P.rowState(c, P.RIDER2) == "paid" or P.rowState(c, P.RIDER2) == "done", c.player.name .. ": paid") end
 	eq(cap.player.money + second.player.money, 2020000, "both fares were paid, one to each Warlock")
 	P.idle(w, 20)
-end, "R 2, V, V:nosummon, S:failed, S:paid 2, WUBERT.FAIL, WUBERT.CAST 3, WUBERT.END 3, WUBERT.HELP, WUBERT.CFG, WUBERT.SVC, WUBERT.PAID 2")
+end, "R 2, V, V:nosummon, S:failed, S:paid 2, WAPPIT.FAIL, WAPPIT.CAST 3, WAPPIT.END 3, WAPPIT.HELP, WAPPIT.CFG, WAPPIT.SVC, WAPPIT.PAID 2")
 
-X.same("a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", function(w)
+X.same("a crew in WAPPI HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", function(w)
 	local hour, minute = 16, 18
 	local function clock(env) env.GetGameTime = function() return hour, minute end end
-	local crew = P.crew(w, { P.DRIVER, P.SECOND }, { P.CLICK1, P.CLICK2 }, { extra = { price = 10000, wuberHourAuto = true }, prepare = clock })
+	local crew = P.crew(w, { P.DRIVER, P.SECOND }, { P.CLICK1, P.CLICK2 }, { extra = { price = 10000, wappiHourAuto = true }, prepare = clock })
 	local cap = crew[1]
 	local r = T.rider(w, P.RIDER, { money = 500000, prepare = clock })
 	T.settle(w)
@@ -61,7 +61,7 @@ X.same("a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a
 	hour, minute = 16, 21
 	P.idle(w, 30)
 	ok(cfgSaid(w, P.DRIVER, 17, "1") > 0, "16:21: field 17 says so")
-	for _, c in ipairs(crew) do eq(c.W.Drive.WuberHourActive(), true, c.player.name .. " heard it") end
+	for _, c in ipairs(crew) do eq(c.W.Drive.WappiHourActive(), true, c.player.name .. " heard it") end
 	P.knows(w, r, P.DRIVER)
 	P.request(w, r, P.DRIVER)
 	P.reach(w, r, "ingroup")
@@ -75,5 +75,5 @@ X.same("a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a
 	P.stars(w, r, 5)
 	eq(r.player.money, 493300, "67s")
 	P.idle(w, 20)
-	eq(cfgSaid(w, P.DRIVER, 17, "1") > 0 and cap.W.Drive.WuberHourActive(), false, "over at 17:21")
-end, "R, A, S:paid, WUBERT.CFG 3, WUBERT.CAST, WUBERT.END, WUBERT.PAID", { advanced = true })
+	eq(cfgSaid(w, P.DRIVER, 17, "1") > 0 and cap.W.Drive.WappiHourActive(), false, "over at 17:21")
+end, "R, A, S:paid, WAPPIT.CFG 3, WAPPIT.CAST, WAPPIT.END, WAPPIT.PAID", { advanced = true })

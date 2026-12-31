@@ -1,4 +1,4 @@
--- The summon is taken with Wuber's button: until the loading screen the page says "On the way" and shows no second "Accept summon".
+-- The summon is taken with Wappi's button: until the loading screen the page says "On the way" and shows no second "Accept summon".
 -- A summon that did not take has its button back a few seconds later, and a newer summon has it at once.
 local T = ...
 local test, eq = T.test, T.eq

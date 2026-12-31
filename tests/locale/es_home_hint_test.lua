@@ -22,14 +22,14 @@ end
 
 -- the folded Home of a client in the given language (nil: English), three open drivers and the rider's usual one
 local function home1(loc)
-	local untag = E.tag({ Wuber = H.ADDONS.Wuber })
+	local untag = E.tag({ Wappi = H.ADDONS.Wappi })
 	local w = T.newWorld()
 	local opts = { spot = "Orgrimmar", class = "MAGE", money = 100000, shards = 20, screenW = 1920, screenH = 1080,
-		allowMissing = not T.HAVE_UI, saved = { Wuber = { coach = true, listButtons = true } } } -- (2.8.1: the chips are off by default; this test is about them)
+		allowMissing = not T.HAVE_UI, saved = { Wappi = { coach = true, listButtons = true } } } -- (2.8.1: the chips are off by default; this test is about them)
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { Wuber = { coach = true, languageTest = true, listButtons = true } }
+		opts.saved = { Wappi = { coach = true, languageTest = true, listButtons = true } }
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(T.TESTCHAR, opts)

@@ -68,7 +68,7 @@ function X.install(L, W)
 		if w.UI and w.UI.state then
 			if w.UI.state.win and w.UI.state.win.Hide then w.UI.state.win:Hide() end
 		end
-		for _, name in ipairs({ "WuberDriveButton", "WuberDriveMini", "WuberDriveFrame", "WuberCrewOffer", "WuberBell" }) do
+		for _, name in ipairs({ "WappiDriveButton", "WappiDriveMini", "WappiDriveFrame", "WappiCrewOffer", "WappiBell" }) do
 			local f = env[name]
 			if type(f) == "table" and type(f.Hide) == "function" then f:Hide() end
 		end
@@ -99,9 +99,9 @@ function X.install(L, W)
 		end,
 		post = function(w)
 			stubClosedWarlockWanted(w, LONG_PLACES, false)
-			local mm = (w.UI and w.UI.state and w.UI.state.minimap) or env.WuberMinimapButton
+			local mm = (w.UI and w.UI.state and w.UI.state.minimap) or env.WappiMinimapButton
 			local enter = mm and mm.GetScript and mm:GetScript("OnEnter")
-			if not enter then return "WuberMinimapButton has no OnEnter" end
+			if not enter then return "WappiMinimapButton has no OnEnter" end
 			hoveredMm = mm
 			enter(mm)
 			if w.Theme and w.Theme.TipOwner and w.Theme.TipOwner() ~= mm then return "minimap hover tip did not show" end
@@ -152,7 +152,7 @@ function X.install(L, W)
 			})
 			w.UI.Toast = sunk
 			if type(t) ~= "table" then return "the See how toast did not show" end
-			t.tip = w.L["Click to open Wuber."]
+			t.tip = w.L["Click to open Wappi."]
 			up[#up + 1] = t
 			return true
 		end,

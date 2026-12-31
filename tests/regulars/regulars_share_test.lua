@@ -10,8 +10,8 @@ local function crew(leaderMarks, miaMarks, leaderChar)
 	local w = T.newWorld()
 	local ch = { crew = { { name = MIA, role = "helper", app = true } }, captain = "", wizard = true }
 	for k, v in pairs(leaderChar or {}) do ch[k] = v end
-	local a = T.driver(w, ANITA, { spot = "Ratchet", saved = { Wuber = { chars = { [key(ANITA)] = ch } } } })
-	local b = T.driver(w, MIA, { spot = "Ratchet", class = "PRIEST", saved = { Wuber = { chars = {
+	local a = T.driver(w, ANITA, { spot = "Ratchet", saved = { Wappi = { chars = { [key(ANITA)] = ch } } } })
+	local b = T.driver(w, MIA, { spot = "Ratchet", class = "PRIEST", saved = { Wappi = { chars = {
 		[key(MIA)] = { crew = {}, captain = ANITA, wizard = true } } } } })
 	T.settle(w)
 	w:group({ ANITA, MIA })
@@ -62,7 +62,7 @@ test("regulars share 2: a friend's window never changes the leader's prices", fu
 	end
 end)
 
-test("regulars share 3: a rule from an older Wuber reaches the other window; two such rules stay until one is changed", function()
+test("regulars share 3: a rule from an older Wappi reaches the other window; two such rules stay until one is changed", function()
 	local w, a, b = crew(true, true, { regulars = { after = 3, off = 10 } })
 	eq(rule(b), "3/10")
 	T.clean(w)

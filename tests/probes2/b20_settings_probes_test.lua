@@ -6,10 +6,10 @@ local META = {
 		{ key = "showDriverNotes", label = "Show drivers' notes", sec = "riding", adv = true },
 		{ key = "listButtons", label = "Sort and Open now buttons", sec = "riding", adv = true }, -- (2.8.1) off by default
 		{ key = "heardSellers", label = "Show sellers heard in chat", sec = "riding", adv = true },
-		{ key = "thankSellers", label = "Say thanks to drivers without Wuber", sec = "riding", adv = true }, -- on by default
+		{ key = "thankSellers", label = "Say thanks to drivers without Wappi", sec = "riding", adv = true }, -- on by default
 		{ key = "acceptSeller", label = "Accept the invite of a seller I whispered", sec = "riding", adv = true }, -- off by default
 		{ key = "clickersBoard", label = "Show the Clickers tab", sec = "riding", adv = true }, -- (2.5.0; 2.6.3 11c: moved to Advanced) on by default
-		{ key = "eatsOff", label = "Wuber Eats: on/off", sec = "riding", adv = false }, -- (2.6.0) on by default
+		{ key = "eatsOff", label = "Wappi Eats: on/off", sec = "riding", adv = false }, -- (2.6.0) on by default
 		{ key = "eatsMark", label = "Show when Mages are delivering", sec = "riding", adv = false }, -- (2.7.7) on by default
 		{ key = "favOnline", label = "Favourite drivers online", sec = "riding", adv = false }, -- (2.6.0) on by default
 		{ key = "suggestions", label = "Suggestions", sec = "riding", adv = true }, -- (2.6.3 05a) on by default
@@ -37,7 +37,7 @@ local META = {
 		-- Action buttons & info rows in Rows.lua / Panel.lua (previously skipped in reload-only gate)
 		{ key = "hidden", label = "Blocked drivers", sec = "riding", adv = false },
 		{ key = "thankReset", label = "Whisper my driver a thank-you after I pay", sec = "riding", adv = true },
-		{ key = "_info:sending", label = "What Wuber sends", sec = "riding", adv = true, infoOnly = true },
+		{ key = "_info:sending", label = "What Wappi sends", sec = "riding", adv = true, infoOnly = true },
 		{ key = "drive.youDecide", label = "You Drive, You Decide", sec = "driving", adv = false }, -- (2.8.0) Run the setup again: shows the setup card
 		{ key = "drive.resetEarnings", label = "Reset my earnings", sec = "driving", adv = false }, -- (2.9.2) confirm step and earnings reset
 		{ key = "drive.fit", label = "Big button size", sec = "driving", adv = true },
@@ -287,7 +287,7 @@ test("probes2 b20 Settings Riding: thankSellers switch hides and restores the Sa
 		local ctl = openSection(ctx, "riding", true).controls.thankSellers
 		c:scrollIntoView(ctl)
 		w:advance(0.2)
-		assertTopmost(c, ctl, "Say thanks to drivers without Wuber switch")
+		assertTopmost(c, ctl, "Say thanks to drivers without Wappi switch")
 		eq(ctl.on, not want, "before the click")
 		c:clickOn(ctl)
 		w:advance(0.5)
@@ -353,7 +353,7 @@ test("probes2 b20 Settings Driving: driverNote field validates disallowed text, 
 	ok(ctl ~= nil and ctl.edit ~= nil, "driverNote control exists in Advanced Driving")
 	c:scrollIntoView(ctl.edit)
 	w:advance(0.3)
-	ok(hasText(c, "Every Wuber user on your realm and faction sees this while you are open."), "public visibility caption shown")
+	ok(hasText(c, "Every Wappi user on your realm and faction sees this while you are open."), "public visibility caption shown")
 	ok(hasText(c, "What riders see about you"), "What riders see about you info row shown")
 
 	-- Disallowed link is rejected and shown in red stat text
@@ -388,7 +388,7 @@ test("probes2 b20 Settings Driving: one box for lower offers: empty skips them, 
 	local lowCtl = st.controls["drive.lowestPrice"]
 	ok(lowCtl, "the box exists")
 	eq(isVisible(st.controls["drive.skipLowOffers"]), false, "(3.0.0) no second row that has to be off first")
-	eq(lowCtl:Text(), "", "empty as Wuber comes") eq(lowCtl:GetAlpha(), 1, "and it can be used")
+	eq(lowCtl:Text(), "", "empty as Wappi comes") eq(lowCtl:GetAlpha(), 1, "and it can be used")
 	eq(W.Drive.WouldDo("wtb summon to Undercity 1g 80s", "public").action, "skip", "empty: 1g 80s skipped")
 
 	-- Set lowestPrice to 1g 70s via topmost click
@@ -894,7 +894,7 @@ test("probes2 b20 Settings Driving: answerPortals dims when autoReply off and wh
 	c:clickOn(replyCtl)
 	w:advance(0.4)
 	eq(portalCtl.inactive, true, "answerPortals disabled while autoReply is off")
-	ok(portalCtl.wuberTip ~= nil and portalCtl:IsMouseEnabled(), "and it still says why under the mouse")
+	ok(portalCtl.wappiTip ~= nil and portalCtl:IsMouseEnabled(), "and it still says why under the mouse")
 
 	-- Restore autoReply on, then toggle answerPortals off
 	c:clickOn(replyCtl)
@@ -1217,7 +1217,7 @@ test("probes2 b20 Settings Driving: all DR.COMMAND_TOGGLES driver switches toggl
 		"needShards", "raidsum", "raidclick", "watchBounty", "shareNotes",
 	}
 	for _, key in ipairs(keys) do
-		-- (3.0.0) these two stand only for who switched them off (/wuber drive ...)
+		-- (3.0.0) these two stand only for who switched them off (/wappi drive ...)
 		local waits = key == "remindPay" or key == "needShards"
 		if waits then
 			eq(isVisible(st.controls["drive." .. key]), false, "drive." .. key .. ": on, so there is nothing to choose")

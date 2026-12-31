@@ -8,7 +8,7 @@
 --   Rides.gallery(page, decl)       -> decl, a declared screen of the gallery, with these states
 -- A state's fields: ride (over the standard ride), group ("driver" by default, "none", "other"), simple, tip (percent), db, driver (over the
 -- driver's row in the list), invite (the game's invite box is up), map (what W.SummonerMapOK answers), crown ("creator" | "vig"), gold,
--- dead (the rider is dead), hour (WUBER HOUR is on), far (the driver stands too far away for a trade), endAsked, ballerAsked (End ride, BALLER MODE was clicked once),
+-- dead (the rider is dead), hour (WAPPI HOUR is on), far (the driver stands too far away for a trade), endAsked, ballerAsked (End ride, BALLER MODE was clicked once),
 -- over (the words the mouse is on, in the gallery), booking (W.Booking.State's answer), fight, trade (who opened it), typed (copper), custom (the tip choice is open).
 -- shows: the words that stand on it (English keys), for the gallery. says: what the page must say, whatever it looks like (setup.lua, look()).
 local Rides = {}
@@ -35,7 +35,7 @@ local function booked(more)
 	return bs
 end
 st("asked", "one driver was asked", { ride = ASKED, group = "none", shows = { "Finding your driver", "Cancel request" }, says = CANCEL_ONLY })
-st("whisper", "a driver without Wuber was asked by whisper: 120 seconds", { ride = { state = "requesting", noAddon = true }, group = "none",
+st("whisper", "a driver without Wappi was asked by whisper: 120 seconds", { ride = { state = "requesting", noAddon = true }, group = "none",
 	shows = { "Finding your driver", "Cancel request" }, says = CANCEL_ONLY })
 st("booking", "a place was asked for: one said no, one never answered, the third is asked", { ride = ASKED, group = "none",
 	booking = booked({ declined = { { key = "bob stone", name = BOB } } }), shows = { "Finding your driver", "Cancel request" }, says = CANCEL_ONLY })
@@ -76,8 +76,8 @@ st("own_group", "the rider is still in a group of their own", { ride = { state =
 	shows = { "Undercity", "Leave group", "Cancel ride" }, says = { act = "leave", cancel = true, finish = false } })
 st("invited", "the invite box is up", { ride = { state = "invited", autoAccepted = false }, group = "none", invite = true, db = { autoAccept = false },
 	shows = { "Undercity", "Accept invite", "Cancel ride" }, says = { act = "invite", cancel = true, finish = false } })
-st("joining", "Wuber accepted the invite, the group is a moment away", { ride = { state = "invited", autoAccepted = true }, group = "none",
-	shows = { "Undercity", { "Wuber accepted %s's invite for you.", part = true }, "Joining %s's group...", "Cancel ride" }, says = WAITS })
+st("joining", "Wappi accepted the invite, the group is a moment away", { ride = { state = "invited", autoAccepted = true }, group = "none",
+	shows = { "Undercity", { "Wappi accepted %s's invite for you.", part = true }, "Joining %s's group...", "Cancel ride" }, says = WAITS })
 st("ingroup", "in the group", { ride = { state = "ingroup" }, shows = { "Undercity", "Waiting for the portal", "Cancel ride" },
 	says = { act = false, cancel = true, finish = false, row = "50s | Pay when you land" } })
 st("instance", "in the group, the rider is in a dungeon: no word that the driver waits", { ride = { state = "ingroup", waitingOut = true }, instance = true,
@@ -115,7 +115,7 @@ st("crew_ride", "a crew ride: no fare", { ride = { state = "ingroup", crewRide =
 	shows = { "Undercity", "Crew ride", "Cancel ride" }, says = WAITS })
 st("guild_ride", "a guild ride on the house", { ride = { state = "ingroup", guildRide = true, price = 0 }, shows = { "Undercity", "Cancel ride" }, says = WAITS })
 st("gift", "the driver gives the ride as a gift", { ride = { state = "ingroup", gifted = true, price = 0 }, shows = { "Undercity", "Gift", "Cancel ride" }, says = WAITS })
-st("creator", "a summon of Wuber's maker", { ride = { state = "ingroup" }, crown = "creator", gold = true, shows = { "Undercity", "Cancel ride" }, says = WAITS })
+st("creator", "a summon of Wappi's maker", { ride = { state = "ingroup" }, crown = "creator", gold = true, shows = { "Undercity", "Cancel ride" }, says = WAITS })
 st("vig", "a summon of a VIG", { ride = { state = "portal", summonUp = true }, crown = "vig", gold = true,
 	shows = { "Undercity", "Accept summon" }, says = { act = "summon", cancel = false, finish = false } })
 local function row(words) return { act = false, cancel = true, finish = false, row = words } end
@@ -167,9 +167,9 @@ st("over_custom", "the mouse is on Custom: its note", { ride = LANDED, over = "C
 st("over_sum", "the mouse is on the sum: what to do with it", { ride = LANDED, over = "to pay now", shows = { "50s", "BALLER MODE", "End ride" }, says = pays(5000) })
 st("over_end", "the mouse is on End ride: its note", { ride = LANDED, over = "End ride", shows = { "50s", "BALLER MODE", "End ride" }, says = pays(5000) })
 st("baller", "BALLER MODE", { ride = landed({ baller = true }), shows = { "5g 50s", "BALLER MODE", "End ride" }, says = pays(55000, nil, { baller = "on" }) })
-st("hour", "WUBER HOUR: BALLER MODE at half price", { ride = landed({ wuberHour = true, price = 6700 }), hour = true,
+st("hour", "WAPPI HOUR: BALLER MODE at half price", { ride = landed({ wappiHour = true, price = 6700 }), hour = true,
 	shows = { "67s", "BALLER MODE", "End ride" }, says = pays(6700) })
-st("hour_baller", "WUBER HOUR, BALLER MODE on", { ride = landed({ wuberHour = true, price = 6700, baller = true }), hour = true,
+st("hour_baller", "WAPPI HOUR, BALLER MODE on", { ride = landed({ wappiHour = true, price = 6700, baller = true }), hour = true,
 	shows = { "3g 17s", "BALLER MODE", "End ride" }, says = pays(31700, nil, { baller = "on" }) })
 st("glow", "the tip counts for the driver's GLOW UP and lifts it", { ride = LANDED, tip = 10, driver = { ver = "2.9.0", glow = "2" },
 	shows = { "55s", "BALLER MODE", "End ride" }, says = pays(5500) })
@@ -207,7 +207,7 @@ st("pay_vig", "a VIG: the gold card and what stands under it", { ride = landed({
 	shows = { "55s", "BALLER MODE", "End ride" }, says = pays(5500) })
 
 ---------------------------------------------------------------------------
--- The strip under the game's trade window (Wuber's own window is shut)
+-- The strip under the game's trade window (Wappi's own window is shut)
 ---------------------------------------------------------------------------
 page = "strip"
 st("strip", "what to type", { ride = { state = "paying" }, trade = MIA, says = { strip = "50" } })
@@ -284,12 +284,12 @@ function Rides.before(w, c, s)
 	if s.map then W.SummonerMapOK = function() return s.map[1], s.map[2] end
 	elseif r.state == "portal" then W.SummonerMapOK = function() return true, "Undercity" end end
 	if s.crown then
-		W.db.fxNoNative = true -- (the crown turned by Wuber itself: the gallery cannot draw the game's own turning of a sheet)
+		W.db.fxNoNative = true -- (the crown turned by Wappi itself: the gallery cannot draw the game's own turning of a sheet)
 		W.IsCreator = function(k) return s.crown == "creator" and W.Key(k) == r.driverKey end
 		W.IsVig = function(k) return s.crown == "vig" and W.Key(k) == r.driverKey end
 	end
 	if s.gold then W.GoldSummon = function() return true end end
-	if s.hour then W.WuberHourWindow = function() return "active" end end
+	if s.hour then W.WappiHourWindow = function() return "active" end end
 	if s.booking then W.Booking.State = function() return s.booking end end
 	if s.invite then c.popups.PARTY_INVITE = { which = "PARTY_INVITE" } end
 	-- (the ride's clock would move a made-up ride along: a state without a group would time out, a summon that is no summon would end)
@@ -306,7 +306,7 @@ function Rides.later(w, c, s)
 	if s.endAsked then w:advance(1) c:clickOn(c:findText("^" .. c.W.L["End ride"] .. "$")[1]) end
 end
 
--- the strip under the game's trade window: Wuber's own frame there, on the screen
+-- the strip under the game's trade window: Wappi's own frame there, on the screen
 function Rides.strip(c)
 	for _, f in ipairs({ c.env.TradeFrame:GetChildren() }) do if f:IsVisible() and f.label and f.overpay then return f end end
 end

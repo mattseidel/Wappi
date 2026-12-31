@@ -14,7 +14,7 @@ local function crew(lang, spots, lead)
 	w:addBot(CAL, { spot = spots[ANA], class = "MAGE" })
 	for _, me in ipairs({ ANA, BEA }) do
 		if lang then w:setLocale(lang) end
-		c[me] = w:addClient(me, { spot = spots[me], class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(me)] = { wizard = true,
+		c[me] = w:addClient(me, { spot = spots[me], class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(me)] = { wizard = true,
 			price = 50000, captain = me == BEA and ANA or "",
 			crew = { { name = me == ANA and BEA or ANA, role = "lock", app = true }, { name = CAL, role = "helper", app = false } } } } } } })
 	end
@@ -82,7 +82,7 @@ test("chosen place 300: a town the game names, another zone, and no choice: ride
 	T.clean(w)
 end)
 
-test("chosen place 300: every dungeon and town whose zone Wuber knows, in every language", function()
+test("chosen place 300: every dungeon and town whose zone Wappi knows, in every language", function()
 	G.with(function()
 		for _, lang in ipairs({ "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
 			local w, c, A, B = crew(lang, { [ANA] = "Orgrimmar", [BEA] = "Orgrimmar" }, BEA)

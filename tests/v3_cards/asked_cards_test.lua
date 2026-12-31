@@ -6,16 +6,16 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 -- one scene for each card: the frame's name, ask(c): what Help's row does, seen(c): is it done with?, answer(card): the button that ends it
 local CARDS = {
-	{ "the guide", frame = "WuberGuideCard", ask = function(c) c.W.UI.ReplayCoach() end, back = true, -- (asked for, so it comes back by itself)
+	{ "the guide", frame = "WappiGuideCard", ask = function(c) c.W.UI.ReplayCoach() end, back = true, -- (asked for, so it comes back by itself)
 		seen = function(c) return c.W.db.coach == true end, answer = function(card) return card.skip end },
-	{ "the tip", frame = "WuberTipCard", ask = function(c) return c.W.Mod("UI.Tips").ShowNow() end,
+	{ "the tip", frame = "WappiTipCard", ask = function(c) return c.W.Mod("UI.Tips").ShowNow() end,
 		seen = function(c) return next(c.W.db.tipsSeen or {}) ~= nil end, answer = function(card) return card.x end },
 }
 
 local function login(opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = true } }
+	opts.saved = { Wappi = { coach = true } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	T.settle(w)
 	c.W.UI.Toggle(true)
@@ -49,7 +49,7 @@ end
 test("v3 asked cards: neither comes by itself: not at login, not with the window, not the first time ever, not after a reload", function()
 	for _, saved in ipairs({ {}, { coach = false }, { coach = true, tipsOn = true } }) do
 		local w = T.newWorld()
-		local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = saved }, frontDoor = true })
+		local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = saved }, frontDoor = true })
 		w:advance(30)
 		c.W.UI.Toggle(true)
 		w:advance(60)
@@ -73,7 +73,7 @@ for _, it in ipairs(CARDS) do
 				stood = stood + 1
 				w:advance(1)
 				local a, s = H.rect(card), H.rect(c.env.UIParent)
-				ok(apart(a, H.rect(c.env.WuberFrame)), tag .. ": over the window")
+				ok(apart(a, H.rect(c.env.WappiFrame)), tag .. ": over the window")
 				ok(a.l >= s.l - 0.5 and a.b >= s.b - 0.5 and a.l + a.w <= s.l + s.w + 0.5 and a.b + a.h <= s.b + s.h + 0.5, tag .. ": not whole on the screen")
 				eq(c.W.Mod("UI.Coach").StandsOn(card), nil, tag)
 			else
@@ -100,7 +100,7 @@ for _, it in ipairs(CARDS) do
 			it.ask(c)
 		end
 		ok(wait(w, 45, function() return up(c, it) end), "it comes back after the fight")
-		-- a stranger's summon, no ride of Wuber's: the game asks
+		-- a stranger's summon, no ride of Wappi's: the game asks
 		w:addBot("Stranger", { class = "WARLOCK" })
 		w:summon({ player = w:player("Stranger") }, T.TESTCHAR)
 		ok(not up(c, it), "gone at once at the summon question")
@@ -155,7 +155,7 @@ end
 
 test("v3 asked cards: a player's tips of an older version stay seen, whatever they were called there", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true,
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true,
 		tipsSeen = { fly_or_summon = true, world_view = true, bounty = true, old_tip_gone = true } } } })
 	T.settle(w)
 	c.W.UI.Toggle(true)
@@ -210,7 +210,7 @@ test("v3 asked cards: the first Escape closes the tip, the second the window", f
 		w:advance(1)
 		ok(not c.W.UI.IsShown(), "and goes with the next one")
 		local n = 0
-		for _, name in ipairs(c.env.UISpecialFrames) do if name == "WuberFrame" then n = n + 1 end end
+		for _, name in ipairs(c.env.UISpecialFrames) do if name == "WappiFrame" then n = n + 1 end end
 		eq(n, 1, "the window is in the game's list once")
 		T.clean(w)
 	end
@@ -298,7 +298,7 @@ test("v3 asked cards: tips: Eligible filters by WindowWide and Advanced", functi
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Tips.lua:156 (negate if: Next skips seen tips and returns first unseen)
+-- guards Wappi/UI/Tips.lua:156 (negate if: Next skips seen tips and returns first unseen)
 -- (3.0.0) there is no switch and no "why not" for tips any more: when all are seen, the next ask begins again
 test("v3 asked cards: tips: Next skips the seen ones, and an ask begins again when all were seen", function()
 	local w = T.newWorld()

@@ -25,8 +25,8 @@ end)
 
 test("r47 m: AUD-163 an invited driver sees no Join community card, and the page is as long as before the invitation", function()
 	local w = T.newWorld({ clubs = true, realm = T.H.FOUNDER_REALM })
-	local club = w:addClub({ id = 77, name = "Wuber", members = { ["Anita Lift"] = 1 }, streams = {
-		{ streamId = 2, name = "Wuber", streamType = 3, leadersAndModeratorsOnly = true },
+	local club = w:addClub({ id = 77, name = "Wappi", members = { ["Anita Lift"] = 1 }, streams = {
+		{ streamId = 2, name = "Wappi", streamType = 3, leadersAndModeratorsOnly = true },
 		{ streamId = 1, name = "General", streamType = 0 } } })
 	local d = w:addClient("Bob Stone", { spot = "Ratchet", class = "WARLOCK", money = 100000 })
 	T.settle(w, 25)

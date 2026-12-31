@@ -4,10 +4,10 @@
 -- against its sender.
 --   network   the network code of a release, in every state a D can tell of (one by one, and all at once with the longest words)
 --   updates   ... and an update in the middle of a session, newer and back again, by /reload and by a new login
---   windows   the whole window of a release, driven as a player does: open, a real ride, paused, WUBER HOUR, VIG, a crew, guild
+--   windows   the whole window of a release, driven as a player does: open, a real ride, paused, WAPPI HOUR, VIG, a crew, guild
 --             rides, a note, raid mode, closed and open again
 --   oldest    the network code of the releases before 2.6.4, back to the first tag (they too name themselves)
--- By default a few releases; WUBER_FIT_ALL=1 plays all. WUBER_FIT_INFO=1 prints the numbers of messages checked.
+-- By default a few releases; WAPPI_FIT_ALL=1 plays all. WAPPI_FIT_INFO=1 prints the numbers of messages checked.
 -- Without the release tags in the clone: SKIP. Loaded by tests/run.lua with its helper table T; lua tests/run.lua "299 releases"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -16,7 +16,7 @@ local V = dofile(T.dir .. "/lib/vig.lua")
 local release = dofile(T.dir .. "/lib/release_dir.lua")(T)
 
 local ANA, HEARS, DEAF = "Ana Smith", "Gold Rider", "Pip Rider"
-local ALL, INFO = os.getenv("WUBER_FIT_ALL") == "1", os.getenv("WUBER_FIT_INFO") == "1"
+local ALL, INFO = os.getenv("WAPPI_FIT_ALL") == "1", os.getenv("WAPPI_FIT_INFO") == "1"
 local NOW = "now"
 local EVERY = { "2.6.4", "2.6.5", "2.7.0", "2.7.1", "2.7.2", "2.7.3", "2.7.4", "2.7.5", "2.7.6", "2.8.0", "2.8.1", "2.8.2",
 	"2.9.0", "2.9.1", "2.9.2", "2.9.3", "2.9.4", "2.9.5", "2.9.6", "2.9.7", NOW }
@@ -28,7 +28,7 @@ for i, v in ipairs(OLDEST) do LAST[v] = i < 3 and 22 or i < 12 and 23 or i + 12 
 for _, v in ipairs({ "2.7.2", "2.7.3", "2.7.4", "2.7.5", "2.7.6", "2.8.0", "2.8.1" }) do LAST[v] = 29 end
 for _, v in ipairs({ "2.9.1", "2.9.2", "2.9.3", "2.9.4", "2.9.5" }) do LAST[v] = 33 end
 
--- the Wuber folder of a version: false for this one's own
+-- the Wappi folder of a version: false for this one's own
 local function folder(ver, what)
 	if ver == NOW then return false end
 	local dir, why = release("v" .. ver)
@@ -98,7 +98,7 @@ local STATES = {
 	{ "group full", { seats = 0, queue = 1 } },
 	{ "paused", { state = "paused" } },
 	{ "riders ahead", { ahead = 2 } },
-	{ "WUBER HOUR", { wuberHour = true, price = 6700 } },
+	{ "WAPPI HOUR", { wappiHour = true, price = 6700 } },
 	{ "a crew", { team = 3, onCall = true, summoner = "Bea Jones" } },
 	{ "guild rides", { guildHouse = true } },
 	{ "a note", {}, "Quick and friendly" },
@@ -111,7 +111,7 @@ local STATES = {
 	{ "the longest texts", { dest = ("A long way to go "):rep(4), service = ("Summons while you wait "):rep(3), summoner = ("Beatrix "):rep(8), team = 40, queue = 99,
 		price = 9999999, x = 0.999, y = 0.999, mapID = 99999, danger = 2, dangerSecs = 999999, avgSummon = 900, rank = 99999, crowd = true }, ("Quick and friendly "):rep(4) },
 	{ "everything at once", { state = "open", team = 3, queue = 2, summoner = "Beatrix Kiddowell", danger = 2, dangerSecs = 3600, showPass = true, avgSummon = 900,
-		rank = 99999, onCall = true, ahead = 2, guildHouse = true, glow = "X", wuberHour = true, price = 6700, badge = "crystal",
+		rank = 99999, onCall = true, ahead = 2, guildHouse = true, glow = "X", wappiHour = true, price = 6700, badge = "crystal",
 		service = "Summons while you wait and more" }, "The longest note there can be, ok" },
 }
 
@@ -119,10 +119,10 @@ local STATES = {
 local function driver(w, v, saved, reload, class) -- (class: a Warlock by itself)
 	local c
 	if reload then
-		reload.addonDirs = v.dir and { Wuber = v.dir } or nil
+		reload.addonDirs = v.dir and { Wappi = v.dir } or nil
 		c = w:reload(reload)
 	else
-		c = Swarm.addClient(w, ANA, { light = true, driver = true, class = class, addonDirs = v.dir and { Wuber = v.dir } or nil, saved = saved or { Wuber = { vig = true, vigSeen = true } } })
+		c = Swarm.addClient(w, ANA, { light = true, driver = true, class = class, addonDirs = v.dir and { Wappi = v.dir } or nil, saved = saved or { Wappi = { vig = true, vigSeen = true } } })
 	end
 	local W = c.W
 	if W.modules["Core.Proof"] then V.use(W) end
@@ -136,7 +136,7 @@ local function driver(w, v, saved, reload, class) -- (class: a Warlock by itself
 	if meta then
 		C.GetAddOnMetadata = function(addon, field, ...)
 			local dev = (w.fitState or {}).dev
-			if field ~= "X-Wuber-Test-Build" or dev == nil then return meta(addon, field, ...) end
+			if field ~= "X-Wappi-Test-Build" or dev == nil then return meta(addon, field, ...) end
 			return dev or error("no such file")
 		end
 	end
@@ -231,7 +231,7 @@ end)
 test("299 releases: an update in the middle of a session, newer and back to an older one, by /reload and by a new login: nobody is left out", function()
 	local list = known("updates")
 	local pairs_ = {}
-	for i = #list, 1, -1 do -- (to this version, and with WUBER_FIT_ALL to the first two with a field 34 too)
+	for i = #list, 1, -1 do -- (to this version, and with WAPPI_FIT_ALL to the first two with a field 34 too)
 		local new = list[i]
 		if new.ver == NOW or ALL and (new.ver == "2.9.6" or new.ver == "2.9.7") then
 			for j = 1, i - 1 do pairs_[#pairs_ + 1] = { list[j], new } end
@@ -297,9 +297,9 @@ test("299 releases: a half-copied update, the files of two releases mixed: nobod
 	}) do
 		local w, seen = T.newWorld(), {}
 		riders(w, seen, function() return name end)
-		local c = Swarm.addClient(w, ANA, { light = true, driver = true, addonDirs = { Wuber = new }, saved = { Wuber = { vig = true } },
+		local c = Swarm.addClient(w, ANA, { light = true, driver = true, addonDirs = { Wappi = new }, saved = { Wappi = { vig = true } },
 			rewrite = function(addon, file, text)
-				if addon ~= "Wuber" or text == "" then return text end
+				if addon ~= "Wappi" or text == "" then return text end
 				file = file:gsub("/", "\\")
 				return takeNew(file) and text or read(old, file) or ""
 			end })
@@ -327,10 +327,10 @@ test("299 releases: the whole window of each release, driven as a player does: n
 			local w, seen, at = H.NewWorld({}), {}, "start"
 			for _, n in ipairs({ "Cal Brown", "Bob Helper" }) do w:addBot(n, { spot = "Undercity", class = "MAGE" }) end
 			local function crewSaved()
-				return { Wuber = { vig = true, vigSeen = true, chars = { ["ana smith"] = { wizard = true, price = 12000, captain = "",
+				return { Wappi = { vig = true, vigSeen = true, chars = { ["ana smith"] = { wizard = true, price = 12000, captain = "",
 					crew = { { name = "Cal Brown", role = "helper", app = false }, { name = "Bob Helper", role = "helper", app = false } } } } } }
 			end
-			local d = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 20, addonDirs = v.dir and { Wuber = v.dir } or nil, saved = crewSaved(), allowMissing = true })
+			local d = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 20, addonDirs = v.dir and { Wappi = v.dir } or nil, saved = crewSaved(), allowMissing = true })
 			local rs = riders(w, seen, function() return v.ver .. ", " .. at end)
 			w:player(ANA).guild, w:player(HEARS).guild = "Friends", "Friends"
 			local W, DR = d.W, d.W.Drive
@@ -352,9 +352,9 @@ test("299 releases: the whole window of each release, driven as a player does: n
 			step("a crew", function() w:group({ ANA, "Cal Brown", "Bob Helper" }) end)
 			step("paused", function() DR.SetPaused(true) end)
 			step("goes on", function() DR.SetPaused(false) end)
-			step("WUBER HOUR", function()
+			step("WAPPI HOUR", function()
 				d.env.GetGameTime = function() return 16, 30 end
-				if DR.WuberHourSetAuto then DR.WuberHourSetAuto(true) end
+				if DR.WappiHourSetAuto then DR.WappiHourSetAuto(true) end
 			end, 130)
 			step("a ride", function() ok(rs[1].W.RequestRide("ana smith"), v.ver .. ": asked") end, 40)
 			ok(rs[1].W.ride and rs[1].W.ride.driverKey == "ana smith", v.ver .. ": the ride is there")
@@ -369,7 +369,7 @@ test("299 releases: the whole window of each release, driven as a player does: n
 			eq(seen.bad, nil)
 			ok(opened >= 9, v.ver .. ": seen open at " .. opened .. " steps")
 			ok(seen.n >= 12, v.ver .. ": messages: " .. seen.n)
-			if v.ver == NOW or v.ver >= "2.9.1" then ok((seen.hour or 0) > 0, v.ver .. ": WUBER HOUR was told") end
+			if v.ver == NOW or v.ver >= "2.9.1" then ok((seen.hour or 0) > 0, v.ver .. ": WAPPI HOUR was told") end
 			if v.ver == NOW or v.ver >= "2.9.6" then ok((seen.proof or 0) > 0, v.ver .. ": the proof was told") end
 			report("window " .. v.ver, seen)
 		end

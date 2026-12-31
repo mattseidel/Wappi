@@ -1,4 +1,4 @@
--- From the efficiency search (2.8.1): the console's Riders card and its dividers (Wuber/UI/Driver/Draw.lua, layCards) are
+-- From the efficiency search (2.8.1): the console's Riders card and its dividers (Wappi/UI/Driver/Draw.lua, layCards) are
 -- laid again only where something differs, and the list's view height is read once for all rows, not once per row.
 -- What must not change: card and dividers land exactly where a card laid from nothing puts them, through several changes
 -- of the list, at both window widths, with Daylight UI on. What must change: a refresh of an unchanged list of twenty

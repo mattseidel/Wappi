@@ -1,6 +1,6 @@
 -- What one ride says on the two screens (3.0.0): each piece of news once. The driver's chat has no "paid" line for a fare that a toast tells;
--- "Joining Anita's group" is for a rider whose Wuber is shut; "You've arrived" gives way to "Trade Anita 1g"; after a tip that lifts the
--- driver a tier one toast says all of it. And what asks somebody to do something always comes: with Wuber shut, in a fight, on a stream.
+-- "Joining Anita's group" is for a rider whose Wappi is shut; "You've arrived" gives way to "Trade Anita 1g"; after a tip that lifts the
+-- driver a tier one toast says all of it. And what asks somebody to do something always comes: with Wappi shut, in a fight, on a stream.
 -- lua5.1 tests/run.lua --files=v300/one_word_each_test
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -26,7 +26,7 @@ local function listen(c)
 	return said
 end
 
--- a driver and a rider with Wuber; the rider asks and is in the group. shut: the rider closes the window with the click on "Summon me"
+-- a driver and a rider with Wappi; the rider asks and is in the group. shut: the rider closes the window with the click on "Summon me"
 local function booked(o)
 	o = o or {}
 	local w = T.newWorld({ tradeOrder = "real" })
@@ -43,7 +43,7 @@ local function booked(o)
 	if o.shut then
 		r.W.UI.Show("confirm", P.key(P.DRIVER))
 		w:advance(3)
-		P.clickWords(r, P.REQUEST, "WuberRequestButton")
+		P.clickWords(r, P.REQUEST, "WappiRequestButton")
 		r.W.UI.Toggle(false)
 	else P.request(w, r, P.DRIVER) end
 	P.reach(w, r, "ingroup")
@@ -60,7 +60,7 @@ local function over(s)
 	T.clean(s.w)
 end
 
-test("v300 one word each: a rider with Wuber open: accept the summon, trade the fare, nothing else", function()
+test("v300 one word each: a rider with Wappi open: accept the summon, trade the fare, nothing else", function()
 	local s = booked()
 	land(s)
 	P.pay(s.w, s.d, s.r, FARE)
@@ -71,10 +71,10 @@ test("v300 one word each: a rider with Wuber open: accept the summon, trade the 
 	over(s)
 end)
 
-test("v300 one word each: with Wuber shut the rider also hears whose group it is, and the window opens on the pay page", function()
+test("v300 one word each: with Wappi shut the rider also hears whose group it is, and the window opens on the pay page", function()
 	local s = booked({ shut = true })
 	s.w:advance(1)
-	eq(s.r.W.UI.IsShown(), false, "control: Wuber is shut")
+	eq(s.r.W.UI.IsShown(), false, "control: Wappi is shut")
 	land(s)
 	ok(s.r.W.UI.IsShown(), "landed with the fare due: the window opened by itself")
 	eq(#s.r.W.UI.ToastFrames(), 0, "and 'Accept the summon' is gone")
@@ -83,7 +83,7 @@ test("v300 one word each: with Wuber shut the rider also hears whose group it is
 	over(s)
 end)
 
-test("v300 one word each: landed in a fight with Wuber shut: the trade still says the sum, and the window comes after the fight", function()
+test("v300 one word each: landed in a fight with Wappi shut: the trade still says the sum, and the window comes after the fight", function()
 	local s = booked({ shut = true })
 	P.cast(s.w, s.d, P.RIDER)
 	P.portal(s.w, P.CLICK1, P.CLICK2)

@@ -4,11 +4,11 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Rider/SeaRoute.lua guards
+-- Wappi/UI/Rider/SeaRoute.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Rider/SeaRoute.lua:30 (local value -> nil: Split ignores same-continent boat/zeppelin and flight legs)
--- guards Wuber/UI/Rider/SeaRoute.lua:34 (drop statement: Split sets word to zeppelin vs boat)
+-- guards Wappi/UI/Rider/SeaRoute.lua:30 (local value -> nil: Split ignores same-continent boat/zeppelin and flight legs)
+-- guards Wappi/UI/Rider/SeaRoute.lua:34 (drop statement: Split sets word to zeppelin vs boat)
 test("mutation b14 booking SeaRoute Split requires cross-continent sea leg and sets crossing word", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -32,7 +32,7 @@ test("mutation b14 booking SeaRoute Split requires cross-continent sea leg and s
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/SeaRoute.lua:66 (local value -> nil: Arrow uses cut edge ex when >= GAP away)
+-- guards Wappi/UI/Rider/SeaRoute.lua:66 (local value -> nil: Arrow uses cut edge ex when >= GAP away)
 test("mutation b14 booking SeaRoute Arrow starts from last mine point and ends at cut edge", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

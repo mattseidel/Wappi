@@ -22,7 +22,7 @@ local function crew(o)
 		for _, n in ipairs({ ANA, BEA, CAL }) do
 			if n ~= me then list[#list + 1] = { name = n, role = class[n] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
-		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { Wuber = { chars = { [key(me)] = {
+		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { Wappi = { chars = { [key(me)] = {
 			crew = list, captain = (me == ANA or o.two and me == BEA) and "" or ANA, wizard = true, price = me == BEA and o.beaPrice or PRICE } } } } })
 	end
 	for i = 0, 5 do w:addBot("Dan" .. string.char(97 + i) .. " Miller", { spot = "Orgrimmar", class = "WARRIOR", acceptsInvites = false }) end
@@ -230,7 +230,7 @@ end)
 -- A turned-away invite that may not go out again
 ---------------------------------------------------------------------------
 
--- Bob's box is open at Fay's, so the game turns Ana's invites away. Fay's Wuber says nothing more, so all of Ana's tries run.
+-- Bob's box is open at Fay's, so the game turns Ana's invites away. Fay's Wappi says nothing more, so all of Ana's tries run.
 local function boxed()
 	local w = H.NewWorld({})
 	local real = w.invite
@@ -244,9 +244,9 @@ local function boxed()
 		end
 		real(self, client, name)
 	end
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true,
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(ANA)] = { captain = "", wizard = true,
 		crew = { { name = BEA, role = "lock", app = true } } } } } } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(BEA)] = { captain = ANA, wizard = true,
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(BEA)] = { captain = ANA, wizard = true,
 		crew = { { name = ANA, role = "lock", app = true } } } } } } })
 	w:group({ ANA, BEA })
 	local bob = w:addClient(BOB, { spot = "Orgrimmar", class = "MAGE" })

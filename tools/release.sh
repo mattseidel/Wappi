@@ -12,25 +12,25 @@
 #   1. checks: the branch is release/<x.y.z>, nothing uncommitted, main is inside the branch (else merge main first: the tested tree must
 #      be the tree main gets), no tag v<x.y.z> yet, and the release texts are committed: release/CHANGELOG-<x.y.z>.md and
 #      docs/release-notes-<x.y.z>.md. And nothing open says hold (tools/release-holds.py: a review with "Verdict: hold" for this version
-#      without a "Hold lifted:" line, in WUBER_HOLD_DIR / git config wuber.holdDir or release/, or an open pull request into this
-#      branch). It is asked again just before READY and at the start of --ship. And Wuber/Core/Proof.lua holds the maintainer's public
+#      without a "Hold lifted:" line, in WAPPI_HOLD_DIR / git config wappi.holdDir or release/, or an open pull request into this
+#      branch). It is asked again just before READY and at the start of --ship. And Wappi/Core/Proof.lua holds the maintainer's public
 #      number, not the test key (tools/vig-issue.py release-check).
-#      Then the current Pioneer Drivers (tools/pioneer-list.py: Wuber/Core/PioneerList.lua from the service, every name checked), one
+#      Then the current Pioneer Drivers (tools/pioneer-list.py: Wappi/Core/PioneerList.lua from the service, every name checked), one
 #      commit when the list changed. No answer, or an odd one: the list of the last release stays, it says so, and the release goes on.
-#   2. the version bump: ## Version in every Wuber/*.toc and W.VERSION in Wuber/Core/Base.lua, one commit "Release <x.y.z>: set the
+#   2. the version bump: ## Version in every Wappi/*.toc and W.VERSION in Wappi/Core/Base.lua, one commit "Release <x.y.z>: set the
 #      version" (none when they already say it). That commit is the release commit; nothing is committed after it.
 #   3. ONE push of the branch and ONE release pull request into main (opened, or its text updated). Its text carries the line
 #      "release-gate: running on <commit>", which tools/pr-gate-check.py accepts for a release/<x.y.z> branch.
 #   4. THE PROOF: the hosted checks on that commit (the whole suite, the layout check at three screen sizes, the nine languages), all of
 #      them green and "all-checks" among them (the maintainer, 9 Dec 2026: the heavy work runs on GitHub, not on this PC). No local
-#      suite runs by default. --local-wide ALSO runs the local full gate AT THE SAME TIME, always wide: WUBER_SUITE_LOCK=<lock> bash
+#      suite runs by default. --local-wide ALSO runs the local full gate AT THE SAME TIME, always wide: WAPPI_SUITE_LOCK=<lock> bash
 #      tools/pr-checks.sh . --wide (16 shards, holding the suite lock; never --shards 4), and the script waits for both.
 #      Hosted checks that have not started 15 minutes after the push (RELEASE_START_WAIT seconds) stop the script (with --local-wide
 #      after the local gate ends, with its result: the CI-outage rule of docs/RELEASING.md then decides).
 #   5. green: the pull request text gets "release-gate: PASS on <commit>" (with --local-wide also "pr-checks: PASS (full gate)"), then LAST, from that exact
 #      commit: the zip (tools/make_release_zip.py --version <x.y.z> --smoke <commit>), its sha256, the release notes and the CurseForge
 #      texts (git show <commit>:<file>), the GitHub release body github-release-<x.y.z>.md (tools/release-body.py: only the part of
-#      docs/release-notes-<x.y.z>.md after its first "---" line, never the CurseForge paste instructions), checked by tools/release-text-check.py, in the out folder (default ../wuber-release/<x.y.z>,
+#      docs/release-notes-<x.y.z>.md after its first "---" line, never the CurseForge paste instructions), checked by tools/release-text-check.py, in the out folder (default ../wappi-release/<x.y.z>,
 #      outside the repository), with TESTED.txt (commit, tree, pull request, gate lines, time).
 #   It never pushes a second commit after the checks start, and never merges, tags, uploads or releases.
 #
@@ -48,12 +48,12 @@
 #   (gh release create v<x.y.z> <zip> --notes-file <out>/github-release-<x.y.z>.md), never docs/release-notes-<x.y.z>.md itself.
 #
 # --plan prints the steps with the names filled in and runs nothing. --private FILE: the private scrub list for the gate and the text
-# check (default WUBER_PRIVATE_PATTERNS). The suite lock: WUBER_SUITE_LOCK, else a shared folder in the system temp folder.
+# check (default WAPPI_PRIVATE_PATTERNS). The suite lock: WAPPI_SUITE_LOCK, else a shared folder in the system temp folder.
 # For tests: RELEASE_GH (the gh command), RELEASE_PIONEERS (a command run instead of python tools/pioneer-list.py), RELEASE_GATE (a shell command run instead of the --local-wide gate), RELEASE_ZIP (a command run instead
 # of python tools/make_release_zip.py, same arguments), RELEASE_POLL (seconds between looks, default 15), RELEASE_START_WAIT (900).
 # Exit 0: done (prepare: READY line; ship: SHIPPED line). Exit 1: stopped (the STOP line says why). Exit 2: bad usage.
 if [ "$1" = "--help" ] || [ -z "$1" ]; then awk 'NR > 1 && /^#/ { print; next } NR > 1 { exit }' "$0"; exit 0; fi
-ver=""; ship=0; plan=0; localwide=0; remote=origin; out=""; private="${WUBER_PRIVATE_PATTERNS:-}"
+ver=""; ship=0; plan=0; localwide=0; remote=origin; out=""; private="${WAPPI_PRIVATE_PATTERNS:-}"
 while [ $# -gt 0 ]; do
   case "$1" in
     --ship) ship=1 ;;
@@ -77,17 +77,17 @@ START_WAIT="${RELEASE_START_WAIT:-900}"
 branch="release/$ver"
 top=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "release: run it inside the repository"; exit 2; }
 cd "$top" || exit 2
-[ -n "$out" ] || out="$(cd .. && pwd)/wuber-release/$ver"
-lock="${WUBER_SUITE_LOCK:-${TMPDIR:-${TEMP:-/tmp}}/wuber-suite-lock}"
-gate_line="WUBER_SUITE_LOCK=$lock bash tools/pr-checks.sh . --wide${private:+ --private <private list>}"
+[ -n "$out" ] || out="$(cd .. && pwd)/wappi-release/$ver"
+lock="${WAPPI_SUITE_LOCK:-${TMPDIR:-${TEMP:-/tmp}}/wappi-suite-lock}"
+gate_line="WAPPI_SUITE_LOCK=$lock bash tools/pr-checks.sh . --wide${private:+ --private <private list>}"
 [ -n "$RELEASE_GATE" ] && gate_line="$RELEASE_GATE (RELEASE_GATE)"
 
 if [ "$plan" = 1 ]; then
   if [ "$ship" = 0 ]; then
     say "plan prepare $ver on $branch (out: $out)"
-    say "plan 1 checks: on $branch, clean, $remote/main inside the branch, no tag v$ver, release/CHANGELOG-$ver.md and docs/release-notes-$ver.md committed, no test key in Wuber/Core/Proof.lua"
-    say "plan 1b the current Pioneer Drivers into Wuber/Core/PioneerList.lua (tools/pioneer-list.py), one commit when it changed; no answer keeps the last list"
-    say "plan 2 bump: ## Version $ver in Wuber/*.toc and W.VERSION in Wuber/Core/Base.lua, commit 'Release $ver: set the version' (the release commit)"
+    say "plan 1 checks: on $branch, clean, $remote/main inside the branch, no tag v$ver, release/CHANGELOG-$ver.md and docs/release-notes-$ver.md committed, no test key in Wappi/Core/Proof.lua"
+    say "plan 1b the current Pioneer Drivers into Wappi/Core/PioneerList.lua (tools/pioneer-list.py), one commit when it changed; no answer keeps the last list"
+    say "plan 2 bump: ## Version $ver in Wappi/*.toc and W.VERSION in Wappi/Core/Base.lua, commit 'Release $ver: set the version' (the release commit)"
     say "plan 3 push $branch once to $remote; open or update the one release pull request into main"
     if [ "$localwide" = 1 ]; then
       say "plan 4 at the same time on that commit: the hosted checks (gh pr checks --watch) and the local gate: $gate_line"
@@ -140,22 +140,22 @@ if [ "$ship" = 0 ]; then
   h=$("$PY" tools/vig-issue.py release-check . 2>&1) || die "$ver may not go out: $(printf '%s\n' "$h" | tail -n 1 | tr -d '\r')"
   no_holds
   # the Pioneer Drivers of today; whatever goes wrong with them, the last release's list stays and the release goes on
-  if [ -f Wuber/Core/PioneerList.lua ]; then
+  if [ -f Wappi/Core/PioneerList.lua ]; then
     PYTHONIOENCODING=utf-8 bash -c "${RELEASE_PIONEERS:-\"$PY\" tools/pioneer-list.py}" 2>&1 | tr -d '\r' | sed 's/^/release: /'
     if [ "${PIPESTATUS[0]}" != 0 ]; then
-      git checkout -q -- Wuber/Core/PioneerList.lua
+      git checkout -q -- Wappi/Core/PioneerList.lua
       say "NOTE: this release carries the Pioneer list of the last one (run tools/pioneer-list.py by hand to see why)"
     elif [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-      git add Wuber/Core/PioneerList.lua && git commit -q -m "The Pioneer Drivers of today" || die "the commit of the Pioneer list failed"
+      git add Wappi/Core/PioneerList.lua && git commit -q -m "The Pioneer Drivers of today" || die "the commit of the Pioneer list failed"
     fi
   fi
   # 2. the version bump
   shopt -s nullglob
-  for t in Wuber/*.toc; do sed -i -E "s/^(## Version:)[^\r]*/\1 $ver/" "$t"; done
-  sed -i -E "s/^(W\.VERSION = \")[^\"]*(\")/\1$ver\2/" Wuber/Core/Base.lua
-  grep -q "^W\.VERSION = \"$ver\"" Wuber/Core/Base.lua || die "Wuber/Core/Base.lua has no line W.VERSION = \"...\" to set"
+  for t in Wappi/*.toc; do sed -i -E "s/^(## Version:)[^\r]*/\1 $ver/" "$t"; done
+  sed -i -E "s/^(W\.VERSION = \")[^\"]*(\")/\1$ver\2/" Wappi/Core/Base.lua
+  grep -q "^W\.VERSION = \"$ver\"" Wappi/Core/Base.lua || die "Wappi/Core/Base.lua has no line W.VERSION = \"...\" to set"
   if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
-    git add -u Wuber && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
+    git add -u Wappi && git commit -q -m "Release $ver: set the version" || die "the version commit failed"
     say "version $ver set and committed"
   else
     say "version already $ver"
@@ -196,7 +196,7 @@ if [ "$ship" = 0 ]; then
   rm -f "$out/gate.code" "$out/hosted.code" "$out/TESTED.txt"
   gpid=""
   if [ "$localwide" = 1 ]; then
-    ( if [ -n "$RELEASE_GATE" ]; then bash -c "$RELEASE_GATE"; else WUBER_SUITE_LOCK="$lock" bash tools/pr-checks.sh . --wide ${private:+--private "$private"}; fi > "$out/gate.txt" 2>&1
+    ( if [ -n "$RELEASE_GATE" ]; then bash -c "$RELEASE_GATE"; else WAPPI_SUITE_LOCK="$lock" bash tools/pr-checks.sh . --wide ${private:+--private "$private"}; fi > "$out/gate.txt" 2>&1
       echo $? > "$out/gate.code" ) &
     gpid=$!
     say "local wide gate started (pid $gpid, log $out/gate.txt)"
@@ -272,13 +272,13 @@ if [ "$ship" = 0 ]; then
     fi
   } > "$bodyf.done"
   "$GH" pr edit "$n" --body-file "$bodyf.done" >/dev/null || say "note: could not update the text of #$n (the checks passed anyway)"
-  zip="$out/Wuber-$ver.zip"
+  zip="$out/Wappi-$ver.zip"
   build_zip "$sha" "$zip" > "$out/zip.txt" 2>&1 || die "the zip build from $sha failed: $(tail -n 1 "$out/zip.txt" | tr -d '\r') (log: $out/zip.txt)"
   sha256 "$zip" > "$zip.sha256"
   git show "$sha:release/CHANGELOG-$ver.md" > "$out/CHANGELOG-$ver.md"
   git show "$sha:docs/release-notes-$ver.md" > "$out/curseforge-changelog-$ver.md"
   "$PY" tools/release-body.py --file "$out/curseforge-changelog-$ver.md" --out "$out/github-release-$ver.md" || die "tools/release-body.py could not make the GitHub release body from docs/release-notes-$ver.md"
-  grep -q 'https://www.curseforge.com/wow/addons/wuber' "$out/github-release-$ver.md" || die "the GitHub release body for $ver does not end with the CurseForge link"
+  grep -q 'github.com/mattseidel/Wappi/releases' "$out/github-release-$ver.md" || die "the GitHub release body for $ver does not end with the CurseForge link"
   texts=("$out/CHANGELOG-$ver.md" "$out/curseforge-changelog-$ver.md" "$out/github-release-$ver.md")
   for f in docs/curseforge-page.md release/curseforge-page.html; do
     if git cat-file -e "$sha:$f" 2>/dev/null; then git show "$sha:$f" > "$out/$(basename "$f")"; texts+=("$out/$(basename "$f")"); fi
@@ -318,15 +318,15 @@ done
 git fetch -q "$remote" main || die "git fetch $remote main failed after the merge"
 git merge-base --is-ancestor "$merged" "$remote/main" || die "the merge commit $merged is not on $remote/main: tag nothing"
 [ "$(git rev-parse "$merged^{tree}")" = "$(git rev-parse "$sha^{tree}")" ] || die "the merged main commit $merged is NOT the tested tree of $sha: nothing tagged, nothing built"
-git tag -a "v$ver" "$merged" -m "Wuber $ver" || die "git tag v$ver failed"
+git tag -a "v$ver" "$merged" -m "Wappi $ver" || die "git tag v$ver failed"
 git push -q "$remote" "refs/tags/v$ver" || die "git push of the tag v$ver failed"
 say "merged #$n into main as $merged (tree identical to $sha) and tagged v$ver"
 mkdir -p "$out/ship"
-zip="$out/ship/Wuber-$ver.zip"
+zip="$out/ship/Wappi-$ver.zip"
 build_zip "v$ver" "$zip" > "$out/ship/zip.txt" 2>&1 || die "the zip build from v$ver failed (log: $out/ship/zip.txt)"
 sha256 "$zip" > "$zip.sha256"
-if [ -f "$out/Wuber-$ver.zip" ]; then
-  "$PY" - "$out/Wuber-$ver.zip" "$zip" <<'EOF' || die "the zip from main differs from the tested zip"
+if [ -f "$out/Wappi-$ver.zip" ]; then
+  "$PY" - "$out/Wappi-$ver.zip" "$zip" <<'EOF' || die "the zip from main differs from the tested zip"
 import sys, zipfile
 a, b = (zipfile.ZipFile(p) for p in sys.argv[1:3])
 fa = {i.filename: a.read(i) for i in a.infolist()}

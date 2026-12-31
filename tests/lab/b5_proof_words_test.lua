@@ -1,18 +1,18 @@
--- Tests for lab/WuberLab/ProofWords.lua:
+-- Tests for lab/WappiLab/ProofWords.lua:
 --   1. Runs all 5 ProofWords rows in the fake game through L.AutoStart.
 --   2. Verifies all 5 pass, send nothing, have no Lua errors, and restore state.
---   3. Proves each check catches a regression when the underlying Wuber code is mutated (mutants killed).
+--   3. Proves each check catches a regression when the underlying Wappi code is mutated (mutants killed).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 local PROOF_WORDS = LAB_DIR .. "/ProofWords.lua"
 if not H.exists(PROOF_WORDS) then
 	test("b5 proof words: ProofWords.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local SCREENS = {
 	"a_proof_words_openmap",
@@ -25,13 +25,13 @@ local SCREENS = {
 local function runAuto(words, rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
-	local L, W = c.ns.WuberLab, c.W
+	local L, W = c.ns.WappiLab, c.W
 	local chunk = assert(loadfile(PROOF_WORDS))
 	setfenv(chunk, c.env)
-	chunk("WuberLab", L)
+	chunk("WappiLab", L)
 
 	c.env.IsInGuild = function() return true end
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -122,7 +122,7 @@ for _, m in ipairs(MUTANTS) do
 	test("b5 proof words: " .. m.id .. " catches mutant in " .. m.file, function()
 		local hit = false
 		local function rewrite(addon, f, text)
-			if addon ~= "Wuber" or not f:gsub("\\", "/"):find(m.file, 1, true) then return text end
+			if addon ~= "Wappi" or not f:gsub("\\", "/"):find(m.file, 1, true) then return text end
 			local s, e = text:find(m.find, 1, true)
 			if not s then error("target not found in " .. m.file .. ": " .. m.find) end
 			hit = true

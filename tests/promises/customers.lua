@@ -260,7 +260,7 @@ end
 					if e.chatType ~= "WHISPER" or key(to) ~= key(other.player.name) then
 						say(ctx, "You write a private note and it goes out in a %s addon message to %s.", tostring(e.chatType), to)
 					else
-						say(ctx, "You write a private note and Wuber sends it to %s, a crew mate you have not marked as your own account.", to)
+						say(ctx, "You write a private note and Wappi sends it to %s, a crew mate you have not marked as your own account.", to)
 					end
 				end
 			end

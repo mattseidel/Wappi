@@ -9,8 +9,8 @@ local function customer(c, name) return c.W.Drive.customers[key(name)] end
 local function state(c, name) local x = customer(c, name) return x and x.state or nil end
 local function plan(c) return c.W.Drive.Plan() end
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, "no WuberDriveButton") ok(H.visible(b), "the big button is hidden")
+	local b = c.env.WappiDriveButton
+	ok(b, "no WappiDriveButton") ok(H.visible(b), "the big button is hidden")
 	return c:click(b)
 end
 local function saved(me, names, extra, roles, apps)
@@ -33,8 +33,8 @@ end
 test("r27 AUD-06: the Warlock's window says the Mage runner who leads cannot invite, though the runner invites riders", function()
 	local w = T.newWorld()
 	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE",
-		saved = { Wuber = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = member(BEA, MIA, { MIA, BEA }, { [MIA] = "helper", [BEA] = "lock" }) } })
+		saved = { Wappi = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = member(BEA, MIA, { MIA, BEA }, { [MIA] = "helper", [BEA] = "lock" }) } })
 	w:group({ MIA, BEA })
 	w:advance(10)
 	local DM, DB = DRof(mia), DRof(bea)

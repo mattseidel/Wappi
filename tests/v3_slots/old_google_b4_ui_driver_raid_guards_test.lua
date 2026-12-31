@@ -56,7 +56,7 @@ local function setupRaidUI(opts)
 	return w, a, W, DR, function() return sidePane end
 end
 
--- guards Wuber/UI/Driver/Raid.lua:171 (drop statement: clicking Not here header does not toggle the away list)
+-- guards Wappi/UI/Driver/Raid.lua:171 (drop statement: clicking Not here header does not toggle the away list)
 test("mutation b4 ui driver raid: clicking Not here header toggles the away list open and closed", function()
 	local w, a, W = setupRaidUI({
 		queue = 0,
@@ -74,7 +74,7 @@ test("mutation b4 ui driver raid: clicking Not here header toggles the away list
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:79 (drop statement: + button is not dimmed when raid summons are stopped)
+-- guards Wappi/UI/Driver/Raid.lua:79 (drop statement: + button is not dimmed when raid summons are stopped)
 test("mutation b4 ui driver raid: + button is dimmed while raid summons are stopped and bright when started", function()
 	local w, a, W, DR = setupRaidUI({
 		queue = 0,
@@ -94,7 +94,7 @@ test("mutation b4 ui driver raid: + button is dimmed while raid summons are stop
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:120 (swap and->or: Not here row tooltip breaks zone formatting)
+-- guards Wappi/UI/Driver/Raid.lua:120 (swap and->or: Not here row tooltip breaks zone formatting)
 test("mutation b4 ui driver raid: Not here row tooltip names the member's zone", function()
 	local w, a, W = setupRaidUI({
 		queue = 0,
@@ -108,18 +108,18 @@ test("mutation b4 ui driver raid: Not here row tooltip names the member's zone",
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:66 (swap and->or: malformed NotHere table entry crashes)
+-- guards Wappi/UI/Driver/Raid.lua:66 (swap and->or: malformed NotHere table entry crashes)
 test("mutation b4 ui driver raid: Not here ignores malformed table entries without a name", function()
 	local w, a, W = setupRaidUI({
 		queue = 0,
 		notHere = { { class = "MAGE" }, { name = "Fay Storm", zone = "Orgrimmar" } },
 	})
 	local R = W.Driver.ui.console.raid
-	eq(R.nhHead.label.wuberText, "Not here (1)", "only the named member is counted")
+	eq(R.nhHead.label.wappiText, "Not here (1)", "only the named member is counted")
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:71 (cmp ==->~=: ClassColour stops using RAID_CLASS_COLORS)
+-- guards Wappi/UI/Driver/Raid.lua:71 (cmp ==->~=: ClassColour stops using RAID_CLASS_COLORS)
 test("mutation b4 ui driver raid: ClassColour uses RAID_CLASS_COLORS when present and falls back to white", function()
 	local w, a, W = setupRaidUI({ queue = 0 })
 	a.env.RAID_CLASS_COLORS = { MAGE = { r = 0.25, g = 0.78, b = 0.92 } }
@@ -131,7 +131,7 @@ test("mutation b4 ui driver raid: ClassColour uses RAID_CLASS_COLORS when presen
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:364 (swap and->or: empty summoners with nil turn indexes sums[1].key and errors)
+-- guards Wappi/UI/Driver/Raid.lua:364 (swap and->or: empty summoners with nil turn indexes sums[1].key and errors)
 test("mutation b4 ui driver raid: folded raid page handles no summoners and nil turn without error", function()
 	local w, a, W, DR = setupRaidUI({ queue = 0 })
 	DR.Summoners = function() return {} end
@@ -143,8 +143,8 @@ test("mutation b4 ui driver raid: folded raid page handles no summoners and nil 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:378 (drop statement: Nobody summons yet stays visible when summoners are picked)
--- guards Wuber/UI/Driver/Raid.lua:379 (drop statement: summoner chips are not drawn in folded mode)
+-- guards Wappi/UI/Driver/Raid.lua:378 (drop statement: Nobody summons yet stays visible when summoners are picked)
+-- guards Wappi/UI/Driver/Raid.lua:379 (drop statement: summoner chips are not drawn in folded mode)
 test("mutation b4 ui driver raid: picking a summoner hides Nobody summons yet and shows summoner chips", function()
 	local w, a, W, DR = setupRaidUI({ queue = 0 })
 	DR.Summoners = function() return {} end
@@ -161,14 +161,14 @@ test("mutation b4 ui driver raid: picking a summoner hides Nobody summons yet an
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:408 (drop statement: +N more text not set when queue > 8)
--- guards Wuber/UI/Driver/Raid.lua:409 (drop statement: +N more label not shown when queue > 8)
--- guards Wuber/UI/Driver/Raid.lua:412 (drop statement: +N more label stays visible when queue shrinks <= 8)
+-- guards Wappi/UI/Driver/Raid.lua:408 (drop statement: +N more text not set when queue > 8)
+-- guards Wappi/UI/Driver/Raid.lua:409 (drop statement: +N more label not shown when queue > 8)
+-- guards Wappi/UI/Driver/Raid.lua:412 (drop statement: +N more label stays visible when queue shrinks <= 8)
 test("mutation b4 ui driver raid: folded queue shows +N more over 8 raiders and hides it at 8 or fewer", function()
 	local w, a, W, DR = setupRaidUI({ queue = 10 })
 	local v = W.Driver.ui.console
 	ok(H.visible(v.more), "+N more label is shown when 10 raiders are waiting")
-	eq(v.more.wuberText, "+2 more", "overflow count is +2 more")
+	eq(v.more.wappiText, "+2 more", "overflow count is +2 more")
 	DR.RaidQueue = function()
 		return { { name = NAMES[1], asked = a.env.GetTime(), state = "queued", tries = 0 } }
 	end
@@ -178,8 +178,8 @@ test("mutation b4 ui driver raid: folded queue shows +N more over 8 raiders and 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:448 (drop statement: Not here fails to cap at 12 rows in folded mode)
--- guards Wuber/UI/Driver/Raid.lua:469 (drop statement: Not here +N more text not set when > 12 away)
+-- guards Wappi/UI/Driver/Raid.lua:448 (drop statement: Not here fails to cap at 12 rows in folded mode)
+-- guards Wappi/UI/Driver/Raid.lua:469 (drop statement: Not here +N more text not set when > 12 away)
 test("mutation b4 ui driver raid: folded Not here caps at 12 rows and shows +N more", function()
 	local many = {}
 	for i = 1, 14 do many[i] = { name = "Away " .. string.char(64 + i), class = "WARRIOR", zone = "Orgrimmar" } end
@@ -190,12 +190,12 @@ test("mutation b4 ui driver raid: folded Not here caps at 12 rows and shows +N m
 	w:advance(1)
 	ok(R.nh[12] and H.visible(R.nh[12]), "12th Not here row is shown")
 	eq(R.nh[13], nil, "13th Not here row is not created")
-	eq(R.nhMore.wuberText, "+2 more", "remaining away count shown")
+	eq(R.nhMore.wappiText, "+2 more", "remaining away count shown")
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:471 (drop statement: stale +N more text remains when away list shrinks)
--- guards Wuber/UI/Driver/Raid.lua:476 (cmp ~=->==: Summoned tonight overlaps +N more when non-empty)
+-- guards Wappi/UI/Driver/Raid.lua:471 (drop statement: stale +N more text remains when away list shrinks)
+-- guards Wappi/UI/Driver/Raid.lua:476 (cmp ~=->==: Summoned tonight overlaps +N more when non-empty)
 test("mutation b4 ui driver raid: shrinking Not here clears +N more and Summoned tonight sits below +N more", function()
 	local many = {}
 	for i = 1, 14 do many[i] = { name = "Away " .. string.char(64 + i), class = "WARRIOR", zone = "Orgrimmar" } end
@@ -210,22 +210,22 @@ test("mutation b4 ui driver raid: shrinking Not here clears +N more and Summoned
 	end
 	W.Driver.RefreshNow()
 	w:advance(1)
-	eq(R.nhMore.wuberText, "", "overflow text cleared when all away rows fit")
+	eq(R.nhMore.wappiText, "", "overflow text cleared when all away rows fit")
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:483 (drop statement: Summoned tonight text not updated)
+-- guards Wappi/UI/Driver/Raid.lua:483 (drop statement: Summoned tonight text not updated)
 test("mutation b4 ui driver raid: folded raid page displays Summoned tonight count", function()
 	local w, a, W = setupRaidUI({ queue = 0 })
 	W.Driver.RaidTonight = function() return 7 end
 	W.Driver.RefreshNow()
 	w:advance(1)
 	local R = W.Driver.ui.console.raid
-	eq(R.tonight.wuberText, "Summoned tonight: 7", "Summoned tonight shows driver's count")
+	eq(R.tonight.wappiText, "Summoned tonight: 7", "Summoned tonight shows driver's count")
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:287 (swap or->and: mouse wheel on scroll cue fails when scroll target is nil)
+-- guards Wappi/UI/Driver/Raid.lua:287 (swap or->and: mouse wheel on scroll cue fails when scroll target is nil)
 test("mutation b4 ui driver raid: mouse wheel over the more-below cue scrolls the list", function()
 	local w, a, W = setupRaidUI({ queue = 6 })
 	local v = W.Driver.ui.console
@@ -237,7 +237,7 @@ test("mutation b4 ui driver raid: mouse wheel over the more-below cue scrolls th
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:293 (cmp >-><=: cueHolder OnUpdate stops throttling by CUE.EVERY)
+-- guards Wappi/UI/Driver/Raid.lua:293 (cmp >-><=: cueHolder OnUpdate stops throttling by CUE.EVERY)
 test("mutation b4 ui driver raid: cueHolder OnUpdate throttles updates until CUE.EVERY elapses", function()
 	local w, a, W = setupRaidUI({ queue = 6 })
 	local R = W.Driver.ui.console.raid
@@ -251,8 +251,8 @@ test("mutation b4 ui driver raid: cueHolder OnUpdate throttles updates until CUE
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:330 (drop statement: faded row keeps alpha 0 after switching to wide mode)
--- guards Wuber/UI/Driver/Raid.lua:331 (drop statement: faded row stays unclickable after switching to wide mode)
+-- guards Wappi/UI/Driver/Raid.lua:330 (drop statement: faded row keeps alpha 0 after switching to wide mode)
+-- guards Wappi/UI/Driver/Raid.lua:331 (drop statement: faded row stays unclickable after switching to wide mode)
 test("mutation b4 ui driver raid: switching from folded to wide restores row alpha and mouse", function()
 	local w, a, W = setupRaidUI({ queue = 6 })
 	local v = W.Driver.ui.console
@@ -272,10 +272,10 @@ test("mutation b4 ui driver raid: switching from folded to wide restores row alp
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:498 (if cond negated: hideRaid skips restoring row alpha/mouse)
--- guards Wuber/UI/Driver/Raid.lua:499 (drop statement: hideRaid leaves faded row at alpha 0)
--- guards Wuber/UI/Driver/Raid.lua:500 (drop statement: hideRaid leaves faded row unclickable)
--- guards Wuber/UI/Driver/Raid.lua:650 (drop statement: Mod.hideRaid not exported)
+-- guards Wappi/UI/Driver/Raid.lua:498 (if cond negated: hideRaid skips restoring row alpha/mouse)
+-- guards Wappi/UI/Driver/Raid.lua:499 (drop statement: hideRaid leaves faded row at alpha 0)
+-- guards Wappi/UI/Driver/Raid.lua:500 (drop statement: hideRaid leaves faded row unclickable)
+-- guards Wappi/UI/Driver/Raid.lua:650 (drop statement: Mod.hideRaid not exported)
 test("mutation b4 ui driver raid: leaving raid mode hides raid widgets and restores row alpha and mouse", function()
 	local w, a, W, DR = setupRaidUI({ queue = 6 })
 	local v = W.Driver.ui.console
@@ -297,8 +297,8 @@ test("mutation b4 ui driver raid: leaving raid mode hides raid widgets and resto
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:567 (drop statement: extra wide-mode raider rows stay visible when queue shrinks)
--- guards Wuber/UI/Driver/Raid.lua:568 (drop statement: extra wide-mode raider rows keep stale .c data)
+-- guards Wappi/UI/Driver/Raid.lua:567 (drop statement: extra wide-mode raider rows stay visible when queue shrinks)
+-- guards Wappi/UI/Driver/Raid.lua:568 (drop statement: extra wide-mode raider rows keep stale .c data)
 test("mutation b4 ui driver raid: wide mode hides extra raider rows and clears stale data when queue shrinks", function()
 	local w, a, W, DR, getSide = setupRaidUI({ queue = 3, wide = true })
 	local p = getSide()
@@ -314,10 +314,10 @@ test("mutation b4 ui driver raid: wide mode hides extra raider rows and clears s
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:588 (if cond negated: wide mode omits nobodyAway text when nobody is away)
--- guards Wuber/UI/Driver/Raid.lua:597 (cmp <=->: wide mode skips Not here rows)
--- guards Wuber/UI/Driver/Raid.lua:610 (drop statement: wide mode Not here row stays hidden when someone goes away again)
--- guards Wuber/UI/Driver/Raid.lua:613 (drop statement: wide mode Not here row stays visible after arrival)
+-- guards Wappi/UI/Driver/Raid.lua:588 (if cond negated: wide mode omits nobodyAway text when nobody is away)
+-- guards Wappi/UI/Driver/Raid.lua:597 (cmp <=->: wide mode skips Not here rows)
+-- guards Wappi/UI/Driver/Raid.lua:610 (drop statement: wide mode Not here row stays hidden when someone goes away again)
+-- guards Wappi/UI/Driver/Raid.lua:613 (drop statement: wide mode Not here row stays visible after arrival)
 test("mutation b4 ui driver raid: wide mode shows away members, updates nobodyAway on arrival, and re-shows rows", function()
 	local w, a, W, DR, getSide = setupRaidUI({
 		queue = 0,
@@ -332,7 +332,7 @@ test("mutation b4 ui driver raid: wide mode shows away members, updates nobodyAw
 	W.Driver.RefreshNow()
 	w:advance(1)
 	ok(H.visible(p.nhNone), "nobodyAway text shown once everyone is here")
-	ok((p.nhNone.wuberText or "") ~= "", "nobodyAway text is populated")
+	ok((p.nhNone.wappiText or "") ~= "", "nobodyAway text is populated")
 	ok(not H.visible(p.nh[1]), "stale away row hidden once everyone is here")
 	DR.NotHere = function()
 		return { { name = "Fay Storm", class = "PRIEST", zone = "Orgrimmar" } }
@@ -343,8 +343,8 @@ test("mutation b4 ui driver raid: wide mode shows away members, updates nobodyAw
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:627 (cmp ==->~=: wide mode side pane inverts Nobody summons yet visibility)
--- guards Wuber/UI/Driver/Raid.lua:634 (drop statement: wide mode side pane skips drawing summoner chips)
+-- guards Wappi/UI/Driver/Raid.lua:627 (cmp ==->~=: wide mode side pane inverts Nobody summons yet visibility)
+-- guards Wappi/UI/Driver/Raid.lua:634 (drop statement: wide mode side pane skips drawing summoner chips)
 test("mutation b4 ui driver raid: wide mode side pane shows Nobody summons yet until a summoner is picked", function()
 	local w, a, W, DR, getSide = setupRaidUI({ queue = 0, wide = true })
 	DR.Summoners = function() return {} end
@@ -361,7 +361,7 @@ test("mutation b4 ui driver raid: wide mode side pane shows Nobody summons yet u
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:606 (drop statement: wide mode Not here row ignores class color)
+-- guards Wappi/UI/Driver/Raid.lua:606 (drop statement: wide mode Not here row ignores class color)
 test("mutation b4 ui driver raid: wide mode Not here row colors the member name by class", function()
 	local w, a, W, _, getSide = setupRaidUI({ queue = 0, wide = true })
 	a.env.RAID_CLASS_COLORS = { PRIEST = { r = 0.9, g = 0.2, b = 0.3 } }

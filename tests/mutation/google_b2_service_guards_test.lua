@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- guards Wuber/Drive/Service.lua:168 (delete line)
+-- guards Wappi/Drive/Service.lua:168 (delete line)
 test("mutation b2 service: clearing the service name with an empty string resets it", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -15,7 +15,7 @@ test("mutation b2 service: clearing the service name with an empty string resets
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:203 (return nil)
+-- guards Wappi/Drive/Service.lua:203 (return nil)
 test("mutation b2 service: NameOf resolves a plain group member from their unit", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -27,7 +27,7 @@ test("mutation b2 service: NameOf resolves a plain group member from their unit"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:269 (or to and)
+-- guards Wappi/Drive/Service.lua:269 (or to and)
 test("mutation b2 service: a crew member cannot remove a summoner from the list", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -46,7 +46,7 @@ test("mutation b2 service: a crew member cannot remove a summoner from the list"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:308 (return nil)
+-- guards Wappi/Drive/Service.lua:308 (return nil)
 test("mutation b2 service: a crew Warlock whose peer role is missing is still recognized as able to cast", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -66,7 +66,7 @@ test("mutation b2 service: a crew Warlock whose peer role is missing is still re
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:360 (return nil)
+-- guards Wappi/Drive/Service.lua:360 (return nil)
 test("mutation b2 service: a named main caster who is not in the group still counts as the main caster", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -78,7 +78,7 @@ test("mutation b2 service: a named main caster who is not in the group still cou
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:413 (or to and)
+-- guards Wappi/Drive/Service.lua:413 (or to and)
 test("mutation b2 service: with whoever-clicks mode, a Warlock may cast when ticked summoners are not in the group", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -103,7 +103,7 @@ test("mutation b2 service: with whoever-clicks mode, a Warlock may cast when tic
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:417 (return nil)
+-- guards Wappi/Drive/Service.lua:417 (return nil)
 test("mutation b2 service: with whoever-clicks mode, an unticked Warlock yields to the ticked summoner in group", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -124,7 +124,7 @@ test("mutation b2 service: with whoever-clicks mode, an unticked Warlock yields 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:427 (return nil)
+-- guards Wappi/Drive/Service.lua:427 (return nil)
 test("mutation b2 service: when nobody in cast order can cast, an unticked Warlock still yields to the first summoner", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -146,7 +146,7 @@ test("mutation b2 service: when nobody in cast order can cast, an unticked Warlo
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:440 (return nil)
+-- guards Wappi/Drive/Service.lua:440 (return nil)
 test("mutation b2 service: a non-Warlock driver falls back to MainCaster for NextCaster when no summoner is in group", function()
 	local w = T.newWorld()
 	local a = w:addClient(T.ANA, { spot = "Orgrimmar", class = "MAGE" })
@@ -157,7 +157,7 @@ test("mutation b2 service: a non-Warlock driver falls back to MainCaster for Nex
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:480 (< to >=)
+-- guards Wappi/Drive/Service.lua:480 (< to >=)
 test("mutation b2 service: TeamShards lists crew Warlock peers in alphabetical order", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -172,9 +172,9 @@ test("mutation b2 service: TeamShards lists crew Warlock peers in alphabetical o
 	T.clean(w)
 end)
 
--- skipped Wuber/Drive/Service.lua:519 (delete line): dead fallback because W.ChannelBase is always defined by Net/Outreach.lua
+-- skipped Wappi/Drive/Service.lua:519 (delete line): dead fallback because W.ChannelBase is always defined by Net/Outreach.lua
 
--- guards Wuber/Drive/Service.lua:550 (== to ~=)
+-- guards Wappi/Drive/Service.lua:550 (== to ~=)
 test("mutation b2 service: AdTargets matches a channel specified by its channel number", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -190,7 +190,7 @@ test("mutation b2 service: AdTargets matches a channel specified by its channel 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:558 (delete line)
+-- guards Wappi/Drive/Service.lua:558 (delete line)
 test("mutation b2 service: AdTargets includes Trade (Services) when driving in a capital city", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -205,7 +205,7 @@ test("mutation b2 service: AdTargets includes Trade (Services) when driving in a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:560 (delete line)
+-- guards Wappi/Drive/Service.lua:560 (delete line)
 test("mutation b2 service: AdTargets excludes Trade (Services) when driving outside a capital city", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Ratchet" })
@@ -219,7 +219,7 @@ test("mutation b2 service: AdTargets excludes Trade (Services) when driving outs
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Service.lua:625 (== to ~=)
+-- guards Wappi/Drive/Service.lua:625 (== to ~=)
 test("mutation b2 service: AdvertText returns the driver's custom advert template when set", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })

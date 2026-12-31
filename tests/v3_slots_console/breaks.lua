@@ -1,6 +1,6 @@
 -- The proof that the tests of this folder can go red: each entry breaks a copy of the addon's source in memory (A.with, tests/lib/attacks.lua;
 -- nothing on disk changes) and names the tests that must notice it, with words of the failure. Run by tests/v3_slots_console/proof_test.lua:
---   WUBER_PROVE=1 lua5.1 tests/run.lua --files=v3_slots_console/proof_test
+--   WAPPI_PROVE=1 lua5.1 tests/run.lua --files=v3_slots_console/proof_test
 -- { name, file = the test file, tests = { the start of a test's name, ... }, says = plain text of the failure, edits = { { file, find, put, times } } }
 local STATE, CONSOLE, RAID, SECURE = "UI/Driver/State.lua", "UI/Driver/Console.lua", "UI/Driver/Raid.lua", "UI/Secure.lua"
 local function swap(file, find, put, times) return { file = file, find = find, put = put, times = times } end

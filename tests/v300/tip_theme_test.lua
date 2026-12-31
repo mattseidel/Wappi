@@ -7,7 +7,7 @@ test("v300 tip theme: the words of the open tooltip take the new theme's colours
 	local c = T.rider(w, "Pat Rider", {})
 	w:advance(5)
 	local Th = c.W.Theme
-	local card = Th.TipShow(c.env.WuberMinimapButton, "Daylight", { "A light theme.", { "New", "gold" } })
+	local card = Th.TipShow(c.env.WappiMinimapButton, "Daylight", { "A light theme.", { "New", "gold" } })
 	local function reads(where)
 		for i, name in ipairs({ "white", "muted", "gold" }) do
 			local fs = card.shown[i]

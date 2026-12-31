@@ -84,7 +84,7 @@ test("v3 bird: nothing comes without a flight map: not at a dock with a driver a
 	T.clean(w)
 end)
 
-test("v3 bird: a flight map that goes without a word takes the card along, and it never jumps first, also when Wuber opens or turns a page then", function()
+test("v3 bird: a flight map that goes without a word takes the card along, and it never jumps first, also when Wappi opens or turns a page then", function()
 	for _, then_ in ipairs({ "nothing", "window", "page" }) do
 		local w, r, W, Mod = rider()
 		w:openTaxiMap(r, NODES)
@@ -170,7 +170,7 @@ test("v3 bird: the words never lie on the portal, on each other, on the x or on 
 	T.clean(w)
 end)
 
-test("v3 bird: with Wuber's window open the card is clear of it and of the flight map, also in the gap between the two", function()
+test("v3 bird: with Wappi's window open the card is clear of it and of the flight map, also in the gap between the two", function()
 	for _, left in ipairs({ false, 893 }) do -- where the window opens by itself, and moved to the right of the map
 		local w, r, W, Mod = rider()
 		W.UI.Toggle(true)
@@ -239,7 +239,7 @@ for _, at in ipairs({ { 2662, 2089, 0.7353 }, { 1920, 1080, 1 }, { 3840, 2160, 1
 			ok(H.visible(Mod.Card()), tag .. "this card came by itself")
 			local alone = H.rect(Mod.Card())
 			w:advance(3)
-			ok(H.visible(Mod.Card()) and r.env.WuberFlightCard == nil, tag .. "one card")
+			ok(H.visible(Mod.Card()) and r.env.WappiFlightCard == nil, tag .. "one card")
 			local still = H.rect(Mod.Card())
 			ok(math.abs(still.l - alone.l) < 0.5 and math.abs(still.b - alone.b) < 0.5, tag .. "where it was")
 			T.clean(w)
@@ -249,7 +249,7 @@ for _, at in ipairs({ { 2662, 2089, 0.7353 }, { 1920, 1080, 1 }, { 3840, 2160, 1
 			W.drivers = {}
 			w:openTaxiMap(r, NODES)
 			w:advance(1)
-			ok(not (Mod.Card() and H.visible(Mod.Card())) and r.env.WuberFlightCard == nil, tag .. "no offer, no card")
+			ok(not (Mod.Card() and H.visible(Mod.Card())) and r.env.WappiFlightCard == nil, tag .. "no offer, no card")
 			W.drivers = drivers
 			local sent = #w.addonLog
 			ok(Mod.Show(), tag .. "this card comes")

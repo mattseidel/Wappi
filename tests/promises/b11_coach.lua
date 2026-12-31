@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Coach (Wuber/UI/Coach.lua).
+-- Bug hunt wave 4 promises for UI.Coach (Wappi/UI/Coach.lua).
 -- Prefix: b11coach.
 return function(Hunt)
 	local function ui(ctx)
@@ -50,8 +50,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11coach.first_open_home_starts_tip_one",
 		area = "Coach",
-		text = "Opening Wuber to Home with coach marks not done shows Tip 1 with Next and Skip tips buttons.",
-		source = "Wuber/UI/Coach.lua:37-91,219-248",
+		text = "Opening Wappi to Home with coach marks not done shows Tip 1 with Next and Skip tips buttons.",
+		source = "Wappi/UI/Coach.lua:37-91,219-248",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -75,7 +75,7 @@ return function(Hunt)
 		id = "b11coach.step_counter_and_ring_update_on_next",
 		area = "Coach",
 		text = "Clicking Next advances the coach mark counter, title, and highlight ring to the next visible target.",
-		source = "Wuber/UI/Coach.lua:86-89,145-206",
+		source = "Wappi/UI/Coach.lua:86-89,145-206",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -102,7 +102,7 @@ return function(Hunt)
 		id = "b11coach.last_step_shows_got_it_and_completes",
 		area = "Coach",
 		text = "Stepping to the final coach mark changes Next to Got it, and clicking Got it finishes and saves coach = true.",
-		source = "Wuber/UI/Coach.lua:86-89,116-132,178",
+		source = "Wappi/UI/Coach.lua:86-89,116-132,178",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -132,7 +132,7 @@ return function(Hunt)
 		id = "b11coach.skip_tips_saves_done_and_hides",
 		area = "Coach",
 		text = "Clicking Skip tips hides the coach mark and highlight ring and saves W.db.coach = true.",
-		source = "Wuber/UI/Coach.lua:90,116-132",
+		source = "Wappi/UI/Coach.lua:90,116-132",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -156,7 +156,7 @@ return function(Hunt)
 		id = "b11coach.replay_coach_resets_and_shows_home",
 		area = "Coach",
 		text = "Calling UI.ReplayCoach resets W.db.coach, closes Settings, switches to Ride Home, and starts Tip 1.",
-		source = "Wuber/UI/Coach.lua:135-143",
+		source = "Wappi/UI/Coach.lua:135-143",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -187,8 +187,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11coach.closing_window_mid_guide_does_not_mark_done",
 		area = "Coach",
-		text = "Closing Wuber mid-guide hides the coach mark without marking it done, and reopening resumes it.",
-		source = "Wuber/UI/Coach.lua:116-130,252-258",
+		text = "Closing Wappi mid-guide hides the coach mark without marking it done, and reopening resumes it.",
+		source = "Wappi/UI/Coach.lua:116-130,252-258",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -197,16 +197,16 @@ return function(Hunt)
 			ctx.me:clickOn(b.next)
 			ctx:advance(0.25)
 			ctx.W.UI.Toggle(false)
-			ctx:note("close Wuber mid-guide")
+			ctx:note("close Wappi mid-guide")
 			ctx:advance(0.3)
 			if ctx.W.db.coach == true then
-				ctx:fail("Closing Wuber mid-guide marked W.db.coach = true.", "")
+				ctx:fail("Closing Wappi mid-guide marked W.db.coach = true.", "")
 			end
 			ctx.W.UI.Toggle(true)
-			ctx:note("reopen Wuber")
+			ctx:note("reopen Wappi")
 			local b2 = waitForCoach(ctx, 5)
 			if not b2 then
-				ctx:fail("Reopening Wuber after closing mid-guide did not resume the coach marks.", onScreen(ctx))
+				ctx:fail("Reopening Wappi after closing mid-guide did not resume the coach marks.", onScreen(ctx))
 			end
 		end,
 	}
@@ -215,7 +215,7 @@ return function(Hunt)
 		id = "b11coach.switching_to_drive_tab_pauses_without_completing",
 		area = "Coach",
 		text = "Switching to the Drive tab hides the active coach mark without completing it, and returning to Ride resumes it.",
-		source = "Wuber/UI/Coach.lua:222,252-258",
+		source = "Wappi/UI/Coach.lua:222,252-258",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done", role = "warlock" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -242,7 +242,7 @@ return function(Hunt)
 		id = "b11coach.hidden_target_skips_to_next_visible_step",
 		area = "Coach",
 		text = "CoachStep skips any step whose target is hidden and counts only visible targets in Tip N of M.",
-		source = "Wuber/UI/Coach.lua:159-175",
+		source = "Wappi/UI/Coach.lua:159-175",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -264,7 +264,7 @@ return function(Hunt)
 		id = "b11coach.long_text_grows_card_height_above_base",
 		area = "Coach",
 		text = "A coach mark with more than two lines of text grows taller than 126 px instead of clipping.",
-		source = "Wuber/UI/Coach.lua:54-57,179-183",
+		source = "Wappi/UI/Coach.lua:54-57,179-183",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -286,7 +286,7 @@ return function(Hunt)
 		id = "b11coach.why_reports_reason_when_held_or_closed",
 		area = "Coach",
 		text = "UI.Coach Mod.Why returns a clear explanation when closed or blocked, and returns nil while coaching or once done.",
-		source = "Wuber/UI/Coach.lua:268-290",
+		source = "Wappi/UI/Coach.lua:268-290",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -313,7 +313,7 @@ return function(Hunt)
 		id = "b11coach.cinematic_hides_guide_and_resumes_after",
 		area = "Coach",
 		text = "A cinematic hides the active coach mark without marking it done, and it resumes once the cinematic clears.",
-		source = "Wuber/UI/Coach.lua:261-265",
+		source = "Wappi/UI/Coach.lua:261-265",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -344,7 +344,7 @@ return function(Hunt)
 		id = "b11coach.positions_above_tabs_for_top_target_and_below_header_for_bottom",
 		area = "Coach",
 		text = "Coach marks anchor above the tab bar for top-half targets and below the header row for bottom-half targets.",
-		source = "Wuber/UI/Coach.lua:187-195",
+		source = "Wappi/UI/Coach.lua:187-195",
 		kind = "scenario",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,

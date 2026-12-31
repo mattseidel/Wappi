@@ -1,4 +1,4 @@
--- Guard tests for Wuber/Drive/Net.lua (Big Batch 2, item H1).
+-- Guard tests for Wappi/Drive/Net.lua (Big Batch 2, item H1).
 -- Each test guards one line from commit 1d24ac7 that no other test protected.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -12,7 +12,7 @@ local function hasMsg(w, kind, from, pat1, pat2)
 	return false
 end
 
--- guards Wuber/Drive/Net.lua:87 (and to or in opts())
+-- guards Wappi/Drive/Net.lua:87 (and to or in opts())
 test("mutation b2 drive net: driver still announces open offer via opts().maxGroup when MaxGroup helper is absent", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
@@ -23,7 +23,7 @@ test("mutation b2 drive net: driver still announces open offer via opts().maxGro
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Net.lua:102 (return nil in wuberDest fallback)
+-- guards Wappi/Drive/Net.lua:102 (return nil in wappiDest fallback)
 test("mutation b2 drive net: driver declines wrong destination using fallback cleaner when CleanDest is absent", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
@@ -35,12 +35,12 @@ test("mutation b2 drive net: driver declines wrong destination using fallback cl
 	d.W.engine.onRequest({ id = "aaaaaa", buyer = TESTCHAR, dest = "Stormwind", price = 100000 })
 	d.W.CleanDest = origCleanDest
 	w:advance(1)
-	ok(hasMsg(w, "N", ANITA, "aaaaaa", "closed"), "wrong destination declined with fallback wuberDest")
+	ok(hasMsg(w, "N", ANITA, "aaaaaa", "closed"), "wrong destination declined with fallback wappiDest")
 	eq(#T.msgs(w, "A", ANITA), 0, "wrong destination not accepted")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Net.lua:121 (negate if W.NormPlace in sameDest)
+-- guards Wappi/Drive/Net.lua:121 (negate if W.NormPlace in sameDest)
 test("mutation b2 drive net: driver accepts ride when destination differs only by apostrophe", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = { mapID = 1423, x = 0.81, y = 0.59, zone = "Eastern Plaguelands", sub = "Light's Hope Chapel" } })
@@ -54,10 +54,10 @@ test("mutation b2 drive net: driver accepts ride when destination differs only b
 	T.clean(w)
 end)
 
--- skipped Wuber/Drive/Net.lua:125 (return false -> return nil in sameDest):
+-- skipped Wappi/Drive/Net.lua:125 (return false -> return nil in sameDest):
 --   sameDest is only called in boolean conditions at lines 529 and 532; false and nil behave identically.
 
--- guards Wuber/Drive/Net.lua:412 (delete NET.rides[key] = nil on expired queue return)
+-- guards Wappi/Drive/Net.lua:412 (delete NET.rides[key] = nil on expired queue return)
 test("mutation b2 drive net: expired ride returned to queue after 10 minutes no longer sends stage updates", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
@@ -68,7 +68,7 @@ test("mutation b2 drive net: expired ride returned to queue after 10 minutes no 
 	d.W.engine.onRequest({ id = "cccccc", buyer = TESTCHAR, dest = "Ratchet", price = 100000 })
 	w:advance(1)
 	eq(#T.msgs(w, "A", ANITA), 1, "ride accepted")
-	local c = d.W.Drive.customers["wuber testcharacter"]
+	local c = d.W.Drive.customers["wappi testcharacter"]
 	ok(c ~= nil, "customer row exists")
 	c.state = "summoning"
 	w:advance(650)
@@ -82,7 +82,7 @@ test("mutation b2 drive net: expired ride returned to queue after 10 minutes no 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Net.lua:443 (delete c.price = r.price in afterChange)
+-- guards Wappi/Drive/Net.lua:443 (delete c.price = r.price in afterChange)
 test("mutation b2 drive net: locked ride price is restored on customer row after drive change", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
@@ -94,7 +94,7 @@ test("mutation b2 drive net: locked ride price is restored on customer row after
 	w:advance(0.2)
 	r.W.RequestRide("anita lift")
 	w:advance(2)
-	local c = d.W.Drive.customers["wuber testcharacter"]
+	local c = d.W.Drive.customers["wappi testcharacter"]
 	ok(c ~= nil, "customer row exists")
 	c.price = 250000
 	d.W.Drive.NetAfterChange()
@@ -102,14 +102,14 @@ test("mutation b2 drive net: locked ride price is restored on customer row after
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Net.lua:457 (~= to == in wuberLine)
-test("mutation b2 drive net: declined rider's WTB summon whisper is held back when WuberLine hook is absent", function()
+-- guards Wappi/Drive/Net.lua:457 (~= to == in wappiLine)
+test("mutation b2 drive net: declined rider's WTB summon whisper is held back when WappiLine hook is absent", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
 	w:addBot(TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w)
 	T.goOnline(d, { price = 100000 })
-	d.W.Drive.WuberLine = nil
+	d.W.Drive.WappiLine = nil
 	d.W.engine.onRequest({ id = "dddddd", buyer = TESTCHAR, dest = "Ratchet", price = 10000 })
 	w:advance(1)
 	ok(hasMsg(w, "N", ANITA, "dddddd"), "underpriced request was declined")
@@ -117,22 +117,22 @@ test("mutation b2 drive net: declined rider's WTB summon whisper is held back wh
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Net.lua:458 (and to or in wuberLine)
+-- guards Wappi/Drive/Net.lua:458 (and to or in wappiLine)
 test("mutation b2 drive net: declined rider's ordinary whisper is not held back", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
 	w:addBot(TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w)
 	T.goOnline(d, { price = 100000 })
-	d.W.Drive.WuberLine = nil
+	d.W.Drive.WappiLine = nil
 	d.W.engine.onRequest({ id = "eeeeee", buyer = TESTCHAR, dest = "Ratchet", price = 10000 })
 	w:advance(1)
 	ok(hasMsg(w, "N", ANITA, "eeeeee"), "underpriced request was declined")
-	eq(d.W.Drive.NetHeldBack(TESTCHAR, "whisper", "inv please"), false, "non-Wuber whisper is not held back")
+	eq(d.W.Drive.NetHeldBack(TESTCHAR, "whisper", "inv please"), false, "non-Wappi whisper is not held back")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Net.lua:470 (delete NET.cancelled[k] = nil after CANCEL_HOLD)
+-- guards Wappi/Drive/Net.lua:470 (delete NET.cancelled[k] = nil after CANCEL_HOLD)
 test("mutation b2 drive net: after cancel hold expires and a whisper is checked, rebooking during summon is declined busy", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
@@ -141,7 +141,7 @@ test("mutation b2 drive net: after cancel hold expires and a whisper is checked,
 	T.goOnline(d, { price = 100000 })
 	d.W.engine.onRequest({ id = "ffffff", buyer = TESTCHAR, dest = "Ratchet", price = 100000, riderVer = "2.3.0" })
 	w:advance(1)
-	local c = d.W.Drive.customers["wuber testcharacter"]
+	local c = d.W.Drive.customers["wappi testcharacter"]
 	ok(c ~= nil, "customer row exists")
 	c.state = "summoning"
 	d.W.engine.onCancel("ffffff", TESTCHAR)
@@ -153,10 +153,10 @@ test("mutation b2 drive net: after cancel hold expires and a whisper is checked,
 	T.clean(w)
 end)
 
--- skipped Wuber/Drive/Net.lua:475 (delete NET.held[k] = nil after HOLD):
+-- skipped Wappi/Drive/Net.lua:475 (delete NET.held[k] = nil after HOLD):
 --   now() only advances, so (now() - at > HOLD) stays true on every later NetHeldBack call, and NET.held is only overwritten or cleared on new requests.
 
--- guards Wuber/Drive/Net.lua:504 (return nil in isBlocked fallback)
+-- guards Wappi/Drive/Net.lua:504 (return nil in isBlocked fallback)
 test("mutation b2 drive net: rating from rider on db blocklist is ignored when BlockEntry helper is absent", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
@@ -165,13 +165,13 @@ test("mutation b2 drive net: rating from rider on db blocklist is ignored when B
 	d.W.Drive.BlockEntry = nil
 	d.W.db.drive = d.W.db.drive or {}
 	d.W.db.drive.blocklist = d.W.db.drive.blocklist or {}
-	d.W.db.drive.blocklist["wuber testcharacter"] = true
+	d.W.db.drive.blocklist["wappi testcharacter"] = true
 	d.W.engine.onRating("hhhhhh", TESTCHAR, 5)
 	ok(not d:said("rated the ride"), "rating from blocked rider is not printed")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Net.lua:532 (and to or in MultiStation check)
+-- guards Wappi/Drive/Net.lua:532 (and to or in MultiStation check)
 test("mutation b2 drive net: multi-station driver declines request for a destination with no open station", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
@@ -187,7 +187,7 @@ test("mutation b2 drive net: multi-station driver declines request for a destina
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Net.lua:606 (delete c.stTold = id)
+-- guards Wappi/Drive/Net.lua:606 (delete c.stTold = id)
 test("mutation b2 drive net: already-joined 2.3.0 rider in group triggers SendState only once per ride id", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
@@ -212,7 +212,7 @@ test("mutation b2 drive net: already-joined 2.3.0 rider in group triggers SendSt
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Net.lua:683 (delete NET.attached = false in NetAttach)
+-- guards Wappi/Drive/Net.lua:683 (delete NET.attached = false in NetAttach)
 test("mutation b2 drive net: NetAttach returns false after detaching when driver becomes inactive", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Ratchet" })
@@ -225,5 +225,5 @@ test("mutation b2 drive net: NetAttach returns false after detaching when driver
 	T.clean(w)
 end)
 
--- skipped Wuber/Drive/Net.lua:693 (== to ~= in addFilter):
---   addFilter runs once at PLAYER_LOGIN when DR.requestFilters is empty, so the loop body never executes in Wuber.
+-- skipped Wappi/Drive/Net.lua:693 (== to ~= in addFilter):
+--   addFilter runs once at PLAYER_LOGIN when DR.requestFilters is empty, so the loop body never executes in Wappi.

@@ -1,4 +1,4 @@
--- The rows of the drivers' list (Wuber/UI/Rider/Cards.lua): a row painted through many drivers looks exactly like a row painted once
+-- The rows of the drivers' list (Wappi/UI/Rider/Cards.lua): a row painted through many drivers looks exactly like a row painted once
 -- with the last of them (shown, size, anchors, text, colours), at every width and name length, with Daylight UI loaded; and a refresh
 -- of a long list that changes nothing leaves the rows alone. (3.0.0: the rows are drawn anew; the same promises.)
 local T = ...

@@ -1,11 +1,11 @@
-"""Makes Wuber's three font files from Inter's official release.
+"""Makes Wappi's three font files from Inter's official release.
 
   python tools/fonts/make_inter.py <release folder> [--out <folder>] [--no-kern]
 
 <release folder> is the unpacked release zip of https://github.com/rsms/inter (the shipped files were made
 from Inter-4.1.zip, release v4.1, font version 4.001); its static hinted TrueType files are in extras/ttf/.
 Needs fonttools only (pip install fonttools). Writes Inter-Regular.ttf (400), Inter-Medium.ttf (500) and
-Inter-Bold.ttf (700) into Wuber/Media/fonts/ (or --out), and prints each file's size, glyph count and digit width.
+Inter-Bold.ttf (700) into Wappi/Media/fonts/ (or --out), and prints each file's size, glyph count and digit width.
 
 What it does to each file, and nothing else:
   1. Digits all one width: the release's 'tnum' feature is baked in. The game has no switch for font features,
@@ -13,11 +13,11 @@ What it does to each file, and nothing else:
      ten digits; punctuation keeps its normal width.
   2. Latin only: the characters in KEEP below (Basic Latin, Latin-1, Latin Extended-A, the Romanian comma
      letters, capital sharp s, general punctuation, euro, trade mark, arrows, minus). No Cyrillic, no Greek,
-     nothing else. Every non-ASCII character in a string of Wuber/**/*.lua must be in KEEP (22 Nov 2026: the
+     nothing else. Every non-ASCII character in a string of Wappi/**/*.lua must be in KEEP (22 Nov 2026: the
      middle dot U+00B7, the en dash U+2013 and the right single quote U+2019; tests/d3/d3_a_font_test.lua checks).
   3. Layout features dropped except pair kerning (GPOS 'kern'); --no-kern drops that too.
   4. Outlines and hinting (fpgm, prep, cvt, gasp, glyph instructions) are kept as the release has them. The
-     family name stays "Inter": its licence (SIL OFL 1.1, Wuber/Media/fonts/OFL.txt) declares no Reserved
+     family name stays "Inter": its licence (SIL OFL 1.1, Wappi/Media/fonts/OFL.txt) declares no Reserved
      Font Name.
 """
 import os
@@ -122,7 +122,7 @@ def main(argv):
         raise SystemExit(__doc__)
     release = args[0]
     here = os.path.dirname(os.path.abspath(__file__))
-    out = os.path.join(here, "..", "..", "Wuber", "Media", "fonts")
+    out = os.path.join(here, "..", "..", "Wappi", "Media", "fonts")
     if "--out" in argv:
         out = argv[argv.index("--out") + 1]
         args = [a for a in args if a != out]

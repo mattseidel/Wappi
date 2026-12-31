@@ -15,7 +15,7 @@ test("r34 c: the rider-level chip on the waiting screen takes the mouse so its t
 	r.W.UI.RefreshNow()
 	local chip = r.W.UI.state.screens.finding.tier
 	ok(chip and H.visible(chip), "control: the Silver rider chip shows on the waiting screen. Visible: " .. T.list(r:visibleTexts()):sub(1, 300))
-	ok(chip.wuberTip and chip.wuberTip.title == "Your rider level", "control: the chip carries the 'Your rider level' tooltip")
+	ok(chip.wappiTip and chip.wappiTip.title == "Your rider level", "control: the chip carries the 'Your rider level' tooltip")
 	ok(chip:IsMouseEnabled(), "the chip has a 'Your rider level' tooltip but its frame takes no mouse (no EnableMouse), so in the game hovering it never shows the tip")
 	T.clean(w)
 end)
@@ -48,7 +48,7 @@ test("r34 c: folded booking card, wrapped verdict: the how-you-pay row stays, an
 	local r, W = open(w, false)
 	ok(#r:findText("Pay 1g 50s when you land") > 0, "control: without a group the card says 'Pay 1g 50s when you land'")
 	local said = W.UI.state.screens.confirm.dial.verdict
-	ok(said.wuberMeasure.height > said.wuberPx * 2, "control: the dial's verdict wraps onto a second line: " .. said.wuberText)
+	ok(said.wappiMeasure.height > said.wappiPx * 2, "control: the dial's verdict wraps onto a second line: " .. said.wappiText)
 	local w2 = T.newWorld()
 	local r2, W2 = open(w2, true)
 	ok(#r2:findText("You're in a group") > 0, "control: the group warning shows")
@@ -72,7 +72,7 @@ test("r34 c: folded, an ordinary fare whose verdict wraps keeps the how-you-pay 
 		d.price, d.queue, d.crew, d.avgSummon = fare[1], 0, 3, 45
 		W.Fire("DRIVERS") W.UI.RefreshNow() w:advance(2)
 		local dial, words = W.UI.state.screens.confirm.dial, "Pay " .. fare[2] .. " when you land"
-		ok(H.visible(dial) and dial.verdict.wuberMeasure.height > dial.verdict.wuberPx * 2, "control: the verdict wraps: " .. tostring(dial.verdict.wuberText))
+		ok(H.visible(dial) and dial.verdict.wappiMeasure.height > dial.verdict.wappiPx * 2, "control: the verdict wraps: " .. tostring(dial.verdict.wappiText))
 		ok(#r:findText(words) > 0, "'" .. words .. "' is hidden. Visible: " .. T.list(r:visibleTexts()):sub(1, 700))
 		T.clean(w)
 	end

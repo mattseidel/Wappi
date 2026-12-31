@@ -95,7 +95,7 @@ test("waiting_room: shows immediately when open with empty queue, counts riders 
 	T.clean(w)
 end)
 
-test("waiting_room: Advertise pointer uses existing WuberAdvertButton, 15-min limit holds, and combat queue toggle is safe", function()
+test("waiting_room: Advertise pointer uses existing WappiAdvertButton, 15-min limit holds, and combat queue toggle is safe", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
 	T.settle(w)
@@ -108,14 +108,14 @@ test("waiting_room: Advertise pointer uses existing WuberAdvertButton, 15-min li
 	d.W.Driver.RefreshNow()
 	w:advance(0.5)
 
-	local advertBtn = d.env.WuberAdvertButton
-	ok(advertBtn ~= nil and T.H.visible(advertBtn), "existing WuberAdvertButton is visible")
+	local advertBtn = d.env.WappiAdvertButton
+	ok(advertBtn ~= nil and T.H.visible(advertBtn), "existing WappiAdvertButton is visible")
 	ok(hasText(d, "Click Advertise above to post in chat."), "pointer shown when advert is ready")
 
 	local chatBefore = #(w.chatPosts or {})
 	d:clickOn(advertBtn)
 	w:advance(0.5)
-	ok(#(w.chatPosts or {}) > chatBefore, "clicking WuberAdvertButton posts advert in chat")
+	ok(#(w.chatPosts or {}) > chatBefore, "clicking WappiAdvertButton posts advert in chat")
 
 	-- 15-minute cooldown now active: pointer hides, secure overlay hides, and clicking pill does not post
 	d.W.Driver.RefreshNow()
@@ -132,10 +132,10 @@ test("waiting_room: Advertise pointer uses existing WuberAdvertButton, 15-min li
 	w:advance(0.5)
 	eq(#(w.chatPosts or {}), chatMid, "15-minute limit holds: second click does not post")
 
-	-- No new secure frame created; WuberAdvertButton is still the same frame
-	eq(d.env.WuberAdvertButton, advertBtn, "no new WuberAdvertButton created")
+	-- No new secure frame created; WappiAdvertButton is still the same frame
+	eq(d.env.WappiAdvertButton, advertBtn, "no new WappiAdvertButton created")
 
-	-- Queue coming and going in combat does not error or move WuberAdvertButton
+	-- Queue coming and going in combat does not error or move WappiAdvertButton
 	d.inCombat = true
 	d.W.Drive.customers["r1"] = { name = "Riderone", key = "r1", state = "joined", at = w.now }
 	d.W.Driver.RefreshNow()

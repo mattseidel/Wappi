@@ -1,4 +1,4 @@
--- Tests of 2.6.3 step 17a: every helper's portal click is credited (Wuber/Drive/Cast.lua).
+-- Tests of 2.6.3 step 17a: every helper's portal click is credited (Wappi/Drive/Cast.lua).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -18,7 +18,7 @@ local function crewSaved(me, members, captain)
 	return { chars = { [key(me)] = { crew = crew, captain = (me == captain) and "" or captain, wizard = true } } }
 end
 
--- Two Warlocks (Ana captain, Bea crew) plus optional crew helpers, Wuber guests, and bots without Wuber.
+-- Two Warlocks (Ana captain, Bea crew) plus optional crew helpers, Wappi guests, and bots without Wappi.
 local function setup(opts)
 	opts = opts or {}
 	local w = H.NewWorld({})
@@ -29,15 +29,15 @@ local function setup(opts)
 	for _, m in ipairs(opts.crewHelpers or {}) do
 		members[#members + 1] = { name = m.name, role = "helper", app = m.app ~= false }
 	end
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = crewSaved(ANA, members, ANA) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = crewSaved(BEA, members, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = crewSaved(ANA, members, ANA) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = crewSaved(BEA, members, ANA) } })
 	local all = { ANA, BEA }
 	local extras = {}
 	for _, m in ipairs(opts.crewHelpers or {}) do
 		local c = w:addClient(m.name, {
 			spot = SPOT,
 			class = m.class or "MAGE",
-			saved = { Wuber = crewSaved(m.name, members, ANA) },
+			saved = { Wappi = crewSaved(m.name, members, ANA) },
 		})
 		if m.driveOff then c.W.Drive.on = false end
 		extras[m.name] = c
@@ -77,7 +77,7 @@ local function startRitual(w, ana, riderName)
 	ok(dr.cast and dr.cast.channel, "Ana is channeling")
 end
 
-test("drive.clicker_credit: two helpers without Wuber click 0.3 s apart, shard proof completes: 1 cast and 1 click each", function()
+test("drive.clicker_credit: two helpers without Wappi click 0.3 s apart, shard proof completes: 1 cast and 1 click each", function()
 	local w, ana, bea = setup({
 		bots = {
 			{ name = "Dan Miller", spot = "Orgrimmar" },
@@ -107,7 +107,7 @@ test("drive.clicker_credit: two helpers without Wuber click 0.3 s apart, shard p
 	T.clean(w)
 end)
 
-test("drive.clicker_credit: a non-crew group member who runs Wuber (said HI) clicks and holds 3 s: 1 click", function()
+test("drive.clicker_credit: a non-crew group member who runs Wappi (said HI) clicks and holds 3 s: 1 click", function()
 	local w, ana, bea, extras = setup({
 		guests = { { name = "Gus Guest" } },
 		bots = { { name = "Dan Miller", spot = "Orgrimmar" } },

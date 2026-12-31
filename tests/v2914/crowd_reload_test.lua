@@ -18,7 +18,7 @@ local function say(w, r)
 	local f = { "Ratchet", "1413", "620", "380", "10000", "", "open", "1", "3", "A", "2.9.13", "", "0", "0", "", "1" }
 	for i = 17, 32 do f[i] = "" end
 	f[29], f[32] = "A", "A7402"
-	w:inject(NAME, "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WUBER", r.W.CHANNEL)
+	w:inject(NAME, "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WAPPI", r.W.CHANNEL)
 end
 local function row(r) return r.W.drivers[r.W.Key(NAME)] end
 local function questions(w)

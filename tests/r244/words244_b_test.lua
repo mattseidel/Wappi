@@ -15,9 +15,9 @@ local function tipText(setup)
 	d.W.UI.OpenSettings("driving")
 	w:advance(1)
 	local f = d.W.UI.settings.controls["drive.bell"]
-	ok(f and f.edit and f.edit.wuberTip, "the Alert character field has a tip")
+	ok(f and f.edit and f.edit.wappiTip, "the Alert character field has a tip")
 	setup(d, w)
-	local t = f.edit.wuberTip.text
+	local t = f.edit.wappiTip.text
 	if type(t) == "function" then t = t(f.edit) end
 	return t
 end
@@ -49,5 +49,5 @@ test("words244 b: the tip is read when shown, not cached", function()
 	eq(t1, OLD, "on at first")
 	state = "0"
 	local f = d0.W.UI.settings.controls["drive.bell"]
-	ok(f.edit.wuberTip.text(f.edit):find(LINE, 1, true), "the same tip shows the line once the setting is off")
+	ok(f.edit.wappiTip.text(f.edit):find(LINE, 1, true), "the same tip shows the line once the setting is off")
 end)

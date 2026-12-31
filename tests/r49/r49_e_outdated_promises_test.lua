@@ -19,7 +19,7 @@ end
 
 -- id, file, [words the promise text must carry], [words it must not carry], repro runs { id, seed, situation }
 local CASES = {
-	{ "F002/F019 Why? link", "tests/promises/shell2.lua", "help.why_cant_i_see_anyone", { "Why%?", "How Wuber finds drivers" }, { "Why can't I see anyone" },
+	{ "F002/F019 Why? link", "tests/promises/shell2.lua", "help.why_cant_i_see_anyone", { "Why%?", "How Wappi finds drivers" }, { "Why can't I see anyone" },
 		{ { "help.why_cant_i_see_anyone--net-none--phone-home", 1778807212, { net = "none", phone = "home" } } } },
 	{ "F019 empty help under the tip", "tests/promises/shell2.lua", "help.empty_help_not_hidden_by_tip", { "Why%?", "Ping drivers" }, { "Why can't I see anyone" },
 		{ { "help.empty_help_not_hidden_by_tip--net-none--phone-home", 599103982, { net = "none", phone = "home" } } } },
@@ -44,19 +44,19 @@ local CASES = {
 for _, c in ipairs(CASES) do
 	local name, file, pid, must, mustNot, runs = c[1], c[2], c[3], c[4], c[5], c[6]
 	-- guard: the promise was brought up to date in the Event 3b round; this pins its 2.4 wording
-	test("r49_e: " .. name .. ": the promise says what Wuber does", function()
+	test("r49_e: " .. name .. ": the promise says what Wappi does", function()
 		local p = loadPromise(file, pid)
 		for _, w in ipairs(must) do ok(p.text:find(w), pid .. " text must carry " .. w .. ": " .. p.text) end
 		for _, w in ipairs(mustNot) do ok(not p.text:find(w), pid .. " text still carries the old words " .. w .. ": " .. p.text) end
 	end)
 	-- guard: the hunt's own repro passes on this code (the bug is gone, the old promise was what was wrong)
 	test("r49_e: " .. name .. ": the hunt repro passes in the situation it was found in", function()
-		local folder = T.H.ADDONS.Wuber
+		local folder = T.H.ADDONS.Wappi
 		for _, r in ipairs(runs) do
 			local Hunt = dofile("tests/hunt/lib.lua")
-			local rc = Hunt.repro({ addon = "Wuber", id = r[1], promise = pid, seed = r[2], seen = name, situation = r[3], text = loadPromise(file, pid).text })
+			local rc = Hunt.repro({ addon = "Wappi", id = r[1], promise = pid, seed = r[2], seen = name, situation = r[3], text = loadPromise(file, pid).text })
 			eq(rc, 0, name .. " repro " .. r[1])
-			eq(T.H.ADDONS.Wuber, folder, "and the tests after it play the folder they had")
+			eq(T.H.ADDONS.Wappi, folder, "and the tests after it play the folder they had")
 		end
 	end)
 end
@@ -67,7 +67,7 @@ test("r49_e: F008 and F011 bird promises pass with a second seed", function()
 	local Hunt = dofile("tests/hunt/lib.lua")
 	for _, r in ipairs({ { "bird.goes_by_itself", 7 }, { "bird.short_flight_no_card", 11 } }) do
 		local file = "tests/promises/bird.lua"
-		local rc = Hunt.repro({ addon = "Wuber", id = r[1] .. "-s2", promise = r[1], seed = r[2], seen = r[1], situation = {}, text = loadPromise(file, r[1]).text })
+		local rc = Hunt.repro({ addon = "Wappi", id = r[1] .. "-s2", promise = r[1], seed = r[2], seen = r[1], situation = {}, text = loadPromise(file, r[1]).text })
 		eq(rc, 0, r[1] .. " with seed " .. r[2])
 	end
 end)

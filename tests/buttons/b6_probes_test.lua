@@ -73,7 +73,7 @@ test("probe b6: Share card Tell the guild pill state and clickOn", function()
 	local card = W.UI.RankCard()
 	ok(card ~= nil and isShown(card), "RankCard opened")
 	ok(card.pill ~= nil, "RankCard has share pill")
-	-- The share pill is overlaid by the secure WuberShareButton when in group/guild;
+	-- The share pill is overlaid by the secure WappiShareButton when in group/guild;
 	-- clicking the non-secure pill directly via clickOn is a safe no-op if overlaid or
 	-- covered by the secure overlay in the real client.
 	if isShown(card.pill) then

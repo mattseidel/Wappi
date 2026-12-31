@@ -1,4 +1,4 @@
--- Wuber fake-client locale data: zhCN (Simplified Chinese), what the WoW Classic-era client shows.
+-- Wappi fake-client locale data: zhCN (Simplified Chinese), what the WoW Classic-era client shows.
 -- Sources: wago.tools DB2 build 1.15.9.70576 client tables (UiMap, AreaTable, ChatChannels, ChrClasses, ChrRaces,
 -- GlobalStrings, SpellName); Polestar (GPL-3.0, Copyright (c) 2026 The Polestar authors) Subzones data.
 -- Names and texts of the game belong to Blizzard Entertainment.

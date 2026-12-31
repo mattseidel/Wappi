@@ -1,5 +1,5 @@
 -- Tests of Drive.Queue (BRIEF18 00:50, the author's real bug: he hearthed from Undercity to Orgrimmar
--- while open, two riders who wanted Undercity were in the queue, and after Close/Open Wuber invited
+-- while open, two riders who wanted Undercity were in the queue, and after Close/Open Wappi invited
 -- both, to be summoned to Orgrimmar). Loaded by tests/run.lua with its helper table T.
 -- A rider's request remembers its place (DR.Request: c.forPlace, and c.dest from the words); when the
 -- driver's place changes, riders for the old one who were not summoned and are not paying are dropped
@@ -17,7 +17,7 @@ local function GetTimeOf(c) return c.env.GetTime() end
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button")
 	return c:click(b)
 end
@@ -212,7 +212,7 @@ test("drive.queue: BRIEF18 (b, c) a joined rider for the old place: the button r
 	ok(not (plan.macrotext or ""):find("/cast", 1, true), "no cast on the button: " .. tostring(plan.macrotext))
 	w:advance(5)
 	eq(DR.customers[key(DAN)], nil, "dropped")
-	ok(DR.ignored[key(DAN)], "still in the group, ignored (never kicked by Wuber)")
+	ok(DR.ignored[key(DAN)], "still in the group, ignored (never kicked by Wappi)")
 	press(a)
 	w:advance(2)
 	eq(#sorryTo(w, DAN), 1, "told by the click")
@@ -349,7 +349,7 @@ test("drive.queue: 00:53 public chat and app requests for another place are neve
 	DR.PublicLine("WTB summon to org", DAN, true)
 	w:advance(3)
 	eq(invitesTo(w, DAN), 1, "public chat for Orgrimmar: invited")
-	-- the Wuber app's request line, and its addon request
+	-- the Wappi app's request line, and its addon request
 	w:botWhisper(EVE, a, "WTB summon to Undercity for 1g")
 	w:advance(3)
 	eq(DR.customers[key(EVE)] and DR.customers[key(EVE)].state, "lead", "an app line for Undercity: a lead")
@@ -357,11 +357,11 @@ test("drive.queue: 00:53 public chat and app requests for another place are neve
 	w:addBot("Fay Wood", { spot = "Durotar" })
 	w:inject("Fay Wood", "R~1~fayrid~Undercity~5000", "WHISPER", a)
 	w:advance(3)
-	eq(invitesTo(w, "Fay Wood"), 0, "a Wuber ride for Undercity: not invited")
+	eq(invitesTo(w, "Fay Wood"), 0, "a Wappi ride for Undercity: not invited")
 	w:addBot("Gil Moss", { spot = "Durotar" })
 	w:inject("Gil Moss", "R~1~gilrid~Orgrimmar~10000", "WHISPER", a)
 	w:advance(3)
-	eq(invitesTo(w, "Gil Moss"), 1, "a Wuber ride for Orgrimmar: invited")
+	eq(invitesTo(w, "Gil Moss"), 1, "a Wappi ride for Orgrimmar: invited")
 	T.clean(w)
 end)
 
@@ -379,7 +379,7 @@ test("drive.queue: 00:53 the driver's own add (or a lead clicked) is kept, and s
 	local said = alertsOf(a, "asked for Undercity")
 	eq(#said, 1, "the console says so once")
 	eq(said[1], "Bauer asked for Undercity, not Orgrimmar: on your list because you added them.")
-	-- /wuber drive add with no words: a plain rider, nothing to say
+	-- /wappi drive add with no words: a plain rider, nothing to say
 	DR.Request(DAN, "manual")
 	w:advance(3)
 	eq(invitesTo(w, DAN), 1, "added by hand: invited")
@@ -391,7 +391,7 @@ test("drive.queue: 00:53 a lead for another place who joins by hand is the drive
 	local w, a, DR = inOrg()
 	w:botWhisper(BAU, a, "do you do UC summ?")
 	w:advance(20)
-	eq(invitesTo(w, BAU), 0, "never invited by Wuber")
+	eq(invitesTo(w, BAU), 0, "never invited by Wappi")
 	w:join(a.player, w:player(BAU))
 	w:advance(2)
 	local c = DR.customers[key(BAU)]
@@ -434,7 +434,7 @@ end)
 test("drive.queue: 00:53 a crew window that hears a whisper for another place hands nothing to the leader", function()
 	local BEA = "Bea Lock"
 	local function saved(me, captain, crew)
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 	end
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", shards = 10,
@@ -538,7 +538,7 @@ end)
 -- inviting public chat buyers is off by default, and on only after a warning
 ---------------------------------------------------------------------------
 
-local WARNING = "Wuber reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages,"
+local WARNING = "Wappi reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages,"
 	.. " so set your place and stations correctly first, and expect the odd wrong invite. Turn it on?"
 
 -- the warning on screen: its text; answers Yes (true) or Cancel (false) as the popup's buttons do
@@ -583,13 +583,13 @@ test("drive.queue: R4 the one-time migration turns the old stored default off, k
 	local w = H.NewWorld({})
 	-- a 2.3.1 player: InitDB stored the old default (true); no marker of their own choice
 	local old = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { drive = { opts = { autoPublic = true, watchPublic = true } } } } })
+		saved = { Wappi = { drive = { opts = { autoPublic = true, watchPublic = true } } } } })
 	-- a player who chose it after the warning (the marker DR.SetAutoPublic writes)
 	local chose = w:addClient("Cal Brown", { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { drive = { publicChosen = true, opts = { autoPublic = true } } } } })
+		saved = { Wappi = { drive = { publicChosen = true, opts = { autoPublic = true } } } } })
 	-- a player who had it off (Tester's)
 	local off = w:addClient("Bea Jones", { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { drive = { opts = { autoPublic = false } } } } })
+		saved = { Wappi = { drive = { opts = { autoPublic = false } } } } })
 	w:advance(3)
 	eq(old.W.Drive.opts().autoPublic, false, "never changed: off")
 	eq(old.W.Drive.opts().watchPublic, true, "listing public buyers is untouched")
@@ -606,20 +606,20 @@ test("drive.queue: R4 the one-time migration turns the old stored default off, k
 	T.clean(w)
 end)
 
-test("drive.queue: R4 /wuber drive market on shows the warning; Cancel leaves it off, Yes turns it on", function()
+test("drive.queue: R4 /wappi drive market on shows the warning; Cancel leaves it off, Yes turns it on", function()
 	local w, a, DR = inOrg()
 	local function said(part)
 		for _, t in ipairs(a.chatLines or {}) do if t:find(part, 1, true) then return true end end
 		return false
 	end
-	a:slash("/wuber drive market on")
+	a:slash("/wappi drive market on")
 	w:advance(1)
 	ok(warningShown(a), "the warning first")
 	eq(DR.opts().autoPublic, false, "still off while it asks")
 	answer(a, false)
 	eq(DR.opts().autoPublic, false, "Cancel: off")
 	ok(said("name your place: off."), "the answer is said")
-	a:slash("/wuber drive market on")
+	a:slash("/wappi drive market on")
 	w:advance(1)
 	answer(a, true)
 	eq(DR.opts().autoPublic, true, "Yes: on")
@@ -627,7 +627,7 @@ test("drive.queue: R4 /wuber drive market on shows the warning; Cancel leaves it
 	DR.PublicLine("WTB summon to org", DAN, true)
 	w:advance(3)
 	eq(invitesTo(w, DAN), 1, "now a Trade buyer for our place is invited")
-	a:slash("/wuber drive market off")
+	a:slash("/wappi drive market off")
 	w:advance(1)
 	ok(not warningShown(a), "off needs no warning")
 	eq(DR.opts().autoPublic, false, "off")
@@ -725,13 +725,13 @@ test("drive.queue: P1 a whisper asking for another zone (known or not) is a lead
 end)
 
 -- (2.3.3, H2) the warning popup is scaled by UIParent, not the phone: it is scaled to the phone, its
--- text is Wuber's body size, it sits inside the phone, and the shared popup frame is put back
+-- text is Wappi's body size, it sits inside the phone, and the shared popup frame is put back
 test("drive.queue: H2 the public-invites warning is body-sized at UI scales 0.71, 1 and 1.5, inside the phone", function()
 	local w, a, DR = inOrg()
 	local env = a.env
-	a:slash("/wuber")
+	a:slash("/wappi")
 	w:advance(2)
-	local phone = env.WuberFrame
+	local phone = env.WappiFrame
 	ok(phone and phone:IsShown(), "the phone is open")
 	local body = a.W.Theme.SIZE.body
 	for _, scale in ipairs({ 0.71, 1, 1.5 }) do
@@ -848,9 +848,9 @@ end)
 test("drive.queue: H2 the warning's OnHide, a hidden phone and a narrow phone put the popup's scale and font back", function()
 	local w, a, DR = inOrg()
 	local env = a.env
-	a:slash("/wuber")
+	a:slash("/wappi")
 	w:advance(2)
-	local phone = env.WuberFrame
+	local phone = env.WappiFrame
 	ok(phone and phone:IsShown(), "the phone is open")
 	local function mk()
 		local pop = env.CreateFrame("Frame", nil, env.UIParent)

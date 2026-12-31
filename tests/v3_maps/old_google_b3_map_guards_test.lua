@@ -13,7 +13,7 @@ local function addFakeDriver(r, key, dest, state, price)
 	}
 end
 
--- guards Wuber/UI/Map/Map.lua:134 (Same uses W.SamePlace instead of skipping it)
+-- guards Wappi/UI/Map/Map.lua:134 (Same uses W.SamePlace instead of skipping it)
 test("mutation b3 map DriversTo matches place aliases via W.SamePlace", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -25,7 +25,7 @@ test("mutation b3 map DriversTo matches place aliases via W.SamePlace", function
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:207 (MainPlace does not bail when W.PLACES is a table)
+-- guards Wappi/UI/Map/Map.lua:207 (MainPlace does not bail when W.PLACES is a table)
 test("mutation b3 map PlaceUnderCursor wide falls back to zone MainPlace", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Barrens" })
@@ -41,7 +41,7 @@ test("mutation b3 map PlaceUnderCursor wide falls back to zone MainPlace", funct
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:267 (PlaceUnderCursor wide switches to child zone on continent map)
+-- guards Wappi/UI/Map/Map.lua:267 (PlaceUnderCursor wide switches to child zone on continent map)
 test("mutation b3 map PlaceUnderCursor wide resolves child zone on continent map", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
@@ -60,7 +60,7 @@ test("mutation b3 map PlaceUnderCursor wide resolves child zone on continent map
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:282 (PlaceUnderCursor wide uses W.PlaceAt for nearest place)
+-- guards Wappi/UI/Map/Map.lua:282 (PlaceUnderCursor wide uses W.PlaceAt for nearest place)
 test("mutation b3 map PlaceUnderCursor wide picks nearest place via PlaceAt", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Barrens" })
@@ -77,7 +77,7 @@ test("mutation b3 map PlaceUnderCursor wide picks nearest place via PlaceAt", fu
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:298 (DriversTo prefers cheapest open fare over cheaper busy fare)
+-- guards Wappi/UI/Map/Map.lua:298 (DriversTo prefers cheapest open fare over cheaper busy fare)
 test("mutation b3 map DriversTo prefers cheapest open fare over cheaper busy fare", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -90,7 +90,7 @@ test("mutation b3 map DriversTo prefers cheapest open fare over cheaper busy far
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:339 (BookPlace fallback to home populates search box)
+-- guards Wappi/UI/Map/Map.lua:339 (BookPlace fallback to home populates search box)
 test("mutation b3 map BookPlace fallback to home fills search box", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -110,7 +110,7 @@ test("mutation b3 map BookPlace fallback to home fills search box", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:638 (UpdateHover shows hover tag when cursor and canvas metrics exist)
+-- guards Wappi/UI/Map/Map.lua:638 (UpdateHover shows hover tag when cursor and canvas metrics exist)
 test("mutation b3 map UpdateHover shows Ride here tag over a place", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
@@ -126,7 +126,7 @@ test("mutation b3 map UpdateHover shows Ride here tag over a place", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:883 (Open fallback path returns true when map opens)
+-- guards Wappi/UI/Map/Map.lua:883 (Open fallback path returns true when map opens)
 test("mutation b3 map Open fallback returns true when C_Map.OpenWorldMap is absent", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)

@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Old driver stand-in (tests only)
-## Notes: A small stand-in for an old driver addon, written for the Wuber tests.
+## Notes: A small stand-in for an old driver addon, written for the Wappi tests.
 ## Version: 1.4.1
 ## SavedVariables: RitualRidesDB
 

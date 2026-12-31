@@ -21,8 +21,8 @@ test("l25 F tests-for --coverage: a test the map says ran Widgets.lua is listed 
 	local f = assert(io.open(MAP, "wb"))
 	f:write(NAME, "\tUI/Widgets.lua,Core/Base.lua\n", "some other test\tCore/Base.lua\n")
 	f:close()
-	local base = tf("Wuber/UI/Widgets.lua")
-	local cov = tf("--coverage --map=" .. MAP .. " Wuber/UI/Widgets.lua")
+	local base = tf("Wappi/UI/Widgets.lua")
+	local cov = tf("--coverage --map=" .. MAP .. " Wappi/UI/Widgets.lua")
 	os.remove(MAP)
 	ok(not base:find(NAME, 1, true), "the name-based list does not have it: " .. base)
 	ok(cov:find(NAME, 1, true), "--coverage lists it: " .. cov)
@@ -34,14 +34,14 @@ end)
 
 -- guard: infra, failed before because tools/tests-for.lua had no --coverage and tools/coverage-map.lua did not exist
 test("l25 F tests-for --coverage: no map prints how to build it and today's list", function()
-	local cov = tf("--coverage --map=" .. T.dir .. "/out/l25f-no-such-map.txt Wuber/UI/Widgets.lua")
+	local cov = tf("--coverage --map=" .. T.dir .. "/out/l25f-no-such-map.txt Wappi/UI/Widgets.lua")
 	ok(cov:find("tools/coverage-map.lua", 1, true), "tells how to build the map: " .. cov)
 	ok(cov:find("tests: --files=", 1, true), "today's list is still printed: " .. cov)
 end)
 
 -- guard: infra, failed before because tools/tests-for.lua had no --coverage and tools/coverage-map.lua did not exist
 test("l25 F tests-for --coverage: a file pinned by tests/fixtures/old_pills.lua lists the harness draw part by fixture", function()
-	local cov = tf("--coverage --map=" .. T.dir .. "/out/l25f-no-such-map.txt Wuber/UI/Window.lua")
+	local cov = tf("--coverage --map=" .. T.dir .. "/out/l25f-no-such-map.txt Wappi/UI/Window.lua")
 	ok(cov:find("harness_draw", 1, true), "the harness draw part: " .. cov)
 	ok(cov:find("(by fixture)", 1, true), "labelled by fixture: " .. cov)
 end)

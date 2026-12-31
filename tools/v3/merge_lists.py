@@ -2,7 +2,7 @@
 """tools/v3/merge_lists.py: git merge drivers for the lists every version 3 part writes in (the "merged" paths of owners.txt).
 
   python merge_lists.py <way> <base> <ours> <theirs> <path>      git calls it (%O %A %B %P); the result goes into <ours>
-      language     Wuber/Locales/*.lua: by key (the English text). Two branches that add words at the same spot do not clash.
+      language     Wappi/Locales/*.lua: by key (the English text). Two branches that add words at the same spot do not clash.
       column-N     a list with tab-separated columns: column N is the key (tests/click-ratchet.txt)
       lua-row      a Lua table with one row a line, "{ kind = ..., reason = ... }": all before the reason is the key (tests/layout/allow.lua)
       whole-line   a list where the line itself is the key (tools/globals-baseline.txt)

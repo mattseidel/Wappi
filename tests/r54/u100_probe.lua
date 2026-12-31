@@ -8,7 +8,7 @@ local Hunt = dofile(here .. "/../hunt/lib.lua")
 Hunt.init({})
 local S = Hunt.H.state
 local which = arg[1]
--- every button of the screen is clicked, not a seeded ten of them: Close Wuber is among them whatever else stands there
+-- every button of the screen is clicked, not a seeded ten of them: Close Wappi is among them whatever else stands there
 local getenv = os.getenv
 os.getenv = function(name) if name == "HUNT_BTN_MAX" then return "99" end return getenv(name) end
 
@@ -30,7 +30,7 @@ end
 if which == "close_window" then
 	run("universal.button_does_something", { phone = "trips", sound = "off" }, 733197548)
 elseif which == "dead_close_window" then
-	-- the window's buttons do nothing at all: Close Wuber (UI.Toggle) is dead
+	-- the window's buttons do nothing at all: Close Wappi (UI.Toggle) is dead
 	afterBuild(function(ctx) ctx.W.UI.Toggle = function() end end)
 	run("universal.button_does_something", { phone = "trips", sound = "off" }, 733197548)
 elseif which == "reload_in_combat" then

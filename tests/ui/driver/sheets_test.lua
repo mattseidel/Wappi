@@ -33,25 +33,25 @@ test("ui.driver.sheets: I11 the shift card's headline is the crew's takings the 
 	local s = W.UI.drive.screens.shift
 	local total = 0
 	for _, r in ipairs(rows) do total = total + r.share end
-	eq(plain(s.gold.wuberText), plain(W.Money(total)), "the headline is what the split shares (" .. W.Money(total) .. ")")
-	local sub = plain(s.goldSub.wuberText)
+	eq(plain(s.gold.wappiText), plain(W.Money(total)), "the headline is what the split shares (" .. W.Money(total) .. ")")
+	local sub = plain(s.goldSub.wappiText)
 	-- (word rule) the crew's takings left this line: they are in the Rides tile ("2 crew")
 	ok(not sub:find("your crew took", 1, true), "the crew's takings are in the Rides tile, not this line: " .. sub)
 	ok(not sub:find("to your crew", 1, true), "never 'to your crew' (it read as their share): " .. sub)
 	ok(sub:find("· 2g an hour", 1, true), "the hourly rate is the whole takings' (4g 10s in 2 h, not 3g 10s): " .. sub)
-	eq(plain(s.tiles[1].value.wuberText), "9", "9 rides")
-	eq(plain(s.tiles[1].sub.wuberText), "7 yours · 2 crew", "7 + 2")
+	eq(plain(s.tiles[1].value.wappiText), "9", "9 rides")
+	eq(plain(s.tiles[1].sub.wappiText), "7 yours · 2 crew", "7 + 2")
 	-- design 2: the phone is shorter (tab bar), so the card may show two rows and lead the rule with "+1 more in Earnings."
-	local rule = plain(s.split and s.split.rule.wuberText):gsub("^%+%d+ more in Earnings%. ", "")
+	local rule = plain(s.split and s.split.rule.wappiText):gsub("^%+%d+ more in Earnings%. ", "")
 	eq(rule, "Warlocks 40%, clickers 60%.", "the rule names both parts (short; the long sentence is the tooltip of Fair split)")
 	ok(not rule:find("the rest", 1, true), "no 'the rest' meaning two things")
-	ok(plain(s.goldSub.wuberText):find("^this shift"), "with a crew the line is just 'this shift': " .. plain(s.goldSub.wuberText))
+	ok(plain(s.goldSub.wappiText):find("^this shift"), "with a crew the line is just 'this shift': " .. plain(s.goldSub.wappiText))
 	-- alone: as before
 	D.lastShift = { rides = 3, copper = 15000, tips = 0, open = 3600, crewRides = 0, crewCopper = 0, at = 2 }
 	s.update()
-	eq(plain(s.gold.wuberText), plain(W.Money(15000)), "alone: my takings")
-	ok(not plain(s.goldSub.wuberText):find("crew", 1, true), "alone: no crew words")
-	ok(plain(s.goldSub.wuberText):find("^this shift"), "alone: this shift")
+	eq(plain(s.gold.wappiText), plain(W.Money(15000)), "alone: my takings")
+	ok(not plain(s.goldSub.wappiText):find("crew", 1, true), "alone: no crew words")
+	ok(plain(s.goldSub.wappiText):find("^this shift"), "alone: this shift")
 	T.clean(w)
 end)
 
@@ -69,7 +69,7 @@ test("ui.driver.sheets: review 13, the rule line says what the split did when no
 	ok(D.ShowSheet("shift"), "the card opens")
 	w:advance(1)
 	local s = W.UI.drive.screens.shift
-	local rule = plain(s.split and s.split.rule.wuberText)
+	local rule = plain(s.split and s.split.rule.wappiText)
 	eq(rule, "Nobody clicked: the Warlocks share it all by summons. Silver left over goes to the driver.", "nobody clicked")
 	ok(not rule:find("60%", 1, true), "no clickers' 60%: " .. rule)
 	-- the words alone, for the other cases
@@ -122,10 +122,10 @@ test("ui.driver.sheets: B8 every split row is one font size", function()
 	ok(D.ShowSheet("shift"), "opens")
 	w:advance(1)
 	local s = W.UI.drive.screens.shift
-	local px = s.split.lines[1].name.wuberPx
+	local px = s.split.lines[1].name.wappiPx
 	for i, l in ipairs(s.split.lines) do
-		eq(l.name.wuberPx, px, "row " .. i .. " name size")
-		eq(l.what.wuberPx, px, "row " .. i .. " money size")
+		eq(l.name.wappiPx, px, "row " .. i .. " name size")
+		eq(l.what.wappiPx, px, "row " .. i .. " money size")
 	end
 	T.clean(w)
 end)
@@ -153,7 +153,7 @@ test("ui.driver.sheets: E3b-08 share pill and Nice never overlap in or out of co
 	w:advance(1)
 	eq(plain(p.label:GetText()), "Share after combat", "in combat label is not cut or shortened")
 	ok(p:GetRight() <= s.done:GetLeft() - 2, "in combat (while open): share pill (" .. tostring(p:GetRight()) .. ") clears Nice (" .. tostring(s.done:GetLeft()) .. ")")
-	ok(not a.env.WuberShareButton:IsShown(), "secure share overlay stays hidden in combat")
+	ok(not a.env.WappiShareButton:IsShown(), "secure share overlay stays hidden in combat")
 	-- reopen while already in combat
 	s.frame:Close(true)
 	ok(D.ShowSheet("shift"), "the card reopens in combat")

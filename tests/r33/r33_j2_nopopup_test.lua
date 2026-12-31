@@ -2,13 +2,13 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 -- In the real game StaticPopup_Show returns nil (no error) when all 4 popup slots are taken.
-test("r33 j2 AUD-59: /wuber drive market on says nothing when the game has no free popup slot", function()
+test("r33 j2 AUD-59: /wappi drive market on says nothing when the game has no free popup slot", function()
 	local w = H.NewWorld({})
 	local a = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK", shards = 10 })
 	w:advance(15)
 	local DR = a.W.Drive
 	-- control: the popup shows -> 'asked', the question is on screen
-	a:slash("/wuber drive market on")
+	a:slash("/wappi drive market on")
 	w:advance(1)
 	ok(a.popups and a.popups[DR.PUBLIC_POPUP], "control: the warning is shown when the game can show it")
 	a.popups[DR.PUBLIC_POPUP] = nil
@@ -26,16 +26,16 @@ test("r33 j2 AUD-59: /wuber drive market on says nothing when the game has no fr
 	local good = a.env.StaticPopup_Show
 	a.env.StaticPopup_Show = function() error("no popup") end
 	a.chatLines = {}
-	a:slash("/wuber drive market on")
+	a:slash("/wappi drive market on")
 	w:advance(1)
 	ok(said1(), "control: with a popup error the player is told the warning can't be shown")
 	-- the game has no free slot: StaticPopup_Show returns nil without an error
 	a.env.StaticPopup_Show = function() return nil end
 	a.chatLines = {}
-	a:slash("/wuber drive market on")
+	a:slash("/wappi drive market on")
 	w:advance(1)
 	local said = false
 	for _, t in ipairs(a.chatLines or {}) do if t:find("can't be shown", 1, true) then said = true end end
-	ok(said, "the player types '/wuber drive market on', no warning appears (no free popup slot) and Wuber says nothing; it should say 'the warning can't be shown right now'")
+	ok(said, "the player types '/wappi drive market on', no warning appears (no free popup slot) and Wappi says nothing; it should say 'the warning can't be shown right now'")
 	T.clean(w)
 end)

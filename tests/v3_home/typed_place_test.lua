@@ -36,7 +36,7 @@ end
 local function where(r, s)
 	calm(r)
 	ok(s.where:IsVisible(), "\"Where to?\" is up")
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	return tostring(s.where.go.title:GetText()), tostring(s.where.go.sub:GetText() or ""), b ~= nil and b:IsVisible() == true
 end
 local function toList(r, s) r:clickOn(s.where.tiles[4]) r.world:advance(1) end -- ("Somewhere else")
@@ -57,7 +57,7 @@ for _, o in ipairs({ { "narrow" }, { "wide", wide = true }, { "advanced", advanc
 			eq(s.header:GetText(), "Drivers to Everlook", how .. ": the page says it")
 			eq(#s.data.list, 0, how .. ": nobody is listed")
 			eq(s.main:IsVisible(), false, how .. ": no big button for the town of the last rides")
-			local b = r.env.WuberRequestButton
+			local b = r.env.WappiRequestButton
 			eq(b ~= nil and b:IsVisible() == true, false, how .. ": nothing that sends a request")
 			eq(asked(W), false, how .. ": nobody was asked")
 		end
@@ -79,7 +79,7 @@ local BACK = {
 		for i = 1, 3 do if s.where.tiles[i].place == "Darnassus" then r:clickOn(s.where.tiles[i]) end end
 		r.world:advance(1) toList(r, s) r:type(s.search.edit, "everlook", true) r.world:advance(1) r:clickOn(s.back)
 	end },
-	{ "/wuber everlook and home", function(r) r:slash("/wuber everlook") r.world:advance(1) r.W.UI.Show("home") end },
+	{ "/wappi everlook and home", function(r) r:slash("/wappi everlook") r.world:advance(1) r.W.UI.Show("home") end },
 	{ "searched from another page, and the cross", function(r, s) r.W.UI.SetSearch("Everlook") r.world:advance(1) r:clickOn(s.search.clear) end },
 }
 for _, b in ipairs(BACK) do

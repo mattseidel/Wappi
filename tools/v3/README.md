@@ -6,7 +6,7 @@ This counts only for branches named `claude/300-...` and pull requests into `cla
 
 - **Your branch name says your part**: `claude/300-<part>` or `claude/300-<part>-<what>`. The parts and their files are in `owners.txt`. Work
   that stands on `claude/300-base` under another kind of name is refused.
-  Whose file is it? `python tools/v3/owners.py who Wuber/UI/Bird.lua`
+  Whose file is it? `python tools/v3/owners.py who Wappi/UI/Bird.lua`
 - **Change only your part's files.** Check at any time (a second or two, committed or not): `python tools/v3/owners.py check`.
   `tools/pr-checks.sh` and the hosted checks run it too, and it names the owner. You need a change in another part's file: ask its
   owner, or ask the joiner to lend you the file (a line under `loans`; while it is lent only you may change it).
@@ -26,18 +26,18 @@ This counts only for branches named `claude/300-...` and pull requests into `cla
   like do not count, see `shared` in `owners.txt`.)
 - **A new row in `tools/globals-baseline.txt`, `tests/net/driver-readers.txt` or `tests/click-ratchet.txt`** lets something through that a test
   would stop. The check and the join print it. In `driver-readers.txt` the third column says what the new reader does with a told row.
-- **Words**: add them to the nine files in `Wuber/Locales/` as always. They are merged word by word, so two parts may add words in the
+- **Words**: add them to the nine files in `Wappi/Locales/` as always. They are merged word by word, so two parts may add words in the
   same spot. Only one word with two different translations is a clash.
 - **Do not commit** `ARCHITECTURE.md` or `docs/localisation/KEYS.md`: a tool writes them, on the base.
 - **Take the base in** with `python tools/v3/join.py sync`, not `git merge`: plain git clashes in the language files.
 
 | Files everybody changes | What happens |
 |---|---|
-| `Wuber/Locales/*.lua` | merged word by word |
+| `Wappi/Locales/*.lua` | merged word by word |
 | `tests/click-ratchet.txt`, `tests/net/driver-readers.txt`, `tools/globals-baseline.txt`, `tests/fixtures/test-times.txt`, `tests/locale/fit_*` | merged line by line, each line by its own name |
 | `tests/layout/allow.lua`, `allow_languages.lua` | merged row by row; a row that takes two lines is not known to it and may clash |
 | `tests/run.lua` | nobody but the joiner: new tests are found, old ones are retired in your own list |
-| `Wuber/Wuber.toc` and the lists of files | one owner, foundation |
+| `Wappi/Wappi.toc` and the lists of files | one owner, foundation |
 | `ARCHITECTURE.md`, `docs/localisation/KEYS.md` | written by a tool on the base |
 
 A pull request page on GitHub does not know these ways of merging and may show a conflict that is none. After `sync` it is gone.
@@ -61,7 +61,7 @@ branch too is named as such: then the base is red, and that comes first.
 - **First the list of safety tests**: as long as `tests/safety-tests.txt` is not on the base, only the joiner's branches and the one that brings
   it go in. `owners.py self` says so too.
 - **Several finished branches in one**: a branch `claude/300-join-<n>`. The tests and the proof of every part whose files it changes run.
-- **Test machinery changed** (`tests/run.lua`, `tests/lib/`, `Wuber.toc`, the check tools), or a file under `tests/` that no test names: every
+- **Test machinery changed** (`tests/run.lua`, `tests/lib/`, `Wappi.toc`, the check tools), or a file under `tests/` that no test names: every
   test can be affected. Let the hosted checks run them all, then `--suite-green "<which run>"`; the words go into the commit.
 - **What it does not run**: the layout check, and older tests far away from the change when they would take more than 10 minutes (the last
   line then says how many files). Start the hosted checks on `claude/300-base` for those.

@@ -1,11 +1,11 @@
 -- 2.6.5: a fresh rider with no names to whisper lists the open driver within the Lab bar's 60 s (its Auto test case
 -- "A fresh rider with no names to whisper lists the driver"). As the Lab case does it: the rider has just found the
 -- driver (the case before it), then forgets everything (saved drivers, channel names, the built-in names, founders,
--- community and Helper hints), her channel modules are reset, she leaves her Wuber names and opens the window.
+-- community and Helper hints), her channel modules are reset, she leaves her Wappi names and opens the window.
 -- 14 Dec 2026: after the faction-first network this took about 130 s: the driver had answered her cold ask a few seconds
 -- before, so her new cold Qs fell inside K.COLD_RIDER_GAP and were dropped, and her next ask was K.COLD_COOL (120 s)
 -- away. The driver now looks at such a Q again when the gap ends.
--- Seeds: WUBER_FRESH_SEEDS (default 1,2,3); run it with tests/lib's glibc random numbers too before a push.
+-- Seeds: WAPPI_FRESH_SEEDS (default 1,2,3); run it with tests/lib's glibc random numbers too before a push.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
@@ -67,7 +67,7 @@ local function freshRider(seed, faction)
 end
 
 test("fresh rider 2.6.5: with no names to whisper she lists the open driver within 60 s on both factions", function()
-	local seeds = os.getenv("WUBER_FRESH_SEEDS") or "1,2,3"
+	local seeds = os.getenv("WAPPI_FRESH_SEEDS") or "1,2,3"
 	for _, faction in ipairs({ "Alliance", "Horde" }) do
 		for s in seeds:gmatch("%d+") do
 			local took = freshRider(tonumber(s), faction)

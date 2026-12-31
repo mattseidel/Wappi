@@ -163,8 +163,8 @@ test("busyzones: the Drive page line: hidden with nobody, then the riders and th
 	W.BusyZones.Heard("bob stone")
 	D.RefreshNow()
 	ok(v.busy and T.H.visible(v.busy), "the line shows")
-	eq(v.busy.text.wuberText, "1 Wuber player checked for drivers", "one player checking")
-	eq(v.busy.sub.wuberText, "", "no zone known, and no quiet checking line when asking == 0")
+	eq(v.busy.text.wappiText, "1 Wappi player checked for drivers", "one player checking")
+	eq(v.busy.sub.wappiText, "", "no zone known, and no quiet checking line when asking == 0")
 	W.BusyZones.Heard("ana smith", "Orgrimmar")
 	W.BusyZones.Heard("bea jones", "org")
 	W.BusyZones.Heard("cal brown", "Ratchet")
@@ -174,14 +174,14 @@ test("busyzones: the Drive page line: hidden with nobody, then the riders and th
 	ok(not v.busy:IsShown(), "the older line is away")
 	local line = v.parts.asked
 	ok(line and T.H.visible(line), "the line under the header shows")
-	eq(v.askedNote.wuberText, "2 of them to Orgrimmar · 1 Wuber player checked for drivers", "the busiest zone, and one player checking")
+	eq(v.askedNote.wappiText, "2 of them to Orgrimmar · 1 Wappi player checked for drivers", "the busiest zone, and one player checking")
 	ok(line:GetTop() <= v.openHeader:GetBottom() + 0.5, "under the count")
 	local qCard = (v.stayCard and v.stayCard:IsShown()) and v.stayCard or v.empty
 	ok(line:GetBottom() > qCard:GetTop(), "above the riders")
 	-- the probe: pointing at the line shows its tip, which says where the zone comes from
 	local S = T.H.state
 	S[line].scripts.OnEnter(line)
-	local card = a.env.WuberTip
+	local card = a.env.WappiTip
 	ok(card and card:IsShown() and W.Theme.TipOwner() == line, "its tip card shows")
 	eq(card.title.words, "Riders looking", "the tip's title")
 	ok(tostring(card.lines[1].words):find("does not know where riders stand", 1, true), "the tip is honest: " .. tostring(card.lines[1].words))
@@ -204,7 +204,7 @@ test("busyzones: the line on the unfolded console too; never for a helper or in 
 	local line = v.parts.asked
 	ok(line and T.H.visible(line), "the line shows unfolded")
 	eq(counts(a, "1 rider asked for a ride in the last 10 minutes"), 1, "its words, in the header")
-	eq(v.askedNote.wuberText, "1 of them to Orgrimmar", "its zone")
+	eq(v.askedNote.wappiText, "1 of them to Orgrimmar", "its zone")
 	W.Drive.Role = function() return "helper" end
 	D.RefreshNow()
 	ok(not T.H.visible(line) and not (v.busy and T.H.visible(v.busy)), "a helper: no line")
@@ -221,24 +221,24 @@ test("busyzones: the line's words are translated in every language file (and Rus
 		"%d rider asked for a summon in the last 10 minutes",
 		"%d riders asked for a summon in the last 10 minutes",
 		"%d+ riders asked for a summon in the last 10 minutes",
-		"%d Wuber player checked for drivers",
-		"%d Wuber players checked for drivers",
-		"%d+ Wuber players checked for drivers",
+		"%d Wappi player checked for drivers",
+		"%d Wappi players checked for drivers",
+		"%d+ Wappi players checked for drivers",
 		"%d of them to %s",
 		"Riders looking",
-		"Wuber players who asked for a driver in the last 10 minutes, each counted once. Wuber does not know where riders stand: a zone shows only when a rider asked you for a summon to a place in it.",
+		"Wappi players who asked for a driver in the last 10 minutes, each counted once. Wappi does not know where riders stand: a zone shows only when a rider asked you for a summon to a place in it.",
 	}
 	for _, loc in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
-		local src = T.readFile(T.dir .. "/../Wuber/Locales/" .. loc .. ".lua")
+		local src = T.readFile(T.dir .. "/../Wappi/Locales/" .. loc .. ".lua")
 		ok(src, loc)
 		for _, k in ipairs(keys) do
 			local line = "\nL[" .. string.format("%q", k) .. "] = "
 			ok(src:find(line, 1, true), loc .. " translates " .. k)
 		end
 	end
-	local ru = T.readFile(T.dir .. "/../Wuber/Locales/ruRU.lua")
+	local ru = T.readFile(T.dir .. "/../Wappi/Locales/ruRU.lua")
 	ok(ru:find('\nL["plural few: %d riders asked for a summon in the last 10 minutes"] = ', 1, true), "ruRU: asking few")
-	ok(ru:find('\nL["plural few: %d Wuber players checked for drivers"] = ', 1, true), "ruRU: checking few")
+	ok(ru:find('\nL["plural few: %d Wappi players checked for drivers"] = ', 1, true), "ruRU: checking few")
 end)
 
 test("busyzones: 250 distinct Q senders count as 250; 2100 distinct Q senders show 2000+", function()
@@ -254,7 +254,7 @@ test("busyzones: 250 distinct Q senders count as 250; 2100 distinct Q senders sh
 	eq(s250.checking, 250, "250 Q senders counted")
 	eq(s250.asking, 0, "0 asking")
 	D.RefreshNow()
-	eq(v.busy.text.wuberText, "250 Wuber players checked for drivers", "250 shown on Drive page")
+	eq(v.busy.text.wappiText, "250 Wappi players checked for drivers", "250 shown on Drive page")
 	for i = 251, 2100 do
 		BZ.Heard("qsender" .. i .. " test")
 	end
@@ -262,7 +262,7 @@ test("busyzones: 250 distinct Q senders count as 250; 2100 distinct Q senders sh
 	eq(s2100.checking, 2000, "capped at 2000")
 	ok(s2100.capped, "capped flag set")
 	D.RefreshNow()
-	eq(v.busy.text.wuberText, "2000+ Wuber players checked for drivers", "2000+ shown on Drive page")
+	eq(v.busy.text.wappiText, "2000+ Wappi players checked for drivers", "2000+ shown on Drive page")
 	eq(#w.errors, 0, "no Lua errors: " .. table.concat(w.errors, "; "))
 	T.clean(w)
 end)
@@ -290,7 +290,7 @@ test("busyzones: 3 R and 40 Q-only; rider sending both R and Q counted once as a
 	eq(s.zones[1].riders, 2, "2 to Orgrimmar")
 	D.RefreshNow()
 	eq(counts(a, "3 riders asked for a ride in the last 10 minutes"), 1, "asking line")
-	eq(v.askedNote.wuberText, "2 of them to Orgrimmar · 40 Wuber players checked for drivers", "zone and checking line")
+	eq(v.askedNote.wappiText, "2 of them to Orgrimmar · 40 Wappi players checked for drivers", "zone and checking line")
 	-- qonly1 now sends an R: moves from checking to asking
 	BZ.Heard("qonly1 test", "Undercity")
 	local s2 = BZ.Summary()
@@ -308,17 +308,17 @@ test("busyzones: plural forms n = 1, 2, 5, 21 for every new key in English and R
 	local function checkPlurals(loc, n, wantAsk, wantCheck)
 		W.Locale.Use(loc)
 		eq(W.Plural(n, "%d rider asked for a summon in the last 10 minutes", "%d riders asked for a summon in the last 10 minutes"), wantAsk, loc .. " ask " .. n)
-		eq(W.Plural(n, "%d Wuber player checked for drivers", "%d Wuber players checked for drivers"), wantCheck, loc .. " check " .. n)
+		eq(W.Plural(n, "%d Wappi player checked for drivers", "%d Wappi players checked for drivers"), wantCheck, loc .. " check " .. n)
 	end
-	checkPlurals("enUS", 1, "1 rider asked for a summon in the last 10 minutes", "1 Wuber player checked for drivers")
-	checkPlurals("enUS", 2, "2 riders asked for a summon in the last 10 minutes", "2 Wuber players checked for drivers")
-	checkPlurals("enUS", 5, "5 riders asked for a summon in the last 10 minutes", "5 Wuber players checked for drivers")
-	checkPlurals("enUS", 21, "21 riders asked for a summon in the last 10 minutes", "21 Wuber players checked for drivers")
+	checkPlurals("enUS", 1, "1 rider asked for a summon in the last 10 minutes", "1 Wappi player checked for drivers")
+	checkPlurals("enUS", 2, "2 riders asked for a summon in the last 10 minutes", "2 Wappi players checked for drivers")
+	checkPlurals("enUS", 5, "5 riders asked for a summon in the last 10 minutes", "5 Wappi players checked for drivers")
+	checkPlurals("enUS", 21, "21 riders asked for a summon in the last 10 minutes", "21 Wappi players checked for drivers")
 	local wRu = T.newWorld()
-	local cRu = wRu:addClient(T.ANITA, { spot = "Orgrimmar", locale = "ruRU", languageOn = true, addons = { "Wuber" } })
+	local cRu = wRu:addClient(T.ANITA, { spot = "Orgrimmar", locale = "ruRU", languageOn = true, addons = { "Wappi" } })
 	for _, n in ipairs({ 1, 2, 5, 21 }) do
 		local a = cRu.W.Plural(n, "%d rider asked for a summon in the last 10 minutes", "%d riders asked for a summon in the last 10 minutes")
-		local k = cRu.W.Plural(n, "%d Wuber player checked for drivers", "%d Wuber players checked for drivers")
+		local k = cRu.W.Plural(n, "%d Wappi player checked for drivers", "%d Wappi players checked for drivers")
 		ok(a:find(tostring(n), 1, true), "ruRU ask " .. n .. ": " .. a)
 		ok(k:find(tostring(n), 1, true), "ruRU check " .. n .. ": " .. k)
 	end

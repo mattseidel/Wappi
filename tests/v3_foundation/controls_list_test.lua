@@ -53,7 +53,7 @@ local function driver(W, id, over)
 			{ id = "vig", text = L["VIG"], tone = "vig" },
 			{ id = "danger", text = L["Danger"], icon = "shield", tone = "danger2", tip = L["Danger at the landing spot"] },
 			{ id = "founder", text = L["Founder"], tone = "founder" },
-			{ id = "hour", text = L["WUBER HOUR"], icon = "ms_clock", tone = "fare" },
+			{ id = "hour", text = L["WAPPI HOUR"], icon = "ms_clock", tone = "fare" },
 		} }
 	for k, v in pairs(over or {}) do d[k] = v end
 	return d
@@ -201,7 +201,7 @@ local function three(c, page, opts)
 	local o = { fields = FIELDS, gap = "gap.small", build = function(p)
 		made = made + 1
 		local row = Th.ItemRow(p, { left = "avatar", right = { "price", "heart", "button" } })
-		row.onClick = function(self, button) opened[#opened + 1] = self.wuberShown.id .. ":" .. button end
+		row.onClick = function(self, button) opened[#opened + 1] = self.wappiShown.id .. ":" .. button end
 		return row
 	end, paint = function(row, d) painted[#painted + 1] = d.id paint(row, d) end }
 	for k, v in pairs(opts or {}) do o[k] = v end
@@ -263,7 +263,7 @@ test("v3 list: a row whose driver went is used again clean, and a click that beg
 	c:clickOn(pill)
 	eq(pill.label:GetText(), "Sure?")
 	c:hoverOn(row.title)
-	ok(row.wuberTipShown, "its tooltip shows")
+	ok(row.wappiTipShown, "its tooltip shows")
 	-- the mouse goes down on a, a goes and another takes the row, the mouse comes up
 	local r = H.rect(row.title)
 	c:hold(r.l + 5, r.b + r.h / 2, 0.1, "LeftButton", function()
@@ -276,7 +276,7 @@ test("v3 list: a row whose driver went is used again clean, and a click that beg
 	eq(row:GetAlpha(), 1)
 	eq(row.cardKind, "plain")
 	ok(not (row.pickedLine and row.pickedLine.parts.TL:IsShown()), "not picked")
-	ok(not row.wuberTipShown, "the tooltip went")
+	ok(not row.wappiTipShown, "the tooltip went")
 	for _, chip in ipairs(row.chips) do ok(not chip:IsShown(), "no chip is left") end
 	eq(row.controls[2].on, false, "no heart: b has none")
 	eq(pill.label:GetText(), "Remove", "no question is left either")
@@ -557,13 +557,13 @@ test("v3 row: a chip shows its own tooltip, and the row under it still lights an
 	local danger = row.chips[4]
 	ok(danger:IsShown())
 	c:hoverOn(danger)
-	ok(danger.wuberTipShown, "its own words")
-	ok(row.wuberOver, "the row is lit under it")
+	ok(danger.wappiTipShown, "its own words")
+	ok(row.wappiOver, "the row is lit under it")
 	c:clickOn(danger)
 	c:clickOn(danger, "RightButton")
 	eq(table.concat(clicks, " "), "LeftButton RightButton")
 	c:hoverOn(row.chips[2])
-	ok(row.chips[2].wuberTipShown, "a picture without words has its tooltip too")
+	ok(row.chips[2].wappiTipShown, "a picture without words has its tooltip too")
 	T.clean(w)
 end)
 
@@ -577,8 +577,8 @@ test("v3 row: what it was given is copied, and its colours follow the theme", fu
 	row:Set(d)
 	row:Fit(340)
 	d.offer.arg.key, d.title, d.price = "other", "Other", 1
-	eq(row.wuberShown.title, "Mia")
-	eq(row.wuberShown.offer.arg.key, "mia")
+	eq(row.wappiShown.title, "Mia")
+	eq(row.wappiShown.offer.arg.key, "mia")
 	c:clickOn(row.controls[2].frame)
 	eq(did[1].arg.key, "mia", "the click carries what was drawn")
 	local before = { row.bg.parts.M:GetVertexColor() }
@@ -784,7 +784,7 @@ test("v3 row: a row used again for a plain switch, or for an offer without a sty
 	c:clickOn(switch)
 	eq(did[1].act .. tostring(did[1].arg), "plaintrue")
 	eq(switch.on, true)
-	ok(not switch.wuberTipShown, "nor its tooltip")
+	ok(not switch.wappiTipShown, "nor its tooltip")
 	-- and without another item between them: the same row, first one kind of switch, then the other
 	l:Set({ { id = "b", sw = { label = "Crew", act = "two", off = "Not now" }, offer = { label = "Open", act = "open" } } })
 	l:Set({ { id = "b", sw = true, offer = { label = "Open", act = "open" } } })
@@ -849,7 +849,7 @@ test("v3 row: nothing to draw is an empty row, and a number that came as text is
 	eq(row.title:GetText() or "", "")
 	ok(not row.lead:IsShown(), "no letter")
 	for _, k in ipairs(row.controls) do ok(not k.frame:IsShown(), "no " .. k.kind) end
-	eq(next(row.wuberShown), nil)
+	eq(next(row.wappiShown), nil)
 	row:Set({ title = "Mia" })
 	eq(row.title:GetText(), "Mia")
 	T.clean(w)

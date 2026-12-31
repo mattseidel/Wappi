@@ -5,7 +5,7 @@
 --   Ride.play({ from = "2.9.0", who = "rider" | "driver" | "both", at = <moment>, ... })
 --
 -- Both players run the released code of `from`. At the moment `at` the players in `who` replace the addon's folder and type
--- /reload: this tree's files, without those the game did not know when it started (tests/lib/oldwuber.lua). Then the ride
+-- /reload: this tree's files, without those the game did not know when it started (tests/lib/oldwappi.lua). Then the ride
 -- goes on to its end. Every step is a click where the button is drawn, and the click must land on the button that does it
 -- (the invisible Request and Cancel buttons, the big button): a dead or missing button stops the ride and the test.
 -- Ride.MOMENTS says what each moment is. Everything that must be true at the end is in finish().
@@ -14,8 +14,8 @@
 --                      not on the screen then: it opens on TRADE_SHOW and TRADE_UPDATE only (71037 TradeFrame.lua:37)
 --   channel = "gone"   the /reload ends the driver's channel (default: it goes on)
 --   gap = 8            seconds the /reload takes, and what is sent to that window meanwhile is lost (default: none)
---   deaf = true        and among it was the rider's request message: the driver's Wuber has only the chat whisper, and drives him as
---                      it drives a rider without Wuber
+--   deaf = true        and among it was the rider's request message: the driver's Wappi has only the chat whisper, and drives him as
+--                      it drives a rider without Wappi
 --   inviteAgain = true the server sends a waiting invite again to the new window (default: the invite box does not come back)
 --   order = "old"      the game keeps the old file order (default: the new .toc's)
 -- and: cancel = true (the rider cancels after the /reload instead), closes = true (at = "queued": the driver closes instead),
@@ -29,16 +29,16 @@
 -- fare = 5000 (the driver's price in copper: under 1g the ride ends at it, and the updated driver's own price is 1g from then on).
 return function(T)
 local H, ok, eq = T.H, T.ok, T.eq
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 local Ride = { Old = Old }
 local DRIVER, RIDER = "Anita Lift", "Dana Reed"
 local HELPERS = { "Kim Ford", "Lou Grey" }
 local HERE, FAR = "Undercity", "Orgrimmar"
 local OWN_FARE = 16500 -- (not the price a new driver starts with: a price lost on the way would show; 1g or more, which stays as it is)
 local FARE = OWN_FARE -- (of the ride being played: Ride.play)
-local RESTART = "Restart the game to finish updating Wuber."
+local RESTART = "Restart the game to finish updating Wappi."
 Ride.RESTART, Ride.DRIVER, Ride.RIDER = RESTART, DRIVER, RIDER
--- what each player had set in his Wuber, none of it as it comes: all of it must be there at the end
+-- what each player had set in his Wappi, none of it as it comes: all of it must be there at the end
 local SET = {
 	[DRIVER] = { db = { minimapAngle = 77, timeValue = 250000, tipsOn = false }, char = { price = FARE }, opts = { adEvery = 25, inviteCap = 11 } },
 	[RIDER] = { db = { minimapAngle = 123, timeValue = 340000, thankText = "Cheers {driver}, see you!", heardSellers = false }, char = {}, opts = {} },
@@ -64,13 +64,13 @@ Ride.MOMENTS = {
 Ride.AT = {}
 for i, m in ipairs(Ride.MOMENTS) do Ride.AT[m[1]] = i end
 
--- (WUBER_RELOAD_TRACE=1 prints every step)
--- (WUBER_RELOAD_SEED=n plays the same rides with other random numbers: ids, waiting times. The hosted machines have other ones
+-- (WAPPI_RELOAD_TRACE=1 prints every step)
+-- (WAPPI_RELOAD_SEED=n plays the same rides with other random numbers: ids, waiting times. The hosted machines have other ones
 -- than a PC with the same seed, so a change here is tried with several.)
 Ride.AT.closed = 0 -- (not a moment of the ride: the driver has not opened yet, tests/reload/open_test.lua)
 local CLOSED = "the driver is closed"
-local SEED = tonumber(os.getenv("WUBER_RELOAD_SEED") or "") or 42
-local TRACE = os.getenv("WUBER_RELOAD_TRACE") == "1"
+local SEED = tonumber(os.getenv("WAPPI_RELOAD_SEED") or "") or 42
+local TRACE = os.getenv("WAPPI_RELOAD_TRACE") == "1"
 
 local R = {}
 R.__index = R
@@ -90,7 +90,7 @@ end
 
 function R:fail(why) error(("%s (%s)"):format(why, self:says()), 0) end
 
--- the words a window shows for one of Wuber's texts, as a pattern: its own language, and "%s" is what is given (or a capture)
+-- the words a window shows for one of Wappi's texts, as a pattern: its own language, and "%s" is what is given (or a capture)
 local function esc(x) return (x:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0")) end
 local function words(c, text, ...)
 	local own = c.W.L and c.W.L[text] or text
@@ -98,7 +98,7 @@ local function words(c, text, ...)
 	return (esc(own):gsub("%%%%s", function() i = i + 1 return given[i] and (esc(given[i]):gsub("%%", "%%%%")) or "(.-)" end))
 end
 local function line(c, text, ...) return "^" .. words(c, text, ...) .. "$" end
--- the button that asks for the ride: "Summon me", and "Request summon" in a Wuber older than 3.0
+-- the button that asks for the ride: "Summon me", and "Request summon" in a Wappi older than 3.0
 local function askWords(c)
 	local old = words(c, "Request summon")
 	return #c:findText("^" .. old) > 0 and old or words(c, "Summon me")
@@ -128,7 +128,7 @@ local function drawn(c, f)
 				if g:GetObjectType() == "FontString" then if (g:GetText() or "") ~= "" then return true end
 				elseif g:GetObjectType() == "Texture" then
 					local path = H.state[g].texture
-					local name = type(path) == "string" and path:gsub("\\", "/"):lower():match("^interface/addons/wuber/(.+)$")
+					local name = type(path) == "string" and path:gsub("\\", "/"):lower():match("^interface/addons/wappi/(.+)$")
 					if name and c.unseen and c.unseen[name] then lost[#lost + 1] = name
 					elseif path ~= nil or H.state[g].atlas or H.state[g].color then pictures = pictures + 1 end
 				end
@@ -174,7 +174,7 @@ function R:trace(...)
 	if TRACE then print(("%8.2f"):format(self.w.time), ..., self:says()) end
 end
 
--- a click on the big button, where it is drawn; want: its title, as Wuber writes it ("Summon %s", "Dana")
+-- a click on the big button, where it is drawn; want: its title, as Wappi writes it ("Summon %s", "Dana")
 function R:big(title, ...)
 	local max = 12
 	local want = words(self:driver(), title, ...)
@@ -182,11 +182,11 @@ function R:big(title, ...)
 	self:waitFor("the big button says '" .. want .. "'", function()
 		local p = self:plan()
 		local d = self:driver()
-		local b = d.env.WuberDriveButton
+		local b = d.env.WappiDriveButton
 		return p and tostring(p.title):find(want) and b and H.visible(b)
 	end, max)
 	local d = self:driver()
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	self:trace("click: big button")
 	local f = d:clickOn(b)
 	if f ~= b then self:fail("the click on the big button landed on " .. tostring(f:GetDebugName())) end
@@ -203,7 +203,7 @@ end
 -- Request must come up
 function R:findDriver()
 	local r = self:rider()
-	self:waitFor("the rider's Wuber knows the driver", function() return r.W.drivers[key(DRIVER)] end, 60)
+	self:waitFor("the rider's Wappi knows the driver", function() return r.W.drivers[key(DRIVER)] end, 60)
 	self:openRide()
 	if r.W.UI.state.screen ~= "home" then r.W.UI.Show("home") self:wait(1) end
 	self:waitFor("the driver's card is on Home", function() return #r:findText("^" .. DRIVER) > 0 end, 10)
@@ -213,7 +213,7 @@ function R:findDriver()
 	for _ = 1, 16 do ask = "^" .. askWords(r) if #r:findText(ask) > 0 then break end self:wait(0.25) end
 	if #r:findText(ask) == 0 then self:fail("the click on the driver's card did not open the driver's page: " .. table.concat(r:visibleTexts(), " | ")) end
 	eq(copper(r:findText(ask)[1]:GetText()), FARE, "the fare on the Request button")
-	if not r.player.combat then self:waitFor("the invisible Request button lies over Request", function() return H.visible(r.env.WuberRequestButton) end, 4) end
+	if not r.player.combat then self:waitFor("the invisible Request button lies over Request", function() return H.visible(r.env.WappiRequestButton) end, 4) end
 end
 
 -- whether a toast that came up since `from` says this (it fades in: in its first moment nobody sees it yet)
@@ -270,12 +270,12 @@ local function secureButtons(c)
 	local out = {}
 	for _, f in ipairs(c:secureButtons()) do
 		local n = f:GetName()
-		if n and n:find("^Wuber") then out[n] = true end
+		if n and n:find("^Wappi") then out[n] = true end
 	end
 	return out
 end
 
-local BUTTONS = { "WuberRequestButton", "WuberCancelButton", "WuberDriveButton" }
+local BUTTONS = { "WappiRequestButton", "WappiCancelButton", "WappiDriveButton" }
 
 -- every single value that was saved is in the new window's saved data, as it was; what is missing or different, as lines
 -- (the driver's list is read once and dropped, savedAt and orderLast are clocks, newsSeen is this version from now on)
@@ -288,7 +288,7 @@ local function moreInvites(k, v, n) return k == "inviteCap" and v == 8 and n == 
 -- (3.0.0) "Remove riders after the thanks": the old default, "When full", is "At once" from the first login on; only once, and "Off" stays
 -- (3.0.2) the shift timer is gone: the minutes chosen on its button are cleared at login
 local function noTimer(k, n, path) return k == "shiftMinutes" and n == nil and path:find("%.chars%.[^%.]+$") ~= nil end
-local firstTime -- (what was saved comes from a Wuber that had not done that yet)
+local firstTime -- (what was saved comes from a Wappi that had not done that yet)
 local function atOnce(k, v, n, opts) return firstTime and k == "kickNow" and v == false and n == true and opts.kickAfter ~= false end
 local ONE_SESSION = { keepFreeSince = true } -- (Net/Base.lua: when this login first looked for a free channel number; a new login looks anew)
 local function lostValues(was, now, path, out, gap)
@@ -330,7 +330,7 @@ function R:update()
 		local trade = c.player.trade
 		if o.channel == "gone" and name == DRIVER then w:cancelRitual(DRIVER) end
 		local errors = #w.errors
-		local was = Old.throughDisk(rawget(c.env, "WuberDB"))
+		local was = Old.throughDisk(rawget(c.env, "WappiDB"))
 		local n = Old.update(w, c, { from = o.from, order = o.order, dir = o.dir, extra = o.extra, gap = o.gap })
 		self.reloadedAt = w.time
 		if n.player.trade and (n.player.trade ~= trade or name == RIDER) then self.blind = n.player.trade end
@@ -358,7 +358,7 @@ function R:weekCard()
 	ok(Weekly.Show("last", { week = { rides = 12, saved = 5400, spent = 20000, topDriver = DRIVER, topCount = 3, medals = { "first" }, summons = 0,
 		riders = 0, earned = 0, about = true }, rank = {} }, false), "control: the card of the week opens")
 	self:wait(0.5)
-	ok(H.visible(Weekly.Card()) and H.visible(self:rider().env.WuberRequestButton), "control: the card is up, and not over Request")
+	ok(H.visible(Weekly.Card()) and H.visible(self:rider().env.WappiRequestButton), "control: the card is up, and not over Request")
 	return Weekly.Card()
 end
 
@@ -372,20 +372,20 @@ function R:fought(hadOf)
 		local later, r = self.o.fight == "later", self:rider()
 		local sentBefore = #w:messages("R", RIDER)
 		if later then -- (the new window has made its buttons, Request is ready, and a fight starts)
-			local request = r.env.WuberRequestButton
+			local request = r.env.WappiRequestButton
 			ok(H.visible(request), "control: the invisible Request button is laid before the fight")
 			local card = self.o.leaves and self:weekCard()
 			w:enterCombat(r)
-			-- Wuber puts its invisible buttons away as a fight starts. A card that leaves the screen at that moment has them laid again,
+			-- Wappi puts its invisible buttons away as a fight starts. A card that leaves the screen at that moment has them laid again,
 			-- just before the game locks them: then the click lands on the invisible one (o.leaves). Both ways ask the same.
 			eq(H.visible(request), card and true or false, "the invisible Request button in the fight")
 			self:wait(1)
 			if card then ok(not H.visible(card), "control: the card has left") end
 		end
 		local asked = askWords(r)
-		local f = self:click(r, asked, later and self.o.leaves and "WuberRequestButton" or nil)
+		local f = self:click(r, asked, later and self.o.leaves and "WappiRequestButton" or nil)
 		if later then
-			if not self.o.leaves then ok(f ~= r.env.WuberRequestButton, "control: the click fell on the drawn button") end
+			if not self.o.leaves then ok(f ~= r.env.WappiRequestButton, "control: the click fell on the drawn button") end
 			ok(#r:findText(words(r, "Request sent. No whisper in combat.")) > 0, "the player reads that no whisper went out")
 			local where = H.rect(f)
 			r:clickAt(where.l + where.w / 2, where.b + where.h / 2) -- (at once, on the same spot: a double click)
@@ -425,11 +425,11 @@ function R:restartGame()
 		local had = secureButtons(c)
 		local trade = c.player.trade
 		if trade then w:tradeCancel(c.player) end
-		local saved = Old.throughDisk(w:logout(c).Wuber)
+		local saved = Old.throughDisk(w:logout(c).Wappi)
 		local was = Old.throughDisk(saved)
 		for k in pairs(ONE_SESSION) do was[k] = nil end
 		self:wait(20) -- (the game starts)
-		local n = w:addClient(name, { saved = { Wuber = saved }, class = c.player.class, addonDirs = self.o.dir and { Wuber = self.o.dir } or nil,
+		local n = w:addClient(name, { saved = { Wappi = saved }, class = c.player.class, addonDirs = self.o.dir and { Wappi = self.o.dir } or nil,
 			savedAfterFiles = true, simple = true, channelsArrive = "real", allowMissing = true })
 		eq(#n.notLoaded, 0, "control: after the restart every file is loaded")
 		eq(n.W.VERSION, w:clientOf(name).W.VERSION)
@@ -489,7 +489,7 @@ function STEPS.asking(s)
 	local r = s:rider()
 	if s.reloaded then s:findDriver() end -- (the window is closed: the player opens the driver again)
 	local before = #s.w.whispers
-	s:click(r, askWords(r), "WuberRequestButton")
+	s:click(r, askWords(r), "WappiRequestButton")
 	eq(s:ride() and s:ride().state, "requesting", "the ride is asked for")
 	s.id = s:ride().id
 	eq(s:ride().price, FARE, "the fare is the one the rider saw")
@@ -542,7 +542,7 @@ function STEPS.portal(s)
 	s:waitFor("the driver channels", function() local rit = s.w.rituals and s.w.rituals[DRIVER] return rit and rit.stage == "channel" end, 4)
 	eq(s.w.rituals[DRIVER].target.name, RIDER, "the summon is for the rider")
 	-- (no summon box yet: the rider can only know it from the driver's message)
-	if s.o.deaf then ok(not s:row().wuberRide, "control: the driver's Wuber never heard the ride's own request")
+	if s.o.deaf then ok(not s:row().wappiRide, "control: the driver's Wappi never heard the ride's own request")
 	else s:waitFor("the rider reads that his summon is under way", function() return s:ride() and (s:rider().W.RIDE_RANK[s:ride().state] or 0) >= 5 end, 6) end
 	s:wait(2)
 	ok(s.w:clickPortal(HELPERS[1]), "the first clicker clicks")
@@ -571,7 +571,7 @@ function STEPS.landed(s)
 	s:waitFor("both windows know it", function() return s:row() and s:row().state == "arrived" and s:ride().state == "arrived" end)
 end
 
--- the rider pays what his Wuber tells him to: the amount is read off his screen, wherever it stands, and typed
+-- the rider pays what his Wappi tells him to: the amount is read off his screen, wherever it stands, and typed
 local PAY = { { "Type %s, click Trade" }, { "Put %s in the trade window." }, { "Trade %s %s", DRIVER } }
 local function typeGold(s)
 	local r = s:openRide()
@@ -590,7 +590,7 @@ local function typeGold(s)
 	eq(s.w:typeTradeMoney(r.player, math.floor(pay / 10000), math.floor(pay / 100) % 100, pay % 100) ~= false, true, "the rider types the fare")
 	s:wait(0.5)
 	local shown = s:driver().W.Drive.trade
-	ok(shown and shown.money == FARE, "the driver's Wuber sees the fare in the trade window: " .. tostring(shown and shown.money))
+	ok(shown and shown.money == FARE, "the driver's Wappi sees the fare in the trade window: " .. tostring(shown and shown.money))
 end
 
 function STEPS.trade(s)
@@ -599,11 +599,11 @@ function STEPS.trade(s)
 		s.w:tradeCancel(s:driver().player)
 	end
 	s.blind = nil
-	-- the driver's Wuber opens the window by itself; when it does not, the rider does, as players do
+	-- the driver's Wappi opens the window by itself; when it does not, the rider does, as players do
 	for _ = 1, 60 do if s:trade() then break end s:wait(0.25) end
 	s.byHand = not s:trade()
 	if s.byHand then ok(s.w:openTrade(s:rider(), s:driver()), "the rider opens the trade") end
-	s:trace("trade open by " .. (s.byHand and "hand" or "Wuber"))
+	s:trace("trade open by " .. (s.byHand and "hand" or "Wappi"))
 	s:wait(0.5)
 	typeGold(s)
 end
@@ -757,7 +757,7 @@ end
 function R:kindsOf()
 	local out = {}
 	for _, e in ipairs(self.w.addonLog) do
-		if e.prefix == "WUBER" and e.chatType == "WHISPER" then
+		if e.prefix == "WAPPI" and e.chatType == "WHISPER" then
 			local k = (e.from == RIDER and "rider " or e.from == DRIVER and "driver " or "? ") .. tostring(e.text):match("^(%a)")
 			out[k] = (out[k] or 0) + 1
 		end
@@ -765,7 +765,7 @@ function R:kindsOf()
 	return out
 end
 -- how often each kind may go from one to the other in one ride with one /reload (measured over every moment, both releases; the first
--- row is the ride itself, where a second one does something a second time). A new kind, or more of one, is a change of what Wuber sends:
+-- row is the ride itself, where a second one does something a second time). A new kind, or more of one, is a change of what Wappi sends:
 -- look at docs/POLITE-SENDING.md before a number here goes up.
 local MOST = { ["rider R"] = 1, ["rider Y"] = 1, ["rider L"] = 1, ["rider T"] = 1, ["driver A"] = 1,
 	["rider F"] = 2, ["rider Q"] = 3, ["driver D"] = 2, ["driver G"] = 3, ["driver P"] = 2, ["driver Q"] = 1, ["driver S"] = 6, ["driver Z"] = 1 }
@@ -841,7 +841,7 @@ function Ride.pictures()
 	if pictures then return pictures end
 	local out = {}
 	local function look(dir)
-		for _, path in ipairs(H.listFiles(H.ADDONS.Wuber .. "/" .. dir)) do
+		for _, path in ipairs(H.listFiles(H.ADDONS.Wappi .. "/" .. dir)) do
 			local name = path:match("([^/\\]+)$")
 			if not name:find("%.") then look(dir .. "/" .. name)
 			elseif name:lower():find("%.tga$") then out[#out + 1] = dir .. "/" .. name end
@@ -883,7 +883,7 @@ function R:cancelled()
 		self:wait(2)
 		self:openRide()
 		local before = #w.whispers
-		self:click(r, line(r, "Cancel ride"), "WuberCancelButton")
+		self:click(r, line(r, "Cancel ride"), "WappiCancelButton")
 		self:wait(1)
 		self:whispered(before, "the Cancel whisper", "have to cancel")
 	end
@@ -897,7 +897,7 @@ function R:cancelled()
 	return self
 end
 
--- the driver closes after the /reload while the rider is still in the queue: the rider's Wuber has to read the driver's no and say so at once
+-- the driver closes after the /reload while the rider is still in the queue: the rider's Wappi has to read the driver's no and say so at once
 function R:refused()
 	local w = self.w
 	self.step = "closes"
@@ -907,11 +907,11 @@ function R:refused()
 	local n = #w:messages("N", RIDER) + #w:messages("N", DRIVER)
 	T.openDrive(d)
 	T.clickGo(d)
-	-- (up to 3.0.2 Wuber asks first in the game's own box, a rider is still with him: its third button is Yes)
-	local ask = d.popups.WUBER_CLOSE_RIDERS and d.env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
+	-- (up to 3.0.2 Wappi asks first in the game's own box, a rider is still with him: its third button is Yes)
+	local ask = d.popups.WAPPI_CLOSE_RIDERS and d.env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
 	if ask then
-		ok(not d.W.Drive.StopWaiting and ask.button3 == "Yes", "only an older Wuber asks before closing")
-		d.popups.WUBER_CLOSE_RIDERS = nil
+		ok(not d.W.Drive.StopWaiting and ask.button3 == "Yes", "only an older Wappi asks before closing")
+		d.popups.WAPPI_CLOSE_RIDERS = nil
 		ask.OnAlt()
 	end
 	self:waitFor("the driver sends the rider a no", function() return #w:messages("N", RIDER) + #w:messages("N", DRIVER) > n end, 30)
@@ -949,9 +949,9 @@ function Ride.tests(from, who, at)
 	for _, m in ipairs(at) do
 		local o = { from = from, who = who, at = type(m) == "table" and m[1] or m }
 		T.test(Ride.name(o), function() Ride.play(o) end)
-		if o.at == "invited" and who ~= "driver" then -- (the game shows its invite box on PARTY_INVITE_REQUEST only: Wuber's button, or the game's own way)
+		if o.at == "invited" and who ~= "driver" then -- (the game shows its invite box on PARTY_INVITE_REQUEST only: Wappi's button, or the game's own way)
 			local g = { from = from, who = who, at = "invited", answer = "game" }
-			T.test(Ride.name(g) .. "; he joins without Wuber's button", function() Ride.play(g) end)
+			T.test(Ride.name(g) .. "; he joins without Wappi's button", function() Ride.play(g) end)
 		end
 	end
 end

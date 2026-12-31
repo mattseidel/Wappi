@@ -1,10 +1,10 @@
 -- d4 X4: a summon of the driver's own that lands is an arrival, not a rider who "walked up" (design round 4).
--- The harness's World:summon now tells a driver caster's Wuber about its cast, as UNIT_SPELLCAST_START does in
+-- The harness's World:summon now tells a driver caster's Wappi about its cast, as UNIT_SPELLCAST_START does in
 -- the game (customer tries >= 1), so the older tests that use w:summon as their shortcut reach "arrived" and pay.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local ANITA, TESTCHAR = T.ANITA or "Anita Lift", T.TESTCHAR or "Wuber TestCharacter"
+local ANITA, TESTCHAR = T.ANITA or "Anita Lift", T.TESTCHAR or "Wappi TestCharacter"
 
 local function stages(w, from)
 	local out = {}
@@ -34,10 +34,10 @@ test("d4 X4: the driver's summon counts as cast (tries 1), the ride arrives, S a
 	local w, d, r = ride()
 	local DR = d.W.Drive
 	DR.SetOpt("autoTrade", false) -- the trade would open 3 s after landing and the rider would read "paying"
-	local c = DR.customers["wuber testcharacter"]
+	local c = DR.customers["wappi testcharacter"]
 	eq(c and c.tries or 0, 0, "nothing cast yet")
 	w:summon(d, TESTCHAR)
-	ok(DR.customers["wuber testcharacter"].tries >= 1, "the cast is counted: " .. tostring(DR.customers["wuber testcharacter"].tries))
+	ok(DR.customers["wappi testcharacter"].tries >= 1, "the cast is counted: " .. tostring(DR.customers["wappi testcharacter"].tries))
 	w:advance(1)
 	r:clickText("Accept summon")
 	w:advance(8)

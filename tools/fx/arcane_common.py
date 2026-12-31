@@ -1,9 +1,9 @@
-"""Shared Blender 5.x Cycles GPU helpers for the Wuber Arcane FX Pack.
+"""Shared Blender 5.x Cycles GPU helpers for the Wappi Arcane FX Pack.
 
 Provides:
 - GPU Cycles setup (CUDA/OptiX on NVIDIA RTX with CPU fallback + OpenImageDenoise)
 - Blender 5.x node helpers (no deprecated Material.use_nodes calls)
-- Wuber signature palette (royal violet, orchid, magenta, burnished gold, arcane teal, fel green)
+- Wappi signature palette (royal violet, orchid, magenta, burnished gold, arcane teal, fel green)
 - Physically based shaders: trichromatic dispersive glass, subsurface crystal, 3D volumetric
   nebula/caustics, brushed/hammered metals, Fresnel-boosted arcane emission
 - Pure-Python 3D geometry builders (no PIL/skimage required inside Blender): bevelled rings,
@@ -33,7 +33,7 @@ class GPUSlot:
     def __init__(self, slots=2, poll=0.5):
         self.slots = slots
         self.poll = poll
-        self.slot_dir = os.path.join(tempfile.gettempdir(), "wuber_fx_gpu_slots")
+        self.slot_dir = os.path.join(tempfile.gettempdir(), "wappi_fx_gpu_slots")
         self.lock_path = None
         self._fd = None
 
@@ -90,7 +90,7 @@ class GPUSlot:
         return False
 
 # ---------------------------------------------------------------------------
-# Wuber Arcane Palette (linear-friendly vibrant RGB tuples)
+# Wappi Arcane Palette (linear-friendly vibrant RGB tuples)
 # ---------------------------------------------------------------------------
 PALETTE = {
     "night": (0.004, 0.004, 0.012),

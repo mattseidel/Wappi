@@ -4,8 +4,8 @@
 --   lua5.1 tools/speed-feel.lua [options]          (lua5.1 tools/speed-feel.lua --help)
 -- Run it from the repository. tests/net/speed_feel_test.lua keeps a short form of it in the suite.
 -- Options (defaults in brackets):
---   --addon-dir <folder>    the code under test is that Wuber folder [this checkout's]
---   --before-dir <folder>   also play that Wuber folder, and mark every row that got worse beyond the spread of its seeds
+--   --addon-dir <folder>    the code under test is that Wappi folder [this checkout's]
+--   --before-dir <folder>   also play that Wappi folder, and mark every row that got worse beyond the spread of its seeds
 --   --sets T,R,U,F,F6,M [all] the realms (T the in-game check just after a ride, R release evening, U two in three
 --                           updated, F all updated, F6 six drivers, M all updated but the drivers, on 2.6.4)
 --   --seeds 1,2 [1,2]       --no-ref   leave out the runs with the channel
@@ -112,7 +112,7 @@ releases() -- extracted once, before the runs start side by side
 local data = o.data
 if not data then
 	local tmp = (os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"):gsub("\\", "/"):gsub("/+$", "")
-	data = tmp .. "/wuber-speed-feel-" .. os.date("%Y%m%d-%H%M%S")
+	data = tmp .. "/wappi-speed-feel-" .. os.date("%Y%m%d-%H%M%S")
 end
 if windows then os.execute('mkdir "' .. data:gsub("/", "\\") .. '" 2>nul') else os.execute('mkdir -p "' .. data .. '"') end
 

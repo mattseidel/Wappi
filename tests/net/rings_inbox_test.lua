@@ -76,7 +76,7 @@ test("rings inbox: switch on, the flood is answered for what the limit lets in, 
 	-- no trace of a dropped message
 	local function snap()
 		local db = {}
-		for k, v in pairs(d.env.WuberDB) do if k ~= "log" then db[k] = v end end -- (3.0.0: the log of the bug report counts it, see below)
+		for k, v in pairs(d.env.WappiDB) do if k ~= "log" then db[k] = v end end -- (3.0.0: the log of the bug report counts it, see below)
 		return { heard = d.W.net.heard, db = R.digest(db), fb = R.digest(d.W.fallback), log = #w.addonLog, timers = #w.timers }
 	end
 	local before = snap()
@@ -509,7 +509,7 @@ test("rings inbox: the guild and group road is guarded, a road the inbox refuses
 	w:inject(ANITA, qText(d), "CHANNEL", d)
 	eq(G.stats().seen, seen1, "our own echo is not counted")
 	-- the hook lines of Net.Inbox are real hooks, and there are two
-	local text = R.readFile(T.H.ADDONS.Wuber .. "/Net/Inbox.lua")
+	local text = R.readFile(T.H.ADDONS.Wappi .. "/Net/Inbox.lua")
 	local n = 0
 	for line in (text .. "\n"):gmatch("([^\n]*)\n") do
 		if line:find("RINGS_ON", 1, true) then
@@ -621,20 +621,20 @@ test("rings inbox: RG.stats gives plain numbers and the guard shows nothing and 
 	local w = T.newWorld()
 	local c = R.rider(w, TESTCHAR, { rewrite = R.on })
 	local G = guard(c)
-	local db0 = R.digest(c.env.WuberDB)
+	local db0 = R.digest(c.env.WappiDB)
 	G.drop("s", "Q", "WHISPER")
 	local s = G.stats()
 	for k, v in pairs(s) do eq(type(v), "number", "stats." .. k .. " is a number") end
 	for _, k in ipairs({ "seen", "dropped", "droppedWhisper", "droppedList", "droppedChannel", "droppedRoute", "droppedRide", "senders", "ignoredNow" }) do
 		ok(s[k] ~= nil, "stats." .. k)
 	end
-	eq(R.digest(c.env.WuberDB), db0, "no saved data")
+	eq(R.digest(c.env.WappiDB), db0, "no saved data")
 	T.clean(w)
 end)
 
 test("rings inbox: the guard registers no event and no timer, and with the switch off it does not exist for the inbox", function()
 	-- by the file: no registration call outside comments
-	local text = R.readFile(T.H.ADDONS.Wuber .. "/Net/RingGuard.lua")
+	local text = R.readFile(T.H.ADDONS.Wappi .. "/Net/RingGuard.lua")
 	for n, line in (text .. "\n"):gmatch("()([^\n]*)\n") do
 		local code = line:gsub("%-%-.*$", "")
 		for _, pat in ipairs({ "W%.On%(", "W%.After%(", "W%.Every%(", "C_Timer", "RegisterEvent", "W%.NetKind%(", "W%.OnLogin%(" }) do

@@ -1,5 +1,5 @@
 -- Rings: a 2.6.4 client and a newer client still find each other with Leylines on.
--- 2.6.4 is commit eef37d4 (from before its tag): its Wuber/ folder is extracted outside the repo with git archive and half of a small
+-- 2.6.4 is commit eef37d4 (from before its tag): its Wappi/ folder is extracted outside the repo with git archive and half of a small
 -- swarm loads from it (the swarm's o.oldDir / o.oldShare). The run must show, in both directions, a rider holding an open
 -- driver of the other version, a rider whose ring home is a driver of the other version, and no Lua error.
 -- Two runs: the newer clients with the lists pinned to M (the frozen 2.6.4 format, and the packed list's off switch), and the
@@ -24,12 +24,12 @@ local function extract(who)
 	local repo = (T.dir .. "/.."):gsub("\\", "/")
 	local tmp = os.tmpname()
 	os.remove(tmp)
-	local dir = tmp .. "_wuber264"
+	local dir = tmp .. "_wappi264"
 	dofile(T.dir .. "/lib/oldcommit.lua")(repo, BASE)
 	sh('mkdir "' .. dir .. '"')
-	local out = sh('git -C "' .. repo .. '" archive ' .. BASE .. ' Wuber | tar -x -C "' .. dir .. '"')
+	local out = sh('git -C "' .. repo .. '" archive ' .. BASE .. ' Wappi | tar -x -C "' .. dir .. '"')
 	-- 2.6.4 as released: version 2.6.4 (the commit still says 2.6.3), the rings build switched on as shipped
-	local base = dir .. "/Wuber/Core/Base.lua"
+	local base = dir .. "/Wappi/Core/Base.lua"
 	local bf = io.open(base, "rb")
 	local src = bf and bf:read("*a")
 	if bf then bf:close() end
@@ -89,7 +89,7 @@ local function mixedRun(dir, packed, keepLog)
 			if B and type(B.NETK) == "table" then B.NETK.REACH_GATE = false end
 		end,
 		-- the code under test is a newer version than 2.6.4 (the floor stays as built, 2.6.4)
-		rewrite = function(_, file, text) return (file:find("Core/Base.lua", 1, true) and text:gsub('W%.VERSION = "[%d%.]+"', 'W.VERSION = "2.6.5"')) or text end, oldDir = dir .. "/Wuber",
+		rewrite = function(_, file, text) return (file:find("Core/Base.lua", 1, true) and text:gsub('W%.VERSION = "[%d%.]+"', 'W.VERSION = "2.6.5"')) or text end, oldDir = dir .. "/Wappi",
 		actors = { { every = 3, start = 300, fn = look } } }
 	local _, scn = Swarm.simulate(o)
 	Swarm.assertClean(scn.w)
@@ -122,7 +122,7 @@ test("rings packed: a realm of 2.6.4 and 2.6.5 clients: both find each other, th
 	end
 	local zNew, zOld, mOld, mNew, q7Old = 0, 0, 0, 0, 0
 	for _, e in ipairs(scn.w.addonLog) do
-		if e.prefix == "WUBER" and e.chatType == "WHISPER" and type(e.text) == "string" and e.target then
+		if e.prefix == "WAPPI" and e.chatType == "WHISPER" and type(e.text) == "string" and e.target then
 			local to = tostring(e.target):lower():match("^([^%-]+)")
 			local kind = e.text:match("^([^~]*)")
 			if kind == "Z" then

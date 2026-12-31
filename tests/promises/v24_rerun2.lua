@@ -4,10 +4,10 @@ return function(Hunt)
 	local function key(n) return (tostring(n):lower():gsub("[%s%-]+", " ")) end
 
 	local function openWin(ctx)
-		local f = ctx.me.env.WuberFrame
+		local f = ctx.me.env.WappiFrame
 		if not (f and f:IsShown()) then ctx.W.UI.Toggle(true) end
 		ctx:advance(1)
-		f = ctx.me.env.WuberFrame
+		f = ctx.me.env.WappiFrame
 		if not (f and f:IsShown()) then ctx:cannot("the window would not open") end
 	end
 	-- the visible font string whose text is exactly the words; the measure is the layout check's own (H.truncation)
@@ -37,11 +37,11 @@ return function(Hunt)
 		ctx.clientOpts.simple = true
 		local s = ctx.saved
 		if type(s) ~= "table" then s = {} ctx.saved = s end
-		s.Wuber = s.Wuber or {}
-		s.Wuber.chars = s.Wuber.chars or {}
+		s.Wappi = s.Wappi or {}
+		s.Wappi.chars = s.Wappi.chars or {}
 		local k = key(ctx.name)
-		s.Wuber.chars[k] = s.Wuber.chars[k] or {}
-		s.Wuber.chars[k].rank = { n = 9, seen = {} }
+		s.Wappi.chars[k] = s.Wappi.chars[k] or {}
+		s.Wappi.chars[k].rank = { n = 9, seen = {} }
 	end
 
 	Hunt.promise{

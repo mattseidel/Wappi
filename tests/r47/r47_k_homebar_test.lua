@@ -3,7 +3,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 local function home(n)
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = { coach = false } } })
 	w:advance(15)
 	local W = r.W
 	W.drivers = W.drivers or {}

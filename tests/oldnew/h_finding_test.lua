@@ -1,5 +1,5 @@
 -- The same messages as main: how riders and drivers find each other. A bounty pinned until somebody serves it,
--- a driver who opens, changes the price and the place, pauses and closes, a Wuber Eats order.
+-- a driver who opens, changes the price and the place, pauses and closes, a Wappi Eats order.
 -- Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
 local T = ...
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
@@ -54,9 +54,9 @@ X.same("a driver opens, changes the price, moves, pauses, goes on, closes, opens
 	told("open again", function(x) return x and x.state == "open" end)
 	w:closeClient(d, true)
 	w:advance(60)
-end, "D 6, D:paused, D:open 3, X, WUBERT.CFG 4, WUBERT.PAU 2")
+end, "D 6, D:paused, D:open 3, X, WAPPIT.CFG 4, WAPPIT.PAU 2")
 
-X.same("Wuber Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", function(w)
+X.same("Wappi Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", function(w)
 	local WATER, BREAD = 5350, 5349
 	local m = w:addClient(T.ANA, { spot = "Orgrimmar", class = "MAGE", money = 100000 })
 	local b = P.rider(w, T.BEA, { class = "WARRIOR" })

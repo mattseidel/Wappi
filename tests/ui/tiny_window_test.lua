@@ -1,4 +1,4 @@
--- (2.6.5) Small game windows: every big Wuber piece sizes itself from the screen (UIParent after the UI scale), so on
+-- (2.6.5) Small game windows: every big Wappi piece sizes itself from the screen (UIParent after the UI scale), so on
 -- a short screen nothing takes more than its share and no two pieces lie on each other; big screens keep their sizes.
 -- The maintainer, 12 Dec 2026: "we need it to just scale properly down to tiny windows" (a player's ~1250x700 window:
 -- the big button, its console, the phone and the chat on top of each other).
@@ -62,17 +62,17 @@ local function shown(f) return type(f) == "table" and f.IsVisible and f:IsVisibl
 local function pieces(d)
 	local env, W = d.env, d.W
 	local out = {}
-	local win = env.WuberFrame
+	local win = env.WappiFrame
 	local wb = shown(win)
 	if wb then
-		-- the handset hangs outside WuberFrame: the bezel at the sides, the status bar on top, the home strip below
+		-- the handset hangs outside WappiFrame: the bezel at the sides, the status bar on top, the home strip below
 		local Kit = W.Mod("UI.Kit")
 		local s = win:GetScale() / env.UIParent:GetScale()
 		local bz, st, hm = Kit.BEZEL * s, (Kit.STATUS_H + Kit.BEZEL) * s, (Kit.HOME_H + Kit.BEZEL) * s
 		out.phone = { l = wb.l - bz, b = wb.b - hm, r = wb.r + bz, t = wb.t + st }
 	end
-	out.button = shown(env.WuberDriveButton)
-	out.console = shown(env.WuberDriveMini)
+	out.button = shown(env.WappiDriveButton)
+	out.console = shown(env.WappiDriveMini)
 	local c = W.UI.ChatBox and W.UI.ChatBox()
 	if c then out.chat = { l = c[1], r = c[2], b = c[3], t = c[4] } end
 	local kids = { env.UIParent:GetChildren() }
@@ -111,7 +111,7 @@ for _, sz in ipairs(SIZES) do
 		local pw, ph = share(p.phone, uw, uh)
 		ok(pw <= PHONE_W and ph <= PHONE_H, ("the phone takes %.0f%% x %.0f%% of the screen (at most %.0f%% x %.0f%%)"):format(pw * 100, ph * 100, PHONE_W * 100, PHONE_H * 100))
 		-- the button at its scale with its console at its tallest (300 tall at the button's scale, under it)
-		local bs = d.env.WuberDriveButton:GetScale() / d.env.UIParent:GetScale()
+		local bs = d.env.WappiDriveButton:GetScale() / d.env.UIParent:GetScale()
 		local bw, bh = 340 * bs / uw, (100 + 300) * bs / uh
 		ok(bw <= BUTTON_W and bh <= BUTTON_H, ("the big button and its tallest console take %.0f%% x %.0f%% (at most %.0f%% x %.0f%%)"):format(bw * 100, bh * 100, BUTTON_W * 100, BUTTON_H * 100))
 		local cw, ch = share(union(p.button, p.console), uw, uh)
@@ -119,7 +119,7 @@ for _, sz in ipairs(SIZES) do
 		local tw, th = share(p.toast, uw, uh)
 		ok(tw <= TOAST_W and th <= TOAST_H, ("a toast takes %.0f%% x %.0f%%"):format(tw * 100, th * 100))
 		ok(bs >= 0.8 - 1e-6, "the button never goes under 0.8 (its texts stay readable): " .. bs)
-		ok(d.env.WuberFrame:GetScale() >= 0.8 - 1e-6, "the phone never goes under 0.8: " .. d.env.WuberFrame:GetScale())
+		ok(d.env.WappiFrame:GetScale() >= 0.8 - 1e-6, "the phone never goes under 0.8: " .. d.env.WappiFrame:GetScale())
 		T.clean(w)
 	end)
 end
@@ -145,9 +145,9 @@ test("tiny window 2.6.5: the alert banner takes at most 14% of a short screen, i
 		local w, d, W, uw, uh = scene(physW, physH, ui)
 		W.Drive.BellSet(d.name or "Anita")
 		W.db.drive.bell.name = "Somebody"
-		local Bell = d.env.WuberBell
+		local Bell = d.env.WappiBell
 		local okShow = pcall(function() W.Drive.BellAlert("Whisper from Dan: summon pls") end)
-		local b = shown(d.env.WuberBell)
+		local b = shown(d.env.WappiBell)
 		local h = b and (b.t - b.b) or nil
 		T.clean(w)
 		return h, uh, okShow
@@ -160,11 +160,11 @@ end)
 
 test("tiny window 2.6.5: big screens keep their sizes (phone at the default, the button's own size)", function()
 	local w, d, W = scene(1920, 1080, 0.711)
-	ok(math.abs(d.env.WuberFrame:GetScale() - Fit.defaultScale(d)) < 0.001, "phone at the default on 1920x1080 at UI scale 0.71: " .. d.env.WuberFrame:GetScale())
+	ok(math.abs(d.env.WappiFrame:GetScale() - Fit.defaultScale(d)) < 0.001, "phone at the default on 1920x1080 at UI scale 0.71: " .. d.env.WappiFrame:GetScale())
 	eq(W.Drive.Scale(), W.Drive.AutoScale(), "the button keeps its own size for the screen (1.7 at 1080 pixels)")
 	T.clean(w)
 	local w2, d2, W2 = scene(3840, 2160, 0.5)
-	ok(math.abs(d2.env.WuberFrame:GetScale() - Fit.defaultScale(d2)) < 0.001, "phone at the default on 4K")
+	ok(math.abs(d2.env.WappiFrame:GetScale() - Fit.defaultScale(d2)) < 0.001, "phone at the default on 4K")
 	eq(W2.Drive.Scale(), W2.Drive.AutoScale(), "the button keeps its size on 4K")
 	T.clean(w2)
 end)
@@ -179,7 +179,7 @@ end)
 test("tiny window 2.6.5: the sliders still win (a chosen big button size and window size are kept on a short screen)", function()
 	local w, d, W = scene(1280, 720, 1, { scale = 1.3, winScale = 1.0 })
 	eq(W.Drive.Scale(), 1.3, "the chosen big button size")
-	ok(math.abs(d.env.WuberFrame:GetScale() - 1.0) < 0.001, "the chosen window size: " .. d.env.WuberFrame:GetScale())
+	ok(math.abs(d.env.WappiFrame:GetScale() - 1.0) < 0.001, "the chosen window size: " .. d.env.WappiFrame:GetScale())
 	T.clean(w)
 end)
 
@@ -190,7 +190,7 @@ test("tiny window 2.6.5: the button is sized again when the game window shrinks"
 	d.physW, d.physH = 1366, 768
 	d:fire("DISPLAY_SIZE_CHANGED")
 	w:advance(1)
-	local s = d.env.WuberDriveButton:GetScale() / d.env.UIParent:GetScale()
+	local s = d.env.WappiDriveButton:GetScale() / d.env.UIParent:GetScale()
 	ok(s < before and s <= 0.9, ("the button follows the smaller window: %.2f, was %.2f"):format(s, before))
 	T.clean(w)
 end)
@@ -203,7 +203,7 @@ if os.getenv("TINY_WINDOW_DUMP") then
 			for _, ui in ipairs({ 1, 0.8, 0.64 }) do
 				local w, d, W, uw, uh = scene(sz[1], sz[2], ui, { riders = true })
 				local p = pieces(d)
-				local parts = { ("size %dx%d ui %.2f units %.0f %.0f btn %.2f win %.3f"):format(sz[1], sz[2], ui, uw, uh, W.Drive.Scale(), d.env.WuberFrame:GetScale()) }
+				local parts = { ("size %dx%d ui %.2f units %.0f %.0f btn %.2f win %.3f"):format(sz[1], sz[2], ui, uw, uh, W.Drive.Scale(), d.env.WappiFrame:GetScale()) }
 				for _, n in ipairs({ "phone", "button", "console", "chat", "toast" }) do
 					local b = p[n]
 					if b then parts[#parts + 1] = ("%s %.0f %.0f %.0f %.0f"):format(n, b.l, b.b, b.r, b.t) end

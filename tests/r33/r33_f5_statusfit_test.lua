@@ -23,13 +23,13 @@ test("r33 f5: HUNT-100: the open-as-driver chip shows the whole line at the high
 	local s = W.UI.state.screens.home
 	local chip = s.parts.own -- (3.0.0: a row with a title and a line, each as tall as its words)
 	ok(H.visible(chip), "the chip is up")
-	local all = tostring(chip.title.wuberText) .. " / " .. tostring(chip.sub.wuberText)
+	local all = tostring(chip.title.wappiText) .. " / " .. tostring(chip.sub.wappiText)
 	ok(all:find("999999", 1, true) or all:find("99g", 1, true), "full text set: " .. all)
 	ok(all:find("The Undercity Apothecarium", 1, true), "with the whole place: " .. all)
 	local row = H.rect(chip)
 	for _, txt in ipairs({ chip.title, chip.sub }) do
-		ok(txt.IsTruncated == nil or txt:IsTruncated() ~= true, "the line is not cut short: " .. tostring(txt.wuberText))
-		eq(H.truncation(txt), nil, "nor by its room: " .. tostring(txt.wuberText))
+		ok(txt.IsTruncated == nil or txt:IsTruncated() ~= true, "the line is not cut short: " .. tostring(txt.wappiText))
+		eq(H.truncation(txt), nil, "nor by its room: " .. tostring(txt.wappiText))
 		local r2 = H.rect(txt)
 		ok(r2.b >= row.b - 0.5 and r2.b + r2.h <= row.b + row.h + 0.5, "the row is as tall as its words")
 	end

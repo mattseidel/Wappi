@@ -1,6 +1,6 @@
--- Audit of DR.SellerLine (Wuber/Drive/Careful.lua) on real chat lines already in the repository's test files,
+-- Audit of DR.SellerLine (Wappi/Drive/Careful.lua) on real chat lines already in the repository's test files,
 -- hand-sorted into sellers and not-sellers before running DR.SellerLine, plus invented edge-case lines kept apart.
--- Test-only: nothing under Wuber/ is changed. Loaded by tests/run.lua; lua5.1 tests/run.lua "seller audit"
+-- Test-only: nothing under Wappi/ is changed. Loaded by tests/run.lua; lua5.1 tests/run.lua "seller audit"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -95,7 +95,7 @@ local MISREAD_NOT_SELLERS = {
 	"WTS Port Orgrimmar 2g, WTB mage portal to SW",
 	"LF sleeping bag summons",
 	"LF MAGE portal",
-	"[Wuber] Summons to Orgrimmar, whisper me",
+	"[Wappi] Summons to Orgrimmar, whisper me",
 	"wtb support org",
 	"lf important org",
 	"WTB summon to Undercity",
@@ -112,10 +112,10 @@ local BOOK_CHAT_SELLERS = {
 }
 
 local BOOK_CHAT_NOT_SELLERS = {
-	"[Wuber] Selling summons to Undercity, 50s.",
-	"[wuber] Selling summons to Undercity, 50s.",
-	"[Wuber] Selling summons to Orgrimmar, 50s.",
-	"[Wuber Eats] Conjured water in Orgrimmar!",
+	"[Wappi] Selling summons to Undercity, 50s.",
+	"[wappi] Selling summons to Undercity, 50s.",
+	"[Wappi] Selling summons to Orgrimmar, 50s.",
+	"[Wappi Eats] Conjured water in Orgrimmar!",
 }
 
 -- Invented edge-case lines (kept strictly apart from repo lines; zero player names)
@@ -153,7 +153,7 @@ local INVENTED = {
 	},
 }
 
--- Known real sellers currently missed by DR.SellerLine (kept as exact audit record; Wuber/Drive/Careful.lua untouched)
+-- Known real sellers currently missed by DR.SellerLine (kept as exact audit record; Wappi/Drive/Careful.lua untouched)
 local KNOWN_MISSED_SELLERS = {
 	["tests/chatlines/real_lines_test.lua: long way to THUNDER BLUFF? summons for tips /w me"] = true,
 }

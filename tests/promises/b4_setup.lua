@@ -1,5 +1,5 @@
 -- Promises about first-run setup (3.0.0: the crew setup, one page, is the Drive tab until there is a crew) and the driver screen switcher.
--- Covers Wuber/UI/Driver/Wizard.lua, Build.lua, Screens.lua, State.lua (and Console.lua switcher).
+-- Covers Wappi/UI/Driver/Wizard.lua, Build.lua, Screens.lua, State.lua (and Console.lua switcher).
 return function(Hunt)
 	local function DR(ctx) return ctx.W.Drive end
 	local function D(ctx) return ctx.W.Driver end
@@ -128,7 +128,7 @@ return function(Hunt)
 		id = "b4setup.first_page_non_warlock",
 		area = "DriverSetup",
 		text = "A non-Warlock who is not set up sees one page: with nobody there it says that a Warlock is needed, its button fills in /invite, and the page is still there afterwards.",
-		source = "Wuber/UI/Driver/State.lua (D.Mode); Wuber/UI/Driver/Wizard.lua (the setup, one page)",
+		source = "Wappi/UI/Driver/State.lua (D.Mode); Wappi/UI/Driver/Wizard.lua (the setup, one page)",
 		kind = "scenario",
 		needs = { role = "rider", group = "solo" },
 		when = freshCanWelcome,
@@ -162,7 +162,7 @@ return function(Hunt)
 		id = "b4setup.first_page_warlock_back",
 		area = "DriverSetup",
 		text = "A fresh Warlock in Advanced mode sees 'You need 2 clickers', and clicking Back marks welcomed and opens the console.",
-		source = "Wuber/UI/Driver/State.lua (D.Mode); Wuber/UI/Driver/Wizard.lua (Back)",
+		source = "Wappi/UI/Driver/State.lua (D.Mode); Wappi/UI/Driver/Wizard.lua (Back)",
 		kind = "scenario",
 		needs = { role = "warlock", saved = "fresh", group = "solo", ride = "none" },
 		check = function(ctx)
@@ -200,7 +200,7 @@ return function(Hunt)
 		id = "b4setup.non_warlock_never_starts_alone",
 		area = "DriverSetup",
 		text = "On the setup a non-Warlock with nobody there has no Start, and its button does not open the driver.",
-		source = "Wuber/UI/Driver/Wizard.lua (the one button)",
+		source = "Wappi/UI/Driver/Wizard.lua (the one button)",
 		kind = "scenario",
 		needs = { role = "rider", group = "solo" },
 		when = freshCanWelcome,
@@ -223,7 +223,7 @@ return function(Hunt)
 		id = "b4setup.warlock_alone_finds_helpers",
 		area = "DriverSetup",
 		text = "On the setup a Warlock on their own has one button, 'Invite a friend', and nothing to choose: it fills in /invite and opens nobody.",
-		source = "Wuber/UI/Driver/Wizard.lua (the one button)",
+		source = "Wappi/UI/Driver/Wizard.lua (the one button)",
 		kind = "scenario",
 		needs = { role = "warlock", saved = "fresh", group = "solo", ride = "none" },
 		check = function(ctx)
@@ -247,7 +247,7 @@ return function(Hunt)
 		id = "b4setup.wizard_back_leaves",
 		area = "DriverSetup",
 		text = "Run the setup again: it is one page, and Back leaves it for the console.",
-		source = "Wuber/UI/Driver/Wizard.lua (Back)",
+		source = "Wappi/UI/Driver/Wizard.lua (Back)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
@@ -269,7 +269,7 @@ return function(Hunt)
 		id = "b4setup.bad_name_refused",
 		area = "DriverSetup",
 		text = "On the Crew page, submitting an empty or invalid name in Add by name does not send an offer or list the name.",
-		source = "Wuber/UI/Driver/Wizard.lua (AddTyped); Wuber/UI/Driver/Crew.lua",
+		source = "Wappi/UI/Driver/Wizard.lua (AddTyped); Wappi/UI/Driver/Crew.lua",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
@@ -293,7 +293,7 @@ return function(Hunt)
 		id = "b4setup.add_by_name_sends_offer",
 		area = "DriverSetup",
 		text = "On the Crew page, adding a valid player name sends a crew offer and shows 'Waiting' under the name.",
-		source = "Wuber/UI/Driver/Wizard.lua (AddTyped, Person); Wuber/UI/Driver/Crew.lua",
+		source = "Wappi/UI/Driver/Wizard.lua (AddTyped, Person); Wappi/UI/Driver/Crew.lua",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
@@ -319,7 +319,7 @@ return function(Hunt)
 		id = "b4setup.no_start_with_nobody",
 		area = "DriverSetup",
 		text = "On the setup with nobody in the group there is no Start, and its button takes nobody into the crew: riders see nothing until the helpers are there.",
-		source = "Wuber/UI/Driver/Wizard.lua (the one button)",
+		source = "Wappi/UI/Driver/Wizard.lua (the one button)",
 		kind = "scenario",
 		needs = { role = "warlock", saved = "fresh", group = "solo", ride = "none" },
 		check = function(ctx)
@@ -345,7 +345,7 @@ return function(Hunt)
 		id = "b4setup.start_saves_and_persists",
 		area = "DriverSetup",
 		text = "Clicking Start with two friends in the group marks the setup complete, the player can summon, the console is there, and it is still there after /reload.",
-		source = "Wuber/UI/Driver/Wizard.lua (Start); Wuber/UI/Driver/State.lua (D.Mode)",
+		source = "Wappi/UI/Driver/Wizard.lua (Start); Wappi/UI/Driver/State.lua (D.Mode)",
 		kind = "scenario",
 		needs = { role = "warlock", saved = "fresh", group = "solo", ride = "none" },
 		check = function(ctx)
@@ -386,7 +386,7 @@ return function(Hunt)
 		id = "b4setup.wizard_step3_reorder_and_whoever_first",
 		area = "DriverSetup",
 		text = "With 'Choose who summons' on, on Step 3 with two Warlocks in the crew, the up/down arrows reorder main caster and 'Whoever clicks first' toggles caster mode.",
-		source = "Wuber/UI/Driver/Wizard.lua:548-576,638-685",
+		source = "Wappi/UI/Driver/Wizard.lua:548-576,638-685",
 		kind = "scenario",
 		needs = { role = "warlock", saved = "fresh" },
 		check = function(ctx)
@@ -449,7 +449,7 @@ return function(Hunt)
 		id = "b4setup.wizard_enter_step3_direct",
 		area = "DriverSetup",
 		text = "With 'Choose who summons' on, opening the wizard with step 3 lands directly on Step 3 ('Who summons?') with CurrentScreen() == 'wizard'.",
-		source = "Wuber/UI/Driver/Wizard.lua:863-878",
+		source = "Wappi/UI/Driver/Wizard.lua:863-878",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
@@ -477,7 +477,7 @@ return function(Hunt)
 		id = "b4setup.switcher_business_rows_and_back",
 		area = "DriverSetup",
 		text = "Clicking each 'Your business' row on the console opens its screen and clicking Back returns to the console.",
-		source = "Wuber/UI/Driver/Build.lua:589-594; Wuber/UI/Driver/Console.lua:79-138; Wuber/UI/Driver/Screens.lua:148-151",
+		source = "Wappi/UI/Driver/Build.lua:589-594; Wappi/UI/Driver/Console.lua:79-138; Wappi/UI/Driver/Screens.lua:148-151",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)
@@ -524,7 +524,7 @@ return function(Hunt)
 		id = "b4setup.switcher_mode_bar_sell_and_raid",
 		area = "DriverSetup",
 		text = "Clicking 'Raid summons' and 'Sell summons' on the mode bar switches DR.Mode() between 'raid' and 'sell'.",
-		source = "Wuber/UI/Driver/Build.lua:628-638,705-713; Wuber/UI/Driver/Draw.lua:237-240",
+		source = "Wappi/UI/Driver/Build.lua:628-638,705-713; Wappi/UI/Driver/Draw.lua:237-240",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		check = function(ctx)

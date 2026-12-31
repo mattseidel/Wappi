@@ -1,5 +1,5 @@
 -- tools/marks.lua: the three marked parts of a screen file (version 3), checked against what each may do.
---   lua5.1 tools/marks.lua [--missing] [<file>...]     (from the repo root; no file: every .lua under Wuber/UI)
+--   lua5.1 tools/marks.lua [--missing] [<file>...]     (from the repo root; no file: every .lua under Wappi/UI)
 -- A screen file has `-- [data]`, `-- [acts]`, `-- [draw]` in this order, each at most once, and `-- [end]` after the last:
 --   [data]  may read the engine and use the word functions; it may not touch a frame, T or FX, write anything or send anything
 --   [acts]  may call the engine, write settings and open a screen; it may not touch the screen's frames
@@ -30,7 +30,7 @@ M.VERBS = set("Set Toggle Send Save Post Ask Request Cancel Accept Decline Open 
 M.GAME = set("SendChatMessage SendAddonMessage InviteUnit UninviteUnit LeaveParty AcceptGroup DeclineGroup PlaySound PlaySoundFile StopSound "
 	.. "StaticPopup_Show StaticPopup_Hide SetRaidTarget CastSpellByName UseItemByName PickupPlayerMoney SetTradeMoney AcceptTrade "
 	.. "ChatFrame_OpenChat C_Timer ReloadUI SetCVar JoinChannelByName LeaveChannelByName hooksecurefunc")
-M.SAVED = set("WuberDB WuberCharDB")
+M.SAVED = set("WappiDB WappiCharDB")
 M.STRINGS = set("format gsub find sub lower upper match gmatch rep byte len reverse")
 -- methods of a frame, a text, a picture, an animation, and of the shared parts of version 3
 M.FRAME = set("SetText SetFormattedText SetPoint SetAllPoints ClearAllPoints SetSize SetWidth SetHeight SetScale SetAlpha SetShown Show Hide "
@@ -294,11 +294,11 @@ local function read(p) local f = io.open(p, "rb") local s = f and f:read("*a") i
 
 function M.files(root)
 	local windows = package.config:sub(1, 1) == "\\"
-	local dir = root .. "/Wuber/UI"
+	local dir = root .. "/Wappi/UI"
 	local p = io.popen(windows and ('dir /s /b /a-d "' .. dir:gsub("/", "\\") .. '" 2>nul') or ('find "' .. dir .. '" -type f 2>/dev/null'))
 	local out = {}
 	for line in (p and p:read("*a") or ""):gmatch("[^\r\n]+") do
-		local rel = line:gsub("\\", "/"):match("(Wuber/UI/.*%.lua)$")
+		local rel = line:gsub("\\", "/"):match("(Wappi/UI/.*%.lua)$")
 		if rel then out[#out + 1] = rel end
 	end
 	if p then p:close() end

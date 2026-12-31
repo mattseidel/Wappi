@@ -5,7 +5,7 @@
 --   pay_guild_baller  the same with BALLER MODE on: +5g is all there is to type
 --   tracker_guild     the ride screen on a guild ride before landing: no fare in the driver row's slot
 --   console_guild     the driver console with a landed guild rider: "Guildie: on the house", and (3.0.0) one who did not book: the
---                     note "Guildie: free with Wuber"
+--                     note "Guildie: free with Wappi"
 --   trips_guild       Trips with the newest trip a guild ride: "On the house"
 --   settings_guild_seen  Settings, Driving: "What riders see about you" with its guild line, the setting on
 -- Installed by tests/layout/extra_screens.lua, so each works alone (--screen pay_guild) and in a sweep; its words are
@@ -110,7 +110,7 @@ function X.install(L, W)
 				if type(c) ~= "table" then return "no landed demo rider" end
 				shotStub(c, "gifted", true)
 				shotStub(c, "guildHouse", true)
-				local note = w.L["Guildie: free with Wuber"]
+				local note = w.L["Guildie: free with Wappi"]
 				local other
 				for _, o in pairs(cs) do if o ~= c and o.state == "joined" and not o.crewRide and (not other or o.key < other.key) then other = o end end
 				if not other then return "no demo rider who is ready to summon" end
@@ -118,7 +118,7 @@ function X.install(L, W)
 				local D = w.Driver
 				if type(D) == "table" and type(D.RefreshNow) == "function" then D.RefreshNow() elseif type(D) == "table" and type(D.Refresh) == "function" then D.Refresh(true) end
 				if drawn(w.L["Guildie: on the house"]) == false then return "no \"Guildie: on the house\" on the console" end
-				if drawn(note) == false then return "no \"Guildie: free with Wuber\" on the console" end
+				if drawn(note) == false then return "no \"Guildie: free with Wappi\" on the console" end
 				return true
 			end })
 		added[#added + 1] = "console_guild"
@@ -152,7 +152,7 @@ function X.install(L, W)
 	local function saidInTip(w, text)
 		local st = w.UI.settings
 		for _, r in ipairs(type(st) == "table" and type(st.rows) == "table" and st.rows or {}) do
-			local tip = type(r.wuberTip) == "table" and r.wuberTip.text
+			local tip = type(r.wappiTip) == "table" and r.wappiTip.text
 			if type(tip) == "string" and tip:find(text, 1, true) then return true end
 		end
 		return false
@@ -174,7 +174,7 @@ function X.install(L, W)
 				if not okp then P = nil end
 				r = L.PhotoOpenSetting(w.UI, P, w.L["What riders see about you"])
 				if r ~= true then return r end
-				local line = w.L["While you are open with \"Guild rides on the house\" on, every Wuber user on your realm and faction can also see that guildies who book you with Wuber ride free."]
+				local line = w.L["While you are open with \"Guild rides on the house\" on, every Wappi user on your realm and faction can also see that guildies who book you with Wappi ride free."]
 				if not saidInTip(w, line) then return "the guild line is not in the row's tooltip" end
 				return true
 			end }

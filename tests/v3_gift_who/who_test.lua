@@ -1,13 +1,13 @@
 -- 3.0.0: whom Skip and Gift ride are about. A rider was summoned, the next one waits, and both buttons were about the next one: a gift or a
 -- skip went to somebody the driver did not mean. With one rider a click does it, as before. With several it shows their names beside the
--- button (WuberNames, D.ShowNames), and a click on a name does it. Whole rides, the driver's window shut and the small bar under the big button.
+-- button (WappiNames, D.ShowNames), and a click on a name does it. Whole rides, the driver's window shut and the small bar under the big button.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local DAN, EVE, FAY = "Dan Miller", "Eve Moss", "Fay Long"
 
 local function bar(d)
-	local m = d.env.WuberDriveMini
+	local m = d.env.WappiDriveMini
 	m.dirty = true
 	d.W.Driver.UpdateMini()
 	return m
@@ -19,14 +19,14 @@ local function toasts(d)
 end
 -- the list as the driver sees it: "Dan · owes 1g | Eve · ready to summon"; nil: it is not open
 local function open(d)
-	local f = d.env.WuberNames
+	local f = d.env.WappiNames
 	if not (f and f:IsVisible() and f:GetAlpha() > 0.5) then return nil end
 	local out = {}
 	for _, r in ipairs(f.rows) do if r:IsVisible() then out[#out + 1] = r.label:GetText() .. ": " .. r.sub:GetText() end end
 	return table.concat(out, " | ")
 end
 local function row(d, word)
-	for _, r in ipairs(d.env.WuberNames.rows) do if r:IsVisible() and r.label:GetText():find(word, 1, true) then return r end end
+	for _, r in ipairs(d.env.WappiNames.rows) do if r:IsVisible() and r.label:GetText():find(word, 1, true) then return r end end
 	error("no " .. word .. " on the list: " .. tostring(open(d)), 2)
 end
 -- these words are on the screen
@@ -50,10 +50,10 @@ local function driving(o)
 	P.open(w, d)
 	d.W.Drive.SetOpt("autoTrade", false)
 	w:advance(2)
-	ok(not (d.env.WuberFrame and d.env.WuberFrame:IsShown()), "control: the window is shut")
+	ok(not (d.env.WappiFrame and d.env.WappiFrame:IsShown()), "control: the window is shut")
 	return w, d, d.W.Drive
 end
--- a rider without Wuber asks, and is invited while the group has a seat
+-- a rider without Wappi asks, and is invited while the group has a seat
 local function asks(w, d, name, seat)
 	w:addBot(name, { spot = "Orgrimmar", class = "WARRIOR", acceptsInvites = true, money = 500000 })
 	w:botWhisper(name, d, "summon to Ratchet pls")
@@ -88,7 +88,7 @@ for _, simple in ipairs({ false, true }) do
 		ok(not eve.gifted, "the click on the button gives nobody's ride away: not Eve's")
 		ok(not dan.gifted, "nor Dan's")
 		eq(open(d), "Dan: landed · owes 1g | Eve: ready to summon", "both names, the ride under way first")
-		eq(d.env.WuberNames.title:GetText(), "Gift this ride", "what a click on a name does")
+		eq(d.env.WappiNames.title:GetText(), "Gift this ride", "what a click on a name does")
 		local said = toasts(d)
 		d:clickOn(row(d, "Dan"))
 		w:advance(1)
@@ -108,7 +108,7 @@ test("skip who: Dan landed, Eve is next: Skip shows both names, and Eve's name t
 	w:advance(0.3)
 	ok(DR.customers[eve.key] == eve and DR.customers[dan.key] == dan, "the click on the button skips nobody")
 	eq(open(d), "Dan: landed · owes 1g | Eve: ready to summon", "both names")
-	eq(d.env.WuberNames.title:GetText(), "Skip this rider", "what a click on a name does")
+	eq(d.env.WappiNames.title:GetText(), "Skip this rider", "what a click on a name does")
 	local said = toasts(d)
 	d:clickOn(row(d, "Eve"))
 	w:advance(1)
@@ -278,7 +278,7 @@ test("skip who: a double click on the button opens the list and leaves it open; 
 	w:advance(1)
 	eq(DR.customers[dan.key], nil, "Dan is skipped")
 	ok(DR.customers[eve.key] == eve and DR.customers[fay.key] == fay, "and nobody else")
-	eq(d.env.WuberNames:IsShown(), false, "the list is gone")
+	eq(d.env.WappiNames:IsShown(), false, "the list is gone")
 	clean(w)
 end)
 
@@ -287,7 +287,7 @@ test("skip who: after a name the button is about the one who is left: her fare i
 	d:clickOn(bar(d).skip)
 	d:clickOn(row(d, "Eve"))
 	w:advance(0.1)
-	local m = d.env.WuberDriveMini
+	local m = d.env.WappiDriveMini
 	d:clickOn(m.skip)
 	w:advance(3)
 	d:clickOn(bar(d).skip)
@@ -319,26 +319,26 @@ test("gift who: a click elsewhere, Escape and the button again close the list, a
 		ok(open(d), "open")
 	end
 	opens()
-	d:clickOn(d.env.WuberDriveMini.gift)
+	d:clickOn(d.env.WappiDriveMini.gift)
 	eq(open(d), nil, "the button again")
 	opens()
 	eq(d:pressEscape(), true, "Escape has something to close")
 	eq(open(d), nil, "Escape")
 	opens()
-	d:clickOn(d.env.WuberDriveMini.rows[1])
+	d:clickOn(d.env.WappiDriveMini.rows[1])
 	eq(open(d), nil, "a click on something else")
 	opens()
-	d:clickOn(d.env.WuberDriveMini.skip)
-	eq(d.env.WuberNames.title:GetText(), "Skip this rider", "the other button: its own list")
+	d:clickOn(d.env.WappiDriveMini.skip)
+	eq(d.env.WappiNames.title:GetText(), "Skip this rider", "the other button: its own list")
 	ok(open(d), "open")
-	d:clickOn(d.env.WuberNames.title)
+	d:clickOn(d.env.WappiNames.title)
 	ok(open(d), "a click beside the names does nothing")
-	d.env.WuberDriveMini:Hide()
+	d.env.WappiDriveMini:Hide()
 	eq(open(d), nil, "the bar goes: the list goes with it")
 	ok(not dan.gifted and not eve.gifted and DR.customers[dan.key] and DR.customers[eve.key], "nobody got or lost anything")
 	w:advance(0.1)
 	local n = 0
-	for _, name in ipairs(d.env.UISpecialFrames) do if name == "WuberNames" then n = n + 1 end end
+	for _, name in ipairs(d.env.UISpecialFrames) do if name == "WappiNames" then n = n + 1 end end
 	eq(n, 1, "one place among what Escape closes")
 	clean(w)
 end)
@@ -373,7 +373,7 @@ end
 
 test("gift who: the list is on the screen and clear of the big button wherever that stands, and the bar never moves for it", function()
 	local w, d, DR = danAndEve()
-	local b, m = d.env.WuberDriveButton, d.env.WuberDriveMini
+	local b, m = d.env.WappiDriveButton, d.env.WappiDriveMini
 	local wide, high = d.env.UIParent:GetWidth(), d.env.UIParent:GetHeight()
 	for _, at in ipairs({ { 0.5, 0.9 }, { 0.5, 0.5 }, { 0, 1 }, { 1, 1 }, { 0, 0.3 }, { 1, 0.3 }, { 0.5, 0.26 } }) do
 		b:ClearAllPoints()
@@ -387,7 +387,7 @@ test("gift who: the list is on the screen and clear of the big button wherever t
 			d:clickOn(m[which])
 			w:advance(0.6)
 			ok(open(d), "open " .. says)
-			local f = d.env.WuberNames
+			local f = d.env.WappiNames
 			ok(apart(f, b), "clear of the big button " .. says)
 			ok(apart(f, m[which]), "and of its own " .. says)
 			local l, bt, r, t = rect(f)
@@ -406,7 +406,7 @@ end)
 -- middle, for two riders and for ten, at sizes up to the largest: whole on the screen, clear of the bar and of the big button, no name less.
 test("gift who: at a large size in every corner the list is whole on the screen and covers neither the bar nor the big button", function()
 	local w, d, DR = danAndEve()
-	local D, b, m = d.W.Driver, d.env.WuberDriveButton, d.env.WuberDriveMini
+	local D, b, m = d.W.Driver, d.env.WappiDriveButton, d.env.WappiDriveMini
 	local wide, high = d.env.UIParent:GetWidth(), d.env.UIParent:GetHeight()
 	local two = D.Whom("gift")
 	eq(#two, 2, "control: two riders")
@@ -432,7 +432,7 @@ test("gift who: at a large size in every corner the list is whole on the screen 
 					D.Whom = function() return whom end
 					ok(D.ShowNames("gift", "mini"), "open " .. says)
 					D.Whom = was
-					local f = d.env.WuberNames
+					local f = d.env.WappiNames
 					local l, bt, r, t = rect(f)
 					local e = d.env.UIParent:GetEffectiveScale()
 					local names = 0
@@ -455,7 +455,7 @@ end)
 
 test("gift who: no side has room for all the names: fewer of them, whole, and the rest counted in the same words", function()
 	local w, d, DR = danAndEve()
-	local D, b, m = d.W.Driver, d.env.WuberDriveButton, d.env.WuberDriveMini
+	local D, b, m = d.W.Driver, d.env.WappiDriveButton, d.env.WappiDriveMini
 	local wide, high = d.env.UIParent:GetWidth(), d.env.UIParent:GetHeight()
 	local two, ten = D.Whom("gift"), {}
 	for i = 1, 10 do ten[i] = two[i % 2 + 1] end
@@ -467,10 +467,10 @@ test("gift who: no side has room for all the names: fewer of them, whole, and th
 	bar(d)
 	D.Whom = function() return ten end
 	ok(D.ShowNames("gift", "mini"), "it opens")
-	local f, names = d.env.WuberNames, 0
+	local f, names = d.env.WappiNames, 0
 	for _, x in ipairs(f.rows) do if x:IsShown() then names = names + 1 end end
 	ok(names >= 2 and names < 8, "fewer names: " .. names)
-	eq(f.more:GetText(), d.W.Lf("+%d more in Wuber's Drive tab", 10 - names), "the rest is counted")
+	eq(f.more:GetText(), d.W.Lf("+%d more in Wappi's Drive tab", 10 - names), "the rest is counted")
 	local l, bt, r, t = rect(f)
 	local e = d.env.UIParent:GetEffectiveScale()
 	ok(l >= -0.6 and bt >= -0.6 and r <= wide * e + 0.6 and t <= high * e + 0.6, "on the screen")
@@ -495,10 +495,10 @@ test("gift who: the button at the end of the Drive tab's status line shows the n
 	d:clickOn(v.skip)
 	w:advance(0.3)
 	eq(open(d), "Eve: landed · owes 1g | Dan: landed · owes 1g", "the names")
-	ok(apart(d.env.WuberNames, d.env.WuberDriveButton), "clear of the big button")
+	ok(apart(d.env.WappiNames, d.env.WappiDriveButton), "clear of the big button")
 	eq(d:pressEscape(), true, "Escape")
 	eq(open(d), nil, "closes the list")
-	eq(d.env.WuberFrame:IsShown(), true, "and leaves the window")
+	eq(d.env.WappiFrame:IsShown(), true, "and leaves the window")
 	w:advance(1)
 	d:clickOn(v.skip)
 	d:clickOn(row(d, "Dan"))
@@ -512,7 +512,7 @@ test("gift who: the button at the end of the Drive tab's status line shows the n
 	eq(eve.gifted, true, "one click")
 	w:advance(1)
 	d:pressEscape()
-	eq(d.env.WuberFrame:IsShown(), false, "and Escape closes the window as ever")
+	eq(d.env.WappiFrame:IsShown(), false, "and Escape closes the window as ever")
 	clean(w)
 end)
 
@@ -570,9 +570,9 @@ test("gift who: with names hidden the list shows none", function()
 	local says = open(d)
 	ok(says and says:find("Rider ", 1, true), "numbers: " .. tostring(says))
 	for _, word in ipairs({ "Dan", "Miller", "Eve", "Moss" }) do ok(not says:find(word, 1, true), word .. " is hidden: " .. says) end
-	d:hoverOn(d.env.WuberNames.rows[1])
+	d:hoverOn(d.env.WappiNames.rows[1])
 	for _, text in ipairs(d:visibleTexts()) do ok(not text:find("Miller", 1, true) and not text:find("Dan", 1, true), "nor in the tooltip: " .. text) end
-	d:clickOn(d.env.WuberNames.rows[1])
+	d:clickOn(d.env.WappiNames.rows[1])
 	ok(dan.gifted and not eve.gifted, "the first is Dan")
 	clean(w)
 end)
@@ -609,15 +609,15 @@ test("gift who: a crew with two Warlocks, each with a rider under way: both wind
 	P.reach(w, eve, "ingroup")
 	for _, c in ipairs({ second, cap }) do
 		c.W.db.dragTipSeen = true
-		if c.env.WuberFrame and c.env.WuberFrame:IsShown() then c.W.UI.Toggle(false) end
+		if c.env.WappiFrame and c.env.WappiFrame:IsShown() then c.W.UI.Toggle(false) end
 		w:advance(1)
 		c:clickOn(bar(c).gift)
 		local says = open(c) or "no list"
 		local d, e = says:find("Dan", 1, true), says:find("Eve", 1, true)
 		ok(d and e and d < e, c.player.name .. ": Dan, who landed, then Eve: " .. says)
-		c:clickOn(c.env.WuberDriveMini.gift)
+		c:clickOn(c.env.WappiDriveMini.gift)
 		w:advance(0.6)
-		if open(c) then c:clickOn(c.env.WuberDriveMini.gift) end
+		if open(c) then c:clickOn(c.env.WappiDriveMini.gift) end
 	end
 	w:advance(1)
 	cap:clickOn(bar(cap).gift)
@@ -628,7 +628,7 @@ test("gift who: a crew with two Warlocks, each with a rider under way: both wind
 		ok(not x or x.gifted, c.player.name .. ": Dan's ride is the gift")
 		ok(y and not y.gifted and c.W.Drive.Due(y) > 0, c.player.name .. ": Eve pays")
 	end
-	ok(dan.W.ride and dan.W.ride.gifted, "Dan's Wuber heard it")
+	ok(dan.W.ride and dan.W.ride.gifted, "Dan's Wappi heard it")
 	ok(not (eve.W.ride and eve.W.ride.gifted), "Eve's did not")
 	T.clean(w)
 end)

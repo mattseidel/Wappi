@@ -92,7 +92,7 @@ test("v3 done page: no victory for a ride that was not paid, also when that is k
 	eq(s.hero.token, nil, "stops at once")
 	eq(s.hero.look, "shut")
 	eq(s.thanks:IsVisible(), false)
-	eq(s.title.wuberText, "Ride ended")
+	eq(s.title.wappiText, "Ride ended")
 	w:advance(3)
 	T.clean(w)
 end)
@@ -102,7 +102,7 @@ test("v3 done page: the next driver is picked in the click, before the page is d
 		W.drivers["bea jones"] = { name = "Bea Jones", key = "bea jones", dest = "Undercity", price = 20000, state = "open", team = 3, service = "Bea's Rides", heard = r.env.GetTime() }
 	end)
 	eq(s.hero.look, "shut")
-	eq(s.alt.price.wuberText, "2g")
+	eq(s.alt.price.wappiText, "2g")
 	local order, picked, show = {}, W.UI.Picked, W.UI.Show
 	W.UI.Picked = function(what, ...) order[#order + 1] = "picked " .. what return picked(what, ...) end
 	W.UI.Show = function(what, key) order[#order + 1] = what .. " " .. tostring(key) return show(what, key) end
@@ -117,10 +117,10 @@ end)
 test("v3 done page: words too long for one line break in the middle, or between their two halves", function()
 	local w, _, W, s = page("done", "done", { paid = 5000, saved = 840 })
 	eq(s.savedPill.words, "You saved about 14 min of flying · saved to your trips")
-	eq(s.saved.wuberText, "You saved about 14 min of flying\nsaved to your trips")
+	eq(s.saved.wappiText, "You saved about 14 min of flying\nsaved to your trips")
 	W.ride.saved = 0
 	W.UI.RefreshNow()
-	eq(s.saved.wuberText, "Saved to your trips")
+	eq(s.saved.wappiText, "Saved to your trips")
 	T.clean(w)
 end)
 
@@ -130,13 +130,13 @@ test("v3 sorry page: two sentences get a line each, and come back whole when oth
 	local function lines(words)
 		s.sub:SetText(words)
 		s.sub.row:Fit(324)
-		return s.sub.wuberText
+		return s.sub.wappiText
 	end
 	eq(lines("Drivers sometimes step away. Try another one."), "Drivers sometimes step away.\nTry another one.")
 	eq(lines("Try another one."), "Try another one.")
 	s.sub:SetText("Nothing to pay. Pick another driver right here.")
 	s.sub.row:Fit(324)
 	s.sub.row:Fit(600)
-	eq(s.sub.wuberText, "Nothing to pay. Pick another driver right here.", "a wider page has room for both in one line")
+	eq(s.sub.wappiText, "Nothing to pay. Pick another driver right here.", "a wider page has room for both in one line")
 	T.clean(w)
 end)

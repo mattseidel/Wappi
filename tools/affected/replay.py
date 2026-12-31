@@ -25,7 +25,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-LUA = os.environ.get("WUBER_LUA", "lua5.1")
+LUA = os.environ.get("WAPPI_LUA", "lua5.1")
 TOOLS = ("chunks.lua", "record.lua", "select.lua")
 
 
@@ -51,7 +51,7 @@ def checkout(tree, commit):
 def part_file(p):
     """a test file's path from the root (tools/affected/chunks.lua, C.partFile)"""
     bits = p.split("/", 2)
-    return "Wuber/Features/%s/tests/%s.lua" % (bits[1], bits[2]) if len(bits) == 3 and bits[0] == "features" else "tests/%s.lua" % p
+    return "Wappi/Features/%s/tests/%s.lua" % (bits[1], bits[2]) if len(bits) == 3 and bits[0] == "features" else "tests/%s.lua" % p
 
 
 def parts_of(tree, names):
@@ -66,7 +66,7 @@ def parts_of(tree, names):
     found = {}
 
     runner = os.path.join(tree, "tests", "run.lua")
-    old = "WUBER_LIST_PARTS" not in text  # a tree from before the listing: its runner gets one for the question, a part at a time
+    old = "WAPPI_LIST_PARTS" not in text  # a tree from before the listing: its runner gets one for the question, a part at a time
 
     def ask(some):
         if old:
@@ -86,7 +86,7 @@ def parts_of(tree, names):
                     f.write(text)
             return
         for i in range(0, len(some), 200):
-            _, out = sh([LUA, "tests/run.lua", "--files=" + ",".join(some[i:i + 200])], tree, {"WUBER_LIST_PARTS": "1"})
+            _, out = sh([LUA, "tests/run.lua", "--files=" + ",".join(some[i:i + 200])], tree, {"WAPPI_LIST_PARTS": "1"})
             for line in out.splitlines():
                 bits = line.rstrip("\r").split("\t", 2)
                 if len(bits) == 3 and bits[0] == "PART" and bits[2] in names:
@@ -141,7 +141,7 @@ def one(run, base_tree, merge_tree, cache):
                 f.write(lines[2])
     if red is None:
         code, text = sh([LUA, "tools/affected/record.lua", "--out=tests/out/affected/record-1-of-1.txt", "--files=" + ",".join(same)], base_tree,
-                        {"WUBER_LOGIN_MEM_WARN": "1", "WUBER_FLOOR_SEEDS": "2", "WUBER_PR_DIET": "1"})
+                        {"WAPPI_LOGIN_MEM_WARN": "1", "WAPPI_FLOOR_SEEDS": "2", "WAPPI_PR_DIET": "1"})
         red = {l[6:].strip() for l in text.splitlines() if l.startswith("FAIL  ")}
         if cache:
             with open(kept, "w", encoding="utf-8", newline="\n") as f:

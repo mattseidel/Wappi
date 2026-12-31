@@ -20,7 +20,7 @@ local function show(r, Mod, info, wide)
 end
 
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
-local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
+local function said(time, cost) return cost:IsShown() and time.wappiText .. " · " .. cost.wappiText or time.wappiText end
 
 test("r46 i: the summon side says about, no tilde, for seconds and minutes", function()
 	local w, r, W, Mod = setup()

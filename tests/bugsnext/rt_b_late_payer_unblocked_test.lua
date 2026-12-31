@@ -25,7 +25,7 @@ local function leftAndBlocked()
 	eq(DR.Find(TESTCHAR).state, "arrived", "control: the rider landed")
 	r.env.C_PartyInfo.LeaveParty()
 	w:advance(4)
-	local e = DR.BlockEntry(DR.Find(TESTCHAR) and DR.Find(TESTCHAR).key or "wuber testcharacter")
+	local e = DR.BlockEntry(DR.Find(TESTCHAR) and DR.Find(TESTCHAR).key or "wappi testcharacter")
 	ok(e and tostring(e.reason):find("left without paying", 1, true), "control: left owing, blocked as a non-payer")
 	return w, d, r, DR
 end
@@ -37,7 +37,7 @@ test("rt b: a blocked non-payer who then pays the whole fare by trade is no long
 	w:tradeAccept(d) w:tradeAccept(r)
 	w:advance(3)
 	eq(DR.session.copper, 10000, "control: the fare was counted")
-	local e = DR.BlockEntry("wuber testcharacter")
+	local e = DR.BlockEntry("wappi testcharacter")
 	eq(e, nil, "paid in full: still blocked for '" .. tostring(e and e.reason) .. "'")
 	T.clean(w)
 end)

@@ -2,7 +2,7 @@
 --   local Behind = dofile("tests/v3_home/behind.lua")
 --   Behind.hits(H, E, client) -> { { kind = "behind", what, detail, key }, ... }     Behind.portals(H, E, client) -> the portals on screen
 --   Behind.wrap(H, E)         -> E.check adds them to its hits; returns an undo function
--- For every portal on screen (W.FX.Portal marks its frame: wuberFX, kind "portal"), every text, every button, every box to type in and
+-- For every portal on screen (W.FX.Portal marks its frame: wappiFX, kind "portal"), every text, every button, every box to type in and
 -- every drawn row that takes the mouse, if it shares room with it, must
 --   1. be drawn above it by strata or frame level. The same level is a hit too: there the game draws in an order nobody promised;
 --   2. not let it through: what lies between the portal and the words (the button's own fill, a card) covers it, Behind.THROUGH at most.
@@ -31,7 +31,7 @@ function Behind.portals(H, E, c)
 	local S, order, out = H.state, orderOf(c), {}
 	local of = {}
 	for _, p in ipairs(c.widgets) do
-		if S[p] and S[p].kind == "frame" and rawget(p, "kind") == "portal" and rawget(p, "wuberFX") and H.visible(p) then of[p] = {} end
+		if S[p] and S[p].kind == "frame" and rawget(p, "kind") == "portal" and rawget(p, "wappiFX") and H.visible(p) then of[p] = {} end
 	end
 	for _, t in ipairs(c.widgets) do
 		local list = S[t] and S[t].otype == "Texture" and of[S[t].parent]

@@ -87,7 +87,7 @@ test("v300 summon went out: my cast still ran after the /reload and broke with n
 	T.clean(w)
 end)
 
--- One Warlock alone, two clickers without Wuber. What this window keeps of the casts it sees (Drive.Cast, summonWay) is other
+-- One Warlock alone, two clickers without Wappi. What this window keeps of the casts it sees (Drive.Cast, summonWay) is other
 -- Warlocks' alone: never its own, also not when the game names me by my raid unit, and not after a /reload.
 for _, case in ipairs({ { "in a party" }, { "in a raid, where the game names me by my raid unit too", raid = true } }) do
 	test("v300 summon went out: a Warlock alone " .. case[1] .. ": a /reload in the summon, the fare is due and paid once as before", function()
@@ -240,7 +240,7 @@ test("v300 summon went out: a cast over my own open portal loses the first rider
 	eq(P.rowState(who.cap, DAN), "waiting", "Dan's summon went out")
 	wentOut(w, 0, "the first rider's was lost")
 	eq(who.r.player.pendingSummon, nil, "control: no box at the first rider")
-	ok(who.cap.W.Drive.Plan().title:find("Wuber", 1, true), "the first rider is next: " .. who.cap.W.Drive.Plan().title)
+	ok(who.cap.W.Drive.Plan().title:find("Wappi", 1, true), "the first rider is next: " .. who.cap.W.Drive.Plan().title)
 	P.cast(w, who.cap, P.RIDER)
 	P.portal(w, who.second, who.clicker)
 	w:advance(3)

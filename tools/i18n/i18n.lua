@@ -1,13 +1,13 @@
--- tools/i18n/i18n.lua: Wuber's translation tools (localisation, target 2.5.0). Pure Lua 5.1.
+-- tools/i18n/i18n.lua: Wappi's translation tools (localisation, target 2.5.0). Pure Lua 5.1.
 -- Adapted from Polestar's forge i18n (keys, sync, check: tools/lib/i18n/*.js, rust/crates/forge-i18n),
--- Copyright (c) 2026 The Polestar authors, GPL-3.0 (docs/THIRD-PARTY.md). Modified for Wuber: one Lua tool
--- instead of Rust and JavaScript; the files are Wuber/Locales/<locale>.lua (a function filling L); the
+-- Copyright (c) 2026 The Polestar authors, GPL-3.0 (docs/THIRD-PARTY.md). Modified for Wappi: one Lua tool
+-- instead of Rust and JavaScript; the files are Wappi/Locales/<locale>.lua (a function filling L); the
 -- English of every text the code does not yet send through W.L is listed too (as "not converted yet"), so the
 -- translators can start before the code is done; a check of width, colour codes and the glossary.
 --
 --   lua5.1 tools/i18n/i18n.lua keys                 every key in the code: file:line, kind and the English
 --   lua5.1 tools/i18n/i18n.lua inventory [--by-file|--rows]  the player-facing literals, grouped (sizes the work)
---   lua5.1 tools/i18n/i18n.lua sync [<locale>...]    write Wuber/Locales/<locale>.lua (keeps every translation)
+--   lua5.1 tools/i18n/i18n.lua sync [<locale>...]    write Wappi/Locales/<locale>.lua (keeps every translation)
 --   lua5.1 tools/i18n/i18n.lua check [<locale>...] [--lenient]   FAIL on a missing, extra or doubled key, a broken format,
 --                                                    colour code, texture or line break, a banned word, a
 --                                                    known width overrun; WARN where the glossary's word is
@@ -51,7 +51,7 @@ end
 -- folders: a feature brings its own words (tools/features.lua checks them with LIB.keysOf and LIB.checkFile).
 function LIB.addonFiles(root)
 	root = root or ROOT
-	local toc = readAll(root .. "/Wuber/Wuber.toc") or ""
+	local toc = readAll(root .. "/Wappi/Wappi.toc") or ""
 	local out = {}
 	for line in toc:gmatch("[^\r\n]+") do
 		local f = line:match("^%s*([^#%s][^\r\n]-%.lua)%s*$")
@@ -199,7 +199,7 @@ local function keysIn(files, read)
 end
 function LIB.codeKeys(root)
 	root = root or ROOT
-	return keysIn(LIB.addonFiles(root), function(f) return readAll(root .. "/Wuber/" .. f) end)
+	return keysIn(LIB.addonFiles(root), function(f) return readAll(root .. "/Wappi/" .. f) end)
 end
 -- the keys of these files only (texts: { { file, text }, ... }) and Russian's "plural few: " keys among them
 function LIB.keysOf(texts)
@@ -219,7 +219,7 @@ end
 
 local WIDGET = {}
 for w in ("Frame Button Texture FontString EditBox ScrollFrame Slider CheckButton StatusBar Model Cooldown Line " ..
-	"MaskTexture Animation Alpha Translation Rotation Scale Path Flipbook Dialog Tooltip Minimap Center Wuber"):gmatch("%S+") do
+	"MaskTexture Animation Alpha Translation Rotation Scale Path Flipbook Dialog Tooltip Minimap Center Wappi"):gmatch("%S+") do
 	WIDGET[w] = true
 end
 -- calls whose string arguments are code, not words (events, frames, colours, patterns, protocol)
@@ -263,7 +263,7 @@ function LIB.classify(file, s)
 	for _, c in ipairs(CODE_CALLS) do
 		if s.before:find(c .. "%s*%(?%s*$") then return "english" end
 	end
-	if t:find("[Wuber]", 1, true) or t:find("[Wuber Eats]", 1, true) then return "english" end -- (the advert tags: sent in English)
+	if t:find("[Wappi]", 1, true) or t:find("[Wappi Eats]", 1, true) then return "english" end -- (the advert tags: sent in English)
 	if GAME_FILES[file] or GAME_TEXTS[t] then return "game" end
 	if s.before:find("%.%.%s*$") or (s.after or ""):find("^%s*%.%.") then return "concat" end
 	if t:find("%%[%-%+ #0]*%d*%.?%d*[sdif]") then return "format" end
@@ -275,7 +275,7 @@ function LIB.inventory(root)
 	root = root or ROOT
 	local rows = {}
 	for _, f in ipairs(LIB.addonFiles(root)) do
-		local src = readAll(root .. "/Wuber/" .. f)
+		local src = readAll(root .. "/Wappi/" .. f)
 		if src then
 			for _, s in ipairs(LIB.strings(src)) do
 				local g = LIB.classify(f, s)
@@ -401,7 +401,7 @@ end
 
 local MODULE_HEADER = [[
 -- Module: Locales.%s
--- Purpose: the %s (%s) words of Wuber, machine translated (corrections welcome); Core/Locale.lua runs them on
+-- Purpose: the %s (%s) words of Wappi, machine translated (corrections welcome); Core/Locale.lua runs them on
 --   that client.
 -- API: W.LocalePacks.%s
 -- Internals: (none)
@@ -412,7 +412,7 @@ local MODULE_HEADER = [[
 ]]
 
 local HEADER = [[
--- %s (%s): Wuber's words. Machine translated, corrections welcome (see "Translations" in CONTRIBUTING.md).
+-- %s (%s): Wappi's words. Machine translated, corrections welcome (see "Translations" in CONTRIBUTING.md).
 -- Written by tools/i18n/i18n.lua sync; the translations are yours.
 -- Keys are the English text exactly as the code writes it: never change a key, translate the right-hand side.
 -- A line starting "-- L[" is not translated yet and shows in English: remove the "-- " and write the
@@ -472,7 +472,7 @@ function LIB.render(loc, keys, few, old)
 	return table.concat(out, "\n")
 end
 
-function LIB.localePath(root, loc) return (root or ROOT) .. "/Wuber/Locales/" .. loc .. ".lua" end
+function LIB.localePath(root, loc) return (root or ROOT) .. "/Wappi/Locales/" .. loc .. ".lua" end
 
 function LIB.sync(root, locs)
 	local keys, _, few = LIB.allKeys(root)
@@ -536,7 +536,7 @@ local function tokens(s)
 	return { colour = c, reset = r, picture = t, newline = n + bn }
 end
 
--- Words a translation may never hold: a web address (Wuber sends players to no site).
+-- Words a translation may never hold: a web address (Wappi sends players to no site).
 -- (21 Dec 2026, the maintainer: the word "free" is allowed, in English and every translation.)
 LIB.BANNED_ANY = { "www%.", "https?:", "%.com", "discord%.gg" }
 
@@ -545,7 +545,7 @@ function LIB.checkFile(loc, src, keys, few, opts)
 	opts = opts or {}
 	local fails, warns = {}, {}
 	if not src then
-		fails[1] = loc .. ": no file Wuber/Locales/" .. loc .. ".lua"
+		fails[1] = loc .. ": no file Wappi/Locales/" .. loc .. ".lua"
 		return fails, warns, { keys = #keys, translated = 0 }
 	end
 	local parsed = LIB.parseFile(src)
@@ -554,7 +554,7 @@ function LIB.checkFile(loc, src, keys, few, opts)
 		fails[#fails + 1] = loc .. ": does not compile: " .. tostring(err)
 	else
 		local W = { Module = function() return {} end }
-		local okRun, e2 = pcall(chunk, "Wuber", W)
+		local okRun, e2 = pcall(chunk, "Wappi", W)
 		local fn = okRun and W.LocalePacks and W.LocalePacks[loc]
 		if not okRun then fails[#fails + 1] = loc .. ": does not run: " .. tostring(e2)
 		elseif type(fn) ~= "function" then fails[#fails + 1] = loc .. ": sets no W.LocalePacks." .. loc
@@ -682,7 +682,7 @@ function LIB.keysMd(root)
 	local notes = LIB.loadData(root, "docs/localisation/notes.lua") or {}
 	local glossary = LIB.loadData(root, "docs/localisation/glossary.lua") or {}
 	local out = {
-		"# Wuber's translation keys",
+		"# Wappi's translation keys",
 		"",
 		"Written by \96lua5.1 tools/i18n/i18n.lua keysmd\96; do not edit by hand (context notes: \96docs/localisation/notes.lua\96,",
 		"widths: \96docs/localisation/widths.lua\96). Each key is the English text exactly as the code writes it. How to",

@@ -1,4 +1,4 @@
--- Tests of /wuber netreport (2.6.5): this session's network figures; since 3.0.0 they stand in the one bug report, whose sheet the
+-- Tests of /wappi netreport (2.6.5): this session's network figures; since 3.0.0 they stand in the one bug report, whose sheet the
 -- command opens. Loaded by tests/run.lua with its helper table T.
 --   The command opens the sheet and nothing is sent; NO NAME from the session's tables ever shows; the figures a
 --   minute; nothing yet; the figures fit one Discord message; tools/netreport-read.lua reads them out of the whole report.
@@ -51,15 +51,15 @@ local function noNames(text, words)
 	end
 	return n
 end
--- the whole bug report: "wuber" is its own word there, so each name is looked for as a word, and that one is left out
+-- the whole bug report: "wappi" is its own word there, so each name is looked for as a word, and that one is left out
 local function noNamesInAll(text, words)
 	local low = " " .. text:lower():gsub("[^%w\128-\255]+", " ") .. " "
 	for word in pairs(words) do
-		if word ~= "wuber" then ok(not low:find(" " .. word .. " ", 1, true), "a name is in the bug report: " .. word .. "\n" .. text) end
+		if word ~= "wappi" then ok(not low:find(" " .. word .. " ", 1, true), "a name is in the bug report: " .. word .. "\n" .. text) end
 	end
 end
 
-test("ui.netreport: /wuber netreport opens the one report, the figures in it; nothing is sent", function()
+test("ui.netreport: /wappi netreport opens the one report, the figures in it; nothing is sent", function()
 	local w, r = session()
 	local W, UI = r.W, r.W.UI
 	local before = sent(w)
@@ -78,7 +78,7 @@ test("ui.netreport: /wuber netreport opens the one report, the figures in it; no
 	r:type(f.copy.edit, "rubbish", false)
 	ok(not has(f.copy:Text(), "rubbish"), "read-only")
 	for _, c in ipairs({ f.copy.edit, f.close }) do
-		ok(c.wuberTip and c.wuberTip.title, "every control has a tooltip")
+		ok(c.wappiTip and c.wappiTip.title, "every control has a tooltip")
 	end
 	r:pressEscape()
 	ok(not UI.Bug.NetReportShown(), "Escape closes it")

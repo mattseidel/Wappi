@@ -18,10 +18,10 @@ prose-hype	\b(best|greatest|perfect) (summon )?addon\b	hype claim
 prose-compare	\b(unlike|better than|beats|faster than|smarter than) (the )?(other|any|every|all|those|most) (summon |warlock |ride )?(addons?|guides?|tools?)\b	comparison with other addons
 prose-compare	\bthe only (summon |warlock |ride )?addon\b	comparison with other addons
 prose-compare	\bno other addon\b	comparison with other addons
-# Price: Wuber's text says nothing about price (docs/RELEASING.md).
-price	\bwuber (is|stays|remains|will stay|will remain)( completely| totally| always| 100%)? free\b	price wording: say nothing about price
+# Price: Wappi's text says nothing about price (docs/RELEASING.md).
+price	\bwappi (is|stays|remains|will stay|will remain)( completely| totally| always| 100%)? free\b	price wording: say nothing about price
 price	\bfree of charge\b	price wording: say nothing about price
-# Other addons' names. Add the names of addons Wuber's text must not mention; OpenMap is Wuber's own named partner and is fine.
+# Other addons' names. Add the names of addons Wappi's text must not mention; OpenMap is Wappi's own named partner and is fine.
 names	\b(Questie|TomTom|Zygor|Shortest Path Forever|Atlas ?Loot)\b	another addon's name
 # Never public.
 private	\bjob[ -]?(no\.? ?)?#?[0-9]{3,5}\b	a job number

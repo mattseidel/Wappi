@@ -1,5 +1,5 @@
--- 2.9.5: OpenMap's public API: the nearest open driver on a dungeon's card, and a right-click on Wuber's button on its map
--- opens Wuber. Nothing is hooked on the world map for either.
+-- 2.9.5: OpenMap's public API: the nearest open driver on a dungeon's card, and a right-click on Wappi's button on its map
+-- opens Wappi. Nothing is hooked on the world map for either.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR = T.TESTCHAR
@@ -8,7 +8,7 @@ local function world()
 	local w = T.newWorld()
 	local c = T.rider(w, TESTCHAR, { openMap = { stitched = true } })
 	T.settle(w)
-	return w, c, c.openMap.sections.Wuber
+	return w, c, c.openMap.sections.Wappi
 end
 
 local function driver(c, name, dest, price, state)
@@ -33,7 +33,7 @@ test("openmap card: the nearest open driver, where they are and their price", fu
 	driver(c, "Sea Lock", "Undercity", 100)
 	driver(c, "Busy Lock", "Ratchet", 100, "busy")
 	local title, lines = section(card("Wailing Caverns"))
-	eq(title, "Wuber", "the title")
+	eq(title, "Wappi", "the title")
 	eq(#lines, 1, "one line")
 	ok(lines[1]:find("Near Lock", 1, true), "the nearest, not the cheapest: " .. lines[1])
 	ok(lines[1]:find("Crossroads", 1, true), "where they take you")
@@ -49,7 +49,7 @@ test("openmap card: hidden drivers, drivers switched off on the map, unknown dun
 	local w, c, section = world()
 	local W = c.W
 	local d = driver(c, "Near Lock", "Crossroads", 9000)
-	eq(section(card("The Deadmines")), nil, "a dungeon Wuber has no place for")
+	eq(section(card("The Deadmines")), nil, "a dungeon Wappi has no place for")
 	eq(section(card("Orgrimmar")), nil, "a city is no dungeon")
 	eq(section(nil), nil, "no info")
 	eq(section({}), nil, "no instances")
@@ -58,7 +58,7 @@ test("openmap card: hidden drivers, drivers switched off on the map, unknown dun
 	eq(section(card("Wailing Caverns")), nil, "no price known")
 	d.price = 9000
 	W.db.mapPins = false
-	eq(section(card("Wailing Caverns")), nil, "Wuber drivers switched off on the map")
+	eq(section(card("Wailing Caverns")), nil, "Wappi drivers switched off on the map")
 	W.db.mapPins = true
 	W.db.hidden = { [d.key] = true }
 	eq(section(card("Wailing Caverns")), nil, "a hidden driver")
@@ -79,11 +79,11 @@ test("openmap card: wings and another language's names, through the game's own i
 	T.clean(w)
 end)
 
-test("openmap button: a right-click opens Wuber, a left-click is still the drivers' switch", function()
+test("openmap button: a right-click opens Wappi, a left-click is still the drivers' switch", function()
 	local w, c = world()
-	local W, t = c.W, c.openMap.toggles["Wuber.drivers"]
+	local W, t = c.W, c.openMap.toggles["Wappi.drivers"]
 	eq(type(t.onRightClick), "function", "a right-click of its own")
-	eq(t.rightClickTip, W.L["open Wuber"], "and its words")
+	eq(t.rightClickTip, W.L["open Wappi"], "and its words")
 	ok(not W.UI.IsShown(), "shut")
 	t.onRightClick()
 	w:advance(1)
@@ -103,7 +103,7 @@ test("openmap card: an OpenMap without dungeon sections, or one that raises, cha
 			env.OpenMapAPI.RegisterDungeonSection = f == "raises" and function() error("changed") end or nil
 		end })
 		T.settle(w)
-		ok(c.openMap.toggles["Wuber.drivers"], f .. ": the button is still there")
+		ok(c.openMap.toggles["Wappi.drivers"], f .. ": the button is still there")
 		ok(#c.openMap.callbacks >= 2, f .. ": and the map is still followed")
 		if f == "gone" then T.clean(w) end
 	end

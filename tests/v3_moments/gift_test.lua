@@ -3,7 +3,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local DRIVER, RIDER = "Mia Runner", "Wuber TestCharacter"
+local DRIVER, RIDER = "Mia Runner", "Wappi TestCharacter"
 
 -- o.closed: the window is shut; o.before(s): just before the ride is asked for
 local function scene(o)
@@ -19,8 +19,8 @@ local function scene(o)
 	ok(r.W.RequestRide("mia runner"), "requested")
 	w:advance(9)
 	local s = { w = w, d = d, r = r, W = r.W, DR = d.W.Drive, G = r.W.Mod("UI.Gift"), plays = {}, toasts = {}, sounds = {} }
-	s.c = s.DR.customers["wuber testcharacter"]
-	ok(s.c and s.c.wuberRide, "taken")
+	s.c = s.DR.customers["wappi testcharacter"]
+	ok(s.c and s.c.wappiRide, "taken")
 	eq(r.W.ride.price, 30000, "3g")
 	if r.W.UI.IsShown() ~= not o.closed then r.W.UI.Toggle(not o.closed) end
 	w:advance(8) -- (the toasts of the ride have gone)

@@ -14,7 +14,7 @@ end
 local function say(w, who, text, kind, chan) w:chatFrom(who, text, kind or "CHANNEL", chan or "Trade") end
 
 local function apiDrivers(r)
-	local api = r.env and r.env.WuberAPI
+	local api = r.env and r.env.WappiAPI
 	local ok, list = pcall(function() return api and api.Drivers and api.Drivers() or {} end)
 	return ok and type(list) == "table" and list or {}
 end
@@ -100,7 +100,7 @@ test("heard list: one row per sender, newest first, at most 8, gone after 300 se
 	T.clean(w)
 end)
 
-test("heard list: a Wuber driver, the player and a hidden seller never get a row", function()
+test("heard list: a Wappi driver, the player and a hidden seller never get a row", function()
 	local w, d, r = world(true)
 	d.W.Drive.SetOpen(true)
 	w:advance(5)
@@ -129,7 +129,7 @@ test("heard list: a heard seller is never a driver, never in a list, a count or 
 	eq(count(W.drivers), before.drivers, "W.drivers")
 	eq(#W.DriversSorted(), before.sorted, "W.DriversSorted")
 	eq(#W.UI.Drivers(), before.ui, "UI.Drivers")
-	eq(#apiDrivers(r), before.api, "WuberAPI.Drivers")
+	eq(#apiDrivers(r), before.api, "WappiAPI.Drivers")
 	eq(W.drivers[W.Key("Dan Seller")], nil, "not a driver")
 	eq(W.ride, before.ride, "no ride record")
 	T.clean(w)
@@ -157,7 +157,7 @@ test("heard whisper: the macro is built from the sender, the table's place and t
 	local W = r.W
 	local macro, to = W.Heard.Whisper(W.Key("Dan Seller"))
 	eq(to, "Dan-Seller", "the sender")
-	eq(macro, "WTB summon to Undercity for 2g", "the place and money are Wuber's own words")
+	eq(macro, "WTB summon to Undercity for 2g", "the place and money are Wappi's own words")
 	local m2 = W.Heard.Whisper(W.Key("Bea Seller"))
 	eq(m2, "WTB summon to Stratholme", "no price read: no 'for'")
 	eq(W.Heard.Whisper("nobody here"), nil, "gone")

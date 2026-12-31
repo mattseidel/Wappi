@@ -22,7 +22,7 @@ return {
 	-- (2.6.0) the Trophy shelf's button beside the Milestones heading of Trips (the Wrapped screens draw over the same page: TODO.lua)
 	{
 		id = "[circle] <Button> @Trips.lua",
-		srcName = "Trips.lua trophy shelf", srcMatch = S.src("Wuber/UI/Rider/Trips.lua", 'p.shelf = T.RoundButton(main.body, "trophy"'),
+		srcName = "Trips.lua trophy shelf", srcMatch = S.src("Wappi/UI/Rider/Trips.lua", 'p.shelf = T.RoundButton(main.body, "trophy"'),
 		on = "trips",
 		does = "The trophy button beside the Milestones heading opens the Trophy shelf.",
 		before = function(ctx)
@@ -36,20 +36,20 @@ return {
 	-- Window header, tab bar, and phone chrome controls (probed once on home)
 	{
 		id = "[circle] <Button> @Window.lua",
-		srcName = "Window.lua close", srcMatch = S.src("Wuber/UI/Window.lua", 'local close = T.RoundButton(top, "close"'),
+		srcName = "Window.lua close", srcMatch = S.src("Wappi/UI/Window.lua", 'local close = T.RoundButton(top, "close"'),
 		on = "home",
-		does = "Close button hides the Wuber window.",
+		does = "Close button hides the Wappi window.",
 		before = function(ctx)
 			return { shown = isShown(ctx.W.UI.state and ctx.W.UI.state.win) }
 		end,
 		check = function(ctx, before)
 			assert(before.shown == true, "window should be shown before clicking close")
-			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "close button did not hide Wuber window")
+			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "close button did not hide Wappi window")
 		end,
 	},
 	{
 		id = "[circle] <Button> @Window.lua",
-		srcName = "Window.lua gear", srcMatch = S.src("Wuber/UI/Window.lua", 'local gear = T.RoundButton(top, "gear"'),
+		srcName = "Window.lua gear", srcMatch = S.src("Wappi/UI/Window.lua", 'local gear = T.RoundButton(top, "gear"'),
 		on = "home",
 		does = "Gear button opens the Settings panel.",
 		before = function(ctx)
@@ -97,13 +97,13 @@ return {
 	{
 		id = "(no label) Phone.lua <Button> @Phone.lua",
 		on = "home",
-		does = "Home indicator bar at the bottom hides the Wuber window.",
+		does = "Home indicator bar at the bottom hides the Wappi window.",
 		before = function(ctx)
 			return { shown = isShown(ctx.W.UI.state and ctx.W.UI.state.win) }
 		end,
 		check = function(ctx, before)
 			assert(before.shown == true, "window should be shown before clicking home bar")
-			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "home bar did not hide Wuber window")
+			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "home bar did not hide Wappi window")
 		end,
 	},
 	{
@@ -172,7 +172,7 @@ return {
 	{
 		id = "Eats <Button> @Window.lua",
 		on = "home",
-		does = "Eats tab (3.0.0) switches the active tab to Wuber Eats.",
+		does = "Eats tab (3.0.0) switches the active tab to Wappi Eats.",
 		before = function(ctx)
 			return { tab = ctx.W.UI.state and ctx.W.UI.state.tab }
 		end,
@@ -184,13 +184,13 @@ return {
 	{
 		id = "[circle] <Button> @Minimap.lua",
 		on = "home",
-		does = "Minimap button toggles the Wuber window closed when open.",
+		does = "Minimap button toggles the Wappi window closed when open.",
 		before = function(ctx)
 			return { shown = isShown(ctx.W.UI.state and ctx.W.UI.state.win) }
 		end,
 		check = function(ctx, before)
 			assert(before.shown == true, "window should be shown before clicking minimap button")
-			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "minimap button did not hide Wuber window")
+			assert(not isShown(ctx.W.UI.state and ctx.W.UI.state.win), "minimap button did not hide Wappi window")
 		end,
 	},
 
@@ -377,7 +377,7 @@ return {
 	-- Help and Help Bug screens (help, help_bug)
 	{
 		id = "[circle] <Button> @Panel.lua",
-		srcName = "Panel.lua Help back", srcMatch = S.src("Wuber/UI/Settings/Panel.lua", 'local back = T.RoundButton(p, "back", 32, "card")', "local function newPage("),
+		srcName = "Panel.lua Help back", srcMatch = S.src("Wappi/UI/Settings/Panel.lua", 'local back = T.RoundButton(p, "back", 32, "card")', "local function newPage("),
 		on = "help",
 		does = "Help back button closes the Help panel.",
 		before = function(ctx)
@@ -391,25 +391,25 @@ return {
 	{
 		id = "Bug report <Button> @Find.lua",
 		on = "settings",
-		does = "Bug report opens the WuberBug report window.",
+		does = "Bug report opens the WappiBug report window.",
 		before = function(ctx)
-			return { shown = isShown(ctx.c.env.WuberBug) }
+			return { shown = isShown(ctx.c.env.WappiBug) }
 		end,
 		check = function(ctx, before)
-			assert(not before.shown, "WuberBug should be hidden before clicking Bug report")
-			assert(isShown(ctx.c.env.WuberBug), "Bug report did not open WuberBug")
+			assert(not before.shown, "WappiBug should be hidden before clicking Bug report")
+			assert(isShown(ctx.c.env.WappiBug), "Bug report did not open WappiBug")
 		end,
 	},
 	{
 		id = "Send feedback <Button> @Panel.lua",
 		on = "help_bug",
-		does = "Send feedback opens the WuberFeedback sheet.",
+		does = "Send feedback opens the WappiFeedback sheet.",
 		before = function(ctx)
-			return { shown = isShown(ctx.c.env.WuberFeedback) }
+			return { shown = isShown(ctx.c.env.WappiFeedback) }
 		end,
 		check = function(ctx, before)
-			assert(not before.shown, "WuberFeedback should be hidden before clicking Send feedback")
-			assert(isShown(ctx.c.env.WuberFeedback), "Send feedback did not open WuberFeedback")
+			assert(not before.shown, "WappiFeedback should be hidden before clicking Send feedback")
+			assert(isShown(ctx.c.env.WappiFeedback), "Send feedback did not open WappiFeedback")
 		end,
 	},
 }

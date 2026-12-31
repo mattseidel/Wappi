@@ -8,7 +8,7 @@
 --          key must survive an old player's saved table, and a session value must not look like a setting)
 --   lab    a changed lab/ file counts like a function of that name: the test files that name the file are picked too
 --
---   lua5.1 tools/reach-tests.lua --diff=<git diff -U0 of Wuber/ and lab/> --tree=<list of the repository's files>
+--   lua5.1 tools/reach-tests.lua --diff=<git diff -U0 of Wappi/ and lab/> --tree=<list of the repository's files>
 --                                [--budget=<s>] [--have=<part,part>] [--times=tests/fixtures/test-times.txt] [--why]   (from the repository root)
 --   --have: parts already picked (not printed, no budget spent on them)   --why: also what the budget left out
 -- Prints one line a test part, best first: "reach: <part><tab><reason>"; then "reached: ..." with the counts. It reads files
@@ -41,7 +41,7 @@ for w in (runText:match("NOT_AUTO = (%b{})") or ""):gmatch("([%w_]+) = true") do
 local tests = {}
 for _, p in ipairs(tree) do
 	local part = p:match("^tests/([%w_/]+)%.lua$")
-	local feature, name = p:match("^Wuber/Features/([%w_]+)/tests/([%w_]+_test)%.lua$") -- (a feature's own tests: docs/FEATURES.md)
+	local feature, name = p:match("^Wappi/Features/([%w_]+)/tests/([%w_]+_test)%.lua$") -- (a feature's own tests: docs/FEATURES.md)
 	if feature then
 		tests[#tests + 1] = { part = "features/" .. feature .. "/" .. name, text = slurp(p) or "" }
 	elseif part then
@@ -101,7 +101,7 @@ local function reach(name, level, text)
 end
 local code, blocks = {}, {} -- every Lua file of the addon and the Lab
 for _, p in ipairs(tree) do
-	if (p:match("^Wuber/.*%.lua$") and not p:match("^Wuber/Locales/") and not p:match("^Wuber/Features/[^/]+/tests/")) or p:match("^lab/.*%.lua$") then
+	if (p:match("^Wappi/.*%.lua$") and not p:match("^Wappi/Locales/") and not p:match("^Wappi/Features/[^/]+/tests/")) or p:match("^lab/.*%.lua$") then
 		code[p] = slurp(p) or ""
 		blocks[p] = blocksOf(code[p])
 	end
@@ -172,7 +172,7 @@ end
 -- saved: a db key written by an added line and written nowhere else
 local newKeys = {}
 for f, ls in pairs(added) do
-	if f:match("^Wuber/") then
+	if f:match("^Wappi/") then
 		for _, l in ipairs(ls) do
 			l = l:gsub("%-%-.*$", "")
 			local left = l:match("^(.-[^=~<>])=[^=]")
@@ -183,10 +183,10 @@ end
 for key, f in pairs(newKeys) do
 	local all, new = 0, 0
 	for p, text in pairs(code) do
-		if p:match("^Wuber/") then for _ in text:gmatch("db[%w_.]*%." .. key .. "%f[^%w_]") do all = all + 1 end end
+		if p:match("^Wappi/") then for _ in text:gmatch("db[%w_.]*%." .. key .. "%f[^%w_]") do all = all + 1 end end
 	end
 	for p, ls in pairs(added) do
-		if p:match("^Wuber/") then for _, l in ipairs(ls) do for _ in l:gmatch("db[%w_.]*%." .. key .. "%f[^%w_]") do new = new + 1 end end end
+		if p:match("^Wappi/") then for _, l in ipairs(ls) do for _ in l:gmatch("db[%w_.]*%." .. key .. "%f[^%w_]") do new = new + 1 end end end
 	end
 	local before = false -- (a line the change rewrote wrote or read it already)
 	for _, l in ipairs(removed) do before = before or l:find("db[%w_.]*%." .. key .. "%f[^%w_]") ~= nil end

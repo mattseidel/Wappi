@@ -1,4 +1,4 @@
--- Localisation of the sentences the driver and the network show (Wuber/Drive/*.lua, Wuber/Net/*.lua): with a German
+-- Localisation of the sentences the driver and the network show (Wappi/Drive/*.lua, Wappi/Net/*.lua): with a German
 -- language pack each whole sentence is one key with its values filled in, and an English client reads the old
 -- English byte for byte. Loaded by tests/run.lua (tests/locale is found by folder) with its helper table T.
 local T = ...
@@ -16,7 +16,7 @@ local KEYS = {
 	"Network: channel not joined, %d drivers by whisper.", "Network: channel not joined, %d driver by whisper.",
 	"%2$s rated the ride %1$d star.", "%2$s rated the ride %1$d stars.",
 	"%d Soul Shard left.", "%d Soul Shards left.", "Drain Soul a mob as it dies to make more.",
-	"Wuber reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages, so set your place and stations correctly first, and expect the odd wrong invite. Turn it on?",
+	"Wappi reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages, so set your place and stations correctly first, and expect the odd wrong invite. Turn it on?",
 }
 
 local function setup()
@@ -84,7 +84,7 @@ end
 
 local EN = {
 	["fare steps"] = "Type 50 in silver, then click Trade.",
-	["public warning"] = "Wuber reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages, so set your place and stations correctly first, and expect the odd wrong invite. Turn it on?",
+	["public warning"] = "Wappi reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages, so set your place and stations correctly first, and expect the odd wrong invite. Turn it on?",
 	["wouldDo"] = "nothing typed",
 	["cancast"] = "is not a Warlock",
 	["netstatus 3"] = "Network: channel not joined, 3 drivers by whisper.",
@@ -102,7 +102,7 @@ test("locale k driveNet: the English client reads the old sentences byte for byt
 	for _, e in ipairs(list) do
 		if e[1] == "mail line" then
 			seenMail = e[2]
-			eq(e[2], "Send " .. a.W.Money(5000) .. " to Mia Runner by mail, subject Wuber.", "mail line")
+			eq(e[2], "Send " .. a.W.Money(5000) .. " to Mia Runner by mail, subject Wappi.", "mail line")
 		else
 			eq(e[2], EN[e[1]], e[1])
 		end
@@ -121,7 +121,7 @@ test("locale k driveNet: the German pack's keys come through with the values fil
 		if label == "fare steps" then
 			eq(e[2], "DE:Type 50 in silver, then click Trade.", label)
 		elseif label == "mail line" then
-			eq(e[2], "DE:Send " .. a.W.Money(5000) .. " to Mia Runner by mail, subject Wuber.", label)
+			eq(e[2], "DE:Send " .. a.W.Money(5000) .. " to Mia Runner by mail, subject Wappi.", label)
 		elseif label == "shards 1" or label == "shards 2" then
 			eq(e[2], "DE:" .. en[i][2]:gsub(" Drain Soul.*", "") .. " DE:Drain Soul a mob as it dies to make more.", label)
 		else

@@ -22,7 +22,7 @@ return function(T)
 
 	local FILES = { ["UI.Driver.State"] = "UI/Driver/State.lua", ["UI.Driver.Console"] = "UI/Driver/Console.lua", ["UI.Driver.Raid"] = "UI/Driver/Raid.lua" }
 	function X.hasData(mod)
-		local text = T.readFile(H.ADDONS.Wuber .. "/" .. FILES[mod]) or error("no file for " .. mod)
+		local text = T.readFile(H.ADDONS.Wappi .. "/" .. FILES[mod]) or error("no file for " .. mod)
 		return text:find("\nfunction Mod.Data", 1, true) ~= nil
 	end
 	function X.view(mod, name, body)
@@ -67,7 +67,7 @@ return function(T)
 	function S:open() return self:button("Open", "button") end
 	-- (3.0.0: the state is said once: by the big button, "Closed", "Open · waiting for riders", or else by the line over it)
 	function S:says(word)
-		local big = self.env.WuberDriveButton
+		local big = self.env.WappiDriveButton
 		local title = big and H.visible(big) and P.plain(big.title:GetText() or "") or ""
 		local on = title == word or title:sub(1, #word + 2) == word .. " \194" or title:sub(1, #word + 1) == word .. ":"
 		local strip = self.D.ui.console.status.word
@@ -142,7 +142,7 @@ return function(T)
 	end
 
 	-- the big button lies on its place and takes the click there
-	function S:big() return self.d.env.WuberDriveButton end
+	function S:big() return self.d.env.WappiDriveButton end
 	function S:slot() return self.W.UI.DriveSlot() end
 	function S:docked(when)
 		local slot = self:slot()

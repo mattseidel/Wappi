@@ -7,7 +7,7 @@ local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local SPOT, LEA, DRU, CAL, RAY, RA = "Blackrock Mountain", "Lea Dorn", "Dru Oak", T.CAL, "Ray Ash", "Raider Ra"
 local key = P.key
 
--- Dru (a Druid, assist) runs raid summons with Cal; Ray has Wuber and is in no crew
+-- Dru (a Druid, assist) runs raid summons with Cal; Ray has Wappi and is in no crew
 local function raid()
 	local w = T.newWorld()
 	w:addBot(LEA, { spot = SPOT, class = "WARRIOR" })
@@ -99,8 +99,8 @@ test("v300 raid: a raider's window follows the leader or an assistant, and nobod
 	local DR = ray.W.Drive
 	ok(DR.raidRows[key(RA)], "control: Ray sees the list")
 	local function says(from, mode, ...)
-		DR.OnTeamAddon("WUBERT", table.concat({ "HI", 1, "3.0.0", 5, 0, 0, 0, "L", "WARLOCK", "", "", mode, "", "1", "-" }, "~"), "RAID", from)
-		for _, text in ipairs({ ... }) do DR.OnTeamAddon("WUBERT", text, "RAID", from) end
+		DR.OnTeamAddon("WAPPIT", table.concat({ "HI", 1, "3.0.0", 5, 0, 0, 0, "L", "WARLOCK", "", "", mode, "", "1", "-" }, "~"), "RAID", from)
+		for _, text in ipairs({ ... }) do DR.OnTeamAddon("WAPPIT", text, "RAID", from) end
 	end
 	local stop = "CFG~1~0~10000~5~0~off~~~sell~0"
 	says("Raider Rb", "R", stop)

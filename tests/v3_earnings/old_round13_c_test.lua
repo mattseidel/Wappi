@@ -42,7 +42,7 @@ test("r13 c: I15 - Earnings: a tapped heatmap hour stays tapped when the page fo
 	UI.Fold.Toggle()
 	w:advance(1)
 	s.update()
-	ok(UI.Fold.IsUnfolded() and H.visible(s.heat) and s.heat.wuberIn == s.side, "unfolded: the heatmap on the right")
+	ok(UI.Fold.IsUnfolded() and H.visible(s.heat) and s.heat.wappiIn == s.side, "unfolded: the heatmap on the right")
 	local p = s.heat.picked
 	ok(p and p.wday == cell.wday and p.hour == cell.hour, "the same hour tapped")
 	ok(s.heat.sel:IsShown(), "its white frame")
@@ -59,7 +59,7 @@ test("r13 c: I15 - Earnings: a tapped heatmap hour stays tapped when the page fo
 	s.update()
 	local q = s.heat.picked
 	ok(q and q.wday == other.wday and q.hour == other.hour, "folded again: the square tapped last")
-	ok(s.heat.wuberIn == s.column, "under the numbers again")
+	ok(s.heat.wappiIn == s.column, "under the numbers again")
 	eq(s.heat.info:GetText(), saidThere, "the same numbers")
 	-- per hour as the chart says it ("target 1g/h"), not "/hr"
 	ok(said:find("/h ·", 1, true) and not said:find("/hr", 1, true), "/h, as the chart: " .. said)

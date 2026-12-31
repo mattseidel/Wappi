@@ -11,7 +11,7 @@ local R = dofile(T.dir .. "/lib/rings.lua")(T)
 local TESTCHAR = T.TESTCHAR
 
 local SPOT = "Ratchet"
-local SEED = tonumber(os.getenv("WUBER_LIST_SEED")) or 5
+local SEED = tonumber(os.getenv("WAPPI_LIST_SEED")) or 5
 
 local function alpha(i)
 	local s = ""

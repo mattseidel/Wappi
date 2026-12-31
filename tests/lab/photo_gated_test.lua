@@ -2,14 +2,14 @@
 -- the full tour with the flight map open or closed. Skipped with one passing note when the Lab isn't there.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/PhotoShots.lua") then
 	test("lab photo gated: PhotoShots.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
--- WuberDB as text, keys sorted
+-- WappiDB as text, keys sorted
 local function serialize(v, out)
 	local t = type(v)
 	if t == "string" then out[#out + 1] = string.format("%q", v)
@@ -34,31 +34,31 @@ local function serialize(v, out)
 end
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.WappiDB, out)
 	return table.concat(out)
 end
 
 local SW, SH = 1500, 1180 -- a nearly square screen, as the maintainer's (2662 x 2089)
 
-local function labOf(c) return c.ns.WuberLab end
+local function labOf(c) return c.ns.WappiLab end
 
 local function client(w, opts)
 	opts = opts or {}
 	local c = w:addClient(opts.name or "Anita Lift", { spot = opts.spot or "Orgrimmar", class = opts.class or "WARLOCK", money = 100000,
-		addons = { "Wuber", "WuberLab" }, screenW = SW, screenH = SH, openMap = opts.openMap,
-		rewrite = function(_, _, text) return text end }) -- (no change to the source: it only takes this test's OpenMap fake out of the taint guard, which judges Wuber's own writes)
+		addons = { "Wappi", "WappiLab" }, screenW = SW, screenH = SH, openMap = opts.openMap,
+		rewrite = function(_, _, text) return text end }) -- (no change to the source: it only takes this test's OpenMap fake out of the taint guard, which judges Wappi's own writes)
 	w:advance(15)
 	return c
 end
 
 -- the lab's log lines since n (text after "kind|")
 local function logSince(c, n)
-	local lines = c.env.WuberLabDB.chars["Anita Lift"].lines
+	local lines = c.env.WappiLabDB.chars["Anita Lift"].lines
 	local out = {}
 	for i = n + 1, #lines do out[#out + 1] = lines[i] end
 	return out, #lines
 end
-local function logCount(c) return #c.env.WuberLabDB.chars["Anita Lift"].lines end
+local function logCount(c) return #c.env.WappiLabDB.chars["Anita Lift"].lines end
 local function has(lines, text)
 	for _, l in ipairs(lines) do if l:find(text, 1, true) then return l end end
 	return nil
@@ -189,7 +189,7 @@ test("lab gated: /lab tour openmap fits OpenMap's window on the screen, collapse
 	eq(o.toggles, 4, "collapsed and opened once per shot")
 	eq(wm:IsShown(), false, "the map closed again (the tour opened it)")
 	eq(chat:GetAlpha(), 1, "the chat back")
-	eq(dbText(c), before, "WuberDB unchanged")
+	eq(dbText(c), before, "WappiDB unchanged")
 end)
 
 test("lab gated: the chat is back straight after the shot is saved (and after 1.5 s if the game never says)", function()
@@ -327,7 +327,7 @@ local ORG = { { name = "Orgrimmar, Durotar", type = "CURRENT", cost = 0, x = 0.6
 local function birdClient(w)
 	local c = client(w, { spot = "Orgrimmar" })
 	local W = c.W
-	-- (the harness can't time flights: Wuber's own lookups, answered for the test like tests/ui/bird_test.lua)
+	-- (the harness can't time flights: Wappi's own lookups, answered for the test like tests/ui/bird_test.lua)
 	W.FlightCost = function(_, to) if to == "Thunder Bluff" then return 4700, 1 elseif to == "Crossroads" then return 300, 1 end end
 	W.FlightTime = function(_, to) if to == "Thunder Bluff" then return 420, "est" elseif to == "Crossroads" then return 150, "est" end end
 	return c
@@ -344,7 +344,7 @@ test("lab gated: /lab tour bird with FlightMapFrame open: Mia summons to the lon
 	local before = dbText(c)
 	local shots = cameraOn(c, function()
 		local card = Bd.Card()
-		return { card = card and H.visible(card) and card.text.wuberText .. ". " .. card.against.wuberText or nil, map = env.FlightMapFrame:IsShown() }
+		return { card = card and H.visible(card) and card.text.wappiText .. ". " .. card.against.wappiText or nil, map = env.FlightMapFrame:IsShown() }
 	end)
 	local res = runTour(c, w, "/lab tour bird")
 	local lines = logSince(c, n0)
@@ -352,7 +352,7 @@ test("lab gated: /lab tour bird with FlightMapFrame open: Mia summons to the lon
 	ok(shots[1].card and shots[1].card:find("Summon", 1, true) and shots[1].card:find("Fly about 7 min", 1, true), "the card: " .. tostring(shots[1].card))
 	ok(has(lines, "bird: the flight map is FlightMapFrame; from Orgrimmar"), "which frame, logged: " .. table.concat(lines, "\n"))
 	eq(env.FlightMapFrame:IsShown(), true, "the map stays open (nothing follows the shot)")
-	eq(dbText(c), before, "WuberDB unchanged")
+	eq(dbText(c), before, "WappiDB unchanged")
 end)
 
 test("lab gated: the bird with TaxiFrame; a flight master whose flights are all short says so", function()
@@ -388,7 +388,7 @@ test("lab gated: no flight map: the bird is left out and the log names both fram
 	-- instead, and the game's FlightMapFrame is exactly what it was after the tour
 	c:slash("/lab tour bird")
 	w:advance(3)
-	ok(c.env.FlightMapFrame ~= c.env.WuberLabTaxiStand, "FlightMapFrame is not the stand-in any more after the tour")
+	ok(c.env.FlightMapFrame ~= c.env.WappiLabTaxiStand, "FlightMapFrame is not the stand-in any more after the tour")
 	ok(c.env.FlightMapFrame == nil or c.env.FlightMapFrame:IsShown() == false, "FlightMapFrame is the game's own (or none), not shown")
 end)
 
@@ -403,7 +403,7 @@ test("lab gated: the flight master's events say open but no known frame shows: t
 	eq(#shots, 0, "no shot")
 	local lines = logSince(c, n0)
 	ok(has(lines, "bird: the flight master's map is open (TAXIMAP_OPENED) but not in"), "logged: " .. table.concat(lines, "\n"))
-	ok(has(lines, "the flight map isn't in a frame Wuber's card can stand beside"), "skip says why: " .. table.concat(res.skipped, ","))
+	ok(has(lines, "the flight map isn't in a frame Wappi's card can stand beside"), "skip says why: " .. table.concat(res.skipped, ","))
 end)
 
 test("lab gated: the full video tour at a flight master: the bird first, the flight map closed after it, every other shot taken", function()
@@ -422,7 +422,7 @@ test("lab gated: the full video tour at a flight master: the bird first, the fli
 	eq(shots[1].map, true, "the flight map open at the bird's shot")
 	for i = 2, #shots do eq(shots[i].map, false, "the flight map closed at shot " .. i) end
 	ok(has(lines, "bird: the flight map closed for the rest of the tour"), "logged")
-	eq(dbText(c), before, "WuberDB unchanged")
+	eq(dbText(c), before, "WappiDB unchanged")
 end)
 
 test("lab gated: /lab tour openmap without OpenMap says nothing to shoot; the openmap group resolves both shots", function()

@@ -2,7 +2,7 @@
 -- (the same "done (no payment seen)" ending as the 60 s timer), without marking anything paid.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local RIDER = "Wuber Rocks"
+local RIDER = "Wappi Rocks"
 
 local function paying()
 	local w = T.newWorld()

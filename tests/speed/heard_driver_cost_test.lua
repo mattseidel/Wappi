@@ -1,4 +1,4 @@
--- tests/speed/heard_driver_cost_test.lua: what a busy evening costs a player whose Wuber only listens (3.0.3).
+-- tests/speed/heard_driver_cost_test.lua: what a busy evening costs a player whose Wappi only listens (3.0.3).
 -- Every driver heard ("DRIVERS") and every rider asking ("BUSYZONES") made the minimap button's lights, the Drive tab's mark, the marks
 -- over heads and every open page read the whole list again, several times a second, also with the window shut: with 120 drivers known
 -- one heard driver cost 474 KB of garbage. Now the first is followed at once and those of the next second together.

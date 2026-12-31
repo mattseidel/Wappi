@@ -1,5 +1,5 @@
 -- "Where to drive now" (2.8, UI.Driver.Demand whereToDrive / drawWhere): a Warlock who is not open sees, where the busy-zone
--- hint stands on the Drive page, the one place most riders want where Wuber hears nobody summoning: how many riders, how
+-- hint stands on the Drive page, the one place most riders want where Wappi hears nobody summoning: how many riders, how
 -- recent, "No driver heard there right now". Never from one rider, never with a driver heard open or busy there, never
 -- while open, and nothing is sent. Riders are heard over the wire (W, R) and the page is read as drawn.
 local T = ...
@@ -11,10 +11,10 @@ local NOBODY = "No driver heard there right now"
 local function idle(o)
 	o = o or {}
 	local w = T.newWorld()
-	-- (the Simple page shows the console to a Warlock with a crew; else "Sell summons with Wuber")
+	-- (the Simple page shows the console to a Warlock with a crew; else "Sell summons with Wappi")
 	local crew = { { name = T.BEA, role = "helper", app = false }, { name = "Cal Brown", role = "helper", app = false } }
 	local d = T.driver(w, ANITA, { spot = "Undercity", simple = o.simple,
-		saved = { Wuber = { chars = { [ANITA:lower()] = { captain = "", wizard = true, crew = o.simple and crew or {} } } } } })
+		saved = { Wappi = { chars = { [ANITA:lower()] = { captain = "", wizard = true, crew = o.simple and crew or {} } } } } })
 	for _, r in ipairs({ R1, R2, R3 }) do w:addBot(r, { spot = "Orgrimmar", class = "WARRIOR" }) end
 	w:addBot(DRV, { spot = "Orgrimmar", class = "WARLOCK" })
 	T.settle(w)
@@ -66,7 +66,7 @@ for _, simple in ipairs({ true, false }) do
 	end)
 end
 
-test("where to drive now: asks count without a bounty; the tip says what Wuber knows; it goes when the asks are old", function()
+test("where to drive now: asks count without a bounty; the tip says what Wappi knows; it goes when the asks are old", function()
 	local w, d = idle()
 	ask(w, d, R1, "Everlook")
 	ask(w, d, R2, "Everlook")

@@ -65,7 +65,7 @@ test("r51 G SEC-M2: an asker skipped by the gap is not recorded and is answered 
 	w:advance(0.5)
 	eq(#w:whispersTo(askerName(1), "reply"), 1, "first asker answered")
 	eq(#w:whispersTo(askerName(2), "reply"), 0, "second asker, a second later, is skipped by the gap")
-	local saved = a.env.WuberDB.drive.replied or {}
+	local saved = a.env.WappiDB.drive.replied or {}
 	ok(saved[(askerName(2):lower())] == nil, "the skipped asker is not recorded as answered")
 	w:advance(9)
 	ask(w, faction, askerName(2))

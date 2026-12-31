@@ -1,4 +1,4 @@
--- Guard tests for Wuber/Net/Beacons.lua (Batch 4, lane d3).
+-- Guard tests for Wappi/Net/Beacons.lua (Batch 4, lane d3).
 -- Each test guards a line from the mutation audit that no other test protected.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -24,7 +24,7 @@ local function makeBeaconFields(price, faction, opts)
 	}
 end
 
--- guards Wuber/Net/Beacons.lua:127 (drop statement: below-MIN_PRICE driver is recorded in fb.rejected)
+-- guards Wappi/Net/Beacons.lua:127 (drop statement: below-MIN_PRICE driver is recorded in fb.rejected)
 test("mutation b4 beacons: driver below MIN_PRICE is marked rejected so directory K skips them", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -38,7 +38,7 @@ test("mutation b4 beacons: driver below MIN_PRICE is marked rejected so director
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:128 (drop statement: below-MIN_PRICE driver is removed from W.hiddenDrivers)
+-- guards Wappi/Net/Beacons.lua:128 (drop statement: below-MIN_PRICE driver is removed from W.hiddenDrivers)
 test("mutation b4 beacons: hidden driver who beacons below MIN_PRICE is evicted from hiddenDrivers", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -55,7 +55,7 @@ test("mutation b4 beacons: hidden driver who beacons below MIN_PRICE is evicted 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:131 (drop statement: removing below-MIN_PRICE listed driver fires DRIVERS)
+-- guards Wappi/Net/Beacons.lua:131 (drop statement: removing below-MIN_PRICE listed driver fires DRIVERS)
 test("mutation b4 beacons: listed driver who beacons below MIN_PRICE is removed and fires DRIVERS", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -74,7 +74,7 @@ test("mutation b4 beacons: listed driver who beacons below MIN_PRICE is removed 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:98 (drop statement: opposite-faction driver is recorded in fb.rejected)
+-- guards Wappi/Net/Beacons.lua:98 (drop statement: opposite-faction driver is recorded in fb.rejected)
 test("mutation b4 beacons: opposite-faction driver is marked rejected", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -90,9 +90,9 @@ test("mutation b4 beacons: opposite-faction driver is marked rejected", function
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:680 (drop statement: refused whisper push retries after PUSH_RETRY)
--- guards Wuber/Net/Beacons.lua:677 (drop statement: pending retry blocks duplicate Q reply before retry fires)
--- guards Wuber/Net/Beacons.lua:679 (drop statement: retry clears pushPending so later Qs are answered)
+-- guards Wappi/Net/Beacons.lua:680 (drop statement: refused whisper push retries after PUSH_RETRY)
+-- guards Wappi/Net/Beacons.lua:677 (drop statement: pending retry blocks duplicate Q reply before retry fires)
+-- guards Wappi/Net/Beacons.lua:679 (drop statement: retry clears pushPending so later Qs are answered)
 test("mutation b4 beacons: refused whisper push blocks duplicate Qs while pending, then retries and clears pending", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -132,7 +132,7 @@ test("mutation b4 beacons: refused whisper push blocks duplicate Qs while pendin
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:675 (watermark of 2 caps queued whispers and drains the rest on subsequent ticks)
+-- guards Wappi/Net/Beacons.lua:675 (watermark of 2 caps queued whispers and drains the rest on subsequent ticks)
 test("mutation b4 beacons: staggered whisper push blocks Qs during stagger delay then clears pending", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -172,7 +172,7 @@ test("mutation b4 beacons: staggered whisper push blocks Qs during stagger delay
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:600 (drop statement: expired whisper riders are pruned from fb.riders)
+-- guards Wappi/Net/Beacons.lua:600 (drop statement: expired whisper riders are pruned from fb.riders)
 test("mutation b4 beacons: recentRiders prunes whisper riders older than RIDER_KEEP", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -190,7 +190,7 @@ test("mutation b4 beacons: recentRiders prunes whisper riders older than RIDER_K
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:264 (drop statement: CX.ping records comm.lastQ so repeat within Q_GAP is skipped)
+-- guards Wappi/Net/Beacons.lua:264 (drop statement: CX.ping records comm.lastQ so repeat within Q_GAP is skipped)
 test("mutation b4 beacons: CX.ping records lastQ and suppresses a second ping within Q_GAP", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -204,7 +204,7 @@ test("mutation b4 beacons: CX.ping records lastQ and suppresses a second ping wi
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:260 (local value -> nil: CX.ping includes hidden Pioneer emblem flag)
+-- guards Wappi/Net/Beacons.lua:260 (local value -> nil: CX.ping includes hidden Pioneer emblem flag)
 test("mutation b4 beacons: CX.ping passes hidden Pioneer emblem flag when EmblemFlag is set", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -220,7 +220,7 @@ test("mutation b4 beacons: CX.ping passes hidden Pioneer emblem flag when Emblem
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:520 (local value -> nil: CX.beacon uses current time for periodic resend and lastD)
+-- guards Wappi/Net/Beacons.lua:520 (local value -> nil: CX.beacon uses current time for periodic resend and lastD)
 test("mutation b4 beacons: CX.beacon sends periodic beacon after CX.EVERY and updates comm.lastD", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -240,8 +240,8 @@ test("mutation b4 beacons: CX.beacon sends periodic beacon after CX.EVERY and up
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:529 (drop statement: CX.found resets comm.online to false)
--- guards Wuber/Net/Beacons.lua:530 (drop statement: CX.found pings community drivers)
+-- guards Wappi/Net/Beacons.lua:529 (drop statement: CX.found resets comm.online to false)
+-- guards Wappi/Net/Beacons.lua:530 (drop statement: CX.found pings community drivers)
 test("mutation b4 beacons: CX.found resets comm.online and pings community drivers", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -260,8 +260,8 @@ test("mutation b4 beacons: CX.found resets comm.online and pings community drive
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:533 (drop statement: CX.found records beaconedPrices for PriceOk)
--- guards Wuber/Net/Beacons.lua:460 (return -> nil: PriceOk accepts recently beaconed price after price raise)
+-- guards Wappi/Net/Beacons.lua:533 (drop statement: CX.found records beaconedPrices for PriceOk)
+-- guards Wappi/Net/Beacons.lua:460 (return -> nil: PriceOk accepts recently beaconed price after price raise)
 test("mutation b4 beacons: CX.found records beaconed price so PriceOk accepts it after a price raise", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -276,7 +276,7 @@ test("mutation b4 beacons: CX.found records beaconed price so PriceOk accepts it
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:548 (drop statement: SendBeacon offline clears comm.online so X is sent once)
+-- guards Wappi/Net/Beacons.lua:548 (drop statement: SendBeacon offline clears comm.online so X is sent once)
 test("mutation b4 beacons: SendBeacon clears comm.online when stopping driving so community X is sent once", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -295,7 +295,7 @@ test("mutation b4 beacons: SendBeacon clears comm.online when stopping driving s
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:800 (drop statement: community Q updates comm.lastQHeard)
+-- guards Wappi/Net/Beacons.lua:800 (drop statement: community Q updates comm.lastQHeard)
 test("mutation b4 beacons: hearing a community Q updates comm.lastQHeard and suppresses CX.ping", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -309,7 +309,7 @@ test("mutation b4 beacons: hearing a community Q updates comm.lastQHeard and sup
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:804 (drop statement: community Q reply clears comm.replyPending)
+-- guards Wappi/Net/Beacons.lua:804 (drop statement: community Q reply clears comm.replyPending)
 test("mutation b4 beacons: community Q reply clears comm.replyPending so later Qs are answered", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -331,7 +331,7 @@ test("mutation b4 beacons: community Q reply clears comm.replyPending so later Q
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:428 (drop statement: DriverBeacon reports provider error via W.Error)
+-- guards Wappi/Net/Beacons.lua:428 (drop statement: DriverBeacon reports provider error via W.Error)
 test("mutation b4 beacons: DriverBeacon reports provider error via W.Error and returns nil", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -345,7 +345,7 @@ test("mutation b4 beacons: DriverBeacon reports provider error via W.Error and r
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:153 (drop statement: whisper beacon records d.whisperAt)
+-- guards Wappi/Net/Beacons.lua:153 (drop statement: whisper beacon records d.whisperAt)
 test("mutation b4 beacons: whisper beacon records whisperAt timestamp on driver entry", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -361,7 +361,7 @@ test("mutation b4 beacons: whisper beacon records whisperAt timestamp on driver 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:718 (swap and->or: rider with pending Q reply is not double-sent by tickPush)
+-- guards Wappi/Net/Beacons.lua:718 (swap and->or: rider with pending Q reply is not double-sent by tickPush)
 test("mutation b4 beacons: whisper rider with pending Q reply gets one D, not a duplicate push", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })

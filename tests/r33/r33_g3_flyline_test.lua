@@ -5,7 +5,7 @@ local test, ok, H = T.test, T.ok, T.H
 
 test("r33 g3 HUNT-98: the unfolded dial's long flight line is not cut short, and stays clear of the verdict", function()
 	local w = T.newWorld()
-	local wub = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
+	local wub = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	w:advance(5)
 	local Booking = wub.W.Mod("UI.Rider.Booking")
 	for _, size in ipairs({ { 324, 96 }, { 324, 88 }, { 280, 88 } }) do
@@ -17,11 +17,11 @@ test("r33 g3 HUNT-98: the unfolded dial's long flight line is not cut short, and
 		w:advance(0.5)
 		local tag = size[1] .. "x" .. size[2]
 		local fs = dial.flyText
-		local room = tonumber(fs.wuberRoom)
-		local need = wub.W.Theme.MeasureText(fs.wuberText or "", fs.wuberPx or 10, fs.wuberWeight)
-		ok(room and need <= room + 0.5 or fs.wuberWrapped, "fly line fits its side at " .. tag .. ": need " .. tostring(need) .. " room " .. tostring(room))
+		local room = tonumber(fs.wappiRoom)
+		local need = wub.W.Theme.MeasureText(fs.wappiText or "", fs.wappiPx or 10, fs.wappiWeight)
+		ok(room and need <= room + 0.5 or fs.wappiWrapped, "fly line fits its side at " .. tag .. ": need " .. tostring(need) .. " room " .. tostring(room))
 		local fr, vr = H.rect(fs), H.rect(dial.verdict)
 		ok(fr and vr, "rects at " .. tag)
-		ok(fs.wuberWrapped or need <= room, "wrapped, not cut, at " .. tag)
+		ok(fs.wappiWrapped or need <= room, "wrapped, not cut, at " .. tag)
 	end
 end)

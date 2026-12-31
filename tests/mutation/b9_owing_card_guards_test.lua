@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/Queue.lua and Wuber/UI/Driver/Draw.lua (owing card).
+-- Mutation run guards for Wappi/Drive/Queue.lua and Wappi/UI/Driver/Draw.lua (owing card).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -22,7 +22,7 @@ local function makeLeftUnpaid(w, d, name)
 	w:addBot(name, { spot = "Orgrimmar", acceptsSummon = false })
 	w:botWhisper(name, d, "summon pls")
 	w:advance(3)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	ok(b and H.visible(b), "big button shown")
 	d:clickOn(b)
 	w:advance(2)
@@ -36,9 +36,9 @@ local function makeLeftUnpaid(w, d, name)
 	return d.W.Key(name)
 end
 
--- guards Wuber/Drive/Queue.lua:938 (cmp ~=->==: LeftUnpaidList sort ignores at order)
--- guards Wuber/Drive/Queue.lua:939 (swap or->and: LeftUnpaidList key tiebreak fails)
--- guards Wuber/Drive/Queue.lua:941 (return -> nil: LeftUnpaidList returns nil)
+-- guards Wappi/Drive/Queue.lua:938 (cmp ~=->==: LeftUnpaidList sort ignores at order)
+-- guards Wappi/Drive/Queue.lua:939 (swap or->and: LeftUnpaidList key tiebreak fails)
+-- guards Wappi/Drive/Queue.lua:941 (return -> nil: LeftUnpaidList returns nil)
 test("mutation b9 owing: LeftUnpaidList returns entries sorted by at then key", function()
 	local w = T.newWorld({ incomingSummon = true })
 	local d, _, DR = setupDriver(w)
@@ -54,13 +54,13 @@ test("mutation b9 owing: LeftUnpaidList returns entries sorted by at then key", 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:945 (local value -> nil: BlockLeftUnpaid ignores entry)
--- guards Wuber/Drive/Queue.lua:947 (drop statement: BlockLeftUnpaid leaves entry in leftUnpaid)
--- guards Wuber/Drive/Queue.lua:950 (drop statement: BlockLeftUnpaid skips Blacklist)
--- guards Wuber/Drive/Queue.lua:953 (return -> nil: BlockLeftUnpaid returns nil)
--- guards Wuber/Drive/Queue.lua:957 (swap or->and: DismissLeftUnpaid misses nil/missing check)
--- guards Wuber/Drive/Queue.lua:958 (drop statement: DismissLeftUnpaid leaves entry in leftUnpaid)
--- guards Wuber/Drive/Queue.lua:960 (return -> nil: DismissLeftUnpaid returns nil)
+-- guards Wappi/Drive/Queue.lua:945 (local value -> nil: BlockLeftUnpaid ignores entry)
+-- guards Wappi/Drive/Queue.lua:947 (drop statement: BlockLeftUnpaid leaves entry in leftUnpaid)
+-- guards Wappi/Drive/Queue.lua:950 (drop statement: BlockLeftUnpaid skips Blacklist)
+-- guards Wappi/Drive/Queue.lua:953 (return -> nil: BlockLeftUnpaid returns nil)
+-- guards Wappi/Drive/Queue.lua:957 (swap or->and: DismissLeftUnpaid misses nil/missing check)
+-- guards Wappi/Drive/Queue.lua:958 (drop statement: DismissLeftUnpaid leaves entry in leftUnpaid)
+-- guards Wappi/Drive/Queue.lua:960 (return -> nil: DismissLeftUnpaid returns nil)
 test("mutation b9 owing: BlockLeftUnpaid and DismissLeftUnpaid reject missing keys and update state", function()
 	local w = T.newWorld({ incomingSummon = true })
 	local d, _, DR = setupDriver(w)
@@ -83,9 +83,9 @@ test("mutation b9 owing: BlockLeftUnpaid and DismissLeftUnpaid reject missing ke
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:966 (cmp ==->~=: Mod.heard rejects valid sender key)
--- guards Wuber/Drive/Queue.lua:968 (swap or->and: Mod.heard accepts empty rideId)
--- guards Wuber/Drive/Queue.lua:971 (drop statement: Mod.heard fails to set summonAccepted)
+-- guards Wappi/Drive/Queue.lua:966 (cmp ==->~=: Mod.heard rejects valid sender key)
+-- guards Wappi/Drive/Queue.lua:968 (swap or->and: Mod.heard accepts empty rideId)
+-- guards Wappi/Drive/Queue.lua:971 (drop statement: Mod.heard fails to set summonAccepted)
 test("mutation b9 owing: summonAccepted Y message validates args and promotes leftUnpaid to owing", function()
 	local w = T.newWorld({ incomingSummon = true })
 	local d, W, DR = setupDriver(w)

@@ -34,7 +34,7 @@ return function(Hunt)
 		return d
 	end
 	local function press(ctx)
-		local b = ctx.me.env.WuberDriveButton
+		local b = ctx.me.env.WappiDriveButton
 		if not (b and ctx:visible(b)) then ctx:cannot("the big button is not up") end
 		ctx.me:click(b)
 		ctx:note("click the big button")
@@ -60,7 +60,7 @@ return function(Hunt)
 			if invitesTo(ctx, who) ~= 1 then
 				ctx:fail("A stranger whispers '" .. CLEAR .. "' and gets " .. invitesTo(ctx, who) .. " invites instead of one.")
 			end
-			if not (c and c.auto == "whisper") then ctx:fail("An invite Wuber sent by itself is not marked automatic, so Oops is not offered for it.") end
+			if not (c and c.auto == "whisper") then ctx:fail("An invite Wappi sent by itself is not marked automatic, so Oops is not offered for it.") end
 			local a1 = record(ctx)
 			if a1 ~= a0 + 1 then ctx:fail("One automatic invite went out and the record moved from " .. a0 .. " to " .. a1 .. ".") end
 		end,
@@ -69,7 +69,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "careful.unsure_waits_as_lead",
 		area = "Auto mode",
-		text = "A whisper Wuber is not sure about (a question, an offer, an unknown word) invites nobody and waits as a lead; one click on it invites.",
+		text = "A whisper Wappi is not sure about (a question, an offer, an unknown word) invites nobody and waits as a lead; one click on it invites.",
 		source = "release/CHANGELOG-2.4.0.md 'An auto mode you can trust'",
 		kind = "scenario", when = warlock,
 		check = function(ctx)
@@ -88,7 +88,7 @@ return function(Hunt)
 			elseif invitesTo(ctx, "Eve Stone") ~= 1 then
 				ctx:fail("You click a lead and it does not invite them.")
 			end
-			if made and d.CanOops(made) then ctx:fail("A lead you invited yourself offers Oops, as if Wuber had invited it by itself.") end
+			if made and d.CanOops(made) then ctx:fail("A lead you invited yourself offers Oops, as if Wappi had invited it by itself.") end
 		end,
 	}
 
@@ -130,7 +130,7 @@ return function(Hunt)
 		end,
 	}
 
-	-- a rider Wuber invited by itself and who has joined the group
+	-- a rider Wappi invited by itself and who has joined the group
 	local function joinedAuto(ctx, name)
 		local d = ready(ctx)
 		d.opts().kickAfter = false
@@ -151,7 +151,7 @@ return function(Hunt)
 		kind = "scenario", when = warlock,
 		check = function(ctx)
 			local d, c = joinedAuto(ctx, "Gil Moss")
-			if not d.Oops(c) then ctx:fail("Oops on a rider Wuber invited by itself is refused.") end
+			if not d.Oops(c) then ctx:fail("Oops on a rider Wappi invited by itself is refused.") end
 			ctx:advance(3)
 			if #whispersTo(ctx, "Gil Moss") ~= 0 then ctx:fail("Oops whispered the rider before you clicked the big button.") end
 			press(ctx)
@@ -178,7 +178,7 @@ return function(Hunt)
 		id = "careful.oops_learns_player_and_words",
 		area = "Auto mode",
 		text = "After Oops, that player and those words become leads from then on; other players with other words are still invited.",
-		source = "release/CHANGELOG-2.4.0.md: 'Wuber then remembers that player and those words on your PC'",
+		source = "release/CHANGELOG-2.4.0.md: 'Wappi then remembers that player and those words on your PC'",
 		kind = "scenario", when = warlock,
 		check = function(ctx)
 			local d = ready(ctx)
@@ -195,7 +195,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "careful.oops_only_for_auto_rows",
 		area = "Auto mode",
-		text = "Oops is offered only for a rider Wuber invited by itself and not yet paid or done; never for one you added, a lead, or a row already oops'd.",
+		text = "Oops is offered only for a rider Wappi invited by itself and not yet paid or done; never for one you added, a lead, or a row already oops'd.",
 		source = "release/CHANGELOG-2.4.0.md; Careful.lua DR.CanOops",
 		kind = "scenario", when = warlock,
 		check = function(ctx)
@@ -235,7 +235,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "careful.oops_learning_survives_reload",
 		area = "Auto mode",
-		text = "What Oops taught Wuber (the player, the words, the record) is still there after a /reload.",
+		text = "What Oops taught Wappi (the player, the words, the record) is still there after a /reload.",
 		source = "release/CHANGELOG-2.4.0.md: 'on your PC'",
 		kind = "scenario", when = warlock,
 		check = function(ctx)
@@ -248,8 +248,8 @@ return function(Hunt)
 			ctx:advance(5)
 			local d2 = DR(ctx)
 			if not d2 then ctx:cannot("no Drive after reload") end
-			if d2.Careful("summ pls", "whisper", "Lee Marsh") ~= "lead" then ctx:fail("After a /reload Wuber has forgotten the player you marked as a wrong invite.") end
-			if d2.Careful("summ pls", "whisper", "Nobody New") ~= "lead" then ctx:fail("After a /reload Wuber has forgotten the words you marked as a wrong invite.") end
+			if d2.Careful("summ pls", "whisper", "Lee Marsh") ~= "lead" then ctx:fail("After a /reload Wappi has forgotten the player you marked as a wrong invite.") end
+			if d2.Careful("summ pls", "whisper", "Nobody New") ~= "lead" then ctx:fail("After a /reload Wappi has forgotten the words you marked as a wrong invite.") end
 			local a1, w1 = d2.AutoRecord()
 			if a1 ~= a0 or w1 ~= w0 then ctx:fail("After a /reload the record reads " .. a1 .. " auto, " .. w1 .. " wrong instead of " .. a0 .. ", " .. w0 .. ".") end
 		end,

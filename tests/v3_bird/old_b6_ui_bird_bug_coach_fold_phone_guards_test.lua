@@ -11,10 +11,10 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Bird.lua
+-- Wappi/UI/Bird.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Bird.lua:310 (swap and->or: Mod.Show blocks when no ride is active)
+-- guards Wappi/UI/Bird.lua:310 (swap and->or: Mod.Show blocks when no ride is active)
 test("mutation b6 ui: Bird.Show does not block on ride when no ride is active", function()
 	local w, c = setupClient()
 	local Bird = c.W.Mod("UI.Bird")
@@ -31,8 +31,8 @@ test("mutation b6 ui: Bird.Show does not block on ride when no ride is active", 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bird.lua:292 (local value -> nil: Bird.Message errors or miscalculates diff)
--- guards Wuber/UI/Bird.lua:294 (drop statement: Bird.Message omits extra cost breakdown when summon > flight)
+-- guards Wappi/UI/Bird.lua:292 (local value -> nil: Bird.Message errors or miscalculates diff)
+-- guards Wappi/UI/Bird.lua:294 (drop statement: Bird.Message omits extra cost breakdown when summon > flight)
 test("mutation b6 ui: Bird.Message reports extra cost when summon costs more than flying", function()
 	local w, c = setupClient()
 	local Bird = c.W.Mod("UI.Bird")
@@ -45,7 +45,7 @@ test("mutation b6 ui: Bird.Message reports extra cost when summon costs more tha
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bird.lua:356 (if cond negated: Bird.Why claims no room when Pick is nil)
+-- guards Wappi/UI/Bird.lua:356 (if cond negated: Bird.Why claims no room when Pick is nil)
 test("mutation b6 ui: Bird.Why reports no driver open when map is open and Pick is nil", function()
 	local w, c = setupClient()
 	local Bird = c.W.Mod("UI.Bird")

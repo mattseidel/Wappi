@@ -1,6 +1,6 @@
 -- 3.0.0: a driver who set no service name is shown by the character's whole name, whatever letters it is written in ("Björn", not
 -- "Bjrn"; a Cyrillic, Korean or Chinese one is no longer the word "Driver"). What is sent stays byte for byte as 2.9.12 sends it: an
--- older Wuber shows what it always did, and the row of a driver with an older Wuber has the whole name here too.
+-- older Wappi shows what it always did, and the row of a driver with an older Wappi has the whole name here too.
 -- Made-up names. Loaded by tests/run.lua with its helper table T.   Run: lua5.1 tests/run.lua --files=v3_names/own_name_test
 local T = ...
 if not T.HAVE_UI then return end
@@ -80,8 +80,8 @@ test("v3 own name: the driver's D is 2.9.12's; 2.9.12 and this copy each show wh
 		local w = T.newWorld()
 		local d = T.driver(w, p[1])
 		local r = T.rider(w, T.TESTCHAR)
-		local old = dir and Swarm.addClient(w, "Olda Rider", { light = true, addonDirs = { Wuber = dir } })
-		local od = dir and Swarm.addClient(w, "Ördög Olda", { light = true, driver = true, addonDirs = { Wuber = dir } })
+		local old = dir and Swarm.addClient(w, "Olda Rider", { light = true, addonDirs = { Wappi = dir } })
+		local od = dir and Swarm.addClient(w, "Ördög Olda", { light = true, driver = true, addonDirs = { Wappi = dir } })
 		T.settle(w)
 		T.goOnline(d)
 		local f = { d.W.Mod("Net.Beacons").beaconArgs(d.W.DriverBeacon()) }

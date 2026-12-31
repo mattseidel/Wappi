@@ -1,4 +1,4 @@
--- Tests of the rider screens (Wuber/UI/Rider/*.lua) in another language: the words they show go through the
+-- Tests of the rider screens (Wappi/UI/Rider/*.lua) in another language: the words they show go through the
 -- localisation framework (Core/Locale.lua, keys from docs/localisation/KEYS.md), so a client whose language has a
 -- translation reads it on screen, and an English client reads the English byte for byte.
 -- A made-up German pack marks each translated key with "[de] ", so the test sees which words came through W.L. The
@@ -36,7 +36,7 @@ local function germanRider(w, name)
 	local r = w:addClient(name or T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = "deDE", languageOn = true,
 		allowMissing = not T.HAVE_UI,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end })
 	T.settle(w)

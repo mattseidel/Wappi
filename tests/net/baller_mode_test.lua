@@ -142,8 +142,8 @@ test("baller mode: driver sees '<rider> went BALLER: +5g', undo clears it, old d
 		price = 5000,
 		paid = 0,
 		at = DW.Now(),
-		source = "wuber",
-		wuberRide = "balAbc",
+		source = "wappi",
+		wappiRide = "balAbc",
 	}
 	DR.customers[c.key] = c
 
@@ -242,7 +242,7 @@ test("baller mode: over-head Gold Aviator Shades on nameplate for ride + 3 days,
 	RW.SetBaller(true)
 	w:advance(0.5)
 
-	-- Driver (a Wuber user) sees Gold Aviator Shades over rider's head
+	-- Driver (a Wappi user) sees Gold Aviator Shades over rider's head
 	ok(DW.BallerMarked(TESTCHAR), "rider is BALLER-marked on driver's client")
 	local h
 	for _, f in ipairs(driver:onPlate(TESTCHAR)) do
@@ -345,8 +345,8 @@ test("baller mode: partial pay (< fare + 5g) awards no badge, shades, or trip.ba
 		price = 5000,
 		paid = 0,
 		at = DW.Now(),
-		source = "wuber",
-		wuberRide = "balAbc",
+		source = "wappi",
+		wappiRide = "balAbc",
 	}
 	DR.customers[c.key] = c
 
@@ -402,8 +402,8 @@ test("baller mode: cancel, unpaid end, and driver decline clear observer and dri
 			price = 5000,
 			paid = 0,
 			at = DW.Now(),
-			source = "wuber",
-			wuberRide = id,
+			source = "wappi",
+			wappiRide = id,
 		}
 		DR.customers[c.key] = c
 		RW.db.tipPct = 0
@@ -531,7 +531,7 @@ end)
 
 -- (2.8.2) The shades are "shades everyone sees": with ChannelSlots on (the game's default) a rider who is not driving
 -- held every U off the channel (Net.ChannelSlots.maySend), so only the ride's driver (by whisper) ever saw them. Two
--- riders and a third Wuber player (an open driver who is not on this ride) share a name of ours: both others see the
+-- riders and a third Wappi player (an open driver who is not on this ride) share a name of ours: both others see the
 -- rider's shades after the BALLER press and see them go on undo, and the rider's U sends stay inside the side window
 -- (K.SIDE_MAX in K.SIDE_WINDOW s, shared with H, W and E: no new budget).
 local function slotWorld(seed)
@@ -549,7 +549,7 @@ local function until_(w, limit, fn)
 	return nil
 end
 
-test("baller mode: with ChannelSlots on, other Wuber players see a rider's shades and see them go on undo", function()
+test("baller mode: with ChannelSlots on, other Wappi players see a rider's shades and see them go on undo", function()
 	local w = slotWorld(2)
 	local driver = T.driver(w, BOB, { dest = "Undercity", price = 5000 })
 	local rider = T.rider(w, TESTCHAR)

@@ -21,16 +21,16 @@ local ARRIVE = L.set({ "LOADING_SCREEN_ENABLED", "PLAYER_LEAVING_WORLD", "LOADIN
 	"PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA" })
 local TIRISFAL = { mapID = 1420, x = 0.5, y = 0.5, zone = "Tirisfal Glades", sub = "Ruins of Lordaeron" }
 
--- a Warlock bot summons Wuber Rocks from `from` to `to`; the summon is accepted; what the rider's
+-- a Warlock bot summons Wappi Rocks from `from` to `to`; the summon is accepted; what the rider's
 -- window gets in the next 8 s, timed from ConfirmSummon
 local function summonFrom(from, to, opts)
 	local w = T.newWorld(opts)
 	w:addBot("Hayley Cab", { spot = to, class = "WARLOCK" })
-	local r = T.rider(w, "Wuber Rocks", { spot = from })
+	local r = T.rider(w, "Wappi Rocks", { spot = from })
 	-- past the login's own zone event (it comes loginDelay = 3 s after a fresh login, lane B1),
 	-- so the recording below holds only what the summon makes
 	w:advance(4)
-	w:summon(w:player("Hayley Cab"), "Wuber Rocks")
+	w:summon(w:player("Hayley Cab"), "Wappi Rocks")
 	w:advance(0.5)
 	local rec = L.record(w, r, ARRIVE)
 	local t0 = w.time
@@ -80,12 +80,12 @@ test("rec: real: the old arrival stays on request (summonArrival = \"old\")", fu
 	T.clean(w)
 end)
 
--- How Wuber notices the arrival in each case: the ride goes to "arrived" from the zone event (near:
+-- How Wappi notices the arrival in each case: the ride goes to "arrived" from the zone event (near:
 -- the common case in real play, no PLAYER_ENTERING_WORLD) or from PLAYER_ENTERING_WORLD (far).
 local function ride(from, to)
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = to })
-	local r = T.rider(w, "Wuber Rocks", { spot = from })
+	local r = T.rider(w, "Wappi Rocks", { spot = from })
 	T.settle(w)
 	r.W.db.autoAccept = false
 	T.goOnline(d)
@@ -96,21 +96,21 @@ local function ride(from, to)
 	r:clickText("Accept invite")
 	w:advance(1)
 	eq(T.rideState(r), "ingroup", "in the group")
-	w:summon(d, "Wuber Rocks")
+	w:summon(d, "Wappi Rocks")
 	w:advance(1)
 	eq(T.rideState(r), "portal", "the summon is up")
 	r:clickText("Accept summon")
 	return w, d, r
 end
 
-test("rec: real: Wuber sees a near arrival (no PLAYER_ENTERING_WORLD) within a second (summon.arrival.pew)", function()
+test("rec: real: Wappi sees a near arrival (no PLAYER_ENTERING_WORLD) within a second (summon.arrival.pew)", function()
 	local w, d, r = ride("Durotar", "Orgrimmar")
 	w:advance(1)
 	eq(T.rideState(r), "arrived", "arrived from the zone event")
 	T.clean(w)
 end)
 
-test("rec: real: Wuber sees a far arrival after the loading screen (summon.arrival.pew)", function()
+test("rec: real: Wappi sees a far arrival after the loading screen (summon.arrival.pew)", function()
 	local w, d, r = ride("Thunder Bluff", "Orgrimmar")
 	w:advance(2)
 	ok(T.rideState(r) ~= "arrived", "not yet: still loading (" .. tostring(T.rideState(r)) .. ")")

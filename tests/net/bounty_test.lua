@@ -155,7 +155,7 @@ test("net.bounty: driver demand: 3 riders aggregated, one per sender a minute, f
 	w:inject(TESTCHAR, "W~1~Gadgetzan~5000~H~30", "CHANNEL")
 	w:inject(ANA, "W~1~gz~10000~H~20", "CHANNEL")
 	w:inject(BEA, "W~1~Gadgetzan~7500~H~30", "WHISPER", d)
-	w:inject(TESTCHAR, "W~1~Gadgetzan~9000~H~30", "CHANNEL") -- a 4th from Wuber within 60 s
+	w:inject(TESTCHAR, "W~1~Gadgetzan~9000~H~30", "CHANNEL") -- a 4th from Wappi within 60 s
 	w:inject(CAL, "W~1~Gadgetzan~9000~A~30", "CHANNEL")    -- Alliance
 	w:inject(BOB, "W~1~Tanaris~9000~H~30", "CHANNEL")      -- a zone
 	w:inject(BOB, "W~1~Free gold here~9000~H~30", "CHANNEL") -- free text
@@ -167,15 +167,15 @@ test("net.bounty: driver demand: 3 riders aggregated, one per sender a minute, f
 	eq(dem[1].riders, 3, "three riders")
 	eq(dem[1].low, 7500, "the median")
 	eq(dem[1].high, 10000, "the highest")
-	eq(DW.bounties.Gadgetzan["wuber testcharacter"].copper, 5000, "Wuber's 4th within 60 s ignored")
+	eq(DW.bounties.Gadgetzan["wappi testcharacter"].copper, 5000, "Wappi's 4th within 60 s ignored")
 	eq(n, 3, "BOUNTY demand per counted one")
 	-- the same sender's newer one replaces the older, after a minute; cancels count at once
 	w:advance(61)
 	w:inject(TESTCHAR, "W~1~Everlook~6000~H~30", "CHANNEL")
 	dem = DW.Bounty.Demand()
 	eq(#dem, 2, "two places")
-	eq(dem[1].place, "Gadgetzan", "the most wanted first") eq(dem[1].riders, 2, "Wuber moved")
-	eq(dem[2].place, "Everlook", "Everlook") eq(dem[2].riders, 1, "Wuber")
+	eq(dem[1].place, "Gadgetzan", "the most wanted first") eq(dem[1].riders, 2, "Wappi moved")
+	eq(dem[2].place, "Everlook", "Everlook") eq(dem[2].riders, 1, "Wappi")
 	w:inject(TESTCHAR, "W~1~Everlook~0~H~1", "CHANNEL")
 	eq(#DW.Bounty.Demand(), 1, "a cancel counts at once")
 	-- the minutes run out

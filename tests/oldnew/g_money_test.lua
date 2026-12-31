@@ -36,7 +36,7 @@ X.same("30s of a 1g fare in the trade: the driver's button does not take it; wit
 	eq(r.player.money, 490000, "1g, once")
 	eq((d.W.Drive.Stats()).copper, 10000, "and so say the driver's books")
 	P.idle(w, 20)
-end, "R, A, S:arrived, S:paid, WUBERT.PAID", nil, {
+end, "R, A, S:arrived, S:paid, WAPPIT.PAID", nil, {
 	{ "the driver's button takes too little gold", "Drive/Trade.lua", "t.ready = t.money > 0 and not t.giving and (t.money >= t.due or opts().acceptUnder == true)", "t.ready = t.money > 0" },
 	{ "no crew is ever complete, so nobody can open", "Drive/Service.lua", "return DR.CrewHere() < DR.CREW_NEED", "return true" },
 	{ "every fare counts twice in the driver's books", "Drive/Log.lua", "st.copper + credit", "st.copper + credit * 2" },
@@ -47,7 +47,7 @@ X.same("a landed rider gives the fare to a stranger: the ride is not paid; then 
 	w:addBot(THIEF, { spot = P.SPOT, class = "ROGUE" })
 	local thief = w:player(THIEF)
 	local d, r = landed(w)
-	d.W.Drive.SetOpt("autoTrade", false) -- (or the driver's own trade window opens at once and hides what the rider's Wuber made of this one)
+	d.W.Drive.SetOpt("autoTrade", false) -- (or the driver's own trade window opens at once and hides what the rider's Wappi made of this one)
 	if r.player.trade then w:tradeCancel(r) w:advance(1) end
 	ok(w:openTrade(thief, r), "a stranger opens a trade")
 	w:advance(1)
@@ -64,6 +64,6 @@ X.same("a landed rider gives the fare to a stranger: the ride is not paid; then 
 	eq(d.player.money, 1010000, "the driver has the fare")
 	P.stars(w, r, 5)
 	P.idle(w, 20)
-end, "R, A, S:arrived, S:paid, WUBERT.PAID", nil, {
+end, "R, A, S:arrived, S:paid, WAPPIT.PAID", nil, {
 	{ "any player counts as the driver's crew", "Net/Rides.lua", "		if k == key then return true end\n	end\n	return false\nend\n\n-- Whether the trade open now", "		if k == key then return true end\n	end\n	return true\nend\n\n-- Whether the trade open now" },
 })

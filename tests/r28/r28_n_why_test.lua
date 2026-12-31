@@ -1,4 +1,4 @@
--- Round 28, group N (REC-01 part 1): /wuber why, and the Why lines of Skip the bird (UI.Bird) and the update notice (Net.Update). (The
+-- Round 28, group N (REC-01 part 1): /wappi why, and the Why lines of Skip the bird (UI.Bird) and the update notice (Net.Update). (The
 -- login tip's, the first-open guide's and the milestone card's lines went in 3.0.0: nothing of theirs waits any more.)
 -- For each rule: the world in that state, the surface really not shown, and the line naming that rule.
 local T = ...
@@ -34,7 +34,7 @@ end
 
 local function rider(w, saved, opts)
 	opts = opts or {}
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } }, version = opts.version,
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wappi = { coach = true } }, version = opts.version,
 		screenW = opts.screenW, screenH = opts.screenH })
 	w:advance(2)
 	return c, c.W
@@ -44,7 +44,7 @@ end
 -- The command
 ---------------------------------------------------------------------------
 
-test("r28 REC-01: /wuber why with nothing hidden says Nothing is hidden right now.", function()
+test("r28 REC-01: /wappi why with nothing hidden says Nothing is hidden right now.", function()
 	local w = T.newWorld()
 	local c, W = rider(w)
 	stubAll(W, {})
@@ -56,7 +56,7 @@ test("r28 REC-01: /wuber why with nothing hidden says Nothing is hidden right no
 	T.clean(w)
 end)
 
-test("r28 REC-01: /wuber why lists each hidden thing under the top line, in the list's order", function()
+test("r28 REC-01: /wappi why lists each hidden thing under the top line, in the list's order", function()
 	local w = T.newWorld()
 	local c, W = rider(w)
 	stubAll(W, {
@@ -100,26 +100,26 @@ local function upd(saved)
 	T.settle(w)
 	return w, r, r.W, r.W.Mod("Net.Update")
 end
-local NEWER = function() return { Wuber = { coach = true, newer = { ver = "2.3.1", at = H.EPOCH } } } end
+local NEWER = function() return { Wappi = { coach = true, newer = { ver = "2.3.1", at = H.EPOCH } } } end
 
 test("r28 REC-01: update notice: nothing known says nothing; known and shown says already shown", function()
-	local w, r, W, Mod = upd({ Wuber = { coach = true } })
+	local w, r, W, Mod = upd({ Wappi = { coach = true } })
 	eq(Mod.Why(), nil, "no newer version known")
 	local w2, r2, W2, Mod2 = upd(NEWER())
 	w2:advance(30)
 	ok(Mod2.shown(), "control: the notice showed")
-	eq(Mod2.Why(), "Update notice: already shown this session (Wuber 2.3.1 is out).", "the line")
+	eq(Mod2.Why(), "Update notice: already shown this session (Wappi 2.3.1 is out).", "the line")
 	T.clean(w)
 	T.clean(w2)
 end)
 
 test("r28 REC-01: update notice off, in combat, while summoning: not shown, Why names each", function()
 	local saved = NEWER()
-	saved.Wuber.updateNotes = false
+	saved.Wappi.updateNotes = false
 	local w, r, W, Mod = upd(saved)
 	w:advance(30)
 	ok(not Mod.shown(), "off: not shown")
-	eq(Mod.Why(), "Update notice: off (type /wuber updates on).", "off")
+	eq(Mod.Why(), "Update notice: off (type /wappi updates on).", "off")
 	T.clean(w)
 	local w2, r2, W2, Mod2 = upd(NEWER())
 	w2:enterCombat(r2)

@@ -20,15 +20,15 @@ local function sent()
 	return w, d, r, d.W.Drive
 end
 local function answer(d, what)
-	local dlg = d.env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-	d.env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+	local dlg = d.env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+	d.env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 	dlg[what]()
 end
 
 test("v300 raid: going over to raid summons with a rider under way asks first", function()
 	local w, d, _, DR = sent()
 	eq(d.W.Driver.SetMode("raid"), false)
-	ok(d.popups.WUBER_CLOSE_RIDERS, "the question is up")
+	ok(d.popups.WAPPI_CLOSE_RIDERS, "the question is up")
 	eq(DR.Mode(), "sell")
 	eq(DR.IsOpen(), true)
 	answer(d, "OnCancel")
@@ -45,7 +45,7 @@ test("v300 raid: with nobody on the list there is no question", function()
 	T.settle(w)
 	P.open(w, d)
 	ok(d.W.Driver.SetMode("raid"))
-	eq(d.popups.WUBER_CLOSE_RIDERS, nil)
+	eq(d.popups.WAPPI_CLOSE_RIDERS, nil)
 	T.clean(w)
 end)
 
@@ -102,7 +102,7 @@ test("v300 close: closed with the summon on their screen: they land, and the far
 	T.clean(w)
 end)
 
--- one Warlock runs raid summons alone; Ray has Wuber and asks from far away
+-- one Warlock runs raid summons alone; Ray has Wappi and asks from far away
 local LEA, RAY, RA = "Lea Dorn", "Ray Ash", "Rob Elm"
 local function raid()
 	local w = T.newWorld()
@@ -144,7 +144,7 @@ test("v300 raid list: who left the raid meanwhile is not on it, nor is a list ol
 	w:advance(20)
 	eq(names(cal), RAY)
 	w:logout(cal)
-	w.savedOf[T.CAL].Wuber.chars[P.key(T.CAL)].raidList.at = 1
+	w.savedOf[T.CAL].Wappi.chars[P.key(T.CAL)].raidList.at = 1
 	cal = w:addClient(T.CAL, { saved = w.savedOf[T.CAL], spot = "Blackrock Mountain", class = "WARLOCK" })
 	w:advance(20)
 	eq(names(cal), "")

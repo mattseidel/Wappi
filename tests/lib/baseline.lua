@@ -1,9 +1,9 @@
--- tests/lib/baseline.lua: the Wuber of the last main commit merged into this branch, read from git.
+-- tests/lib/baseline.lua: the Wappi of the last main commit merged into this branch, read from git.
 --
 --   local Base = dofile(T.dir .. "/lib/baseline.lua")(T)            (T, { root =, home =, sha = }): another repository,
 --                                                                   another place to unpack, another commit (its own tests)
 --   Base.sha       the commit, the one line of tests/fixtures/baseline-main.txt
---   Base.dir()     a folder ".../Wuber" with that commit's addon (its code; the pictures are left out). Made on first use in
+--   Base.dir()     a folder ".../Wappi" with that commit's addon (its code; the pictures are left out). Made on first use in
 --                  tests/out/baseline/<sha>/ (not in git), then kept. ERRORS when it cannot be had: a test that needs the old
 --                  version and does not get it must fail, never pass or skip. No environment variable is read.
 --   Base.version() that commit's W.VERSION
@@ -54,7 +54,7 @@ return function(T, opts)
 	end
 	Base.sha = opts.sha or pinned()
 
-	local function have(sha) return git('cat-file -t "' .. sha .. ':Wuber"', true) == "tree" end
+	local function have(sha) return git('cat-file -t "' .. sha .. ':Wappi"', true) == "tree" end
 
 	-- the commit is not in this clone: fetch it. Several test processes may want it at once, and git lets one at a time write
 	-- a shallow clone's list, so a try that loses to another waits for it; anything else (the network) is tried three times
@@ -69,15 +69,15 @@ return function(T, opts)
 			wait1()
 			if have(sha) then return end
 		end
-		error("the old Wuber (main commit " .. sha .. ") is not in this clone and could not be fetched from origin: " .. said, 0)
+		error("the old Wappi (main commit " .. sha .. ") is not in this clone and could not be fetched from origin: " .. said, 0)
 	end
 
 	-- "path blob" of every file of the commit's addon, pictures aside
 	local function listed(sha)
 		local out = {}
-		for blob, path in (git("ls-tree -r " .. sha .. " -- Wuber", true) .. "\n"):gmatch("%d+ blob (%x+)\t([^\n]*)\n") do
+		for blob, path in (git("ls-tree -r " .. sha .. " -- Wappi", true) .. "\n"):gmatch("%d+ blob (%x+)\t([^\n]*)\n") do
 			path = path:gsub("\r", "")
-			if not path:find("^Wuber/Media/") then out[#out + 1] = { path = path, blob = blob } end
+			if not path:find("^Wappi/Media/") then out[#out + 1] = { path = path, blob = blob } end
 		end
 		return out
 	end
@@ -96,19 +96,19 @@ return function(T, opts)
 		local sha = Base.sha
 		local dir = home .. "/" .. sha
 		if not complete(dir, sha) then
-			if git("--version", true):sub(1, 11) ~= "git version" then error("git is needed to read the old Wuber (main commit " .. sha .. "), and it is not on the PATH", 0) end
+			if git("--version", true):sub(1, 11) ~= "git version" then error("git is needed to read the old Wappi (main commit " .. sha .. "), and it is not on the PATH", 0) end
 			if not have(sha) then fetch(sha) end
 			-- into a folder of this process's own, renamed when it is whole: another test process never sees half of it
 			mkdir(home)
 			local tmp = home .. "/tmp-" .. tostring({}):gsub("%W", "") .. "-" .. tostring(os.time()) .. "-" .. tostring(os.clock()):gsub("%W", "")
 			mkdir(tmp)
-			local said = git("-c core.autocrlf=false archive --format=tar " .. sha .. ' -- Wuber ":(exclude)Wuber/Media" | tar -x -C "' .. tmp .. '"')
+			local said = git("-c core.autocrlf=false archive --format=tar " .. sha .. ' -- Wappi ":(exclude)Wappi/Media" | tar -x -C "' .. tmp .. '"')
 			local files = listed(sha)
-			if #files < 100 then error("the old Wuber: main commit " .. sha .. " lists only " .. #files .. " addon files", 0) end
+			if #files < 100 then error("the old Wappi: main commit " .. sha .. " lists only " .. #files .. " addon files", 0) end
 			for _, f in ipairs(files) do
 				if not H.exists(tmp .. "/" .. f.path) then
 					rmdir(tmp)
-					error("the old Wuber (main commit " .. sha .. ") did not unpack: no " .. f.path .. " (" .. said .. ")", 0)
+					error("the old Wappi (main commit " .. sha .. ") did not unpack: no " .. f.path .. " (" .. said .. ")", 0)
 				end
 			end
 			local f = assert(io.open(tmp .. "/complete.txt", "wb"))
@@ -118,20 +118,20 @@ return function(T, opts)
 				if not complete(dir, sha) then rmdir(dir) os.rename(tmp, dir) end -- (left half-made by an older run)
 				rmdir(tmp)
 			end
-			if not complete(dir, sha) then error("the old Wuber could not be put at " .. dir, 0) end
+			if not complete(dir, sha) then error("the old Wappi could not be put at " .. dir, 0) end
 		end
-		ready = dir .. "/Wuber"
+		ready = dir .. "/Wappi"
 		return ready
 	end
 
 	function Base.version()
 		local text = T.readFile(Base.dir() .. "/Core/Base.lua") or ""
-		return text:match('\nW%.VERSION = "([^"\r\n]+)"') or error("the old Wuber has no W.VERSION line", 0)
+		return text:match('\nW%.VERSION = "([^"\r\n]+)"') or error("the old Wappi has no W.VERSION line", 0)
 	end
 
 	-- The folder is kept between runs, so it is looked at once a suite: is every file still the commit's own?
 	function Base.damaged()
-		local dir = Base.dir():gsub("/Wuber$", "")
+		local dir = Base.dir():gsub("/Wappi$", "")
 		if not have(Base.sha) then fetch(Base.sha) end
 		local files = listed(Base.sha)
 		if #files < 100 then return "git lists only " .. #files .. " files for " .. Base.sha end

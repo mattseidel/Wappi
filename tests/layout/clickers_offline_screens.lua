@@ -4,8 +4,8 @@
 -- inside a whole sweep; their words are then drawn in the sweep (tests/locale/fit_coverage.txt).
 --   console_close_line  the console open with nobody waiting: "You can close this window. The big button stays on screen
 --                       and keeps hosting." under the empty card; the big button: "Clickers offline: log in <names> to summon riders."
---   console_close_keep  the same with "Big button on screen: Only in Wuber": "Keep this window open to summon. The big button is
---                       set to show only in Wuber."; the big button: "Waiting for <name> to come back online: driving goes on by itself."
+--   console_close_keep  the same with "Big button on screen: Only in Wappi": "Keep this window open to summon. The big button is
+--                       set to show only in Wappi."; the big button: "Waiting for <name> to come back online: driving goes on by itself."
 -- They build on the lab's console_closed (an empty queue); the stubs are the tour's own shot stubs (L.PhotoKit), which
 -- L.PhotoReset puts back before the next screen.
 -- Returns install(L, W): adds the screens, returns the ids it added.
@@ -38,7 +38,7 @@ function X.install(L, W)
 	end
 	local base = screen("console_closed")
 	if not (base and type(base.run) == "function") then return added end
-	-- the console open, not paused, nobody waiting; the big button's line; keep: "Big button on screen: Only in Wuber"
+	-- the console open, not paused, nobody waiting; the big button's line; keep: "Big button on screen: Only in Wappi"
 	local function dress(w, sub, keep)
 		local dr = w.Drive
 		if shotStub(dr, "IsOpen", function() return true end) == false then return "no shot stub (L.PhotoKit)" end
@@ -57,14 +57,14 @@ function X.install(L, W)
 		local v = type(d.ui) == "table" and d.ui.console
 		local tip = type(v) == "table" and v.closeTip
 		if not (tip and tip:IsShown()) then return "the console shows no close-window line" end
-		local want = keep and w.L["Keep this window open to summon. The big button is set to show only in Wuber."]
+		local want = keep and w.L["Keep this window open to summon. The big button is set to show only in Wappi."]
 			or w.L["You can close this window. The big button stays on screen and keeps hosting."]
 		if tip:GetText() ~= want then return "the close-window line reads: " .. tostring(tip:GetText()) end
 		return true
 	end
 	-- (the second is added first, so the two end up in this order after console_closed)
 	for _, s in ipairs({
-		{ "console_close_keep", true, "Driver console: open, nobody waiting, the big button only in Wuber (keep this window open); a clicker relogs" },
+		{ "console_close_keep", true, "Driver console: open, nobody waiting, the big button only in Wappi (keep this window open); a clicker relogs" },
 		{ "console_close_line", false, "Driver console: open, nobody waiting (you can close this window); clickers offline, whom to log in" } }) do
 		addAfter("console_closed", { id = s[1], side = "driver", unfold = true, title = s[3],
 			run = function(w)

@@ -2,7 +2,7 @@
 local function data(g)
 	local W, d = g.W, g.data or {}
 	W.SetAdvanced(d.adv == true) -- (the simple window is never wide)
-	if d.restart then W.RestartWords = function() return W.L["Restart the game to finish updating Wuber."] end end
+	if d.restart then W.RestartWords = function() return W.L["Restart the game to finish updating Wappi."] end end
 	if d.off then W.db.sound, W.db.mapPins, W.db.minimapHidden, W.db.plates, W.db.fx = false, false, true, false, "off" end
 end
 local function to(share) -- the first page scrolled so far down
@@ -34,8 +34,8 @@ return {
 		{ id = "wide_sound", title = "wide, a page that fills its pane", views = { "unfolded" }, data = { adv = true }, after = pick("sound"), shows = { "Sound and effects" } },
 		{ id = "wide_window", title = "wide, a page of its old width", views = { "unfolded" }, data = { adv = true }, after = pick("window"), shows = { "Look and size" } },
 		{ id = "driver_end", title = "a driver, scrolled to its end", views = { "folded" }, data = { adv = true }, after = to(1), shows = { "Advanced mode" } },
-		{ id = "restart", title = "an update waits for a new start of the game", views = { "folded" }, data = { restart = true }, shows = { "Settings", "Bug report", "Restart the game to finish updating Wuber." } },
-		{ id = "wide_restart", title = "wide, an update waits", views = { "unfolded" }, data = { adv = true, restart = true }, after = pick("sound"), shows = { "Sound and effects", "Restart the game to finish updating Wuber." } },
+		{ id = "restart", title = "an update waits for a new start of the game", views = { "folded" }, data = { restart = true }, shows = { "Settings", "Bug report", "Restart the game to finish updating Wappi." } },
+		{ id = "wide_restart", title = "wide, an update waits", views = { "unfolded" }, data = { adv = true, restart = true }, after = pick("sound"), shows = { "Sound and effects", "Restart the game to finish updating Wappi." } },
 		{ id = "off", title = "nearly everything off", views = { "folded" }, data = { off = true }, shows = { "Settings", "Sound and effects" } },
 	},
 	allow = {
@@ -57,9 +57,9 @@ return {
 			"Reduce motion",
 			"Theme",
 			"Streaming: login cover marker",
-			"A tiny mark the Wuber Streamer Kit looks for.",
+			"A tiny mark the Wappi Streamer Kit looks for.",
 			"Streaming: hide names",
-			"Other players show as Rider 1 or Driver 2 in Wuber.",
+			"Other players show as Rider 1 or Driver 2 in Wappi.",
 		} },
 	},
 }

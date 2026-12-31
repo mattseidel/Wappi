@@ -1,10 +1,10 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- E1-04: when CONFIRM_SUMMON fires during an active Wuber ride and GetSummonConfirmSummoner
+-- E1-04: when CONFIRM_SUMMON fires during an active Wappi ride and GetSummonConfirmSummoner
 -- gives nothing, the ride page shows "<summoner> is summoning you to <place>" (summoner =
--- ride's summoner, else driver), clears when summon ends/cancels/accepted, and with no Wuber
--- ride Wuber stays out of the game's StaticPopup / CONFIRM_SUMMON frame.
+-- ride's summoner, else driver), clears when summon ends/cancels/accepted, and with no Wappi
+-- ride Wappi stays out of the game's StaticPopup / CONFIRM_SUMMON frame.
 
 local function hasText(r, needle)
 	for _, s in ipairs(r:visibleTexts()) do
@@ -57,7 +57,7 @@ test("e1-04: blank GetSummonConfirmSummoner during active ride shows summoner/dr
 	r.W.UI.RefreshNow()
 	ok(not hasText(r, "is summoning you to"), "sentence clears when summon is accepted")
 
-	-- with no Wuber ride, Wuber does nothing and never touches StaticPopup
+	-- with no Wappi ride, Wappi does nothing and never touches StaticPopup
 	r.W.ClearRide()
 	local popup = { text = "" }
 	local hid = false

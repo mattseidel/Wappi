@@ -1,4 +1,4 @@
--- (2.8.0) "You Drive, You Decide": the driver window (the big secure button WuberDriveButton and its console) stays where
+-- (2.8.0) "You Drive, You Decide": the driver window (the big secure button WappiDriveButton and its console) stays where
 -- the player put it. The main window never moves it: it opens BESIDE it (nearest of right, left, below, above with room on the
 -- screen, by that opening only), and where the two still meet (the player drags the main window over it, or no room is left) the
 -- driver window lies above, clickable. The place is kept per character (a character with none takes the account's old place once);
@@ -21,7 +21,7 @@ local function setup(o)
 	W.Driver.SetOnline(true)
 	W.Driver.SetPaused(true)
 	w:advance(3)
-	return w, d, W, d.env.WuberDriveButton
+	return w, d, W, d.env.WappiDriveButton
 end
 
 -- UIParent-unit rect of a frame
@@ -43,7 +43,7 @@ local function dragTo(w, d, W, b, x, y)
 end
 
 local function windowBoxOf(d, W)
-	local win = d.env.WuberFrame
+	local win = d.env.WappiFrame
 	local bz = W.UI.PHONE.bezel
 	local k = win:GetEffectiveScale() / d.env.UIParent:GetEffectiveScale()
 	return { l = (win:GetLeft() - bz) * k, r = (win:GetRight() + bz) * k, b = (win:GetBottom() - bz - W.UI.PHONE.home) * k, t = (win:GetTop() + bz + W.UI.PHONE.status) * k }
@@ -75,11 +75,11 @@ test("placed driver window: the main window opens beside it; the driver window d
 		local before = box(env, b)
 		W.UI.Toggle(true)
 		w:advance(2)
-		local win = env.WuberFrame
+		local win = env.WappiFrame
 		ok(win:IsShown(), "the window is open")
 		ok(same(box(env, b), before), "the driver window stayed (" .. str(box(env, b)) .. " vs " .. str(before) .. ")")
 		ok(not meets(windowBoxOf(d, W), before), "the main window opened beside it, not over it")
-		local mini = env.WuberDriveMini
+		local mini = env.WappiDriveMini
 		if mini and mini:IsVisible() then ok(not meets(windowBoxOf(d, W), box(env, mini)), "and beside its console") end
 		-- none of the window's clickable controls is under the driver window or its console
 		local n = 0
@@ -121,7 +121,7 @@ test("placed driver window: the player's own drag of the main window over it mov
 	W.UI.Toggle(true)
 	w:advance(2)
 	local before = box(env, b)
-	local win = env.WuberFrame
+	local win = env.WappiFrame
 	-- the player drags the window over the driver window and lets go
 	local cx, cy = (before.l + before.r) / 2, (before.b + before.t) / 2
 	local k = win:GetEffectiveScale() / env.UIParent:GetEffectiveScale()
@@ -248,7 +248,7 @@ test("placed driver window: an unplaced driver window is placed as before (clear
 	T.clean(w)
 end)
 
--- (3.0.0) the everyday way: the driver is still closed, so no driver window stands anywhere yet, opens Wuber, taps Open and
+-- (3.0.0) the everyday way: the driver is still closed, so no driver window stands anywhere yet, opens Wappi, taps Open and
 -- reads the customers. The driver window then comes up at its own place: the main window has to have opened beside that place.
 local function readsCustomers(w, d, W, b)
 	local env = d.env
@@ -270,14 +270,14 @@ local function readsCustomers(w, d, W, b)
 	ok(same(windowBoxOf(d, W), at), "the main window did not move while it was in use")
 	return env
 end
-test("placed driver window: closed when Wuber opens, open later: the customers page is not under it", function()
+test("placed driver window: closed when Wappi opens, open later: the customers page is not under it", function()
 	for _, daylight in ipairs({ true, false }) do
 		local w, d, W, b = placedMiddle({ daylight = daylight })
 		local before = box(d.env, b)
 		local env = readsCustomers(w, d, W, b)
 		ok(same(box(env, b), before), "it stands where the player put it (" .. str(box(env, b)) .. " vs " .. str(before) .. ")")
 		ok(not meets(windowBoxOf(d, W), box(env, b)), "the big button is beside the customers (window " .. str(windowBoxOf(d, W)) .. ", button " .. str(box(env, b)) .. ")")
-		local mini = env.WuberDriveMini
+		local mini = env.WappiDriveMini
 		if mini and mini:IsVisible() then ok(not meets(windowBoxOf(d, W), box(env, mini)), "and so is its console (" .. str(box(env, mini)) .. ")") end
 		T.clean(w)
 	end
@@ -296,7 +296,7 @@ test("placed driver window: switched off, nothing will come up there: the main w
 end)
 -- (3.0.0) shut on the Drive page, the window opens on it again and takes the button into its slot while it opens
 for _, driving in ipairs({ true, false }) do
-	test("placed driver window: Wuber opened again on the Drive page, " .. (driving and "driving" or "closed") .. ": the customers page is not under it", function()
+	test("placed driver window: Wappi opened again on the Drive page, " .. (driving and "driving" or "closed") .. ": the customers page is not under it", function()
 		local w, d, W, b = placedMiddle()
 		local env = d.env
 		local before = box(env, b)

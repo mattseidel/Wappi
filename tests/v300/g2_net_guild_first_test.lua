@@ -6,7 +6,7 @@ local G = dofile(T.dir .. "/v3_guild_rides/lib.lua")(T)
 local ANA, JONES, HOME = G.key(G.LOCK), G.key(G.BEA), G.HOME
 
 local function scene(late)
-	local s = G.scene({ wuber = true, roster = late and "late" or nil })
+	local s = G.scene({ wappi = true, roster = late and "late" or nil })
 	local b = s.w:addClient(G.BEA, { spot = HOME, class = "WARLOCK", shards = 10, version = G.VER })
 	b.W.Char().frontDoor = true
 	b.W.Char().price = 12000
@@ -55,7 +55,7 @@ end)
 
 test("v300 ask again: the guild's driver gives no free rides any more: the fare is shown first, nobody is asked at once", function()
 	for _, off in ipairs({ false, true }) do
-		local s = G.scene({ wuber = true })
+		local s = G.scene({ wappi = true })
 		local W = s.r.W
 		W.UI.Toggle(true)
 		ok(W.RequestRide(ANA, 0), "control: asked for a ride on the house")

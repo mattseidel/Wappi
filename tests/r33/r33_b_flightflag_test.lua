@@ -1,5 +1,5 @@
 -- Round 33 group b, LRN-01: the landing event (PLAYER_CONTROL_GAINED) can come while UnitOnTaxi is
--- still true, and it does not come again. Wuber must still learn the flight time, and the next flight
+-- still true, and it does not come again. Wappi must still learn the flight time, and the next flight
 -- must not be thrown away. The fake game plays that order only when asked (w:fly opts.flagLag).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -48,7 +48,7 @@ test("r33 b LRN-01: after such a landing the next, normal flight is stored too",
 	T.clean(w)
 end)
 
-test("r33 b LRN-01: the flag never drops: Wuber gives up after the longest flight plus a margin and stores nothing", function()
+test("r33 b LRN-01: the flag never drops: Wappi gives up after the longest flight plus a margin and stores nothing", function()
 	local w = T.newWorld()
 	local r = T.rider(w, nil, { spot = "Undercity" })
 	T.settle(w)

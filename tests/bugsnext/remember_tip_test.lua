@@ -1,4 +1,4 @@
--- Multi-ride and /reload proof for remembering the rider's last tip preset (Wuber/UI/Rider/Pay.lua, Ride.lua).
+-- Multi-ride and /reload proof for remembering the rider's last tip preset (Wappi/UI/Rider/Pay.lua, Ride.lua).
 -- Proves: quick preset (20%), Custom preset (15%, even in Simple mode), No tip (0%), and invalid saved value
 -- fallback all pre-select the right button and total on the next ride and across /reload, and nothing is ever
 -- paid automatically.
@@ -50,7 +50,7 @@ test("ui.rider.pay: remembered tip preset stays active across rides, Simple mode
 	ok(s.tipKeys[1].on, "starts at No tip")
 	r:clickOn(s.tipKeys[3]) -- 20%
 	w:advance(1)
-	eq(r.W.db.tipPct, 20, "20% saved in WuberDB")
+	eq(r.W.db.tipPct, 20, "20% saved in WappiDB")
 	eq(r.W.UI.PayTotal(r.W.UI.Ride()), 6000, "ride 1 total 50s + 20% = 60s")
 	eq(s.card.big:GetText(), r.W.Money(6000), "ride 1 the page shows 60s")
 	ok(not r.W.ride.paid, "ride 1 not paid automatically")
@@ -72,7 +72,7 @@ test("ui.rider.pay: remembered tip preset stays active across rides, Simple mode
 	ok(stop15, "15% stop button exists")
 	r:clickOn(stop15)
 	w:advance(1)
-	eq(r.W.db.tipPct, 15, "15% custom saved in WuberDB")
+	eq(r.W.db.tipPct, 15, "15% custom saved in WappiDB")
 
 	endRide(w, r)
 	r = w:reload(r)
@@ -98,7 +98,7 @@ test("ui.rider.pay: remembered tip preset stays active across rides, Simple mode
 	-- Both sides: switch back to No tip (0%), verify next ride pre-selects 0%
 	r:clickOn(s.tipKeys[1])
 	w:advance(1)
-	eq(r.W.db.tipPct, 0, "0% saved in WuberDB")
+	eq(r.W.db.tipPct, 0, "0% saved in WappiDB")
 	endRide(w, r)
 	s = startRide(w, r, "tip-r4", 5000)
 	eq(r.W.UI.TipPct(), 0, "0% remembered on ride 4")

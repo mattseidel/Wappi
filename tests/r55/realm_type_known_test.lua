@@ -22,7 +22,7 @@ test("realm type known: character on a server id another character knew gets tha
 	eq(c1.W.db.serverRuleset and c1.W.db.serverRuleset[9123], "US-PvP", "serverRuleset saves the server id")
 
 	-- Second character on the same account and same server id, with empty realm name
-	local saved = { Wuber = c1.W.db }
+	local saved = { Wappi = c1.W.db }
 	local c2 = w:addClient("Second Char", { spot = "Orgrimmar", class = "MAGE", saved = saved })
 	setEmptyRealm(c2, "Player-" .. "9123-00000002")
 	settle(w)
@@ -103,7 +103,7 @@ test("realm type known: second character on same server id inherits player choic
 	c1.W.db.chars[c1.W.myKey].ruleset = "EU-PvE"
 	eq(c1.W.Ruleset(), "EU-PvE", "older char starts with remembered EU-PvE")
 
-	local saved = { Wuber = c1.W.db }
+	local saved = { Wappi = c1.W.db }
 	local c2 = w:addClient("Choice Char Two", { spot = "Orgrimmar", class = "MAGE", saved = saved })
 	setEmptyRealm(c2, "Player-" .. "9555-00000002")
 	settle(w)

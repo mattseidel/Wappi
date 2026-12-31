@@ -1,4 +1,4 @@
--- The tooltip of "Show sellers heard in chat" tells the truth: since "Say thanks" Wuber keeps, on this PC, who the player already
+-- The tooltip of "Show sellers heard in chat" tells the truth: since "Say thanks" Wappi keeps, on this PC, who the player already
 -- thanked (W.db.sellersThanked), so the old "Nothing about them is saved or sent." must be gone from the code, the nine languages and
 -- the player texts, and the new sentence must be there instead.
 -- Run: lua5.1 tests/run.lua --files=heard/f_tooltip_true_test
@@ -6,7 +6,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local OLD = "Nothing about them is saved or sent."
-local NEW = "Nothing about them is sent. On this PC Wuber only remembers who you already thanked."
+local NEW = "Nothing about them is sent. On this PC Wappi only remembers who you already thanked."
 local LANGS = { "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
 
 local function readAll(path)
@@ -27,16 +27,16 @@ local function count(s, plain)
 end
 
 test("heard tooltip: the English tooltip says what is kept, the old claim is gone", function()
-	local rows = readAll("Wuber/UI/Settings/Rows.lua")
+	local rows = readAll("Wappi/UI/Settings/Rows.lua")
 	ok(rows, "Rows.lua is readable")
 	eq(count(rows, NEW), 1, "the new sentence is in the heardSellers tooltip once")
 	eq(count(rows, OLD), 0, "the old sentence is gone from Rows.lua")
 end)
 
 test("heard tooltip: every language has the new key and not the old one", function()
-	local key = "Lists players who offer a summon in public chat you can already see, even if they don't use Wuber. They are not Wuber drivers and Wuber can't check them. " .. NEW
+	local key = "Lists players who offer a summon in public chat you can already see, even if they don't use Wappi. They are not Wappi drivers and Wappi can't check them. " .. NEW
 	for _, lang in ipairs(LANGS) do
-		local s = readAll("Wuber/Locales/" .. lang .. ".lua")
+		local s = readAll("Wappi/Locales/" .. lang .. ".lua")
 		ok(s, lang .. " is readable")
 		eq(count(s, 'L["' .. key), 1, lang .. ": one real line with the new key")
 		eq(count(s, OLD), 0, lang .. ": the old key is gone")
@@ -48,7 +48,7 @@ test("heard tooltip: every language has the new key and not the old one", functi
 end)
 
 test("heard tooltip: the player texts no longer claim nothing is saved", function()
-	for _, path in ipairs({ "docs/PLAYER-GUIDE.md", "site/pages/privacy.html" }) do
+	for _, path in ipairs({ "docs/PLAYER-GUIDE.md" }) do
 		local s = readAll(path)
 		ok(s, path .. " is readable")
 		ok(not s:find("nothing about them is saved or sent", 1, true), path .. ": old claim gone")

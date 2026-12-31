@@ -1,4 +1,4 @@
--- Tests for T.RefreshShown in Wuber/Theme/Tokens.lua.
+-- Tests for T.RefreshShown in Wappi/Theme/Tokens.lua.
 -- Loaded automatically by tests/run.lua with helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

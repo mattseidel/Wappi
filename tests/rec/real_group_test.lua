@@ -5,7 +5,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local L = dofile(T.dir .. "/rec/real_lib.lua")
 
-local RIDER = "Wuber Rocks"
+local RIDER = "Wappi Rocks"
 local EXIT = L.set({ "GROUP_LEFT", "CHANNEL_UI_UPDATE", "GROUP_ROSTER_UPDATE", "CANCEL_SUMMON" })
 
 -- A ride from request to "arrived": the driver (Anita Lift) at Ratchet, the rider in Orgrimmar.
@@ -19,7 +19,7 @@ local function arrived(opts)
 	d.W.Drive.SetOpt("autoTrade", false) -- (d4 x4) the summon now counts as ours, so the driver would open the trade 3 s after landing: this test is about the group exit
 	r.W.RequestRide("anita lift")
 	w:advance(1)
-	w:advance(3) -- (Wuber's engine takes the rider and invites by itself)
+	w:advance(3) -- (Wappi's engine takes the rider and invites by itself)
 	r.W.UI.Toggle(true)
 	w:advance(2.5)
 	r:clickText("Accept invite")
@@ -42,15 +42,15 @@ end
 -- millisecond as the line, also when the summon was accepted long before (21 s to 24 h) or there was
 -- none (2 of 20). The roster update (members=0) came 37-157 ms BEFORE the line in 18 of 20 exits (in
 -- the same instant or 50 ms after in the other 2), e.g. verbatim:
---   20 Nov 13:05:07.179 Wuber Rocks GROUP_ROSTER_UPDATE members=0
---   20 Nov 13:05:07.329 Wuber Rocks sys You have been removed from the group.   + CANCEL_SUMMON
---   21 Nov 00:07:54.545 Wuber Rocks sys You have been removed from the group.   + CANCEL_SUMMON (64 s after the summon box)
---   21 Nov 00:07:54.595 Wuber Rocks GROUP_ROSTER_UPDATE members=0
+--   20 Nov 13:05:07.179 Wappi Rocks GROUP_ROSTER_UPDATE members=0
+--   20 Nov 13:05:07.329 Wappi Rocks sys You have been removed from the group.   + CANCEL_SUMMON
+--   21 Nov 00:07:54.545 Wappi Rocks sys You have been removed from the group.   + CANCEL_SUMMON (64 s after the summon box)
+--   21 Nov 00:07:54.595 Wappi Rocks GROUP_ROSTER_UPDATE members=0
 -- (The fact's summary says the roster update follows; the lines say it mostly comes first: the fake
 -- follows the 18 of 20.)
 local function exitShape(rec, line)
 	local names = rec.names()
-	-- (REC 22 Nov, WuberRec 1.1.0) GROUP_LEFT carries (1, "<->") and CHANNEL_UI_UPDATE fires between it and the roster update
+	-- (REC 22 Nov, WappiRec 1.1.0) GROUP_LEFT carries (1, "<->") and CHANNEL_UI_UPDATE fires between it and the roster update
 	eq(names, 'GROUP_LEFT(1,<->) CHANNEL_UI_UPDATE GROUP_ROSTER_UPDATE CANCEL_SUMMON', line)
 	local gru, cancel = rec.find("GROUP_ROSTER_UPDATE"), rec.find("CANCEL_SUMMON")
 	local dt = cancel[2] - gru[2]
@@ -64,7 +64,7 @@ test("rec: real: removed from the group after an accepted summon: CANCEL_SUMMON 
 	w:uninvite(d, RIDER)
 	w:advance(1)
 	exitShape(rec, "removed")
-	eq(T.rideState(r), "arrived", "Wuber leaves an arrived ride alone on CANCEL_SUMMON")
+	eq(T.rideState(r), "arrived", "Wappi leaves an arrived ride alone on CANCEL_SUMMON")
 	T.clean(w)
 end)
 

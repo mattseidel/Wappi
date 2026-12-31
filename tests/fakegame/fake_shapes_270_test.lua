@@ -1,4 +1,4 @@
--- The fake game answers in the shapes of Blizzard UI 1.60.1.71037 for the calls Wuber makes. Loaded by tests/run.lua
+-- The fake game answers in the shapes of Blizzard UI 1.60.1.71037 for the calls Wappi makes. Loaded by tests/run.lua
 -- with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -57,7 +57,7 @@ test("fake shapes 270: spell, group finder, party invite, tooltip types", functi
 	eq(type(got[8]), "string") -- inviterGUID
 end)
 
-test("fake shapes 270: calls Wuber makes that the fake did not have", function()
+test("fake shapes 270: calls Wappi makes that the fake did not have", function()
 	local w, a = pair()
 	local env = a.env
 	eq(env.InCinematic(), false)

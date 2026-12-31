@@ -1,4 +1,4 @@
--- Promises from the bug hunt's second lead list (owner: LEADS-2). Each is a review lead (two places of Wuber that disagree)
+-- Promises from the bug hunt's second lead list (owner: LEADS-2). Each is a review lead (two places of Wappi that disagree)
 -- that a read of the code showed to be a real player-facing difference. Ids: leads.c###_short_name.
 return function(Hunt)
 	local function fxPlaying(ctx)
@@ -99,7 +99,7 @@ return function(Hunt)
 			local r = ctx.W.ride
 			if not (r and r.state == "portal") then ctx:na("the summon is no longer up") end
 			if not m.pulse.running then
-				ctx:fail("Your summon is up and you closed the Wuber window, and the minimap button does not pulse.", "pulse not running, window closed, portal up")
+				ctx:fail("Your summon is up and you closed the Wappi window, and the minimap button does not pulse.", "pulse not running, window closed, portal up")
 			end
 		end,
 	}
@@ -141,7 +141,7 @@ return function(Hunt)
 			if paid > 0 then ctx:na("the rider has paid trips too") end
 			local u = W.Usual()
 			if u then
-				ctx:fail("You end your only ride without paying (End ride) and Wuber already treats that driver and place as your usual.", "W.Usual() -> " .. tostring(u.driver) .. " to " .. tostring(u.dest) .. ", count " .. tostring(u.count))
+				ctx:fail("You end your only ride without paying (End ride) and Wappi already treats that driver and place as your usual.", "W.Usual() -> " .. tostring(u.driver) .. " to " .. tostring(u.dest) .. ", count " .. tostring(u.count))
 			end
 		end,
 	}
@@ -279,8 +279,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c089_advert_cut_by_tag",
 		area = "Messages",
-		text = "An advert line the Messages editor accepts (up to 200 characters, the counter never goes red) is posted whole after '[Wuber] '.",
-		source = "Google lead C089: UI/Driver/Messages.lua:72,299-307 (limit 200, no tag in the count) vs Net/Outreach.lua:159-172 (the line plus '[Wuber] ' cut at 200)",
+		text = "An advert line the Messages editor accepts (up to 200 characters, the counter never goes red) is posted whole after '[Wappi] '.",
+		source = "Google lead C089: UI/Driver/Messages.lua:72,299-307 (limit 200, no tag in the count) vs Net/Outreach.lua:159-172 (the line plus '[Wappi] ' cut at 200)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		check = function(ctx)
@@ -331,11 +331,11 @@ return function(Hunt)
 		pre = function(ctx)
 			local s = ctx.saved
 			if type(s) ~= "table" then s = {} ctx.saved = s end
-			if type(s.Wuber) ~= "table" then
+			if type(s.Wappi) ~= "table" then
 				if s.chars ~= nil or s.rides ~= nil or s.fx ~= nil then s.tipPct = 20 return end
-				s.Wuber = {}
+				s.Wappi = {}
 			end
-			s.Wuber.tipPct = 20
+			s.Wappi.tipPct = 20
 		end,
 		check = function(ctx)
 			local UI = ctx.W.UI

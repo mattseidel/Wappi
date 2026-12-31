@@ -1,4 +1,4 @@
--- 2.9.6: the realm type of the Wuber Helper's one list is the weakest guess (the list may be for another character). The
+-- 2.9.6: the realm type of the Wappi Helper's one list is the weakest guess (the list may be for another character). The
 -- question "Which server type are you on?" (a row on Ride home, UI/InFlight.lua) is asked then too: until the character answers it or taps
 -- Not now, never while a ride runs, never when the type comes from anything better. The answer counts at once, with no /reload: the VIG
 -- proofs, the channel's memory, the Helper's list and the drivers listed.
@@ -11,7 +11,7 @@ local Row = assert(loadfile(T.dir .. "/ruleset/realm_row.lua"))()(T)
 
 -- A client on server id `server` whose game names no realm. helper: the Helper's file (true: one list, EU-PvP).
 local function add(w, name, server, helper, db)
-	local c = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", money = 100000, realm = "", saved = db and { Wuber = db } or nil, allowMissing = true })
+	local c = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", money = 100000, realm = "", saved = db and { Wappi = db } or nil, allowMissing = true })
 	local old = c.env.UnitGUID
 	c.env.UnitGUID = function(unit)
 		if unit == "player" then return "Player-" .. server .. "-0A1B2C3D" end
@@ -20,8 +20,8 @@ local function add(w, name, server, helper, db)
 	if helper then
 		local at = c.env.time() - 60
 		local names = { "Moxie Gearspark|d|0|0", "Bramble Tinkerwick|r|0|0" }
-		c.env.WuberHelperData = type(helper) == "table" and helper or { ["EU-PvP"] = { A = names, H = names } }
-		local h = c.env.WuberHelperData
+		c.env.WappiHelperData = type(helper) == "table" and helper or { ["EU-PvP"] = { A = names, H = names } }
+		local h = c.env.WappiHelperData
 		h.v, h.made, h.checked, h.helper = 1, at, at, "1.1.4"
 		c.W.Mod("Net.Discovery").loadHelperList()
 	end

@@ -322,7 +322,7 @@ for _, loc in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "
 		for _, words in ipairs(long and {} or { "Share", "Share after combat" }) do
 			s.share.label:SetText(c.W.L[words])
 			ok(s.share.label:GetText():find("...", 1, true) == nil, "whole: " .. s.share.label:GetText())
-			ok(not s.share.label.wuberFail, "it fits: " .. s.share.label:GetText())
+			ok(not s.share.label.wappiFail, "it fits: " .. s.share.label:GetText())
 		end
 		T.clean(w)
 	end
@@ -351,7 +351,7 @@ for _, id in ipairs({ "riding_long", "arrived", "pay_max", "custom_open", "stran
 	end)
 end
 
--- the note of a button is read while the page is still used: the sum to type, who Wuber waits for and the other buttons stay free
+-- the note of a button is read while the page is still used: the sum to type, who Wappi waits for and the other buttons stay free
 test("v3 riding page: landed, no button's note lies over the page, in English, German and Russian", function()
 	for _, loc in ipairs({ "enUS", "deDE", "ruRU" }) do
 		local w, c = S.scene("pay_max", { locale = loc ~= "enUS" and loc or nil })
@@ -361,7 +361,7 @@ test("v3 riding page: landed, no button's note lies over the page, in English, G
 			if H.visible(b) then
 				c:hoverOn(b)
 				w:advance(1)
-				local card = c.env.WuberTip
+				local card = c.env.WappiTip
 				ok(card and H.visible(card), loc .. ": its note shows")
 				local r = rectOf(c, card)
 				ok(r.l >= win.l + win.w or r.l + r.w <= win.l, ("%s: the note of %q stands beside the window, not over it"):format(loc, tostring(card.title:GetText())))

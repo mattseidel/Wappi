@@ -98,7 +98,7 @@ local function sharer(ver)
 	local function shared()
 		local out = {}
 		for _, e in ipairs(w.addonLog) do
-			if e.from == T.TESTCHAR and e.prefix == "WUBER" and e.text:find("^F~") then out[#out + 1] = e.text end
+			if e.from == T.TESTCHAR and e.prefix == "WAPPI" and e.text:find("^F~") then out[#out + 1] = e.text end
 		end
 		return table.concat(out, " ")
 	end

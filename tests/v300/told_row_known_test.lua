@@ -110,7 +110,7 @@ test("told row 300: words heard over the community's channel, where worlds mix, 
 	B.heardBeacon(WHO, WHO, r.W.Key(WHO), f, 1, "CHANNEL", true)
 	ok(r.W.drivers[r.W.Key(WHO)], "listed") eq(kept, 0)
 	B.heardBeacon(WHO, WHO, r.W.Key(WHO), f, 1, "CHANNEL")
-	eq(kept, 1, "a Wuber channel's are")
+	eq(kept, 1, "a Wappi channel's are")
 	T.clean(w)
 end)
 
@@ -155,7 +155,7 @@ test("told row 300: at most 150 names are kept, the one not heard for longest go
 	T.clean(w)
 end)
 
-test("told row 300: /wuber netreport counts more than eight drivers", function()
+test("told row 300: /wappi netreport counts more than eight drivers", function()
 	local w, r = world()
 	r.W.net.drivers = { whisper = {}, table = {}, channel = {} }
 	for i = 1, 30 do r.W.NetHeard("channel", "drv" .. i) end

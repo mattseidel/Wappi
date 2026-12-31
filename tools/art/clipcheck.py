@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
-"""Wuber: checks one art file before it goes into the addon (the per-file checks of the convert plan).
+"""Wappi: checks one art file before it goes into the addon (the per-file checks of the convert plan).
 
     python tools/art/clipcheck.py <file.tga> --kind still|loop|oneshot [--frames N --cell C --cols K] [--book name]
-    python tools/art/clipcheck.py Wuber/Media/fx/arrival.tga --kind oneshot --book arrival
-    python tools/art/clipcheck.py Wuber/Media/portal_still.tga --kind still --corners --preview-dir scratch
+    python tools/art/clipcheck.py Wappi/Media/fx/arrival.tga --kind oneshot --book arrival
+    python tools/art/clipcheck.py Wappi/Media/portal_still.tga --kind still --corners --preview-dir scratch
 
 Every file:  uncompressed true-colour TGA, 32 bits, 8 alpha bits, power-of-two sides, file size = w * h * 4 + 18.
---book name: the BOOKS entry and its SHEETS entry are read from Wuber/FX/Effects.lua with a tiny Lua 5.1 call
-             (lua5.1, or $WUBER_LUA). The sheet size must equal the file's; the frame count, cell and columns
+--book name: the BOOKS entry and its SHEETS entry are read from Wappi/FX/Effects.lua with a tiny Lua 5.1 call
+             (lua5.1, or $WAPPI_LUA). The sheet size must equal the file's; the frame count, cell and columns
              must equal any --frames, --cell, --cols given; the book's frames must fit the grid.
 oneshot:     the last frame ends near black (mean alpha under 4).
 loop:        seam ratio (last frame to first, against an ordinary step) under 1.5. Read from flipbook.py's .json
              beside the sheet (or --report); with no report it is worked out from the sheet's frames.
 still:       a 16 x 16 and a 40 x 40 preview png (over dark grey), to look at the way the game shows it small.
-             Written beside the file, except for a file inside a Wuber/ folder: then into the system temp
+             Written beside the file, except for a file inside a Wappi/ folder: then into the system temp
              folder (never into the addon), or --preview-dir.
 --corners:   the four corner pixels are fully clear and the middle is opaque (alpha over 200), the rule of
              tests/d4/d4_a_portal_test.lua for portal_still.
 
 Prints one PASS or FAIL line per check. Exit 0 when all pass, 1 when any fails, 2 for bad use or an unreadable file.
-Needs Python 3, Pillow and numpy. Tool only: it writes nothing into Wuber/.
+Needs Python 3, Pillow and numpy. Tool only: it writes nothing into Wappi/.
 """
 import argparse
 import json
@@ -36,7 +36,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-EFFECTS = os.path.join(ROOT, "Wuber", "FX", "Effects.lua")
+EFFECTS = os.path.join(ROOT, "Wappi", "FX", "Effects.lua")
 
 ONESHOT_ALPHA = 4.0  # mean alpha of the last frame of a one-shot must be under this
 SEAM_MAX = 1.5       # a loop's seam ratio must be under this
@@ -90,7 +90,7 @@ dump("book", BOOKS)
 
 
 def find_lua():
-    for name in (os.environ.get("WUBER_LUA"), "lua5.1", "lua"):
+    for name in (os.environ.get("WAPPI_LUA"), "lua5.1", "lua"):
         if name and shutil.which(name):
             return shutil.which(name)
     return None
@@ -114,7 +114,7 @@ def read_tables(effects=EFFECTS, lua=None):
     """{"sheets": {name: {...}}, "books": {name: {...}}} from Effects.lua, through Lua 5.1."""
     lua = lua or find_lua()
     if not lua:
-        raise CheckError("no Lua 5.1 found (lua5.1 on PATH, or set WUBER_LUA): it is needed for --book")
+        raise CheckError("no Lua 5.1 found (lua5.1 on PATH, or set WAPPI_LUA): it is needed for --book")
     out = subprocess.run([lua, "-", effects], input=LUA_TABLES, capture_output=True, text=True)
     if out.returncode != 0:
         raise CheckError("could not read the tables of %s: %s" % (effects, (out.stderr or out.stdout).strip()))
@@ -241,7 +241,7 @@ def preview_dir_for(path, given):
     if given:
         return given
     parts = os.path.normpath(os.path.abspath(path)).split(os.sep)
-    if "Wuber" in parts[:-1]:
+    if "Wappi" in parts[:-1]:
         return tempfile.gettempdir()
     return os.path.dirname(os.path.abspath(path))
 
@@ -310,7 +310,7 @@ def main(argv=None):
     ap.add_argument("--frames", type=int, default=None)
     ap.add_argument("--cell", type=int, default=None)
     ap.add_argument("--cols", type=int, default=None)
-    ap.add_argument("--book", default=None, help="a BOOKS name in Wuber/FX/Effects.lua to check the grid against")
+    ap.add_argument("--book", default=None, help="a BOOKS name in Wappi/FX/Effects.lua to check the grid against")
     ap.add_argument("--effects", default=EFFECTS, help="the Effects.lua to read (default the repository's)")
     ap.add_argument("--report", default=None, help="flipbook.py's .json for a loop (default the .json beside the file)")
     ap.add_argument("--corners", action="store_true", help="corners clear, middle opaque (portal_still)")

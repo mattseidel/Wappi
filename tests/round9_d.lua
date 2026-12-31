@@ -1,12 +1,12 @@
--- Wuber 2.3.0 round nine, agent D (driver features, BRIEF9 "D"): the ride passphrase setting (off by
--- default), the "Get Wuber" reply (Y1), the customer book (Y3) and its sync between the driver's own crew
+-- Wappi 2.3.0 round nine, agent D (driver features, BRIEF9 "D"): the ride passphrase setting (off by
+-- default), the "Get Wappi" reply (Y1), the customer book (Y3) and its sync between the driver's own crew
 -- windows. Loaded by run.lua with the round-six helpers. Test names start "r9 driver:".
 
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, clean = T.newWorld, T.clean
 
-local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wuber TestCharacter"
+local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wappi TestCharacter"
 local SPOT = "Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
@@ -26,7 +26,7 @@ local function crew(names, o)
 	local w = o.world or newWorld()
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, names[1]) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(name, names, names[1]) } })
 	end
 	if o.group ~= false then w:group(names) end
 	w:advance(15)
@@ -115,7 +115,7 @@ test("r9 driver: passphrase - crew windows follow the captain's setting (CFG fie
 	ana.W.Drive.TakesNext = function() return false end -- stub: (field 15 would bring the fields before it)
 	ana.W.Drive.SendConfig()
 	w:advance(2)
-	local cfg = last(w, "WUBERT", ANA, "^CFG~")
+	local cfg = last(w, "WAPPIT", ANA, "^CFG~")
 	ok(cfg, "the captain's settings went out")
 	-- (3.0.0: a crew's settings have fields after it now, tests/crew/one_sign_300_test.lua: it is there, and empty)
 	if cfg then eq(T.fields(cfg)[14] or "", "", "an off CFG says nothing in field 12") end
@@ -127,7 +127,7 @@ test("r9 driver: passphrase - crew windows follow the captain's setting (CFG fie
 	-- the captain turns it on: every window follows
 	ana.W.Drive.SetOpt("showPass", true)
 	w:advance(3)
-	cfg = last(w, "WUBERT", ANA, "^CFG~")
+	cfg = last(w, "WAPPIT", ANA, "^CFG~")
 	ok(cfg, "the captain's CFG")
 	eq(T.fields(cfg)[14], "1", "CFG field 12 = 1 (" .. cfg.text .. ")")
 	eq(ana.W.PassphraseOn(), true, "captain on")

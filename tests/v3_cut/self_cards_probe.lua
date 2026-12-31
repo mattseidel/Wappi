@@ -44,7 +44,7 @@ if which == "cards" then
 			hide(true)
 			ctx:advance(0.5)
 		end
-		look("WuberHelperCopyBox", UI.ShowHelperCopy, UI.HideHelperCopy)
+		look("WappiHelperCopyBox", UI.ShowHelperCopy, UI.HideHelperCopy)
 		ctx:fail(table.concat(out, ", "))
 	end })
 	run("probe.self_cards", { phone = "closed", ride = "none" }, 11)
@@ -55,7 +55,7 @@ elseif which == "reload" then
 		local ctx = build(...)
 		if ctx and ctx.me and ctx.W then
 			ctx.W.UI.ShowHelperCopy()
-			local box = rawget(ctx.me.env, "WuberHelperCopyBox")
+			local box = rawget(ctx.me.env, "WappiHelperCopyBox")
 			if not (box and visible(box)) then error("the address to copy is not up") end
 		end
 		return ctx

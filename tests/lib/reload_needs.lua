@@ -2,7 +2,7 @@
 --
 -- The rule of docs/RELOAD-PROOF.md: a file may be new only if nothing else breaks without it, because a player who updates and types
 -- /reload plays on without it. A click test finds a break only where it clicks; this reads every line. It starts two windows, a whole
--- Wuber and one the way a game started with that release loads it, and takes every name the whole one has and the other has not:
+-- Wappi and one the way a game started with that release loads it, and takes every name the whole one has and the other has not:
 -- fields of W, W.UI, W.Drive, W.Driver, W.Theme, W.FX and the modules' own tables, globals, module names. Then it reads the old files
 -- for those names. W.MissingParts and its lists (UI/Commands.lua, W.FEATURE_PARTS in Core/Registry.lua) are there to name them; anybody else has to be in the list
 -- Needs.KNOWN with what the player sees until the restart. Asking first ("if W.New then") is not enough to pass: a button that asks
@@ -14,7 +14,7 @@
 -- What it cannot see: a name put together at run time, and a use through a table the new file fills under names old files loop over.
 return function(T)
 local H = T.H
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 local Needs = { Old = Old }
 
 -- old file -> new name -> what the player sees until he restarts the game.
@@ -23,7 +23,7 @@ local Needs = { Old = Old }
 -- without them is a mark or a number on the screen, never a button, a place in a list, a price or a step of a ride: a rider who had
 -- 2.9.6 running has them, tests/reload/*_295_* and *_290_* play the rides of those who had not.)
 local GOLD = "no driver has the gold VIG look, the player's own mark is not shown either, until the restart"
-local COUNT = "a summon count is shown as the other Wuber says it, until the restart; no list goes by it"
+local COUNT = "a summon count is shown as the other Wappi says it, until the restart; no list goes by it"
 -- (2.9.9's Net/ChannelSpread.lua, the many further channel names. Every use asks first whether it is there.)
 local GIFT = "a ride the driver gives away is told in a line at the top (UI.Moments), as in 2.9, and the page after it thanks for the ride, until the restart"
 local SPREAD = "nothing visible: it uses the first channel names only, as 2.9.6 does, until the restart; whispers and the list are the same"
@@ -36,13 +36,13 @@ Needs.KNOWN = {
 	["UI/Driver/Crew.lua"] = { ["UI.Driver.FindClickers"] = CLICKERS },
 	["UI/Driver/Wizard.lua"] = { ["UI.Driver.FindClickers"] = CLICKERS, ["UI.Driver.ICanClick"] = CANCLICK },
 	["Core/Base.lua"] = { ProofCheck = GOLD, VigProven = GOLD, PIONEER_LIST = "no Pioneer Driver has a badge, as in 2.9 with its empty list, until the restart" },
-	["Net/Base.lua"] = { ["Net.Vig"] = GOLD .. " (a proof that arrives is dropped, as an older Wuber drops it)", ["Net.ChannelSpread"] = SPREAD },
+	["Net/Base.lua"] = { ["Net.Vig"] = GOLD .. " (a proof that arrives is dropped, as an older Wappi drops it)", ["Net.ChannelSpread"] = SPREAD },
 	["Net/Channels.lua"] = { ["Net.ChannelSpread"] = SPREAD },
 	["Net/Transport.lua"] = { ["Net.ChannelSpread"] = SPREAD,
 		proofWanted = "nothing is missing for good: a driver's mark may turn gold a little later, by a question of its own, until the restart" },
 	["Net/RingTurn.lua"] = { ["Net.ChannelSpread"] = SPREAD },
 	["Net/Beacons.lua"] = { VigHides = "a driver whose message fits no version is listed like any other until the restart",
-		VigHeard = GOLD, sentD = GOLD, CountBelieved = COUNT, VigLooks = "a title is compared with fewer names, as in 2.9, until the restart", ["Net.Vig"] = "every driver is listed as an older Wuber lists them, whatever version their message names, until the restart" },
+		VigHeard = GOLD, sentD = GOLD, CountBelieved = COUNT, VigLooks = "a title is compared with fewer names, as in 2.9, until the restart", ["Net.Vig"] = "every driver is listed as an older Wappi lists them, whatever version their message names, until the restart" },
 	["Net/Rides.lua"] = { VigShow = GOLD .. " (the request goes out before this is asked)" },
 	["Net/Inbox.lua"] = { VigOther = GOLD .. " (so there is no proven name to keep apart from another)", VigHeard = GOLD, ["Net.Vig"] = GOLD, ["Net.ChannelSpread"] = SPREAD, ["Net.Call"] = CALL },
 	["Net/ChannelSlots.lua"] = { ["Net.Call"] = CALL },
@@ -96,7 +96,7 @@ function Needs.tokens(src)
 	return out
 end
 
--- every name of a window's Wuber: path of the table -> name -> true
+-- every name of a window's Wappi: path of the table -> name -> true
 local SKIP = { db = true, modules = true, _G = true }
 local function namesOf(c)
 	local out, seen = {}, {}
@@ -146,17 +146,17 @@ local function featureList(src)
 end
 
 function Needs.find(version, dir)
-	local home = dir or H.ADDONS.Wuber
+	local home = dir or H.ADDONS.Wappi
 	local missing, new = {}, {}
 	for _, file in ipairs(Old.missing(version, dir)) do missing[file] = Needs.tokens(source(home, file)) end
 	if not next(missing) then return {}, {} end
 	local w = T.newWorld({ seed = 42 })
-	local dirs = dir and { Wuber = dir } or nil
+	local dirs = dir and { Wappi = dir } or nil
 	local whole = w:addClient("Whole One", { spot = "Undercity", class = "WARLOCK", addonDirs = dirs })
-	local half = w:addClient("Half One", { spot = "Undercity", class = "WARLOCK", addonDirs = dirs, knownFiles = { Wuber = Old.get(version).known } })
+	local half = w:addClient("Half One", { spot = "Undercity", class = "WARLOCK", addonDirs = dirs, knownFiles = { Wappi = Old.get(version).known } })
 	w:advance(3)
-	T.eq(#whole.notLoaded, 0, "control: a whole Wuber")
-	T.ok(#half.notLoaded > 0, "control: a half-new Wuber")
+	T.eq(#whole.notLoaded, 0, "control: a whole Wappi")
+	T.ok(#half.notLoaded > 0, "control: a half-new Wappi")
 	-- (a name counts only when a new file writes it down itself: two windows also differ by who plays in them)
 	local said = {}
 	for file, tokens in pairs(missing) do
@@ -179,7 +179,7 @@ function Needs.find(version, dir)
 	local modules = {}
 	for name in pairs(whole.W.modules) do if not half.W.modules[name] then modules[name] = said[name] or "a new file" end end
 	local uses = {}
-	for _, file in ipairs(H.tocFiles("Wuber", dir)) do
+	for _, file in ipairs(H.tocFiles("Wappi", dir)) do
 		if not missing[file] and file:find("%.lua$") and not file:find("^Locales/") then
 			local src = source(home, file)
 			local may = file == "UI/Commands.lua" and askers(src) or file == "Core/Registry.lua" and featureList(src) or {}

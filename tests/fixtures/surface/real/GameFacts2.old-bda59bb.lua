@@ -1,13 +1,13 @@
--- Wuber Lab (developer only, never ship): GameFacts2.lua - six more checks for "Game facts" (job 134b, 22 Nov 2026).
+-- Wappi Lab (developer only, never ship): GameFacts2.lua - six more checks for "Game facts" (job 134b, 22 Nov 2026).
 --
 -- LAB-CHECKS-WANTED L13, L16, L17, L18, L19 and the Mailbox check, with no typing. This file only adds to GameFacts.lua
 -- (L.GameFacts): rows in its list of ids and in its panel, and a little more work in its press. Like GameFacts.lua it
--- makes no frame, registers no event and starts no timer at load (Wuber's own tests load the Lab on every branch):
--- its events are wired when the passive checks start (the saved WuberLabDB.factsOn, or the first press of Game facts).
+-- makes no frame, registers no event and starts no timer at load (Wappi's own tests load the Lab on every branch):
+-- its events are wired when the passive checks start (the saved WappiLabDB.factsOn, or the first press of Game facts).
 --   INSTANT   every press of "Game facts" and the end of an Auto check (once Game facts is on):
 --             (L16.char and L18 also run by themselves 6 s after the passive checks start, so at every login)
 --             L16.char  realm facts of THIS character (realm, region, Hardcore, War Mode, the realm part of UnitFullName,
---                       the ruleset Wuber worked out and the one it remembered); also 6 s after every login and when the
+--                       the ruleset Wappi worked out and the one it remembered); also 6 s after every login and when the
 --                       player's flags change, saved only when the line differs, so one login per ruleset is enough
 --             L13.style the input (gamepad) style again, saved only when it changed (blocked actions: GameFacts.lua)
 --             L18       the taint log's state, and whether a "run after" hook (hooksecurefunc) on PlaySound ran
@@ -68,7 +68,7 @@ for _, row in ipairs({
 }) do G.IDS[#G.IDS + 1] = row end
 
 ---------------------------------------------------------------------------
--- L16.char: realm facts of this character, and what Wuber made of them
+-- L16.char: realm facts of this character, and what Wappi made of them
 ---------------------------------------------------------------------------
 
 local function realmChar(why)
@@ -90,21 +90,21 @@ local function realmChar(why)
 	else
 		a.fullNameRealm = e
 	end
-	-- Wuber: the ruleset it works out now, and the one it remembered for this character
+	-- Wappi: the ruleset it works out now, and the one it remembered for this character
 	local W = L.W and L.W() or nil
-	a.wuberRuleset, a.wuberRemembered = "no Wuber", "no Wuber"
+	a.wappiRuleset, a.wappiRemembered = "no Wappi", "no Wappi"
 	if type(W) == "table" then
-		a.wuberRuleset = type(W.Ruleset) == "function" and val(W.Ruleset) or NOCALL
+		a.wappiRuleset = type(W.Ruleset) == "function" and val(W.Ruleset) or NOCALL
 		local ok, m = pcall(function()
 			local c = W.db and W.db.chars and W.myKey and W.db.chars[W.myKey]
 			return type(c) == "table" and c.ruleset or nil
 		end)
-		a.wuberRemembered = (ok and not secret(m) and m ~= nil) and tostring(m) or "nothing"
+		a.wappiRemembered = (ok and not secret(m) and m ~= nil) and tostring(m) or "nothing"
 	end
 	local line = "realm " .. tostring(a.GetRealmName) .. " (" .. tostring(a.GetNormalizedRealmName) .. ", id " .. tostring(a.GetRealmID) ..
 		"), region " .. tostring(a.GetCurrentRegion) .. ", hardcore " .. tostring(a.IsHardcoreActive) .. ", war mode " ..
 		tostring(a.IsWarModeActive) .. " (wanted " .. tostring(a.IsWarModeDesired) .. "), realm in the full name " .. tostring(a.fullNameRealm) ..
-		"; Wuber says " .. tostring(a.wuberRuleset) .. ", remembered " .. tostring(a.wuberRemembered)
+		"; Wappi says " .. tostring(a.wappiRuleset) .. ", remembered " .. tostring(a.wappiRemembered)
 	return putIfNew("L16.char", line, a)
 end
 G.RealmChar = realmChar
@@ -450,7 +450,7 @@ end
 ---------------------------------------------------------------------------
 
 local WHISPER_SECS, REMEMBER_EVERY, REMEMBER_MAX = 3, 30, 1800
--- plain words for a status (Wuber's own idea of them: 0 can, 1 can (guild), 2 offline, 3 wrong faction)
+-- plain words for a status (Wappi's own idea of them: 0 can, 1 can (guild), 2 offline, 3 wrong faction)
 local STATUS_WORDS = { [0] = "can be whispered", [1] = "can be whispered (guild)", [2] = "offline", [3] = "wrong faction" }
 S.pend, S.seen = {}, {}
 

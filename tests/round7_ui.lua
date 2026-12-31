@@ -1,4 +1,4 @@
--- Wuber 2.2.1 (round seven: the rider screens rebuilt to the author's picked mockups, 01 v2, 02 v3,
+-- Wappi 2.2.1 (round seven: the rider screens rebuilt to the author's picked mockups, 01 v2, 02 v3,
 -- 03 v1, 04 v1, 05 v3, 07 v2). Loaded by run.lua with the same helpers as round six. Test
 -- names start "r7 ui:". The tip buttons' own tests are in round5_ui.lua ("r5 ui: tip buttons").
 -- These check the new layouts: what shows, where it sits, and that nothing overlaps or leaves
@@ -38,7 +38,7 @@ local function allOnPhone(r, frame, what)
 		if ancestor and H.visible(fs) then
 			local rt = R(fs)
 			if rt.w > 0 and rt.h > 0 then
-				ok(inside(rt, phone, 1), what .. ": '" .. tostring(fs.wuberText or "") .. "' on the phone")
+				ok(inside(rt, phone, 1), what .. ": '" .. tostring(fs.wappiText or "") .. "' on the phone")
 			end
 		end
 	end
@@ -116,7 +116,7 @@ test("r7 ui: confirm (02 v3) - the fare right of the driver, the savings pill, t
 	ok(has(r, "Summon wins by about 5 min", true) and has(r, "Net " .. G("27" .. SI) .. " vs flying", true) and not has(r, "5 min faster", true), "the savings pill: " .. texts(r))
 	ok(has(r, "Pay 50s when you land", true), "how you pay: " .. texts(r))
 	ok(has(r, "Summon me · 50s", true), "the button")
-	ok(H.visible(r.env.WuberRequestButton), "the secure button is over it")
+	ok(H.visible(r.env.WappiRequestButton), "the secure button is over it")
 	allOnPhone(r, s.frame, "confirm")
 	-- no flight data, no time data: no pill at all
 	r.W.FlightCost = function() return nil end

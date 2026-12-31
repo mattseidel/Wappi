@@ -1,6 +1,6 @@
 -- 2.9.6, a rider who sits in a friend's group when the driver's invite is due. The game tells the driver "X is already in a group.",
--- the same words as for a rider who only has another invite box open (tests/v296/whose_invite_test.lua). The rider's own Wuber knows
--- which it is: it tells the rider at once and the driver's Wuber too (the request once more, field 9 "g"), and asks again once they have
+-- the same words as for a rider who only has another invite box open (tests/v296/whose_invite_test.lua). The rider's own Wappi knows
+-- which it is: it tells the rider at once and the driver's Wappi too (the request once more, field 9 "g"), and asks again once they have
 -- left that group. Each pair of versions: what the rider sees, and after how many seconds.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "296 other group"
 local T = ...
@@ -26,7 +26,7 @@ local function oneInvite(w)
 end
 
 -- Ana drives in Undercity (names: her crew, the first leads the group), Fay wants to go there and is asked by Bob.
--- driver, rider: the version each one's Wuber says; an older one does nothing that 2.9.6 brought.
+-- driver, rider: the version each one's Wappi says; an older one does nothing that 2.9.6 brought.
 local function scene(opts)
 	opts = opts or {}
 	local w = H.NewWorld({})
@@ -36,7 +36,7 @@ local function scene(opts)
 		local crew = {}
 		for _, n in ipairs(names) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
 		c[me] = w:addClient(me, { spot = "Undercity", class = "WARLOCK", shards = 10,
-			saved = { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } } })
+			saved = { Wappi = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } } })
 	end
 	local group = {}
 	for i, n in ipairs(names) do group[i] = n end
@@ -88,7 +88,7 @@ local function joinsBob(w, r)
 	ok(r.W.RequestRide(key(ANA)), "setup: requested")
 	w:group({ BOB, FAY })
 end
--- the requests Fay's Wuber sent, and how many of them say "in another group"
+-- the requests Fay's Wappi sent, and how many of them say "in another group"
 local function requests(w)
 	local n, grouped = 0, 0
 	for _, e in ipairs(T.msgs(w, "R")) do
@@ -171,7 +171,7 @@ test("296 other group: an older rider with only a box open gets in at one of the
 	w:advance(5)
 	ok(not together(r, ana), "setup: Bob's box is in the way")
 	r.popups.PARTY_INVITE = nil
-	r.W.ride.askedTimes = 99 -- (an older Wuber does not ask again)
+	r.W.ride.askedTimes = 99 -- (an older Wappi does not ask again)
 	r.env.DeclineGroup()
 	local s = until_(w, 20, function() return together(r, ana) end)
 	ok(s and s <= 12, "in Ana's group after " .. tostring(s) .. " s")

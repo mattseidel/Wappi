@@ -1,7 +1,7 @@
 -- A failure the bug hunt found (judged by hand, job 2680; F023 of walk-s22, rebuilt as a short repro; NOT part of the normal suite).
 -- KNOWN: universal.layout--fold-narrow--phone-trips--saved-acct1_warlock-f023 | universal.layout | fold=narrow,phone=trips,saved=acct1_warlock (after 4 wheel steps down) | A layout problem (emptycue): Trips.lua:342(Tokens.lua) label "Scroll for your trips". | F023
--- Promise: Nothing of Wuber is off the screen, cut off or on top of something else.
--- Run alone from the repo root: lua5.1 tests/hunt/repro/universal.layout--fold-narrow--phone-trips--saved-acct1_warlock-f023.lua  [--verbose] [--addon <Wuber folder>]
+-- Promise: Nothing of Wappi is off the screen, cut off or on top of something else.
+-- Run alone from the repo root: lua5.1 tests/hunt/repro/universal.layout--fold-narrow--phone-trips--saved-acct1_warlock-f023.lua  [--verbose] [--addon <Wappi folder>]
 -- Exit 1 and the plain line while the bug exists, 0 when it is fixed, 2 when it cannot tell (the hunt itself changed).
 local here = ((arg and arg[0]) or ""):gsub("\\", "/"):match("^(.*)/[^/]*$") or "."
 local lib = here .. "/../lib.lua"
@@ -66,5 +66,5 @@ os.exit(Hunt.repro({
 		{ args = { delta = -1, ord = 1 }, id = "scroll" },
 		{ args = { secs = 1 }, id = "wait" },
 	},
-	text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+	text = "Nothing of Wappi is off the screen, cut off or on top of something else.",
 }))

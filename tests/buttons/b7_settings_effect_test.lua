@@ -222,27 +222,27 @@ test("settings effect: mapPins shows and hides driver pins on WorldMapFrame", fu
 	eq(#w.errors, 0, "no Lua errors")
 end)
 
-test("settings effect: drive.onScreen shows and hides WuberDriveButton", function()
+test("settings effect: drive.onScreen shows and hides WappiDriveButton", function()
 	local ctx = Lib.newWorld()
 	local w, c, W = ctx.w, ctx.c, ctx.W
 	W.Drive.SetOpen(true)
 	w:advance(0.4)
 	local st = openSection(ctx, "driving", true)
 	local ctl = st.controls["drive.onScreen"]
-	local btn = c.env.WuberDriveButton
-	ok(btn ~= nil, "WuberDriveButton exists")
+	local btn = c.env.WappiDriveButton
+	ok(btn ~= nil, "WappiDriveButton exists")
 
 	ok(clickSeg(c, ctl, "always"), "clicked drive.onScreen always")
 	w:advance(0.4)
-	ok(btn:IsShown(), "drive.onScreen always: WuberDriveButton is shown")
+	ok(btn:IsShown(), "drive.onScreen always: WappiDriveButton is shown")
 
-	ok(clickSeg(c, ctl, "wuber"), "clicked drive.onScreen wuber")
+	ok(clickSeg(c, ctl, "wappi"), "clicked drive.onScreen wappi")
 	w:advance(0.4)
-	ok(not btn:IsShown(), "drive.onScreen wuber: WuberDriveButton is hidden")
+	ok(not btn:IsShown(), "drive.onScreen wappi: WappiDriveButton is hidden")
 	eq(#w.errors, 0, "no Lua errors")
 end)
 
-test("settings effect: drive.scale changes WuberDriveButton scale", function()
+test("settings effect: drive.scale changes WappiDriveButton scale", function()
 	local ctx = Lib.newWorld()
 	local w, c, W = ctx.w, ctx.c, ctx.W
 	W.Drive.SetOpen(true)
@@ -251,17 +251,17 @@ test("settings effect: drive.scale changes WuberDriveButton scale", function()
 	ok(clickSeg(c, st.controls["drive.onScreen"], "always"), "set drive.onScreen always")
 	w:advance(0.2)
 	local ctl = st.controls["drive.scale"]
-	local btn = c.env.WuberDriveButton
+	local btn = c.env.WappiDriveButton
 
 	c:scrollIntoView(ctl)
 	c:clickOn(ctl)
 	ctl:SetValue(1.5)
 	w:advance(0.4)
-	ok(btn:GetScale() > 1.2, "drive.scale 1.5: WuberDriveButton GetScale() increased (got " .. tostring(btn:GetScale()) .. ")")
+	ok(btn:GetScale() > 1.2, "drive.scale 1.5: WappiDriveButton GetScale() increased (got " .. tostring(btn:GetScale()) .. ")")
 
 	ctl:SetValue(1.0)
 	w:advance(0.4)
-	ok(closeTo(btn:GetScale(), 1.0), "drive.scale 1.0: WuberDriveButton GetScale() restored to 1.0")
+	ok(closeTo(btn:GetScale(), 1.0), "drive.scale 1.0: WappiDriveButton GetScale() restored to 1.0")
 	eq(#w.errors, 0, "no Lua errors")
 end)
 
@@ -269,7 +269,7 @@ test("settings effect: autoAccept controls automatic group invite acceptance", f
 	local function runAutoAccept(wantOn)
 		local ctx = Lib.newWorld()
 		local w, c, W = ctx.w, ctx.c, ctx.W
-		local d = w:addClient("Dan Driver", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber" }, allowMissing = true })
+		local d = w:addClient("Dan Driver", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wappi" }, allowMissing = true })
 		w:advance(2)
 		d.W.Drive.SetOpen(true)
 		w:advance(3)

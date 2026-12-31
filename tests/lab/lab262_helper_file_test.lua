@@ -1,25 +1,25 @@
--- Tests for 2.6.2 step 13a ("Helper file test", RELOADDATA) in lab/WuberLab/GameFacts6.lua:
+-- Tests for 2.6.2 step 13a ("Helper file test", RELOADDATA) in lab/WappiLab/GameFacts6.lua:
 --   1. Panel row "Helper file test" before "Show the answers" and RELOADDATA in G.IDS as "moment"
---   2. Missing WuberHelperData handled safely and stored in WuberLabDB.facts["RELOADDATA"]
---   3. Present WuberHelperData records v, made, and counts per realm type and faction (counts only; never player names)
---   4. Updated WuberHelperData after reload records the new made and counts
---   5. Secret or malformed WuberHelperData handled safely without errors; nothing sent
+--   2. Missing WappiHelperData handled safely and stored in WappiLabDB.facts["RELOADDATA"]
+--   3. Present WappiHelperData records v, made, and counts per realm type and faction (counts only; never player names)
+--   4. Updated WappiHelperData after reload records the new made and counts
+--   5. Secret or malformed WappiHelperData handled safely without errors; nothing sent
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-H.ADDONS.WuberLab = LAB_DIR
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+H.ADDONS.WappiLab = LAB_DIR
 
 local function setup()
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, addons = { "Wappi", "WappiLab" } })
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WuberLabDB and c.env.WuberLabDB.facts or {}
+	local f = c.env.WappiLabDB and c.env.WappiLabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -45,7 +45,7 @@ end
 
 test("lab 262 helper file: panel row before Show the answers and RELOADDATA in G.IDS", function()
 	local w, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	local idx = panelRow(G, "Helper file test")
 	local showIdx = panelRow(G, "Show the answers")
 	ok(idx, "Helper file test button in G.PANEL")
@@ -59,16 +59,16 @@ test("lab 262 helper file: panel row before Show the answers and RELOADDATA in G
 	done()
 end)
 
-test("lab 262 helper file: missing WuberHelperData stores present=false and sends nothing", function()
+test("lab 262 helper file: missing WappiHelperData stores present=false and sends nothing", function()
 	local w, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	ok(type(G.HelperFilePress) == "function", "G.HelperFilePress exists")
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
-	c.env.WuberHelperData = nil
+	c.env.WappiHelperData = nil
 	local _, row = panelRow(G, "Helper file test")
 	local rec = row[3]()
-	eq(rec.present, false, "present is false when WuberHelperData is nil")
+	eq(rec.present, false, "present is false when WappiHelperData is nil")
 	local list = facts(c, "RELOADDATA")
 	eq(#list, 1, "one RELOADDATA entry saved")
 	eq(list[1].a.present, false)
@@ -82,10 +82,10 @@ end)
 
 test("lab 262 helper file: reads v, made, and counts only; detects changed made after reload", function()
 	local w, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
-	c.env.WuberHelperData = {
+	c.env.WappiHelperData = {
 		v = 1,
 		made = 1765093320,
 		["EU-PvE"] = {
@@ -120,7 +120,7 @@ test("lab 262 helper file: reads v, made, and counts only; detects changed made 
 	ok(not dumped:find("Tia Stonepath", 1, true), "never stores player names")
 
 	-- Simulate newer data loaded after /reload
-	c.env.WuberHelperData = {
+	c.env.WappiHelperData = {
 		v = 1,
 		made = 1765094220,
 		["EU-PvE"] = {
@@ -142,19 +142,19 @@ test("lab 262 helper file: reads v, made, and counts only; detects changed made 
 	done()
 end)
 
-test("lab 262 helper file: secret and malformed WuberHelperData handled safely", function()
+test("lab 262 helper file: secret and malformed WappiHelperData handled safely", function()
 	local w, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 
-	c.env.WuberHelperData = "not a table"
+	c.env.WappiHelperData = "not a table"
 	local r1 = G.HelperFilePress()
 	eq(r1.present, false)
 
-	c.env.WuberHelperData = H.SECRET
+	c.env.WappiHelperData = H.SECRET
 	local r2 = G.HelperFilePress()
 	eq(r2.present, false)
 
-	c.env.WuberHelperData = {
+	c.env.WappiHelperData = {
 		v = H.SECRET,
 		made = H.SECRET,
 		["EU-PvE"] = { H = H.SECRET, A = "bad" },

@@ -3,7 +3,7 @@ local T = ...
 -- HUNT-49 (the minimap tooltip offers Shift-right-click to pause only while you are open to drive).
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
--- (design 4) the lines of the tip that shows now. Wuber's tips are its own card (WuberTip), no longer lines added to
+-- (design 4) the lines of the tip that shows now. Wappi's tips are its own card (WappiTip), no longer lines added to
 -- the game's tooltip, so this reads what the fake game copies from the card instead of wrapping GameTooltip.AddLine.
 local function record(env)
 	local got = {}
@@ -95,7 +95,7 @@ local function minimapTip(open)
 	w:advance(15)
 	r.W.Drive.IsOpen = function() return open end
 	clear(r.env)
-	local b = r.env.WuberMinimapButton
+	local b = r.env.WappiMinimapButton
 	H.state[b].scripts.OnEnter(b)
 	local got = record(r.env)
 	local all = table.concat(got, "\n")

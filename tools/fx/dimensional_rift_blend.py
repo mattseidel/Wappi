@@ -1,4 +1,4 @@
-"""Wuber Arcane FX Pack — Item 2: Dimensional Rift (Round 2, 32-frame ADD sequence).
+"""Wappi Arcane FX Pack — Item 2: Dimensional Rift (Round 2, 32-frame ADD sequence).
 
 A violent, razor-sharp jagged tear ripped open through reality:
 - Steeply angled lightning-crack fracture with curling high-energy plasma lips

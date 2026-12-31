@@ -1,4 +1,4 @@
--- "Places right now", "What riders want" and what the Drive tab says of places, as they are drawn (Wuber/UI/Driver/Demand.lua,
+-- "Places right now", "What riders want" and what the Drive tab says of places, as they are drawn (Wappi/UI/Driver/Demand.lua,
 -- [draw]): the words are the data's, a click acts on the place its button showed, and what did not change is not written again.
 -- The data itself: tests/v3_places/data_test.lua.
 local T = ...
@@ -45,7 +45,7 @@ local function opened(o, name)
 	w:advance(1)
 	return w, a, W, Mod, s, W.UI.drive.screens[name]
 end
-local function shown(fs) return fs:IsVisible() and fs.wuberText ~= "" and fs.wuberText or nil end
+local function shown(fs) return fs:IsVisible() and fs.wappiText ~= "" and fs.wappiText or nil end
 local function toasts(W)
 	local out, real = {}, W.UI.Toast
 	W.UI.Toast = function(text, ...) out[#out + 1] = text return real(text, ...) end
@@ -171,13 +171,13 @@ end)
 test("v3 places drawn: a double click on Go there says it once and leaves the page as it is", function()
 	local w, a, W, Mod, s, page = opened({ places = mixed() }, "places")
 	local row = page.rows[2]
-	eq(row.wuberShown.place, "Thunder Bluff")
+	eq(row.wappiShown.place, "Thunder Bluff")
 	a:clickOn(row.serve)
 	a:clickOn(row.serve)
 	w:advance(0.5)
 	eq(page.travelNote:IsVisible(), true)
-	eq(page.travelNote.text.wuberText, "Travel to Thunder Bluff first. Wuber summons riders to where you stand.")
-	eq(row.wuberShown.picked, true, "its row stands out")
+	eq(page.travelNote.text.wappiText, "Travel to Thunder Bluff first. Wappi summons riders to where you stand.")
+	eq(row.wappiShown.picked, true, "its row stands out")
 	eq(W.Driver.CurrentScreen(), "places")
 	-- the note stands in the page's foot: it covers no row and pushes none away
 	ok(page.travelNote:GetTop() <= page.column.scroll:GetBottom() + 0.5, "under the list, not over it")
@@ -187,10 +187,10 @@ end)
 test("v3 places drawn: when the places change under the mouse, the click that was on its way does nothing", function()
 	local w, a, W, Mod, s, page = opened({ places = mixed() }, "places")
 	local first = page.rows[1]
-	eq(first.wuberShown.place, "Gadgetzan")
+	eq(first.wappiShown.place, "Gadgetzan")
 	table.remove(s.places, 1)
 	page.update()
-	eq(first.wuberShown.place, "Thunder Bluff", "another place stands there now")
+	eq(first.wappiShown.place, "Thunder Bluff", "another place stands there now")
 	a:clickOn(first.serve)
 	eq(Mod.page.note, nil, "not for a place nobody chose")
 	w:advance(0.6)
@@ -202,7 +202,7 @@ end)
 test("v3 places drawn: the button does what it said when I walked off since", function()
 	local w, a, W, Mod, s, page = opened({ places = mixed() }, "places")
 	local row
-	for _, r in ipairs(page.rows) do if r.wuberShown.place == "Undercity" then row = r end end
+	for _, r in ipairs(page.rows) do if r.wappiShown.place == "Undercity" then row = r end end
 	eq(row.serve.label:GetText(), "Serve it")
 	local said = toasts(W)
 	s.here = "Orgrimmar" -- (the page has not heard of it yet)
@@ -218,7 +218,7 @@ end)
 test("v3 places drawn: another part of the zone redraws the page that is open, and nothing when the window is shut", function()
 	local w, a, W, Mod, s, page = opened({ places = mixed() }, "places")
 	local function buttonAt(id)
-		for _, r in ipairs(page.rows) do if r.wuberShown.place == id then return r.serve.label:GetText() end end
+		for _, r in ipairs(page.rows) do if r.wappiShown.place == id then return r.serve.label:GetText() end end
 	end
 	eq(buttonAt("Undercity"), "Serve it")
 	for _, ev in ipairs({ "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA" }) do

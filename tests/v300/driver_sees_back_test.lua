@@ -6,14 +6,14 @@ local test, eq, ok = T.test, T.eq, T.ok
 local MINE = 7401
 local CODE = { ["EU-PvE"] = "A", ["EU-RPPvP"] = "D" }
 -- One rider; type: the server type they picked (nil: never asked, not known). The game's "No player named" takes its way to the server.
--- helper: what the servers table of the Wuber Helper says about the rider's server (an old file may be wrong).
+-- helper: what the servers table of the Wappi Helper says about the rider's server (an old file may be wrong).
 local function rider(pick, helper)
 	local w = T.newWorld({ seed = 1, realm = "" })
 	w.serverNo = MINE
 	local function server(env)
 		local real = env.UnitGUID
 		env.UnitGUID = function(u) if u == "player" then return "Player-" .. w.serverNo .. "-0A1B2C3D" end return real(u) end
-		if helper then env.WuberHelperData = { v = 1, servers = { [MINE] = helper } } end
+		if helper then env.WappiHelperData = { v = 1, servers = { [MINE] = helper } } end
 	end
 	local add = w.addClient -- (a /reload makes the client anew: on the same server)
 	function w.addClient(self, name, o)
@@ -42,7 +42,7 @@ local function say(w, r, name, o)
 	local code = o.type and CODE[o.type]
 	f[29] = code or ""
 	f[32] = code and o.server and code .. o.server or ""
-	w:inject(name, "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WUBER", r.W.CHANNEL)
+	w:inject(name, "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WAPPI", r.W.CHANNEL)
 end
 local function row(r, name) return r.W.drivers[r.W.Key(name)] end
 

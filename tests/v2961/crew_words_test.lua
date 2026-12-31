@@ -1,4 +1,4 @@
--- 2.9.9: a crew's messages (Drive/Team.lua). The "Join this crew?" card is written in Wuber's own words, whatever the offer
+-- 2.9.9: a crew's messages (Drive/Team.lua). The "Join this crew?" card is written in Wappi's own words, whatever the offer
 -- carries; one offer takes one answer, and the same one again changes nothing; and the version a crew member's window names is only
 -- repeated in chat when it is a version. An offer that is said no to and made again, a slow yes and a full crew work as before.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "2961 crew"
@@ -12,7 +12,7 @@ local function lock(w, name) return w:addClient(name, { spot = "Orgrimmar", clas
 local function team(w, kind, from, to)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.result == 0 and not e.dropped and e.from == from and (not to or e.target == to)
+		if e.prefix == "WAPPIT" and e.result == 0 and not e.dropped and e.from == from and (not to or e.target == to)
 			and e.text:match("^([^~]*)") == kind then out[#out + 1] = e end
 	end
 	return out
@@ -24,12 +24,12 @@ local function apart()
 	return w, ana, bea
 end
 
-test("2961 crew: the card for a crew offer shows Wuber's own words, whatever the offer carries", function()
+test("2961 crew: the card for a crew offer shows Wappi's own words, whatever the offer carries", function()
 	for _, text in ipairs({ "some other words", "|cffff0000words in red|r", "Raid", "raid now", "" }) do
 		local w, _, bea = apart()
 		local seen = {}
 		bea.W.Listen("DRIVE_OFFER", function(from, service) seen[#seen + 1] = { from, service } end)
-		w:inject(ANA, "TO~1~" .. text, "WHISPER", bea, "WUBERT")
+		w:inject(ANA, "TO~1~" .. text, "WHISPER", bea, "WAPPIT")
 		w:advance(2)
 		eq(#seen, 1, "one card")
 		eq(seen[1][2], "", "no words of the sender: " .. text)
@@ -39,7 +39,7 @@ test("2961 crew: the card for a crew offer shows Wuber's own words, whatever the
 			for _, line in ipairs(bea:visibleTexts()) do all[#all + 1] = tostring(type(line) == "table" and line.text or line) end
 			local screen = table.concat(all, "\n")
 			ok(screen:find("Join Ana", 1, true), "control: the card is on the screen")
-			ok(screen:find("You'll get a call to click the portal", 1, true), "with Wuber's own sentence")
+			ok(screen:find("You'll get a call to click the portal", 1, true), "with Wappi's own sentence")
 			if text ~= "" then eq(screen:find("some other words", 1, true), nil) eq(screen:find("words in red", 1, true), nil) end
 		end
 		T.clean(w)
@@ -75,7 +75,7 @@ test("2961 crew: the same yes again sends nothing and changes nothing", function
 	w:advance(5)
 	local lists = #team(w, "CRW", ANA)
 	ok(lists > 0, "control: the crew list went out")
-	for _ = 1, 30 do w:inject(BEA, "TY~1~L", "WHISPER", ana, "WUBERT") w:advance(1) end
+	for _ = 1, 30 do w:inject(BEA, "TY~1~L", "WHISPER", ana, "WAPPIT") w:advance(1) end
 	w:advance(10)
 	eq(#team(w, "CRW", ANA), lists, "no further list")
 	eq(#ana.W.Drive.char().crew, 1, "one Bea")
@@ -83,7 +83,7 @@ test("2961 crew: the same yes again sends nothing and changes nothing", function
 	ana.W.Drive.RemoveCrew(BEA)
 	w:advance(3)
 	eq(#ana.W.Drive.char().crew, 0, "control: out")
-	w:inject(BEA, "TY~1~L", "WHISPER", ana, "WUBERT")
+	w:inject(BEA, "TY~1~L", "WHISPER", ana, "WAPPIT")
 	w:advance(3)
 	eq(#ana.W.Drive.char().crew, 0, "still out")
 	-- a new offer takes a new yes
@@ -105,7 +105,7 @@ test("2961 crew: no, a new offer, then yes; and a yes that comes late still coun
 	eq(ana.W.Drive.offers[key(BEA)].state, "no")
 	w:advance(60)
 	ok(ana.W.Drive.OfferCrew(BEA))
-	-- her window is slow: the captain already reads "no Wuber heard"
+	-- her window is slow: the captain already reads "no Wappi heard"
 	w:advance(45)
 	ok(ana.W.Drive.offers[key(BEA)].state ~= "yes" and ana.W.Drive.offers[key(BEA)].state ~= "no", "still open")
 	bea.W.Drive.AnswerOffer(ANA, true)
@@ -121,7 +121,7 @@ test("2961 crew: a yes to a full crew is told once that it is full", function()
 	ok(DR.OfferCrew(BEA))
 	w:advance(2)
 	for i = 1, DR.CREW_MAX do DR.char().crew[i] = { name = "Full " .. string.char(64 + i) .. "xx", role = "helper", app = false } end
-	for _ = 1, 10 do w:inject(BEA, "TY~1~L", "WHISPER", ana, "WUBERT") w:advance(1) end
+	for _ = 1, 10 do w:inject(BEA, "TY~1~L", "WHISPER", ana, "WAPPIT") w:advance(1) end
 	w:advance(10)
 	eq(#team(w, "TL", ANA, BEA), 1, "told once")
 	eq(#DR.char().crew, DR.CREW_MAX)
@@ -142,7 +142,7 @@ local function hello(version)
 	w:advance(1)
 	local said = {}
 	for i = mark + 1, #ana.chatLines do
-		if tostring(ana.chatLines[i]):find("runs Wuber", 1, true) then said[#said + 1] = tostring(ana.chatLines[i]) end
+		if tostring(ana.chatLines[i]):find("runs Wappi", 1, true) then said[#said + 1] = tostring(ana.chatLines[i]) end
 	end
 	local peer = DR.peers[key(BEA)]
 	eq(ana.W.lastError, nil)
@@ -165,7 +165,7 @@ test("2961 crew: a member with another version is still named with it", function
 	for text, number in pairs({ ["2.9.5"] = "2.9.5", ["2.9.5-dev"] = "2.9.5", ["2.10.0-rc1"] = "2.10.0", ["3.0"] = "3.0" }) do
 		local said, peer = hello(text)
 		eq(#said, 1, "said once: " .. text)
-		ok(said[1]:find("runs Wuber " .. number .. ",", 1, true), said[1])
+		ok(said[1]:find("runs Wappi " .. number .. ",", 1, true), said[1])
 		eq(peer.version, text)
 	end
 end)

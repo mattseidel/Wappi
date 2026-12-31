@@ -29,7 +29,7 @@ local function beacon(w, name, o)
 end
 
 local function rider(w, saved)
-	local r = T.rider(w, TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = saved or { coach = false, listButtons = true } } })
+	local r = T.rider(w, TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = saved or { coach = false, listButtons = true } } })
 	w:advance(15)
 	return r
 end
@@ -71,7 +71,7 @@ for _, n in ipairs({ 0, 1, 12 }) do
 	for _, wide in ipairs({ false, true }) do
 		test("driver list B: the bar draws on Home with " .. n .. " drivers, " .. (wide and "unfolded" or "folded"), function()
 			local w = T.newWorld()
-			local r = T.rider(w, TESTCHAR, { screenW = wide and 1920 or 1365, screenH = wide and 1080 or 768, saved = { Wuber = { coach = false, listButtons = true } } })
+			local r = T.rider(w, TESTCHAR, { screenW = wide and 1920 or 1365, screenH = wide and 1080 or 768, saved = { Wappi = { coach = false, listButtons = true } } })
 			w:advance(15)
 			many(w, n)
 			r.W.UI.Toggle(true)

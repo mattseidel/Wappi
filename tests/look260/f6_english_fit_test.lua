@@ -1,6 +1,6 @@
 -- (2.6.0, text fit group 6: English too, and tidy; design 4597 "Migration plan" row 6) One code path for every language:
 -- the kit's fit rule (T.Box, T.Fit's ladder: grow, wrap, one size smaller, report) runs in English as in the other
--- languages; the per-site cures are gone (fs.wuberSpare, UI.FitOrWrap, now the kit's T.FitOrWrap); the text fit known
+-- languages; the per-site cures are gone (fs.wappiSpare, UI.FitOrWrap, now the kit's T.FitOrWrap); the text fit known
 -- list (tests/locale/fit_known.lua) shrinks to the few lines that need a different layout (2.6.1) and may never grow; tools/check.lua holds two ratchets (hand-built buttons with translated
 -- words, typed widths on translated labels) that may only fall. Before this change every test here failed.
 -- Loaded by tests/run.lua with its helper table T.
@@ -20,11 +20,11 @@ local function host(c, width, height)
 	f:SetSize(width, height or 120)
 	return f
 end
-local function src(rel) return T.readFile(H.ADDONS.Wuber .. "/" .. rel) or "" end
--- the TOC's Lua files (paths under Wuber/)
+local function src(rel) return T.readFile(H.ADDONS.Wappi .. "/" .. rel) or "" end
+-- the TOC's Lua files (paths under Wappi/)
 local function tocFiles()
 	local out = {}
-	for l in (src("Wuber.toc") .. "\n"):gmatch("([^\r\n]*)\r?\n") do
+	for l in (src("Wappi.toc") .. "\n"):gmatch("([^\r\n]*)\r?\n") do
 		if l:find("%.lua$") then out[#out + 1] = (l:gsub("\\", "/")) end
 	end
 	return out
@@ -65,35 +65,35 @@ test("f6 english 2: T.FitOrWrap: one line a step smaller while that holds, two l
 	fs:SetWidth(120)
 	Th.FitOrWrap(fs)
 	fs:SetText("Orgrimmar")
-	eq(fs.wuberWrapped, false, "short words: one line")
-	eq(fs.wuberPx, fs.wuberBase, "at full size")
+	eq(fs.wappiWrapped, false, "short words: one line")
+	eq(fs.wappiPx, fs.wappiBase, "at full size")
 	-- a few letters too long for one line at full size: one line, a step smaller
-	local base = fs.wuberBase
-	local function need(t, px) return Th.MeasureText(t, px, fs.wuberWeight) end
+	local base = fs.wappiBase
+	local function need(t, px) return Th.MeasureText(t, px, fs.wappiWeight) end
 	local mid = "Feathermoon Strong"
 	if need(mid, base) <= 120 then mid = mid .. "hold" end
 	fs:SetText(mid)
 	ok(need(mid, base) > 120, "setup: too long for one line at full size")
-	if need(mid, fs.wuberPx) <= 120 then
-		eq(fs.wuberWrapped, false, "one line at a smaller size")
-		ok(fs.wuberPx < base, "a step smaller: " .. tostring(fs.wuberPx))
+	if need(mid, fs.wappiPx) <= 120 then
+		eq(fs.wappiWrapped, false, "one line at a smaller size")
+		ok(fs.wappiPx < base, "a step smaller: " .. tostring(fs.wappiPx))
 	end
 	-- far too long for one line at any size: two lines (no SetText-time call needed: the label refits by itself)
 	fs:SetText("Feathermoon Stronghold, Feralas, the far south-west of Kalimdor")
-	eq(fs.wuberWrapped, true, "very long words: two lines")
+	eq(fs.wappiWrapped, true, "very long words: two lines")
 	-- and back to short words: one line, full size
 	fs:SetText("Orgrimmar")
-	eq(fs.wuberWrapped, false, "short again: one line")
-	eq(fs.wuberPx, base, "short again: full size")
+	eq(fs.wappiWrapped, false, "short again: one line")
+	eq(fs.wappiPx, base, "short again: full size")
 	eq(#w.errors, 0, "no Lua errors")
 	T.clean(w)
 end)
 
-test("f6 english 3: no per-site cure is left in Wuber/: no wuberSpare, no UI.FitOrWrap, no English guard in the kit", function()
+test("f6 english 3: no per-site cure is left in Wappi/: no wappiSpare, no UI.FitOrWrap, no English guard in the kit", function()
 	local bad = {}
 	for _, p in ipairs(tocFiles()) do
 		local text = codeOf(src(p))
-		if text:find("wuberSpare", 1, true) then bad[#bad + 1] = p .. ": wuberSpare" end
+		if text:find("wappiSpare", 1, true) then bad[#bad + 1] = p .. ": wappiSpare" end
 		if text:find("UI%.FitOrWrap") then bad[#bad + 1] = p .. ": UI.FitOrWrap" end
 		if p:find("^Theme/") and text:find("Locale%.Active") then bad[#bad + 1] = p .. ": a W.Locale.Active() branch in the kit" end
 	end

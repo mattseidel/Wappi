@@ -3,7 +3,7 @@
   python tools/fonts/game-fonts.py "C:/Program Files (x86)/World of Warcraft" <folder outside the repository> [product, default wowf]"""
 import glob, os, struct, sys, zlib
 
-# (the numbers the client's file list gives these names; the first four are the ones Wuber draws in)
+# (the numbers the client's file list gives these names; the first four are the ones Wappi draws in)
 FONTS = {"ARIALN.TTF": 615958, "2002.TTF": 615966, "ARKai_T.ttf": 615974, "bLEI00D.ttf": 615963, "FRIZQT__.TTF": 615960, "FRIZQT___CYR.TTF": 615971,
          "2002B.TTF": 615968, "ARHei.ttf": 615964, "bKAI00M.ttf": 615965, "bHEI00M.ttf": 615969, "bHEI01B.ttf": 615977}
 

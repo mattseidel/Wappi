@@ -124,14 +124,14 @@ test("other place: the driver goes there: offered; a /reload keeps what they sai
 	T.clean(w)
 end)
 
-test("other place: a ride booked in Wuber keeps its own place", function()
+test("other place: a ride booked in Wappi keeps its own place", function()
 	local w, a, DR = open()
 	bot(w, DAN, true)
 	say(w, DAN, "summon pls", 8)
 	local c = DR.Find(DAN)
-	c.wuberRide = "r1"
+	c.wappiRide = "r1"
 	say(w, DAN, "to org")
 	eq(c.wants, nil, "the booking says where to")
-	c.wuberRide = nil
+	c.wappiRide = nil
 	T.clean(w)
 end)

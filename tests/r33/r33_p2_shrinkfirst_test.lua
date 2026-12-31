@@ -33,7 +33,7 @@ test("r33 p2: folded Confirm: the grey line under a long place is whole, and wha
 	local s = W.UI.state.screens.confirm
 	ok(s.title:GetText():find("Thunder Bluff", 1, true) and s.sub:GetText():find("Bring 2 clickers", 1, true), "the place and the grey line are there")
 	for _, fs in ipairs({ s.title, s.sub }) do ok(fs:IsTruncated() ~= true, "whole: " .. fs:GetText()) end
-	local tip = s.card.wuberTip.text
+	local tip = s.card.wappiTip.text
 	tip = type(tip) == "function" and tip(s.card) or tip or ""
 	ok(#r:findText("Bring clickers", false, true) > 0 or tip:find("Bring clickers", 1, true), "who clicks is said, on the page or in the driver's tooltip: "
 		.. table.concat(r:visibleTexts(), "; "))
@@ -52,11 +52,11 @@ test("r33 p2: the dial at the folded width keeps (net 27s) on the summon side", 
 	dial:SetPoint("CENTER", r.env.UIParent, "CENTER")
 	dial:Set(Mod.DialInfo(d, 5000))
 	-- (design 1) the amounts are gold inside the sentence: the words are the same with the colour codes taken off
-	local plain = dial.summonText.wuberText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
-	ok(plain:find("(net 27s)", 1, true), "the net stays: " .. tostring(dial.summonText.wuberText))
-	ok(not dial.summonText.wuberWrapped, "one line")
+	local plain = dial.summonText.wappiText:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+	ok(plain:find("(net 27s)", 1, true), "the net stays: " .. tostring(dial.summonText.wappiText))
+	ok(not dial.summonText.wappiWrapped, "one line")
 	ok(dial.summonText:IsTruncated() ~= true, "summon side not truncated")
-	ok(not dial.flyText.wuberWrapped, "the fly side shrinks to one line: " .. tostring(dial.flyText.wuberText) .. " at " .. tostring(dial.flyText.wuberPx))
+	ok(not dial.flyText.wappiWrapped, "the fly side shrinks to one line: " .. tostring(dial.flyText.wappiText) .. " at " .. tostring(dial.flyText.wappiPx))
 	ok(dial.flyText:IsTruncated() ~= true, "fly side not truncated")
 	eq(dial:GetHeight(), 88, "the dial keeps its given height")
 	T.clean(w)

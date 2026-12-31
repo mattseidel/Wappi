@@ -66,7 +66,7 @@ local function onName2(w, drivers)
 end
 
 -- #1 (a release blocker; confirmed by the chat): with no voice, no saved name and no Helper a rider's plan was empty, so
--- blockJoin kept her out of every channel until a whispered driver named one (2.6.4 joined WuberNet after 6 s; 2.6.5 joins her faction's first name).
+-- blockJoin kept her out of every channel until a whispered driver named one (2.6.4 joined WappiNet after 6 s; 2.6.5 joins her faction's first name).
 test("gemini 265 #1: a new rider with no Helper, no saved name and no driver heard joins the faction's first name at once", function()
 	for seed = 1, 2 do
 		local w = slotWorld(seed)
@@ -146,7 +146,7 @@ test("gemini 265 #5: three strangers whispering a far place the rider never aske
 	-- a real D of a driver's, field 27 changed to 399, whispered by each stranger unasked
 	local text
 	for _, e in ipairs(w.addonLog) do
-		if e.from == ANITA and e.prefix == "WUBER" and (e.text or ""):sub(1, 2) == "D~" then text = e.text end
+		if e.from == ANITA and e.prefix == "WAPPI" and (e.text or ""):sub(1, 2) == "D~" then text = e.text end
 	end
 	ok(text ~= nil, "setup: a D of the driver's to copy")
 	local kind, _, f = r.W.Decode(text)
@@ -155,7 +155,7 @@ test("gemini 265 #5: three strangers whispering a far place the rider never aske
 	f[26] = ""
 	local fake = r.W.Encode("D", unpack(f, 1, 27))
 	for _, t in ipairs(trolls) do
-		t.env.C_ChatInfo.SendAddonMessage("WUBER", fake, "WHISPER", TESTCHAR)
+		t.env.C_ChatInfo.SendAddonMessage("WAPPI", fake, "WHISPER", TESTCHAR)
 	end
 	w:advance(5)
 	local far = chan(r).Name(399)
@@ -333,10 +333,10 @@ test("gemini 265 #11b: a driver who owns another channel still steps off the fir
 	T.clean(w)
 end)
 
--- (2.9.20, a new rule of the maintainer, 25 Dec 2026: a 2.6.4 client's question opens no bridge any more, so WuberNet is in a
+-- (2.9.20, a new rule of the maintainer, 25 Dec 2026: a 2.6.4 client's question opens no bridge any more, so WappiNet is in a
 -- driver's list only from before the update. Also when she owns it and a stranger sets a password there: she is out of it and
 -- holds NEXT, and it is never asked for again)
-test("gemini 265 #11b: a driver who owns a WuberNet left from before is out of it, also after a stranger's password, and holds NEXT", function()
+test("gemini 265 #11b: a driver who owns a WappiNet left from before is out of it, also after a stranger's password, and holds NEXT", function()
 	local w = slotWorld(1)
 	local d = T.driver(w, ANITA)
 	local old = w:addClient(BOB, { spot = "Orgrimmar", class = "MAGE", channelCycle = false, channelSlots = false, version = "2.6.4" })
@@ -345,16 +345,16 @@ test("gemini 265 #11b: a driver who owns a WuberNet left from before is out of i
 	ok(until_(w, 60, function() return d.W.OnNetwork() end) ~= nil, "setup: the driver is on a channel")
 	old.W.Mod("Net.Transport").whisperKind(ANITA, "Q", unpack(old.W.Mod("Net.Beacons").qArgs()))
 	w:advance(60)
-	ok(not inList(d, "WuberNet"), "a 2.6.4 client's question brings no WuberNet (" .. names(d) .. ")")
-	w:joinChannel(d, "WuberNet")
+	ok(not inList(d, "WappiNet"), "a 2.6.4 client's question brings no WappiNet (" .. names(d) .. ")")
+	w:joinChannel(d, "WappiNet")
 	w:advance(1)
-	ok(inList(d, "WuberNet"), "setup: WuberNet left in her list from before (" .. names(d) .. ")")
-	w:setChannelOwner("WuberNet", d)
-	w:setChannelPassword("WuberNet", "pw", "Stranger")
-	ok(until_(w, 30, function() return not inList(d, "WuberNet") and inList(d, chan(d).Name(2)) end) ~= nil,
-		"off WuberNet, NEXT held (" .. names(d) .. ")")
+	ok(inList(d, "WappiNet"), "setup: WappiNet left in her list from before (" .. names(d) .. ")")
+	w:setChannelOwner("WappiNet", d)
+	w:setChannelPassword("WappiNet", "pw", "Stranger")
+	ok(until_(w, 30, function() return not inList(d, "WappiNet") and inList(d, chan(d).Name(2)) end) ~= nil,
+		"off WappiNet, NEXT held (" .. names(d) .. ")")
 	w:advance(120)
-	ok(not inList(d, "WuberNet") and inList(d, chan(d).Name(2)), "and it stays so (" .. names(d) .. ")")
+	ok(not inList(d, "WappiNet") and inList(d, chan(d).Name(2)), "and it stays so (" .. names(d) .. ")")
 	T.clean(w)
 end)
 
@@ -373,8 +373,8 @@ test("gemini 265 #12: secret strings in channel events raise no error in the cha
 	d:fire("CHAT_MSG_SYSTEM", S)
 	d:fire("CHANNEL_PASSWORD_REQUEST", S)
 	local D = "D~" .. tostring(d.W.PROTO)
-	d:fire("CHAT_MSG_ADDON", "WUBER", D, "CHANNEL", ANITA, "", 0, 5, S, 0) -- (her own echo)
-	d:fire("CHAT_MSG_ADDON", "WUBER", D, "CHANNEL", BEA, "", 0, 5, S, 0)
+	d:fire("CHAT_MSG_ADDON", "WAPPI", D, "CHANNEL", ANITA, "", 0, 5, S, 0) -- (her own echo)
+	d:fire("CHAT_MSG_ADDON", "WAPPI", D, "CHANNEL", BEA, "", 0, 5, S, 0)
 	w:advance(1)
 	d.env.type = realType
 	local bad = {}
@@ -413,9 +413,9 @@ test("gemini 265 #12: the password dialog of a name of ours is not touched in a 
 	T.clean(w)
 end)
 
--- (the second PC's review of #847) #5's "solicited only" is about WHISPERED D: a D over the Wuber community names its
+-- (the second PC's review of #847) #5's "solicited only" is about WHISPERED D: a D over the Wappi community names its
 -- place as before, also from a driver this client never asked.
-test("gemini 265 #5: a D heard over the Wuber community still names its place without a question of ours", function()
+test("gemini 265 #5: a D heard over the Wappi community still names its place without a question of ours", function()
 	local w = slotWorld(1)
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w, 30)

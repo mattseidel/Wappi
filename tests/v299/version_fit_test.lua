@@ -146,12 +146,12 @@ both("299 fit: left out of every place that offers a driver, and back in all of 
 		has("booking", W.Booking.Plan("Ratchet").drivers)
 		if W.UI.Driver(key) then found[#found + 1] = "card" end
 		for _, e in ipairs(W.DriverList.PlaceSummary() or {}) do if e.place == "Ratchet" and e.open > 1 then found[#found + 1] = "place count" end end
-		for _, d in ipairs(r.env.WuberAPI.Drivers() or {}) do if W.Key(d.name) == key then found[#found + 1] = "api" end end
+		for _, d in ipairs(r.env.WappiAPI.Drivers() or {}) do if W.Key(d.name) == key then found[#found + 1] = "api" end end
 		w:advance(1)
 		local card = W.UI.state.cards[key]
 		if card and card:IsVisible() then found[#found + 1] = "on the screen" end
-		local _, line = W.BookChatFilter(nil, "CHAT_MSG_SAY", "[Wuber] summons to Ratchet", ANA)
-		if tostring(line):find("wuber:book", 1, true) then found[#found + 1] = "chat link" end
+		local _, line = W.BookChatFilter(nil, "CHAT_MSG_SAY", "[Wappi] summons to Ratchet", ANA)
+		if tostring(line):find("wappi:book", 1, true) then found[#found + 1] = "chat link" end
 		return table.concat(found, ",")
 	end
 	local before = offers()
@@ -226,7 +226,7 @@ end)
 
 test("299 fit guard: field 34 with anything but \"1\", a D with more fields than any known, or without its number: never left out", function()
 	local w, r = rider()
-	for what, o in pairs({ ["empty"] = { held = "" }, ["0"] = { held = "0" }, ["11"] = { held = "11" }, ["a word"] = { held = "Wuber" }, ["a 35th field"] = { more = { "" } },
+	for what, o in pairs({ ["empty"] = { held = "" }, ["0"] = { held = "0" }, ["11"] = { held = "11" }, ["a word"] = { held = "Wappi" }, ["a 35th field"] = { more = { "" } },
 		["a 35th field in use"] = { more = { "1" } }, ["no number"] = { order = false }, ["a number of 0"] = { order = 0 }, ["no real number"] = { order = "x7" } }) do
 		eq(many(w, r, ANA, 4, 40, o), true, what)
 	end
@@ -321,7 +321,7 @@ test("299 fit: one of each kind are two that do not fit", function()
 	end
 end)
 
-test("299 fit guard: no other field is judged: WUBER HOUR beside 2.9.0 was sent by real copies", function()
+test("299 fit guard: no other field is judged: WAPPI HOUR beside 2.9.0 was sent by real copies", function()
 	local w, r = rider()
 	for _, ver in ipairs({ "2.9.0", "2.8.2", "2.7.0", "2.6.4" }) do
 		eq(many(w, r, ANA, 4, 40, { ver = ver, held = false, hour = true }), true, ver)

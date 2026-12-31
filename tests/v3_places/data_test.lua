@@ -1,12 +1,12 @@
 -- "Places right now", "What riders want" and the console's lines about them as plain data and named actions
--- (Wuber/UI/Driver/Demand.lua, Mod.Data and the other ...Data functions, Mod.Acts): every state, with the window never
+-- (Wappi/UI/Driver/Demand.lua, Mod.Data and the other ...Data functions, Mod.Acts): every state, with the window never
 -- built. What is drawn of it: tests/v3_places/screen_test.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local BOARD = "Open and busy summon drivers Wuber hears right now, plus riders waiting in their lines and asks heard in the last hour. Prices are what other open drivers list — your price is always yours."
-local ALL = "See all places Wuber hears right now and in the last hour."
-local START = "Start taking riders: Wuber shows you on riders' maps, answers whispers and invites people who ask."
+local BOARD = "Open and busy summon drivers Wappi hears right now, plus riders waiting in their lines and asks heard in the last hour. Prices are what other open drivers list — your price is always yours."
+local ALL = "See all places Wappi hears right now and in the last hour."
+local START = "Start taking riders: Wappi shows you on riders' maps, answers whispers and invites people who ask."
 local NOBODY = "No driver heard there right now"
 local WIDE, NARROW = { wide = true }, { wide = false }
 
@@ -85,7 +85,7 @@ test("v3 places: the page says each kind of place, its numbers and its button", 
 	local d = Mod.Data()
 	eq(d.title, "Places right now")
 	eq(d.sub, "Where riders are waiting or asking")
-	eq(d.foot, "Shows places your Wuber heard right now and in the last hour. Prices are what other open drivers list — your price is always yours.")
+	eq(d.foot, "Shows places your Wappi heard right now and in the last hour. Prices are what other open drivers list — your price is always yours.")
 	eq(d.empty, nil) eq(d.note, nil) eq(d.count, 5)
 	eq(ids(d.items), "Gadgetzan, Thunder Bluff, Undercity, Everlook, Kargath", "the engine's order")
 	local by = byId(d.items)
@@ -107,7 +107,7 @@ test("v3 places: the page says each kind of place, its numbers and its button", 
 	eq(by.Undercity.offer.tip, "Opens your price and place with Undercity chosen. Your price stays yours.")
 	eq(by.Kargath.title, "Kargath") eq(by.Kargath.mark, nil) eq(by.Kargath.here, false) eq(by.Kargath.offer.style, "dark")
 	eq(by.Kargath.offer.label, "Go there") eq(by.Kargath.offer.act, "travel") eq(by.Kargath.offer.arg, "Kargath")
-	eq(by.Kargath.offer.tip, "Travel to Kargath first. Wuber summons riders to where you stand.")
+	eq(by.Kargath.offer.tip, "Travel to Kargath first. Wappi summons riders to where you stand.")
 	T.clean(w)
 end)
 
@@ -147,7 +147,7 @@ test("v3 places: the three sorts, their chips, at most 12 rows, and the two empt
 	eq(#d.items, 0) eq(d.empty, "Every active place has a driver right now.")
 	eq(Mod.Data({ sort = "waiting" }, d).empty, nil, "gone when there is a place")
 	s.places = {}
-	local none = "No busy places heard in the last hour. Leave Wuber open while you play and active spots will show here."
+	local none = "No busy places heard in the last hour. Leave Wappi open while you play and active spots will show here."
 	eq(Mod.Data({ sort = "nodriver" }, d).empty, none) eq(Mod.Data({}, d).empty, none) eq(d.count, 0)
 	for i = 1, 14 do s.places[i] = place("Place " .. i, "open", { drivers = 1 }) end
 	Mod.Data({}, d)
@@ -158,7 +158,7 @@ end)
 test("v3 places: the travel note, from the page's memory", function()
 	local w, a, W, Mod = world({ places = mixed() })
 	local d = Mod.Data({ note = "Kargath" })
-	eq(d.note, "Travel to Kargath first. Wuber summons riders to where you stand.")
+	eq(d.note, "Travel to Kargath first. Wappi summons riders to where you stand.")
 	for _, it in ipairs(d.items) do eq(it.picked, it.id == "Kargath", it.id .. ": the place it is about stands out") end
 	eq(Mod.Data({ note = "" }).note, nil)
 	eq(Mod.Data(Mod.page).note, nil)
@@ -179,7 +179,7 @@ test("v3 places: What riders want, five at most, and which one I stand at", func
 	local w, a, W, Mod, s = world({ demand = demand })
 	local d = Mod.SheetData()
 	eq(d.title, "What riders want") eq(d.sub, "Places nobody summons to right now")
-	eq(d.foot, "Riders still pay your price. Wuber never moves gold.")
+	eq(d.foot, "Riders still pay your price. Wappi never moves gold.")
 	eq(ids(d.items), "Gadgetzan, Ratchet, Undercity, Everlook, Moonglade") eq(d.count, 5) eq(d.empty, nil)
 	local by = byId(d.items)
 	eq(by.Gadgetzan.full, "3 riders · 50s–1g · newest 2 min ago") eq(by.Undercity.full, "1 rider · 75s · newest just now")
@@ -193,7 +193,7 @@ test("v3 places: What riders want, five at most, and which one I stand at", func
 	eq(by.Undercity.offer.tip, "Opens your price and place with Undercity chosen. Riders who wanted it hear you serve it.")
 	-- (the click asks where I stand and says why not: a reason written when it was drawn would still refuse me on arrival)
 	for _, it in ipairs(d.items) do eq(it.offer.off, nil, it.id) end
-	eq(by.Gadgetzan.offer.tip, "Go there to serve them. Wuber summons riders to where you stand.")
+	eq(by.Gadgetzan.offer.tip, "Go there to serve them. Wappi summons riders to where you stand.")
 	s.here = "Gadgetzan"
 	Mod.SheetData(nil, d)
 	by = byId(d.items)
@@ -238,12 +238,12 @@ test("v3 places: riders looking, in each of its forms, and never with a rider in
 	end
 	eq(say(1, 0), "1 rider asked for a summon in the last 10 minutes | - | -")
 	eq(say(3, 0, { { zone = "Orgrimmar", riders = 2 } }), "3 riders asked for a summon in the last 10 minutes | 2 of them to Orgrimmar | -")
-	eq(say(3, 2, { { zone = "Orgrimmar", riders = 2 } }), "3 riders asked for a summon in the last 10 minutes | 2 of them to Orgrimmar | 2 Wuber players checked for drivers")
-	eq(say(3, 1), "3 riders asked for a summon in the last 10 minutes | 1 Wuber player checked for drivers | -")
-	eq(say(0, 1), "1 Wuber player checked for drivers | - | -")
+	eq(say(3, 2, { { zone = "Orgrimmar", riders = 2 } }), "3 riders asked for a summon in the last 10 minutes | 2 of them to Orgrimmar | 2 Wappi players checked for drivers")
+	eq(say(3, 1), "3 riders asked for a summon in the last 10 minutes | 1 Wappi player checked for drivers | -")
+	eq(say(0, 1), "1 Wappi player checked for drivers | - | -")
 	local cap = W.BusyZones.MAX
 	eq(say(cap, 0, nil, true), cap .. "+ riders asked for a summon in the last 10 minutes | - | -")
-	eq(say(0, cap, nil, true), cap .. "+ Wuber players checked for drivers | - | -")
+	eq(say(0, cap, nil, true), cap .. "+ Wappi players checked for drivers | - | -")
 	ok(Mod.HintData(WIDE), "on two panes too")
 	queue[1] = { name = "Bob Stone", key = "bob stone" }
 	eq(Mod.HintData(NARROW), nil, "a rider in the queue")
@@ -271,7 +271,7 @@ test("v3 places: where to drive now takes that line's place, and says nothing tw
 	eq(Mod.HintData(NARROW, d).kind, "looking", "one rider is not enough")
 	eq(Mod.LineData(NARROW, line).where, false) eq(line.offer.foot, nil, "nor for the line")
 	s.demand[1].riders = 2
-	W.ChannelNote = function() return "off", "kept" end -- stub: Wuber is not on its channel
+	W.ChannelNote = function() return "off", "kept" end -- stub: Wappi is not on its channel
 	eq(Mod.HintData(NARROW, d).kind, "looking", "it hears nobody then")
 	W.ChannelNote = function() end
 	eq(Mod.LineData(NARROW, line).where, true)
@@ -314,7 +314,7 @@ test("v3 places: the card of the side pane, two places and See all", function()
 	eq(d.items[1].share, 0.6) eq(d.items[2].share, 1)
 	eq(d.items[1].full, "0 drivers · 3 riders want it · offered 50s–1g · newest 2 min ago", "whole in the tooltip")
 	eq(d.items[1].offer.label, "Go there") eq(d.items[1].offer.act, "see") eq(d.items[1].offer.style, "dark") eq(d.items[1].here, false) eq(d.items[1].offer.arg, "Gadgetzan")
-	eq(d.items[1].offer.tip, "Travel to Gadgetzan first. Wuber summons riders to where you stand.")
+	eq(d.items[1].offer.tip, "Travel to Gadgetzan first. Wappi summons riders to where you stand.")
 	s.here = "Thunder Bluff"
 	Mod.CardData(WIDE, d)
 	eq(d.items[2].offer.label, "Serve it") eq(d.items[2].offer.act, "serve") eq(d.items[2].here, true) eq(d.items[2].offer.style, "primary", "the strong button")
@@ -346,7 +346,7 @@ end)
 test("v3 places: helpers, raid summons, Mages and other classes see none of the places", function()
 	local w, a, W, Mod, s = world({ places = mixed() })
 	local D, DR = W.Driver, W.Drive
-	local none = "No busy places heard in the last hour. Leave Wuber open while you play and active spots will show here."
+	local none = "No busy places heard in the last hour. Leave Wappi open while you play and active spots will show here."
 	local function seen()
 		local n = (Mod.PillData(NARROW) and 1 or 0) + (Mod.CardData(WIDE) and 1 or 0) + (Mod.BusinessData() and 1 or 0)
 		local d = Mod.Data()
@@ -377,7 +377,7 @@ end)
 
 test("v3 places: a Russian, Korean or Chinese client that chose English keeps its font, and the short dash", function()
 	for _, loc in ipairs({ "ruRU", "koKR", "zhCN" }) do
-		local w, a, W, Mod, s = world({ locale = loc, saved = { Wuber = { showEnglish = true } }, places = mixed(),
+		local w, a, W, Mod, s = world({ locale = loc, saved = { Wappi = { showEnglish = true } }, places = mixed(),
 			demand = { { place = "Gadgetzan", riders = 3, low = 5000, high = 10000 } } })
 		eq(W.Locale.Code(), "enUS", loc)
 		local old = Mod.Range(s.demand[1])
@@ -496,7 +496,7 @@ test("v3 places: the actions of the page, the sheet and the console open what th
 	eq(Acts.serve("Undercity"), true) eq(last(), "sheet:Undercity") eq(Mod.page.note, nil, "the note goes")
 	local served, whyNot = Acts.serve("Gadgetzan")
 	eq(served, false) eq(whyNot, "elsewhere") eq(last(), nil)
-	eq(toasts[1], "Go to Gadgetzan to serve them: Wuber summons riders to where you stand")
+	eq(toasts[1], "Go to Gadgetzan to serve them: Wappi summons riders to where you stand")
 	eq(Acts.see("Gadgetzan"), true) eq(last(), "places:Gadgetzan")
 	eq(Acts.openPlaces(), true) eq(last(), "places:nil")
 	eq(Acts.openWanted(), true) eq(last(), "demand:nil")
@@ -534,7 +534,7 @@ test("v3 places: a click does what its button said, also when I have walked sinc
 		s.here = "Undercity"
 		local okServe, why = click(it)
 		eq(okServe, false, name) eq(why, "elsewhere", name) eq(opened, nil, name) eq(Mod.page.note, nil, name)
-		eq(said, "Go to Gadgetzan to serve them: Wuber summons riders to where you stand", name)
+		eq(said, "Go to Gadgetzan to serve them: Wappi summons riders to where you stand", name)
 	end
 	T.clean(w)
 end)

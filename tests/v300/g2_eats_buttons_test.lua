@@ -23,7 +23,7 @@ for _, mute in ipairs({ "account", "sends" }) do
 	for _, way in ipairs({ "stuck", "drawn" }) do
 		test(("v300 g2 whisper only (%s, %s): in a fight nothing is asked, and the button says so"):format(mute, way), function()
 			local S = page(mute)
-			local over = S.env.WuberRequestButton
+			local over = S.env.WappiRequestButton
 			local x, y = X.middle(X.button(S))
 			X.fight(S, way)
 			local sent = X.press(S, x, y)
@@ -73,7 +73,7 @@ test("v300 g2 GO ONLINE: the button went off the page in the moment of the click
 	T.openDrive(d)
 	d.W.UI.ShowDrive("console")
 	w:advance(2)
-	local b = d.env.WuberGoButton
+	local b = d.env.WappiGoButton
 	local function click()
 		local r = H.rect(b)
 		d:moveMouse(r.l + r.w / 2, r.b + r.h / 2)

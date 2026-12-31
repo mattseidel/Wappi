@@ -17,7 +17,7 @@ end
 local function team(w, kind, from, to)
 	local n = 0
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.result == 0 and e.from == from and (not to or e.target == to) and e.text:match("^([^~]*)") == kind then n = n + 1 end
+		if e.prefix == "WAPPIT" and e.result == 0 and e.from == from and (not to or e.target == to) and e.text:match("^([^~]*)") == kind then n = n + 1 end
 	end
 	return n
 end
@@ -188,7 +188,7 @@ end)
 
 test("v3 crew rejoin: a yes nobody asked for is answered at most once in ten seconds, and a member's never", function()
 	local w, a, b = apart()
-	for _ = 1, 9 do w:inject(BEA, "TY~1~L", "WHISPER", a, "WUBERT") w:advance(1) end
+	for _ = 1, 9 do w:inject(BEA, "TY~1~L", "WHISPER", a, "WAPPIT") w:advance(1) end
 	eq(team(w, "TL", ANA, BEA), 1, "once")
 	eq(#a.W.Drive.char().crew, 0, "and nobody joins by it")
 	w:advance(10)
@@ -196,7 +196,7 @@ test("v3 crew rejoin: a yes nobody asked for is answered at most once in ten sec
 	a = w:reload(a) -- (the offer is forgotten, the member is not)
 	w:advance(15)
 	local n = team(w, "TL", ANA, BEA)
-	w:inject(BEA, "TY~1~L", "WHISPER", a, "WUBERT")
+	w:inject(BEA, "TY~1~L", "WHISPER", a, "WAPPIT")
 	w:advance(3)
 	eq(team(w, "TL", ANA, BEA), n, "a member stays")
 	both(a, b, true, "still")

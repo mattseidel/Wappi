@@ -13,7 +13,7 @@ test("turns muted: nobody stands in for a driver known by whisper only: one whis
 	end
 	w:advance(35)
 	local a = cs[1]
-	for name in pairs(w.channels) do if name:match("^wuber") then w:muteChannel(name, a, true) end end
+	for name in pairs(w.channels) do if name:match("^wappi") then w:muteChannel(name, a, true) end end
 	w:advance(1500)
 	local row = cs[2].W.drivers[a.W.myKey]
 	ok(row and row.state == "open" and row.via == "WHISPER", "he knows her by whisper only")

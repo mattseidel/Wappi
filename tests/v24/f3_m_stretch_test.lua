@@ -1,4 +1,4 @@
--- Wuber 2.4 fix3 group M, idea 3: the layout checker's text stretch (--stretch N): the fake game's text measure
+-- Wappi 2.4 fix3 group M, idea 3: the layout checker's text stretch (--stretch N): the fake game's text measure
 -- (tools/preview/textlayout.lua, TL.STRETCH) makes every glyph advance N percent wider; 1 (the default) changes nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -7,7 +7,7 @@ local function near(a, b) return math.abs(a - b) < 1e-9 end
 
 test("v24 f3m stretch: TL.STRETCH widens every measured text, default 1 changes nothing", function()
 	local TL = dofile("tools/preview/textlayout.lua")
-	local path, text = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf", "Whisper me invite for Orgrimmar"
+	local path, text = "Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Regular.ttf", "Whisper me invite for Orgrimmar"
 	local w0 = TL.width(path, 13, text)
 	ok(w0 > 50, "measured")
 	eq(TL.STRETCH, 1, "default stretch is 1")

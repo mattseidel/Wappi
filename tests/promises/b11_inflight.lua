@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.InFlight (Wuber/UI/InFlight.lua).
+-- Bug hunt wave 4 promises for UI.InFlight (Wappi/UI/InFlight.lua).
 -- Prefix: b11inflight.
 return function(Hunt)
 	local function inf(ctx) return ctx:mod("UI.InFlight") end
@@ -49,8 +49,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11inflight.shows_offer_on_long_flight_with_open_driver",
 		area = "InFlight",
-		text = "Flying >= 90s to a destination with an open driver shows WuberInFlight with time left, Book price, and Don't show.",
-		source = "Wuber/UI/InFlight.lua:384-445",
+		text = "Flying >= 90s to a destination with an open driver shows WappiInFlight with time left, Book price, and Don't show.",
+		source = "Wappi/UI/InFlight.lua:384-445",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -61,7 +61,7 @@ return function(Hunt)
 			if not (c and c:IsShown()) then
 				if not ctx.W.UI.MayOpen("inflight") then ctx:na("held back by another card or login delay") end
 				local why = M.Why()
-				if why and why:find("no room", 1, true) then ctx:na("no room beside Wuber window") end
+				if why and why:find("no room", 1, true) then ctx:na("no room beside Wappi window") end
 				ctx:fail("Mid-flight offer card did not show on a 200s flight with an open driver.", "why=" .. tostring(why) .. " | " .. onScreen(ctx))
 			end
 			local l1 = c.line:GetText() or ""
@@ -76,7 +76,7 @@ return function(Hunt)
 		id = "b11inflight.skips_when_under_ninety_seconds_left",
 		area = "InFlight",
 		text = "A flight with under 90 seconds left does not show the mid-flight offer and Mod.Why reports under 90 seconds left.",
-		source = "Wuber/UI/InFlight.lua:35,424,459",
+		source = "Wappi/UI/InFlight.lua:35,424,459",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -101,7 +101,7 @@ return function(Hunt)
 		id = "b11inflight.skips_driver_whose_summon_is_slower_than_flight",
 		area = "InFlight",
 		text = "An open driver whose summon wait is not faster than the remaining flight time is skipped.",
-		source = "Wuber/UI/InFlight.lua:79-95",
+		source = "Wappi/UI/InFlight.lua:79-95",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -122,7 +122,7 @@ return function(Hunt)
 		id = "b11inflight.picks_higher_prominence_then_cheaper_driver",
 		area = "InFlight",
 		text = "When multiple open drivers match the destination, InFlight picks higher prominence first and cheaper price on ties.",
-		source = "Wuber/UI/InFlight.lua:84-94",
+		source = "Wappi/UI/InFlight.lua:84-94",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -139,8 +139,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11inflight.close_button_hides_for_this_flight_only",
 		area = "InFlight",
-		text = "Clicking the close button hides WuberInFlight for this flight without disabling mid-flight offers.",
-		source = "Wuber/UI/InFlight.lua:122,433,454",
+		text = "Clicking the close button hides WappiInFlight for this flight without disabling mid-flight offers.",
+		source = "Wappi/UI/InFlight.lua:122,433,454",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -164,8 +164,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11inflight.dont_show_disables_midflight_and_toasts",
 		area = "InFlight",
-		text = "Clicking Don't show hides WuberInFlight, sets W.db.midFlight = false, and shows the settings toast.",
-		source = "Wuber/UI/InFlight.lua:124-129",
+		text = "Clicking Don't show hides WappiInFlight, sets W.db.midFlight = false, and shows the settings toast.",
+		source = "Wappi/UI/InFlight.lua:124-129",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -193,8 +193,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11inflight.book_button_opens_confirm_for_driver",
 		area = "InFlight",
-		text = "Clicking Book on WuberInFlight hides the card, opens Wuber, and shows the Confirm screen for that driver.",
-		source = "Wuber/UI/InFlight.lua:97-103",
+		text = "Clicking Book on WappiInFlight hides the card, opens Wappi, and shows the Confirm screen for that driver.",
+		source = "Wappi/UI/InFlight.lua:97-103",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -209,7 +209,7 @@ return function(Hunt)
 			local K = ctx:mod("UI.Kit")
 			local ui = K and K.ui
 			if c:IsShown() or not (ui and ui.win and ui.win:IsShown()) or ui.screen ~= "confirm" then
-				ctx:fail("Clicking Book did not open Wuber on the confirm screen.", "screen=" .. tostring(ui and ui.screen))
+				ctx:fail("Clicking Book did not open Wappi on the confirm screen.", "screen=" .. tostring(ui and ui.screen))
 			end
 		end,
 	}
@@ -218,7 +218,7 @@ return function(Hunt)
 		id = "b11inflight.hides_when_driver_closes_shop_and_reoffers_if_another_opens",
 		area = "InFlight",
 		text = "If the offered driver closes shop mid-flight, the card hides and another open driver can be offered.",
-		source = "Wuber/UI/InFlight.lua:355-359,397-407",
+		source = "Wappi/UI/InFlight.lua:355-359,397-407",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -245,8 +245,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11inflight.hides_on_combat_and_returns_after",
 		area = "InFlight",
-		text = "Entering combat hides WuberInFlight without marking the flight as already shown, so it returns after combat.",
-		source = "Wuber/UI/InFlight.lua:353-354,472-476",
+		text = "Entering combat hides WappiInFlight without marking the flight as already shown, so it returns after combat.",
+		source = "Wappi/UI/InFlight.lua:353-354,472-476",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -274,8 +274,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11inflight.hides_on_landing",
 		area = "InFlight",
-		text = "Landing from the flight hides WuberInFlight and clears the active offer.",
-		source = "Wuber/UI/InFlight.lua:328-342,351",
+		text = "Landing from the flight hides WappiInFlight and clears the active offer.",
+		source = "Wappi/UI/InFlight.lua:328-342,351",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -295,8 +295,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11inflight.refresh_updates_time_and_price_live",
 		area = "InFlight",
-		text = "While WuberInFlight is shown, Mod.Refresh updates the price label and time left when they change.",
-		source = "Wuber/UI/InFlight.lua:384-407",
+		text = "While WappiInFlight is shown, Mod.Refresh updates the price label and time left when they change.",
+		source = "Wappi/UI/InFlight.lua:384-407",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,
@@ -319,7 +319,7 @@ return function(Hunt)
 		id = "b11inflight.why_reports_off_setting_when_disabled",
 		area = "InFlight",
 		text = "When mid-flight offers are switched off in Settings, Check returns false and Why reports the setting.",
-		source = "Wuber/UI/InFlight.lua:420,450-452",
+		source = "Wappi/UI/InFlight.lua:420,450-452",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.ride == "none" end,

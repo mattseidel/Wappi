@@ -1,4 +1,4 @@
--- 3.0.0: a rider booked a ride with the crew's captain in Wuber. What they whisper to the crew's other Warlock changes nothing about the
+-- 3.0.0: a rider booked a ride with the crew's captain in Wappi. What they whisper to the crew's other Warlock changes nothing about the
 -- place: that window still offers their summon.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -15,7 +15,7 @@ test("v300 booked with the captain: another place whispered to the second Warloc
 	P.reach(w, r, "ingroup")
 	w:advance(4)
 	local c = P.row(lock, P.RIDER)
-	ok(c and c.rideId and not c.wuberRide, "control: the second window knows of the booking")
+	ok(c and c.rideId and not c.wappiRide, "control: the second window knows of the booking")
 	w:botWhisper(P.RIDER, lock, "summon to Undercity pls") -- (typed by hand)
 	w:advance(3)
 	eq(lock.W.Drive.WantsElsewhere(c), nil, "no other place")

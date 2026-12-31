@@ -14,7 +14,7 @@ local function rider(rides, o)
 	local opts = { spot = "Orgrimmar", class = "MAGE", money = 100000, screenW = 1365, screenH = o.screenH or 768 }
 	if o.loc then
 		w:setLocale(o.loc)
-		opts.locale, opts.saved = o.loc, { Wuber = { languageTest = true } }
+		opts.locale, opts.saved = o.loc, { Wappi = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return o.loc end end
 	end
 	local r = w:addClient(T.TESTCHAR, opts)
@@ -49,7 +49,7 @@ local function done(w)
 	T.clean(w)
 end
 local function top(r) return r.b + r.h end
-local function words(fs) return fs.wuberText or fs:GetText() or "" end
+local function words(fs) return fs.wappiText or fs:GetText() or "" end
 -- how far its words reach from its left (they wrap in the width it has)
 local function reach(fs) return math.min(fs:GetStringWidth(), fs:GetWidth()) end
 local function near(a, b, by) return math.abs(a - b) <= (by or 0.6) end

@@ -241,7 +241,7 @@ end)
 local function newWorld(seed, killOld)
 	local w = T.newWorld({ seed = seed })
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
-	if killOld then w:disableChannel("WuberRideH") end -- (the Horde faction's first name of the walk)
+	if killOld then w:disableChannel("WappiRideH") end -- (the Horde faction's first name of the walk)
 	return w
 end
 
@@ -294,9 +294,9 @@ test("channel scale 265: B7 v4 a price change while a 'still here' is held for m
 	T.clean(w)
 end)
 
--- (failing first, the second PC's review of #832: a D over the Wuber community took the walk channel heard before it, a
+-- (failing first, the second PC's review of #832: a D over the Wappi community took the walk channel heard before it, a
 -- channel row life and a change counted on LIVE)
-test("channel scale 265: v4 a D heard over the Wuber community is no walk channel's: no channel life from it", function()
+test("channel scale 265: v4 a D heard over the Wappi community is no walk channel's: no channel life from it", function()
 	local w = newWorld(3, true)
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w, 30)
@@ -319,11 +319,11 @@ test("channel scale 265: v4 a D heard over the Wuber community is no walk channe
 	T.clean(w)
 end)
 
--- B4: faction first: on her faction's names a driver speaks a D about every 5 minutes; only the bridge (WuberNet, held while she
+-- B4: faction first: on her faction's names a driver speaks a D about every 5 minutes; only the bridge (WappiNet, held while she
 -- heard a 2.6.4 client in the last 30 minutes) is spoken on as 2.6.4 did, a D about every minute.
 -- (2.9.20, a new rule of the maintainer, 25 Dec 2026: 2.6.4 is not looked after any more. Until then the third case asked for a
--- D a minute on WuberNet, the bridge; now a driver a 2.6.4 client asked speaks as any other, and never there)
-test("channel scale 265: B4 a driver beacons every 5 minutes on her LIVE name, also when a 2.6.4 client asked her, and never on WuberNet", function()
+-- D a minute on WappiNet, the bridge; now a driver a 2.6.4 client asked speaks as any other, and never there)
+test("channel scale 265: B4 a driver beacons every 5 minutes on her LIVE name, also when a 2.6.4 client asked her, and never on WappiNet", function()
 	for _, case in ipairs({ { killOld = false }, { killOld = true }, { bridge = true } }) do
 		local w = newWorld(2, case.killOld)
 		local d = T.driver(w, ANITA)
@@ -345,18 +345,18 @@ test("channel scale 265: B4 a driver beacons every 5 minutes on her LIVE name, a
 		local onLive, onNet = 0, 0
 		for _, e in ipairs(w.addonLog) do
 			if e.at > t0 and e.from == ANITA and e.chatType == "CHANNEL" and (e.text or ""):match("^D") then
-				if (e.channel or ""):lower() == "wubernet" then onNet = onNet + 1
+				if (e.channel or ""):lower() == "wappinet" then onNet = onNet + 1
 				elseif (e.channel or ""):lower() == live:lower() then onLive = onLive + 1 end
 			end
 		end
 		ok(onLive >= 3 and onLive <= 6, (case.killOld and "name 2" or "name 1") .. ": about 4 D in 20 minutes (" .. onLive .. ")")
-		eq(onNet, 0, "no D on WuberNet, " .. (case.bridge and "though a 2.6.4 client asked her" or "with no 2.6.4 client about"))
+		eq(onNet, 0, "no D on WappiNet, " .. (case.bridge and "though a 2.6.4 client asked her" or "with no 2.6.4 client about"))
 		T.clean(w)
 	end
 end)
 
--- B6's row life: a row last heard on any name of the walk lives 11 minutes; on WuberNet today's 150 s.
-test("channel scale 265: B6 a row heard on a faction name lives 11 minutes, on WuberNet 150 s; her X ends it at once", function()
+-- B6's row life: a row last heard on any name of the walk lives 11 minutes; on WappiNet today's 150 s.
+test("channel scale 265: B6 a row heard on a faction name lives 11 minutes, on WappiNet 150 s; her X ends it at once", function()
 	local w = newWorld(3, true)
 	local d = T.driver(w, ANITA)
 	local d2 = T.driver(w, BEA)
@@ -379,7 +379,7 @@ test("channel scale 265: B6 a row heard on a faction name lives 11 minutes, on W
 		eq(S.lives(x, x.chanAt + 670), false, "not by the channel at 670 s")
 	end
 	eq(S.lives({ chanAt = 0, chanPlace = 1 }, 10), true, "a row heard on the faction's first name (place 1) lives 11 minutes")
-	eq(S.lives({ chanAt = 0 }, 10), false, "WuberNet (no place): today's 150 s rule decides")
+	eq(S.lives({ chanAt = 0 }, 10), false, "WappiNet (no place): today's 150 s rule decides")
 	-- the driver closes: her X removes the row at once
 	T.goOffline(d)
 	ok(until_(w, 10, function() return r.W.drivers[key] == nil end) ~= nil, "her X removed the row")

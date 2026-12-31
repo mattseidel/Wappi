@@ -23,7 +23,7 @@ local function saved(extra)
 		tierSeen = 1,
 	}
 	for k, v in pairs(extra or {}) do db[k] = v end
-	return { Wuber = db }
+	return { Wappi = db }
 end
 
 local function world(extra, opts)
@@ -135,8 +135,8 @@ test("weekly recap 16 (B2 fix): Trips tab milestone tooltip says Earned. (not 1 
 	end
 	ok(cell ~= nil and cell.m.earned == true, "streak3 tile exists and is earned")
 	if not cell then T.clean(w) return end
-	ok(cell.wuberTip and type(cell.wuberTip.text) == "function", "tile has tooltip text fn")
-	local body = tostring(cell.wuberTip.text(cell) or "")
+	ok(cell.wappiTip and type(cell.wappiTip.text) == "function", "tile has tooltip text fn")
+	local body = tostring(cell.wappiTip.text(cell) or "")
 	ok(body:find("Earned.", 1, true) ~= nil, "tooltip says Earned.: " .. body)
 	eq(body:find("Earned on", 1, true), nil, "tooltip has no bogus date: " .. body)
 	eq(#w.errors, 0, "no Lua errors")

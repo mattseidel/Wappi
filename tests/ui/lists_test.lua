@@ -10,7 +10,7 @@ local check = dofile(T.dir .. "/lib/listfade.lua")(H)
 
 local function scene()
 	local w = T.newWorld()
-	local c = w:addClient("Wuber TestCharacter", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1920, screenH = 1080, money = 1000000 })
+	local c = w:addClient("Wappi TestCharacter", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1920, screenH = 1080, money = 1000000 })
 	w:addBot("Sly Fox", { spot = "Orgrimmar" })
 	T.settle(w)
 	c.wide = true
@@ -137,7 +137,7 @@ test("r9 previews: unfolded Home - nothing of the list stands on the World view'
 end)
 
 -- (round 13, I18) the check also fails on words the game cuts short with "...", and lets a label
--- that says its ellipsis is meant (fs.wuberEllipsis) or one that has the room pass
+-- that says its ellipsis is meant (fs.wappiEllipsis) or one that has the room pass
 test("r13 I18: the check fails on a label cut short with '...', and passes once it has room", function()
 	local w, c, W = scene()
 	local env = c.env
@@ -163,7 +163,7 @@ test("r13 I18: the check fails on a label cut short with '...', and passes once 
 	p:SetMaxLines(2)
 	p:SetText("One two three four five six seven eight nine ten eleven")
 	eq(#check(c, "lines"), 1, "more lines than allowed")
-	p.wuberEllipsis = "a test: the rest is in its tooltip"
+	p.wappiEllipsis = "a test: the rest is in its tooltip"
 	eq(#check(c, "allowed"), 0, "a label that says its ellipsis is meant passes")
 	-- (round 13 review) a wrapping label held to a fixed height (no SetMaxLines): the height is the limit
 	local q = W.Theme.Text(v, 13, "white", "LEFT", "medium")
@@ -202,7 +202,7 @@ test("r13 I18: no words cut with '...' on any page round 13 changed (crew, raid 
 	local t0, now = c.env.time(), c.env.GetTime()
 	local cs = {
 		{ name = "Dan Rider", key = "dan rider", state = "joined", source = "whisper", at = now - 40, price = 5000, paid = 0 },
-		{ name = "Eve Night", key = "eve night", state = "arrived", source = "wuber", wuberRide = "abcdef", at = now - 300, price = 5000, paid = 0 },
+		{ name = "Eve Night", key = "eve night", state = "arrived", source = "wappi", wappiRide = "abcdef", at = now - 300, price = 5000, paid = 0 },
 		{ name = "Gus Hill", key = "gus hill", state = "lead", wantsPrice = true, source = "public", at = now - 20, price = 5000, paid = 0 },
 		{ name = "Ivy Moss", key = "ivy moss", state = "queued", source = "whisper", at = now - 30, price = 5000, paid = 0 },
 	}
@@ -213,7 +213,7 @@ test("r13 I18: no words cut with '...' on any page round 13 changed (crew, raid 
 	for _, x in ipairs(cs) do DR.customers[x.key] = x end
 	DR.IsOpen = function() return open end
 	DR.Crew = function()
-		return { { name = "Wuber TestCharacter", key = W.myKey, role = "lock", app = true, me = true, here = true, captain = true, shards = 12 },
+		return { { name = "Wappi TestCharacter", key = W.myKey, role = "lock", app = true, me = true, here = true, captain = true, shards = 12 },
 			{ name = "Vex Shade", key = "vex shade", role = "lock", app = true, here = true, shards = 14 },
 			{ name = "Nyla Dusk", key = "nyla dusk", role = "lock", app = true, here = false, shards = 9 },
 			{ name = "Bea Jones", key = "bea jones", role = "helper", app = true, here = true } }
@@ -284,7 +284,7 @@ test("r13 I18: no words cut with '...' on any page round 13 changed (crew, raid 
 		console()
 		local me = W.myKey
 		D.lastShift = { rides = 7, copper = 31000, tips = 0, open = 7200, crewRides = 2, crewCopper = 10000, at = t0, bestHour = 20,
-			bestCopper = 15000, cut = { rule = "clicks", pct = 40, rows = { { key = me, name = "Wuber TestCharacter", casts = 7, clicks = 0, share = 21000 },
+			bestCopper = 15000, cut = { rule = "clicks", pct = 40, rows = { { key = me, name = "Wappi TestCharacter", casts = 7, clicks = 0, share = 21000 },
 				{ key = "vex shade", name = "Vex Shade", casts = 2, clicks = 1, share = 12000 },
 				{ key = "nyla dusk", name = "Nyla Dusk", casts = 0, clicks = 8, share = 8000 } } } }
 		D.ShowSheet("shift")

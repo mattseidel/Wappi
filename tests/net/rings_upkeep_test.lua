@@ -471,7 +471,7 @@ end
 ]]
 
 test("rings upkeep: W.ExpireDrivers in Net/Beacons.lua is still the text the ring module's copy was made from (drift guard on the text)", function()
-	local _, root = R.wuberFiles()
+	local _, root = R.wappiFiles()
 	local text = (R.readFile(root .. "/Net/Beacons.lua") or ""):gsub("\r", "")
 	local s = text:find("function W.ExpireDrivers()", 1, true)
 	ok(s, "W.ExpireDrivers is where the test looks for it (Net/Beacons.lua)")
@@ -491,7 +491,7 @@ test("rings upkeep: W.ExpireDrivers in Net/Beacons.lua is still the text the rin
 		for l in (was .. "\n"):gmatch("([^\n]*)\n") do b[#b + 1] = l end
 		for i = 1, math.max(#a, #b) do if a[i] ~= b[i] then at = i break end end
 	end
-	ok(now == was, "W.ExpireDrivers changed (first difference at line " .. at .. " of the function): copy the change into Rings.expire (Wuber/Net/Rings.lua), then update EXPIRE_COPY in this test")
+	ok(now == was, "W.ExpireDrivers changed (first difference at line " .. at .. " of the function): copy the change into Rings.expire (Wappi/Net/Rings.lua), then update EXPIRE_COPY in this test")
 end)
 
 test("rings upkeep: the ring is my place when 40 or more updated drivers are known, everybody below that; an old-version driver is told but is no member; never more than 40 targets", function()
@@ -677,7 +677,7 @@ test("rings upkeep: nothing printed, no Lua error and no new saved value: the ch
 		for i, c in ipairs(cs) do
 			out.chat[i] = table.concat(c.chatLines or {}, "\n")
 			local p = {}
-			if c.alive and c.env.WuberDB then paths(c.env.WuberDB, "", 3, p) end
+			if c.alive and c.env.WappiDB then paths(c.env.WappiDB, "", 3, p) end
 			table.sort(p)
 			out.keys[i] = table.concat(p, ",")
 		end
@@ -688,7 +688,7 @@ test("rings upkeep: nothing printed, no Lua error and no new saved value: the ch
 	eq(on.errors, 0, "no Lua error")
 	for i = 1, 3 do
 		eq(on.chat[i], off.chat[i], "client " .. i .. ": the same chat lines as with the switch off (nothing printed by the build)")
-		eq(on.keys[i], off.keys[i], "client " .. i .. ": the same saved keys (top level of WuberDB) as with the switch off")
+		eq(on.keys[i], off.keys[i], "client " .. i .. ": the same saved keys (top level of WappiDB) as with the switch off")
 	end
 end)
 

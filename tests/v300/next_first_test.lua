@@ -1,4 +1,4 @@
--- The big button summons whoever can be summoned now, before anything else, whatever an older Wuber saved: trades, thanks, reminders and
+-- The big button summons whoever can be summoned now, before anything else, whatever an older Wappi saved: trades, thanks, reminders and
 -- removals go along in the same click, wait for the own portal, or come when nobody can be summoned. No gold is lost by it.
 -- (Played press by press: tests/lib/next_first.lua.)
 local T = ...
@@ -26,12 +26,12 @@ end
 local WINDOWS = {
 	{ "a new driver", {} },
 	{ "an old saved off", { saved = { takeNextRider = false } } },
-	{ "\"One at a time\" chosen in an older Wuber", { saved = { oneAtATime = true } } },
-	{ "a crew Warlock, the captain has an older Wuber with it off", { captain = "off" } },
+	{ "\"One at a time\" chosen in an older Wappi", { saved = { oneAtATime = true } } },
+	{ "a crew Warlock, the captain has an older Wappi with it off", { captain = "off" } },
 	{ "a crew Warlock who does not know the captain's setting", { captain = "unheard" } },
 }
 local RIDERS = {
-	{ "they pay in the trade Wuber opens", { pay = "opened" } },
+	{ "they pay in the trade Wappi opens", { pay = "opened" } },
 	{ "they open the trade themselves", { pay = "self" } },
 	{ "they are slow to accept the trade", { pay = "self", sure = 15, click = 5 } },
 }
@@ -217,7 +217,7 @@ local function summonOut(o)
 	local win = {}
 	for _, me in ipairs({ A, B }) do
 		local crew = { { name = me == A and B or A, role = "lock", app = true }, { name = "Bob Helper", role = "helper" }, { name = "Cam Helper", role = "helper" } }
-		win[me] = w:addClient(me, { spot = N.SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [N.key(me)] = { crew = crew,
+		win[me] = w:addClient(me, { spot = N.SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [N.key(me)] = { crew = crew,
 			captain = me == A and "" or A, wizard = true, price = N.FARE, caster = me == A and o.caster or nil } } } } })
 	end
 	for _, n in ipairs({ "Bob Helper", "Cam Helper" }) do w:addBot(n, { spot = N.SPOT, class = "MAGE" }) end
@@ -230,7 +230,7 @@ local function summonOut(o)
 	if not o.on then Old.switch(a, false) end
 	a.W.Drive.SetOpen(true)
 	w:advance(4)
-	local function press(c) return c:clickOn(c.env.WuberDriveButton) end
+	local function press(c) return c:clickOn(c.env.WappiDriveButton) end
 	local function summon(name)
 		a.W.Drive.Do("ADD", name)
 		w:advance(3)
@@ -313,7 +313,7 @@ test("next first: an old saved off: the next rider is on the button the moment t
 	end
 end)
 
-test("next first: riders always book ahead; only a driver with an older Wuber who has it off is busy with one", function()
+test("next first: riders always book ahead; only a driver with an older Wappi who has it off is busy with one", function()
 	for _, o in ipairs({ {}, { saved = { takeNextRider = false } }, { saved = { oneAtATime = true } }, { captain = "off" } }) do
 		o.riders, o.set = 1, { maxGroup = 10 }
 		local s = N.setup(o)
@@ -324,7 +324,7 @@ test("next first: riders always book ahead; only a driver with an older Wuber wh
 end)
 
 -- Riders who whisper: "One at a time" once left the four others outside the group until the one before them had paid.
-test("next first: five riders by whisper, whatever group size an older Wuber saved: every free moment is the next summon", function()
+test("next first: five riders by whisper, whatever group size an older Wappi saved: every free moment is the next summon", function()
 	for _, saved in ipairs({ { maxGroup = 0 }, { oneAtATime = true, maxGroup = 0 }, { oneAtATime = true, takeNextRider = false, maxGroup = 5 } }) do
 		kept(N.play({ pay = "opened", invite = true, saved = saved }), true)
 	end
@@ -348,7 +348,7 @@ test("next first: the line that says who owes fits the button in every language"
 			local d = T.driver(w, T.ANITA, { spot = N.SPOT, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 })
 			w:advance(15)
 			local W, DR = d.W, d.W.Drive
-			local L, b = W.L, d.env.WuberDriveButton
+			local L, b = W.L, d.env.WappiDriveButton
 			local owes = "Bartholomewz " .. W.Lf("owes %s", W.Money(125000)) .. " (+3)"
 			local function look(where)
 				for _, head in ipairs({ L["your crew clicks the portal"], L["click: tells the price, targets and casts"], L["click: targets and casts"] }) do

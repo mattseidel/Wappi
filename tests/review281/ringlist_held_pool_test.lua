@@ -1,4 +1,4 @@
--- Review of 2.8.1, note 4: Net.RingList's heldPool (Wuber/Net/RingList.lua, step) kept one entry per driver key ever
+-- Review of 2.8.1, note 4: Net.RingList's heldPool (Wappi/Net/RingList.lua, step) kept one entry per driver key ever
 -- held while driving and never let one go. Now it holds only the drivers held this step and is emptied when not
 -- driving; telling a driver who said X as closed (S.closed) works as before.
 local T = ...

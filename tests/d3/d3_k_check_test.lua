@@ -55,8 +55,8 @@ test("d3 guard: check 10 fails a font set past the theme, within the allowance o
 end)
 
 test("d3 guard: check 10 reads through the whole check (a size number and a raw font each fail a made-up file)", function()
-	local files = { "Wuber/Load.lua" }
-	local src = { ["Wuber/Load.lua"] = 'local _, W = ...\nlocal fs = W.Theme.Text(nil, 13)\nlocal T = W.Theme\nT.Text(nil, 13, "white")\nfs:SetFont("x", 12)\n' }
+	local files = { "Wappi/Load.lua" }
+	local src = { ["Wappi/Load.lua"] = 'local _, W = ...\nlocal fs = W.Theme.Text(nil, 13)\nlocal T = W.Theme\nT.Text(nil, 13, "white")\nfs:SetFont("x", 12)\n' }
 	local res = C.check({ files = files, read = function(p) return src[p] end, globals = nil, owner = {}, forbidden = {}, root = root })
 	local n = 0
 	for _, f in ipairs(res.fails) do if f:find("text size:", 1, true) or f:find("font:", 1, true) then n = n + 1 end end

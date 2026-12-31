@@ -8,7 +8,7 @@ local function channelMsgs(w, from, kind)
 	local out = {}
 	local pat = "^" .. kind .. "~"
 	for _, e in ipairs(w.addonLog) do
-		if e.from == from and e.prefix == "WUBER" and e.chatType == "CHANNEL" and e.text and e.text:find(pat) then
+		if e.from == from and e.prefix == "WAPPI" and e.chatType == "CHANNEL" and e.text and e.text:find(pat) then
 			out[#out + 1] = e
 		end
 	end
@@ -18,7 +18,7 @@ end
 local function sentBy(w, from)
 	local n = 0
 	for _, e in ipairs(w.addonLog) do
-		if e.from == from and e.prefix == "WUBER" then n = n + 1 end
+		if e.from == from and e.prefix == "WAPPI" then n = n + 1 end
 	end
 	return n
 end
@@ -50,7 +50,7 @@ test("hotfix 01: open driver under 10 Q/s whisper flood sends channel D beacons 
 	local ds = {}
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == ANITA and e.prefix == "WUBER" and e.chatType == "CHANNEL" and e.text and e.text:find("^D~") then
+		if e.from == ANITA and e.prefix == "WAPPI" and e.chatType == "CHANNEL" and e.text and e.text:find("^D~") then
 			ds[#ds + 1] = e
 		end
 	end
@@ -84,7 +84,7 @@ test("hotfix 01: stopping driving under queued fallback whispers sends channel X
 	local xs = {}
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == ANITA and e.prefix == "WUBER" and e.chatType == "CHANNEL" and e.text and e.text:find("^X~") then
+		if e.from == ANITA and e.prefix == "WAPPI" and e.chatType == "CHANNEL" and e.text and e.text:find("^X~") then
 			xs[#xs + 1] = e
 		end
 	end
@@ -106,7 +106,7 @@ test("hotfix 01: with no whispers, channel beacons keep 50-70 s cadence", functi
 	local ds = {}
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == ANITA and e.prefix == "WUBER" and e.chatType == "CHANNEL" and e.text and e.text:find("^D~") then
+		if e.from == ANITA and e.prefix == "WAPPI" and e.chatType == "CHANNEL" and e.text and e.text:find("^D~") then
 			ds[#ds + 1] = e
 		end
 	end
@@ -138,7 +138,7 @@ test("hotfix 01: ride whisper S goes first, channel beacon second, fallback whis
 	local sent = {}
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == ANITA and e.prefix == "WUBER" then sent[#sent + 1] = e end
+		if e.from == ANITA and e.prefix == "WAPPI" then sent[#sent + 1] = e end
 	end
 	ok(#sent >= 12, "all 12 messages sent (got " .. #sent .. ")")
 	ok(sent[1] and sent[1].chatType == "WHISPER" and sent[1].text:find("^S~"), "ride whisper S went first")

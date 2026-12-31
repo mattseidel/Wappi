@@ -10,12 +10,12 @@
 --   Changes wait to go together; a driver who closed does not wait. A rider who comes back gets codes, not names.
 --   Trust: the same rows by M and by I leave the rider and Net.RingTrust in the same state.
 -- Clients here run at a stated version with opts.packed and opts.codes (tests/lib/rings.lua pins every other ring test to M).
--- WUBER_LIST_SEED=n runs the whole file with another seed (a sweep before a push: the hosted runners draw other numbers).
+-- WAPPI_LIST_SEED=n runs the whole file with another seed (a sweep before a push: the hosted runners draw other numbers).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local R = dofile(T.dir .. "/lib/rings.lua")(T)
 
-local SEED = tonumber(os.getenv("WUBER_LIST_SEED")) or 5
+local SEED = tonumber(os.getenv("WAPPI_LIST_SEED")) or 5
 local SPOT, FAR = "Ratchet", "Orgrimmar"
 local NEW, OLD = "2.6.5", "2.6.4"
 

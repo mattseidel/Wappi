@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Release safety check: fails (exit 1) if a release folder or .zip contains the developer-only
-// Wuber Lab addon, or any file that mentions it (a TOC dependency, a hook, a comment...).
+// Wappi Lab addon, or any file that mentions it (a TOC dependency, a hook, a comment...).
 //
 //   node release-check.js <release folder or .zip> [more...]
 //
@@ -11,7 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
 
-const NEEDLE = /wuber[\s_-]?lab(?!el|or|ou)/i; // not "Wuber label"
+const NEEDLE = /wappi[\s_-]?lab(?!el|or|ou)/i; // not "Wappi label"
 
 // Every { name, data } in a zip (central directory; local headers for the data offsets).
 function zipEntries(buf) {
@@ -68,7 +68,7 @@ function check(target) {
   let entries;
   const st = fs.statSync(target);
   if (st.isDirectory()) {
-    if (NEEDLE.test(path.basename(path.resolve(target)))) problems.push(`${target}: the folder itself is Wuber Lab`);
+    if (NEEDLE.test(path.basename(path.resolve(target)))) problems.push(`${target}: the folder itself is Wappi Lab`);
     entries = walk(target, target, []);
   } else if (/\.zip$/i.test(target)) {
     entries = zipEntries(fs.readFileSync(target));
@@ -76,7 +76,7 @@ function check(target) {
     entries = [{ name: path.basename(target), data: fs.readFileSync(target) }];
   }
   for (const e of entries) {
-    if (NEEDLE.test(e.name)) problems.push(`${e.name}: a Wuber Lab file or folder`);
+    if (NEEDLE.test(e.name)) problems.push(`${e.name}: a Wappi Lab file or folder`);
     if (e.data === null) {
       problems.push(`${e.name}: can't read (compression method ${e.method}); check it by hand`);
       continue;
@@ -85,7 +85,7 @@ function check(target) {
       const text = e.data.toString('latin1').split(/\r?\n/);
       const hits = [];
       text.forEach((line, k) => { if (NEEDLE.test(line)) hits.push(k + 1); });
-      problems.push(`${e.name}: mentions Wuber Lab (line ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ', ...' : ''})`);
+      problems.push(`${e.name}: mentions Wappi Lab (line ${hits.slice(0, 5).join(', ')}${hits.length > 5 ? ', ...' : ''})`);
     }
   }
   if (!entries.length) problems.push(`${target}: empty`);
@@ -113,7 +113,7 @@ if (require.main === module) {
       console.error(`FAIL ${t}`);
       for (const p of problems) console.error('  ' + p);
     } else {
-      console.log(`ok   ${t}: no Wuber Lab in it`);
+      console.log(`ok   ${t}: no Wappi Lab in it`);
     }
   }
   process.exit(bad ? 1 : 0);

@@ -22,7 +22,7 @@ for _, first in ipairs({ "week", "offer" }) do
 		w:advance(0.6)
 		if first == "week" then offer() else week() end
 		w:advance(1.2) -- (the offer looks for its place every half second)
-		local card, recap = W.UI.drive.offer, a.env.WuberWeeklyCard
+		local card, recap = W.UI.drive.offer, a.env.WappiWeeklyCard
 		ok(card:IsVisible() and recap:IsVisible(), "control: both cards show")
 		ok(not overlaps(H.rect(card), H.rect(recap)), "the offer lies over the card of the week")
 		a:clickOn(card.no)

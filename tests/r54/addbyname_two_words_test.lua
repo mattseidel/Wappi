@@ -1,4 +1,4 @@
--- Drive > Your crew > "Add by name": WoW Forever names are "First Surname" (Anita Lift, Farra Way). Typing "Wuber Rocks"
+-- Drive > Your crew > "Add by name": WoW Forever names are "First Surname" (Anita Lift, Farra Way). Typing "Wappi Rocks"
 -- used to get the "That isn't a player's name" toast because DR.ValidName (strict, used by the field) refused any space.
 -- Promise: one word or "First Surname" (single space, 2 to 12 letters each, optional -Realm) is offered; digits, symbols,
 -- 3 words and a stray space (leading, trailing, double) are still refused with the same toast. The offer goes to the typed
@@ -19,18 +19,18 @@ local function crewPage()
 	return w, d, s, d.W.Drive
 end
 
-test("addbyname: 'Wuber Rocks' on Your crew sends an offer to that name, no bad-name toast", function()
+test("addbyname: 'Wappi Rocks' on Your crew sends an offer to that name, no bad-name toast", function()
 	local w, d, s, DR = crewPage()
 	ok(s and s.adder, "control: the crew page has the Add by name field")
 	local sentTo = {}
 	local real = DR.Whisper
 	DR.Whisper = function(target, kind, ...) sentTo[#sentTo + 1] = target .. "/" .. tostring(kind) return real(target, kind, ...) end
-	d:type(s.adder.field.edit, "Wuber Rocks", false)
+	d:type(s.adder.field.edit, "Wappi Rocks", false)
 	d:clickOn(s.adder.add) w:advance(0.5)
 	ok(not has(d, BAD), "no bad-name toast")
 	ok(has(d, "Crew offer sent to"), "the sent toast shows")
-	eq(table.concat(sentTo, ","), "Wuber Rocks/TO", "one offer, to exactly the name typed")
-	ok(has(d, "Wuber Rocks"), "the name is listed in the crew rows")
+	eq(table.concat(sentTo, ","), "Wappi Rocks/TO", "one offer, to exactly the name typed")
+	ok(has(d, "Wappi Rocks"), "the name is listed in the crew rows")
 	T.clean(w)
 end)
 
@@ -47,7 +47,7 @@ end)
 
 -- guard: names that were refused before must stay refused, so it passes on the base too
 test("addbyname: digits, symbols, 3 words and stray spaces are still refused", function()
-	for _, bad in ipairs({ "Wuber Rock5", "Wuber R0cks", "Wuber! Rocks", "Wuber Van Rocks", "Wuber  Rocks", "A Rocks", "Wuber Abcdefghijklm", "Wuber Rocks-Fire maw" }) do
+	for _, bad in ipairs({ "Wappi Rock5", "Wappi R0cks", "Wappi! Rocks", "Wappi Van Rocks", "Wappi  Rocks", "A Rocks", "Wappi Abcdefghijklm", "Wappi Rocks-Fire maw" }) do
 		local w, d, s, DR = crewPage()
 		d:type(s.adder.field.edit, bad, false)
 		d:clickOn(s.adder.add) w:advance(0.5)
@@ -64,7 +64,7 @@ test("addbyname: the refused-name message tells the player to type the name as t
 	ok(not has(d, "Type one word of 2 to 12 letters"), "old words gone")
 	T.clean(w)
 	w, d, s = crewPage()
-	d:type(s.adder.field.edit, "Wuber Rocks", false) d:clickOn(s.adder.add) w:advance(0.5)
+	d:type(s.adder.field.edit, "Wappi Rocks", false) d:clickOn(s.adder.add) w:advance(0.5)
 	ok(not has(d, "That isn't a player's name"), "a two-word name is still accepted")
 	ok(has(d, "Crew offer sent to"), "the offer is sent")
 	T.clean(w)
@@ -75,7 +75,7 @@ test("addbyname: ValidName strict rules", function()
 	local d = T.driver(w, T.ANITA, { spot = "Ratchet" })
 	T.settle(w)
 	local V = d.W.Drive.ValidName
-	for _, n in ipairs({ "Anita", "Anita Lift", "Wuber Rocks-Quel'Thalas" }) do ok(V(n), n) end
+	for _, n in ipairs({ "Anita", "Anita Lift", "Wappi Rocks-Quel'Thalas" }) do ok(V(n), n) end
 	for _, n in ipairs({ " Anita", "Anita ", "Anita  Lift", "Anita Lift Two", "Anita1 Lift", "Anita L" }) do ok(not V(n), "'" .. n .. "'") end
 	T.clean(w)
 end)

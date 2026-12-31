@@ -1,5 +1,5 @@
 -- 2.9.6, a second "accepted" for the same ride (a request sent again is answered again): it may only lower what is due. A ride
--- without a fare and the WUBER HOUR lock stay as the first one said.
+-- without a fare and the WAPPI HOUR lock stay as the first one said.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "296 accept again"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -30,15 +30,15 @@ test("296 accept again: a ride without a fare stays without one", function()
 	T.clean(w)
 end)
 
-test("296 accept again: the WUBER HOUR lock stays, and the total the rider was shown with it", function()
+test("296 accept again: the WAPPI HOUR lock stays, and the total the rider was shown with it", function()
 	local w, r, accept = waiting(6700)
 	accept(6700, 5, "", "1")
-	eq(r.W.ride.wuberHour, true, "locked")
+	eq(r.W.ride.wappiHour, true, "locked")
 	land(r)
 	r.W.SetBaller(true)
 	local total = r.W.UI.PayTotal(r.W.ride)
 	accept(6700, 5)
-	eq(r.W.ride.wuberHour, true, "still locked")
+	eq(r.W.ride.wappiHour, true, "still locked")
 	eq(r.W.UI.PayTotal(r.W.ride), total, "the same total")
 	T.clean(w)
 end)
@@ -47,7 +47,7 @@ test("296 accept again: a lower fare counts, a higher one does not; the first an
 	local w, r, accept = waiting(9000)
 	accept(8000, 5)
 	eq(r.W.ride.price, 8000, "the first answer may cut the asked price")
-	eq(r.W.ride.wuberHour, nil, "no lock when none was sent")
+	eq(r.W.ride.wappiHour, nil, "no lock when none was sent")
 	accept(7000, 5)
 	eq(r.W.ride.price, 7000, "a later one too")
 	accept(9000, 5)

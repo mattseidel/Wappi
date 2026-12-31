@@ -1,4 +1,4 @@
--- tests/v3_engine/channel_note_read_test.lua: W.ChannelNote() only reads. The engine's clock follows whether Wuber is off its
+-- tests/v3_engine/channel_note_read_test.lua: W.ChannelNote() only reads. The engine's clock follows whether Wappi is off its
 -- own channel, so the first screen that asks gets the right answer, and asking changes nothing.
 local T = ...
 local test, eq = T.test, T.eq

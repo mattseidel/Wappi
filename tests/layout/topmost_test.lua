@@ -5,11 +5,11 @@ local root = T.root
 
 T.test("topmost: a button under a mouse-taking card drawn above it is covered; one beside it, or under a mouse-off dim, is not", function()
 	local w = T.newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", addons = { "Wuber" } })
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", addons = { "Wappi" } })
 	local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 	local Top = dofile(root .. "/tests/layout/topmost.lua")
 	local env = c.env
-	-- (nothing here is made by Wuber's code, so tag by hand: the engine's tag is what the check asks)
+	-- (nothing here is made by Wappi's code, so tag by hand: the engine's tag is what the check asks)
 	local function mk(kind, name, strata, level, mouse, x)
 		local f = H.createFrame(c, kind, name, env.UIParent)
 		f:SetSize(100, 40)
@@ -17,7 +17,7 @@ T.test("topmost: a button under a mouse-taking card drawn above it is covered; o
 		f:SetFrameStrata(strata)
 		f:SetFrameLevel(level)
 		f:EnableMouse(mouse)
-		H.state[f].lcTag, H.state[f].lcSrc = "Wuber", name
+		H.state[f].lcTag, H.state[f].lcSrc = "Wappi", name
 		return f
 	end
 	local btn = mk("Button", "TopBtn", "MEDIUM", 5, true)

@@ -1,4 +1,4 @@
--- Tests: 2.6.3 step 17g sound switches ("Zensunim ping" and "Play Wuber sounds on the Master channel").
+-- Tests: 2.6.3 step 17g sound switches ("Zensunim ping" and "Play Wappi sounds on the Master channel").
 -- Clicks each real switch via Client:clickOn(ctl) and verifies defaults, effects, reload persistence,
 -- external refresh (UI.UpdateSettings), row order, and hover tooltips.
 local T = ...
@@ -34,10 +34,10 @@ test("sound switches: fresh Sound page shows Master channel off and Zensunim pin
 	ok(lCtl ~= nil, "Zensunim ping switch exists")
 	ok(fCtl ~= nil, "Effects control exists")
 
-	eq(mCtl.on, false, "Play Wuber sounds on the Master channel starts OFF")
+	eq(mCtl.on, false, "Play Wappi sounds on the Master channel starts OFF")
 	eq(lCtl.on, true, "Zensunim ping starts ON")
 
-	eq(mCtl.row.title:GetText(), "Play Wuber sounds on the Master channel", "Master switch title matches approved words")
+	eq(mCtl.row.title:GetText(), "Play Wappi sounds on the Master channel", "Master switch title matches approved words")
 	eq(mCtl.row.sub:GetText(), "Heard with the game's Sound Effects off.", "Master switch subline matches approved words")
 	eq(lCtl.row.title:GetText(), "Zensunim ping", "Zensunim ping title matches approved words")
 	eq(lCtl.row.sub:GetText(), "A sound for each new chat request.", "Zensunim ping subline matches approved words")
@@ -54,15 +54,15 @@ test("sound switches: fresh Sound page shows Master channel off and Zensunim pin
 
 	-- Hovers (both row and switch carry the tooltip)
 	local function tipStr(v) return type(v) == "function" and v() or v end
-	ok(type(mCtl.row.wuberTip) == "table", "Master row has hover tooltip")
-	eq(tipStr(mCtl.row.wuberTip.title), "Play Wuber sounds on the Master channel", "Master hover has title")
-	eq(tipStr(mCtl.row.wuberTip.text), "Wuber's sounds then follow the game's Master volume.", "Master hover has approved body")
-	ok(type(mCtl.wuberTip) == "table" and tipStr(mCtl.wuberTip.text) == "Wuber's sounds then follow the game's Master volume.", "Master switch carries hover too")
+	ok(type(mCtl.row.wappiTip) == "table", "Master row has hover tooltip")
+	eq(tipStr(mCtl.row.wappiTip.title), "Play Wappi sounds on the Master channel", "Master hover has title")
+	eq(tipStr(mCtl.row.wappiTip.text), "Wappi's sounds then follow the game's Master volume.", "Master hover has approved body")
+	ok(type(mCtl.wappiTip) == "table" and tipStr(mCtl.wappiTip.text) == "Wappi's sounds then follow the game's Master volume.", "Master switch carries hover too")
 
-	ok(type(lCtl.row.wuberTip) == "table", "Zensunim ping row has hover tooltip")
-	eq(tipStr(lCtl.row.wuberTip.title), "Zensunim ping", "Zensunim ping hover has title")
-	eq(tipStr(lCtl.row.wuberTip.text), "Plays again when that player asks again. Needs Driver sounds on All.", "Zensunim ping hover has approved body")
-	ok(type(lCtl.wuberTip) == "table" and tipStr(lCtl.wuberTip.text) == "Plays again when that player asks again. Needs Driver sounds on All.", "Zensunim ping switch carries hover too")
+	ok(type(lCtl.row.wappiTip) == "table", "Zensunim ping row has hover tooltip")
+	eq(tipStr(lCtl.row.wappiTip.title), "Zensunim ping", "Zensunim ping hover has title")
+	eq(tipStr(lCtl.row.wappiTip.text), "Plays again when that player asks again. Needs Driver sounds on All.", "Zensunim ping hover has approved body")
+	ok(type(lCtl.wappiTip) == "table" and tipStr(lCtl.wappiTip.text) == "Plays again when that player asks again. Needs Driver sounds on All.", "Zensunim ping switch carries hover too")
 
 	eq(#w.errors, 0, "no Lua errors")
 end)

@@ -1,10 +1,10 @@
 local T = ...
 local test, ok = T.test, T.ok
 local root = T.dir .. "/.."
--- (#192) Wuber/UI/Rider/WorldMap.lua: every local function it defines is used somewhere in the file.
+-- (#192) Wappi/UI/Rider/WorldMap.lua: every local function it defines is used somewhere in the file.
 
 test("WorldMap.lua: every local function is called or passed somewhere in the file (#192)", function()
-	local f = assert(io.open(root .. "/Wuber/UI/Rider/WorldMap.lua", "rb"))
+	local f = assert(io.open(root .. "/Wappi/UI/Rider/WorldMap.lua", "rb"))
 	local src = f:read("*a")
 	f:close()
 	-- comments and strings do not count as a use

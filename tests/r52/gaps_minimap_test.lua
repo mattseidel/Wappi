@@ -1,12 +1,12 @@
--- Tests of UI.Minimap (Wuber/UI/Minimap.lua). Loaded by tests/run.lua with its helper table T.
+-- Tests of UI.Minimap (Wappi/UI/Minimap.lua). Loaded by tests/run.lua with its helper table T.
 -- Final home: tests/ui/minimap_test.lua; add it to the per-module list in tests/run.lua.
 -- Pins: UI.MayPause (a helper may not pause, a driver may, CanPause wins over the role);
--- Pins: the button's clicks (left toggles Wuber, right opens the driver console or says driving is not available,
+-- Pins: the button's clicks (left toggles Wappi, right opens the driver console or says driving is not available,
 -- Pins:   shift-right pauses and resumes only while open and only for a driver);
 -- Pins: UI.FlashMinimap (magenta by default, a colour kept, off stops it) and UI.RefreshMinimap (the open-driver badge,
 -- Pins:   the summon pulse while the window is shut, gold while the big button has a click);
 -- Pins: where the button sits (saved angle, default 215 degrees) and that dragging saves a new angle; one button only.
--- Why it matters to a player: the minimap button is how a closed Wuber calls you ("click the portal"). If it broke, the rider
+-- Why it matters to a player: the minimap button is how a closed Wappi calls you ("click the portal"). If it broke, the rider
 -- would miss the pulsing summon, a helper could pause the crew, and the button could jump or duplicate.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -15,7 +15,7 @@ local function world()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {})
 	w:advance(15)
-	return w, r, r.W.UI, r.env.WuberMinimapButton
+	return w, r, r.W.UI, r.env.WappiMinimapButton
 end
 
 -- every UI.Toast of the rider while fn runs: { text, kind }
@@ -37,7 +37,7 @@ test("ui.minimap: contract (registered, deps, header, public names)", function()
 		["Mod.buildMinimap"] = "function", ["Mod.placeMinimap"] = "function", ["Mod.refreshMinimap"] = "function",
 	})
 	ok(Mod, "W.Mod(\"UI.Minimap\")")
-	ok(r.env.WuberMinimapButton, "the button is built")
+	ok(r.env.WappiMinimapButton, "the button is built")
 	T.clean(w)
 end)
 
@@ -62,19 +62,19 @@ test("ui.minimap: MayPause - CanPause decides, else only a helper may not", func
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.minimap: one button, named WuberMinimapButton; building again keeps it", function()
+test("ui.minimap: one button, named WappiMinimapButton; building again keeps it", function()
 	local w, r, UI, b = world()
 	local ui = r.W.Mod("UI.Kit").ui
 	ok(b, "the button")
 	eq(ui.minimap, b, "the Kit's minimap is that button") -- Minimap.lua:46-48
 	r.W.Mod("UI.Minimap").buildMinimap()
 	eq(ui.minimap, b, "still the one button")
-	eq(r.env.WuberMinimapButton, b)
+	eq(r.env.WappiMinimapButton, b)
 	T.clean(w)
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.minimap: a left click opens Wuber and the next one closes it", function()
+test("ui.minimap: a left click opens Wappi and the next one closes it", function()
 	local w, r, UI, b = world()
 	if UI.IsShown() then UI.Toggle(false) w:advance(1.5) end
 	ok(not UI.IsShown(), "control: closed")
@@ -161,7 +161,7 @@ test("ui.minimap: RefreshMinimap shows the badge only while a driver is open", f
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w)
-	local b = r.env.WuberMinimapButton
+	local b = r.env.WappiMinimapButton
 	r.W.UI.RefreshMinimap()
 	ok(not b.badge:IsShown(), "nobody open: no badge") -- Minimap.lua:145-153
 	T.goOnline(d)
@@ -172,19 +172,19 @@ test("ui.minimap: RefreshMinimap shows the badge only while a driver is open", f
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.minimap: RefreshMinimap pulses the button while the summon is up and Wuber is shut, and stops when it is open", function()
+test("ui.minimap: RefreshMinimap pulses the button while the summon is up and Wappi is shut, and stops when it is open", function()
 	local w, r, UI, b = world()
 	if UI.IsShown() then UI.Toggle(false) w:advance(1.5) end
 	r.W.ride = { id = "r6", driver = "Mia Runner", driverKey = "mia runner", dest = "Undercity", price = 5000, state = "portal", at = r.env.GetTime() }
 	r.W.Fire("RIDE")
 	w:advance(1)
 	UI.RefreshMinimap()
-	ok(b.pulse.running, "the portal is up and Wuber is shut: pulsing") -- Minimap.lua:154-158
+	ok(b.pulse.running, "the portal is up and Wappi is shut: pulsing") -- Minimap.lua:154-158
 	eq(b.pulseColour, "magenta", "summon colour")
 	UI.Toggle(true)
 	w:advance(3)
 	UI.RefreshMinimap()
-	ok(not b.pulse.running, "Wuber is open: the pulse stops")
+	ok(not b.pulse.running, "Wappi is open: the pulse stops")
 	T.clean(w)
 end)
 

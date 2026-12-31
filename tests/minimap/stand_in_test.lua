@@ -1,12 +1,12 @@
 -- 3.0.0: another addon (Leatrix Plus) hides the minimap buttons it does not know and puts one of its own there for each, made with
--- LibDBIcon some seconds after login. Its tip tells the player to write to the addon's author; Wuber's own tip stands there instead.
+-- LibDBIcon some seconds after login. Its tip tells the player to write to the addon's author; Wappi's own tip stands there instead.
 -- The library and the other addon are stand-ins, written here from what they do.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, S = T.test, T.eq, T.ok, T.S
-local NAME = "LeaPlusCustomIcon_WuberMinimapButton"
+local NAME = "LeaPlusCustomIcon_WappiMinimapButton"
 
--- a LibDBIcon with the three things Wuber asks of it; old: one from before it told others about new buttons
+-- a LibDBIcon with the three things Wappi asks of it; old: one from before it told others about new buttons
 local function library(env, old)
 	local lib, icons, heard = {}, {}, {}
 	function lib:GetMinimapButton(name) return icons[name] end
@@ -29,10 +29,10 @@ local function library(env, old)
 	env.LibStub = setmetatable({ GetLibrary = function(_, name) return name == "LibDBIcon-1.0" and lib or nil end }, { __call = function(self, ...) return self.GetLibrary(self, ...) end })
 	return lib
 end
--- a client whose game has the library before Wuber's first file is read
+-- a client whose game has the library before Wappi's first file is read
 local function with(w, name, fn)
 	local made = false
-	local r = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" }, rewrite = function(_, _, text)
+	local r = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" }, rewrite = function(_, _, text)
 		if not made then
 			made = true
 			fn(w.clients[#w.clients].env)
@@ -44,7 +44,7 @@ local function with(w, name, fn)
 	return r
 end
 local function tip(c)
-	local card, out = c.env.WuberTip, {}
+	local card, out = c.env.WappiTip, {}
 	if card and card:IsShown() then
 		out[1] = card.title:GetText()
 		for _, fs in ipairs(card.lines or {}) do if fs:IsShown() then out[#out + 1] = fs:GetText() end end
@@ -56,8 +56,8 @@ local function hover(b, on)
 	if f then f(b) end
 end
 
-for _, o in ipairs({ { "made 6 s after login" }, { "there before Wuber looked, with an older library", early = true } }) do
-	test("minimap stand-in: another addon's button in place of Wuber's shows Wuber's own tip, with the count of open drivers: " .. o[1], function()
+for _, o in ipairs({ { "made 6 s after login" }, { "there before Wappi looked, with an older library", early = true } }) do
+	test("minimap stand-in: another addon's button in place of Wappi's shows Wappi's own tip, with the count of open drivers: " .. o[1], function()
 		local w = T.newWorld()
 		local lib, b
 		local r = with(w, T.TESTCHAR, function(env)
@@ -75,15 +75,15 @@ for _, o in ipairs({ { "made 6 s after login" }, { "there before Wuber looked, w
 		r.env.GameTooltip:HookScript("OnHide", function() gone = gone + 1 end)
 		hover(b, true)
 		local own = tip(r)
-		ok(own:find("Wuber", 1, true) == 1 and own:find("1 driver open now", 1, true), "Wuber's own tip: " .. own)
+		ok(own:find("Wappi", 1, true) == 1 and own:find("1 driver open now", 1, true), "Wappi's own tip: " .. own)
 		eq(gone, 1, "the other one is gone")
 		hover(b, false)
 		w:advance(1)
 		eq(tip(r), "", "and it goes with the mouse")
-		-- the same words as on Wuber's own button
-		hover(r.env.WuberMinimapButton, true)
-		eq(tip(r), own, "as on Wuber's button")
-		hover(r.env.WuberMinimapButton, false)
+		-- the same words as on Wappi's own button
+		hover(r.env.WappiMinimapButton, true)
+		eq(tip(r), own, "as on Wappi's button")
+		hover(r.env.WappiMinimapButton, false)
 		T.clean(w)
 	end)
 end
@@ -98,7 +98,7 @@ test("minimap stand-in: without that addon nothing is asked and nothing changes;
 	local b = lib.make("LeaPlusCustomIcon_Other")
 	w:advance(20)
 	hover(b, true)
-	eq(tip(c), "", "not Wuber's button")
+	eq(tip(c), "", "not Wappi's button")
 	eq(c.env.GameTooltip:IsShown(), true, "its own tip stays")
 	eq(c.W.Mod("UI.Minimap").standIn, nil, "nothing taken")
 	T.clean(w)

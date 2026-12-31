@@ -16,14 +16,14 @@ local function setup()
 end
 test("r33 h3: HUNT-46: the minimap button pulses while the summon is up and the window is shut", function()
 	local w, r = setup()
-	local m = r.env.WuberMinimapButton
+	local m = r.env.WappiMinimapButton
 	ok(m and m.pulse, "minimap button with a pulse")
 	ok(m.pulse.running, "pulses with the window shut")
 	T.clean(w)
 end)
 test("r33 h3: HUNT-46: after opening and closing the window the button pulses again", function()
 	local w, r = setup()
-	local m = r.env.WuberMinimapButton
+	local m = r.env.WappiMinimapButton
 	r.W.UI.Toggle(true) w:advance(1)
 	ok(not m.pulse.running, "no pulse while the window is open")
 	r.W.UI.Toggle(false) w:advance(2)

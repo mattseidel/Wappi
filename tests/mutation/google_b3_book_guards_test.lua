@@ -18,14 +18,14 @@ end
 
 local function crewPair(w)
 	local names = { T.ANA, T.BEA }
-	local a = w:addClient(T.ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(T.ANA, names, T.ANA) } })
-	local b = w:addClient(T.BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(T.BEA, names, T.ANA) } })
+	local a = w:addClient(T.ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = crewSaved(T.ANA, names, T.ANA) } })
+	local b = w:addClient(T.BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = crewSaved(T.BEA, names, T.ANA) } })
 	w:group(names)
 	w:advance(15)
 	return a, b
 end
 
--- guards Wuber/Drive/Book.lua:383 (delete changed = true when earlier gift stamp arrives)
+-- guards Wappi/Drive/Book.lua:383 (delete changed = true when earlier gift stamp arrives)
 test("mutation b3 book: synced earlier gift stamp bumps book sequence and notifies UI", function()
 	local w = T.newWorld()
 	local a, b = crewPair(w)
@@ -43,9 +43,9 @@ test("mutation b3 book: synced earlier gift stamp bumps book sequence and notifi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:387 (delete rec.app = app in apply)
--- guards Wuber/Drive/Book.lua:388 (delete changed = true when newer app stamp arrives)
-test("mutation b3 book: synced Get Wuber stamp is saved, bumps seq, and prevents duplicate whisper", function()
+-- guards Wappi/Drive/Book.lua:387 (delete rec.app = app in apply)
+-- guards Wappi/Drive/Book.lua:388 (delete changed = true when newer app stamp arrives)
+test("mutation b3 book: synced Get Wappi stamp is saved, bumps seq, and prevents duplicate whisper", function()
 	local w = T.newWorld()
 	local a, b = crewPair(w)
 	local nowEpoch = a.env.time()
@@ -58,11 +58,11 @@ test("mutation b3 book: synced Get Wuber stamp is saved, bumps seq, and prevents
 	eq(rec and rec.app, nowEpoch, "synced app stamp is stored on customer record")
 	ok(a.W.db.drive.book.seq > 0, "book seq incremented on new app stamp")
 	ok(changed > 0, "Changed callback fired on new app stamp")
-	eq(a.W.Drive.GetAppState({ name = "Dan Miller" }), "sent", "GetAppState sees Get Wuber was already sent today")
+	eq(a.W.Drive.GetAppState({ name = "Dan Miller" }), "sent", "GetAppState sees Get Wappi was already sent today")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:409 (delete ask[key] = nil when peer book wiped)
+-- guards Wappi/Drive/Book.lua:409 (delete ask[key] = nil when peer book wiped)
 test("mutation b3 book: wiped crewmate book clears open sync question and asks again", function()
 	local w = T.newWorld()
 	local a, b = crewPair(w)
@@ -77,7 +77,7 @@ test("mutation b3 book: wiped crewmate book clears open sync question and asks a
 	local askedAgain = false
 	for i = logBefore + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBERT" and e.from == T.ANA and type(e.text) == "string" and e.text:find("BKQ~1~0", 1, true) then
+		if e.prefix == "WAPPIT" and e.from == T.ANA and type(e.text) == "string" and e.text:find("BKQ~1~0", 1, true) then
 			askedAgain = true
 		end
 	end
@@ -85,7 +85,7 @@ test("mutation b3 book: wiped crewmate book clears open sync question and asks a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:449 (delete ask[key] = { since = upto, ... } on paged BKE)
+-- guards Wappi/Drive/Book.lua:449 (delete ask[key] = { since = upto, ... } on paged BKE)
 test("mutation b3 book: paged book sync keeps open question for remaining records", function()
 	local w = T.newWorld()
 	local a, b = crewPair(w)
@@ -100,7 +100,7 @@ test("mutation b3 book: paged book sync keeps open question for remaining record
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:469 (delete text = table.concat(e.parts) on multi-part note)
+-- guards Wappi/Drive/Book.lua:469 (delete text = table.concat(e.parts) on multi-part note)
 test("mutation b3 book: multi-part synced note joins all parts in order", function()
 	local w = T.newWorld()
 	local a, b = crewPair(w)
@@ -113,7 +113,7 @@ test("mutation b3 book: multi-part synced note joins all parts in order", functi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:510 (delete unqueue(k) on CHAT_MSG_SYSTEM not found)
+-- guards Wappi/Drive/Book.lua:510 (delete unqueue(k) on CHAT_MSG_SYSTEM not found)
 test("mutation b3 book: offline crewmate system message drops queued book sync whispers", function()
 	local w = T.newWorld()
 	local a, b = crewPair(w)
@@ -127,7 +127,7 @@ test("mutation b3 book: offline crewmate system message drops queued book sync w
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:631 (return nil instead of b.hold[k] in SetServeHold)
+-- guards Wappi/Drive/Book.lua:631 (return nil instead of b.hold[k] in SetServeHold)
 test("mutation b3 book: SetServeHold returns the hold expiry timestamp when enabled", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -138,7 +138,7 @@ test("mutation b3 book: SetServeHold returns the hold expiry timestamp when enab
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:724 (< to >= in Customers sort tie-break)
+-- guards Wappi/Drive/Book.lua:724 (< to >= in Customers sort tie-break)
 test("mutation b3 book: Customers sorts entries sharing timestamp and lowercase name without error", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -155,8 +155,8 @@ test("mutation b3 book: Customers sorts entries sharing timestamp and lowercase 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:786 (or to and in AskGetApp(c, false))
-test("mutation b3 book: cancelling Get Wuber when not queued returns false", function()
+-- guards Wappi/Drive/Book.lua:786 (or to and in AskGetApp(c, false))
+test("mutation b3 book: cancelling Get Wappi when not queued returns false", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)

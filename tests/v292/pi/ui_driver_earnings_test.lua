@@ -19,7 +19,7 @@ test("pitrickle earnings reset timer cancelled on second click", function()
 	ok(s and s.reset, "Earnings screen has reset button")
 	ok(d:scrollIntoView(s.reset), "Reset stats scrolls into view")
 
-	local function asks() return s.reset.label.wuberText == d.W.L["Click again to reset"] end
+	local function asks() return s.reset.label.wappiText == d.W.L["Click again to reset"] end
 	-- t=0: first click arms confirmation and starts a 4s timer
 	d:clickOn(s.reset)
 	eq(asks(), true, "first click arms reset confirmation")
@@ -37,12 +37,12 @@ test("pitrickle earnings reset timer cancelled on second click", function()
 	-- t=4.5: stale timer from t=0 has fired; new confirmation should still be armed
 	w:advance(1.5)
 	eq(asks(), true, "reset confirmation stays armed 1.5s after third click")
-	eq(s.reset.label.wuberText, d.W.L["Click again to reset"], "reset label stays on confirm prompt")
+	eq(s.reset.label.wappiText, d.W.L["Click again to reset"], "reset label stays on confirm prompt")
 
 	-- t=7.5: third click's own 4s timer fires and disarms confirmation
 	w:advance(3)
 	eq(asks(), false, "reset confirmation disarms after its full 4s window")
-	eq(s.reset.label.wuberText, d.W.L["Reset stats"], "reset label returns to default after timeout")
+	eq(s.reset.label.wappiText, d.W.L["Reset stats"], "reset label returns to default after timeout")
 
 	eq(#w.errors, 0, "no Lua errors")
 	T.clean(w)

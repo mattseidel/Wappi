@@ -21,7 +21,7 @@ local Fit = dofile(root .. "/tests/lib/fit.lua")
 local TL = dofile(root .. "/tools/preview/textlayout.lua")
 local TYPE = dofile(root .. "/tests/layout/type.lua")
 
-E.tag({ Wuber = H.ADDONS.Wuber, WuberLab = H.ADDONS.WuberLab })
+E.tag({ Wappi = H.ADDONS.Wappi, WappiLab = H.ADDONS.WappiLab })
 
 local ALL_SKINS = {
 	"arcane_plasma", "fel_fire", "liquid_gold", "molten",
@@ -39,9 +39,9 @@ end
 
 local origArgs = {}
 do
-	local raw = os.getenv("WUBER_LTV_LOCALES")
+	local raw = os.getenv("WAPPI_LTV_LOCALES")
 	if raw and raw ~= "" then ALL_LOCALES = parseList(raw) end
-	local rs = os.getenv("WUBER_LTV_SCALES")
+	local rs = os.getenv("WAPPI_LTV_SCALES")
 	if rs and rs ~= "" then
 		SCALES = {}
 		for _, v in ipairs(parseList(rs)) do SCALES[#SCALES + 1] = tonumber(v) end
@@ -61,7 +61,7 @@ local function makeClient(locale, scale)
 	local c = w:addClient("Rider Test", {
 		spot = "Undercity", class = "WARLOCK", money = 100000,
 		locale = useLoc, languageOn = useLoc ~= nil,
-		addons = { "Wuber" },
+		addons = { "Wappi" },
 		screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h,
 	})
 	if c.W and c.W.db then
@@ -129,9 +129,9 @@ for _, sc in ipairs(SCALES) do
 				pcall(W.UI.Show, "home")
 				runCheck(c, ("enUS@%.2f skin=%s screen=home"):format(sc, skinId), allHits)
 			end
-			-- Open QuickSetup (hide WuberFrame so standalone dialog is checked cleanly)
+			-- Open QuickSetup (hide WappiFrame so standalone dialog is checked cleanly)
 			if W.UI and type(W.UI.Hide) == "function" then pcall(W.UI.Hide) end
-			if c.env.WuberFrame and c.env.WuberFrame.Hide then pcall(c.env.WuberFrame.Hide, c.env.WuberFrame) end
+			if c.env.WappiFrame and c.env.WappiFrame.Hide then pcall(c.env.WappiFrame.Hide, c.env.WappiFrame) end
 			local QS = W.UI and W.UI.QuickSetup
 			if QS and type(QS.Open) == "function" then
 				local okO, errO = pcall(QS.Open, true)
@@ -162,7 +162,7 @@ for _, loc in ipairs(ALL_LOCALES) do
 		totalChecks = totalChecks + 1
 		-- QuickSetup (standalone dialog)
 		if W.UI and type(W.UI.Hide) == "function" then pcall(W.UI.Hide) end
-		if c.env.WuberFrame and c.env.WuberFrame.Hide then pcall(c.env.WuberFrame.Hide, c.env.WuberFrame) end
+		if c.env.WappiFrame and c.env.WappiFrame.Hide then pcall(c.env.WappiFrame.Hide, c.env.WappiFrame) end
 		local QS = W.UI and W.UI.QuickSetup
 		if QS and type(QS.Open) == "function" then
 			local okO, errO = pcall(QS.Open, true)

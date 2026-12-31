@@ -1,6 +1,6 @@
--- tools/rec/probe-import.lua: saved probe data (WuberProbeDB, the developer-only WuberProbe addon) -> fixture tables.
+-- tools/rec/probe-import.lua: saved probe data (WappiProbeDB, the developer-only WappiProbe addon) -> fixture tables.
 --
---   lua5.1 tools/rec/probe-import.lua [--wtf <WTF folder>] [--file <a WuberProbe.lua SavedVariables file>]
+--   lua5.1 tools/rec/probe-import.lua [--wtf <WTF folder>] [--file <a WappiProbe.lua SavedVariables file>]
 --                                     [--out tests/fixtures/probe] [--source game|sim] [--deny <names file>] [--list]
 --   local PI = loadfile("tools/rec/probe-import.lua")("--lib")      -- PI.convert(run, source) -> fixture table
 --
@@ -11,7 +11,7 @@
 --             with a string are in fileIdStrings)
 --   fileIdsAre  "number" | "string" | "mixed"   (what GetTexture answers for an addon's own file)
 --   atlases   [name] = { file, fileID, width, height, l, r, t, b } or { none = true }
---   labels    { hash, scales, caps, rows } Wuber's own strings in their boxes: per scale GetStringWidth, GetUnboundedStringWidth, IsTruncated, GetNumLines
+--   labels    { hash, scales, caps, rows } Wappi's own strings in their boxes: per scale GetStringWidth, GetUnboundedStringWidth, IsTruncated, GetNumLines
 --             (tests/lib/probe_learn.lua; L.cutFn replays "was it cut" for the strings the probe measured)
 --   widths    [lower-case font file name][size] = { adv = { [byte] = advance }, strings = { [text] = width }, imm, settled, lineH }
 --   hit       [scenario id] = { [cell number] = winner role }, hitMixed (cells with more than one winner), hitCoverage
@@ -20,11 +20,11 @@
 --   unfinished  (job 2907) the probes the run started (run.started) but never finished: { name, why, at }; printed by the command line
 --   fingerprint the build|interface|locale|UI scale the run was made on; hitRules = scenario id -> evidence-ledger rule id
 --   blocked   the ADDON_ACTION_BLOCKED / FORBIDDEN rows (event, addon, function, combat)
---   taintSweep, protect, protectCombat, dummy  (job 2908, WuberProbe Taint.lua) issecurevariable rows { name = true | "<tainted by>" | "<nil>" } (compare
+--   taintSweep, protect, protectCombat, dummy  (job 2908, WappiProbe Taint.lua) issecurevariable rows { name = true | "<tainted by>" | "<nil>" } (compare
 --             with tests/fakegame/taint-allow.lua: tools/rec/taint-compare.lua); protect = { S, kid, tied, ctl, box } each { prot, explicit } (IsProtected,
 --             both returns; the harness learns its protection rule from it: tests/lib/probe_learn.lua L.protectRule); protectCombat = the passive reads
 --             in a fight; dummy = the opt-in training-dummy step { control, fight = { at, op, ok, err } }
--- Job 2894: --blocked-out <file> also turns the passive blocked log (run.blocked of WuberProbe, the Lab's L13.blocked list) and the Lab's
+-- Job 2894: --blocked-out <file> also turns the passive blocked log (run.blocked of WappiProbe, the Lab's L13.blocked list) and the Lab's
 --   L13.calls notes into the guard's evidence file (default tests/fixtures/probe/measured-blocked.lua): one row per
 --   { fn, kind = "BLOCKED"|"FORBIDDEN", combat, click = true|false|nil (from a click handler or not; nil = not known), build }.
 --   The rows are merged with the rows already in the file (nothing is dropped). tests/surface-guard.lua reads it.
@@ -101,7 +101,7 @@ function PI.convert(run, source)
 			end
 		end
 	end
-	-- labels (job 2893): Wuber's real strings measured in their boxes at 2-3 scales (see tests/lib/probe_learn.lua "labels")
+	-- labels (job 2893): Wappi's real strings measured in their boxes at 2-3 scales (see tests/lib/probe_learn.lua "labels")
 	if type(p.labels) == "table" and type(p.labels.rows) == "table" then
 		local rows = {}
 		for _, r in ipairs(p.labels.rows) do
@@ -130,7 +130,7 @@ function PI.convert(run, source)
 		table.sort(fx.hitMixed)
 		fx.hitCoverage = hit.coverage
 		fx.hitScenarios = hit.scenarios
-		fx.hitRules = {} -- scenario id -> the evidence-ledger rule id it measures (WuberProbe 1.1)
+		fx.hitRules = {} -- scenario id -> the evidence-ledger rule id it measures (WappiProbe 1.1)
 		for id, sc in pairs(hit.scenarios or {}) do if type(sc) == "table" and type(sc.rule) == "string" then fx.hitRules[id] = sc.rule end end
 	end
 	-- keys
@@ -199,7 +199,7 @@ function PI.findFiles(wtf)
 	wtf = wtf:gsub("\\", "/"):gsub("/+$", "")
 	local out = {}
 	for _, acct in ipairs(IMP.listDir(wtf .. "/Account")) do
-		local path = wtf .. "/Account/" .. acct .. "/SavedVariables/WuberProbe.lua"
+		local path = wtf .. "/Account/" .. acct .. "/SavedVariables/WappiProbe.lua"
 		local f = io.open(path, "rb")
 		if f then f:close() out[#out + 1] = { path = path, account = acct } end
 	end
@@ -252,7 +252,7 @@ function PI.mergeBlocked(old, new)
 end
 
 function PI.serializeBlocked(rows, note)
-	local o = { "-- measured-blocked.lua: made by tools/rec/probe-import.lua --blocked-out from the passive blocked log (WuberProbe run.blocked, the Lab's L13.blocked).",
+	local o = { "-- measured-blocked.lua: made by tools/rec/probe-import.lua --blocked-out from the passive blocked log (WappiProbe run.blocked, the Lab's L13.blocked).",
 		"-- One row per function the client refused: kind BLOCKED or FORBIDDEN, in combat or not, from a click handler (click = true), not from one (false) or not known (nil), the build.",
 		"-- tests/surface-guard.lua turns a row into evidence = \"measured:<build>\" for that curated name. Do not edit by hand." }
 	if note then o[#o + 1] = "-- " .. note end
@@ -281,7 +281,7 @@ function PI.importFile(path, opts)
 	opts = opts or {}
 	local text, err = IMP.read(path)
 	if not text then return nil, err end
-	local db, why = IMP.loadSaved(text, "WuberProbeDB")
+	local db, why = IMP.loadSaved(text, "WappiProbeDB")
 	if not db then return nil, path .. ": " .. why end
 	local done = {}
 	for i, run in ipairs(type(db.runs) == "table" and db.runs or {}) do
@@ -319,7 +319,7 @@ local function main(argv, say)
 	local deny
 	if o.deny then local e deny, e = IMP.readDeny(o.deny) if not deny then out(tostring(e)) return 2 end end
 	local files = o.file and { { path = o.file } } or PI.findFiles(o.wtf or IMP.DEFAULT_WTF)
-	if #files == 0 then out("no WuberProbe.lua found") return 0 end
+	if #files == 0 then out("no WappiProbe.lua found") return 0 end
 	local code = 0
 	local blockedRows = o["blocked-out"] and {} or nil
 	for _, f in ipairs(files) do

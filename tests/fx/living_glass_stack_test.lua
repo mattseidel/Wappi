@@ -72,7 +72,7 @@ test("LivingGlassStack: backdrop level is strictly above win screen fill and bel
 	w:advance(1.5)
 
 	local win = W.UI.state.win
-	local art = win and win.wuberPhoneArt
+	local art = win and win.wappiPhoneArt
 	local gf = art and art.glassFrame
 	local tabbar = W.UI.state.tabbar
 	local home = W.UI.state.screens and W.UI.state.screens.home
@@ -98,7 +98,7 @@ test("LivingGlassStack: backdrop level is strictly above win screen fill and bel
 	for k = 1, 3 do
 		local lt = art.glassLayers and art.glassLayers[k]
 		ok(lt ~= nil and shown(lt), "glassLayer " .. k .. " is shown")
-		eq(lt.wuberWrap, "REPEAT", "glassLayer " .. k .. " uses REPEAT wrap")
+		eq(lt.wappiWrap, "REPEAT", "glassLayer " .. k .. " uses REPEAT wrap")
 		local lsub = (S[lt] and S[lt].sublevel) or 0
 		ok(lsub > baseSub, "glassLayer " .. k .. " sublevel (" .. lsub .. ") > glassBase (" .. baseSub .. ")")
 		ok(S[lt].texture and S[lt].texture:find("layer_arcane_plasma_" .. k, 1, true) ~= nil,
@@ -181,8 +181,8 @@ test("LivingGlassStack: Reduce Motion and Effects Light keep glass layers shown 
 	W.Theme.SetTheme("arcane_plasma")
 	w:advance(0.5)
 
-	local gf = W.UI.state.win.wuberPhoneArt.glassFrame
-	local layers = W.UI.state.win.wuberPhoneArt.glassLayers
+	local gf = W.UI.state.win.wappiPhoneArt.glassFrame
+	local layers = W.UI.state.win.wappiPhoneArt.glassLayers
 
 	for _, case in ipairs({
 		{ name = "reduceMotion", on = function() W.db.reduceMotion = true W.Fire("SETTINGS", "reduceMotion") end,
@@ -219,7 +219,7 @@ test("LivingGlassStack: Wide window stretches glassFrame across both panes", fun
 	w:advance(0.5)
 
 	local win = W.UI.state.win
-	local gf = win.wuberPhoneArt.glassFrame
+	local gf = win.wappiPhoneArt.glassFrame
 	local fits = W.UI.Fold and W.UI.Fold.Fits and W.UI.Fold.Fits()
 	if fits and W.UI.Fold.Toggle and not W.UI.Fold.IsUnfolded() then
 		W.UI.Fold.Toggle()

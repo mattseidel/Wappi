@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Procedural flat phone-style skin textures for Wuber Living Themes.
+"""Procedural flat phone-style skin textures for Wappi Living Themes.
 
 All textures are original geometric shapes generated with PIL + numpy:
   - 32-bit uncompressed RGBA TGA, bottom-up rows, power-of-2 dimensions.
@@ -23,7 +23,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "Wuber", "Media", "skins")
+OUT = os.path.join(HERE, "..", "Wappi", "Media", "skins")
 SS = 4  # supersampling factor for crisp anti-aliased flat phone shapes
 
 

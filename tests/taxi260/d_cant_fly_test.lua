@@ -73,7 +73,7 @@ test("cant_fly: UI.Bird shows Can't fly card once for unreachable node; reachabl
 	w:advance(0.5)
 	c = Mod.Card()
 	ok(c and H.visible(c), "card shows for reachable node")
-	ok(c.text.wuberText:find("^Summon ") ~= nil, "reachable node keeps today's Summon/Fly wording")
+	ok(c.text.wappiText:find("^Summon ") ~= nil, "reachable node keeps today's Summon/Fly wording")
 	T.clean(w)
 end)
 

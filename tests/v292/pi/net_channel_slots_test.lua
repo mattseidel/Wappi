@@ -1,6 +1,6 @@
 local T = ...
 
--- 20261220-062246-H-Wuber-Net-ChannelSlots-lua
+-- 20261220-062246-H-Wappi-Net-ChannelSlots-lua
 do
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -26,7 +26,7 @@ test("pitrickle Mod.walkedTo returns false after S.skip expires", function()
 end)
 end
 
--- 20261219-033438-H-Wuber-Net-ChannelSlots-lua
+-- 20261219-033438-H-Wappi-Net-ChannelSlots-lua
 do
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR = T.TESTCHAR

@@ -7,7 +7,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local R = dofile(T.dir .. "/lib/rings.lua")(T)
 
 local SPOT = "Ratchet"
-local SEED = tonumber(os.getenv("WUBER_LIST_SEED")) or 5
+local SEED = tonumber(os.getenv("WAPPI_LIST_SEED")) or 5
 local LH = "Lig Housea"
 
 local function rQs(w, r)

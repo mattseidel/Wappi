@@ -10,7 +10,7 @@ local function open(o)
 	local w = T.newWorld()
 	local saved = { coach = true, advanced = o.simple ~= true, suggestions = false, groupFinder = false, heardSellers = false, openMapHint = true, tipsOn = false }
 	for k, v in pairs(o.saved or {}) do saved[k] = v end
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "PRIEST", screenW = 1365, screenH = 768, saved = { Wuber = saved } })
+	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "PRIEST", screenW = 1365, screenH = 768, saved = { Wappi = saved } })
 	r.wide = o.wide
 	T.settle(w)
 	w:advance(20)
@@ -157,7 +157,7 @@ test("v3 home: nothing is drawn behind the window's own buttons, with drivers an
 	end
 end)
 
-test("v3 home: a search starts at the top; what another part of Wuber asks the list to show is shown", function()
+test("v3 home: a search starts at the top; what another part of Wappi asks the list to show is shown", function()
 	local w, r, W, s = open({ drivers = 14 })
 	local ui = W.UI.state
 	s.clip:ScrollTo(200, true)
@@ -261,7 +261,7 @@ test("v3 home: a page left with More open is closed again the next time", functi
 	done(w)
 end)
 
--- (24 Dec) Wuber Eats has its own tab: Ride home has one row of it, for an order on its way or for a Mage who delivers, and nothing else
+-- (24 Dec) Wappi Eats has its own tab: Ride home has one row of it, for an order on its way or for a Mage who delivers, and nothing else
 local function mages(W, n, order)
 	local E, names, list = W.Eats, { "Ida", "Tal", "Bram" }, {}
 	for i = 1, n do list[i] = { key = names[i]:lower(), name = names[i], map = 1454, sameZone = true, water = 20, food = 20, fee = 1500, rank = i, age = 2 } end
@@ -297,13 +297,13 @@ test("v3 home: an order on its way is one row on Where to?, which leads to the E
 	eq(W.UI.HomeView(), "where", "Simple mode opens on Where to?")
 	mages(W, 1)
 	w:advance(1)
-	local card = s.content.wuberEatsCard
+	local card = s.content.wappiEatsCard
 	ok(not (card and H.visible(card)), "a Mage and no order: nothing")
 	mages(W, 1, { id = "o", role = "buyer", state = "accepted", mage = "ida", mageName = "Ida", rows = {}, fee = 1500, at = 0, acceptedAt = 0 })
 	w:advance(1)
-	card = s.content.wuberEatsCard
+	card = s.content.wappiEatsCard
 	ok(card and card.live:IsVisible() and card.live.title:GetText():find("Ida", 1, true), "an order on its way: one row says so")
-	ok(not H.visible(card.orderWater), "and no other button of Wuber Eats")
+	ok(not H.visible(card.orderWater), "and no other button of Wappi Eats")
 	r:clickOn(s.where.tiles[1]) -- (3.0.0: the player picks the town)
 	w:advance(1)
 	ok(H.visible(s.where.go) and s.where.go.place ~= nil, "the way to a summon is as it was")

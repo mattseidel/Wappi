@@ -89,7 +89,7 @@ test("core.flightknown: a map with under half its rows readable is not checked",
 	w:openTaxiMap(r, { node("Thunder Bluff, Mulgore", "CURRENT"), node("Unknown One, Nowhere", "DISTANT"),
 		node("Unknown Two, Nowhere", "DISTANT") })
 	w:advance(0.5)
-	eq(W.FlightKnown.Is(22), true, "the row Wuber can read is still true")
+	eq(W.FlightKnown.Is(22), true, "the row Wappi can read is still true")
 	eq(W.FlightKnown.Gaps().perContinent[KAL].checked, false)
 	eq(#W.FlightKnown.Gaps().perContinent[KAL].missing, 0)
 	close(w, r)

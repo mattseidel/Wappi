@@ -10,7 +10,7 @@
 -- counts as the bug.
 --
 -- The proof that a test can go red (and that a known red can go green):
---   WUBER_PROVE=1 lua5.1 tests/run.lua --files=attacks/<name>_test      (or bash tests/attacks/prove.sh for all of them)
+--   WAPPI_PROVE=1 lua5.1 tests/run.lua --files=attacks/<name>_test      (or bash tests/attacks/prove.sh for all of them)
 -- runs, in place of each test, its body once per entry of tests/attacks/breaks.lua that names it: with a copy of the addon's
 -- source broken in memory (nothing on disk changes) the promise must break (the very one, when the entry names it: `broken`); with a
 -- `fix` entry a known red must pass.
@@ -22,7 +22,7 @@ local MARK = "PROMISE BROKEN: "
 return function(T)
 	local dir = T.dir
 	local A = { MARK = MARK, dir = dir }
-	local PROVE = os.getenv("WUBER_PROVE") == "1"
+	local PROVE = os.getenv("WAPPI_PROVE") == "1"
 
 	A.red = dofile(dir .. "/attacks/known_red.lua")
 	A.breaks = dofile(dir .. "/attacks/breaks.lua")
@@ -64,7 +64,7 @@ return function(T)
 	local live = {} -- file -> its source while A.with runs a changed copy
 	function A.source(file)
 		if live[file] then return live[file] end
-		local f = assert(io.open(H.ADDONS.Wuber .. "/" .. file, "r"), "no addon file " .. file)
+		local f = assert(io.open(H.ADDONS.Wappi .. "/" .. file, "r"), "no addon file " .. file)
 		local text = f:read("*a")
 		f:close()
 		return text
@@ -76,14 +76,14 @@ return function(T)
 		for _, e in ipairs(entry.edits) do
 			if not made[e.file] then
 				local text = assert(A.changed(entry, e.file, A.source(e.file)))
-				local chunk, err = loadstring(text, "@" .. H.ADDONS.Wuber .. "/" .. e.file)
+				local chunk, err = loadstring(text, "@" .. H.ADDONS.Wappi .. "/" .. e.file)
 				if not chunk then error(entry.name .. ": the changed source does not parse: " .. tostring(err), 0) end
 				made[e.file], before[e.file] = text, live[e.file] or false
 			end
 		end
 		for file, text in pairs(made) do live[file] = text end
 		H.compiled = function(path, ...)
-			local file = tostring(path):gsub("\\", "/"):match("/Wuber/([^/].*%.lua)$")
+			local file = tostring(path):gsub("\\", "/"):match("/Wappi/([^/].*%.lua)$")
 			if file and made[file] then return loadstring(made[file], "@" .. path) end
 			return real(path, ...)
 		end

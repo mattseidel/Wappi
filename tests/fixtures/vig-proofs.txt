@@ -1,9 +1,9 @@
 # Made by tests/tools/vig_vectors.py with a TEST key (the key itself is not kept): what a row means is written there.
 public	f45cddd2ff6a5c0d5727f4fdc93380c7e6aa2c5ba861f05e8684928f498afdb77a4a5339af6ccebc540311e3112f9e6bec484d0723753fe6e526548bb3a77fc1461648b3acd822ad98ff5f3ca3dd6b23528221128de489bb7edc2a15c4ececd5072eda53e5e69b2d3eed36dfa565fa3749188b230163c2bb5691bc3a0821ff53
 good	1	EU-PvE	Anita Lift	anita lift	1.l12s23r5lW-YnlmdhPhRKf20VcXXWPBZDtuVTXJ82BB_O1g4PeK7nr68Na8ebd0Rk03Bip-jhFCJL0Df4efHV0Jblh68KwuJ38uc1-SKSU9V-ChKg2gb2WPy19TedMBfAUtMzyynpDcO1YDOaC0OmzTqEwax-kcIxm5YaLiQA3o
-good	2	EU-PvE	Wuber TestCharacter	wuber testcharacter	2.dmfwFPTYC7TVqLqfOtpTVLpYY6wP2_Hy7EMbvRyM06v_aIyYXG6Pn4BMtpkNwkC1nlxv8yZLS00n25TiQc-5l_4fqV8ntOcnl83vECFIrf-2z4y0lFKqO7ODEr2XgZR6iksoOkRd1hCpw8HO2fOxwfs9eD94tl2KaiLR5niS8-I
+good	2	EU-PvE	Wappi TestCharacter	wappi testcharacter	2.dmfwFPTYC7TVqLqfOtpTVLpYY6wP2_Hy7EMbvRyM06v_aIyYXG6Pn4BMtpkNwkC1nlxv8yZLS00n25TiQc-5l_4fqV8ntOcnl83vECFIrf-2z4y0lFKqO7ODEr2XgZR6iksoOkRd1hCpw8HO2fOxwfs9eD94tl2KaiLR5niS8-I
 good	3	EU-PvE	Bob Stone	bob stone	3.Yc81I5GSn64y2ouyDQTrqfjgMVEfX7-L9SXQBS_aBeY_N0qQc9nVt5lv_Kvif2lCpY25OLXt-oKH_J8mQKfa-N3oO_mKPFp4E9GoeCuMidmn2DKIORnDGvdezhHTiJr9YJdFbTnBJ9zH9DSkbHx-BuyfwCE-6pkuzBGG9Am1PkE
-good	4	EU-PvE	Wuber Rocks	wuber rocks	4.v8NY19lpIP9eolSIWlOqCbmxhk9QaaEtoKAbzx8leVyKqZkixvFvBlTHNmuyhESGQf-k_1Sd5B65f8KbnVGAIP2SjxIfKfzDM7StXmykacmNlw7CHx3miUOK7vj878xXAgIpGUJOpPTYpCmZwouXEo8VfzpvmXzxKxbBAkwsDt0
+good	4	EU-PvE	Wappi Rocks	wappi rocks	4.v8NY19lpIP9eolSIWlOqCbmxhk9QaaEtoKAbzx8leVyKqZkixvFvBlTHNmuyhESGQf-k_1Sd5B65f8KbnVGAIP2SjxIfKfzDM7StXmykacmNlw7CHx3miUOK7vj878xXAgIpGUJOpPTYpCmZwouXEo8VfzpvmXzxKxbBAkwsDt0
 good	5	EU-PvE	Dan Miller	dan miller	5.W7eONAJGAMISQarf5EKxFxlOYsk4ZjQ3d79QE5IYmojQhHaS06_NqVauOljfZUoW-Md8E2-ldiKFv8ZL7VaQg64fN_jkCXAGYpnIyK7-XZs-GMuaX3yrqj454DsGYqhWRybZmTbeNB3V2sDS62KQRvLDcuzXYlyMf7lcBa1BQU4
 good	6	EU-PvE	Ana Smith	ana smith	6.bmRUxxwVHRGS6tSelE_4HEV7wL-xq5AROfar35XsncI0Z1m5m19B7F9oIXbHMtAEVYr3N5Leazcbirs-vD2uk_gGSBv_MCBIQVDkLiis_cylOXDAqI_cK2wIN0Y0kW_1qSfBFpGZomnwrilM7F5wm1NgYH-BI-iZDNnKbCDXj9k
 good	7	EU-PvE	Rita Rider	rita rider	7.GqvvMvRum_ZhGUwXk7ineH0_SBPUaIkRFAsQp9S0NKldVLTt0nTCi3_4NqYDyJ6av0hCKBM6sHDaLso_Wyij3xXrNSsUGMp1a9a1VUx-U1oxgv8MidtPhf6B3OgF2k8UwJcHF5Px8fT5kDumBx4rrn10JHJOXxyzft5bQey33rU
@@ -46,9 +46,9 @@ good	121	EU-PvE	안나 리프트	안나 리프트	121.X93sID9W-NbIObRMC9AOHdmyQC
 good	122	EU-PvE	İpek Işık	İpek işık	122.0QPg4Q93yRCQKLUN1MpvTtmhthxNW-fRiKxsIPbN8tz0TGy_WZG1CGiwZ6saNOgmciuAFHTu5NllBaFHhZup4ztj7M0PpCzKz4lYqkEuf_u2cUE01_pyfNxxC9mdmYBfj0sMOdjMF6WV2l8aWhSBYhQloqdBhUlwlCS5DaFAD3M
 good	123	EU-PvE	Ana Smith-Jones-Realm5	ana smith-jones	123.2OAta_7TX5e_Q6LQ9CFPZyGsmWNJjM8Ei7ImQKNZ_t1ejA9Ry4Rs_qxLgxpnfaL3wtMkptTWtuzv1kRLlv-UbHHOH8hXDFRA3wK2rzfGFDTdDpyJRIn8nGXOqlztcHs-T4wXPyR7GP20IAwI2_loE6RMbXX9HBCiseiBauSE7Zg
 good	500	EU-PvE	Anita Lift	anita lift	500.YiPeWwdPWve2Xpl1NqDAomuxE5zXys-OwvC1HR_JeBnlgsib1rlpA9I_8jzl8PCWh4H8TGTv-r8cV_WH_7up4Rb99ANJi4zIMZ3PdeculgJ8wvWBkPk558I-x_PQt2cPlDSjK-DE8oZmN9Uku48r-SsOgbL3P-85714l-54w-po
-good	501	EU-PvE	Wuber TestCharacter	wuber testcharacter	501.7Wbc9RJoGwnBsTCJ8DTI_pOpkq8u2Yx1R21iFdlHz4QceCNCbr3KtfEPSaEQZLxOHfjv24uYMCpQfmP3LwM8lDRj8RVFpZ_mWiezYhvZj8W4tStq85HUi7biYebmBwDwklU-PBg3TsWXPUr_r9HHfb5rYunfKcAyrhbx8yxTfxQ
+good	501	EU-PvE	Wappi TestCharacter	wappi testcharacter	501.7Wbc9RJoGwnBsTCJ8DTI_pOpkq8u2Yx1R21iFdlHz4QceCNCbr3KtfEPSaEQZLxOHfjv24uYMCpQfmP3LwM8lDRj8RVFpZ_mWiezYhvZj8W4tStq85HUi7biYebmBwDwklU-PBg3TsWXPUr_r9HHfb5rYunfKcAyrhbx8yxTfxQ
 good	502	EU-PvE	Bob Stone	bob stone	502.HAX3_7aZ3LoPeitxeewo4KkSUfZUso7urUsVs7Wb_yGp6zDOE-8-7Urg0_wjjse08SuW4PJjFHIuYL8uAQyY17SNQ9HNtaQUT4HNXZrFOF8fi4A7LmN_kbJ1KES2I9xbDGWV0AZeCsO9NDQjmGg07ISjUXBiBzoMEi-axUN_duo
-good	503	EU-PvE	Wuber Rocks	wuber rocks	503.7PDnzGVn4bPsBk4MCOqNBvHFFafEQQb2ww_4jvmFP29Ui8B5mrnOoHh9iZrQ1TY9B0C_yjLfnIT3KDdk-4CfFJI3l6HHy5GS5vngZvSp6YjfEMx7pU78-zpLgx6JmtgjEGE2RwTOhXVv8F0PcfuUAeHJKeqMpEr1mn7smqMOAV0
+good	503	EU-PvE	Wappi Rocks	wappi rocks	503.7PDnzGVn4bPsBk4MCOqNBvHFFafEQQb2ww_4jvmFP29Ui8B5mrnOoHh9iZrQ1TY9B0C_yjLfnIT3KDdk-4CfFJI3l6HHy5GS5vngZvSp6YjfEMx7pU78-zpLgx6JmtgjEGE2RwTOhXVv8F0PcfuUAeHJKeqMpEr1mn7smqMOAV0
 good	999999	EU-PvE	Ana Smith	ana smith	999999.GiJNKEJL6FvKzbOFHKJJXXkMLOi-wbHSKMGmUKc10NxD9wu63X3KYIUzY0l1maQq4ZFlQv9CQy5WHwUv2jWaeBzxU6IGmHFw63e0l_fMqk7ckrT39KRGZrv_xladtF6TV4Sub3JNHJ0rz55uE9H8F0gL7fA6wayKEfhjU7w6Ecs
 good	9	EU-PvE	Ana Smith	ana smith	9.h8PddCwdBe8pHNHcrq4GxiF8LOhtnXyfm4iExEP69FdLl0XxWX9xGmnrAAQi8UM55PabqP6D3sU5x6cPDaN7NPL0VDQNnClcF34oI_y2xYtK4EP99jtGSE6ToGdCvxQpQXz_FEiFLV3AtVnjDQ3QGlF497hMfa8g46ObI9iS9Bc
 good	800	EU-PvE	Ana Smith	ana smith	800.mRVgw9mkf-0eTULoz_pLteKYgcGvDGThWb9sOJ0OcOxaNVcxKnnksgES9Cmi5I_cQruCoMAd4gQ0O4Edb5_fo1PZG6DOiCmEGRdWlsOCa8Ck1L3V3tO6Zkv46ARRkTJZc9eezdfPDpkQmBM_sP9CNDFlZcWAyhSHIrhUqN6YBaY
@@ -267,7 +267,7 @@ bad	2	1	0			US-HC
 bad	2	1	1	3		
 bad	2	1	1	947992		
 bad	2	1	0		Abe Cross	
-bad	2	1	0		wuber testcharacteré	
+bad	2	1	0		wappi testcharacteré	
 bad	3	173	173	F		
 bad	3	173	173	G		
 bad	3	173	173	H		
@@ -307,7 +307,7 @@ bad	4	1	0			US-HC
 bad	4	1	1	5		
 bad	4	1	1	303187		
 bad	4	1	0		Gorwycor Wyhalöran	
-bad	4	1	0		wuber rockss	
+bad	4	1	0		wappi rockss	
 bad	5	173	173	5		
 bad	5	173	173	6		
 bad	5	173	173	7		
@@ -902,7 +902,7 @@ bad	47	1	0			EU-RP
 bad	47	1	3	502		
 bad	47	1	3	971476		
 bad	47	1	0		Ñazan Corisfinü	
-bad	47	1	0		wuber testcharacter two	
+bad	47	1	0		wappi testcharacter two	
 bad	48	175	175	p		
 bad	48	175	175	q		
 bad	48	175	175	r		
@@ -926,7 +926,7 @@ bad	49	1	0			EU-PvP
 bad	49	1	3	504		
 bad	49	1	3	907966		
 bad	49	1	0		Finörgorü Zanvexcor	
-bad	49	1	0		wuber rockss	
+bad	49	1	0		wappi rockss	
 bad	49	5	175	wzhy5EBchQyL05EtdfKVcSdetXGu_m6dbVktE4YpY7eOVxUfl-9B3cMICD6R0n8xdfTuT6MC_PCFON9uF5tg6rIMA5dOhLi9pwErSpZl0aaVaDMywS5cNeCjx0HyBfEo7lQ-ogOyqxH7e-7DdWa2GmvR3O2HZUhGJC9HY3txVwg		
 bad	49	1	175	503.B2v2BpoCellrIabxwEjzwPTlFrPkIOlnw3SaAFAFvkglvpLAFLMAG9uFiEhAWmgu5QeNPPCVo2Ht_h0muCbgrLPesRHlDJEasgV-1a8zgZpzcVSW6JWMwESQpvc7UhSx9s2kDOEYFbfO_NnQM2pmNWdPYTh0v3fFvBLPn2UT_fY		
 bad	49	1	175	503.Qomdo5MaUW4xnzNZ5bxnmm--ucpq_1k5EDQFFeblY5SSJ47j0e04HUzLHs2_Z65mjlV1tV3ZAtx7LsgciQ5UEL57Bh5xK5GC8H3cNTyKnnWz42WcJsvkUl-ABY50lVQz81W0xAiDxGOKl_omvRXm1s3KAeOc8O75k7gg9IzWzV0		
@@ -1847,7 +1847,7 @@ bad	116	26	26	+
 bad	116	1	0			EU-HC
 bad	116	1	6	730221		
 bad	116	1	6	406494		
-bad	116	1	0		Wuber Rocks	
+bad	116	1	0		Wappi Rocks	
 bad	116	1	0		Üu ubelra two	
 bad	117	178	178	p		
 bad	117	178	178	q		
@@ -1957,7 +1957,7 @@ bad	124	33	33	+
 bad	124	1	0			US-HC
 bad	124	1	6	977733		
 bad	124	1	6	553548		
-bad	124	1	0		Wuber Rocks	
+bad	124	1	0		Wappi Rocks	
 bad	124	1	0		Élu karéé	
 bad	125	178	178	l		
 bad	125	178	178	m		
@@ -2608,7 +2608,7 @@ bad	171	7	7	.0
 bad	171	9	9	+		
 bad	171	1	6	974099		
 bad	171	1	6	224842		
-bad	171	1	0		Wuber Rocks	
+bad	171	1	0		Wappi Rocks	
 bad	171	1	0		Örsilu luhaltormor two	
 bad	172	177	177	x		
 bad	172	177	177	y		
@@ -2797,7 +2797,7 @@ bad	185	12	12	/
 bad	185	1	0			US-RP
 bad	185	1	6	386226		
 bad	185	1	6	407669		
-bad	185	1	0		Wuber Rocks	
+bad	185	1	0		Wappi Rocks	
 bad	185	1	0		wydraüwy wybelwy two	
 bad	185	8	178	v8NY19lpIP9eolSIWlOqCbmxhk9QaaEtoKAbzx8leVyKqZkixvFvBlTHNmuyhESGQf-k_1Sd5B65f8KbnVGAIP2SjxIfKfzDM7StXmykacmNlw7CHx3miUOK7vj878xXAgIpGUJOpPTYpCmZwouXEo8VfzpvmXzxKxbBAkwsDt0		
 bad	185	1	178	386225.CwDb1dEr_-dVoD5Aybwac-q6VVp8v5j-LkvtnV8awXVBZPGdnqzlN75vzPzb1UkA9ScjkAZfS93ur61WQKLUxJRxNYihk14RjX7lzpy4yRyF3Q4J0AbEooLxveqHQIeY9bvj_vpXZG5iLP78WaIrHjbuBwiBAORfaocHAQPj2Vc		

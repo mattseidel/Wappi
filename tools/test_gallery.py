@@ -49,7 +49,7 @@ class Runs(unittest.TestCase):
 
     def test_what_is_asked_for_is_passed_on(self):
         self.assertIn("--themes fel --looks all", runs("--themes", "fel", "--looks", "all")[0][1])
-        self.assertIn("--files Wuber/UI/Rider/Trips.lua", runs("--files", "Wuber/UI/Rider/Trips.lua")[0][1])
+        self.assertIn("--files Wappi/UI/Rider/Trips.lua", runs("--files", "Wappi/UI/Rider/Trips.lua")[0][1])
         self.assertTrue(all("--themes fel" in args for _, args, _, _ in runs("--themes", "fel", "--languages", "deDE")))
 
     def test_every_picture_is_drawn_over_the_night_and_over_the_snow(self):
@@ -190,7 +190,7 @@ class Drawing(unittest.TestCase):
 
     def test_a_round_mask_cuts_and_a_turned_picture_turns_to_the_left(self):
         red = self.box(1, [20, 20, 80, 80], [1, 0, 0])
-        media = "Interface\\AddOns\\Wuber\\Media\\"
+        media = "Interface\\AddOns\\Wappi\\Media\\"
         red["masks"] = [{"path": media + "v3\\disc_128", "box": [20, 20, 80, 80], "wrap": "BLACK"}]
         img = self.draw(red)
         self.assertEqual(img.getpixel((50, 50)), (255, 0, 0))
@@ -283,18 +283,18 @@ class Borders(unittest.TestCase):
 @unittest.skipIf(gallery.LUA is None, "needs lua5.1")
 class OneCommand(unittest.TestCase):
     def test_the_program_is_named_by_its_full_path(self):
-        self.assertTrue(os.path.isabs(gallery.LUA), "a bare name (WUBER_LUA=lua5.1) does not start on every system: " + gallery.LUA)
+        self.assertTrue(os.path.isabs(gallery.LUA), "a bare name (WAPPI_LUA=lua5.1) does not start on every system: " + gallery.LUA)
 
     def test_a_builder_draws_one_screen(self):
         out = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, out)
-        self.assertEqual(gallery.main(["trips.empty", "=trips", "=wuberhour_list", "--quick", "--out", out, "--zoom", "1"]), 0)
+        self.assertEqual(gallery.main(["trips.empty", "=trips", "=wappihour_list", "--quick", "--out", out, "--zoom", "1"]), 0)
         names = sorted(os.listdir(os.path.join(out, gallery.PICTURES)))
         self.assertIn("trips.empty-folded__enUS.png", names)
         self.assertIn("trips.empty-unfolded__enUS.png", names)
         self.assertIn("trips.empty-unfolded__enUS__snow.png", names)
         self.assertIn("trips-folded__enUS.png", names, "a screen of the photo tour")
-        self.assertTrue(any(n.startswith("wuberhour_list-") for n in names), "one of the late-font scenes: %s" % names)
+        self.assertTrue(any(n.startswith("wappihour_list-") for n in names), "one of the late-font scenes: %s" % names)
         self.assertTrue(os.path.isfile(os.path.join(out, "index.html")))
         self.assertEqual(sorted(os.listdir(out)), [".busy", gallery.PICTURES, "index.html"], "the drawing lists are not left behind")
         self.assertEqual(gallery.main(["nosuchscreen.", "--quick", "--out", out]), 2, "a name that matches nothing is no pass")

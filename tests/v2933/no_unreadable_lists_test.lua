@@ -4,10 +4,10 @@ local test, ok, eq = T.test, T.ok, T.eq
 
 test("no unreadable name lists: no table in the addon's code has hashes as its keys", function()
 	local files, found = 0, {}
-	for line in assert(io.open("Wuber/Wuber.toc")):lines() do
+	for line in assert(io.open("Wappi/Wappi.toc")):lines() do
 		local path = line:gsub("\r", ""):match("^%s*([^#%s].-%.lua)%s*$")
 		if path then
-			path = "Wuber/" .. path:gsub("\\", "/")
+			path = "Wappi/" .. path:gsub("\\", "/")
 			local f = assert(io.open(path, "rb"), path)
 			local text = f:read("*a")
 			f:close()

@@ -155,7 +155,7 @@ test("v300 names: the name a rider tries beside their own gets the second seat, 
 	end
 end)
 
-test("v300 names: a try cut short because the rider opened as a driver, or left Wuber alone, does not count against that name", function()
+test("v300 names: a try cut short because the rider opened as a driver, or left Wappi alone, does not count against that name", function()
 	for _, how in ipairs({ "drives", "away" }) do
 		local w, _, ds, r = split(2)
 		local S, C = slots(r), chan(r)
@@ -201,7 +201,7 @@ test("v300 names: a stop that stays in the game's list after it was left holds u
 	T.clean(w)
 end)
 
-test("v300 names: a channel of Wuber that the game puts in a chat window late is taken out again", function()
+test("v300 names: a channel of Wappi that the game puts in a chat window late is taken out again", function()
 	local w = world(1)
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w, 40)

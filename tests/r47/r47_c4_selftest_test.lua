@@ -22,8 +22,8 @@ test("r47 c4: Check my game reports the map as broken inside a dungeon", functio
 	w:advance(1)
 	local bad = C23_C23r_3_failedMap(r.W)
 	r.env.IsInInstance = oldIn
-	ok(#bad == 0, "in a dungeon /wuber test lists the map as not working although the game is fine: " .. table.concat(bad, "; "))
-	r:slash("/wuber test")
+	ok(#bad == 0, "in a dungeon /wappi test lists the map as not working although the game is fine: " .. table.concat(bad, "; "))
+	r:slash("/wappi test")
 	T.clean(w)
 end)
 
@@ -56,7 +56,7 @@ test("r47 c4: a missing Drive/Button.lua is not noticed by MissingParts", functi
 	eq(#r.W.MissingParts(), 0, "control: a full load misses nothing")
 	-- Drive/Button.lua not loaded: everything it defines is absent (DR.Plan comes from Drive/Plan.lua, loaded before it)
 	DR.BuildButton = nil DR.SkipTarget = nil DR.Skip = nil DR.ResetPosition = nil
-	ok(C23_C23r_7_has(r.W.MissingParts(), "Drive_Button"), "Button.lua is gone but the player gets no 'Restart the game to finish updating Wuber' toast: " .. table.concat(r.W.MissingParts(), ","))
+	ok(C23_C23r_7_has(r.W.MissingParts(), "Drive_Button"), "Button.lua is gone but the player gets no 'Restart the game to finish updating Wappi' toast: " .. table.concat(r.W.MissingParts(), ","))
 	T.clean(w)
 end)
 

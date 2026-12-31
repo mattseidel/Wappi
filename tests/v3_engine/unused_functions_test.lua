@@ -1,10 +1,10 @@
--- tests/v3_engine/unused_functions_test.lua: local functions nothing calls are gone, and the public names nothing in Wuber calls
+-- tests/v3_engine/unused_functions_test.lua: local functions nothing calls are gone, and the public names nothing in Wappi calls
 -- stay: another addon, a macro or the Lab may (a public name never disappears).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 test("v3 engine: the unused local functions are gone", function()
-	local _, root = T.H.tocFiles("Wuber")
+	local _, root = T.H.tocFiles("Wappi")
 	for file, name in pairs({ ["Drive/Bell.lua"] = "local function glowName", ["Net/Rings.lua"] = "local function eachRow",
 		["UI/Driver/Build.lua"] = "setShown_unused", ["UI/Driver/Screens.lua"] = "local function label(",
 		["UI/Rider/Confirm.lua"] = "backHeader" }) do

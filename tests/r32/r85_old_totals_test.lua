@@ -8,7 +8,7 @@ local test, eq = T.test, T.eq
 test("r85: old saved totals that counted an unpaid ride are made again, so the ride count matches Trips", function()
 	local w = T.newWorld()
 	local now = 1700000000
-	local saved = { Wuber = {
+	local saved = { Wappi = {
 		progressReady = true,
 		rides = {
 			{ at = now - 300, driver = "Anita Lift", dest = "Orgrimmar", price = 50000 },
@@ -36,7 +36,7 @@ test("r85: saved data with 100 or more trips and no marker is not rebuilt", func
 	local w = T.newWorld()
 	local rows = {}
 	for i = 1, 100 do rows[i] = { at = 1700000000 + i, driver = "Anita Lift", dest = "Orgrimmar", price = 50000 } end
-	local saved = { Wuber = { progressReady = true, rides = rows,
+	local saved = { Wappi = { progressReady = true, rides = rows,
 		totals = { rides = 150, spent = 0, saved = 0, savedValue = 0, places = {}, placeCount = 1, drivers = {} } } }
 	local r = T.rider(w, T.TESTCHAR, { saved = saved })
 	T.settle(w)

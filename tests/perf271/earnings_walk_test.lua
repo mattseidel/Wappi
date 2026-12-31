@@ -1,4 +1,4 @@
--- Wuber 2.7.1: the 168 squares of the Earnings map hold no word and no frame (3.0.0: the walks over the page's words that passed them by are
+-- Wappi 2.7.1: the 168 squares of the Earnings map hold no word and no frame (3.0.0: the walks over the page's words that passed them by are
 -- gone with the old page; the shared column lays the new one out).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

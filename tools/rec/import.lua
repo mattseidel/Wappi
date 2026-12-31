@@ -1,10 +1,10 @@
--- tools/rec/import.lua: saved recorder data (WuberRecDB, the developer-only WuberRec addon) -> test fixtures.
+-- tools/rec/import.lua: saved recorder data (WappiRecDB, the developer-only WappiRec addon) -> test fixtures.
 --
---   lua5.1 tools/rec/import.lua [--wtf <WTF folder>] [--file <a WuberRec.lua SavedVariables file>]
+--   lua5.1 tools/rec/import.lua [--wtf <WTF folder>] [--file <a WappiRec.lua SavedVariables file>]
 --                               [--out tests/fixtures/rec] [--source game|sim] [--deny <names file>] [--list]
 --   local IMP = loadfile("tools/rec/import.lua")("--lib")
 --
--- --wtf (default the game's _forever_/WTF folder): every Account/*/SavedVariables/WuberRec.lua.
+-- --wtf (default the game's _forever_/WTF folder): every Account/*/SavedVariables/WappiRec.lua.
 -- --file: one such file instead. --list: say what is there, write nothing.
 -- For each saved session it writes <out>/<source>-<id>-<character>.lua: "return { ... }", the table
 -- tools/rec/session.lua makes (SES.convert) plus fx.facts (below), written in a fixed order (sorted
@@ -14,7 +14,7 @@
 -- SAFETY. The input is only read: io.open(path, "rb"), never written, renamed or deleted. Its text
 -- must be plain data (names, =, braces, brackets, commas, strings, numbers, true/false/nil): anything
 -- else (a keyword, a bracket call, an operator) is refused before it runs. Then it runs with an
--- EMPTY environment and an instruction limit, and must leave WuberRecDB as a table.
+-- EMPTY environment and an instruction limit, and must leave WappiRecDB as a table.
 -- PRIVACY. Before a fixture is written, every string in it is checked against the names in the
 -- --deny file (one per line, "#" starts a comment): a hit refuses that fixture. The number of
 -- P-numbers (other players, as the recorder renamed them) is always printed.
@@ -59,12 +59,12 @@ function IMP.listDir(dir)
 	return out
 end
 
--- every account's WuberRec.lua under a WTF folder
+-- every account's WappiRec.lua under a WTF folder
 function IMP.findFiles(wtf)
 	wtf = wtf:gsub("\\", "/"):gsub("/+$", "")
 	local out = {}
 	for _, acct in ipairs(IMP.listDir(wtf .. "/Account")) do
-		local path = wtf .. "/Account/" .. acct .. "/SavedVariables/WuberRec.lua"
+		local path = wtf .. "/Account/" .. acct .. "/SavedVariables/WappiRec.lua"
 		local f = io.open(path, "rb")
 		if f then
 			f:close()
@@ -133,9 +133,9 @@ function IMP.plainData(text)
 	return true
 end
 
--- The saved text -> WuberRecDB (a table), or nil and why. Nothing in the text can reach the tool.
+-- The saved text -> WappiRecDB (a table), or nil and why. Nothing in the text can reach the tool.
 function IMP.loadSaved(text, name)
-	name = name or "WuberRecDB"
+	name = name or "WappiRecDB"
 	if type(text) ~= "string" then return nil, "no text" end
 	local okData, why = IMP.plainData(text)
 	if not okData then return nil, "refused: not plain data (" .. why .. ")" end
@@ -261,7 +261,7 @@ function IMP.serialize(v)
 	return table.concat(out)
 end
 
--- WoW's own SavedVariables format ("WuberRecDB = { ... }"), as the game writes it (for tests)
+-- WoW's own SavedVariables format ("WappiRecDB = { ... }"), as the game writes it (for tests)
 local function wowValue(v, indent, out)
 	if type(v) ~= "table" then
 		out[#out + 1] = scalar(v)
@@ -331,7 +331,7 @@ IMP.FACTS = {
 		end
 		if #order > 0 then add("boot", "order", order) end
 	end },
-	-- what was there when the recorder's own file ran (session.boot: its saved data, Wuber's, Wuber itself)
+	-- what was there when the recorder's own file ran (session.boot: its saved data, Wappi's, Wappi itself)
 	{ "boot:file", function(fx, add)
 		if fx.why == "boot" and type(fx.boot) == "table" then add("boot", "file", fx.boot) end
 	end },
@@ -364,7 +364,7 @@ IMP.FACTS = {
 			add("channels", "reload", { n = at.d.n })
 		end
 	end },
-	-- whether the session has Wuber's settings ("settings" snapshot: WuberDB's scalars)
+	-- whether the session has Wappi's settings ("settings" snapshot: WappiDB's scalars)
 	{ "settings", function(fx, add)
 		add("settings", "known", firstSnap(fx, "settings", function(d) return type(d.db) == "table" end) ~= nil)
 	end },
@@ -614,7 +614,7 @@ function IMP.importFile(path, opts)
 	opts = opts or {}
 	local text, err = IMP.read(path)
 	if not text then return nil, err end
-	local db, why = IMP.loadSaved(text, "WuberRecDB")
+	local db, why = IMP.loadSaved(text, "WappiRecDB")
 	if not db then return nil, path .. ": " .. why end
 	local sessions = type(db.sessions) == "table" and db.sessions or {}
 	local done = {}
@@ -685,7 +685,7 @@ local function main(argv, say)
 		files = IMP.findFiles(o.wtf or IMP.DEFAULT_WTF)
 	end
 	if #files == 0 then
-		print("no WuberRec.lua found")
+		print("no WappiRec.lua found")
 		return 0
 	end
 	local code = 0

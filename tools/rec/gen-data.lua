@@ -1,23 +1,23 @@
 -- tools/rec/gen-data.lua: writes Data.lua, the data file of the developer-only in-game recorder addon
--- WuberRec, from Wuber's own source (the files listed in Wuber/Wuber.toc, read from the repo root).
+-- WappiRec, from Wappi's own source (the files listed in Wappi/Wappi.toc, read from the repo root).
 --
 --   lua5.1 tools/rec/gen-data.lua [--check] [--out <path>]
---   default out: lab/WuberRec/Data.lua (the folder must exist)
+--   default out: lab/WappiRec/Data.lua (the folder must exist)
 --   --check  regenerate in memory; exit 1 with one line when the file on disk differs, else 0
---   exit 1 too (nothing written) when Wuber's code names anything tools/forbidden.lua lists
+--   exit 1 too (nothing written) when Wappi's code names anything tools/forbidden.lua lists
 --
 -- What it reads (comments never count; strings do):
 --   EVENTS      first argument of W.On("X"), RegisterEvent / RegisterUnitEvent with a literal name, and the
 --               literal list of a loop that feeds W.On(var) (for _, ev in ipairs({ ... }) do W.On(ev, ...))
---   FIRES       the same for W.Listen / W.Fire (Wuber's own message names)
+--   FIRES       the same for W.Listen / W.Fire (Wappi's own message names)
 --   PREFIXES    every RegisterAddonMessagePrefix argument, constants resolved from their definitions
 --   GS          ERR_* names, and other all-capitals names read through rawget(_G, "NAME")
---   FRAMES      CreateFrame(type, "WuberX", ...), makeSecure("WuberX") and advertButton("WuberX");
+--   FRAMES      CreateFrame(type, "WappiX", ...), makeSecure("WappiX") and advertButton("WappiX");
 --               true when created from a Secure*Template (every Secure.lua button is)
 --   GAME_FRAMES the game's frames read: UIParent, Minimap, names ending Frame / _FRAME, a few fixed ones,
 --               the HUD table of UI/Toasts.lua, and <prefix>1 for a _G["Prefix" .. n] read
 --   API         every other game global read (check.lua's bytecode reader: tools/check.lua --lib, so the
---               names are exactly the globals it finds) minus Lua 5.1's own and Wuber's, plus rawget(_G, "X")
+--               names are exactly the globals it finds) minus Lua 5.1's own and Wappi's, plus rawget(_G, "X")
 --               names, C_Xxx.Member / Enum.Xxx paths (also through a local alias of the namespace) and the
 --               members of ChatFrameUtil, TooltipDataProcessor and Constants
 --   MAPS        the uiMapIDs written in UI/Rider/WorldMap.lua (AZEROTH, CONT_MAPS) and Core/Flights.lua
@@ -26,13 +26,13 @@
 --   tests: tests/rec/data_test.lua (loadfile(...)("--lib") gives the API: G.generate(root) -> text, data)
 
 local G = {}
-G.DEFAULT_OUT = "lab/WuberRec/Data.lua"
+G.DEFAULT_OUT = "lab/WappiRec/Data.lua"
 
 local LUA51 = {}
 for n in ([[_G _VERSION arg assert collectgarbage coroutine debug dofile error gcinfo getfenv getmetatable io ipairs
 	load loadfile loadstring math module newproxy next os package pairs pcall print rawequal rawget rawset require
 	select setfenv setmetatable string table tonumber tostring type unpack xpcall]]):gmatch("%S+") do LUA51[n] = true end
-local OTHER_ADDONS = { "^Wuber", "^RitualRides", "^GigaLocks", "^OpenMap" }
+local OTHER_ADDONS = { "^Wappi", "^RitualRides", "^GigaLocks", "^OpenMap" }
 local FIXED_FRAMES = { UIParent = true, Minimap = true, MinimapCluster = true, GameTooltip = true,
 	TradeFrameTradeButton = true }
 local NOT_FRAMES = { CreateFrame = true, FCF_GetCurrentChatFrame = true } -- functions that end in Frame
@@ -118,18 +118,18 @@ local function isFrameName(name)
 end
 
 -- (root, opts) -> text, data. opts.forbidden: list as tools/forbidden.lua (default: read from root).
--- Returns nil, message when Wuber names a forbidden event or function.
+-- Returns nil, message when Wappi names a forbidden event or function.
 function G.generate(root, opts)
 	opts = opts or {}
 	local C = assert(loadfile(root .. "/tools/check.lua"))("--lib")
-	local toc = assert(readAll(root .. "/Wuber/Wuber.toc"), "no Wuber/Wuber.toc")
+	local toc = assert(readAll(root .. "/Wappi/Wappi.toc"), "no Wappi/Wappi.toc")
 	local version = toc:match("##%s*Version:%s*([^\r\n]+)") or "?"
 	version = version:gsub("%s+$", "")
 	local files = assert(C.tocFiles(root))
 	local raw, src = {}, {}
 	for _, f in ipairs(files) do
 		if f:match("%.lua$") then
-			local s = assert(readAll(root .. "/Wuber/" .. f), "cannot read " .. f)
+			local s = assert(readAll(root .. "/Wappi/" .. f), "cannot read " .. f)
 			raw[f], src[f] = s, code(s)
 		end
 	end
@@ -139,7 +139,7 @@ function G.generate(root, opts)
 	for _, f in ipairs(order) do all[#all + 1] = src[f] end
 	all = table.concat(all, "\n")
 
-	-- events and Wuber's own messages
+	-- events and Wappi's own messages
 	local events, fires = {}, {}
 	for _, f in ipairs(order) do
 		local s = src[f]
@@ -221,10 +221,10 @@ function G.generate(root, opts)
 		end
 	end
 
-	-- frames Wuber creates
+	-- frames Wappi creates
 	local frames = {}
 	local function addFrame(name, secure)
-		if name:find("^Wuber") then frames[name] = frames[name] or (secure and true or false) end
+		if name:find("^Wappi") then frames[name] = frames[name] or (secure and true or false) end
 		if secure then frames[name] = true end
 	end
 	for _, f in ipairs(order) do
@@ -251,11 +251,11 @@ function G.generate(root, opts)
 	for _, fb in ipairs(forbidden) do
 		local path = fb.path and table.concat(fb.path, ".") or fb.name
 		if (fb.kind == "event" and events[fb.name]) or (fb.kind ~= "event" and (api[path] or api[fb.name])) then
-			return nil, "Wuber names " .. fb.name .. ", which this client forbids to addons (tools/forbidden.lua)"
+			return nil, "Wappi names " .. fb.name .. ", which this client forbids to addons (tools/forbidden.lua)"
 		end
 	end
 
-	local data = { from = "Wuber " .. version, events = sortedKeys(events), fires = sortedKeys(fires),
+	local data = { from = "Wappi " .. version, events = sortedKeys(events), fires = sortedKeys(fires),
 		prefixes = sortedKeys(prefixes), gs = sortedKeys(gs), frames = {}, gameFrames = sortedKeys(gameFrames),
 		api = sortedKeys(api), maps = {} }
 	for _, n in ipairs(sortedKeys(frames)) do data.frames[#data.frames + 1] = { n, frames[n] } end
@@ -281,7 +281,7 @@ local function wrap(items, indent)
 end
 
 function G.format(d)
-	local out = { "-- GENERATED by tools/rec/gen-data.lua from " .. d.from .. " (## Version in Wuber.toc). Do not edit:",
+	local out = { "-- GENERATED by tools/rec/gen-data.lua from " .. d.from .. " (## Version in Wappi.toc). Do not edit:",
 		"-- run the generator again (tools/rec/gen-data.lua --check says when this file is stale).",
 		"local _, R = ...", "R.DATA_FROM = " .. string.format("%q", d.from) }
 	local function list(name, items)

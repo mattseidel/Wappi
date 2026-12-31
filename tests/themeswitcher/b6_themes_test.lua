@@ -43,7 +43,7 @@ test("themeswitcher b6: six themes exist, persist across login, and keep Classic
 
 	for _, id in ipairs({ "ember", "contrast" }) do
 		local w2 = T.newWorld()
-		local c2 = T.rider(w2, T.ANA, { saved = { Wuber = { theme = id } } })
+		local c2 = T.rider(w2, T.ANA, { saved = { Wappi = { theme = id } } })
 		T.settle(w2)
 		eq(c2.W.db.theme, id, id .. ": saved theme preserved across InitDB")
 		eq(c2.W.Theme.ThemeId(), id, id .. ": ThemeId matches at login")

@@ -1,7 +1,7 @@
--- Wuber Eats E1, the Ride home card's three non-working states (design "Answer 1" B and A) in English and the nine other
--- languages: unavailable (greyed: "Wuber Eats is unavailable on this client", one plain reason, a Details line with the
--- probe result), unavailable after errors ("... (it hit an error)"), off ("Wuber Eats is off (Settings)") and hidden (the
--- card setting WuberDB.eatsCard = false: no card). The text model is the layout check's (tools/preview/textlayout.lua, as
+-- Wappi Eats E1, the Ride home card's three non-working states (design "Answer 1" B and A) in English and the nine other
+-- languages: unavailable (greyed: "Wappi Eats is unavailable on this client", one plain reason, a Details line with the
+-- probe result), unavailable after errors ("... (it hit an error)"), off ("Wappi Eats is off (Settings)") and hidden (the
+-- card setting WappiDB.eatsCard = false: no card). The text model is the layout check's (tools/preview/textlayout.lua, as
 -- tests/locale/fit_handbuilt_test.lua uses it): every line wraps inside the card, none is cut, none runs out of the card,
 -- the card grows to hold them, and the nine languages show their own words (machine translated), not the English.
 -- lua tests/run.lua "eats card"
@@ -27,13 +27,13 @@ local function sweepText(loc)
 	end
 end
 
--- a Mage whose game and Wuber are in loc (nil: English), the layout check's window
+-- a Mage whose game and Wappi are in loc (nil: English), the layout check's window
 local function client(w, loc, saved)
-	local opts = { saved = { Wuber = saved or {} }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
+	local opts = { saved = { Wappi = saved or {} }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved.Wuber.languageTest = true
+		opts.saved.Wappi.languageTest = true
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = E.mage(w, "Magale", opts)
@@ -49,10 +49,10 @@ local function checkCard(c, card, what)
 		local fs = card[key]
 		if fs and H.visible(fs) and E.text(fs) ~= "" then
 			-- cut: the layout check's own rule (tests/layout/engine.lua, as tests/locale/fit_handbuilt_test.lua reads it): the game says
-			-- the string is cut short (and Wuber did not cut it on purpose), or it was laid out before its font loaded
+			-- the string is cut short (and Wappi did not cut it on purpose), or it was laid out before its font loaded
 			local okT, isT = pcall(fs.IsTruncated, fs)
 			local tr = H.truncation(fs)
-			local cut = (tr and tr.stale) or (okT and isT and not rawget(fs, "wuberEllipsis"))
+			local cut = (tr and tr.stale) or (okT and isT and not rawget(fs, "wappiEllipsis"))
 			ok(not cut, what .. " " .. key .. " is cut: " .. E.text(fs) .. " [" .. (tr and tr.stale and "stale " or "")
 				.. "lines " .. tostring(fs.paraLines) .. ", height " .. tostring(fs:GetHeight()) .. ", game lines " .. tostring(fs:GetNumLines())
 				.. ", room " .. tostring(H.textRoom(fs)) .. ", truncated " .. tostring(isT) .. "]")

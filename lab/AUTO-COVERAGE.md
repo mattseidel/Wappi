@@ -66,7 +66,7 @@ To run only the ported rows: `/lab auto <id> <id> ...` (an id or its start), or 
 | settings_invite_warning | PhotoShots.lua (the photo tour) | folded+unfolded |
 | help | PhotoShots.lua (the photo tour) | folded+unfolded |
 | help_bug | PhotoShots.lua (the photo tour) | folded+unfolded |
-| wuber_test | PhotoShots.lua (the photo tour) | folded |
+| wappi_test | PhotoShots.lua (the photo tour) | folded |
 | bug_window | PhotoShots.lua (the photo tour) | folded |
 | float_open | PhotoShots.lua (the photo tour) | folded |
 | float_paused | PhotoShots.lua (the photo tour) | folded |
@@ -299,12 +299,12 @@ To run only the ported rows: `/lab auto <id> <id> ...` (an id or its start), or 
 | login_paused | none: stays a hand step (see below) | folded |
 | login_drive | none: stays a hand step (see below) | folded |
 
-Views: "folded" is the phone alone, "folded+unfolded" also the wide window, "unfolded" only the wide window. A page that Wuber's Fold has no wide form for is skipped unfolded with "this page doesn't unfold here" (blocked_off, blocked_full, sheet_places, pay_part); the layout check notes the same.
+Views: "folded" is the phone alone, "folded+unfolded" also the wide window, "unfolded" only the wide window. A page that Wappi's Fold has no wide form for is skipped unfolded with "this page doesn't unfold here" (blocked_off, blocked_full, sheet_places, pay_part); the layout check notes the same.
 
 ## Left to hand (L.AUTO_MANUAL)
 
-- **login_paused**: The layout check starts a new game window whose font arrives 25 s after login and looks at the Paused bar of the floating Drive bar at that moment. The Auto check runs in a game that has been up for a while (the font is long loaded), so it cannot make that moment. a_font (AutoSteps2.lua: the font files, Wuber's widths) and a_ruler (AutoSteps6.lua: real text widths and cuts) look at the font once it is there, not at the seconds before it arrives. Stays a hand step: log in fresh, open nothing, set the Drive bar to Open then Paused, and watch it until the font arrives.
-- **login_drive**: The layout check opens the window on the Drive tab while the font is still loading and looks again when it arrives (25 s after login). The Auto check runs in a game that has been up for a while, so the loading moment cannot be made again; a_font and a_ruler (see login_paused) only see the finished font. Stays a hand step: log in fresh, open Wuber on the Drive tab at once, and watch the page until the font arrives.
+- **login_paused**: The layout check starts a new game window whose font arrives 25 s after login and looks at the Paused bar of the floating Drive bar at that moment. The Auto check runs in a game that has been up for a while (the font is long loaded), so it cannot make that moment. a_font (AutoSteps2.lua: the font files, Wappi's widths) and a_ruler (AutoSteps6.lua: real text widths and cuts) look at the font once it is there, not at the seconds before it arrives. Stays a hand step: log in fresh, open nothing, set the Drive bar to Open then Paused, and watch it until the font arrives.
+- **login_drive**: The layout check opens the window on the Drive tab while the font is still loading and looks again when it arrives (25 s after login). The Auto check runs in a game that has been up for a while, so the loading moment cannot be made again; a_font and a_ruler (see login_paused) only see the finished font. Stays a hand step: log in fresh, open Wappi on the Drive tab at once, and watch the page until the font arrives.
 
 ## Not screens
 
@@ -314,29 +314,29 @@ Views: "folded" is the phone alone, "folded+unfolded" also the wide window, "unf
 ## What a ported row does differently from the layout check's copy
 
 - The base screen (confirm, home, console_open and so on) is looked up in `L.PHOTO_SCREENS` when the row runs.
-- A Wuber module the row shows is checked in the row's `need(W)`. A Wuber without it leaves the row out with one log line, never an error. `s.declares` lists the words such a skip starts with.
+- A Wappi module the row shows is checked in the row's `need(W)`. A Wappi without it leaves the row out with one log line, never an error. `s.declares` lists the words such a skip starts with.
 - Every demo value goes through the tour's shot stubs, which `L.PhotoReset` puts back before the next screen. Anything else a row changes is put back by a function handed to `L.AutoLayoutKit.undo`, which `L.PhotoReset` also runs.
 - Nothing is sent, invited, whispered, traded or summoned, no secure frame is touched and no protected call is made. The only clicks are a named, local, insecure OnClick through `X.press` (Check my game, the Back chevron, the Undo toast).
 - Things that only exist in the fake game are not ported: the World map stubs (`X.stubWorld`), `c.env`, `w:advance`, `H.*`.
 - rank_card needs a character in a guild (the Tell the guild pill shows only then); a character in no guild leaves the row out and says so.
-- inflight uses the flight map's own point names when the map is open, else the longest place Wuber knows.
+- inflight uses the flight map's own point names when the map is open, else the longest place Wappi knows.
 
 ## How the two lists stay in step
 
-tests/lessons/l26_lab_auto_coverage_test.lua works out what the layout check knows (the tour's screens, what `extra_screens.lua` installs, `Run.SCENES`, minus the two skipped on purpose) and fails if any of them is neither a row in `L.AutoScreens()` nor a key of `L.AUTO_MANUAL` with a reason. It also checks that each ported row has the layout screen's side, title and views, in the layout check's order with pay_part last, and runs a real Auto check over the ported rows in the fake game: it must reach its end, shoot every row in its views, send nothing, put WuberDB back exactly, and raise no Lua error. A row may skip only for a reason it declares.
+tests/lessons/l26_lab_auto_coverage_test.lua works out what the layout check knows (the tour's screens, what `extra_screens.lua` installs, `Run.SCENES`, minus the two skipped on purpose) and fails if any of them is neither a row in `L.AutoScreens()` nor a key of `L.AUTO_MANUAL` with a reason. It also checks that each ported row has the layout screen's side, title and views, in the layout check's order with pay_part last, and runs a real Auto check over the ported rows in the fake game: it must reach its end, shoot every row in its views, send nothing, put WappiDB back exactly, and raise no Lua error. A row may skip only for a reason it declares.
 
 A new scene added to the layout check therefore fails that test until it gets a row here (or a reason in `L.AUTO_MANUAL`). Add the row to AutoLayout.lua or AutoLayout2.lua (new rows go above pay_part) and a line in the table above.
 
 
 ## What a round changed: the WATCH list (2.4.4)
 
-`L.AUTO_WATCH` (AutoSteps7.lua) names each thing the 2.4.4 round changed on a screen: the words a player reads (a drawn text or a tooltip a hover opens) and the screens that walk it. A run that goes to its end judges every entry and writes one row each ("watch <id>"): seen on a screen is a pass; words that were on no screen and in no tooltip, or none of its screens walked, is a look. A run of some screens judges only the entries whose screens it walked. The result is in `WuberLabDB.autoCheck.watch` ({ n, seen, missing }). Add an entry for the next round's changes the same way; `tests/lab244/coverage_test.lua` proves the list against the fake game and proves a missing word is a look.
+`L.AUTO_WATCH` (AutoSteps7.lua) names each thing the 2.4.4 round changed on a screen: the words a player reads (a drawn text or a tooltip a hover opens) and the screens that walk it. A run that goes to its end judges every entry and writes one row each ("watch <id>"): seen on a screen is a pass; words that were on no screen and in no tooltip, or none of its screens walked, is a look. A run of some screens judges only the entries whose screens it walked. The result is in `WappiLabDB.autoCheck.watch` ({ n, seen, missing }). Add an entry for the next round's changes the same way; `tests/lab244/coverage_test.lua` proves the list against the fake game and proves a missing word is a look.
 
 Rows added for it (all local, nothing sent, nothing pressed that talks to anyone):
 
 | Screen id | What it walks |
 |---|---|
-| a_bird_card | Wuber's own flight master card (the stand-in version, no flight map needed); the card is a scanned root now, so its text, cut and tooltips are checked |
+| a_bird_card | Wappi's own flight master card (the stand-in version, no flight map needed); the card is a scanned root now, so its text, cut and tooltips are checked |
 | a_retire_card | the Drive console's card for a character whose old summoning addon is still on; the Switch it off pill is hovered, never pressed |
 | a_hidden_row | Settings > Riding with one hidden driver: the Hidden drivers row and its tooltip (the row exists only then) |
 | a_settings_adv | Settings home in Advanced mode: the Report a bug card and its tooltip |
@@ -345,17 +345,17 @@ Rows added for it (all local, nothing sent, nothing pressed that talks to anyone
 | a_pulse_ring | the driver console's "Waiting for riders" ring: one ring, starting about every 3 seconds (timed in the real game) |
 | a_pulse_map | the rider Home map's you-dot ring: one ring, starting about every 3 seconds (timed in the real game) |
 
-One check was added to every screen's "buttons" kind: the floating big button (WuberDriveButton) over any clickable control of the phone is a finding (#255, HUNT-07).
+One check was added to every screen's "buttons" kind: the floating big button (WappiDriveButton) over any clickable control of the phone is a finding (#255, HUNT-07).
 
 
 ## Network rows (2.6.5)
 
-Five rows in AutoNet.lua test Wuber's network code, not a screen. They run in every whole Auto check and Auto round (not in the language run), or alone: `/lab auto a_net` (about 25 seconds). Each result line carries a step id, so a pass is kept in the report with its numbers.
+Five rows in AutoNet.lua test Wappi's network code, not a screen. They run in every whole Auto check and Auto round (not in the language run), or alone: `/lab auto a_net` (about 25 seconds). Each result line carries a step id, so a pass is kept in the report with its numbers.
 
 | Row | Step | What it proves in the real game |
 |---|---|---|
-| a_net_channel | NET-1 | The Wuber channel is joined, the game takes its channel sends, and whether anyone else was heard there. |
-| a_net_channel | NET-2 | A refused channel is left alone. Read only: where the game has refused the channel on this login, Wuber has given it up (not listed, waiting before the next try); where it has not, a skip. |
+| a_net_channel | NET-1 | The Wappi channel is joined, the game takes its channel sends, and whether anyone else was heard there. |
+| a_net_channel | NET-2 | A refused channel is left alone. Read only: where the game has refused the channel on this login, Wappi has given it up (not listed, waiting before the next try); where it has not, a skip. |
 | a_net_bounce | NET-4 | A name that bounced ("No player named") is left alone for 5 minutes, then 30, then an hour; a Q, K, D or X for her is not queued; the line is kept out of chat; a sign that she is back ends the wait. |
 | a_net_burst | NET-5 | Eleven messages offered to the real outbox the wrong way round: two flight prices too many are refused and counted by kind; the other nine leave ride message first, then the question, the names, the flight prices, at the outbox's pace, and the game takes them all. |
 | a_net_counters | NET-3 | The outbox's counters are whole numbers, what was given up adds up by kind, and the outbox gave up at most a quarter of what it was offered on this login. Read only; it runs last so the rows above are in the numbers. |
@@ -364,16 +364,16 @@ Five rows in AutoNet.lua test Wuber's network code, not a screen. They run in ev
 
 What leaves the client:
 
-- The burst's nine addon whispers, all to the character's own name. Wuber drops its own echo unread.
-- The burst starts only on an empty outbox. Messages Wuber already had waiting are first let out at its usual pace (they would leave at the run's end anyway); if some still wait after 8 seconds, NET-5 is skipped ("outbox busy").
-- Nothing else. The bounce row whispers nobody: the player is made up, and the row plays the game's own "No player named" line into Wuber's event frame.
-- The channel row leaves and joins Wuber's hidden channel once. That uses one of the eight repairs a login allows.
+- The burst's nine addon whispers, all to the character's own name. Wappi drops its own echo unread.
+- The burst starts only on an empty outbox. Messages Wappi already had waiting are first let out at its usual pace (they would leave at the run's end anyway); if some still wait after 8 seconds, NET-5 is skipped ("outbox busy").
+- Nothing else. The bounce row whispers nobody: the player is made up, and the row plays the game's own "No player named" line into Wappi's event frame.
+- The channel row leaves and joins Wappi's hidden channel once. That uses one of the eight repairs a login allows.
 
-A row is skipped, with its reason, when it cannot judge: a Wuber older than 2.6.5, not in the channel, none of the game's own channels joined, a repair already running or all eight used, more than two messages waiting in the outbox, nothing sent yet on this login, an account that cannot send addon messages.
+A row is skipped, with its reason, when it cannot judge: a Wappi older than 2.6.5, not in the channel, none of the game's own channels joined, a repair already running or all eight used, more than two messages waiting in the outbox, nothing sent yet on this login, an account that cannot send addon messages.
 
-What the rows add to Wuber's session counters (2 refused channel sends, 1 repair, 4 held back, 9 sent, 2 given up) is kept in `L.netOwn` and taken off where a share is judged.
+What the rows add to Wappi's session counters (2 refused channel sends, 1 repair, 4 held back, 9 sent, 2 given up) is kept in `L.netOwn` and taken off where a share is judged.
 
-tests/lab/auto_net_test.lua runs the rows in the fake game: every step passes on the current Wuber, only whispers to the player's own name leave, WuberDB and the stubbed names are put back; and on a Wuber copy with one 2.6.5 fix undone the step says look (five such copies).
+tests/lab/auto_net_test.lua runs the rows in the fake game: every step passes on the current Wappi, only whispers to the player's own name leave, WappiDB and the stubbed names are put back; and on a Wappi copy with one 2.6.5 fix undone the step says look (five such copies).
 
 ## Hand-step rows (2.6.5)
 
@@ -381,34 +381,34 @@ Four rows in AutoHand.lua do what the tester did by hand in the in-game step lis
 
 | Row | Step | The hand step it replaces | What it proves in the real game |
 |---|---|---|---|
-| a_hand_tall | HAND-TALL | Settings, Window height: Normal to Tall, lists show more rows, back to Normal | The Ride list's view grows by at least one row at Tall and is exactly as before at Normal. Skipped in a fight, and when the game window has no room for Tall (Wuber's own toast case). |
+| a_hand_tall | HAND-TALL | Settings, Window height: Normal to Tall, lists show more rows, back to Normal | The Ride list's view grows by at least one row at Tall and is exactly as before at Normal. Skipped in a fight, and when the game window has no room for Tall (Wappi's own toast case). |
 | a_hand_bounty | HAND-BOUNTY | Ride, More: "Ask for a summon" lines up with the two buttons under it | With the real client's font: the coin and words are one group within 3 of the pill's centre, the coin 4 to 12 from the words, both inside the pill, and the pill's edges line up with Ping drivers and Why can't I see anyone? |
-| a_hand_slots | HAND-SLOTS | "Your General and Trade keep /1 and /2" (2.6.0, 2.6.5) | General is /1, Trade (when joined) is /2, Wuber's hidden channel is neither. English client only (skip elsewhere). |
-| a_hand_free | HAND-FREE-SLOTS | "How many chat channel slots are free?" (2.6.5) | Wuber counts the free slots from the real channel list; the row shows the number. Skipped when the game gives no list. |
+| a_hand_slots | HAND-SLOTS | "Your General and Trade keep /1 and /2" (2.6.0, 2.6.5) | General is /1, Trade (when joined) is /2, Wappi's hidden channel is neither. English client only (skip elsewhere). |
+| a_hand_free | HAND-FREE-SLOTS | "How many chat channel slots are free?" (2.6.5) | Wappi counts the free slots from the real channel list; the row shows the number. Skipped when the game gives no list. |
 
-tests/lab/auto_hand_test.lua runs the rows in the fake game: every step passes on the current Wuber with nothing sent and WuberDB put back; on a Wuber copy with the fix undone (Tall height rule, the bounty coin's place) the step says look and says why; a game with Wuber's channel at /1 says look; a German client skips the slot row.
+tests/lab/auto_hand_test.lua runs the rows in the fake game: every step passes on the current Wappi with nothing sent and WappiDB put back; on a Wappi copy with the fix undone (Tall height rule, the bounty coin's place) the step says look and says why; a game with Wappi's channel at /1 says look; a German client skips the slot row.
 
 ## 2.9.1 rows (Auto291.lua)
 
-The Lab bar's **Auto test** runs these by themselves when the Steps note lists them (`WuberLabBarSteps.auto`), or `/lab auto a291`. One account, hands off, a few minutes; each row writes its pass or look lines and takes its own screenshot. The realm clock is faked for a row by a shot stub on `W.RealmClock`, Wuber's one reader of `GetGameTime` for WUBER HOUR (the game's own globals `GetGameTime` / `GetServerTime` are never replaced: that taints); everything a row changes is put back before the next row, and WuberDB as a whole at the end. Nothing is sent: the beacon and CFG are counted by stubs that send nothing; Advertise (a secure button) is never pressed.
+The Lab bar's **Auto test** runs these by themselves when the Steps note lists them (`WappiLabBarSteps.auto`), or `/lab auto a291`. One account, hands off, a few minutes; each row writes its pass or look lines and takes its own screenshot. The realm clock is faked for a row by a shot stub on `W.RealmClock`, Wappi's one reader of `GetGameTime` for WAPPI HOUR (the game's own globals `GetGameTime` / `GetServerTime` are never replaced: that taints); everything a row changes is put back before the next row, and WappiDB as a whole at the end. Nothing is sent: the beacon and CFG are counted by stubs that send nothing; Advertise (a secure button) is never pressed.
 
 | Row | Realm time | What it proves in the real game |
 |---|---|---|
-| a291_hour_popup | 16:16 | The WUBER HOUR pop-up shows (every day off, not answered today) with words on its title, line, Join today, Not today and Every day; the Drive tab's card says no while it shows. It uses `W.Driver.*WuberHourPop*`. A non-Warlock character plays a Warlock for this row (said as info). |
+| a291_hour_popup | 16:16 | The WAPPI HOUR pop-up shows (every day off, not answered today) with words on its title, line, Join today, Not today and Every day; the Drive tab's card says no while it shows. It uses `W.Driver.*WappiHourPop*`. A non-Warlock character plays a Warlock for this row (said as info). |
 | a291_hour_console | 16:16 | The Drive tab's Join today / Not today card shows with words, and the pop-up holds back beside it (never both). |
 | a291_hour_join | 16:16 | Join today pressed (its own click): today's day saved, opted in, the card gone, the pop-up not wanted. |
-| a291_hour_open | 16:19 to 16:21 | While selling (the Lab's Selling stub), the Drive status turns to 67s and WUBER HOUR by itself with the window left open (up to 75 s), the effective price is 67s while the saved base price stays untouched, Advertise flashes gold and shows a still highlight under Reduce motion, and the 4:20 toast says WUBER HOUR and 67s (repeatable via a shifted realm day on `W.RealmClock` without consuming today's real nudge). |
-| a291_hour_advert | 16:21 | The line Advertise would post, from the same function (Driver.AdvertPlan, or Drive.AdvertText with no channel), overrides even a custom advert template and equals "[Wuber] It's gone 4:20pm, it's WUBER HOUR! Summons to <place> 67s" in English on any client; logged in the Lab log; W.ADVERT_GAP is 900 and a second press is held ("wait", W.AdvertWait() > 0). |
-| a291_hour_beacon | 16:21 | Join today sends one beacon and one CFG, two more checks send nothing; the beacon has wuberHour, price 67s, D field 33 "1"; the CFG field 17 "1" and field 2 the saved price. |
-| a291_hour_ride_list | 16:21 | A sample WUBER HOUR driver ("Sunny Sample") is the first row of the Ride list, with the WUBER HOUR chip and non-empty buttons. |
-| a291_hour_confirm | 16:21 | The sample driver's Confirm card has the WUBER HOUR banner and non-empty buttons. |
+| a291_hour_open | 16:19 to 16:21 | While selling (the Lab's Selling stub), the Drive status turns to 67s and WAPPI HOUR by itself with the window left open (up to 75 s), the effective price is 67s while the saved base price stays untouched, Advertise flashes gold and shows a still highlight under Reduce motion, and the 4:20 toast says WAPPI HOUR and 67s (repeatable via a shifted realm day on `W.RealmClock` without consuming today's real nudge). |
+| a291_hour_advert | 16:21 | The line Advertise would post, from the same function (Driver.AdvertPlan, or Drive.AdvertText with no channel), overrides even a custom advert template and equals "[Wappi] It's gone 4:20pm, it's WAPPI HOUR! Summons to <place> 67s" in English on any client; logged in the Lab log; W.ADVERT_GAP is 900 and a second press is held ("wait", W.AdvertWait() > 0). |
+| a291_hour_beacon | 16:21 | Join today sends one beacon and one CFG, two more checks send nothing; the beacon has wappiHour, price 67s, D field 33 "1"; the CFG field 17 "1" and field 2 the saved price. |
+| a291_hour_ride_list | 16:21 | A sample WAPPI HOUR driver ("Sunny Sample") is the first row of the Ride list, with the WAPPI HOUR chip and non-empty buttons. |
+| a291_hour_confirm | 16:21 | The sample driver's Confirm card has the WAPPI HOUR banner and non-empty buttons. |
 | a291_hour_baller | 16:21 | The Pay card's BALLER MODE shows 5g struck through and 2g 50s, flashing; under Reduce motion the pulse stops while prices stay shown. |
-| a291_hour_after | 18:00 | Joined and selling: not active, no tag, the saved price back, no flash, no card, no pop-up, no WUBER HOUR in the beacon. |
-| a291_glass_<skin>_<0, 20, 40> | (any) | Each living skin at Glass 0, 20, 40: off at 0; at 20 and 40 the backdrop's moving layers show behind the Ride tab's cards (verifying sheet glass beds or translucent-card layering); every button label has words. Made at login from Wuber's skin list. |
+| a291_hour_after | 18:00 | Joined and selling: not active, no tag, the saved price back, no flash, no card, no pop-up, no WAPPI HOUR in the beacon. |
+| a291_glass_<skin>_<0, 20, 40> | (any) | Each living skin at Glass 0, 20, 40: off at 0; at 20 and 40 the backdrop's moving layers show behind the Ride tab's cards (verifying sheet glass beds or translucent-card layering); every button label has words. Made at login from Wappi's skin list. |
 | a291_glow_1, a291_glow_3, a291_glow_supernova | (any) | Selling, 1, 3 and 10 tipped rides (DRIVE_PAID from sample names, not your own trade): LIT 1 bar, GLOWING 3 bars, SUPERNOVA; your own glow over your head (info when the game hides it). Your saved GLOW UP and customers are put back and swept clean after DR.Selling is restored. |
-| a291_zz_put_back | (real) | Last: the realm clock, GetGameTime, GetServerTime, Drive.Selling, the theme, Glass, fx, Reduce motion, the advert clock, GLOW UP and the WUBER HOUR answers are your own again. |
+| a291_zz_put_back | (real) | Last: the realm clock, GetGameTime, GetServerTime, Drive.Selling, the theme, Glass, fx, Reduce motion, the advert clock, GLOW UP and the WAPPI HOUR answers are your own again. |
 
-tests/lab/auto291_test.lua runs the rows in the fake game: the check ends by itself, every row is shot (or skipped for "this Wuber has no ..."), nothing is sent, WuberDB is put back exactly, GetGameTime and GetServerTime are never replaced, W.RealmClock is Wuber's own again, deDE still produces the exact English advert line, repeat runs keep shooting and firing the toast, and release packaging excludes lab/.
+tests/lab/auto291_test.lua runs the rows in the fake game: the check ends by itself, every row is shot (or skipped for "this Wappi has no ..."), nothing is sent, WappiDB is put back exactly, GetGameTime and GetServerTime are never replaced, W.RealmClock is Wappi's own again, deDE still produces the exact English advert line, repeat runs keep shooting and firing the toast, and release packaging excludes lab/.
 
 ## The four looks (3.0.0, AutoLooks.lua)
 
@@ -425,4 +425,4 @@ tests/lab/auto_looks_test.lua runs them in the fake game for a Warlock and for a
 
 ## What a tour never does (3.0.0)
 
-Everything the tour and the Auto check start finds Wuber's senders shut, also what the game runs up to 90 seconds after the end (`L.PHOTO_LATE`), and no channel is joined because the check has Wuber's window open. A new way to another player in Wuber's code belongs in `W_SINKS` or `DR_SINKS` in Photo.lua. The server type question waits until the tour is over. Test: tests/lab/tour_late_sends_test.lua.
+Everything the tour and the Auto check start finds Wappi's senders shut, also what the game runs up to 90 seconds after the end (`L.PHOTO_LATE`), and no channel is joined because the check has Wappi's window open. A new way to another player in Wappi's code belongs in `W_SINKS` or `DR_SINKS` in Photo.lua. The server type question waits until the tour is over. Test: tests/lab/tour_late_sends_test.lua.

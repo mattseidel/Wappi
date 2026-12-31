@@ -1,9 +1,9 @@
--- tests/speed/script_run_test.lua: no single script run of Wuber grows past its budget.
+-- tests/speed/script_run_test.lua: no single script run of Wappi grows past its budget.
 -- The game stops a script that runs too long in one go ("script ran too long"). tests/lib/runmeter.lua counts the work
 -- of each single run in the fake game (addon instructions, widget calls, widgets made; counters, no clock) and
 -- tests/speed/runs.lua lists the player paths and what the costliest run of each may cost. Also here: the three places
 -- that did far more in one go than they needed to, each held to what it does now:
---   * the text refresh after every animation walked all of Wuber's text and set a whole hidden window's strings again in one go
+--   * the text refresh after every animation walked all of Wappi's text and set a whole hidden window's strings again in one go
 --   * the first open of the window built Settings inside the same script as Home's cards
 --   * the search for a place clear of the action bars tried every edge against every edge against every bar
 -- Print the table of every path: lua5.1 tools/script-runs.lua
@@ -66,7 +66,7 @@ test("script runs: the costliest single run of every player path is inside its b
 	end
 end)
 
--- every Wuber string with the frame among its first 16 parents: what the refresh set again before it walked down from the frame
+-- every Wappi string with the frame among its first 16 parents: what the refresh set again before it walked down from the frame
 local function stringsUnder(Th, frame)
 	local set, n = {}, 0
 	for fs in pairs(Th.allText) do
@@ -99,7 +99,7 @@ test("script runs: a hidden window's text refresh sets its strings again a few e
 	local Th, UI = c.W.Theme, c.W.UI
 	UI.Toggle(true) w:advance(3)
 	UI.Toggle(false) w:advance(3)
-	local win = c.env.WuberFrame
+	local win = c.env.WappiFrame
 	ok(not win:IsShown(), "the window is shut")
 	eq(Th.RefreshWaiting(), 0, "nothing waits before the refresh")
 	local want, n = stringsUnder(Th, win)
@@ -131,7 +131,7 @@ test("script runs: a shown window's text refresh sets the strings on screen agai
 	local w, c = Scenes.world(H, {})
 	local Th, UI = c.W.Theme, c.W.UI
 	UI.Toggle(true) w:advance(3)
-	local win = c.env.WuberFrame
+	local win = c.env.WappiFrame
 	local want = stringsUnder(Th, win)
 	local shown, hidden = 0, 0
 	for fs in pairs(want) do if fs:IsVisible() then shown = shown + 1 else hidden = hidden + 1 end end
@@ -157,7 +157,7 @@ test("script runs: a shown window's text refresh sets the strings on screen agai
 	T.clean(w)
 end)
 
-test("script runs: one small frame's text refresh does not walk all of Wuber's text", function()
+test("script runs: one small frame's text refresh does not walk all of Wappi's text", function()
 	local w, c = Scenes.world(H, {})
 	local Th, UI = c.W.Theme, c.W.UI
 	UI.Toggle(true) w:advance(3)
@@ -179,16 +179,16 @@ test("script runs: one small frame's text refresh does not walk all of Wuber's t
 	sess:close()
 	back()
 	ok(got[best], "the frame's own string was set again")
-	-- before: every Wuber string was asked for its parents, about 7,700 widget calls however small the frame
+	-- before: every Wappi string was asked for its parents, about 7,700 widget calls however small the frame
 	ok(r.api <= 1500, "one small frame's refresh: " .. M.line(r))
 	T.clean(w)
 end)
 
--- the Wuber lines whose alpha change the game would not draw (tests/ui/alpha_test.lua): none may come from a late build
+-- the Wappi lines whose alpha change the game would not draw (tests/ui/alpha_test.lua): none may come from a late build
 local function heldAlpha(w)
 	local out = {}
 	for line in pairs(w.alphaKept or {}) do
-		if line:find("^Wuber/") and not (H.alphaKnown or {})[line] then out[#out + 1] = line end
+		if line:find("^Wappi/") and not (H.alphaKnown or {})[line] then out[#out + 1] = line end
 	end
 	table.sort(out)
 	return table.concat(out, ", ")
@@ -207,7 +207,7 @@ test("script runs: the window's first open does not build Settings in the same s
 	ok(run.new <= 1500, "widgets made by the first open itself: " .. M.line(run))
 	sess:reset()
 	-- while the window's opening animation plays the game drops a change of a texture's alpha: no build in there
-	local anims, playing = UI.state.win.wuberAnims, false
+	local anims, playing = UI.state.win.wappiAnims, false
 	for _, ag in pairs(anims or {}) do if ag:IsPlaying() then playing = true end end
 	ok(playing, "the opening animation is playing after the first open")
 	w:advance(0.1)
@@ -216,7 +216,7 @@ test("script runs: the window's first open does not build Settings in the same s
 	sess:close()
 	ok(st.panel ~= nil, "Settings is built a moment after the first open")
 	for _, ag in pairs(anims or {}) do ok(not ag:IsPlaying(), "the opening animation has ended by then") end
-	eq(heldAlpha(w), "", "Wuber lines whose alpha change the game would not draw, the late build included")
+	eq(heldAlpha(w), "", "Wappi lines whose alpha change the game would not draw, the late build included")
 	local panel = st.panel
 	UI.OpenSettings()
 	ok(UI.SettingsShown(), "Settings opens")
@@ -232,7 +232,7 @@ test("script runs: the window's first open does not build Settings in the same s
 	UI2.OpenSettings()
 	ok(st2.panel ~= nil and UI2.SettingsShown(), "Settings asked for in the same frame as the first open shows")
 	-- that build runs under the opening animation: every texture's alpha is set once, so none is dropped
-	eq(heldAlpha(w2), "", "Wuber lines whose alpha change the game would not draw, Settings built while the window opens")
+	eq(heldAlpha(w2), "", "Wappi lines whose alpha change the game would not draw, Settings built while the window opens")
 	local panel2 = st2.panel
 	w2:advance(1)
 	ok(st2.panel == panel2, "the frame after does not build it a second time")
@@ -241,7 +241,7 @@ test("script runs: the window's first open does not build Settings in the same s
 end)
 
 -- UI.ClearOfHud as it was before (every left/right edge x every top/bottom edge x every box), from the same boxes:
--- the chat with a gap of 14, the bars with 10, the avoid boxes with 8 (Wuber/UI/Toasts.lua: HUD.chat, HUD.gap)
+-- the chat with a gap of 14, the bars with 10, the avoid boxes with 8 (Wappi/UI/Toasts.lua: HUD.chat, HUD.gap)
 local function clearOfHudBefore(UI, sw, sh, l, b, w, h, avoid)
 	local list = {}
 	local c = UI.ChatBox(nil)

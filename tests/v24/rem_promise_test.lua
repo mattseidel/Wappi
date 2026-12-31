@@ -1,4 +1,4 @@
--- Wuber 2.4, the Simple/Advanced switch is a promise: switching it back and forth ends nothing, changes no saved value but "advanced", and does nothing to a secure frame in a fight. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, the Simple/Advanced switch is a promise: switching it back and forth ends nothing, changes no saved value but "advanced", and does nothing to a secure frame in a fight. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

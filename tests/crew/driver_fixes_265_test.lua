@@ -29,7 +29,7 @@ local function openCrew(leaderSpot, helperSpot, helperClass)
 	local w = T.newWorld()
 	local helperName = "Mia Helper"
 	local hRole = (helperClass == "WARLOCK") and "lock" or "clicker"
-	local leader = T.driver(w, T.ANITA, { spot = leaderSpot or "Orgrimmar", saved = { Wuber = { chars = {
+	local leader = T.driver(w, T.ANITA, { spot = leaderSpot or "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = helperName, role = hRole, app = true } }, captain = "", wizard = true },
 	} } } })
 	local helper = w:addClient(helperName, {
@@ -38,7 +38,7 @@ local function openCrew(leaderSpot, helperSpot, helperClass)
 		shards = 10,
 		faction = "Horde",
 		allowMissing = not T.HAVE_UI,
-		saved = { Wuber = { chars = {
+		saved = { Wappi = { chars = {
 			[key(helperName)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 		} } },
 	})

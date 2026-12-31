@@ -11,8 +11,8 @@ local SPOT, FAR = "Undercity", "Orgrimmar"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function row(c, name) return c.W.Drive.customers[key(name)] end
 
--- o.crew: who is linked by the Crew page of Ana's window: { { name, class, how } }; how: "yes" (has Wuber and says Yes), "mute" (has
--- Wuber, and nothing it sends ever arrives, as on a trial account: taken with "Add anyway"), "plain" (no Wuber: "Add anyway").
+-- o.crew: who is linked by the Crew page of Ana's window: { { name, class, how } }; how: "yes" (has Wappi and says Yes), "mute" (has
+-- Wappi, and nothing it sends ever arrives, as on a trial account: taken with "Add anyway"), "plain" (no Wappi: "Add anyway").
 -- o.others: names in the group at the spot who are not in the crew. o.riders: who is summoned (Dan). o.events: the game tells of a click.
 local function world(o)
 	local w = H.NewWorld({ senderFormat = o.sender })
@@ -75,10 +75,10 @@ local function paid(w, c, name) return (row(c, name) or {}).state end
 for _, k in ipairs({
 	{ "trial accounts whose messages never arrive", "mute", "MAGE" },
 	{ "a trial account that is a Warlock", "mute", "WARLOCK" },
-	{ "helpers who have Wuber", "yes", "MAGE" },
-	{ "a Warlock of the crew who has Wuber", "yes", "WARLOCK" },
-	{ "helpers without Wuber", "plain", "MAGE" },
-	{ "a Warlock without Wuber", "plain", "WARLOCK" },
+	{ "helpers who have Wappi", "yes", "MAGE" },
+	{ "a Warlock of the crew who has Wappi", "yes", "WARLOCK" },
+	{ "helpers without Wappi", "plain", "MAGE" },
+	{ "a Warlock without Wappi", "plain", "WARLOCK" },
 }) do
 	for _, sender in ipairs({ "space", "realm" }) do
 		test("crew clicks: " .. k[1] .. (sender == "realm" and ", names with their world" or "") .. ": both who clicked are counted, once each", function()
@@ -193,7 +193,7 @@ test("crew clicks: a summon by another Warlock of the crew: their window names w
 	T.clean(w)
 end)
 
-test("crew clicks: a summon by a Warlock without Wuber: the driver's window names who helped, itself too", function()
+test("crew clicks: a summon by a Warlock without Wappi: the driver's window names who helped, itself too", function()
 	local w, ana = world({ crew = { { WES, "WARLOCK", "plain" }, { BOB, "MAGE", "plain" } } })
 	w:botCast(WES, DAN)
 	w:advance(4)
@@ -219,7 +219,7 @@ test("crew clicks: the END goes first on the crew's line, the names after it", f
 	local real = w.sendAddon
 	function w:sendAddon(client, prefix, text, ...)
 		local k = text:match("^(%u+)~")
-		if prefix == "WUBERT" and client == ana and (k == "END" or k == "HELP") then kinds[#kinds + 1] = k end
+		if prefix == "WAPPIT" and client == ana and (k == "END" or k == "HELP") then kinds[#kinds + 1] = k end
 		return real(self, client, prefix, text, ...)
 	end
 	summon(w, ana, DAN, BOB, CAM)
@@ -236,7 +236,7 @@ test("crew clicks: with no other window of the crew in the group the names are n
 	local sent = 0
 	local real = w.sendAddon
 	function w:sendAddon(client, prefix, text, ...)
-		if prefix == "WUBERT" and text:match("^HELP~") then sent = sent + 1 end
+		if prefix == "WAPPIT" and text:match("^HELP~") then sent = sent + 1 end
 		return real(self, client, prefix, text, ...)
 	end
 	summon(w, ana, DAN, BOB, CAM)

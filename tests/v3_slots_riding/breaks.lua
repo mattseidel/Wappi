@@ -1,6 +1,6 @@
 -- The proof that the riding screen's tests can go red: each entry takes one protection out of a copy of the addon's source in memory
 -- (A.with, tests/lib/attacks.lua; nothing on disk changes) and names the tests that must notice it, with words of the failure:
---   WUBER_PROVE=1 lua5.1 tests/run.lua --files=v3_slots_riding/proof_test
+--   WAPPI_PROVE=1 lua5.1 tests/run.lua --files=v3_slots_riding/proof_test
 -- { name, file = the test file, tests = { the start of a test's name, ... }, says = plain text of the failure, edits = { { file, find, put, times } } }
 local RIDES, PAY, PAGE, SECURE = "Net/Rides.lua", "UI/Rider/Pay.lua", "UI/Rider/Ride.lua", "UI/Secure.lua"
 local function swap(file, find, put, times) return { file = file, find = find, put = put, times = times } end
@@ -38,7 +38,7 @@ return {
 			swap(RIDES, "local function fireRide(r)\n", "local function fireRide(r)\n	if W.db and W.db.ballerKept and r.state == \"requesting\" then r.baller = true end\n") } },
 	{ name = "far too much gold is typed and nothing says so", file = "pay", tests = { "v3 riding pay: far too much typed" }, says = "30000 copper",
 		edits = { swap(PAY, "typed < due * UI.OVERPAY_TIMES", "typed < due * 1000") } },
-	{ name = "Wuber types the gold", file = "pay", tests = { "v3 riding pay: Wuber never puts gold" }, says = "SetTradeMoney", -- (the game has no such call for an addon, nor has the test's)
+	{ name = "Wappi types the gold", file = "pay", tests = { "v3 riding pay: Wappi never puts gold" }, says = "SetTradeMoney", -- (the game has no such call for an addon, nor has the test's)
 		edits = { swap(PAY, "	looked = true\n	drawStrip(TradeFrame)\n", "	looked = true\n	drawStrip(TradeFrame)\n	Set" .. "TradeMoney(10000)\n") } },
 
 	-- nothing to pay
@@ -67,7 +67,7 @@ return {
 	{ name = "Accept summon in a fight says nothing", file = "journey", tests = { "v3 riding journey: a fight at the summon" }, says = "the player is told",
 		edits = { swap(PAGE, "		if not still(arg, function(rv) return rv.portalUp end) then return false, \"changed\" end\n		if inCombat() then\n			UI.Toast(W.L[\"Leave combat first\"], \"warn\")\n",
 			"		if not still(arg, function(rv) return rv.portalUp end) then return false, \"changed\" end\n		if inCombat() then\n") } },
-	{ name = "the window comes up in a fight", file = "journey", tests = { "v3 riding journey: landed in a fight with Wuber shut" }, says = "no window comes up in a fight",
+	{ name = "the window comes up in a fight", file = "journey", tests = { "v3 riding journey: landed in a fight with Wappi shut" }, says = "no window comes up in a fight",
 		edits = { swap(PAY, "	if inCombat() then\n		-- an arrival", "	if false then\n		-- an arrival"), swap(PAY, "	if not go then\n", "	if false then\n") } },
 	{ name = "the invisible Cancel left behind by a fight eats every click", file = "stray", tests = { "v3 riding stray click: the summon comes in a fight (the invisible button stuck)" }, says = "one click",
 		edits = { swap(SECURE, "	local button, rec, name, x, y = drawnUnder(b)\n	if not button then\n		if b.slot == \"request\"", "	local button, rec, name, x, y\n	if not button then\n		if b.slot == \"request\"") } },
@@ -83,7 +83,7 @@ return {
 		edits = { swap(PAY, "function UI.SetTipPct(pct)\n", "W.OnLogin(function() W.db.tipPct = 0 end)\nfunction UI.SetTipPct(pct)\n") } },
 
 	-- the half second in which nobody has read what just appeared
-	{ name = "a button that has just come up takes a click at once", file = "stray", tests = { "v3 riding stray click: Wuber opens by itself", "v3 riding stray click: the summon is there",
+	{ name = "a button that has just come up takes a click at once", file = "stray", tests = { "v3 riding stray click: Wappi opens by itself", "v3 riding stray click: the summon is there",
 		"v3 riding stray click: a double-click on Custom", "v3 riding stray click: Share, which posts" }, says = "stray_test.lua",
 		edits = { swap(PAGE, "local UNREAD = 0.5\n", "local UNREAD = 0\n") } },
 	{ name = "the half second starts again at every redraw", file = "stray", tests = { "v3 riding stray click: the summon is there" }, says = "after it one click is enough",

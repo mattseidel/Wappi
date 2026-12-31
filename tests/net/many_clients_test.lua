@@ -148,11 +148,11 @@ test("swarm light clients: a client loaded from another folder is as light, shar
 	local Swarm = lib()
 	local w = T.newWorld({ realm = H.FOUNDER_REALM, seed = 3 })
 	-- the same files under another spelling of the path: a folder the fake game does not know unless the harness tells it
-	local other = H.ADDONS.Wuber:gsub("/Wuber$", "/./Wuber")
-	ok(other ~= H.ADDONS.Wuber, "the folder is spelled differently")
-	local a = Swarm.addClient(w, ANA, { light = true, addonDirs = { Wuber = other } })
+	local other = H.ADDONS.Wappi:gsub("/Wappi$", "/./Wappi")
+	ok(other ~= H.ADDONS.Wappi, "the folder is spelled differently")
+	local a = Swarm.addClient(w, ANA, { light = true, addonDirs = { Wappi = other } })
 	local chunks = Swarm.sharedChunkCount()
-	local b = Swarm.addClient(w, BEA, { light = true, addonDirs = { Wuber = other } })
+	local b = Swarm.addClient(w, BEA, { light = true, addonDirs = { Wappi = other } })
 	eq(Swarm.sharedChunkCount(), chunks, "a second client from the folder compiles nothing")
 	-- light: only Core and Net hold code
 	eq(a.W.UI.Toggle, nil, "no window code was loaded")
@@ -203,9 +203,9 @@ test("swarm accounting: every message is counted for its sender and each receive
 	w:advance(40)
 	-- a message lost on the way (the game drops it), and one to a player who is not there
 	w.drop = { Q = 1 }
-	r1.env.C_ChatInfo.SendAddonMessage("WUBER", "Q~1~1", "WHISPER", BEA)
+	r1.env.C_ChatInfo.SendAddonMessage("WAPPI", "Q~1~1", "WHISPER", BEA)
 	w:advance(1)
-	r1.env.C_ChatInfo.SendAddonMessage("WUBER", "Q~1~1", "WHISPER", "Nobody Home")
+	r1.env.C_ChatInfo.SendAddonMessage("WAPPI", "Q~1~1", "WHISPER", "Nobody Home")
 	w:advance(2)
 	eq(#Swarm.check(A), 0, "the books add up: " .. table.concat(Swarm.check(A), "; "))
 	local q = A.kinds.Q.W
@@ -213,7 +213,7 @@ test("swarm accounting: every message is counted for its sender and each receive
 	-- the counts agree with the addon log, which this run kept
 	local sentLog, byKind = 0, {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBER" and e.result == 0 then
+		if e.prefix == "WAPPI" and e.result == 0 then
 			sentLog = sentLog + 1
 			local k = e.text:match("^([^~]*)") .. ":" .. (e.chatType == "WHISPER" and "W" or "C")
 			byKind[k] = (byKind[k] or 0) + 1
@@ -240,7 +240,7 @@ test("swarm accounting: a whisper to somebody who is gone bounces, and the bounc
 	local r = Swarm.addClient(w, ANA, { light = true })
 	T.settle(w)
 	local before = A.bounced
-	r.env.C_ChatInfo.SendAddonMessage("WUBER", "Q~1~1", "WHISPER", "Nobody Home")
+	r.env.C_ChatInfo.SendAddonMessage("WAPPI", "Q~1~1", "WHISPER", "Nobody Home")
 	w:advance(1)
 	eq(A.bounced, before + 1, "one bounce")
 	ok((r.swarmRec.tot.bnc or 0) >= 1, "the sender's own bounce count")
@@ -254,7 +254,7 @@ test("swarm accounting: the game's throttle refusals are counted for the sender"
 	local w, A = smallWorld(Swarm)
 	local r = Swarm.addClient(w, ANA, { light = true })
 	T.settle(w)
-	for i = 1, 25 do r.env.C_ChatInfo.SendAddonMessage("WUBER", "Q~1~1", "WHISPER", "Nobody Home") end
+	for i = 1, 25 do r.env.C_ChatInfo.SendAddonMessage("WAPPI", "Q~1~1", "WHISPER", "Nobody Home") end
 	ok((r.throttled or 0) > 0, "the fake game refused some")
 	eq(r.swarmRec.tot.thr, r.throttled, "the sender's throttled count is the game's")
 	eq(A.kinds.Q.W.throttled, r.throttled, "and the kind's")
@@ -319,7 +319,7 @@ test("swarm accounting: the rolling 60 s window sees a burst that crosses a minu
 	local edge = A.t0 + 120
 	for i = 0, 39 do
 		w:after(edge - 20 + i - w.time, function()
-			r.env.C_ChatInfo.SendAddonMessage("WUBER", "Q~1~1", "WHISPER", "Nobody Home")
+			r.env.C_ChatInfo.SendAddonMessage("WAPPI", "Q~1~1", "WHISPER", "Nobody Home")
 		end, r, "burst")
 	end
 	w:advance(edge + 60 - w.time)
@@ -434,8 +434,8 @@ test("swarm scenario: the extension points: rings switch, scripted actors, per-c
 	for _, c in ipairs(scn.clients) do
 		eq(c.swarmRec.tot["r:Q:C"], nil, "refused clients hear no channel message")
 	end
-	local _, scn2 = Swarm.simulate({ players = 6, minutes = 1, warm = 0, seed = 3, oldShare = 1, oldDir = H.ADDONS.Wuber })
-	eq(scn2.clients[1].addonDirs.Wuber, H.ADDONS.Wuber, "old clients load the addon from the old folder")
+	local _, scn2 = Swarm.simulate({ players = 6, minutes = 1, warm = 0, seed = 3, oldShare = 1, oldDir = H.ADDONS.Wappi })
+	eq(scn2.clients[1].addonDirs.Wappi, H.ADDONS.Wappi, "old clients load the addon from the old folder")
 end)
 
 test("swarm tool: --help prints the options and it refuses to write a result file inside the repository except tests/out", function()
@@ -464,7 +464,7 @@ end)
 -- 2.6.5 (a known driver a whispered list names is asked at once): the extra question moves the scenes again. Swept seeds 1 to 12
 -- on that code: with Windows numbers only 3 and 5 pass, with the hosted runners' (glibc) numbers 1, 6, 8, 9 and 10; no seed passes
 -- both, and the 12-seed swarm spread of fake rows is unchanged (8.2% against 7.8%, the same liars caught). So the seed follows
--- the platform: 6 on the hosted runners as before, 3 on Windows. WUBER_LIAR_SEED=n runs another (a sweep before a push).
+-- the platform: 6 on the hosted runners as before, 3 on Windows. WAPPI_LIAR_SEED=n runs another (a sweep before a push).
 -- 2.6.5 (a driver's row is not pushed on a change): the scenes moved again. Swept seeds 1 to 12: with Windows numbers 1, 3,
 -- 6, 9, 10 and 11 pass, with glibc numbers 1, 2, 3, 8 and 11. 3 passes both, so one seed serves both platforms again.
 -- 2.6.5 (founder questions not limited by a channel-only driver): swept again. Seed 1 passes both (and passed both before the
@@ -472,7 +472,7 @@ end)
 -- 2.6.5 (whisper floor: names for plain questions, the first lander asked at once, 12 told rows a teller): swept again. Seeds
 -- 3, 5, 9, 10 and 11 pass with glibc numbers, 1, 3, 4, 9 and 10 with Windows numbers. Pooled over the 12 glibc seeds the fake
 -- rows as shipped stay under the old timing's (mean 0.16 against 0.17). 3 passes both.
-local LIAR_SEED = tonumber(os.getenv("WUBER_LIAR_SEED")) or 3
+local LIAR_SEED = tonumber(os.getenv("WAPPI_LIAR_SEED")) or 3
 
 test("swarm liars: a share of the drivers answer list questions with lies; with rings and lists the clients take them for fakes and the metrics say how many", function()
 	-- the metric is proved with the second opinion of 2.6.4 (asked 20 to 30 s after the home's first list): a lying home's rows

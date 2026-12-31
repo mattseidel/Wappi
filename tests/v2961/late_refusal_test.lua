@@ -11,7 +11,7 @@ local function one()
 	return w, d, d.W
 end
 local function saved(d, W, cap)
-	local all = d.env.WuberDB.blockedBuild
+	local all = d.env.WappiDB.blockedBuild
 	local rec = all and all[W.Build()]
 	return rec ~= nil and rec[cap] ~= nil and rec[cap] ~= false
 end
@@ -22,7 +22,7 @@ for _, event in ipairs({ "ADDON_ACTION_BLOCKED", "ADDON_ACTION_FORBIDDEN" }) do
 		local sent = 0
 		W.Try("comm", function() sent = sent + 1 return 0 end)
 		w:advance(0.1)
-		d:fire(event, "Wuber", "UNKNOWN()")
+		d:fire(event, "Wappi", "UNKNOWN()")
 		eq(W.IsBlocked("comm") and true or false, false, "still on")
 		eq(saved(d, W, "comm"), false, "nothing is saved")
 		W.Try("comm", function() sent = sent + 1 return 0 end)
@@ -36,7 +36,7 @@ end
 
 test("2961 refusal: one while the crew message is sent still counts, for a while (2.9.15: never saved)", function()
 	local w, d, W = one()
-	W.Try("comm", function() d:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()") end)
+	W.Try("comm", function() d:fire("ADDON_ACTION_BLOCKED", "Wappi", "UNKNOWN()") end)
 	eq(W.IsBlocked("comm") and true or false, true)
 	eq(saved(d, W, "comm"), false)
 	w:advance(6)
@@ -48,7 +48,7 @@ test("2961 refusal: an unnamed one just after another action counts for that act
 	local w, d, W = one()
 	W.Try("trade-open", function() end)
 	w:advance(0.1)
-	d:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	d:fire("ADDON_ACTION_BLOCKED", "Wappi", "UNKNOWN()")
 	eq(W.IsBlocked("trade-open") and true or false, true)
 	eq(W.IsBlocked("comm") and true or false, false)
 	T.clean(w)

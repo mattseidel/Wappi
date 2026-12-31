@@ -1,7 +1,7 @@
 -- Decisions round, group R: "More lines sent by themselves" (the author's yes of 21 Nov 2026 22:28). With its
 -- switch on (Messages, off by default) the greeting (when the rider's summon cast starts), the pay reminder or
 -- "You're next" (to a rider without the app who is first in the line) goes out by itself as a whisper to the
--- driver's own rider (Wuber/Drive/AutoLines.lua). These tests hold the guards: the fake game's rule (H.linesRule,
+-- driver's own rider (Wappi/Drive/AutoLines.lua). These tests hold the guards: the fake game's rule (H.linesRule,
 -- which raises on a self-sent line to anyone who is not a rider on the sender's list), tools/check.lua (check 8),
 -- each limit of the module, the switches in Messages, and the chat gauntlet replayed with the switches on (no line
 -- to a stranger) and off (no self-sent line at all). Loaded by tests/run.lua with its helper table T.
@@ -10,7 +10,7 @@ local Old = dofile(T.dir .. "/lib/old_ways.lua")
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local ANITA = T.ANITA or "Anita Lift"
 local SPOT = "Undercity"
-local SITE = "/x/Wuber/Drive/AutoLines.lua"
+local SITE = "/x/Wappi/Drive/AutoLines.lua"
 
 -- the whispers that went by themselves (how = "auto"), to one player or to anyone
 local function autos(w, name)
@@ -36,7 +36,7 @@ local function scene(on, spot)
 	return w, a, DR
 end
 
--- a player without Wuber whispers a clear request and joins the group
+-- a player without Wappi whispers a clear request and joins the group
 local function asks(w, a, DR, name, text)
 	w:addBot(name, { spot = "Orgrimmar" })
 	w:botWhisper(name, a, text or "summon pls")
@@ -45,7 +45,7 @@ local function asks(w, a, DR, name, text)
 end
 
 local function press(a)
-	local b = a.env.WuberDriveButton
+	local b = a.env.WappiDriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	return a:click(b)
 end
@@ -70,7 +70,7 @@ end
 -- calls the fake game's chat function as if from the lines call site (a chunk named as that file)
 local function fromSite(a, text, kind, target)
 	local chunk = assert(loadstring("local send, a, b, c, d = ... local r = send(a, b, c, d) return r",
-		"@" .. H.ADDONS.Wuber .. "/Drive/AutoLines.lua"))
+		"@" .. H.ADDONS.Wappi .. "/Drive/AutoLines.lua"))
 	return pcall(chunk, a.env.C_ChatInfo.SendChatMessage, text, kind, nil, target)
 end
 
@@ -91,7 +91,7 @@ test("dec r: the fake game lets a self-sent whisper go only to a rider on the se
 	ok(rule(w, a, "SAY", "Dan-Moss", SITE, "hi"), "never a say line")
 	ok(rule(w, a, "PARTY", nil, SITE, "hi"), "never a party line")
 	ok(rule(w, a, "CHANNEL", "2", SITE, "hi"), "never a channel line")
-	ok(rule(w, a, "WHISPER", "Dan-Moss", "/x/Wuber/Drive/Queue.lua", "hi"), "never from another file")
+	ok(rule(w, a, "WHISPER", "Dan-Moss", "/x/Wappi/Drive/Queue.lua", "hi"), "never from another file")
 	eq(rule(w, a, "WHISPER", "Sam-Stranger", SITE, "hi"), "to a player who is not on the sender's list", "never to a stranger")
 	ok(tostring(rule(w, a, "WHISPER", "Bob-Helper", SITE, "hi")):find("did not ask this driver", 1, true), "never to a group member who is no rider")
 	local lead = DR.Find("Lea Lead")
@@ -122,7 +122,7 @@ test("dec r: the fake game lets a self-sent whisper go only to a rider on the se
 	eq(rule(w, a, "WHISPER", "Dan-Moss", SITE, "hi"), "to a blocked player", "never to a blocked player")
 	DR.db.blocklist[c.key] = nil
 	a.W.drivers[c.key] = { state = "open" }
-	eq(rule(w, a, "WHISPER", "Dan-Moss", SITE, "hi"), "to another Wuber driver", "never to a [Wuber] driver")
+	eq(rule(w, a, "WHISPER", "Dan-Moss", SITE, "hi"), "to another Wappi driver", "never to a [Wappi] driver")
 	a.W.drivers[c.key] = nil
 	-- pacing
 	w.autoLines = { [ANITA] = { { to = "Dan Moss", text = "hi", at = w.time } } }
@@ -365,7 +365,7 @@ test("dec r: never to anyone who is not the driver's rider: a lead, a public cha
 	eq(why("greet"), nil, "the app's own request line, whispered, is a request")
 	c.auto, c.msg = "whisper", "summon pls"
 	a.W.drivers[c.key] = { state = "open", dest = "Undercity" }
-	eq(why("greet"), "another driver", "a [Wuber] driver")
+	eq(why("greet"), "another driver", "a [Wappi] driver")
 	a.W.drivers[c.key] = nil
 	DR.db.blocklist[c.key] = { name = c.name, reason = "test" }
 	eq(why("greet"), "blocked", "a blocked player")
@@ -490,7 +490,7 @@ local function lineScene(on)
 	return w, a, DR, dan
 end
 
--- a player without Wuber whispers a clear request and stays in the line
+-- a player without Wappi whispers a clear request and stays in the line
 local function queues(w, a, DR, name, text)
 	local c = asks(w, a, DR, name, text)
 	eq(c and c.state, "queued", name .. " waits in the line")
@@ -576,19 +576,19 @@ test("dec r: You're next: a rider with the app gets none (their own screen shows
 	local w, a, DR = lineScene({ "next" })
 	-- the app's own request line, whispered: a rider whose app could not send its request
 	local eve = queues(w, a, DR, "Eve Hall", "WTB summon to Undercity for 1g")
-	ok(DR.WuberLine(eve.msg), "(the app's own request line)")
+	ok(DR.WappiLine(eve.msg), "(the app's own request line)")
 	w:advance(30)
 	eq(#autos(w), 0, "nothing to a rider with the app")
 	local can, why = DR.CanLine("next", eve)
 	eq(why, "has the app: their own screen shows their place", "why")
 	-- a request that came by the app: the row's source says so
-	eve.msg, eve.auto, eve.source = "summon pls", "whisper", "wuber"
+	eve.msg, eve.auto, eve.source = "summon pls", "whisper", "wappi"
 	can, why = DR.CanLine("next", eve)
 	eq(why, "has the app: their own screen shows their place", "a row the app's request made")
-	eve.source, eve.wuberRide = "whisper", "r1"
+	eve.source, eve.wappiRide = "whisper", "r1"
 	can, why = DR.CanLine("next", eve)
 	eq(why, "has the app: their own screen shows their place", "a row that carries a ride of the app")
-	eve.wuberRide = nil
+	eve.wappiRide = nil
 	T.clean(w)
 end)
 
@@ -617,7 +617,7 @@ test("dec r: You're next: never to a lead, a public chat buyer, a hand-added nam
 	with("offer", true, "invited from public chat", "a public chat offer")
 	with("auto", nil, "their whisper was not a clear request", "a whisper that was no clear request")
 	a.W.drivers[eve.key] = { state = "open", dest = "Undercity" }
-	eq(why(), "another driver", "a [Wuber] driver")
+	eq(why(), "another driver", "a [Wappi] driver")
 	a.W.drivers[eve.key] = nil
 	DR.db.blocklist[eve.key] = { name = eve.name, reason = "test" }
 	eq(why(), "blocked", "a blocked player")
@@ -720,12 +720,12 @@ test("dec r: Messages: Greeting, Welcome, please pay and You're next each have t
 			ok((au.sub:GetText() or ""):find(whenText[kind], 1, true), how .. " " .. kind .. ": it says when the line goes: " .. tostring(au.sub:GetText()))
 			ok(not H.truncation(au.sub), how .. " " .. kind .. ": the line under it is whole")
 			eq(au.toggle.on, false, how .. " " .. kind .. ": off by default")
-			local tip = au.toggle.wuberTip
+			local tip = au.toggle.wappiTip
 			ok(tip and tip.title and tip.text, how .. " " .. kind .. ": the switch has a tooltip")
 			eq(type(tip.title) == "function" and tip.title(au.toggle) or tip.title, labels[kind], "the tooltip's title")
 			local tipText = type(tip.text) == "function" and tip.text(au.toggle) or tip.text
 			ok(tostring(tipText):find(cannot[kind], 1, true), how .. " " .. kind .. ": the tooltip says what happens when it cannot go: " .. tostring(tipText))
-			ok(au.wuberTip ~= nil, "the card has the tooltip too")
+			ok(au.wappiTip ~= nil, "the card has the tooltip too")
 			-- a click turns this line on, and only this line
 			ok(d:scrollIntoView(au.toggle), how .. " " .. kind .. ": the switch scrolls into view")
 			d:click(au.toggle)
@@ -904,7 +904,7 @@ local function replay(spot, how, on, line)
 			local c = DR.customers[H.key(sender)]
 			if c and c.state == "joined" and st.invited % 8 == 1 then
 				-- a whole ride: the click casts, the helpers click, the rider lands and does not pay
-				local b = a.env.WuberDriveButton
+				local b = a.env.WappiDriveButton
 				if b and H.visible(b) then
 					a:click(b)
 					w:advance(1)

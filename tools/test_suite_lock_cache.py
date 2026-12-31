@@ -30,7 +30,7 @@ def p(path):
 
 class Base(unittest.TestCase):
     def setUp(self):
-        self.root = tempfile.mkdtemp(prefix="wuber-suitelock-")
+        self.root = tempfile.mkdtemp(prefix="wappi-suitelock-")
         self.lockdir = p(os.path.join(self.root, "locks"))
         self.cache = p(os.path.join(self.root, "cache"))
         self.lua = p(os.path.join(self.root, "fakelua.sh"))
@@ -58,10 +58,10 @@ class Base(unittest.TestCase):
 
     def env(self, **extra):
         e = dict(os.environ)
-        for k in ("WUBER_SUITE_LOCK", "WUBER_SUITE_CACHE", "WUBER_SUITE_FRESH", "WUBER_SHARDS", "WUBER_SUITE_NESTED", "WUBER_SUITE_PARENT", "WUBER_SUITE_SLOTS"):
+        for k in ("WAPPI_SUITE_LOCK", "WAPPI_SUITE_CACHE", "WAPPI_SUITE_FRESH", "WAPPI_SHARDS", "WAPPI_SUITE_NESTED", "WAPPI_SUITE_PARENT", "WAPPI_SUITE_SLOTS"):
             e.pop(k, None)
         # one slot unless a test says otherwise: the old tests below are about a single holder
-        e.update(WUBER_LUA=self.lua, FAKE_LOG=self.log, WUBER_SUITE_POLL="1", WUBER_SUITE_SLOTS="3")
+        e.update(WAPPI_LUA=self.lua, FAKE_LOG=self.log, WAPPI_SUITE_POLL="1", WAPPI_SUITE_SLOTS="3")
         e.update(extra)
         return e
 
@@ -79,7 +79,7 @@ class Base(unittest.TestCase):
 class Cache(Base):
     def test_miss_then_hit(self):
         t = self.tree()
-        env = dict(WUBER_SUITE_CACHE=self.cache)
+        env = dict(WAPPI_SUITE_CACHE=self.cache)
         r1 = self.run_suite(t, **env)
         self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
         self.assertNotIn("CACHE HIT", r1.stdout)
@@ -91,7 +91,7 @@ class Cache(Base):
         self.assertEqual(len(self.calls()), 3, "a hit starts no test")
 
     def test_hit_for_the_same_content_in_another_folder(self):
-        env = dict(WUBER_SUITE_CACHE=self.cache)
+        env = dict(WAPPI_SUITE_CACHE=self.cache)
         self.run_suite(self.tree("a"), **env)
         r = self.run_suite(self.tree("b"), **env)
         self.assertIn("CACHE HIT", r.stdout)
@@ -99,7 +99,7 @@ class Cache(Base):
 
     def test_miss_on_a_changed_file(self):
         t = self.tree()
-        env = dict(WUBER_SUITE_CACHE=self.cache)
+        env = dict(WAPPI_SUITE_CACHE=self.cache)
         self.run_suite(t, **env)
         with open(os.path.join(t, "src.lua"), "a", newline="\n") as f:
             f.write("two\n")
@@ -111,7 +111,7 @@ class Cache(Base):
 
     def test_miss_on_a_new_untracked_file_and_on_other_arguments(self):
         t = self.tree()
-        env = dict(WUBER_SUITE_CACHE=self.cache)
+        env = dict(WAPPI_SUITE_CACHE=self.cache)
         self.run_suite(t, **env)
         r = self.run_suite(t, "some filter", **env)
         self.assertNotIn("CACHE HIT", r.stdout, "another filter is another key")
@@ -122,23 +122,23 @@ class Cache(Base):
 
     def test_miss_on_another_interpreter(self):
         t = self.tree()
-        env = dict(WUBER_SUITE_CACHE=self.cache)
+        env = dict(WAPPI_SUITE_CACHE=self.cache)
         self.run_suite(t, **env)
         other = p(os.path.join(self.root, "otherlua.sh"))
         shutil.copyfile(self.lua, other)
         with open(other, "a", newline="\n") as f:
             f.write("# a different build\n")
         os.chmod(other, 0o755)
-        r = self.run_suite(t, WUBER_SUITE_CACHE=self.cache, WUBER_LUA=other)
+        r = self.run_suite(t, WAPPI_SUITE_CACHE=self.cache, WAPPI_LUA=other)
         self.assertNotIn("CACHE HIT", r.stdout)
 
     def test_forced_fresh(self):
         t = self.tree()
-        env = dict(WUBER_SUITE_CACHE=self.cache)
+        env = dict(WAPPI_SUITE_CACHE=self.cache)
         self.run_suite(t, **env)
         for extra, e2 in (
             (("--fresh",), {}),
-            ((), {"WUBER_SUITE_FRESH": "1"}),
+            ((), {"WAPPI_SUITE_FRESH": "1"}),
             (("--compare-transcript",), {}),
             (("--update-transcript",), {}),
         ):
@@ -153,7 +153,7 @@ class Cache(Base):
 
     def test_a_failed_run_is_not_cached(self):
         t = self.tree()
-        env = dict(WUBER_SUITE_CACHE=self.cache)
+        env = dict(WAPPI_SUITE_CACHE=self.cache)
         r = self.run_suite(t, FAKE_JOIN_EXIT="1", **env)
         self.assertEqual(r.returncode, 1)
         r = self.run_suite(t, **env)
@@ -174,7 +174,7 @@ class FreshAndNested(Base):
     def test_a_fresh_run_still_takes_and_frees_a_slot(self):
         t = self.tree()
         lk = p(os.path.join(self.root, "locks"))
-        env = dict(WUBER_SUITE_CACHE=self.cache, WUBER_SUITE_LOCK=lk)
+        env = dict(WAPPI_SUITE_CACHE=self.cache, WAPPI_SUITE_LOCK=lk)
         self.run_suite(t, **env)
         r = self.run_suite(t, "--fresh", **env)
         self.assertNotIn("CACHE HIT", r.stdout)
@@ -188,7 +188,7 @@ class FreshAndNested(Base):
         for i in range(3):  # every slot taken by a live pid (this test process)
             with open(os.path.join(lk, "held.%d" % (os.getpid() + i)), "w") as f:
                 f.write("%d %d\n" % (os.getpid(), int(time.time())))
-        env = dict(WUBER_SUITE_CACHE=self.cache, WUBER_SUITE_LOCK=lk, WUBER_SUITE_PARENT=str(os.getpid()))
+        env = dict(WAPPI_SUITE_CACHE=self.cache, WAPPI_SUITE_LOCK=lk, WAPPI_SUITE_PARENT=str(os.getpid()))
         for _ in range(2):
             r = self.run_suite(t, **env)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
@@ -200,7 +200,7 @@ GUARD = os.path.join(HERE, "suite-guard.sh").replace("\\", "/")
 
 
 class SlotsFile(Base):
-    """suite_slots(): slots.txt in the lock folder (1-8) wins, then WUBER_SUITE_SLOTS, then 3."""
+    """suite_slots(): slots.txt in the lock folder (1-8) wins, then WAPPI_SUITE_SLOTS, then 3."""
 
     def slots(self, text=None, **env):
         lk = p(os.path.join(self.root, "locks"))
@@ -209,8 +209,8 @@ class SlotsFile(Base):
         if text is not None:
             with open(sf, "w", newline="") as f:
                 f.write(text)
-        e = self.env(WUBER_SUITE_LOCK=lk)
-        e.pop("WUBER_SUITE_SLOTS", None)
+        e = self.env(WAPPI_SUITE_LOCK=lk)
+        e.pop("WAPPI_SUITE_SLOTS", None)
         e.update(env)
         r = subprocess.run(["bash", "-c", 'source "$G"; suite_slots'], env=dict(e, G=GUARD),
                            capture_output=True, text=True, timeout=30)
@@ -220,10 +220,10 @@ class SlotsFile(Base):
         self.assertEqual(self.slots(), "3")
 
     def test_env_without_file(self):
-        self.assertEqual(self.slots(WUBER_SUITE_SLOTS="5"), "5")
+        self.assertEqual(self.slots(WAPPI_SUITE_SLOTS="5"), "5")
 
     def test_file_wins_over_env(self):
-        self.assertEqual(self.slots("2\n", WUBER_SUITE_SLOTS="5"), "2")
+        self.assertEqual(self.slots("2\n", WAPPI_SUITE_SLOTS="5"), "2")
 
     def test_file_edges_and_crlf(self):
         self.assertEqual(self.slots("1\r\n"), "1")
@@ -231,13 +231,13 @@ class SlotsFile(Base):
 
     def test_bad_file_falls_back_to_env_then_three(self):
         for bad in ("0\n", "9\n", "abc\n", "", "-1\n", "100\n"):
-            self.assertEqual(self.slots(bad, WUBER_SUITE_SLOTS="4"), "4", repr(bad))
+            self.assertEqual(self.slots(bad, WAPPI_SUITE_SLOTS="4"), "4", repr(bad))
             self.assertEqual(self.slots(bad), "3", repr(bad))
 
     def test_no_lock_folder_ignores_file(self):
         e = self.env()
-        e.pop("WUBER_SUITE_LOCK", None)
-        r = subprocess.run(["bash", "-c", 'source "$G"; suite_slots'], env=dict(e, G=GUARD, WUBER_SUITE_SLOTS="4"),
+        e.pop("WAPPI_SUITE_LOCK", None)
+        r = subprocess.run(["bash", "-c", 'source "$G"; suite_slots'], env=dict(e, G=GUARD, WAPPI_SUITE_SLOTS="4"),
                            capture_output=True, text=True, timeout=30)
         self.assertEqual(r.stdout.strip(), "4")
 
@@ -253,7 +253,7 @@ class SlotsFile(Base):
             with open(os.path.join(lk, "slots.txt"), "w") as f:
                 f.write("1\n")
             out = {}
-            th = threading.Thread(target=lambda: out.update(r=self.run_suite(t, WUBER_SUITE_LOCK=lk, WUBER_SUITE_CACHE=self.cache)))
+            th = threading.Thread(target=lambda: out.update(r=self.run_suite(t, WAPPI_SUITE_LOCK=lk, WAPPI_SUITE_CACHE=self.cache)))
             th.start()
             time.sleep(3)
             self.assertTrue(th.is_alive(), "waits while the one slot is taken")

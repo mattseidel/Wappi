@@ -1,9 +1,9 @@
 -- The layout checker's "covered" kind (job 211, group C; the covered-button / topmost check).
--- At every shot: every drawn, mouse-enabled Wuber button (Button / CheckButton) with, at its centre or near one of its edges (Top.POINTS),
--- another mouse-taking visible frame drawn above it (higher strata or level; Wuber's, another addon's or the game's) is a problem: a click on the
+-- At every shot: every drawn, mouse-enabled Wappi button (Button / CheckButton) with, at its centre or near one of its edges (Top.POINTS),
+-- another mouse-taking visible frame drawn above it (higher strata or level; Wappi's, another addon's or the game's) is a problem: a click on the
 -- button would go to the frame above (the Tips card over Settings' back chevron, run 1). One hit a button.
 -- The rule is tests/lib/topmost.lua's (job 206 BS1, used by tests/bs), asked for every button at once: the frames that take the
--- mouse are listed one time a shot. The hits are shaped like E.check's. Frames of the Lab (names starting "WuberLab": the tour's own catcher) are not counted as covers.
+-- mouse are listed one time a shot. The hits are shaped like E.check's. Frames of the Lab (names starting "WappiLab": the tour's own catcher) are not counted as covers.
 --   local Top = dofile(root .. "/tests/layout/topmost.lua")
 --   Top.hits(H, E, client)            -> { { kind = "covered", what, detail, key }, ... }
 --   Top.wrap(H, E)                    -> makes E.check add them to its hits; returns an undo function
@@ -76,7 +76,7 @@ function Top.hits(H, E, c)
 	local ignore = {}
 	for _, f in ipairs(c.frames) do
 		local nm = S[f].name
-		if nm and nm:find("^WuberLab") then ignore[f] = true end
+		if nm and nm:find("^WappiLab") then ignore[f] = true end
 	end
 	-- every frame that can take a click now, the highest first (a secure click button lies on the control it clicks for, by design:
 	-- UI.Secure, Drive.Button)
@@ -92,7 +92,7 @@ function Top.hits(H, E, c)
 	for i, f in ipairs(c.frames) do
 		local s = S[f]
 		local ot = s and s.otype
-		if (ot == "Button" or ot == "CheckButton") and E.tagOf(f) == "Wuber" and f:IsMouseEnabled() == true
+		if (ot == "Button" or ot == "CheckButton") and E.tagOf(f) == "Wappi" and f:IsMouseEnabled() == true
 			and H.visible(f) and (f:GetEffectiveAlpha() or 0) > MIN_ALPHA then
 			local r = H.rect(f)
 			local sw, sh = c.env.UIParent:GetWidth(), c.env.UIParent:GetHeight()

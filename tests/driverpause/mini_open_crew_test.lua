@@ -15,7 +15,7 @@ local function setup(group)
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local w = T.newWorld()
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } } } } })
+		saved = { Wappi = { chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } } } } })
 	a.crewRule = true
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	w:addBot(CAL, { spot = SPOT, class = "MAGE" })
@@ -27,7 +27,7 @@ local function setup(group)
 	DR.Button.Floating = function() return true end
 	DR.Button.KeepClosed(true)
 	w:advance(1)
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	ok(DR.button and DR.button:IsShown(), "the floating button shows while closed (keep closed)")
 	return w, a, DR
 end
@@ -40,7 +40,7 @@ local function mini(a)
 end
 
 local function tipText(b)
-	local tip = b.wuberTip
+	local tip = b.wappiTip
 	if not tip then return nil end
 	if type(tip.text) == "function" then return tip.text() end
 	return tip.text

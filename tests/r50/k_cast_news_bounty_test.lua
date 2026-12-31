@@ -19,7 +19,7 @@ local function castSetup()
 	lock.W.Listen("DRIVE_RITUAL", function(name, phase, data)
 		if phase == "h" and type(data) == "table" then helped[#helped + 1] = tostring(data.helperName or data.helper) end
 	end)
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.WappiDriveButton
 	assert(b and H.visible(b), "the big button is not shown")
 	lock:click(b)
 	w:advance(1)
@@ -32,7 +32,7 @@ local function token(lock, name)
 	error("no party token for " .. name)
 end
 
--- guard: the ritual itself (spell 698) held 3 s by a member without Wuber is still a helper
+-- guard: the ritual itself (spell 698) held 3 s by a member without Wappi is still a helper
 test("r50 K: a group member holding the ritual channel 3 s is still credited as a helper (AU24-06 neighbour)", function()
 	local w, lock, helped = castSetup()
 	lock:fire("UNIT_SPELLCAST_CHANNEL_START", token(lock, "Bob Helper"), "Bob-r", 698)

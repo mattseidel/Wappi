@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Core/Stats.lua, Wuber/Core/Wrapped.lua, Wuber/Core/Places.lua.
+-- Mutation run guards for Wappi/Core/Stats.lua, Wappi/Core/Wrapped.lua, Wappi/Core/Places.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -12,7 +12,7 @@ end
 
 -- Core.Stats
 
--- guards Wuber/Core/Stats.lua:41 (return -> nil: DayInfo falls back to UTC days when date() is unavailable)
+-- guards Wappi/Core/Stats.lua:41 (return -> nil: DayInfo falls back to UTC days when date() is unavailable)
 test("mutation b6 core: DayInfo falls back to UTC day division when date is unavailable", function()
 	local w, c, W = setupClient()
 	local origDate = rawget(c.env, "date")
@@ -25,7 +25,7 @@ test("mutation b6 core: DayInfo falls back to UTC day division when date is unav
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Stats.lua:52 (return -> nil: PlaceKey falls back to lower() when NormPlace is absent)
+-- guards Wappi/Core/Stats.lua:52 (return -> nil: PlaceKey falls back to lower() when NormPlace is absent)
 test("mutation b6 core: PlaceKey falls back to lowercase when NormPlace is absent", function()
 	local w, _, W = setupClient()
 	local origExact, origNorm = W.ExactPlace, W.NormPlace
@@ -36,8 +36,8 @@ test("mutation b6 core: PlaceKey falls back to lowercase when NormPlace is absen
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Stats.lua:74 (drop statement: flightSaved not accumulated for exact flights)
--- guards Wuber/Core/Stats.lua:75 (swap or->and: flightRides not accumulated for exact flights)
+-- guards Wappi/Core/Stats.lua:74 (drop statement: flightSaved not accumulated for exact flights)
+-- guards Wappi/Core/Stats.lua:75 (swap or->and: flightRides not accumulated for exact flights)
 test("mutation b6 core: AddTrip accumulates flightSaved and flightRides only for exact flightCost", function()
 	local w, c, W = setupClient()
 	W.InitDB()
@@ -49,10 +49,10 @@ test("mutation b6 core: AddTrip accumulates flightSaved and flightRides only for
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Stats.lua:192 (swap or->and: RiderLabel loses tier/rides parsing)
--- guards Wuber/Core/Stats.lua:193 (local value -> nil: RiderLabel parts table nil)
--- guards Wuber/Core/Stats.lua:195 (cmp ==->~=: RiderLabel pluralization wrong)
--- guards Wuber/Core/Stats.lua:196 (return -> nil: RiderLabel returns nil)
+-- guards Wappi/Core/Stats.lua:192 (swap or->and: RiderLabel loses tier/rides parsing)
+-- guards Wappi/Core/Stats.lua:193 (local value -> nil: RiderLabel parts table nil)
+-- guards Wappi/Core/Stats.lua:195 (cmp ==->~=: RiderLabel pluralization wrong)
+-- guards Wappi/Core/Stats.lua:196 (return -> nil: RiderLabel returns nil)
 test("mutation b6 core: RiderLabel formats tier and singular or plural ride count", function()
 	local w, _, W = setupClient()
 	eq(W.RiderLabel(3, 31), "Gold rider \194\183 31 rides", "tier 3 and plural rides")
@@ -62,11 +62,11 @@ test("mutation b6 core: RiderLabel formats tier and singular or plural ride coun
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Stats.lua:209 (cmp ~=->==: RankOf rejects valid numbers or accepts invalid)
--- guards Wuber/Core/Stats.lua:210 (local value -> nil: RankOf rung nil)
--- guards Wuber/Core/Stats.lua:212 (cmp >=-><: RankOf picks wrong rung)
--- guards Wuber/Core/Stats.lua:214 (local value -> nil: RankOf nxt nil)
--- guards Wuber/Core/Stats.lua:215 (return -> nil: RankOf returns nil)
+-- guards Wappi/Core/Stats.lua:209 (cmp ~=->==: RankOf rejects valid numbers or accepts invalid)
+-- guards Wappi/Core/Stats.lua:210 (local value -> nil: RankOf rung nil)
+-- guards Wappi/Core/Stats.lua:212 (cmp >=-><: RankOf picks wrong rung)
+-- guards Wappi/Core/Stats.lua:214 (local value -> nil: RankOf nxt nil)
+-- guards Wappi/Core/Stats.lua:215 (return -> nil: RankOf returns nil)
 test("mutation b6 core: RankOf returns rung, title and next threshold or nil on invalid input", function()
 	local w, _, W = setupClient()
 	eq(W.RankOf(-1), nil, "negative count rejected")
@@ -97,7 +97,7 @@ end)
 
 -- Core.Wrapped
 
--- guards Wuber/Core/Wrapped.lua:79 (return -> nil: dayOf falls back to floor(at/86400) without W.DayInfo)
+-- guards Wappi/Core/Wrapped.lua:79 (return -> nil: dayOf falls back to floor(at/86400) without W.DayInfo)
 test("mutation b6 core: Wrapped.Month computes streak when W.DayInfo is absent", function()
 	local w, c, W = setupClient()
 	W.InitDB()
@@ -119,8 +119,8 @@ end)
 
 -- Core.Places
 
--- guards Wuber/Core/Places.lua:302 (return -> nil: DestHere returns Unknown when no location APIs answer)
--- guards Wuber/Core/Places.lua:319 (return -> nil: ZoneHere falls back to DestHere when zone text is missing)
+-- guards Wappi/Core/Places.lua:302 (return -> nil: DestHere returns Unknown when no location APIs answer)
+-- guards Wappi/Core/Places.lua:319 (return -> nil: ZoneHere falls back to DestHere when zone text is missing)
 test("mutation b6 core: DestHere returns Unknown and ZoneHere falls back to DestHere when zone text missing", function()
 	local w, c, W = setupClient()
 	local origSub, origReal, origZone, origBest =
@@ -140,7 +140,7 @@ test("mutation b6 core: DestHere returns Unknown and ZoneHere falls back to Dest
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Places.lua:335 (cmp ==->~=: ALLOWED_OWN ignored when own=true)
+-- guards Wappi/Core/Places.lua:335 (cmp ==->~=: ALLOWED_OWN ignored when own=true)
 test("mutation b6 core: SentenceSpam allows ALLOWED_OWN words only when own is true", function()
 	local w, _, W = setupClient()
 	eq(W.SentenceSpam("WTS summon to Ratchet", true), nil, "WTS allowed in own sentence")
@@ -148,8 +148,8 @@ test("mutation b6 core: SentenceSpam allows ALLOWED_OWN words only when own is t
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Places.lua:363 (cmp ==->~=: .org web address allowed as place nickname)
--- guards Wuber/Core/Places.lua:364 (return -> nil: ALLOWED_PLACES nickname not stripped in sentence)
+-- guards Wappi/Core/Places.lua:363 (cmp ==->~=: .org web address allowed as place nickname)
+-- guards Wappi/Core/Places.lua:364 (return -> nil: ALLOWED_PLACES nickname not stripped in sentence)
 test("mutation b6 core: SentenceSpam allows org as place nickname but blocks .org web address", function()
 	local w, _, W = setupClient()
 	eq(W.SentenceSpam("summon to org ready", false), nil, "plain org allowed in sentence")
@@ -157,18 +157,18 @@ test("mutation b6 core: SentenceSpam allows org as place nickname but blocks .or
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Places.lua:389 (return -> nil: spaced short tokens forming blocked word before long token ignored)
+-- guards Wappi/Core/Places.lua:389 (return -> nil: spaced short tokens forming blocked word before long token ignored)
 test("mutation b6 core: SpamReason catches spaced short-token spam followed by a normal word", function()
 	local w, _, W = setupClient()
 	eq(W.SpamReason("g o l d express"), "word", "spaced blocked word before normal word is caught")
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Places.lua:582 (swap and->or: TravelSaved skips crossing when W.Faction is nil)
--- guards Wuber/Core/Places.lua:584 (cmp ==->~=: TravelSaved skips faction crossing)
--- guards Wuber/Core/Places.lua:589 (cmp ==->~=: TravelSaved skips reverse crossing direction)
--- guards Wuber/Core/Places.lua:593 (local value -> nil: TravelSaved crossing time nil)
--- guards Wuber/Core/Places.lua:594 (cmp <->>=: TravelSaved picks slowest crossing instead of quickest)
+-- guards Wappi/Core/Places.lua:582 (swap and->or: TravelSaved skips crossing when W.Faction is nil)
+-- guards Wappi/Core/Places.lua:584 (cmp ==->~=: TravelSaved skips faction crossing)
+-- guards Wappi/Core/Places.lua:589 (cmp ==->~=: TravelSaved skips reverse crossing direction)
+-- guards Wappi/Core/Places.lua:593 (local value -> nil: TravelSaved crossing time nil)
+-- guards Wappi/Core/Places.lua:594 (cmp <->>=: TravelSaved picks slowest crossing instead of quickest)
 test("mutation b6 core: TravelSaved uses quickest faction crossing in both directions", function()
 	local w, c, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde" })
 	-- Orgrimmar (Kalimdor) -> Undercity (Eastern Kingdoms) uses Horde zeppelin
@@ -193,7 +193,7 @@ test("mutation b6 core: TravelSaved uses quickest faction crossing in both direc
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Places.lua:592 (swap and->or: TravelSaved matches crossing when only one continent matches)
+-- guards Wappi/Core/Places.lua:592 (swap and->or: TravelSaved matches crossing when only one continent matches)
 test("mutation b6 core: TravelSaved ignores crossings with missing port coords or non-matching third continent", function()
 	local w, c, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde" })
 	local origPW = W.PlaceWorld

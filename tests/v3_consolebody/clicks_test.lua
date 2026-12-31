@@ -71,8 +71,8 @@ test("v3 clicks: the second click of a double click never reaches the riders und
 	local cases = {
 		{ "the last leaver, Dismiss", leaver, function(v) return v.leftEarly.rows[1].dismiss end, "dismiss cal rider" },
 		{ "the last leaver, Block", leaver, function(v) return v.leftEarly.rows[1].block end, "block cal rider" },
-		{ "WUBER HOUR, Not today", function() return { hour = true } end, function(v) return v.wuberHourCard.skipBtn end, "hour no" },
-		{ "WUBER HOUR, Join today", function() return { hour = true } end, function(v) return v.wuberHourCard.joinBtn end, "hour yes" },
+		{ "WAPPI HOUR, Not today", function() return { hour = true } end, function(v) return v.wappiHourCard.skipBtn end, "hour no" },
+		{ "WAPPI HOUR, Join today", function() return { hour = true } end, function(v) return v.wappiHourCard.joinBtn end, "hour yes" },
 		{ "after the raid, Not now", function() return { raidCard = true } end, function(v) return v.raidCard.skipBtn end, "raid no" },
 		{ "after the raid, Open for 15 minutes", function() return { raidCard = true, closed = true } end, function(v) return v.raidCard.openBtn end, "raid yes" },
 		{ "the listing, Remove", function() return { finder = "listed" } end, function(v) return v.gf.remove end, "delist" },
@@ -87,7 +87,7 @@ test("v3 clicks: the second click of a double click never reaches the riders und
 			D[card] = function() return false end
 			did[#did + 1] = say
 		end end
-		DR.WuberHourSkipToday, DR.WuberHourJoinToday = away("ShowWuberHourCard", "hour no"), away("ShowWuberHourCard", "hour yes")
+		DR.WappiHourSkipToday, DR.WappiHourJoinToday = away("ShowWappiHourCard", "hour no"), away("ShowWappiHourCard", "hour yes")
 		watch(a, did)
 		local no, yes = away("ShowRaidCard", "raid no"), away("ShowRaidCard", "raid yes")
 		D.DismissRaidCard = function() no() D.Refresh() end
@@ -276,16 +276,16 @@ test("v3 clicks: nothing ever holds the big button back", function()
 	local big = a.W.Drive.button
 	eq(s.Shows("big", big, "summon dan hill"), false)
 	eq(s.Shows("big", big, "summon eve moss"), false, "it means somebody else now, and still takes its click")
-	eq(big.wuberRest, nil, "no frame lies on it")
+	eq(big.wappiRest, nil, "no frame lies on it")
 	s.draw()
 	local slot = a:topAt(v.slot)
 	a:clickOn(s.skip)
-	ok(s.skip.wuberRest:IsShown(), "control: Skip waits")
+	ok(s.skip.wappiRest:IsShown(), "control: Skip waits")
 	eq(a:topAt(v.slot), slot, "the big button's place takes what it took")
 	w:enterCombat(a)
 	w:advance(1)
 	a:clickOn(s.skip)
-	ok(s.skip.wuberRest:IsShown(), "in a fight as well")
+	ok(s.skip.wappiRest:IsShown(), "in a fight as well")
 	eq(#(a.blocked or {}), 0, "without a protected call")
 	T.clean(w)
 end)

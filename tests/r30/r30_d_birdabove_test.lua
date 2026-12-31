@@ -1,6 +1,6 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
--- Skip the bird card: never under the Wuber window (HUNT-02). The card stands beside the
+-- Skip the bird card: never under the Wappi window (HUNT-02). The card stands beside the
 -- flight map and is placed again with a window over the whole screen.
 local function box(l, b, w, h, strata, level)
 	local f = { l = l, b = b, w = w, h = h, strata = strata, level = level or 1, shown = true }
@@ -18,7 +18,7 @@ local function box(l, b, w, h, strata, level)
 	function f.SetPoint(self, ...) f.pt = { ... } end
 	return f
 end
-test("r30 d: the Skip the bird card is above the Wuber window when no spot is clear of it", function()
+test("r30 d: the Skip the bird card is above the Wappi window when no spot is clear of it", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768 })
 	w:advance(15)

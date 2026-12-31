@@ -37,7 +37,7 @@ test("carbon270 gifted: arrived gifted rider closes Last ride, frees a full-part
 	DR.SetLastRide(false)
 
 	-- 2. Giving Dan the ride makes him finished in group: full 5/5 party frees 1 seat and Plan uninvites Dan for Eve
-	if DR.trade then a.env.CloseTrade() w:advance(0.5) end -- (Wuber opened it a second after the landing; with a trade open a gift stands at once)
+	if DR.trade then a.env.CloseTrade() w:advance(0.5) end -- (Wappi opened it a second after the landing; with a trade open a gift stands at once)
 	ok(DR.GiftRide(dan, true), "Dan's ride is given")
 	eq(#DR.FinishedInGroup(), 0, "not taken out of the group while Undo is there")
 	DR.GiftSettle(dan) -- (its seconds are over)

@@ -20,7 +20,7 @@ test("r31 e HUNT-88: the Crew screen shows 'not heard lately · not in your grou
 	local row = W.Driver.ui.subs.crew.members.list[1]
 	ok(row.sub:GetText():find("not heard lately", 1, true) and row.sub:GetText():find("not in your group", 1, true), "text: " .. tostring(row.sub:GetText()))
 	local tr = H.truncation(row.sub, true)
-	ok(tr == nil, "the line is not cut" .. (tr and (" need " .. tostring(tr.need) .. " room " .. tostring(tr.room) .. " lines " .. tostring(tr.lines) .. " max " .. tostring(tr.max) .. " wrapOn " .. tostring(row.sub.wuberWrapOn) .. " h " .. tostring(row.sub:GetHeight())) or ""))
+	ok(tr == nil, "the line is not cut" .. (tr and (" need " .. tostring(tr.need) .. " room " .. tostring(tr.room) .. " lines " .. tostring(tr.lines) .. " max " .. tostring(tr.max) .. " wrapOn " .. tostring(row.sub.wappiWrapOn) .. " h " .. tostring(row.sub:GetHeight())) or ""))
 	ok(row:GetHeight() >= 60, "card height " .. tostring(row:GetHeight()))
 	T.clean(w)
 end)

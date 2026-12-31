@@ -1,10 +1,10 @@
 # Field notes: the WoW Forever client
 
-These are notes from building Wuber for WoW Forever (interface 16001), shared in case they help other addon authors. Some entries are proven in our own game tests; some are read from other addons' public code and are marked as not proven. The client changes, so check in game before you build on any of them.
+These are notes from building Wappi for WoW Forever (interface 16001), shared in case they help other addon authors. Some entries are proven in our own game tests; some are read from other addons' public code and are marked as not proven. The client changes, so check in game before you build on any of them.
 
 **The client.** World of Warcraft: Forever, client 1.60.1, TOC `## Interface: 16001`, Lua 5.1. Builds named in the notes: 70938 (before 13 Nov 2026), 70959 (13 Nov 2026, whose update added new addon restrictions) and 71037 (20 Nov 2026). The client runs on a modern retail-style client, so modern addon rules (secret values, chat lockdown in encounters) apply.
 
-**How each entry is written.** The rule in one line; what happens if you break it ("Break it"); how it was found ("Found"); what guards it in Wuber's own tools ("Guard"). The labels matter:
+**How each entry is written.** The rule in one line; what happens if you break it ("Break it"); how it was found ("Found"); what guards it in Wappi's own tools ("Guard"). The labels matter:
 - **Proven in game** means we saw it in the real client.
 - **From our design notes** means we wrote it down while planning and the notes record no game test of it.
 - **Seen in other addons' code, not yet proven** (sections 12 and 13) means we read it in other Forever addons' public code, or in the game's own public UI code, and have not measured it ourselves.
@@ -38,7 +38,7 @@ Contents: 1. Lua and loading. 2. Frames, text and animation. 3. Secure actions, 
 
 **1.4 A new file needs a full game restart.**
 - Rule: `/reload` does not load a file that the TOC newly lists. Say "restart the game" in the release notes of any build that adds a file.
-- Break it: a half-loaded addon after a /reload. Wuber shows a "restart the game to finish updating" toast, and its new code skips quietly when the new file is missing.
+- Break it: a half-loaded addon after a /reload. Wappi shows a "restart the game to finish updating" toast, and its new code skips quietly when the new file is missing.
 - Found: proven in game many times.
 - Guard: nothing in game; the release notes must say it.
 
@@ -46,7 +46,7 @@ Contents: 1. Lua and loading. 2. Frames, text and animation. 3. Secure actions, 
 - Rule: code wrapped in `pcall` (most window code, every handler) fails without a word.
 - Break it: a feature quietly missing, or a forbidden call that never shows in tests.
 - Found: a typo in pcall'd window code was silent in game; a forbidden call inside pcall could pass our offline suite.
-- Guard: Wuber's fake game records violations even under pcall and the test fails; its strict widget API names an unknown method.
+- Guard: Wappi's fake game records violations even under pcall and the test fails; its strict widget API names an unknown method.
 
 **1.6 Addons load by name, with their dependencies first.**
 - Rule: do not rely on loading before another addon unless you list it as a dependency.
@@ -74,7 +74,7 @@ Contents: 1. Lua and loading. 2. Frames, text and animation. 3. Secure actions, 
 - Rule: do not change a texture's alpha (`SetVertexColor` alpha or the texture's `SetAlpha`) at the moment a fade plays; show or hide a second texture instead. The colour (r, g, b) does change.
 - Break it: a tab or pill keeps its old look: a tab stays lit after you leave it, or turns into a solid white pill.
 - Found: two bugs in game (20 Nov), then a four-swatch probe in game on 20 Nov: plain faint, hidden-frame faint, under-animation solid, hidden-texture faint. So a drawn-then-hidden frame and a hidden texture do take the change; only the animation case is ignored. A frame's or a font string's own `SetAlpha` was not probed.
-- Guard: Wuber's fake game holds the alpha during an animation.
+- Guard: Wappi's fake game holds the alpha during an animation.
 
 **2.3 The addon's own font loads after login; text laid out before then keeps the wrong widths.**
 - Rule: set every text again once the addon's font has loaded (and once more a second later for shown ones). Setting the same text again changes nothing: the text must really change, or be set after the font is ready.
@@ -218,14 +218,14 @@ Contents: 1. Lua and loading. 2. Frames, text and animation. 3. Secure actions, 
 - Guard: the fake game echoes channel messages to the sender.
 
 **4.5 Joining a custom channel takes care.**
-- Rule: join with `JoinTemporaryChannel` (or `JoinChannelByName`) only after `GetChannelList()` shows one of the game's own channels by name (General, Trade and the rest, in every language), or after a minute with none, so General and Trade keep /1 and /2; the 10 s fallback let a player's slow login give Wuber /1 (5 Dec 2026). `GetChannelName` returns 0 until joined. A loading screen can drop the channel: check every 30 s. A player has at most 10 channels. Hide it from the chat windows.
+- Rule: join with `JoinTemporaryChannel` (or `JoinChannelByName`) only after `GetChannelList()` shows one of the game's own channels by name (General, Trade and the rest, in every language), or after a minute with none, so General and Trade keep /1 and /2; the 10 s fallback let a player's slow login give Wappi /1 (5 Dec 2026). `GetChannelName` returns 0 until joined. A loading screen can drop the channel: check every 30 s. A player has at most 10 channels. Hide it from the chat windows.
 - Break it: the addon cannot hear anyone; the player's channel numbers shift. A login check that runs before the join says the network failed: re-check about 60 s after login.
-- Found: proven 17 Nov; an in-game test on 18 Nov. Proven: a fresh login has no channel at all until about 3 s after the loading screen, and a channel joined then takes the next free number. Guessed (5 Dec 2026, from one player's report and other addons' code): a game channel whose number is taken takes the lowest free one, Trade comes in later on entering a city, and `C_ChatInfo.SwapChatChannelsByChannelIndex` (on this client's interface, used by another addon) moves Wuber's channel back after them; never measured by us.
+- Found: proven 17 Nov; an in-game test on 18 Nov. Proven: a fresh login has no channel at all until about 3 s after the loading screen, and a channel joined then takes the next free number. Guessed (5 Dec 2026, from one player's report and other addons' code): a game channel whose number is taken takes the lowest free one, Trade comes in later on entering a city, and `C_ChatInfo.SwapChatChannelsByChannelIndex` (on this client's interface, used by another addon) moves Wappi's channel back after them; never measured by us.
 - Guard: the fake game (join delay, 10 channels, dropped channels after a loading screen, game channels taking the lowest free number); tests/look260/channel_slot_test.lua.
 
 **4.6 One custom channel reaches every layer and internal realm copy.** (Contradicted for live realms by 13.1.)
 - Rule: a channel beacon is heard across the realm's hidden copies; whispers are only a backup.
-- Break it: n/a. Wuber's help page told players the opposite for a day.
+- Break it: n/a. Wappi's help page told players the opposite for a day.
 - Found: **our notes changed their mind.** On 17-18 Nov they said channels split across Forever's internal realms. On 20 Nov a channel beacon was seen crossing between two internal realms in an in-game test, and the help text was rewritten. Section 13.1 adds that other addons report live realms refusing or dropping channel addon messages, which would undercut this.
 - Guard: nothing. Test it in game with characters on different copies.
 
@@ -245,7 +245,7 @@ Contents: 1. Lua and loading. 2. Frames, text and animation. 3. Secure actions, 
 - Rule: call `C_ChatInfo.PerformEmote(token, name)` (fall back to `DoEmote`). The second argument aims it at a player by name without changing the target. It fires from a `C_Timer` callback with no key press.
 - Break it: the notes do not say what happens with `DoEmote` alone.
 - Found: proven in game by a user of our other addon, 10 Nov.
-- Guard: nothing in Wuber. Test it in game.
+- Guard: nothing in Wappi. Test it in game.
 
 **4.10 Chat may lock down in encounters.**
 - Rule: gate anything automatic on "not in lockdown, not in combat".
@@ -279,7 +279,7 @@ Contents: 1. Lua and loading. 2. Frames, text and animation. 3. Secure actions, 
 - Rule: never call `C_TradeInfo.SetTradeMoney`; the old global `SetTradeMoney` no longer exists. Tell the player what to type instead.
 - Break it: ADDON_ACTION_FORBIDDEN ("only available to the Blizzard UI").
 - Found: proven in game, 17-18 Nov.
-- Guard: the fake game raises it; Wuber's code rules forbid the name.
+- Guard: the fake game raises it; Wappi's code rules forbid the name.
 
 **5.4 A client update can add restrictions without notice.**
 - Rule: after every client update, play once with the taint log on before trusting a release.
@@ -301,7 +301,7 @@ See also 13.10: another addon's code says `C_BattleNet.SearchFriends` is forbidd
 
 **6.2 PLAYER_ENTERING_WORLD tells a login from a reload.**
 - Rule: if a feature should run "once per login", remember the login until the feature has really run: a player may /reload before using it.
-- Break it: Wuber's login tip never showed: the tester reloaded 60 s after login, before opening the window, and the rule "a reload is not a login" switched the tip off for the session.
+- Break it: Wappi's login tip never showed: the tester reloaded 60 s after login, before opening the window, and the rule "a reload is not a login" switched the tip off for the session.
 - Found: an in-game failure, 21 Nov.
 - Guard: nothing in the client. Test the "reload before first use" path offline and in game.
 
@@ -313,7 +313,7 @@ See also 13.10: another addon's code says `C_BattleNet.SearchFriends` is forbidd
 
 **6.4 A default saved as a value cannot later be told from the player's choice.**
 - Rule: leave defaults unsaved (nil means "default"), so a new default can reach everyone.
-- Break it: Wuber once had to switch a setting off for everyone, because its old default "on" was saved for every player.
+- Break it: Wappi once had to switch a setting off for everyone, because its old default "on" was saved for every player.
 - Found: our own release history.
 - Guard: nothing. A design rule.
 
@@ -365,13 +365,13 @@ See also 13.10: another addon's code says `C_BattleNet.SearchFriends` is forbidd
 - Rule: files are named `WoWScrnShot_MMDDYY_HHMMSS.jpg`. Wait at least 1.1 s and a new clock second between shots.
 - Break it: a second shot in the same second overwrites the first (3 shots of one tour had no file).
 - Found: our in-game photo tour, 19 Nov.
-- Guard: Wuber's test addon takes at most one shot a second.
+- Guard: Wappi's test addon takes at most one shot a second.
 
 **8.2 Wait for the game to say a shot is saved.**
 - Rule: wait for `SCREENSHOT_SUCCEEDED` or `SCREENSHOT_FAILED` before changing the screen.
 - Break it: shots taken mid-animation, or lost.
 - Found: our in-game photo tours.
-- Guard: Wuber's test addon waits for it (up to 2 s).
+- Guard: Wappi's test addon waits for it (up to 2 s).
 
 **8.3 Screenshots from a timer worked in our tour.**
 - Rule: a photo tour can shoot from timers; keep a click-per-shot fallback.
@@ -388,7 +388,7 @@ See also 13.10: another addon's code says `C_BattleNet.SearchFriends` is forbidd
 **8.5 Hiding the game's UI hides your own frames too.**
 - Rule: frames are children of UIParent; hiding it hides them. Moving frames that hold secure buttons to another parent is not something an addon should do. Ask the player to close other windows instead.
 - Break it: an empty screenshot.
-- Found: building Wuber's test addon.
+- Found: building Wappi's test addon.
 - Guard: nothing.
 
 **8.6 GetTime counts from start-up; time() is the real clock.**
@@ -400,7 +400,7 @@ See also 13.10: another addon's code says `C_BattleNet.SearchFriends` is forbidd
 **8.7 Several game windows on one PC share one clock.**
 - Rule: logs from several windows can be merged by time.
 - Break it: n/a.
-- Found: building Wuber's test addon.
+- Found: building Wappi's test addon.
 - Guard: n/a.
 
 **8.8 An addon can see the game's and other addons' frames, and should keep clear of them.**
@@ -422,7 +422,7 @@ See also 13.10: another addon's code says `C_BattleNet.SearchFriends` is forbidd
 **9.2 Nameplates: one anchor, never read their size, check IsForbidden.**
 - Rule: one `SetPoint("BOTTOM", plate, "TOP", 0, gap)` and an explicit `SetSize`; never read a plate's size, scale or position (it can be secret); check `IsForbidden()` (instance plates); release on NAME_PLATE_UNIT_REMOVED (unit tokens are reused); change nameplate settings only out of combat and only when the player asks.
 - Break it: a secret-value error; "Attempt to access forbidden object from code tainted by an AddOn"; a badge on the wrong player.
-- Found: nameplate work in our other addon, adopted by Wuber.
+- Found: nameplate work in our other addon, adopted by Wappi.
 - Guard: the fake game (reading plate geometry is a violation; forbidden plates raise; tokens are reused).
 
 **9.3 The friendly-nameplate setting's name is not confirmed.**
@@ -447,7 +447,7 @@ See also 13.10: another addon's code says `C_BattleNet.SearchFriends` is forbidd
 - Rule: label errors by the addon that raised them.
 - Break it: a UI addon's own errors after a group member left were logged as the addon under test.
 - Found: an in-game test.
-- Guard: Wuber's test addon names the other addon in its log.
+- Guard: Wappi's test addon names the other addon in its log.
 
 **9.7 Players multibox.**
 - Rule: test with several windows of one player at once: key broadcasting clicks the same button in every window, and followers target the main.
@@ -479,7 +479,7 @@ From the notes only. "Proven" means seen working (or refused) in this client.
 - `BackdropTemplate`, a NineSlice tooltip back, modern animation groups (proven).
 - `TooltipDataProcessor` and `Enum.TooltipDataType` (our fake's default; not proven here).
 - `AddonCompartmentFrame:RegisterAddon` (used from Lua; not recorded as proven).
-- `CreateLine` (Wuber's world map uses it; whether its dashes draw right has no recorded answer).
+- `CreateLine` (Wappi's world map uses it; whether its dashes draw right has no recorded answer).
 
 **In old guides, but missing or different here:**
 - The global `SetTradeMoney`: gone (proven).
@@ -495,7 +495,7 @@ From the notes only. "Proven" means seen working (or refused) in this client.
 
 ## 11. Checking a fake game against the real client
 
-Source: a research pass over Wuber's fake game, 23 Nov 2026, checked against the game's public UI source and API documentation. Evidence levels: "source" = Blizzard's own public code or API documentation for this build; "measured" = seen in the real client; "other addons" = code of other Forever addons; "wiki" = a wiki summary (weakest).
+Source: a research pass over Wappi's fake game, 23 Nov 2026, checked against the game's public UI source and API documentation. Evidence levels: "source" = Blizzard's own public code or API documentation for this build; "measured" = seen in the real client; "other addons" = code of other Forever addons; "wiki" = a wiki summary (weakest).
 
 **11.1 Check a fake against Blizzard's public UI source and API documentation before you trust it.**
 - Rule: Blizzard's UI code and machine-readable API documentation for this client are public (the `forever` branch of the `wow-ui-source` repository on GitHub; the research read version 1.60.1.71037). Keep a local text copy and look a call up there before you believe a fake or a guide. It settled about a third of our open questions with no game time. In the documentation, `MayReturnNothing`, `SecretArguments`, `HasRestrictions` and the event payload lists are the useful fields.
@@ -545,7 +545,7 @@ Source: a research pass over Wuber's fake game, 23 Nov 2026, checked against the
 - Rule: an addon may call `AcceptGroup` from the event and `C_SummonInfo.ConfirmSummon` from a timer with no click (measured: 32 of 32, and a timer call worked), a whisper from code worked, `GetRealmName` returned an empty string on build 71037, and `UnitFullName`'s second value is the surname, not the realm. Do not make the realm name part of a rule or a key without a fallback. `AcceptTrade` still needs a click. GUILD and CHANNEL chat from a timer were reported blocked by other authors; SAY, PARTY and RAID are unmeasured.
 - Break it: a code path guarded by a rule that is stricter or looser than the game.
 - Evidence: measured for the accepts and the realm; other addons for GUILD and CHANNEL.
-- Guard: Wuber still keeps the stricter rules. Verify a protected action in game once before you build on it.
+- Guard: Wappi still keeps the stricter rules. Verify a protected action in game once before you build on it.
 
 **11.9 Keep one list of what your fake is known to get wrong.**
 - Rule: when you find that your fake differs from the game, write it down with its evidence level; when you measure something, keep it as a fixture named after the client build, and make a test fail when the fake disagrees. Fixtures that the fake itself produced are not facts about the client: do not quote them as real. A new client build means: run your measuring check again and read what changed.
@@ -642,7 +642,7 @@ Read on 24 Nov 2026 in the public code of 15 popular WoW Forever addons. Every e
 - Another addon reads the names with `C_ChatInfo.GetChannelRosterInfo(index, i)`.
 
 **13.9 "No player named" after a hidden whisper.**
-- Two addons note that a hidden addon whisper to someone who has logged off prints the "No player named ... is currently playing." line (`ERR_CHAT_PLAYER_NOT_FOUND_S`), which they hide only within a few seconds of their own whisper. Wuber already does this (see 4.8 and `Wuber/Net/Base.lua`).
+- Two addons note that a hidden addon whisper to someone who has logged off prints the "No player named ... is currently playing." line (`ERR_CHAT_PLAYER_NOT_FOUND_S`), which they hide only within a few seconds of their own whisper. Wappi already does this (see 4.8 and `Wappi/Net/Base.lua`).
 
 **13.10 Other client facts.**
 - Interface 16000-19999 means Forever, read from `GetBuildInfo`'s 4th return. `WOW_PROJECT_ID` is 18 on current builds and was 1 on build 69913.
@@ -650,14 +650,14 @@ Read on 24 Nov 2026 in the public code of 15 popular WoW Forever addons. Every e
 - One addon says `C_Timer` callbacks are strongly tainted, so a guild chat line sent from one is blocked, and that addon chat is blocked for a whole encounter. That is about guild chat lines; the same addon still sends addon messages from timers.
 - Posting to a public channel needs a hardware event; whispers do not.
 - Your own GUILD addon messages echo back (as in 4.4).
-- `C_BattleNet.SearchFriends` is forbidden on Forever. It is not in Wuber's forbidden list; Wuber does not use it.
+- `C_BattleNet.SearchFriends` is forbidden on Forever. It is not in Wappi's forbidden list; Wappi does not use it.
 - `SendChatMessage` refuses SAY and YELL outside instances, except from a secure macro click.
 - Missing on Forever: the global `LeaveParty` (use `C_PartyInfo.LeaveParty`), `MuteSoundFile`, `SetDesaturation`, `C_Seasons`.
-- Trial accounts cannot send addon whispers. This matches a note in Wuber's own `Wuber/Net/Transport.lua`. The Warcraft Wiki's page on `C_ChatInfo.SendAddonMessage` (read 17 Dec 2026) says more: since 1.60.1 (4 Nov 2026) trial and veteran accounts on Forever can send no addon message at all, so the party and raid channels are closed to them too. They still hear them. Not measured by us.
+- Trial accounts cannot send addon whispers. This matches a note in Wappi's own `Wappi/Net/Transport.lua`. The Warcraft Wiki's page on `C_ChatInfo.SendAddonMessage` (read 17 Dec 2026) says more: since 1.60.1 (4 Nov 2026) trial and veteran accounts on Forever can send no addon message at all, so the party and raid channels are closed to them too. They still hear them. Not measured by us.
 
 ## 14. Reported by another addon author, not proven on our side: layers and /who
 
-Added 5 Dec 2026. Another Forever addon author shared notes on two things Wuber does not use yet. Every entry here is **reported by another addon author, not proven on our side**. It is written in our own words, and none of that addon's code or text is used. Each entry ends with the open questions and what the Lab's probes (the Game facts panel's "Layer check" and "Who probe", `lab/WuberLab/GameFacts6.lua`) will settle.
+Added 5 Dec 2026. Another Forever addon author shared notes on two things Wappi does not use yet. Every entry here is **reported by another addon author, not proven on our side**. It is written in our own words, and none of that addon's code or text is used. Each entry ends with the open questions and what the Lab's probes (the Game facts panel's "Layer check" and "Who probe", `lab/WappiLab/GameFacts6.lua`) will settle.
 
 **14.1 UnitPhaseReason may tell a party member on another layer from one on yours.**
 - Reported: calling `UnitPhaseReason` on a party member returns a number when that member is on another layer of the same zone, and nil when you share a layer, so an addon can ask a rider to wait a moment before the summon instead of casting a portal the rider cannot see. This matches 13.5 and the call named in 12.7.

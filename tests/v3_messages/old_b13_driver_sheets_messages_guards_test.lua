@@ -23,8 +23,8 @@ end
 -- UI.Driver.Messages
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Messages.lua:409 (SetTextColor red when length >= lim - 20)
--- guards Wuber/UI/Driver/Messages.lua:416 (show spam reason and disable Save)
+-- guards Wappi/UI/Driver/Messages.lua:409 (SetTextColor red when length >= lim - 20)
+-- guards Wappi/UI/Driver/Messages.lua:416 (show spam reason and disable Save)
 test("mutation b13 driver messages: preview disables Save on spam draft and turns meter red near limit", function()
 	local w, d, W = openDriverConsole(false)
 	W.Driver.ShowScreen("messages")
@@ -59,8 +59,8 @@ test("mutation b13 driver messages: preview disables Save on spam draft and turn
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Messages.lua:535 (swap and->or: onBack returns to list in Advanced mode, leaves in Simple mode)
--- guards Wuber/UI/Driver/Messages.lua:537 (return true->false: onBack returns true in Advanced mode)
+-- guards Wappi/UI/Driver/Messages.lua:535 (swap and->or: onBack returns to list in Advanced mode, leaves in Simple mode)
+-- guards Wappi/UI/Driver/Messages.lua:537 (return true->false: onBack returns true in Advanced mode)
 test("mutation b13 driver messages: onBack returns to list in Advanced mode and leaves in Simple mode", function()
 	local w, d, W = openDriverConsole(false)
 	W.Driver.ShowScreen("messages")
@@ -80,8 +80,8 @@ test("mutation b13 driver messages: onBack returns to list in Advanced mode and 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Messages.lua:606 (drop statement: Unblock button unblacklists the player)
--- guards Wuber/UI/Driver/Messages.lua:618 (right header shows blocked count)
+-- guards Wappi/UI/Driver/Messages.lua:606 (drop statement: Unblock button unblacklists the player)
+-- guards Wappi/UI/Driver/Messages.lua:618 (right header shows blocked count)
 test("mutation b13 driver messages: blocked screen shows count and Unblock removes player", function()
 	local w, d, W = openDriverConsole(false)
 	W.Drive.Blacklist("Bad Rider", "left unpaid")

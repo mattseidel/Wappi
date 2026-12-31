@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: Wappi Lab Bar (developer only - never ship)
+## Notes: A small bar of buttons for testing sessions: start/end a session, Huh, snap, the usage trail, reload. Needs Wappi Lab.
+## Author: Wappi
+## Version: 1.0.0
+## Dependencies: WappiLab
+## SavedVariablesPerCharacter: WappiLabBarDB
+## SavedVariables: WappiLabNetLog
+
+StepsData.lua
+ChanCheck.lua
+NetTest.lua
+NetAuto.lua
+NetFull.lua
+AutoHuh.lua
+Bar.lua

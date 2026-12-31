@@ -1,4 +1,4 @@
--- Wuber Eats 2.8.0, two things a break test found (lua tests/run.lua "eats break"):
+-- Wappi Eats 2.8.0, two things a break test found (lua tests/run.lua "eats break"):
 --   1. a ride or booking that starts puts the Mages and the order screen away, as the other cards give way
 --      (the card comes back, closed, when the ride or booking is over and an order or Mage is still there);
 --   2. the Mage hand-over's "Open trade" is the main action of its screen, so it is gold ("primary") when lit and "dark"
@@ -23,7 +23,7 @@ local function eatsWorld()
 	local m = w:addClient("Ana", { spot = "Orgrimmar", class = "MAGE", money = 100000, level = 60, spells = { 5504, 587 } })
 	local d = w:addClient("Zed", { spot = { mapID = 1452, x = 0.61, y = 0.38, zone = "Winterspring", sub = "Everlook" }, class = "WARLOCK", money = 100000, level = 60 })
 	local b = w:addClient("Bea", { spot = "Orgrimmar", class = "PRIEST", money = 100000, level = 60,
-		saved = { Wuber = { coach = true, helperNudgeOff = true, newsSeen = "2.8.0" } } })
+		saved = { Wappi = { coach = true, helperNudgeOff = true, newsSeen = "2.8.0" } } })
 	w:advance(0.1)
 	w:advance(2.5)
 	T.settle(w) -- wait for network join before the Mage sends its first beacon (off-net retry is 12s since 2.8.1)
@@ -61,7 +61,7 @@ test("eats break: a booking that starts puts the list of Mages and the order scr
 	eq(page.frame.wait:GetText(), b.W.L["Not during a ride"], "and the tab says why")
 	b.W.UI.Show("home")
 	w:advance(0.5)
-	local card = b.W.UI.state.screens.home.content.wuberEatsCard
+	local card = b.W.UI.state.screens.home.content.wappiEatsCard
 	ok(not (card and H.visible(card)), "nothing of it on Ride home")
 	eq(#w.errors, 0, "no error")
 	T.clean(w)
@@ -95,7 +95,7 @@ test("eats break: Open trade is gold (primary) when lit and dark when not", func
 	m:fire("PLAYER_TARGET_CHANGED")
 	w:advance(0.1)
 	local con = E.console(m)
-	local h = con and con.handover and con.handover.wuberHandover
+	local h = con and con.handover and con.handover.wappiHandover
 	ok(h and h.open and H.visible(h.open), "Open trade shows")
 	if not (h and h.open) then T.clean(w) return end
 	eq(h.lit, false, "not lit: no target")
@@ -104,7 +104,7 @@ test("eats break: Open trade is gold (primary) when lit and dark when not", func
 	m:fire("PLAYER_TARGET_CHANGED")
 	w:advance(0.1)
 	con = E.console(m)
-	h = con and con.handover and con.handover.wuberHandover
+	h = con and con.handover and con.handover.wappiHandover
 	eq(h and h.lit, true, "lit: the order's buyer is the target")
 	eq(h and h.open.style, "primary", "lit: gold, the main action of the screen")
 	T.clean(w)

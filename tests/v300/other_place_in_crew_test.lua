@@ -1,4 +1,4 @@
--- 3.0.0: a rider without Wuber has joined and then names another place, where nobody of the crew goes: no window of the crew offers to
+-- 3.0.0: a rider without Wappi has joined and then names another place, where nobody of the crew goes: no window of the crew offers to
 -- summon them any more, until they name ours or the driver wants them all the same.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

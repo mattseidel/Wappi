@@ -1,14 +1,14 @@
-"""tools/upload-hosts.py: upload a release's own Wuber zip to the addon sites (CurseForge, Wago Addons, WoWInterface).
+"""tools/upload-hosts.py: upload a release's own Wappi zip to the addon sites (CurseForge, Wago Addons, WoWInterface).
 
-    python tools/upload-hosts.py --zip Wuber-<x.y.z>.zip --version <x.y.z> --changelog <file.md>
+    python tools/upload-hosts.py --zip Wappi-<x.y.z>.zip --version <x.y.z> --changelog <file.md>
                                  [--beta] [--hosts curseforge,wago,wowi] [--dry-run] [--release-json <out.json>]
 
 The changelog: a docs/release-notes-<x.y.z>.md file is sent from below its first "---" line (the part that file says to paste into
 the CurseForge changelog box); any other file is sent whole.
 
 It sends the zip it is given, byte for byte (the zip tools/release.sh built from the tag and the maintainer attached to the GitHub
-release); it never builds one. Before anything is sent it checks the zip: every entry is under Wuber/ (nothing from lab/, tests/,
-tools/, docs/, brand/, release/ or the website), Wuber/Wuber.toc says "## Version: <x.y.z>", and Wuber/LICENSE is there.
+release); it never builds one. Before anything is sent it checks the zip: every entry is under Wappi/ (nothing from lab/, tests/,
+tools/, docs/, brand/, release/ or the website), Wappi/Wappi.toc says "## Version: <x.y.z>", and Wappi/LICENSE is there.
 
 A site is SKIPPED, with one line saying why, when its token or its project id is not set, so nothing fails before the maintainer has
 set a site up. Tokens come only from the environment (repository secrets in the workflow) and are never printed:
@@ -35,7 +35,7 @@ import urllib.request
 import uuid
 import zipfile
 
-ADDON = "Wuber"
+ADDON = "Wappi"
 HOSTS = ("curseforge", "wago", "wowi")
 NAMES = {"curseforge": "CurseForge", "wago": "Wago Addons", "wowi": "WoWInterface"}
 TOKEN_ENV = {"curseforge": "CF_API_KEY", "wago": "WAGO_API_TOKEN", "wowi": "WOWI_API_TOKEN"}
@@ -148,7 +148,7 @@ def vkey(v):
 
 def request(method, url, headers=None, body=None, timeout=120):
     """(status, body bytes). Never raises for an HTTP status; a network failure raises OSError."""
-    req = urllib.request.Request(url, data=body, method=method, headers=dict(headers or {}, **{"User-Agent": "wuber-upload"}))
+    req = urllib.request.Request(url, data=body, method=method, headers=dict(headers or {}, **{"User-Agent": "wappi-upload"}))
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read()
@@ -165,7 +165,7 @@ def get_json(url, headers=None):
 
 def multipart(fields, file_field, file_path):
     """(content type, body) of a multipart/form-data request with text fields and one zip file."""
-    b = "----wuber" + uuid.uuid4().hex
+    b = "----wappi" + uuid.uuid4().hex
     out = []
     for k, v in fields:
         out.append(("--%s\r\nContent-Disposition: form-data; name=\"%s\"\r\n\r\n" % (b, k)).encode() + v.encode("utf-8") + b"\r\n")

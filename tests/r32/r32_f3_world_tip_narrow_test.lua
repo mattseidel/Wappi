@@ -4,7 +4,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 -- HUNT-32: a window that cannot show the World view (Always narrow, or no room) is not given the
 -- "Tap World" tip; it comes back when the window is wide.
 local FAKE = {
-	{ id = "fly_or_summon", text = "Fly or summon? Wuber shows what flying costs and how long, before you book.", driver = false, screen = "home" },
+	{ id = "fly_or_summon", text = "Fly or summon? Wappi shows what flying costs and how long, before you book.", driver = false, screen = "home" },
 	{ id = "world_view", text = "Click World to see every driver on the whole map, with flight routes and boats.", driver = false, screen = "world" },
 	{ id = "bounty", text = "No driver going your way? Ask for a summon and Warlocks see where riders want to go.", driver = false, screen = "bounty" },
 }
@@ -17,7 +17,7 @@ end
 
 test("r32 f3: Always narrow skips the World tip", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, fold = { v = 1, pages = {}, narrow = true } } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true, fold = { v = 1, pages = {}, narrow = true } } } })
 	w:advance(2)
 	local W = c.W
 	W.Mod("UI.TipTexts").list = FAKE

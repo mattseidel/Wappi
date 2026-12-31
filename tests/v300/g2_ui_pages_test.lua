@@ -44,7 +44,7 @@ test("v300 pages: the page after a cancelled ride takes no click in its first mo
 end)
 
 test("v300 pages: from a place with a fare to one only the guild goes to: the click right after the tap asks", function()
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	local W = s.r.W
 	W.db.coach, W.db.bookMaxGold = true, 10
 	W.SetAdvanced(false)

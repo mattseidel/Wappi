@@ -1,7 +1,7 @@
 """Writes tests/lib/locale_font_data.lua: what the fake game needs to simulate each client language's font offline
 (tests/lib/locale_fonts.lua reads it; tools/preview/textlayout.lua measures with it; the glyph tests use it).
 Run by hand, only when a font file changes:  python tools/fonts/locale-glyphs.py --game <folder of tools/fonts/game-fonts.py>
-  cover.*   the letters of each font, read from the font files themselves [REAL]: inter (all three weights of Wuber/Media/fonts) and the
+  cover.*   the letters of each font, read from the font files themselves [REAL]: inter (all three weights of Wappi/Media/fonts) and the
             game's own arialn, korean (2002.TTF), han (ARKai_T.ttf) and big5 (bLEI00D.ttf; bKAI00M and bHEI have the same letters)
   stand.*   the Windows stand-in of each CJK client font (msyh.ttc for zhCN, msjh.ttc for zhTW, malgun.ttf for koKR):
             its Latin advances, its full-width advance and its ascent + descent, per 1.0 of font size [MEASURED on the stand-in,
@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
-INTER = os.path.join(ROOT, "Wuber", "Media", "fonts")
+INTER = os.path.join(ROOT, "Wappi", "Media", "fonts")
 WIN = os.path.join((os.environ.get("WINDIR") or os.path.join(os.sep, "Windows")), "Fonts")
 OUT = os.path.join(ROOT, "tests", "lib", "locale_font_data.lua")
 BIG = 2048

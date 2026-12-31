@@ -1,4 +1,4 @@
--- Guard tests for Wuber/Drive/Queue.lua (Batch 4, lane b3).
+-- Guard tests for Wappi/Drive/Queue.lua (Batch 4, lane b3).
 -- Each test guards a line from the mutation audit that no other test protected.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -17,7 +17,7 @@ local function firedCount(a, name)
 	return n
 end
 
--- guards Wuber/Drive/Queue.lua:839 (drop statement: system invite failure resets inviteMisses)
+-- guards Wappi/Drive/Queue.lua:839 (drop statement: system invite failure resets inviteMisses)
 test("mutation b4 queue: a system decline message resets the invite-miss counter", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -31,7 +31,7 @@ test("mutation b4 queue: a system decline message resets the invite-miss counter
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:458 (drop statement: elsewhere request fires DRIVE_STATE with queued)
+-- guards Wappi/Drive/Queue.lua:458 (drop statement: elsewhere request fires DRIVE_STATE with queued)
 test("mutation b4 queue: request for an unserved place fires DRIVE_STATE queued for listeners", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -53,7 +53,7 @@ test("mutation b4 queue: request for an unserved place fires DRIVE_STATE queued 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:427 (drop statement: repeat no-place whisper from elsewhere lead redraws window)
+-- guards Wappi/Drive/Queue.lua:427 (drop statement: repeat no-place whisper from elsewhere lead redraws window)
 test("mutation b4 queue: repeat no-place request from an elsewhere lead refreshes the driver window", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -71,7 +71,7 @@ test("mutation b4 queue: repeat no-place request from an elsewhere lead refreshe
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1242 (drop statement: rebooking with a new rideId removes old row with rebook reason)
+-- guards Wappi/Drive/Queue.lua:1242 (drop statement: rebooking with a new rideId removes old row with rebook reason)
 test("mutation b4 queue: crew state with a new ride id removes the old rider row as rebook", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -92,7 +92,7 @@ test("mutation b4 queue: crew state with a new ride id removes the old rider row
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1692 (drop statement: prepaid rider arriving increments session rides)
+-- guards Wappi/Drive/Queue.lua:1692 (drop statement: prepaid rider arriving increments session rides)
 test("mutation b4 queue: prepaid rider arriving by summon increments session rides", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -110,7 +110,7 @@ test("mutation b4 queue: prepaid rider arriving by summon increments session rid
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1402 (swap and->or: own echoed UBL fact does not call Unblacklist)
+-- guards Wappi/Drive/Queue.lua:1402 (swap and->or: own echoed UBL fact does not call Unblacklist)
 test("mutation b4 queue: own echoed unblacklist fact does not trigger Unblacklist", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -126,7 +126,7 @@ test("mutation b4 queue: own echoed unblacklist fact does not trigger Unblacklis
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1650 (swap or->and: rider who already paid is never dropped as arrived-another-way)
+-- guards Wappi/Drive/Queue.lua:1650 (swap or->and: rider who already paid is never dropped as arrived-another-way)
 test("mutation b4 queue: a joined rider who already paid is not treated as arrived another way", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -138,7 +138,7 @@ test("mutation b4 queue: a joined rider who already paid is not treated as arriv
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:909 (swap and->or: OwingTick never reports a rider who owes nothing as a non-payer)
+-- guards Wappi/Drive/Queue.lua:909 (swap and->or: OwingTick never reports a rider who owes nothing as a non-payer)
 test("mutation b4 queue: OwingTick does not report a rider who paid in full as a non-payer", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -153,7 +153,7 @@ test("mutation b4 queue: OwingTick does not report a rider who paid in full as a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:907 (cmp >=-><: OwingTick waits until grace expires before flagging non-payer)
+-- guards Wappi/Drive/Queue.lua:907 (cmp >=-><: OwingTick waits until grace expires before flagging non-payer)
 test("mutation b4 queue: OwingTick waits for grace period to elapse before flagging a non-payer", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -170,7 +170,7 @@ test("mutation b4 queue: OwingTick waits for grace period to elapse before flagg
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:622 (swap and->or: public auto-offer does not call CountAuto when autoInvite is off)
+-- guards Wappi/Drive/Queue.lua:622 (swap and->or: public auto-offer does not call CountAuto when autoInvite is off)
 test("mutation b4 queue: public auto-offer does not count toward auto-invite cap when autoInvite is off", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -185,7 +185,7 @@ test("mutation b4 queue: public auto-offer does not count toward auto-invite cap
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:770 (swap and->or: ClickInvites refuses when driver is closed)
+-- guards Wappi/Drive/Queue.lua:770 (swap and->or: ClickInvites refuses when driver is closed)
 test("mutation b4 queue: ClickInvites returns false when driver service is closed", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -196,7 +196,7 @@ test("mutation b4 queue: ClickInvites returns false when driver service is close
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:874 (cmp ==->~=: caster window decides non-payer even when not group leader)
+-- guards Wappi/Drive/Queue.lua:874 (cmp ==->~=: caster window decides non-payer even when not group leader)
 test("mutation b4 queue: caster window decides non-payer even when another crew member is leader", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -209,7 +209,7 @@ test("mutation b4 queue: caster window decides non-payer even when another crew 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:195 (cmp >-><=: recentLeft entry at exact LEFT_KEEP age is kept for late PAID)
+-- guards Wappi/Drive/Queue.lua:195 (cmp >-><=: recentLeft entry at exact LEFT_KEEP age is kept for late PAID)
 test("mutation b4 queue: recentLeft entry at exact LEFT_KEEP boundary is still kept", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -224,7 +224,7 @@ test("mutation b4 queue: recentLeft entry at exact LEFT_KEEP boundary is still k
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:259 (if cond negated: Classify uses Summonish for fuzzy summon words)
+-- guards Wappi/Drive/Queue.lua:259 (if cond negated: Classify uses Summonish for fuzzy summon words)
 test("mutation b4 queue: Classify recognizes a fuzzy summon word via Summonish", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -234,7 +234,7 @@ test("mutation b4 queue: Classify recognizes a fuzzy summon word via Summonish",
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:400 (drop statement: held rider sending new words updates c.msg)
+-- guards Wappi/Drive/Queue.lua:400 (drop statement: held rider sending new words updates c.msg)
 test("mutation b4 queue: held rider sending new words updates their stored message", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -248,7 +248,7 @@ test("mutation b4 queue: held rider sending new words updates their stored messa
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1233 (drop statement: LockPrice changing price redraws the driver window)
+-- guards Wappi/Drive/Queue.lua:1233 (drop statement: LockPrice changing price redraws the driver window)
 test("mutation b4 queue: LockPrice changing a rider fare refreshes the driver window", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -264,7 +264,7 @@ test("mutation b4 queue: LockPrice changing a rider fare refreshes the driver wi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1585 (drop statement: leaving typed dest resets dest and redraws driver window)
+-- guards Wappi/Drive/Queue.lua:1585 (drop statement: leaving typed dest resets dest and redraws driver window)
 test("mutation b4 queue: leaving a typed destination clears dest and refreshes the driver window", function()
 	local w = T.newWorld()
 	local d = openDriver(w, { spot = "Undercity" })
@@ -284,7 +284,7 @@ test("mutation b4 queue: leaving a typed destination clears dest and refreshes t
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1577 (drop statement: leaving typed dest clears follow.at so re-setting dest works again)
+-- guards Wappi/Drive/Queue.lua:1577 (drop statement: leaving typed dest clears follow.at so re-setting dest works again)
 test("mutation b4 queue: leaving a typed destination twice still clears dest the second time", function()
 	local w = T.newWorld()
 	local d = openDriver(w, { spot = "Undercity" })
@@ -306,13 +306,13 @@ test("mutation b4 queue: leaving a typed destination twice still clears dest the
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1213 (drop statement: 2.3.0 app rider paying before arrival sets c.prepaid)
+-- guards Wappi/Drive/Queue.lua:1213 (drop statement: 2.3.0 app rider paying before arrival sets c.prepaid)
 test("mutation b4 queue: 2.3.0 app rider paying by trade before arrival is marked prepaid", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
 	local DR = d.W.Drive
 	local c = DR.Create(DAN, "joined", "group")
-	c.wuberVer = "2.3.0"
+	c.wappiVer = "2.3.0"
 	c.price = 5000
 	DR.Apply("PAID", d.W.Key(BOB), DAN, "5000", "auto")
 	eq(c.state, "joined", "rider remains joined until arrival")
@@ -320,7 +320,7 @@ test("mutation b4 queue: 2.3.0 app rider paying by trade before arrival is marke
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1202 (drop statement: late PAID for a rider who left redraws driver window)
+-- guards Wappi/Drive/Queue.lua:1202 (drop statement: late PAID for a rider who left redraws driver window)
 test("mutation b4 queue: late PAID for a rider who already left refreshes the driver window", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -336,7 +336,7 @@ test("mutation b4 queue: late PAID for a rider who already left refreshes the dr
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:892 (drop statement: paid rider leaving group sets c.gone so QueueTick cleans up)
+-- guards Wappi/Drive/Queue.lua:892 (drop statement: paid rider leaving group sets c.gone so QueueTick cleans up)
 test("mutation b4 queue: paid rider leaving the group is marked gone for cleanup", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -354,7 +354,7 @@ test("mutation b4 queue: paid rider leaving the group is marked gone for cleanup
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1704 (drop statement: awayGuard marks c.awayAt so resuming does not immediately re-pause)
+-- guards Wappi/Drive/Queue.lua:1704 (drop statement: awayGuard marks c.awayAt so resuming does not immediately re-pause)
 test("mutation b4 queue: awayGuard marks the waiting rider so it does not re-pause immediately", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -381,7 +381,7 @@ test("mutation b4 queue: awayGuard marks the waiting rider so it does not re-pau
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1471 (drop statement: nameless HELP fact records current build in opts.helpSeen)
+-- guards Wappi/Drive/Queue.lua:1471 (drop statement: nameless HELP fact records current build in opts.helpSeen)
 test("mutation b4 queue: nameless HELP fact stamps opts.helpSeen with the addon build", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -393,7 +393,7 @@ test("mutation b4 queue: nameless HELP fact stamps opts.helpSeen with the addon 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1323 (swap or->and: crew TPL fact falls back to W.SentenceSpam when TemplateSpam is nil)
+-- guards Wappi/Drive/Queue.lua:1323 (swap or->and: crew TPL fact falls back to W.SentenceSpam when TemplateSpam is nil)
 test("mutation b4 queue: crew TPL fact saves template using SentenceSpam fallback", function()
 	local w = T.newWorld()
 	local d = openDriver(w)
@@ -407,7 +407,7 @@ test("mutation b4 queue: crew TPL fact saves template using SentenceSpam fallbac
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Queue.lua:1389 (swap and->or: ADD fact does not re-queue a done rider who is not in the group)
+-- guards Wappi/Drive/Queue.lua:1389 (swap and->or: ADD fact does not re-queue a done rider who is not in the group)
 test("mutation b4 queue: ADD fact does not move a done rider back to joined when not in group", function()
 	local w = T.newWorld()
 	local d = openDriver(w)

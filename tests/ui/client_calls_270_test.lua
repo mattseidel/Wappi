@@ -1,4 +1,4 @@
--- Two calls Wuber makes that the fake game did not model, so no test saw them. Loaded by tests/run.lua with its helper table T.
+-- Two calls Wappi makes that the fake game did not model, so no test saw them. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -29,7 +29,7 @@ test("client calls 270: a cut label made in a fight gets its hover without a blo
 	w:advance(1)
 	ok(fs:IsTruncated(), "setup: the label is cut")
 	eq(#w.violations, before, "nothing restricted was called: " .. tostring(w.violations[before + 1]))
-	ok(fs.wuberWhole ~= nil, "the whole text can still be hovered")
+	ok(fs.wappiWhole ~= nil, "the whole text can still be hovered")
 	d.player.combat = false
 	T.clean(w)
 end)

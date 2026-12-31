@@ -19,7 +19,7 @@ local function setupWarlock(opts)
 		crew[#crew + 1] = { name = m[1], role = m[2] or "helper", app = m[3] ~= false }
 	end
 	local key = T.ANITA:lower()
-	local saved = { Wuber = { chars = { [key] = { captain = "", wizard = opts.wizard, crew = crew } } } }
+	local saved = { Wappi = { chars = { [key] = { captain = "", wizard = opts.wizard, crew = crew } } } }
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar", class = "WARLOCK", saved = saved })
 	if opts.crewRule then d.crewRule = true end
 	if opts.guild then w:player(T.ANITA).guild = opts.guild end

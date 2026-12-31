@@ -7,7 +7,7 @@ local G = dofile(T.dir .. "/v3_guild_rides/lib.lua")(T)
 local GIFTED, GAVE = "Ana gifted you this ride!", "Ana gave you this ride"
 
 local function scene()
-	local s = G.scene({ wuber = true, guild = false, set = false })
+	local s = G.scene({ wappi = true, guild = false, set = false })
 	s.DR.SetOpt("autoTrade", false)
 	T.openDrive(s.d)
 	s.d.W.UI.ShowDrive("console")

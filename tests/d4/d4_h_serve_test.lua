@@ -1,6 +1,6 @@
 -- Design round 4, group H: "Don't serve again until <date>" on a customer who left owing (UI.Driver.Customers, Drive.Book).
 -- A local, private hold: the pill shows only (Advanced) for a rider who left owing; set, it is 30 days on and a click lifts it;
--- while it holds, Wuber does not invite or answer the rider by itself but their request stays on the list; it ends on its date;
+-- while it holds, Wappi does not invite or answer the rider by itself but their request stays on the list; it ends on its date;
 -- and nothing it does ever leaves the client.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -108,7 +108,7 @@ test("d4 h: the side pane (unfolded) has the same pill", function()
 	w:advance(1)
 	W.Driver.RefreshNow()
 	local pane = nil
-	for _, f in ipairs({ "WuberFrame" }) do pane = pane or a.env[f] end
+	for _, f in ipairs({ "WappiFrame" }) do pane = pane or a.env[f] end
 	local found
 	for _, t in ipairs(a:visibleTexts()) do
 		if tostring(t):find("Don't serve again until", 1, true) then found = t end
@@ -149,7 +149,7 @@ test("d4 h: while held: no invite, no auto reply, the request stays on the list;
 	c = DR.customers[key("Dan Miller")]
 	ok(c ~= nil and c.state == "lead", "still a lead after the whisper")
 	-- the date ends it, with nothing said to anyone and no timer
-	local b = a.env.WuberDB.drive.book
+	local b = a.env.WappiDB.drive.book
 	b.hold[key("Eve Stone")] = a.env.time() - 1
 	eq(DR.ServeHold("Eve Stone"), nil, "past its date: gone")
 	eq(b.hold[key("Eve Stone")], nil, "and tidied away")
@@ -211,7 +211,7 @@ test("d4 h: nothing leaves the client: the exchange is the same as one without t
 		ok(not all:find(bad, 1, true), "no outgoing message contains " .. bad)
 	end
 	-- and it is only in this account's saved data, in the book's own table (never in a record the note sync sends)
-	local book = a2.env.WuberDB.drive.book
+	local book = a2.env.WappiDB.drive.book
 	ok(book and book.hold and book.hold[key("Dan Miller")] == until_, "stored in the book's hold table")
 	for k, rec in pairs(book.list or {}) do ok(rec.hold == nil, "no record carries it: " .. tostring(k)) end
 	T.clean(w1)

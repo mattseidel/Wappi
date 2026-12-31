@@ -19,10 +19,10 @@ local function setupRider()
 end
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/Log.lua
+-- Wappi/Drive/Log.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Log.lua:197 (cmp <->>=: raid summon deduplicates same raider within 600s and counts again after)
+-- guards Wappi/Drive/Log.lua:197 (cmp <->>=: raid summon deduplicates same raider within 600s and counts again after)
 test("mutation b12 log: raid summon deduplicates within 10 minutes and counts again after", function()
 	local w, d, W, DR = setupDriver()
 	DR.LogRaid("RaiderOne")
@@ -34,7 +34,7 @@ test("mutation b12 log: raid summon deduplicates within 10 minutes and counts ag
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:368 (local value -> nil: later trade only credits copper not already covered by hand mark)
+-- guards Wappi/Drive/Log.lua:368 (local value -> nil: later trade only credits copper not already covered by hand mark)
 test("mutation b12 log: hand-marked ride followed by trade credits only uncovered copper", function()
 	local w, d, W, DR = setupDriver()
 	local c = { name = "HandRider", key = "handrider", state = "arrived", price = 5000 }
@@ -46,7 +46,7 @@ test("mutation b12 log: hand-marked ride followed by trade credits only uncovere
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:390 (cmp <->>=: repeated paid state without dropping below paid does not double-count)
+-- guards Wappi/Drive/Log.lua:390 (cmp <->>=: repeated paid state without dropping below paid does not double-count)
 test("mutation b12 log: repeat rider dropping below paid is counted again on next payment", function()
 	local w, d, W, DR = setupDriver()
 	local c = { name = "RepeatRider", key = "repeatrider", state = "paid" }
@@ -63,7 +63,7 @@ test("mutation b12 log: repeat rider dropping below paid is counted again on nex
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:500 (swap and->or: summon avg ignores rides with castAt but no arrival)
+-- guards Wappi/Drive/Log.lua:500 (swap and->or: summon avg ignores rides with castAt but no arrival)
 test("mutation b12 log: summon avg ignores rides without arrival or marked hand-paid", function()
 	local w, d, W, DR = setupDriver()
 	DR.Selling = function() return true end
@@ -90,8 +90,8 @@ test("mutation b12 log: summon avg ignores rides without arrival or marked hand-
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:544 (cmp ~=->==: CountAuto skips recording when SimHooks is active)
--- guards Wuber/Drive/Log.lua:562 (cmp <=->>: AutoRecordText returns nil when auto count is 0 and formats plural)
+-- guards Wappi/Drive/Log.lua:544 (cmp ~=->==: CountAuto skips recording when SimHooks is active)
+-- guards Wappi/Drive/Log.lua:562 (cmp <=->>: AutoRecordText returns nil when auto count is 0 and formats plural)
 test("mutation b12 log: careful auto record skips SimHooks and formats count text", function()
 	local w, d, W, DR = setupDriver()
 	eq(DR.AutoRecordText(), nil, "nil before any auto-invite is recorded")
@@ -107,8 +107,8 @@ test("mutation b12 log: careful auto record skips SimHooks and formats count tex
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:720 (cmp >=-><: BestHours requires at least 30 open minutes)
--- guards Wuber/Drive/Log.lua:739 (swap and->or: TryHours requires closedAsks > 0 and open < 30)
+-- guards Wappi/Drive/Log.lua:720 (cmp >=-><: BestHours requires at least 30 open minutes)
+-- guards Wappi/Drive/Log.lua:739 (swap and->or: TryHours requires closedAsks > 0 and open < 30)
 test("mutation b12 log: BestHours needs 30+ open minutes and TryHours needs closed asks under 30", function()
 	local w, d, W, DR = setupDriver()
 	local l = DR.Log()
@@ -122,7 +122,7 @@ test("mutation b12 log: BestHours needs 30+ open minutes and TryHours needs clos
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:824 (cmp >-><=: RideCount merges payments within 1800s into one ride)
+-- guards Wappi/Drive/Log.lua:824 (cmp >-><=: RideCount merges payments within 1800s into one ride)
 test("mutation b12 log: RideCount merges payments within 30 minutes and separates older ones", function()
 	local w, d, W, DR = setupDriver()
 	local l = DR.Log()
@@ -134,7 +134,7 @@ test("mutation b12 log: RideCount merges payments within 30 minutes and separate
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Log.lua:885 (swap and->or: ShiftCheck clamps stop to seen when offline > 120s)
+-- guards Wappi/Drive/Log.lua:885 (swap and->or: ShiftCheck clamps stop to seen when offline > 120s)
 test("mutation b12 log: ShiftCheck clamps stop time to last seen when closed after long offline gap", function()
 	local w, d, W, DR = setupDriver()
 	local isOpen = true
@@ -152,10 +152,10 @@ test("mutation b12 log: ShiftCheck clamps stop time to last seen when closed aft
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/FX/Effects.lua
+-- Wappi/FX/Effects.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/FX/Effects.lua:134 (swap and->or: FX.Mode returns off when ReduceMotion is enabled, and full otherwise)
+-- guards Wappi/FX/Effects.lua:134 (swap and->or: FX.Mode returns off when ReduceMotion is enabled, and full otherwise)
 test("mutation b12 fx: Mode returns off when ReduceMotion is enabled even if db.fx is full", function()
 	local w, r, W = setupRider()
 	W.db.fx = "full"
@@ -167,7 +167,7 @@ test("mutation b12 fx: Mode returns off when ReduceMotion is enabled even if db.
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:255 (swap and->or: badge flipbooks stay static in light mode while crowns animate)
+-- guards Wappi/FX/Effects.lua:255 (swap and->or: badge flipbooks stay static in light mode while crowns animate)
 test("mutation b12 fx: badge flipbook stays static in light mode while crown animates", function()
 	local w, r, W = setupRider()
 	W.db.fx = "light"
@@ -184,7 +184,7 @@ test("mutation b12 fx: badge flipbook stays static in light mode while crown ani
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:302 (swap and->or: equal-priority flipbook does not evict existing live flipbook)
+-- guards Wappi/FX/Effects.lua:302 (swap and->or: equal-priority flipbook does not evict existing live flipbook)
 test("mutation b12 fx: crown evicts a lower-priority badge when live flipbooks reach cap", function()
 	local w, r, W = setupRider()
 	W.db.fx = "full"
@@ -202,9 +202,9 @@ test("mutation b12 fx: crown evicts a lower-priority badge when live flipbooks r
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:1057 (swap or->and: FX.Fullscreen returns nil in light mode)
--- guards Wuber/FX/Effects.lua:1084 (drop statement: StopAll stops active fullscreen handle)
--- guards Wuber/FX/Effects.lua:1091 (cmp ==->~=: Refresh stops playing effects only when Mode is off)
+-- guards Wappi/FX/Effects.lua:1057 (swap or->and: FX.Fullscreen returns nil in light mode)
+-- guards Wappi/FX/Effects.lua:1084 (drop statement: StopAll stops active fullscreen handle)
+-- guards Wappi/FX/Effects.lua:1091 (cmp ==->~=: Refresh stops playing effects only when Mode is off)
 test("mutation b12 fx: Fullscreen nil in light mode, StopAll stops handle, Refresh keeps full mode", function()
 	local w, r, W = setupRider()
 	W.db.fx = "light"
@@ -220,10 +220,10 @@ test("mutation b12 fx: Fullscreen nil in light mode, StopAll stops handle, Refre
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Theme/Forms.lua
+-- Wappi/Theme/Forms.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/Theme/Forms.lua:171 (cmp ~=->==: Field onCommit fires only when text changed)
+-- guards Wappi/Theme/Forms.lua:171 (cmp ~=->==: Field onCommit fires only when text changed)
 test("mutation b12 fx forms: Field onCommit fires only when text actually changed", function()
 	local w, r, W = setupRider()
 	local T_ = W.Theme
@@ -243,7 +243,7 @@ test("mutation b12 fx forms: Field onCommit fires only when text actually change
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Forms.lua:308 (swap and->or: EdgeFade BarShown is false when content fits)
+-- guards Wappi/Theme/Forms.lua:308 (swap and->or: EdgeFade BarShown is false when content fits)
 test("mutation b12 fx forms: EdgeFade BarShown is false when range fits and true when scrollable", function()
 	local w, r, W = setupRider()
 	local T_ = W.Theme
@@ -259,8 +259,8 @@ test("mutation b12 fx forms: EdgeFade BarShown is false when range fits and true
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Forms.lua:1289 (swap or->and: CutOneLine returns false for wrapped labels)
--- guards Wuber/Theme/Forms.lua:1295 (return -> nil: CutOneLine returns true when text exceeds width)
+-- guards Wappi/Theme/Forms.lua:1289 (swap or->and: CutOneLine returns false for wrapped labels)
+-- guards Wappi/Theme/Forms.lua:1295 (return -> nil: CutOneLine returns true when text exceeds width)
 test("mutation b12 fx forms: CutOneLine detects truncated single-line text and ignores wrapped labels", function()
 	local w, r, W = setupRider()
 	local T_ = W.Theme
@@ -270,7 +270,7 @@ test("mutation b12 fx forms: CutOneLine detects truncated single-line text and i
 	fs:SetText("A very long label that overflows twenty pixels")
 	fs.IsTruncated = function() return nil end
 	eq(T_.CutOneLine(fs), true, "single-line overflowing text is reported cut")
-	fs.wuberWrapOn = true
+	fs.wappiWrapOn = true
 	eq(T_.CutOneLine(fs), false, "wrapped label is never reported cut")
 	T.clean(w)
 end)

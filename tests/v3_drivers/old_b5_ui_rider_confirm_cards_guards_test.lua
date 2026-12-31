@@ -47,10 +47,10 @@ local function hoverBody(c, region)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Rider/Cards.lua guards
+-- Wappi/UI/Rider/Cards.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Net/Favourites.lua, W.HideDriver (3.0.0: Block driver has no second way of its own past it any more)
+-- guards Wappi/Net/Favourites.lua, W.HideDriver (3.0.0: Block driver has no second way of its own past it any more)
 test("mutation b5 ui rider cards: HideDriver initializes W.db.hidden table if missing", function()
 	local w, d, r = setupRiderAndDriver()
 	r.W.db.hidden = nil
@@ -59,7 +59,7 @@ test("mutation b5 ui rider cards: HideDriver initializes W.db.hidden table if mi
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Cards.lua:109 (return -> nil: HeartButton tooltip returns nil when not favourited)
+-- guards Wappi/UI/Rider/Cards.lua:109 (return -> nil: HeartButton tooltip returns nil when not favourited)
 test("mutation b5 ui rider cards: HeartButton tooltip explains favourites when unfavourited", function()
 	local w, _, r = setupRiderAndDriver()
 	local hb = r.W.UI.HeartButton(r.env.UIParent, 14)
@@ -69,7 +69,7 @@ test("mutation b5 ui rider cards: HeartButton tooltip explains favourites when u
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Cards.lua:166 (drop statement: cardMenu does not match win/UIParent scale)
+-- guards Wappi/UI/Rider/Cards.lua:166 (drop statement: cardMenu does not match win/UIParent scale)
 test("mutation b5 ui rider cards: right-click cardMenu matches window effective scale", function()
 	local w, d, r = setupRiderAndDriver()
 	r.W.db.adv = true
@@ -120,9 +120,9 @@ test("mutation b5 ui rider cards: a name that grows long keeps the signs, the he
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Cards.lua:455 (cmp ==->~=: DangerOf ignores string 'level:secs' danger field)
--- guards Wuber/UI/Rider/Cards.lua:457 (swap or->and: DangerOf drops parsed seconds from string danger)
--- guards Wuber/UI/Rider/Cards.lua:461 (return -> nil: DangerOf returns nil instead of level, secs)
+-- guards Wappi/UI/Rider/Cards.lua:455 (cmp ==->~=: DangerOf ignores string 'level:secs' danger field)
+-- guards Wappi/UI/Rider/Cards.lua:457 (swap or->and: DangerOf drops parsed seconds from string danger)
+-- guards Wappi/UI/Rider/Cards.lua:461 (return -> nil: DangerOf returns nil instead of level, secs)
 test("mutation b5 ui rider cards: DangerOf parses string 'level:secs' and returns level and seconds", function()
 	local w, _, r = setupRiderAndDriver()
 	local level, secs = r.W.UI.DangerOf({ danger = "2:90" })
@@ -131,8 +131,8 @@ test("mutation b5 ui rider cards: DangerOf parses string 'level:secs' and return
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Cards.lua:543 (drop statement: fillCard leaves c.stateText nil)
--- guards Wuber/UI/Rider/Cards.lua:545 (drop statement: fillCard leaves c.subText nil)
+-- guards Wappi/UI/Rider/Cards.lua:543 (drop statement: fillCard leaves c.stateText nil)
+-- guards Wappi/UI/Rider/Cards.lua:545 (drop statement: fillCard leaves c.subText nil)
 test("mutation b5 ui rider cards: the second line says the place and the state", function()
 	local w, d, r = setupRiderAndDriver({ busy = true, seats = 0 })
 	local card = r.W.UI.state.cards and r.W.UI.state.cards[d.W.myKey]

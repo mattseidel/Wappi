@@ -1,6 +1,6 @@
 -- tests/fixtures/scene-budgets.lua: the ceilings for tests/scenes/scenes_test.lua (A4 of the testing review).
 -- COUNTS gate: a scene whose count goes above its ceiling fails. TIMES (ms) never gate on CI: they warn
--- (WUBER_TIME_BUDGETS=warn, the default) or fail on a quiet machine (WUBER_TIME_BUDGETS=fail).
+-- (WAPPI_TIME_BUDGETS=warn, the default) or fail on a quiet machine (WAPPI_TIME_BUDGETS=fail).
 -- Rules for this file:
 --   * A red scene is a bug in the addon, not a reason to raise a number.
 --   * A ceiling moves once per release, at code freeze, with one line in the table below saying why.

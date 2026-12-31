@@ -1,5 +1,5 @@
 -- Suite tests for bug hunt wave 4 (issue 211, tests/hunt-w4/): the promises for the row menu, the shift card and
--- the portal tracker load, pass where Wuber keeps them, and PROMISES-W4.md lists each promise and repro file.
+-- the portal tracker load, pass where Wappi keeps them, and PROMISES-W4.md lists each promise and repro file.
 -- Every test name starts with "hunt w4 211 ".
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

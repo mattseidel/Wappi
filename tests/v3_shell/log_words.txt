@@ -32,7 +32,7 @@ bell.dropped alert-character-is-offline  v3_shell/log_reasons_test
 bell.dropped game-refuses-crew-messages  v3_shell/log_reasons_test
 bell.dropped game-refuses-its-whispers  v3_shell/log_reasons_test
 bell.dropped nobody-to-ring  v3_shell/log_reasons_test
-blocked.added crew-window  drive/whisper_wuber_only_test
+blocked.added crew-window  drive/whisper_wappi_only_test
 blocked.added left-without-paying  v3_shell/log_faults_test
 blocked.added my-click  drive/blocked_toast_test
 blocked.ignored not-marked-as-my-own-window  v3_shell/log_reasons_test
@@ -257,7 +257,7 @@ myride.not-asked i-am-there-already  v3_shell/log_reasons_test
 myride.not-asked not-enough-gold  v300/crew_ride_purse_test
 myride.out-of-group ?  v300/paid_mid_summon_test
 myride.place by-chat-only  v3_shell/log_reasons_test
-myride.place by-wuber  v3_shell/log_faults_test
+myride.place by-wappi  v3_shell/log_faults_test
 myride.summon box-closed-i-am-there  v300/taken_box_closes_test
 myride.summon box-is-not-of-my-ride  v3_shell/log_reasons_test
 myride.summon box-is-up  eats/contain_test
@@ -351,7 +351,7 @@ raid.run off  room/part_time_raid_card_test
 raid.run off-because-the-captain-left  v3_shell/log_reasons_test
 raid.run on  drive/summon_callout_test
 raid.run refused-i-need-lead-or-assist  driverpause/crew_ready_test
-refused.cleared by-the-update-of-wuber  v2915/crew_link_test
+refused.cleared by-the-update-of-wappi  v2915/crew_link_test
 refused.skipped ?  v3_shell/log_faults_test
 ride.* ?  v3_shell/log_faults_test
 ride.* was-*  v3_shell/log_faults_test
@@ -406,7 +406,7 @@ summon.not-now ?  drive/glow_count_test
 summon.went-out ?  drive/plan_test
 trade.closed both-accepted  drive/glow_count_test
 trade.closed failed  eats/handover_test
-trade.closed nobody-accepted  drive/whisper_wuber_only_test
+trade.closed nobody-accepted  drive/whisper_wappi_only_test
 trade.closed only-i-accepted  drive/glow_count_test
 trade.closed only-they-accepted  drive/reload_trade_test
 trade.failed ?  eats/handover_test
@@ -415,7 +415,7 @@ trade.gift could-not-close-it-yet  v3_gift/trade_test
 trade.open named-late  v3_mend_queue/trade_name_test
 trade.open seen-late  v3_shell/log_faults_test
 trade.open somebody-asked  drive/glow_count_test
-trade.open wuber-asked  v3_shell/log_faults_test
+trade.open wappi-asked  v3_shell/log_faults_test
 trade.wait ?  v3_shell/log_faults_test
 where.button left-over-from-the-page-before  v3_shell/log_faults_test
 where.button named-before  eats/where_mages_test

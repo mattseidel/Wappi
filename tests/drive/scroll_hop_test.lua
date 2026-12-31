@@ -323,7 +323,7 @@ test("drive.scrollhop: BookScrollHop cleanly resets and transitions existing cus
 		c.prepaid = true
 		c.caster = "keldorn"
 		c.dest = "Booty Bay"
-		c.wuberRide = "oldRide99"
+		c.wappiRide = "oldRide99"
 		c.arrivedWithoutSummon = true
 		c.scrollCastSeen = true
 		c.walked = true
@@ -337,11 +337,11 @@ test("drive.scrollhop: BookScrollHop cleanly resets and transitions existing cus
 		eq(booked.paid, 0, oldState .. ": stale paid cleared")
 		eq(booked.tries, 1, oldState .. ": tries set to 1")
 		eq(booked.dest, "Orgrimmar", oldState .. ": dest set to driver's localized place (never unlocalized Scroll Hop)")
-		eq(booked.source, "wuber", oldState .. ": source set to wuber")
+		eq(booked.source, "wappi", oldState .. ": source set to wappi")
 		eq(booked.rideId, "hop123", oldState .. ": rideId set")
 		eq(booked.prepaid, nil, oldState .. ": stale prepaid cleared")
 		eq(booked.caster, nil, oldState .. ": stale caster cleared")
-		eq(booked.wuberRide, nil, oldState .. ": stale wuberRide cleared")
+		eq(booked.wappiRide, nil, oldState .. ": stale wappiRide cleared")
 		eq(booked.arrivedWithoutSummon, nil, oldState .. ": stale arrivedWithoutSummon cleared")
 		eq(booked.scrollCastSeen, nil, oldState .. ": stale scrollCastSeen cleared")
 		eq(booked.walked, nil, oldState .. ": stale walked cleared")
@@ -352,14 +352,14 @@ test("drive.scrollhop: BookScrollHop cleanly resets and transitions existing cus
 		local who = "Act" .. actState
 		local c = DR.Create(who, actState, "whisper")
 		c.price = 15000
-		c.wuberRide = "keepRide1"
+		c.wappiRide = "keepRide1"
 		c.scrollHop = nil
 		local res, why = DR.BookScrollHop(who, 5000, "hop-act")
 		eq(res, nil, actState .. ": BookScrollHop refuses queued/active rider")
 		eq(why, "active", actState .. ": reason is active")
 		eq(c.state, actState, actState .. ": state preserved")
 		eq(c.price, 15000, actState .. ": higher fare preserved")
-		eq(c.wuberRide, "keepRide1", actState .. ": prior wuberRide preserved")
+		eq(c.wappiRide, "keepRide1", actState .. ": prior wappiRide preserved")
 		eq(c.scrollHop, nil, actState .. ": scrollHop not enabled")
 	end
 

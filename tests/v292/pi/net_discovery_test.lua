@@ -1,4 +1,4 @@
--- 20261220-070259-H-Wuber-Net-Discovery-lua
+-- 20261220-070259-H-Wappi-Net-Discovery-lua
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -14,7 +14,7 @@ test("pitrickle helper status stays ok when ruleset is picked in settings after 
 		end
 	end
 	local fac = W.Faction()
-	c.env.WuberHelperData = {
+	c.env.WappiHelperData = {
 		v = 1,
 		helper = W.HELPER_LATEST,
 		made = t0 - 60,

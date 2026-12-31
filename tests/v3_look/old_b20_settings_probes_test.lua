@@ -80,7 +80,7 @@ test("probes2 b20 Settings Window: living themes controls (colorblind, particleI
 		eq(W.db.particleIntensity, v[2], "the click saves " .. v[2])
 	end
 
-	-- the 20 second showcase has no button any more (3.0.0): /wuber theme test plays it
+	-- the 20 second showcase has no button any more (3.0.0): /wappi theme test plays it
 	eq(st.controls.themeTestBtn, nil, "no button for the showcase")
 	eq(W.UI.ThemePicker.RunTest(), true, "it still plays")
 	eq(W.UI.ThemePicker.IsTesting(), true, "for 20 seconds")

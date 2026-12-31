@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- 20261218-211328-H-Wuber-Drive-Team-lua.lua
+-- 20261218-211328-H-Wappi-Drive-Team-lua.lua
 test("v292 pi Drive.Team: offer batch still settles and reports if DR.Lock becomes rr mid-batch", function()
 	local w = T.newWorld()
 	local ana = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK" })

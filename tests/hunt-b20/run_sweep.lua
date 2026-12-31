@@ -65,7 +65,7 @@ for _, p in ipairs(Hunt.promiseOrder) do
 end
 
 if o.list then
-	say(("Wuber: %s"):format(Hunt.addonInfo()))
+	say(("Wappi: %s"):format(Hunt.addonInfo()))
 	say(("%d selected promises (%s)"):format(#selected, o.promise))
 	for _, p in ipairs(selected) do
 		say(("  %-44s [%s] %s"):format(p.id, p.kind, Hunt.oneLine(p.text, 140)))

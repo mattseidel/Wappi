@@ -183,7 +183,7 @@ for _, skin in ipairs(SKINS) do
 			report(w, "Settings (Driving)", sweep(d, "settings drive"), all)
 			pcall(W.UI.CloseSettings)
 			w:advance(1)
-			-- pop-ups: the WUBER HOUR card (window closed)
+			-- pop-ups: the WAPPI HOUR card (window closed)
 			if all[1] then
 				for i = 1, math.min(#all, 12) do print("  " .. all[i]) end
 			end

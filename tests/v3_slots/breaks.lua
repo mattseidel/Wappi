@@ -1,6 +1,6 @@
 -- The proof that the slot tests can go red: each entry breaks a copy of the addon's source in memory (A.with, tests/lib/attacks.lua;
 -- nothing on disk changes) and names the tests that must notice it, with words of the failure. Run by tests/v3_slots/proof_test.lua:
---   WUBER_PROVE=1 lua5.1 tests/run.lua --files=v3_slots/proof_test
+--   WAPPI_PROVE=1 lua5.1 tests/run.lua --files=v3_slots/proof_test
 -- { name, file = the test file, tests = { the start of a test's name, ... }, says = plain text of the failure, edits = { { file, find, put, times } } }
 local SECURE, SHARE, BUTTON = "UI/Secure.lua", "UI/Share.lua", "Drive/Button.lua"
 local function swap(file, find, put, times) return { file = file, find = find, put = put, times = times } end
@@ -142,7 +142,7 @@ return {
 	{ name = "on the top layer the big button is as high as the tips", file = "button_layers", tests = { "button layers: with the map open the button's own tip" }, says = "the tip is above",
 		edits = { swap(BUTTON, "local TOP_LEVEL = 0 ", "local TOP_LEVEL = 1 ") } },
 	{ name = "with nobody left to summon Gift ride is about nobody", file = "skip_gift",
-		tests = { "skip and gift: a rider with Wuber, waiting", "skip and gift: a rider who only whispered, summoning", "skip and gift: a rider who only whispered, arrived" },
+		tests = { "skip and gift: a rider with Wappi, waiting", "skip and gift: a rider who only whispered, summoning", "skip and gift: a rider who only whispered, arrived" },
 		says = "Skip and Gift are about them", edits = { swap(BUTTON, "	if c then return c, c.state, true end\n", "") } },
 	{ name = "Skip drops the ride under way too", file = "skip_gift", tests = { "skip and gift: who waits comes first" }, says = "the second click of the double one",
 		edits = { swap(BUTTON, "	if not c or not who and not DR.CanSkip() then return nil end\n", "	if not c then return nil end\n") } },

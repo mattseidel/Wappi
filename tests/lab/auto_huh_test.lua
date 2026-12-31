@@ -1,23 +1,23 @@
--- Auto Huh (lab/WuberLabBar/AutoHuh.lua): the Lab marks odd moments itself, one test per rule. The engine is pure (lines in, marks
--- out); the wiring test runs it inside the fake game with Wuber Lab, Wuber's trip list and W.Error.
+-- Auto Huh (lab/WappiLabBar/AutoHuh.lua): the Lab marks odd moments itself, one test per rule. The engine is pure (lines in, marks
+-- out); the wiring test runs it inside the fake game with Wappi Lab, Wappi's trip list and W.Error.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-local BAR_DIR = H.root .. "/lab/WuberLabBar"
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+local BAR_DIR = H.root .. "/lab/WappiLabBar"
 if not H.exists(BAR_DIR .. "/AutoHuh.lua") then
 	test("auto huh: AutoHuh.lua not found (skipped)", function() end)
 	return
 end
 
--- the pure engine: loaded with no Wuber Lab around, so only the module's table is made
+-- the pure engine: loaded with no Wappi Lab around, so only the module's table is made
 local function loadEngine()
 	local env = setmetatable({}, { __index = _G })
 	local fn = assert(loadfile(BAR_DIR .. "/AutoHuh.lua"))
 	setfenv(fn, env)
-	fn("WuberLabBar", {})
-	return env.WuberLabAutoHuh
+	fn("WappiLabBar", {})
+	return env.WappiLabAutoHuh
 end
 
 local function rig(trips)
@@ -193,7 +193,7 @@ test("auto huh: other buttons are not watched", function()
 	eq(codes(r), "")
 end)
 
-test("auto huh: a caught Wuber error -> caught_error, short, and the same one is not repeated", function()
+test("auto huh: a caught Wappi error -> caught_error, short, and the same one is not repeated", function()
 	local r = rig()
 	r.e:error("UI.Window", "attempt to index a nil value " .. ("x"):rep(200), 100)
 	eq(codes(r), "caught_error")
@@ -218,34 +218,34 @@ test("auto huh: at most MAX_MARKS marks in a session; muted means none", functio
 end)
 
 test("auto huh: the module and its toc line", function()
-	local toc = io.open(BAR_DIR .. "/WuberLabBar.toc", "r"):read("*a")
+	local toc = io.open(BAR_DIR .. "/WappiLabBar.toc", "r"):read("*a")
 	local a, b = toc:find("AutoHuh.lua", 1, true), toc:find("Bar.lua\n", 1, true)
 	ok(a, "AutoHuh.lua is in the toc")
 	ok(a < toc:find("\nBar.lua", 1, true), "loaded before Bar.lua")
-	ok(H.exists(LAB_DIR .. "/WuberLab.toc"), "the Lab is there")
+	ok(H.exists(LAB_DIR .. "/WappiLab.toc"), "the Lab is there")
 end)
 
 ---------------------------------------------------------------------------
--- In the fake game: the real Lab, Wuber's trip list, W.Error
+-- In the fake game: the real Lab, Wappi's trip list, W.Error
 ---------------------------------------------------------------------------
 
 local function wired()
-	H.ADDONS.WuberLab = LAB_DIR
+	H.ADDONS.WappiLab = LAB_DIR
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() end
 	local fn = assert(loadfile(BAR_DIR .. "/AutoHuh.lua"))
 	setfenv(fn, c.env)
-	fn("WuberLabBar", {})
-	local A = c.env.WuberLabAutoHuh
-	local L = c.ns.WuberLab
+	fn("WappiLabBar", {})
+	local A = c.env.WappiLabAutoHuh
+	local L = c.ns.WappiLab
 	return w, c, A, L
 end
 
 local function huhLines(c)
-	local db = c.env.WuberLabDB
+	local db = c.env.WappiLabDB
 	local ch = db and db.chars and db.chars[c.player.name]
 	local out = {}
 	for _, l in ipairs(ch and ch.lines or {}) do
@@ -268,7 +268,7 @@ test("auto huh: wired into the Lab, a contradiction writes a Huh line with the l
 	ok(lines[1]:find("AUTO declined_after_invite:", 1, true), lines[1])
 	ok(lines[1]:find("last 30 s:", 1, true), "the trail summary is there: " .. lines[1])
 	eq(#(c.errors or {}), 0, "no errors")
-	eq(#c.env.WuberLabDB.chars[c.player.name].lines > 0, true)
+	eq(#c.env.WappiLabDB.chars[c.player.name].lines > 0, true)
 end)
 
 test("auto huh: wired, W.Error (a caught error) marks, and a second mark inside SNAP_GAP is a line without a screenshot", function()

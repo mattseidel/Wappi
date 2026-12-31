@@ -5,14 +5,14 @@ local T = ...
 local test, ok = T.test, T.ok
 
 local EXCLUDED = {
-	["Wuber/Core/Words.lua"] = true,
-	["Wuber/UI/Driver/Messages.lua"] = true,
-	["Wuber/UI/Driver/Sheets.lua"] = true,
-	["Wuber/Net/GroupFinder.lua"] = true,
-	["Wuber/UI/Rider/Ride.lua"] = true,
+	["Wappi/Core/Words.lua"] = true,
+	["Wappi/UI/Driver/Messages.lua"] = true,
+	["Wappi/UI/Driver/Sheets.lua"] = true,
+	["Wappi/Net/GroupFinder.lua"] = true,
+	["Wappi/UI/Rider/Ride.lua"] = true,
 }
 
--- Quotes in docs/PLAYER-GUIDE.md that are example player inputs or WoW client messages, not Wuber UI names.
+-- Quotes in docs/PLAYER-GUIDE.md that are example player inputs or WoW client messages, not Wappi UI names.
 local NON_UI_QUOTES = {
 	["WTB summon to Orgrimmar, whisper me"] = true,
 	["how do I turn off sounds?"] = true,
@@ -21,7 +21,7 @@ local NON_UI_QUOTES = {
 	["from unknown"] = true,
 }
 
--- Quoted examples of dynamically formatted Wuber strings -> the literal shipped fragment(s) that build them.
+-- Quoted examples of dynamically formatted Wappi strings -> the literal shipped fragment(s) that build them.
 local DYNAMIC_FRAGMENTS = {
 	["Ride again · <place> · <price>"] = { "Ride again · " },
 	["n of m"] = { " of " },
@@ -39,7 +39,7 @@ local function readAll(path)
 	return s
 end
 
--- Strip Lua comments so comments in Wuber/ do not count as shipped text.
+-- Strip Lua comments so comments in Wappi/ do not count as shipped text.
 local function stripLuaComments(src)
 	src = src:gsub("%-%-%[%[.-%]%]", "")
 	local out = {}
@@ -70,13 +70,13 @@ local function stripLuaComments(src)
 end
 
 local function loadShippedTexts(root)
-	local toc = readAll(root .. "/Wuber/Wuber.toc")
+	local toc = readAll(root .. "/Wappi/Wappi.toc")
 	if not toc then return nil, nil end
 	local otherParts, exclParts = {}, {}
 	for line in toc:gmatch("[^\r\n]+") do
 		local trimmed = line:match("^%s*(.-)%s*$")
 		if trimmed ~= "" and trimmed:sub(1, 1) ~= "#" then
-			local rel = "Wuber/" .. trimmed:gsub("\\", "/")
+			local rel = "Wappi/" .. trimmed:gsub("\\", "/")
 			local body = readAll(root .. "/" .. rel)
 			if body and rel:match("%.lua$") then
 				local code = stripLuaComments(body)
@@ -96,7 +96,7 @@ test("docs/PLAYER-GUIDE.md: every quoted UI name exists in shipped text", functi
 	local doc = readAll(root .. "/docs/PLAYER-GUIDE.md")
 	ok(doc, "docs/PLAYER-GUIDE.md exists")
 	local otherText, exclText = loadShippedTexts(root)
-	ok(otherText and #otherText > 0, "loaded shipped Wuber Lua files")
+	ok(otherText and #otherText > 0, "loaded shipped Wappi Lua files")
 	if not doc or not otherText then return end
 
 	local skipped, skippedSeen = {}, {}

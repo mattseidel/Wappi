@@ -1,4 +1,4 @@
--- Wuber 2.2 (round six, SPEC5.md) tests: agent C's part (UI). Loaded by run.lua with the
+-- Wappi 2.2 (round six, SPEC5.md) tests: agent C's part (UI). Loaded by run.lua with the
 -- same helpers as round five. Test names start "r6 ui:".
 --
 -- Each item of SPEC5's C list has a regression test here (the purely visual ones are checked
@@ -72,7 +72,7 @@ test("r6 ui: tradecheck - no ride, no warning (strangers may trade you any time)
 	w:openTrade(w:player(SLY), r.player)
 	w:advance(1)
 	ok(not anyFind(seen, "isn't your driver"), "no warning without a ride: " .. list(seen))
-	ok(#r:findText("^Wuber: ") == 0, "no strip")
+	ok(#r:findText("^Wappi: ") == 0, "no strip")
 	clean(w)
 end)
 
@@ -117,7 +117,7 @@ test("r6 ui: helperpause - a helper's mini Pause, minimap shift-right-click and 
 	eq(D.SetPaused(true), false, "D.SetPaused refuses")
 	-- the minimap: shift-right-click
 	h.env.IsShiftKeyDown = function() return true end
-	local mm = h.env.WuberMinimapButton
+	local mm = h.env.WappiMinimapButton
 	ok(mm, "the minimap button")
 	h:click(mm, "RightButton")
 	w:advance(1)
@@ -125,7 +125,7 @@ test("r6 ui: helperpause - a helper's mini Pause, minimap shift-right-click and 
 	-- the mini console's Pause (built on demand): its click does nothing, its label says so
 	local mini = h.W.UI.drive.mini
 	if not mini then
-		DR.button = DR.button or h.env.WuberDriveButton
+		DR.button = DR.button or h.env.WappiDriveButton
 		D.UpdateMini()
 		mini = h.W.UI.drive.mini
 	end
@@ -164,7 +164,7 @@ test("r6 ui: timers - the mini console's ticker never runs on a rider, and only 
 	DR.Button = DR.Button or {}
 	local realFloating = DR.Button.Floating
 	DR.Button.Floating = function() return floating end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	ok(DR.button, "the big button")
 	H.state[DR.button].shown = true
 	D.SyncMini()
@@ -253,7 +253,7 @@ test("r6 ui: shift - closing after a shift with rides shows the summary card; a 
 end)
 
 ---------------------------------------------------------------------------
--- flight costs (Wuber): Confirm, the pay strip, Done, Trips; hidden without data
+-- flight costs (Wappi): Confirm, the pay strip, Done, Trips; hidden without data
 ---------------------------------------------------------------------------
 
 test("r6 ui: flight - Confirm says what flying costs against the summon (exact costs only, review 2.2 #10); nothing without data", function()
@@ -309,7 +309,7 @@ test("r6 ui: rrmentions - the retire card says 'Your old summoning addon is stil
 		for _, f in ipairs(src) do files[#files + 1] = f end
 	end
 	for _, f in ipairs(files) do
-		local t = T.readFile(H.ADDONS.Wuber .. "/" .. f) or ""
+		local t = T.readFile(H.ADDONS.Wappi .. "/" .. f) or ""
 		-- (anchors) only the strings a player could see: the words "Ritual Rides" in a comment or a code name are no mention
 		local at = {}
 		for _, p in ipairs(SRC.pieces(t)) do
@@ -336,7 +336,7 @@ test("r6 ui: rrmentions - the retire card says 'Your old summoning addon is stil
 	clean(w)
 end)
 
-test("r6 ui: wuberhint - bare 'wuber' in Trade is asked, never a buyer, shown only once the sender answers as a driver; tip toast once; editor line", function()
+test("r6 ui: wappihint - bare 'wappi' in Trade is asked, never a buyer, shown only once the sender answers as a driver; tip toast once; editor line", function()
 	local w = newWorld()
 	local d = T.driver(w, "Bob Stone")
 	local r = T.rider(w)
@@ -346,22 +346,22 @@ test("r6 ui: wuberhint - bare 'wuber' in Trade is asked, never a buyer, shown on
 	w:advance(5)
 	local function qs()
 		local n = 0
-		for _, e in ipairs(T.msgs(w, "Q", "Wuber TestCharacter", "WHISPER")) do
+		for _, e in ipairs(T.msgs(w, "Q", "Wappi TestCharacter", "WHISPER")) do
 			if H.key(e.target) == "bob stone" then n = n + 1 end
 		end
 		return n
 	end
-	-- a non-driver saying wuber: asked, never shown, never a buyer
-	-- (job 2884: a bare "wuber" is a mention now; mentions wait a minute after login and go 3-15 s later)
+	-- a non-driver saying wappi: asked, never shown, never a buyer
+	-- (job 2884: a bare "wappi" is a mention now; mentions wait a minute after login and go 3-15 s later)
 	w:advance(60)
 	local q0 = qs()
-	w:chatFrom("Some Body", "anyone use wuber? wts summons", "CHANNEL", "Trade")
+	w:chatFrom("Some Body", "anyone use wappi? wts summons", "CHANNEL", "Trade")
 	w:advance(8)
 	eq(r.W.drivers["some body"], nil, "a non-driver is never listed")
 	eq(r.W.net.advertsHeard, 0, "a hint is not a tagged advert")
 	ok(not (r.W.queue and r.W.queue["some body"]), "never a buyer")
-	-- the driver typed wuber himself: a Q goes out, he is listed only after his own D
-	w:chatFrom("Bob Stone", "WTS summons, Wuber ok", "CHANNEL", "Trade")
+	-- the driver typed wappi himself: a Q goes out, he is listed only after his own D
+	w:chatFrom("Bob Stone", "WTS summons, Wappi ok", "CHANNEL", "Trade")
 	w:advance(1)
 	eq(r.W.fallback.unconfirmed["bob stone"], nil, "a mention is not an unconfirmed advert name")
 	w:advance(25)
@@ -375,13 +375,13 @@ test("r6 ui: wuberhint - bare 'wuber' in Trade is asked, never a buyer, shown on
 	d2.W.Driver.SetOnline(false)
 	T.goOnline(d2)
 	local n = 0
-	for _, t in ipairs(seen) do if t:find("put the word Wuber in any advert", 1, true) then n = n + 1 end end
+	for _, t in ipairs(seen) do if t:find("put the word Wappi in any advert", 1, true) then n = n + 1 end end
 	eq(n, 1, "the tip toast shows once: " .. list(seen))
 	ok(d2.W.Char().advertTipShown, "flag stored")
 	-- the editor line
 	openTab(d, "Drive")
 	d.W.UI.ShowDrive("messages", "advert")
 	w:advance(1)
-	ok(has(d, "Put Wuber in them", true), "editor line: " .. texts(d))
+	ok(has(d, "Put Wappi in them", true), "editor line: " .. texts(d))
 	clean(w)
 end)

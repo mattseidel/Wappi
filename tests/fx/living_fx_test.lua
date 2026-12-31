@@ -294,8 +294,8 @@ test("LivingFX.Motion: all 8 effects, hidden/combat/ReduceMotion stops, burst po
 	eq(fs:GetText(), "250", "CountUp snapped to target under Reduce Motion")
 
 	-- Source audit: no CreateAnimation("Scale") in Motion.lua or Particles.lua
-	local mSrc = T.readFile(T.dir .. "/../Wuber/FX/Living/Motion.lua") or ""
-	local pSrc = T.readFile(T.dir .. "/../Wuber/FX/Living/Particles.lua") or ""
+	local mSrc = T.readFile(T.dir .. "/../Wappi/FX/Living/Motion.lua") or ""
+	local pSrc = T.readFile(T.dir .. "/../Wappi/FX/Living/Particles.lua") or ""
 	eq(mSrc:find('CreateAnimation%s*%(%s*"Scale"'), nil, "Motion.lua has zero Scale animations")
 	eq(pSrc:find('CreateAnimation%s*%(%s*"Scale"'), nil, "Particles.lua has zero Scale animations")
 
@@ -339,8 +339,8 @@ test("LivingFX.Motion: all 8 effects, hidden/combat/ReduceMotion stops, burst po
 end)
 
 test("LivingFX.Readability: liquid strip <= 4px, Big Moments <= 1.5s, particles BACKGROUND layer", function()
-	local mSrc = T.readFile(T.dir .. "/../Wuber/FX/Living/Motion.lua") or ""
-	local pSrc = T.readFile(T.dir .. "/../Wuber/FX/Living/Particles.lua") or ""
+	local mSrc = T.readFile(T.dir .. "/../Wappi/FX/Living/Motion.lua") or ""
+	local pSrc = T.readFile(T.dir .. "/../Wappi/FX/Living/Particles.lua") or ""
 	local strip = tonumber(mSrc:match("MAX_LIQUID_STRIP%s*=%s*(%d+)"))
 	ok(strip ~= nil and strip <= 4, "MAX_LIQUID_STRIP <= 4 px (got " .. tostring(strip) .. ")")
 	local moment = tonumber(mSrc:match("MAX_MOMENT_SEC%s*=%s*([%d%.]+)"))
@@ -484,7 +484,7 @@ test("LivingFX.LazyLoad: zero skin textures bound at login; activating one skin 
 	local boundAtLogin = collectBoundSkinTextures(host)
 	local countAtLogin = 0
 	for _ in pairs(boundAtLogin) do countAtLogin = countAtLogin + 1 end
-	eq(countAtLogin, 0, "zero skin textures bound when default Wuber theme is active")
+	eq(countAtLogin, 0, "zero skin textures bound when default Wappi theme is active")
 
 	-- Particle layer with intensity off also binds zero textures until active
 	local pl = LP.Attach(host, { maxCount = 8 })
@@ -602,11 +602,11 @@ test("LivingFX.BigMoments: coin_burst, ready_flash, driver_accept sheets wired, 
 	-- PaidBurst wires coin_burst_sheet with < 1.5s duration
 	local coins = M.PaidBurst(host, 0, 0, { count = 12, duration = 5.0 })
 	ok(coins > 0, "PaidBurst spawned coins")
-	ok(host.wuberPaidFlip ~= nil, "PaidBurst created coin_burst_sheet flipbook")
-	ok(host.wuberPaidFlip.duration < 1.5, "PaidBurst flipbook duration < 1.5s (got " .. tostring(host.wuberPaidFlip.duration) .. ")")
-	ok(type(host.wuberPaidFlip.boundTex) == "string" and host.wuberPaidFlip.boundTex:find("coin_burst_sheet"), "PaidBurst bound coin_burst_sheet")
-	if type(host.wuberPaidFlip.tex.GetDrawLayer) == "function" then
-		eq(host.wuberPaidFlip.tex:GetDrawLayer(), "BACKGROUND", "PaidBurst flipbook on BACKGROUND layer")
+	ok(host.wappiPaidFlip ~= nil, "PaidBurst created coin_burst_sheet flipbook")
+	ok(host.wappiPaidFlip.duration < 1.5, "PaidBurst flipbook duration < 1.5s (got " .. tostring(host.wappiPaidFlip.duration) .. ")")
+	ok(type(host.wappiPaidFlip.boundTex) == "string" and host.wappiPaidFlip.boundTex:find("coin_burst_sheet"), "PaidBurst bound coin_burst_sheet")
+	if type(host.wappiPaidFlip.tex.GetDrawLayer) == "function" then
+		eq(host.wappiPaidFlip.tex:GetDrawLayer(), "BACKGROUND", "PaidBurst flipbook on BACKGROUND layer")
 	end
 
 	-- ReadyFlash wires ready_flash_sheet with < 1.5s duration
@@ -624,18 +624,18 @@ test("LivingFX.BigMoments: coin_burst, ready_flash, driver_accept sheets wired, 
 	card:Show()
 	local da = M.DriverAccept(card, { duration = 5.0, flipDuration = 5.0 })
 	ok(da ~= nil, "DriverAccept started")
-	ok(card.wuberAcceptFlip ~= nil, "DriverAccept created driver_accept_sheet flipbook")
-	ok(card.wuberAcceptFlip.duration < 1.5, "DriverAccept flipbook duration < 1.5s (got " .. tostring(card.wuberAcceptFlip.duration) .. ")")
-	ok(type(card.wuberAcceptFlip.boundTex) == "string" and card.wuberAcceptFlip.boundTex:find("driver_accept_sheet"), "DriverAccept bound driver_accept_sheet")
-	if type(card.wuberAcceptFlip.tex.GetDrawLayer) == "function" then
-		eq(card.wuberAcceptFlip.tex:GetDrawLayer(), "BACKGROUND", "DriverAccept flipbook on BACKGROUND layer")
+	ok(card.wappiAcceptFlip ~= nil, "DriverAccept created driver_accept_sheet flipbook")
+	ok(card.wappiAcceptFlip.duration < 1.5, "DriverAccept flipbook duration < 1.5s (got " .. tostring(card.wappiAcceptFlip.duration) .. ")")
+	ok(type(card.wappiAcceptFlip.boundTex) == "string" and card.wappiAcceptFlip.boundTex:find("driver_accept_sheet"), "DriverAccept bound driver_accept_sheet")
+	if type(card.wappiAcceptFlip.tex.GetDrawLayer) == "function" then
+		eq(card.wappiAcceptFlip.tex:GetDrawLayer(), "BACKGROUND", "DriverAccept flipbook on BACKGROUND layer")
 	end
 
 	-- Advance past 1.5s -> all one-shot Big Moments finish cleanly
 	tickDrivers(w, 85, 0.02)
-	eq(host.wuberPaidFlip.active, false, "PaidBurst flipbook finished < 1.5s")
+	eq(host.wappiPaidFlip.active, false, "PaidBurst flipbook finished < 1.5s")
 	eq(rf.active, false, "ReadyFlash flipbook finished < 1.5s")
-	eq(card.wuberAcceptFlip.active, false, "DriverAccept flipbook finished < 1.5s")
+	eq(card.wappiAcceptFlip.active, false, "DriverAccept flipbook finished < 1.5s")
 
 	M.StopAll()
 	T.clean(w)

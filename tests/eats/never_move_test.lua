@@ -1,4 +1,4 @@
--- Wuber Eats E3, the hard rule "the Mage always travels to the customer": every Eats line a buyer can see on the Ride home
+-- Wappi Eats E3, the hard rule "the Mage always travels to the customer": every Eats line a buyer can see on the Ride home
 -- card, the Mage list, the order sheet and the order status (Eats.BUYER_WORDS, in English and the nine other languages'
 -- English keys) says nothing that asks the buyer to move; the can't-reach sheet's only choices are Try again, Hand over
 -- to another Mage and Cancel, and it is shown to the Mage only (never on the buyer's screens).

@@ -1,4 +1,4 @@
--- The card "Thanks for riding with Wuber" after a ride (2.6.5) is gone (3.0.0): nothing can play it any more, whatever the ride was and
+-- The card "Thanks for riding with Wappi" after a ride (2.6.5) is gone (3.0.0): nothing can play it any more, whatever the ride was and
 -- however the effects are set. That nothing comes over the game after a whole ride is asked in fx/after_dark_test.
 local T = ...
 local test, eq = T.test, T.eq

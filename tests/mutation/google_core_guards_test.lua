@@ -1,11 +1,11 @@
--- Guard tests for Wuber/Drive/Core.lua lines not protected by other tests.
+-- Guard tests for Wappi/Drive/Core.lua lines not protected by other tests.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- guards Wuber/Drive/Core.lua:332 (== to ~=)
+-- guards Wappi/Drive/Core.lua:332 (== to ~=)
 test("mutation core: answering the public-invites warning clears the pending state before callbacks run", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -28,7 +28,7 @@ test("mutation core: answering the public-invites warning clears the pending sta
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:744 (and to or)
+-- guards Wappi/Drive/Core.lua:744 (and to or)
 test("mutation core: UnitClassKey returns the class file string for a grouped player", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -40,7 +40,7 @@ test("mutation core: UnitClassKey returns the class file string for a grouped pl
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:892 (== to ~=)
+-- guards Wappi/Drive/Core.lua:892 (== to ~=)
 test("mutation core: importing old addon logs preserves existing ride lines", function()
 	local w = T.newWorld()
 	local a = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK" })
@@ -55,7 +55,7 @@ test("mutation core: importing old addon logs preserves existing ride lines", fu
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:899 (~= to ==)
+-- guards Wappi/Drive/Core.lua:899 (~= to ==)
 test("mutation core: importing old addon logs sorts lines chronologically by timestamp", function()
 	local w = T.newWorld()
 	local a = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK" })
@@ -68,7 +68,7 @@ test("mutation core: importing old addon logs sorts lines chronologically by tim
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:900 (< to >=)
+-- guards Wappi/Drive/Core.lua:900 (< to >=)
 test("mutation core: importing old addon logs keeps equal-timestamp lines in order without error", function()
 	local w = T.newWorld()
 	local a = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK" })
@@ -81,7 +81,7 @@ test("mutation core: importing old addon logs keeps equal-timestamp lines in ord
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:910 (negate the if)
+-- guards Wappi/Drive/Core.lua:910 (negate the if)
 test("mutation core: importing old addon hour stats keeps valid 10-digit hour keys and skips invalid ones", function()
 	local w = T.newWorld()
 	local a = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK" })
@@ -94,7 +94,7 @@ test("mutation core: importing old addon hour stats keeps valid 10-digit hour ke
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:980 (and to or)
+-- guards Wappi/Drive/Core.lua:980 (and to or)
 test("mutation core: importing old addon bell team caps the list at 8 members", function()
 	local w = T.newWorld()
 	local a = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK" })
@@ -110,7 +110,7 @@ test("mutation core: importing old addon bell team caps the list at 8 members", 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:989 (== to ~=)
+-- guards Wappi/Drive/Core.lua:989 (== to ~=)
 test("mutation core: importing old addon button position preserves string anchor fields", function()
 	local w = T.newWorld()
 	local a = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK" })
@@ -123,7 +123,7 @@ test("mutation core: importing old addon button position preserves string anchor
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:1127 (return false)
+-- guards Wappi/Drive/Core.lua:1127 (return false)
 test("mutation core: MergeRetired returns true when merging post-import old addon data", function()
 	local w = T.newWorld()
 	local a = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK" })
@@ -135,7 +135,7 @@ test("mutation core: MergeRetired returns true when merging post-import old addo
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:1298 (and to or)
+-- guards Wappi/Drive/Core.lua:1298 (and to or)
 test("mutation core: RestoreQueue does not recreate came-with rows for ignored friends", function()
 	local DAN = "Dan Miller"
 	local w = T.newWorld()

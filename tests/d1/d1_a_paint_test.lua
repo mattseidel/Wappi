@@ -223,7 +223,7 @@ test("d1 a: no screen builds a pill in the old violet style", function()
 	local found = {}
 	local n = 0
 	for _, folder in ipairs({ "UI", "UI/Driver", "UI/Rider", "UI/Settings", "UI/Map", "Drive" }) do
-		for _, path in ipairs(T.H.listFiles(T.dir .. "/../Wuber/" .. folder, "lua")) do
+		for _, path in ipairs(T.H.listFiles(T.dir .. "/../Wappi/" .. folder, "lua")) do
 			n = n + 1
 			local src = T.readFile(path) or ""
 			for rel, line in pairs(DRAWN_VIOLET) do

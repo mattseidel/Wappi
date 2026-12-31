@@ -45,7 +45,7 @@ test("v3 sheets easy: + and - set the price with single clicks, and - rests at t
 	c.price = 10000
 	local s = g.open()
 	eq(s.price:Text(), W.Money(10000))
-	local lowest = W.Lf("Wuber's lowest fare is %s", W.Money(W.MIN_PRICE))
+	local lowest = W.Lf("Wappi's lowest fare is %s", W.Money(W.MIN_PRICE))
 	ok(s.less.inactive, "nothing goes under the lowest fare") eq(s.less.why, lowest)
 	eq(s.priceNote:IsShown(), false, "Simple: no words about it")
 	g.click(s.more)
@@ -191,10 +191,10 @@ test("v3 sheets easy: the other names of a place stay with it: \"uc\" never come
 	end
 end)
 
-test("v3 sheets easy: /wuber drive dest keeps to the same rule: the saved place keeps its other names, another one starts with none", function()
+test("v3 sheets easy: /wappi drive dest keeps to the same rule: the saved place keeps its other names, another one starts with none", function()
 	local g = driver()
 	local c = g.c
-	local function typed(words) g.a:slash("/wuber drive dest " .. words) g.w:advance(0.5) return c.dest .. "/" .. c.destWords end
+	local function typed(words) g.a:slash("/wappi drive dest " .. words) g.w:advance(0.5) return c.dest .. "/" .. c.destWords end
 	c.dest, c.destWords = "Undercity", "uc, under city"
 	eq(typed("undercity"), "undercity/uc, under city", "the same place")
 	eq(typed("Ratchet"), "Ratchet/")
@@ -265,7 +265,7 @@ test("v3 sheets easy: a new driver in Simple is told nothing about writing adver
 		a.W.SetAdvanced(not simple)
 		local seen, toast = 0, a.W.UI.Toast
 		a.W.UI.Toast = function(text, ...)
-			if tostring(text):find("put the word Wuber in any advert", 1, true) then seen = seen + 1 end
+			if tostring(text):find("put the word Wappi in any advert", 1, true) then seen = seen + 1 end
 			return toast(text, ...)
 		end
 		T.goOnline(a)

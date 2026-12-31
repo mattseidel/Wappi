@@ -82,7 +82,7 @@ local function wholeRide(w, d, r, DR, why)
 	w:advance(3)
 end
 
-test("crew ride: a crew member asks through Wuber and is served: no fare, counts for nothing", function()
+test("crew ride: a crew member asks through Wappi and is served: no fare, counts for nothing", function()
 	local w, d, r, DR = setup()
 	ok(DR.AddPlainHelper(RIDER), "added to the crew")
 	local before = counts(d, r)
@@ -92,7 +92,7 @@ test("crew ride: a crew member asks through Wuber and is served: no fare, counts
 	T.clean(w)
 end)
 
-test("crew ride: the alert character asks through Wuber and is served the same way", function()
+test("crew ride: the alert character asks through Wappi and is served the same way", function()
 	local w, d, r, DR = setup()
 	DR.db.bell.name = RIDER
 	ok(DR.IsBellKey(KEY), "the alert character")
@@ -180,8 +180,8 @@ local function olderRider(w, r, clamps)
 	r.W.VERSION = clamps and "2.6.4" or "2.6.5"
 	local send = w.sendAddon
 	w.sendAddon = function(world, client, prefix, text, chatType, target)
-		if prefix == "WUBER" and (text:match("^S~%d+~[^~]*~crew$") or text:match("^S~%d+~[^~]*~gift$")) then return 0 end
-		if clamps and prefix == "WUBER" then text = text:gsub("^(A~%d+~[^~]*~)0~", "%1" .. r.W.MIN_PRICE .. "~") end
+		if prefix == "WAPPI" and (text:match("^S~%d+~[^~]*~crew$") or text:match("^S~%d+~[^~]*~gift$")) then return 0 end
+		if clamps and prefix == "WAPPI" then text = text:gsub("^(A~%d+~[^~]*~)0~", "%1" .. r.W.MIN_PRICE .. "~") end
 		return send(world, client, prefix, text, chatType, target)
 	end
 end
@@ -243,7 +243,7 @@ for _, who in ipairs({ "a crew member", "the alert character" }) do
 	end)
 end
 
-test("crew ride: the Done screen offers no Leave group, also where Wuber may not leave by itself", function()
+test("crew ride: the Done screen offers no Leave group, also where Wappi may not leave by itself", function()
 	local w, d, r, DR = setup()
 	ok(DR.AddPlainHelper(RIDER), "added to the crew")
 	book(w, d, r)

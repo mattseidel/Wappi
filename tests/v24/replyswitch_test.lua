@@ -1,4 +1,4 @@
--- Wuber 2.4, auto-reply switch: tests the Driving settings row for autoReply. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, auto-reply switch: tests the Driving settings row for autoReply. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -52,7 +52,7 @@ test("v24 replyswitch: a click turns it off and it stays off", function()
 	w:advance(0.5)
 	eq(t.on, false, "toggle is off after click")
 	eq(DR.opts().autoReply, false, "DR.opts().autoReply is false")
-	ok(dbHoldsTable(d.env.WuberDB, DR.opts(), {}), "WuberDB holds the saved opts table")
+	ok(dbHoldsTable(d.env.WappiDB, DR.opts(), {}), "WappiDB holds the saved opts table")
 	d.W.UI.CloseSettings(true)
 	w:advance(0.5)
 	st = open(d, w, "driving")
@@ -78,7 +78,7 @@ test("v24 replyswitch: the tooltip says what it does", function()
 	local t = st.controls["drive.autoReply"]
 	ok(t, "the switch")
 	local row = t.row or t:GetParent()
-	local tip = row.wuberTip or t.wuberTip
+	local tip = row.wappiTip or t.wappiTip
 	local body = tip and (type(tip.text) == "function" and tip.text(row) or tip.text) or ""
 	ok(body:find("Whispers once to a clear public request for your place", 1, true), "tooltip says what it does (the 20 rewrites, W-3): " .. body)
 	ok(body:find("Once an hour per person", 1, true), "tooltip states the hourly limit: " .. body)

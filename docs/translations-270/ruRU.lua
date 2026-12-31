@@ -1,10 +1,10 @@
--- Wuber 2.7.0 translations ahead: ruRU
+-- Wappi 2.7.0 translations ahead: ruRU
 -- Terms: Водитель, Пассажир, Призыв, Портал, Команда, Смена, Тариф, Чаевые,
 --        Карта перелётов, Точка перелёта, Распорядитель полётов, Награда, Настройки, Бой, Безбилетник/Безбилетники, Список пассажиров.
 -- Orthography: consistent use of 'ё' per TRANSLATION-REVIEW-265.md.
 -- Includes Russian 2-4 'plural few:' forms for lines 8 and 50.
 -- Creature names (Fizzle, Hitch, Shortcut, Backseat, Roundabout, Detour, Layover, Jetlag) stay in English.
--- Towns/commands in /wuber tanaris and /ride booty bay stay in English per WORDS-270.md #104.
+-- Towns/commands in /wappi tanaris and /ride booty bay stay in English per WORDS-270.md #104.
 
 return {
   -- A. Ride page: the Explore card (WORDS-270 #1-#9)
@@ -18,7 +18,7 @@ return {
   ["Flight map %d of %d · %d Stowaways out today"] = "Перелёты %d из %d · сегодня %d безбилетников",
   ["plural few: Flight map %d of %d · %d Stowaways out today"] = "Перелёты %d из %d · сегодня %d безбилетника",
   ["Flight map %d of %d · 1 Stowaway out today"] = "Перелёты %d из %d · сегодня 1 безбилетник",
-  ["Open any flight map and Wuber starts counting"] = "Откройте карту перелётов, и Wuber начнёт подсчёт",
+  ["Open any flight map and Wappi starts counting"] = "Откройте карту перелётов, и Wappi начнёт подсчёт",
 
   -- B. Explore page: the flight map (WORDS-270 #10-#23)
   ["Explore"] = "Обзор",
@@ -32,7 +32,7 @@ return {
   ["Nobody summons there right now"] = "Сейчас туда никто не призывает",
   ["Get me there"] = "Добраться туда",
   ["Pin a bounty"] = "Закрепить награду", -- LEN>1.4x (17/12 = 1.42x)
-  ["Wuber counts your flight paths when you open a flight map. Nothing is sent."] = "Wuber считает ваши перелёты при открытии карты перелётов. Ничего не отправляется.",
+  ["Wappi counts your flight paths when you open a flight map. Nothing is sent."] = "Wappi считает ваши перелёты при открытии карты перелётов. Ничего не отправляется.",
   ["Got one of these already? Open the flight map there and it's ticked off."] = "Уже открыли какую-то из них? Откройте там карту перелётов, и она отметится.",
   ["%s: a flight path and %s, %s. One trip, two wins."] = "%s: перелёт и %s, %s. Одна поездка, две цели.",
 
@@ -58,7 +58,7 @@ return {
 
   -- D. Settings (WORDS-270 #41-#48)
   ["My time is worth"] = "Моё время стоит",
-  ["What an hour of your time is worth, in gold. Wuber uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "Сколько стоит час вашего времени в золоте. Wuber подскажет до заказа, выгоден ли тариф. Это ваша цифра — задайте любую.",
+  ["What an hour of your time is worth, in gold. Wappi uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "Сколько стоит час вашего времени в золоте. Wappi подскажет до заказа, выгоден ли тариф. Это ваша цифра — задайте любую.",
   ["Flight map card"] = "Карточка перелётов",
   ["Shows the flight paths you're missing and who can summon you there. Nothing is sent."] = "Показывает неоткрытые перелёты и кто может туда призвать. Ничего не отправляется.",
   ["Stowaways"] = "Безбилетники",
@@ -127,10 +127,10 @@ return {
   ["\"Five more minutes.\""] = "«Ещё пять минуток.»",
   ["\"What day is it?\""] = "«Какой сегодня день?»",
 
-  -- H & I. /wuber <place> & What's new card (WORDS-270 #103, #105-#108)
-  -- Slash commands and town names (/wuber tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
-  ["Know where you're going? Type /wuber tanaris or /ride booty bay."] = "Знаете, куда ехать? Введите /wuber tanaris или /ride booty bay.",
-  ["What's new in Wuber 2.7"] = "Что нового в Wuber 2.7",
+  -- H & I. /wappi <place> & What's new card (WORDS-270 #103, #105-#108)
+  -- Slash commands and town names (/wappi tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
+  ["Know where you're going? Type /wappi tanaris or /ride booty bay."] = "Знаете, куда ехать? Введите /wappi tanaris или /ride booty bay.",
+  ["What's new in Wappi 2.7"] = "Что нового в Wappi 2.7",
   ["Explore: see the flight paths you're missing, who can summon you there, and whether the fare is worth your time."] = "Обзор: смотрите неоткрытые перелёты, кто может туда призвать и стоит ли тариф вашего времени.",
   ["Stowaways: little portal creatures turn up around the world each day. Find one, win its game, add it to your Passenger list."] = "Безбилетники: маленькие существа из порталов появляются по миру каждый день. Найдите одного, выиграйте его игру и добавьте в Список пассажиров.",
   ["Exit the game completely and start it again once: this update adds new files."] = "Полностью выйдите из игры и запустите ее заново один раз: это обновление добавляет новые файлы.",

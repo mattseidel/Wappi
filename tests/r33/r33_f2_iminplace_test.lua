@@ -8,7 +8,7 @@ local ANA = "Ana Smith"
 test("r33 f2: 'summon pls, I'm in the badlands' is invited, not read as a place to go to", function()
 	local w = T.newWorld()
 	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, crew = {} } } } } })
+		saved = { Wappi = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, crew = {} } } } } })
 	w:advance(10)
 	local DR = ana.W.Drive
 	ok(DR.SetOpen(true))

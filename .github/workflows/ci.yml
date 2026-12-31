@@ -18,17 +18,17 @@
 #   push to main or claude/look-260,   quick, suite x18, layout x9, layout-extra, layout-languages x5, all-checks (waits for every job)
 #   workflow_dispatch, nightly         (quick-changed is skipped: it only makes sense for a pull request)
 # tools/ci-scope.py (step "scope" of quick) decides what a pull request needs: docs only = every changed file is under docs/,
-# .agents/ or release/changes/, a *.md outside Wuber/, lab/, tests/, tools/ and .github/, or text under site/. Nothing that
+# .agents/ or release/changes/, a *.md outside Wappi/, lab/, tests/, tools/ and .github/, or text under site/. Nothing that
 # is code. Push to main, nightly and runs by hand always run everything. The heavy jobs start only after "quick" passed.
 # Every pull request that changes code gets the FULL suite here: hosted runners are free for a public repository and pull requests run side by side,
 # so the local gate stays light (tools/pr-checks.sh: check.lua, the changed-file tests, scrub) and these jobs prove the rest.
 #   quick          scrub check + its tests, public-text check of the release files and the PR text, check.lua (which also fails on forbidden calls)   (about 1 minute)
 #   quick-changed  PR scope check (tools/pr-gate-check.py), then tools/quick-check.sh --no-plain for the files the PR changes
-#                  (pull_request only): the selected tests run once, with the surface guard (WUBER_SURFACE=1), one process a core;
+#                  (pull_request only): the selected tests run once, with the surface guard (WAPPI_SURFACE=1), one process a core;
 #                  their plain run is left to the suite jobs below, which run every test plain on the same commit.
 #                  A release pull request changes the test machinery, so it selects over a thousand tests (about 155 core minutes
 #                  with the guard, and no other job runs the guard): they are dealt onto four runners (matrix "part" k/n,
-#                  WUBER_QUICK_PART, tools/quick-plan.lua), each test on exactly one. Any other pull request has one runner (1/1).
+#                  WAPPI_QUICK_PART, tools/quick-plan.lua), each test on exactly one. Any other pull request has one runner (1/1).
 #   suite (x18)    eighteen runners, each running 4 of the 72 shards at once on its 4 cores (tools/ci-shard.sh K 72; the split is
 #                  balanced by tests/fixtures/test-times.txt for any shard count); the failing-test names of each shard are uploaded
 #                  (36 jobs a run, at most 35 at once: one run uses GitHub Pro's 40-job limit and leaves room for another pull
@@ -39,12 +39,12 @@
 #   layout-extra   the Daylight pass and the route walks (under a minute)
 #   layout-languages (x5)  (text fit gate) the layout check's languages pass split across 5 runners (--languages-only --locales ...: nine languages at 1920x1080@1, each with its
 #                  margin, judged by tests/locale/fit_known.lua); on a pull request only when tools/text-scope.sh says words players see
-#                  changed (Wuber/Theme, UI, Locales, player text in Drive, the gate's own files; else the job passes at once and says so);
+#                  changed (Wappi/Theme, UI, Locales, player text in Drive, the gate's own files; else the job passes at once and says so);
 #                  always on main, by hand and nightly. tools/pr-checks.sh runs the same pass locally only when asked (--mode fast).
 #   all-checks     merges the failing-test lists; it needs every job
 # The heavy jobs (suite, layout, layout-extra, layout-languages: 33 jobs) live in .github/workflows/checks-heavy.yml.
-# A pull request into main or a long branch and a push to main are SPLIT: 13 of the 33 run here (job "heavy", WuberAddon's 40 runners) and
-# 20 at the same time in the overflow repository in the wuber-garage org (60 runners), which calls that same file on the
+# A pull request into main or a long branch and a push to main are SPLIT: 13 of the 33 run here (job "heavy", WappiAddon's 40 runners) and
+# 20 at the same time in the overflow repository in the wappi-garage org (60 runners), which calls that same file on the
 # same commit (tools/ci-overflow/README.md). Release runs and pull requests into a release branch run all 33 here.
 #   route          decides split or all-home and starts the overflow run (repository variable CI_OVERFLOW: off or unset =
 #                  always home, the one switch back; on or always = split). It stays home when the dispatcher on the
@@ -83,7 +83,7 @@ concurrency:
   group: checks-${{ github.workflow }}-${{ ((github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release/')) || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && github.ref || github.run_id }}
   cancel-in-progress: ${{ (github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release/')) || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
 env:
-  WUBER_LUA: lua5.1
+  WAPPI_LUA: lua5.1
 jobs:
   quick:
     runs-on: ubuntu-latest
@@ -193,11 +193,11 @@ jobs:
         run: python3 tools/reload-proof.py --hosted ${{ startsWith(github.head_ref, 'release/') && '--release' || '' }}
       - name: Quick check of the changed files
         env:
-          WUBER_QUICK_PART: ${{ matrix.part }} # this runner's share of the selected tests (tools/quick-plan.lua)
-          WUBER_QUICK_PART_TIMEOUT: 2400 # seconds a whole test part may take on this runner (600 where it is not set)
-          WUBER_LOGIN_MEM_WARN: ${{ (github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release/')) && '1' || '' }}
+          WAPPI_QUICK_PART: ${{ matrix.part }} # this runner's share of the selected tests (tools/quick-plan.lua)
+          WAPPI_QUICK_PART_TIMEOUT: 2400 # seconds a whole test part may take on this runner (600 where it is not set)
+          WAPPI_LOGIN_MEM_WARN: ${{ (github.event_name == 'pull_request' && !startsWith(github.head_ref, 'release/')) && '1' || '' }}
         run: QC_JOBS="$(nproc)" bash tools/quick-check.sh --no-plain --since "origin/${{ github.base_ref }}"
-      - name: Test stubs of Wuber's own functions (warning only)
+      - name: Test stubs of Wappi's own functions (warning only)
         if: always() && startsWith(matrix.part, '1/') # once a run
         continue-on-error: true
         run: lua5.1 tools/stub-report.lua --base "origin/${{ github.base_ref }}" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -267,7 +267,7 @@ jobs:
           REMOTE_RUN: ${{ steps.wait.outputs.run_id }}
         run: |
           mkdir -p remote-dl remote-failed
-          gh run download "$REMOTE_RUN" -R wuber-garage/wuber-overflow -p 'failed-*' -D remote-dl || echo "could not download the overflow run's lists (see its page)"
+          gh run download "$REMOTE_RUN" -R wappi-garage/wappi-overflow -p 'failed-*' -D remote-dl || echo "could not download the overflow run's lists (see its page)"
           find remote-dl -type f -name 'failed-*.txt' -exec cp {} remote-failed/ \;
           ls remote-failed
       - uses: actions/upload-artifact@v7

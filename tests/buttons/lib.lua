@@ -1,8 +1,8 @@
 -- tests/buttons/lib.lua: the shared walker of the "every button works" suite (tests/buttons/*_test.lua).
 -- Not a test file (no _test suffix): each test file loads it with  local Lib = dofile(T.dir .. "/buttons/lib.lua")(T).
--- It reuses the layout checker's own screens: the Wuber Lab's photo-tour screen list (L.PHOTO_SCREENS, each screen's run(W, view)
+-- It reuses the layout checker's own screens: the Wappi Lab's photo-tour screen list (L.PHOTO_SCREENS, each screen's run(W, view)
 -- sets the state up) plus tests/layout/extra_screens.lua, in the layout checker's own game (1920x1080 at scale 1), and its
--- E.tag (which widgets are Wuber's, and where they were made). Nothing of those is copied here.
+-- E.tag (which widgets are Wappi's, and where they were made). Nothing of those is copied here.
 -- Clicks go the real way: Client:clickOn(region) = the frame on top at the centre (frameAt, ranked as the game ranks it), then
 -- OnMouseDown/OnMouseUp/OnClick of whatever is on top.
 local T = ...
@@ -17,10 +17,10 @@ local function norm(s) local r = (tostring(s):gsub("|c%x%x%x%x%x%x%x%x", ""):gsu
 -- the screens (shots) the tour knows, by id
 function Lib.newWorld()
 	local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
-	H.ADDONS.WuberLab = H.ADDONS.WuberLab or (root .. "/lab/WuberLab")
+	H.ADDONS.WappiLab = H.ADDONS.WappiLab or (root .. "/lab/WappiLab")
 	if not H._buttonsTagged then
 		H._buttonsTagged = true
-		E.tag({ Wuber = H.ADDONS.Wuber, WuberLab = H.ADDONS.WuberLab })
+		E.tag({ Wappi = H.ADDONS.Wappi, WappiLab = H.ADDONS.WappiLab })
 	end
 	local TL = dofile(root .. "/tools/preview/textlayout.lua")
 	local unitH = 768 / CFG.ui
@@ -30,13 +30,13 @@ function Lib.newWorld()
 	TL.SNAP, TL.SIZE_SNAP = "round", "round"
 	local w = H.NewWorld({})
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		screenW = unitW, screenH = unitH, physW = CFG.w, physH = CFG.h })
 	local chat = c.env.DEFAULT_CHAT_FRAME
 	if chat then chat:ClearAllPoints() chat:SetPoint("BOTTOMLEFT", c.env.UIParent, "BOTTOMLEFT", 32, 95) chat:SetSize(430, 120) end
 	w:advance(15)
-	local W, L = c.W, c.ns.WuberLab
-	c.env.WuberHelperData = {} -- (the Wuber Helper runs: Help has its row "Got an idea?")
+	local W, L = c.W, c.ns.WappiLab
+	c.env.WappiHelperData = {} -- (the Wappi Helper runs: Help has its row "Got an idea?")
 	W.Mod("UI.Window").buildWindow()
 	local _ = W.UI.state.screens.confirm, W.UI.state.screens.finding, W.UI.state.screens.found, W.UI.state.screens.done, W.UI.state.screens.sorry
 	W.db.rides[#W.db.rides + 1] = { dest = "Ratchet", driver = "Real Driver", price = 5000, at = 1700000000, stars = 4 }
@@ -144,7 +144,7 @@ Lib.isUnder = isUnder
 -- (a pill, a card, a line), so its row in effects.lua is the same with the new pictures and with the older ones
 local function pictureOf(f, path)
 	path = path:gsub("\\", "/")
-	if path:find("/v3/corner$") then return f.wuberPill and "pill" or "rounded" end
+	if path:find("/v3/corner$") then return f.wappiPill and "pill" or "rounded" end
 	if path:find("/v3/edge$") or path:find("/v3/edge_thick$") then return "rounded_edge" end
 	return path:match("([^/]+)$")
 end
@@ -181,7 +181,7 @@ end
 
 local function owns(f) local sc = S[f].scripts or {} return sc.OnClick or sc.OnMouseUp or sc.OnMouseDown end
 
--- the clickable things drawn now: Wuber's Button / CheckButton / EditBox and frames with OnClick / OnMouseUp / OnMouseDown,
+-- the clickable things drawn now: Wappi's Button / CheckButton / EditBox and frames with OnClick / OnMouseUp / OnMouseDown,
 -- shown, drawn (alpha), centre on the screen and not cut off by a clipping ancestor. { f, id, cx, cy, src }
 local controlsHere
 function Lib.controls(ctx)
@@ -231,7 +231,7 @@ function controlsHere(ctx)
 	local list, seen, perSite = {}, {}, {}
 	for i, f in ipairs(c.frames) do
 		local s = S[f]
-		if s.kind == "frame" and s.lcTag == "Wuber" and s.mouse and f:IsVisible() then
+		if s.kind == "frame" and s.lcTag == "Wappi" and s.mouse and f:IsVisible() then
 			local ot = s.otype
 			if ot == "Button" or ot == "CheckButton" or ot == "EditBox" or owns(f) then
 				local r = H.rect(f)
@@ -248,7 +248,7 @@ function controlsHere(ctx)
 						local label = labelOf(f)
 						local file = tostring(s.lcSrc or "?"):match("^([^:(]+)") or "?"
 						-- (3.0.0) the way back of every page made with UI.Page, apart from the window's own cog and x
-						if file == "Window.lua" and rawget(f, "wuberBackArrow") then label = "[back]" end
+						if file == "Window.lua" and rawget(f, "wappiBackArrow") then label = "[back]" end
 						local id = label or ("(no label) " .. file)
 						id = id .. " <" .. ot .. "> @" .. file
 						perSite[id .. tostring(s.lcSrc)] = (perSite[id .. tostring(s.lcSrc)] or 0) + 1
@@ -358,7 +358,7 @@ local GROUPS = {
 	rider5 = { "sheet_places", "sheet_fm_unknown", "sheet_done", "sheet_home_online" },
 	rider6 = { "pay_part", "finding_grouped", "blocked_off", "blocked_full", "crew_noanswer_long" },
 	settings1 = { "settings", "settings_driving", "settings_search", "settings_search_pay", "settings_nomatch" },
-	simple = { "simple_" }, settings3 = { "settings_" }, settings2 = { "settings_opened", "settings_invite", "help", "help_", "wuber_test", "bug_window", "feedback_sheet" }, floats = { "float_", "chat_float" },
+	simple = { "simple_" }, settings3 = { "settings_" }, settings2 = { "settings_opened", "settings_invite", "help", "help_", "wappi_test", "bug_window", "feedback_sheet" }, floats = { "float_", "chat_float" },
 }
 Lib.GROUP_NAMES = { "rider1", "rider2", "rider3", "rider4", "driver1", "driver2", "driver3", "earnings", "earnings2", "earnings3", "earnings4", "rider5", "rider6", "settings1", "settings2", "settings3", "simple", "floats" }
 function Lib.groupOf(id)

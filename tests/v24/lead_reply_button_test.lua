@@ -63,7 +63,7 @@ test("14b reply button: mid-ride click sends one whisper, marks hand, shows whis
 	local rider = T.rider(w, T.BOB, { spot = "Ratchet", faction = fac })
 	w:group({ T.ANITA, T.BOB })
 	T.settle(w, 1)
-	local rc = DR.Request(T.BOB, "wuber", "summon org")
+	local rc = DR.Request(T.BOB, "wappi", "summon org")
 	ok(rc ~= nil, "rider in queue")
 	ok(DR.Busy(), "driver is mid-ride")
 
@@ -78,7 +78,7 @@ test("14b reply button: mid-ride click sends one whisper, marks hand, shows whis
 	eq(not btn.inactive, true, "Reply pill is live mid-ride")
 	local title, body = tipOf(a, btn)
 	eq(title, "Reply", "tooltip title is Reply")
-	ok(body:find("Whispers them Wuber's reply, once.", 1, true), "live tooltip has approved sentence: " .. body)
+	ok(body:find("Whispers them Wappi's reply, once.", 1, true), "live tooltip has approved sentence: " .. body)
 	ok(body:find(DR.ReplyText("Orgrimmar", DR.EffectivePrice()), 1, true), "live tooltip includes exact whisper line")
 
 	a:clickOn(btn)
@@ -379,7 +379,7 @@ test("14b reply button: kept limits grey with right tooltip or hide per override
 	expectHidden("held")
 	DR.ServeHold = origHold
 
-	-- another Wuber driver
+	-- another Wappi driver
 	a.W.drivers = a.W.drivers or {}
 	a.W.drivers[key("Dan Miller")] = { state = "open", dest = "Orgrimmar" }
 	expectHidden("another driver")
@@ -460,10 +460,10 @@ end)
 
 test("14b reply button: two windows share hour via RPL, re-ask allows Reply and updates sister", function()
 	local w = T.newWorld()
-	local lock1 = T.driver(w, T.ANITA, { spot = "Orgrimmar", saved = { Wuber = { chars = {
+	local lock1 = T.driver(w, T.ANITA, { spot = "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = T.ANA, role = "lock", app = true } }, captain = "", wizard = true },
 	} } } })
-	local lock2 = T.driver(w, T.ANA, { spot = "Orgrimmar", saved = { Wuber = { chars = {
+	local lock2 = T.driver(w, T.ANA, { spot = "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.ANA)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	w:group({ T.ANITA, T.ANA })
@@ -550,11 +550,11 @@ test("14b reply button: one lead per click, multi-station no place hides pill, c
 end)
 
 test("14b reply button: no key binding and only Rows.lua pill calls DR.ManualReply", function()
-	local files = H.tocFiles("Wuber")
+	local files = H.tocFiles("Wappi")
 	local callers = {}
 	for _, rel in ipairs(files) do
 		if rel:match("%.lua$") then
-			local f = assert(io.open(H.ADDONS.Wuber .. "/" .. rel, "rb"))
+			local f = assert(io.open(H.ADDONS.Wappi .. "/" .. rel, "rb"))
 			local src = f:read("*a")
 			f:close()
 			for line in src:gmatch("[^\r\n]+") do
@@ -565,9 +565,9 @@ test("14b reply button: no key binding and only Rows.lua pill calls DR.ManualRep
 			end
 		end
 	end
-	eq(#callers, 1, "only one caller of DR.ManualReply in Wuber/: " .. table.concat(callers, " | "))
+	eq(#callers, 1, "only one caller of DR.ManualReply in Wappi/: " .. table.concat(callers, " | "))
 	ok(callers[1]:find("UI/Driver/Rows.lua", 1, true), "that caller is UI/Driver/Rows.lua")
-	local bpath = H.ADDONS.Wuber .. "/Bindings.xml"
+	local bpath = H.ADDONS.Wappi .. "/Bindings.xml"
 	local bf = io.open(bpath, "rb")
 	if bf then
 		local bsrc = bf:read("*a")

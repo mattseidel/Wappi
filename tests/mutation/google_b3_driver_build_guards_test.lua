@@ -16,7 +16,7 @@ local function openConsole(w, a, raid)
 	w:advance(1)
 end
 
--- guards Wuber/UI/Driver/Build.lua:366 (== to ~= on IsShiftKeyDown in v.skip OnClick)
+-- guards Wappi/UI/Driver/Build.lua:366 (== to ~= on IsShiftKeyDown in v.skip OnClick)
 test("mutation b3 driver build: plain click on Skip removes rider without blocking", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -32,8 +32,8 @@ test("mutation b3 driver build: plain click on Skip removes rider without blocki
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Build.lua:369 (local list = nil in v.skip OnClick)
--- guards Wuber/UI/Driver/Build.lua:370 (and to or in target = block and dr("SkipTarget"))
+-- guards Wappi/UI/Driver/Build.lua:369 (local list = nil in v.skip OnClick)
+-- guards Wappi/UI/Driver/Build.lua:370 (and to or in target = block and dr("SkipTarget"))
 test("mutation b3 driver build: shift-click on Skip toasts that the rider was skipped and blocked", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -50,8 +50,8 @@ test("mutation b3 driver build: shift-click on Skip toasts that the rider was sk
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Build.lua:626 (delete toast in D.SetMode when DR.SetMode missing)
--- guards Wuber/UI/Driver/Build.lua:627 (return nil instead of false in D.SetMode when DR.SetMode missing)
+-- guards Wappi/UI/Driver/Build.lua:626 (delete toast in D.SetMode when DR.SetMode missing)
+-- guards Wappi/UI/Driver/Build.lua:627 (return nil instead of false in D.SetMode when DR.SetMode missing)
 test("mutation b3 driver build: SetMode warns and returns false when Drive.SetMode is unavailable", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -66,7 +66,7 @@ test("mutation b3 driver build: SetMode warns and returns false when Drive.SetMo
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Build.lua:633 (~= to == in D.SetMode return)
+-- guards Wappi/UI/Driver/Build.lua:633 (~= to == in D.SetMode return)
 test("mutation b3 driver build: SetMode returns true when switching mode succeeds", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })

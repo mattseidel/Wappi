@@ -1,4 +1,4 @@
--- Locale data for Wuber's offline fake game: ptBR (Portuguese (Brazil)).
+-- Locale data for Wappi's offline fake game: ptBR (Portuguese (Brazil)).
 -- What a real WoW Classic-era client (WoW: Forever, Interface 1.15/16001) shows in this language.
 -- Sources: wago.tools DB2 client tables (build 1.15.9.70576: UiMap, AreaTable, Map, WMOAreaTable,
 -- ChatChannels, ChrClasses, ChrRaces, SpellName); tekkub/wow-globalstrings GlobalStrings dump.

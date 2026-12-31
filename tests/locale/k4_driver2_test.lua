@@ -1,4 +1,4 @@
--- Wave 4, group driver2 (Wuber/Drive, Wuber/Net, Wuber/UI/Driver/{Build,Rows,State,Draw,Mini,Raid,Demand}.lua):
+-- Wave 4, group driver2 (Wappi/Drive, Wappi/Net, Wappi/UI/Driver/{Build,Rows,State,Draw,Mini,Raid,Demand}.lua):
 --   1. whole-sentence keys of these files come back in German with their places filled in, and the English client reads the
 --      old English byte for byte (ten keys from ten files);
 --   2. a place shown on a driver screen is the client's own map name on a German client (Brachland), while what the
@@ -36,7 +36,7 @@ local function german(w, name)
 	return w:addClient(name, { spot = "Undercity", class = "WARLOCK", money = 100000, shards = 20, locale = "deDE", languageOn = true,
 		allowMissing = not T.HAVE_UI,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
 			return nil
 		end })
 end
@@ -100,7 +100,7 @@ test("locale k4 driver2: ten whole sentences of the group's files read German wi
 	for label, en in pairs(EN) do
 		eq(got[label], MARK .. en, label)
 	end
-	eq(got["mail line (Drive/Mail)"], MARK .. "Send " .. c.W.Money(5000) .. " to Mia Runner by mail, subject Wuber.", "mail line (Drive/Mail)")
+	eq(got["mail line (Drive/Mail)"], MARK .. "Send " .. c.W.Money(5000) .. " to Mia Runner by mail, subject Wappi.", "mail line (Drive/Mail)")
 	T.clean(w)
 end)
 
@@ -113,7 +113,7 @@ test("locale k4 driver2: the same sentences on an English client are the old Eng
 	for label, en in pairs(EN) do
 		eq(got[label], en, label)
 	end
-	eq(got["mail line (Drive/Mail)"], "Send " .. c.W.Money(5000) .. " to Mia Runner by mail, subject Wuber.", "mail line (Drive/Mail)")
+	eq(got["mail line (Drive/Mail)"], "Send " .. c.W.Money(5000) .. " to Mia Runner by mail, subject Wappi.", "mail line (Drive/Mail)")
 	T.clean(w)
 end)
 

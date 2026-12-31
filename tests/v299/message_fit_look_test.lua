@@ -58,14 +58,14 @@ local function rider(w, name, o)
 	return r
 end
 local function known(dir) -- (tests/lib/swarm.lua knowFolders: a folder the fake game does not know is slow)
-	if dir and not H.ADDONS["Wuber (" .. dir .. ")"] then H.ADDONS["Wuber (" .. dir .. ")"] = dir end
+	if dir and not H.ADDONS["Wappi (" .. dir .. ")"] then H.ADDONS["Wappi (" .. dir .. ")"] = dir end
 end
 -- A driver with the real engine and the real beacon of its release.
 local function driver(w, name, ver, o)
 	o = o or {}
 	local dir = dirOf(ver)
 	known(dir)
-	return onServer(T.driver(w, name, { addonDirs = dir and { Wuber = dir } or nil, version = dir and ver or nil, saved = o.saved, spot = o.spot }))
+	return onServer(T.driver(w, name, { addonDirs = dir and { Wappi = dir } or nil, version = dir and ver or nil, saved = o.saved, spot = o.spot }))
 end
 -- beacon values laid over the engine's own
 local function dress(c, extra)
@@ -81,7 +81,7 @@ local function dress(c, extra)
 	c.extra = extra
 end
 local FULL = { onCall = true, ahead = 2, showPass = true, danger = 2, dangerSecs = 60, avgSummon = 45, rank = 321, glow = "X", guildHouse = true,
-	wuberHour = true, summoner = "Cal Brown", queue = 0, team = 3, seats = 4 }
+	wappiHour = true, summoner = "Cal Brown", queue = 0, team = 3, seats = 4 }
 local function full(state)
 	local e = {}
 	for k, v in pairs(FULL) do e[k] = v end
@@ -214,7 +214,7 @@ test("299 fit look: every release at once at one place, " .. (walk and "with the
 		local dir, have = dirOf(rel[1])
 		if have then
 			local name = "Driver " .. string.char(64 + i) .. "xa"
-			local c = onServer(Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { Wuber = dir } or nil }))
+			local c = onServer(Swarm.addClient(w, name, { light = true, driver = true, addonDirs = dir and { Wappi = dir } or nil }))
 			local own = c.W
 			own.SetLocalDriver(function()
 				if own.Char().drive ~= true then return nil end
@@ -232,7 +232,7 @@ test("299 fit look: every release at once at one place, " .. (walk and "with the
 	for _, e in ipairs(all) do e.c.W.SetDriving(true) w:advance(1) end
 	r.W.UI.Show("home")
 	w:advance(90)
-	-- (2.9.19) 2.6.4 speaks only on WuberNet, where nobody sits any more: on the real channels it is not looked for
+	-- (2.9.19) 2.6.4 speaks only on WappiNet, where nobody sits any more: on the real channels it is not looked for
 	local function gone(e) return walk and e.ver == "2.6.4" end
 	local missing, seen = {}, {}
 	for _ = 1, 120 do
@@ -267,7 +267,7 @@ end
 local function changeTo(w, d, ver)
 	local dir = dirOf(ver)
 	known(dir)
-	d.addonDirs = dir and { Wuber = dir } or nil
+	d.addonDirs = dir and { Wappi = dir } or nil
 	local n = onServer(w:reload(d))
 	n.W.Char().frontDoor = true
 	dressFull(n)
@@ -519,7 +519,7 @@ end)
 test("299 fit look: a rider whose game has not loaded the file of the rule: every driver is listed", function()
 	local w = world(23)
 	local r = Swarm.addClient(w, RIDER, { light = true, rewrite = function(addon, file, body)
-		if addon == "Wuber" and file:gsub("/", "\\"):find("Net\\Vig.lua", 1, true) then return "" end
+		if addon == "Wappi" and file:gsub("/", "\\"):find("Net\\Vig.lua", 1, true) then return "" end
 		return body
 	end })
 	T.settle(w)

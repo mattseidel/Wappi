@@ -37,7 +37,7 @@ local function crew()
 	local w = H.NewWorld({})
 	local function window(me, other, captain)
 		return w:addClient(me, { spot = "Undercity", class = "WARLOCK", shards = 10, prepare = function(env) env.tonumber = gameNumber end,
-			saved = { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = captain, wizard = true,
+			saved = { Wappi = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = captain, wizard = true,
 				bookOwn = { [key(other)] = true } } } } } })
 	end
 	local a, b = window(ANA, BEA, ""), window(BEA, ANA, ANA)
@@ -94,13 +94,13 @@ test("297 saved numbers: no field of any crew message brings one into the saved 
 				n = n + 1
 				if f[1] == "IOU" then f[3] = ("abcd%04d"):format(n) end -- (a raincheck of its own each time)
 				f[i] = word
-				a:fire("CHAT_MSG_ADDON", "WUBERT", f[1] .. "~1~" .. table.concat(f, "~", 2), "PARTY", BEA)
+				a:fire("CHAT_MSG_ADDON", "WAPPIT", f[1] .. "~1~" .. table.concat(f, "~", 2), "PARTY", BEA)
 			end
 		end
 		w:advance(1)
 	end
 	w:advance(5)
 	DR.Snapshot()
-	eq(table.concat(notNumbers(a.env.WuberDB, "WuberDB"), ", "), "", "saved")
+	eq(table.concat(notNumbers(a.env.WappiDB, "WappiDB"), ", "), "", "saved")
 	T.clean(w)
 end)

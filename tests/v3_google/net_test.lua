@@ -14,7 +14,7 @@ test("google net: a booking goes out to a driver in the group who was offline a 
 	w:advance(1)
 	eq(r.W.Mod("Net.Transport").ask.proven, true, "the scene: the game's offline answer has proven right")
 	d.player.online = true
-	r:fire("CHAT_MSG_ADDON", "WUBER", "D~1~Ratchet~50000", "WHISPER", T.ANITA, T.TESTCHAR, 0, 0, "", 0)
+	r:fire("CHAT_MSG_ADDON", "WAPPI", "D~1~Ratchet~50000", "WHISPER", T.ANITA, T.TESTCHAR, 0, 0, "", 0)
 	w:advance(0.5)
 	local n = r.W.net.notSent or 0
 	r.W.SendTo(T.ANITA, "R", "id-back", "Ratchet", 50000, "s", 0, "3.0.0")
@@ -28,7 +28,7 @@ test("google net: a chat line without a Book link is not rewritten: the filter g
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
 	local f = r.W.BookChatFilter
-	for _, line in ipairs({ "WTS [Black Lotus] 40g", "[Wuber] Selling summons to Undercity, 50s.", "[Wuber Eats] water 10s" }) do
+	for _, line in ipairs({ "WTS [Black Lotus] 40g", "[Wappi] Selling summons to Undercity, 50s.", "[Wappi Eats] water 10s" }) do
 		eq(select("#", f(nil, "CHAT_MSG_CHANNEL", line, "Bob Stone", "", "2. Trade - City", "", "", 0, 2, "Trade")), 1, line)
 		eq(select("#", f(nil, "CHAT_MSG_SAY", line, "Bob Stone")), 1, "said: " .. line)
 	end
@@ -38,10 +38,10 @@ end)
 test("google net: a rider with no channel finds a driver who was paused and opens again, also with a saved name that is silent", function()
 	local w = T.newWorld()
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
-	w.wuberNamesDead = true -- (every name refuses: whispers are all there is)
+	w.wappiNamesDead = true -- (every name refuses: whispers are all there is)
 	local d = T.driver(w, T.BOB, { spot = "Ratchet" })
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })
-	local quiet = w:addClient("Cal Reed", { spot = "Ratchet", class = "WARLOCK" }) -- (runs Wuber, does not drive)
+	local quiet = w:addClient("Cal Reed", { spot = "Ratchet", class = "WARLOCK" }) -- (runs Wappi, does not drive)
 	w:advance(20)
 	T.goOnline(d)
 	T.goOnline(quiet)

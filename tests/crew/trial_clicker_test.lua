@@ -1,4 +1,4 @@
--- (2.9.15, 3.0.0) Clickers on trial accounts: their Wuber hears every message, and nothing they send ever leaves. Whoever stands in the
+-- (2.9.15, 3.0.0) Clickers on trial accounts: their Wappi hears every message, and nothing they send ever leaves. Whoever stands in the
 -- group is taken with one press and never asked again. One who is asked (by name, or an old crew member) gives no answer: the row
 -- names the button that takes them in, that button stands beside it, and one press of it is enough: they count as clickers, and
 -- nothing asks for them again, also after a /reload of either window. Loaded by tests/run.lua with its helper table T.
@@ -169,20 +169,20 @@ test("trial clicker: asked by name before they joined: the line names Add anyway
 	w:advance(1)
 	for _, n in ipairs({ BOB, CAM }) do
 		local _, line, word = row(ana, n)
-		eq(line, "No Wuber?", n .. ", in the setup") eq(word, "", n)
+		eq(line, "No Wappi?", n .. ", in the setup") eq(word, "", n)
 	end
 	ana.W.Driver.ShowScreen("crew")
 	w:advance(1)
 	for _, n in ipairs({ BOB, CAM }) do
 		local _, line, word = row(ana, n)
-		eq(line, "No Wuber?", n .. ", in the group") eq(word, "Add", n)
+		eq(line, "No Wappi?", n .. ", in the group") eq(word, "Add", n)
 		press(w, ana, n)
 	end
 	staysSo(w, ana, bob)
 	T.clean(w)
 end)
 
-test("trial clicker: one whose Wuber is heard after all is asked, not taken for somebody without it", function()
+test("trial clicker: one whose Wappi is heard after all is asked, not taken for somebody without it", function()
 	local w, ana = world({ crew = { BOB, CAM } })
 	local D, k = ana.W.Drive, ana.W.Key(BOB)
 	ana:clickText("^Ask again$", { pattern = true })

@@ -82,7 +82,7 @@ test("v3 last ride: a place nobody goes to says so and offers the alert; a dear 
 	d = Mod.Data(page)
 	eq(d.line, "No driver is open to Ratchet right now.", "a busy driver does summon there")
 	eq(d.ask.act, "watch")
-	-- somebody is there, over what an older Wuber saved as the limit (3.0.0: the fare is said, and the player decides)
+	-- somebody is there, over what an older Wappi saved as the limit (3.0.0: the fare is said, and the player decides)
 	r.env.GetMoney = function() return 5000000 end
 	driver(r, "Ratchet", 190000)
 	d = Mod.Data(page)
@@ -93,7 +93,7 @@ test("v3 last ride: a place nobody goes to says so and offers the alert; a dear 
 	done(w)
 end)
 
-test("v3 last ride: while Wuber is still listening it claims no place is without a driver", function()
+test("v3 last ride: while Wappi is still listening it claims no place is without a driver", function()
 	local w, _, W = rider(12)
 	W.Booking.ON = true
 	local Mod = W.Mod("UI.Rider.Confirm")
@@ -103,7 +103,7 @@ test("v3 last ride: while Wuber is still listening it claims no place is without
 	eq(d.ask.act, "watch", "the alert is there already")
 	w:advance(25)
 	eq(Mod.Data(page).line, "Nobody summons there right now", "after that it has asked around")
-	local note = "Wuber isn't on its channel. It keeps trying; whispers still work."
+	local note = "Wappi isn't on its channel. It keeps trying; whispers still work."
 	W.ChannelNote = function() return note end
 	d = Mod.Data(page)
 	eq(d.line, "Searching...", "off its channel it does not know")
@@ -111,7 +111,7 @@ test("v3 last ride: while Wuber is still listening it claims no place is without
 	done(w)
 end)
 
-test("v3 last ride: the place's page, open since the login, is drawn again when Wuber has asked around", function()
+test("v3 last ride: the place's page, open since the login, is drawn again when Wappi has asked around", function()
 	local w, _, W, UI = rider(12)
 	W.Booking.ON = true
 	UI.Toggle(true)
@@ -119,9 +119,9 @@ test("v3 last ride: the place's page, open since the login, is drawn again when 
 	UI.Show("place", "Ratchet")
 	w:advance(1)
 	local s = UI.state.screens.confirm
-	eq(s.sub.wuberText, "Searching...")
+	eq(s.sub.wappiText, "Searching...")
 	w:advance(20)
-	eq(s.sub.wuberText, "Nobody summons there right now")
+	eq(s.sub.wappiText, "Nobody summons there right now")
 	done(w)
 end)
 
@@ -133,7 +133,7 @@ test("v3 last ride: the page of a driver who has gone leads to all drivers", fun
 	w:advance(1)
 	local s = UI.state.screens.confirm
 	eq(s.data.title, "This driver went offline")
-	eq(s.request.label.wuberText, "See all drivers")
+	eq(s.request.label.wappiText, "See all drivers")
 	eq(UI.SlotButtons().request, nil, "it asks nobody")
 	r:clickOn(s.request)
 	w:advance(1)
@@ -183,14 +183,14 @@ test("v3 last ride: a no that asks for something has the button for it: leave th
 	UI.Show("sorry")
 	w:advance(1)
 	local s = UI.state.screens.sorry
-	eq(s.again.label.wuberText, "Leave group", "(3.0.0: the gold button)")
-	eq(s.help.label.wuberText, "Try another driver", "the quiet one")
+	eq(s.again.label.wappiText, "Leave group", "(3.0.0: the gold button)")
+	eq(s.help.label.wappiText, "Try another driver", "the quiet one")
 	r:clickOn(s.again)
 	w:advance(1)
 	eq(group, false)
 	UI.Refresh()
 	w:advance(1)
-	eq(s.again.label.wuberText, "Ask again")
+	eq(s.again.label.wappiText, "Ask again")
 	ok(H.visible(s.again), "and it is there")
 	eq(asked, 0)
 	W.drivers[KEY].price = 6000 -- (3.0.0: at the same price one click asks, tests/nopay/said_no_test.lua; a dearer one is read first)

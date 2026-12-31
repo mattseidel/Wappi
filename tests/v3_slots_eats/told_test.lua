@@ -1,6 +1,6 @@
 -- tests/v3_slots_eats/told_test.lua: what each side is told while the window is shut, and when "I got it" may stand on the buyer's page.
 -- An order the other side ended is said once in a note, whoever ends an order by themselves reads nothing, and "I got it" waits for the Mage
--- for as long as Wuber knows where the Mage is. Run through tests/run.lua.
+-- for as long as Wappi knows where the Mage is. Run through tests/run.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local X = dofile(T.dir .. "/v3_slots_eats/setup.lua")(T)
@@ -127,7 +127,7 @@ test("v3 slots eats told: a Mage who is known to be far away: no I got it, howev
 end)
 
 test("v3 slots eats told: nobody knows where the Mage is: I got it is there two minutes after the yes", function()
-	-- (the game does not tell her Wuber where she is, or does not tell the buyer's where the buyer is)
+	-- (the game does not tell her Wappi where she is, or does not tell the buyer's where the buyer is)
 	for _, who in ipairs({ "m", "b" }) do
 		local S = X.scene({ fee = 5000 })
 		S.w:move(X.BUYER, AWAY)

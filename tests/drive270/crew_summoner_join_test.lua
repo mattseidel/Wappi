@@ -68,7 +68,7 @@ end
 
 local function press(c)
 	c.W.Drive.Button.Refresh()
-	return c:clickOn(c.env.WuberDriveButton)
+	return c:clickOn(c.env.WappiDriveButton)
 end
 
 for _, choose in ipairs({ false, true }) do

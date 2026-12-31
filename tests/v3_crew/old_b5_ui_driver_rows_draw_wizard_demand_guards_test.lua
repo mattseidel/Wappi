@@ -32,14 +32,14 @@ local function setupDriver(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Driver/Wizard.lua guards
+-- Wappi/UI/Driver/Wizard.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Wizard.lua:227 (drop statement: Send offers failure omits toast)
--- guards Wuber/UI/Driver/Wizard.lua:451 (local value -> nil: step 3 ignores DR.Summoners order)
--- guards Wuber/UI/Driver/Wizard.lua:805 (swap and->or: Done tooltip warns Warlock with 0 summoners)
--- guards Wuber/UI/Driver/Wizard.lua:825 (swap and->or: Send offers keeps ghost style on step 3/before sent)
--- guards Wuber/UI/Driver/Wizard.lua:827 (drop statement: Send offers stays primary style after sent)
+-- guards Wappi/UI/Driver/Wizard.lua:227 (drop statement: Send offers failure omits toast)
+-- guards Wappi/UI/Driver/Wizard.lua:451 (local value -> nil: step 3 ignores DR.Summoners order)
+-- guards Wappi/UI/Driver/Wizard.lua:805 (swap and->or: Done tooltip warns Warlock with 0 summoners)
+-- guards Wappi/UI/Driver/Wizard.lua:825 (swap and->or: Send offers keeps ghost style on step 3/before sent)
+-- guards Wappi/UI/Driver/Wizard.lua:827 (drop statement: Send offers stays primary style after sent)
 -- (3.0.0: one page; a failed offer is told on the Crew page, where a name from elsewhere is asked)
 test("mutation b5 ui driver wizard: the failed offer's toast, the class read from the unit, and Who summons? with its tooltip", function()
 	local w, a, W, D, DR, getToast = setupDriver()

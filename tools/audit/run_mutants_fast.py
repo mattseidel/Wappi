@@ -7,7 +7,7 @@ Usage: python tools/audit/run_mutants_fast.py --work <dir with mut-1..mut-N> --c
 --budget: seconds of (estimated) test time a mutant gets in this pass; --full: every test that ran the line.
 Row: id, file:line, kind, ntests, status (killed / survived / partial / uncovered), killed_by, seconds, tests run.
 "partial" = no failure in the tests run, but more tests ran the line (a later --full pass decides).
-The scratch copies' tests/run.lua must stop at the first FAIL when WUBER_BAIL is set (--patch-bail does it).
+The scratch copies' tests/run.lua must stop at the first FAIL when WAPPI_BAIL is set (--patch-bail does it).
 Resumable: ids already in --out are skipped. Never point --work at a real worktree."""
 import re, sys, os, json, csv, subprocess, threading, time, argparse
 ap = argparse.ArgumentParser()
@@ -15,7 +15,7 @@ for f in ('work', 'cand', 'hits', 'basefail', 'defs', 'times', 'out', 'ids'): ap
 ap.add_argument('--budget', type=float, default=20.0); ap.add_argument('--full', action='store_true')
 ap.add_argument('--workers', type=int, default=6); ap.add_argument('--hours', type=float, default=1.0)
 ap.add_argument('--order', default='risk'); ap.add_argument('--timeout', type=int, default=300)
-ap.add_argument('--patch-bail', action='store_true'); ap.add_argument('--lua', default=os.environ.get('WUBER_LUA', 'lua5.1'))
+ap.add_argument('--patch-bail', action='store_true'); ap.add_argument('--lua', default=os.environ.get('WAPPI_LUA', 'lua5.1'))
 a = ap.parse_args()
 csv.field_size_limit(10**9)
 
@@ -24,9 +24,9 @@ if a.patch_bail:
         rp = os.path.join(a.work, 'mut-%d' % k, 'tests', 'run.lua')
         t = open(rp, 'rb').read().decode('utf-8')
         old = 'print("FAIL  " .. name .. "\\n      " .. tostring(err):gsub("\\n", "\\n      "))'
-        if 'WUBER_BAIL' not in t:
+        if 'WAPPI_BAIL' not in t:
             assert old in t, 'run.lua FAIL line not found'
-            t = t.replace(old, old + ' if os.getenv("WUBER_BAIL") then io.stdout:flush() os.exit(1) end')
+            t = t.replace(old, old + ' if os.getenv("WAPPI_BAIL") then io.stdout:flush() os.exit(1) end')
             open(rp, 'wb').write(t.encode('utf-8'))
     print('bail patched'); sys.exit(0)
 
@@ -75,7 +75,7 @@ outf = open(a.out, 'a', newline='', encoding='utf-8'); w = csv.writer(outf)
 
 def worker(k):
     d = os.path.join(a.work, 'mut-%d' % k)
-    env = dict(os.environ, WUBER_LAB_DIR=os.path.join(d, 'lab', 'WuberLab'), WUBER_BAIL='1')
+    env = dict(os.environ, WAPPI_LAB_DIR=os.path.join(d, 'lab', 'WappiLab'), WAPPI_BAIL='1')
     nf = os.path.join(d, 'tests', 'out', 'names.txt'); os.makedirs(os.path.dirname(nf), exist_ok=True)
     while True:
         with lock:

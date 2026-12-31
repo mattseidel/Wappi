@@ -30,10 +30,10 @@ end
 local function openCrew(leaderSpot, clickerSpot)
 	local w = T.newWorld()
 	local clickerName = "Clicker One"
-	local leader = T.driver(w, T.ANITA, { spot = leaderSpot or "Orgrimmar", saved = { Wuber = { chars = {
+	local leader = T.driver(w, T.ANITA, { spot = leaderSpot or "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = clickerName, role = "clicker", app = true } }, captain = "", wizard = true },
 	} } } })
-	local clicker = w:addClient(clickerName, { spot = clickerSpot or "Undercity", class = "WARRIOR", faction = "Horde", allowMissing = not T.HAVE_UI, saved = { Wuber = { chars = {
+	local clicker = w:addClient(clickerName, { spot = clickerSpot or "Undercity", class = "WARRIOR", faction = "Horde", allowMissing = not T.HAVE_UI, saved = { Wappi = { chars = {
 		[key(clickerName)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	if clicker.W and clicker.W.Char then clicker.W.Char().frontDoor = true end

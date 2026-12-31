@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- Round 32, group H: stations (Wuber/Drive/Places.lua).
+-- Round 32, group H: stations (Wappi/Drive/Places.lua).
 -- AUD-50: with two stations, a rider in the same zone as his station but far from it (Crossroads
 -- while the station is Ratchet) was marked arrived at once (same map id), and nobody summoned him.
 -- AUD-51: a returning rider who named no place kept the station the runner had closed, was never
@@ -9,19 +9,19 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local ANA, BEA, DAN = "Ana Smith", "Bea Jones", "Dan Miller"
 
--- Ana summons at Ratchet. With twoStations, Bea (Wuber too) summons at Orgrimmar.
+-- Ana summons at Ratchet. With twoStations, Bea (Wappi too) summons at Orgrimmar.
 -- Dan stands at Crossroads (same zone map 1413, far from Ratchet: the game says he is NOT visible), asks for Ratchet.
 local function scenario(twoStations)
 	local w = T.newWorld()
 	local crew = { { name = BEA, role = "lock", app = true } }
 	if not twoStations then crew = {} end
 	local ana = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true,
+		saved = { Wappi = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true,
 			summoners = twoStations and { ANA, BEA } or { ANA }, crew = crew } } } } })
 	local bea
 	if twoStations then
 		bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK",
-			saved = { Wuber = { chars = { [key(BEA)] = { wizard = true, captain = ANA, crew = { { name = ANA, role = "lock", app = true } } } } } } })
+			saved = { Wappi = { chars = { [key(BEA)] = { wizard = true, captain = ANA, crew = { { name = ANA, role = "lock", app = true } } } } } } })
 	end
 	local orig = ana.env.UnitIsVisible
 	ana.env.UnitIsVisible = function(u)
@@ -71,13 +71,13 @@ local CAL = "Cal Brown"
 local function member(me, cap, others)
 	local crew = {}
 	for _, n in ipairs(others) do crew[#crew + 1] = { name = n, role = "lock", app = true } end
-	return { Wuber = { chars = { [key(me)] = { wizard = true, captain = cap, crew = crew } } } }
+	return { Wappi = { chars = { [key(me)] = { wizard = true, captain = cap, crew = crew } } } }
 end
 
 test("r32 h: AUD-51 a returning rider who names no place after his station closed goes to an open station", function()
 	local w = T.newWorld()
 	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, summoners = { ANA, BEA, CAL },
+		saved = { Wappi = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, summoners = { ANA, BEA, CAL },
 			crew = { { name = BEA, role = "lock", app = true }, { name = CAL, role = "lock", app = true } } } } } } })
 	w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = member(BEA, ANA, { ANA, CAL }) })
 	w:addClient(CAL, { spot = "Ironforge", class = "WARLOCK", saved = member(CAL, ANA, { ANA, BEA }) })

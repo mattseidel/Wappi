@@ -2,7 +2,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
-local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
+local function said(time, cost) return cost:IsShown() and time.wappiText .. " · " .. cost.wappiText or time.wappiText end
 
 -- Round 46 lead (found in the transcript review of HUNT-39): once the summon side of the Fly or summon dial
 -- may wrap, a side that wrapped for one driver was measured at its full size for the next, so "(net 27s)"
@@ -31,9 +31,9 @@ test("r46 lead: the unfolded dial keeps (net 27s) for a busy driver after a read
 	-- (3.0.0) and on a card so narrow that the ready driver's price has no room for its net
 	dial:Fit(245)
 	dial:Set(Mod.DialInfo(ready, 5000))
-	eq(dial.sumCost.wuberText, "costing 50s", "narrow, a ready driver: the net steps aside")
+	eq(dial.sumCost.wappiText, "costing 50s", "narrow, a ready driver: the net steps aside")
 	dial:Fit(324)
-	eq(dial.sumCost.wuberText, "costing 50s (net 27s)", "wide again: the net is back for the same driver")
+	eq(dial.sumCost.wappiText, "costing 50s (net 27s)", "wide again: the net is back for the same driver")
 	dial:Fit(245)
 	dial:Set(Mod.DialInfo(busy, 5000))
 	eq(said(dial.summonText, dial.sumCost), "50s (net 27s)", "narrow, the busy driver after him: the net fits and shows")

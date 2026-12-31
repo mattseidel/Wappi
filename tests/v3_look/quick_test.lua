@@ -11,7 +11,7 @@ local function player()
 	w:advance(3)
 	eq(c.W.UI.QuickSetup.Open(), true)
 	w:advance(1)
-	return w, c, c.env.WuberQuickSetupFrame, c.W.Theme
+	return w, c, c.env.WappiQuickSetupFrame, c.W.Theme
 end
 local function click(w, c, b) c:clickOn(b) w:advance(0.6) end
 
@@ -55,7 +55,7 @@ test("quick setup: it begins with the looks, also before the window was ever ope
 	eq(c.W.Theme.GlassWindow(), false, "no window yet")
 	c.W.UI.QuickSetup.Open()
 	w:advance(0.5)
-	local f = c.env.WuberQuickSetupFrame
+	local f = c.env.WappiQuickSetupFrame
 	eq(f.title:GetText(), "Choose your look")
 	click(w, c, f.steps.looks.byId.glass)
 	c.W.UI.QuickSetup.Close()
@@ -73,7 +73,7 @@ test("quick setup: everything stands inside the card, in every language", functi
 		for _, step in ipairs({ "looks", "theme", "skins", "motion" }) do
 			c.W.UI.QuickSetup.Open(step)
 			w:advance(0.5)
-			local f = c.env.WuberQuickSetupFrame
+			local f = c.env.WappiQuickSetupFrame
 			local at = code .. " " .. step
 			ok(f.backBtn:GetLeft() >= f.skipBtn:GetRight() + 4 or not f.backBtn:IsShown(), at .. ": the buttons stand side by side")
 			ok(f.skipBtn:GetLeft() >= f:GetLeft() + 12 and f.doneBtn:GetRight() <= f:GetRight() - 12, at .. ": inside")

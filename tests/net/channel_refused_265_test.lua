@@ -1,4 +1,4 @@
--- A channel the game refuses (2.6.5). The maintainer's in-game test, 12 Dec 2026, four accounts: every join of WuberNet was
+-- A channel the game refuses (2.6.5). The maintainer's in-game test, 12 Dec 2026, four accounts: every join of WappiNet was
 -- answered NOT_ALLOWED_IN_CHANNEL (the repair's new join too, on every login), every channel send with 7 (the driver: 23
 -- refused, 4 rejoins), while another test channel joined as usual. Leaving and joining again cannot mend that. Now the channel
 -- is given up at the first refusal (left: it no longer holds one of the player's ten channels, no more refused sends, no
@@ -38,7 +38,7 @@ local function countJoins(w, c)
 	local n = { 0, at = {} }
 	local realJoin = w.joinChannel
 	function w.joinChannel(self, client, cname)
-		if client == c and type(cname) == "string" and cname:lower():find("^wubernet") then
+		if client == c and type(cname) == "string" and cname:lower():find("^wappinet") then
 			n[1] = n[1] + 1
 			n.at[#n.at + 1] = self.time
 		end
@@ -65,7 +65,7 @@ end
 
 -- (failing first: before the fix both stayed listed in the deaf channel, the driver left and joined it again and again and
 -- kept sending into it)
-test("channel refused 265: the game refuses WuberNet on every join: given up at once, no loop, few refused sends, seeds 1-4", function()
+test("channel refused 265: the game refuses WappiNet on every join: given up at once, no loop, few refused sends, seeds 1-4", function()
 	for seed = 1, 4 do
 		local w = T.newWorld({ seed = seed })
 		local d = T.driver(w, ANITA)
@@ -114,7 +114,7 @@ test("channel refused 265: the waits between tries grow: 10 min, 30 min, an hour
 	T.clean(w)
 end)
 
-test("channel refused 265: the try after the wait gets in: back on WuberNet, the rider hears the driver there", function()
+test("channel refused 265: the try after the wait gets in: back on WappiNet, the rider hears the driver there", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA)
 	local r = T.rider(w, TESTCHAR)
@@ -127,8 +127,8 @@ test("channel refused 265: the try after the wait gets in: back on WuberNet, the
 	eq(d.W.OnNetwork(), false, "the driver gave the channel up")
 	eq(r.W.OnNetwork(), false, "the rider gave the channel up")
 	w:advance(640)
-	eq(d.W.OnNetwork(), true, "the driver is back on WuberNet")
-	eq(r.W.OnNetwork(), true, "the rider is back on WuberNet")
+	eq(d.W.OnNetwork(), true, "the driver is back on WappiNet")
+	eq(r.W.OnNetwork(), true, "the rider is back on WappiNet")
 	ok(listed(d) and not listed(d).deaf, "a real join this time")
 	eq(d.W.Mod("Net.Base").barred(), false, "no longer waiting")
 	w:advance(60)
@@ -151,10 +151,10 @@ test("channel refused 265: the name walk off (W.CHANNEL_CYCLE_ON false): nobody 
 	T.goOnline(d)
 	w:advance(900)
 	eq(d.W.CHANNEL_CYCLE_ON, false, "the walk is off in this world (tests/net/channel_cycle_265_test.lua has it on)")
-	ok(names["wubernet"], "WuberNet was tried")
+	ok(names["wappinet"], "WappiNet was tried")
 	local others = {}
-	for n in pairs(names) do if n ~= "wubernet" and n:find("^wuber") then others[#others + 1] = n end end
+	for n in pairs(names) do if n ~= "wappinet" and n:find("^wappi") then others[#others + 1] = n end end
 	eq(#others, 0, "no other name was joined (" .. table.concat(others, ", ") .. ")")
-	eq(d.W.CHANNEL, "WuberNet", "the name never changed")
+	eq(d.W.CHANNEL, "WappiNet", "the name never changed")
 	T.clean(w)
 end)

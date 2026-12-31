@@ -34,7 +34,7 @@ test("r33 h5 AUD-131: a posted advert is recorded for the cooldown even when the
 	local D = m.W.Driver
 	local got = {}
 	m.W.AdvertPosted = function(plan) got[#got + 1] = plan end
-	local plan = { channel = "1. General", text = "Wuber" }
+	local plan = { channel = "1. General", text = "Wappi" }
 	D.AdvertClicked("go", plan)
 	eq(#got, 1, "AdvertPosted called once for the line that went out")
 	D.AdvertClicked("go", nil)

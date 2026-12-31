@@ -1,4 +1,4 @@
--- Wave 3 of the localisation round, rider screens (Wuber/UI/Rider/*, Moments, Bird, InFlight, FlightPins):
+-- Wave 3 of the localisation round, rider screens (Wappi/UI/Rider/*, Moments, Bird, InFlight, FlightPins):
 --   1. words kept in a table from the moment a file loads (W.LWords): a client that loads in English (the gate shut) and
 --      then gets German from the saved test switch shows the German words, and one that goes back shows English again;
 --   2. keys that had two meanings, or a vehicle word with an article, are whole sentences now: a made-up German pack
@@ -39,10 +39,10 @@ local function client(w, opts)
 		o.locale = "deDE"
 		o.languageOn = opts.german or nil
 		o.languageOff = (not opts.german) and "deDE" or nil
-		o.saved = opts.saved and { Wuber = { languageTest = true } } or nil
+		o.saved = opts.saved and { Wappi = { languageTest = true } } or nil
 		o.prepare = function(env) env.GetLocale = function() return "deDE" end end
 		o.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end
 	end

@@ -1,4 +1,4 @@
--- The hidden channel at login (2.6.5): how soon a fresh login is on WuberNet and hearing drivers.
+-- The hidden channel at login (2.6.5): how soon a fresh login is on WappiNet and hearing drivers.
 -- Real sessions 9-11 Dec 2026 (the maintainer's four accounts): the join itself went 9-10 s after login, at /6 after the
 -- game's channels; a join the game answers with NOT_ALLOWED_IN_CHANNEL (instead of YOU_CHANGED) gives the channel up at
 -- once (Net.Base joinRefused: no repair), with whispers carrying the network until the next quiet try.
@@ -25,22 +25,22 @@ local function gameMax(c)
 end
 
 for _, after in ipairs({ 3, 8, 20 }) do
-	test("channel join 265: fresh login, the game's channels come " .. after .. " s after login: WuberNet within a few seconds of them, after them", function()
+	test("channel join 265: fresh login, the game's channels come " .. after .. " s after login: WappiNet within a few seconds of them, after them", function()
 		local w = T.newWorld({ loginDelay = after })
 		local r = T.rider(w, TESTCHAR)
 		local arrived = until_(w, after + 2, function() return gameMax(r) > 0 end)
 		ok(arrived ~= nil, "the game's channels came")
-		eq(r.W.OnNetwork(), false, "not on WuberNet before them")
+		eq(r.W.OnNetwork(), false, "not on WappiNet before them")
 		local joined = until_(w, 30, function() return r.W.OnNetwork() end)
-		ok(joined ~= nil and joined <= 7, "on WuberNet within a few seconds of the game's channels (took " .. tostring(joined) .. " s)")
-		ok(r.W.ChannelIndex() > gameMax(r), "WuberNet's number is after the game's (got /" .. tostring(r.W.ChannelIndex()) .. ")")
+		ok(joined ~= nil and joined <= 7, "on WappiNet within a few seconds of the game's channels (took " .. tostring(joined) .. " s)")
+		ok(r.W.ChannelIndex() > gameMax(r), "WappiNet's number is after the game's (got /" .. tostring(r.W.ChannelIndex()) .. ")")
 		T.clean(w)
 	end)
 end
 
 -- (2.7.3) Never into /1 or /2 (tests/net/channels_keep_general_trade_test.lua): no join into an empty list, even
 -- after the minute's wait; once General and Trade come, the join goes after them.
-test("channel join 265: no game channel at all: WuberNet never takes /1, and joins after General and Trade once they come", function()
+test("channel join 265: no game channel at all: WappiNet never takes /1, and joins after General and Trade once they come", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { channels = 0 })
 	-- (2.7.3: the wait for /1 and /2 is bounded, Net.Base KEEP_FREE_WAIT 75 s; after it a player who left them still joins)
@@ -108,7 +108,7 @@ test("channel join 265: a refused join is given up at once: one leave, no second
 		ok(not r.W.net.warned, "seed " .. seed .. ": no failed-join line")
 		w:advance(360)
 		eq(joins[1], 2, "seed " .. seed .. ": one quiet try after 10 min")
-		eq(r.W.OnNetwork(), true, "seed " .. seed .. ": the game takes it: back on WuberNet")
+		eq(r.W.OnNetwork(), true, "seed " .. seed .. ": the game takes it: back on WappiNet")
 		ok(r.W.ChannelIndex() > gameMax(r), "seed " .. seed .. ": still after the game's channels")
 		T.clean(w)
 	end
@@ -118,7 +118,7 @@ test("channel join 265: a join the game answers as usual never leaves", function
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	w:advance(60)
-	eq(r.W.OnNetwork(), true, "on WuberNet")
+	eq(r.W.OnNetwork(), true, "on WappiNet")
 	eq(r.leftChannels, nil, "never left")
 	eq(r.refusedJoins, nil, "nothing refused")
 	T.clean(w)
@@ -128,7 +128,7 @@ test("channel join 265: a banned notice on our channel gives it up as well", fun
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	w:advance(30)
-	eq(r.W.OnNetwork(), true, "on WuberNet")
+	eq(r.W.OnNetwork(), true, "on WappiNet")
 	local idx = r.W.ChannelIndex()
 	r:fire("CHAT_MSG_CHANNEL_NOTICE", "BANNED", "", "", idx .. ". " .. r.W.CHANNEL, "", "", 0, idx, r.W.CHANNEL)
 	w:advance(10)

@@ -64,8 +64,8 @@ test("r50 M: the switch to raid summons still asks about a rider in the group, a
 		if paid then DR.SetState(c, "paid") c.gone = false end
 		d.W.Driver.SetMode("raid")
 		w:advance(1)
-		local shown = d.env.StaticPopup_FindVisible and d.env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS")
-		if shown then d.env.StaticPopup_Hide("WUBER_CLOSE_RIDERS") end
+		local shown = d.env.StaticPopup_FindVisible and d.env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS")
+		if shown then d.env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS") end
 		if paid then
 			ok(not shown, "no ask when paid (even before leaving)")
 		else

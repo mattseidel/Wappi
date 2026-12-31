@@ -1,4 +1,4 @@
--- 2.9.5: Plater and Threat Plates draw their own nameplates, with buff rows over the bar: everything Wuber puts over a head
+-- 2.9.5: Plater and Threat Plates draw their own nameplates, with buff rows over the bar: everything Wappi puts over a head
 -- (crown, badge, emblem, shades, GLOW UP stars, Christmas hat) sits clear above them, in the same order as before, and on
 -- the game's own plate nothing moves. The marks read are Plater's plate.unitFrame.PlaterOnScreen and Threat Plates'
 -- plate.TPFrame.Active; a forbidden plate is never looked at.
@@ -22,7 +22,7 @@ local function shadesOn(c, name)
 	for _, f in ipairs(c:onPlate(name)) do if f.art and f.sparkle then return f end end
 end
 
--- me, and Bob with the crown on his plate; mark(plate) runs on the plate before the event reaches Wuber
+-- me, and Bob with the crown on his plate; mark(plate) runs on the plate before the event reaches Wappi
 local function world(mark)
 	local w = T.newWorld()
 	local c = T.driver(w, TESTCHAR, { dest = "Undercity", price = 5000 })
@@ -72,7 +72,7 @@ test("custom plates: Plater's and Threat Plates' plates: the crown sits above th
 	end
 end)
 
-test("custom plates: marked after Wuber heard of the plate: moved on the next frame, and back when it is given up", function()
+test("custom plates: marked after Wappi heard of the plate: moved on the next frame, and back when it is given up", function()
 	local w, c, plate = world(function(p) p.TPFrame = { Active = false } end)
 	plate.TPFrame.Active = true -- (Threat Plates' own handler of the same event, run after ours)
 	eq(lift(markOn(c, BOB), plate), 2, "placed before the mark was there")

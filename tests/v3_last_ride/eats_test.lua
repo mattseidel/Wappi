@@ -1,4 +1,4 @@
--- Version 3, the last polish of Wuber Eats: the list of the Mages on its page, an order that has ended leads on, and an order that did not
+-- Version 3, the last polish of Wappi Eats: the list of the Mages on its page, an order that has ended leads on, and an order that did not
 -- go out is told in a player's words. A buyer's own clicks. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -45,7 +45,7 @@ test("v3 last ride eats: each Mage has a row with name, place, what they bring a
 		right = right or fee.l + fee.w
 		ok(math.abs(fee.l + fee.w - right) < 1, "the fees end in one column")
 	end
-	eq(sh.empty.wuberText, "3 Mages delivering")
+	eq(sh.empty.wappiText, "3 Mages delivering")
 	for _, part in ipairs({ sh.rows[2], sh.rows[2].controls[2].frame }) do
 		b:clickOn(part)
 		w:advance(0.5)

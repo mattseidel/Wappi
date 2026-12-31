@@ -13,7 +13,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 2. Wuber/UI/Bird.lua
+-- 2. Wappi/UI/Bird.lua
 ---------------------------------------------------------------------------
 
 local function setupBirdCard(ctx)

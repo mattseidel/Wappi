@@ -5,11 +5,11 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function listClean(a, where)
 	for i, n in ipairs(a.env.UISpecialFrames) do
-		ok(not tostring(n):find("^WuberSheet%d+$"), where .. ": no sheet name left in the Escape list at " .. i)
+		ok(not tostring(n):find("^WappiSheet%d+$"), where .. ": no sheet name left in the Escape list at " .. i)
 	end
 	local seen = {}
 	for _, n in ipairs(a.env.UISpecialFrames) do seen[n] = true end
-	ok(seen.WuberFrame, where .. ": the window is back in the Escape list")
+	ok(seen.WappiFrame, where .. ": the window is back in the Escape list")
 end
 
 local function riderWith()
@@ -75,7 +75,7 @@ test("comfort.escape: the login tip card closes on the first Escape and leaves t
 	local Tips = c.W.Mod("UI.Tips")
 	if not Tips.ShowNow() then return T.clean(w) end
 	w:advance(1)
-	local card = c.env.WuberTipCard
+	local card = c.env.WappiTipCard
 	ok(card and T.H.visible(card), "control: the tip card shows")
 	c:pressEscape()
 	w:advance(1)

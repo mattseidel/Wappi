@@ -19,7 +19,7 @@ local PREFIX = "FGP07"
 
 local function pack(...) return { n = select("#", ...), ... } end
 
--- two plain windows (no Wuber, so no other addon messages), in one party, both listening for PREFIX
+-- two plain windows (no Wappi, so no other addon messages), in one party, both listening for PREFIX
 local function twoWindows(w)
 	local a = w:addClient(A, { spot = "Orgrimmar", class = "MAGE", addons = {}, allowMissing = true })
 	local b = w:addClient(B, { spot = "Orgrimmar", class = "WARLOCK", addons = {}, allowMissing = true })
@@ -112,7 +112,7 @@ test("fga e Enum.SendAddonMessageResult has the 13 documented names 0 to 12, and
 end)
 
 -- ChatInfoDocumentation.lua#L479-L482 ("Returns: result RegisterAddonMessagePrefixResult"; the call "cannot be an empty string", L472).
--- Wuber ignores the answer (Wuber/Net/Inbox.lua:214-216), so nothing changes for it; the number follows the enum's names.
+-- Wappi ignores the answer (Wappi/Net/Inbox.lua:214-216), so nothing changes for it; the number follows the enum's names.
 test("fga e RegisterAddonMessagePrefix answers with a number: 0, then 1 for the same prefix again, 2 for an empty one", function()
 	local w = T.newWorld()
 	local a = twoWindows(w)
@@ -131,7 +131,7 @@ end)
 
 -- CHAT_MSG_WHISPER and CHAT_MSG_WHISPER_INFORM: 18 values (text, playerName, languageName, channelName, playerName2, specialFlags,
 -- zoneChannelID, channelIndex, channelBaseName, languageID, lineID, guid, bnSenderID, isMobile, isSubtitle, hideSenderInLetterbox,
--- suppressRaidIcons, discordInfo). The fake gives 12 (tests/harness.lua:3410, 3412, 3424). Wuber reads only the first few.
+-- suppressRaidIcons, discordInfo). The fake gives 12 (tests/harness.lua:3410, 3412, 3424). Wappi reads only the first few.
 test("fga e CHAT_MSG_WHISPER and CHAT_MSG_WHISPER_INFORM carry the 18 documented values", function()
 	local w = T.newWorld()
 	local a, b = twoWindows(w)

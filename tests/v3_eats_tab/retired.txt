@@ -1,4 +1,4 @@
-# Tests that went with the Clickers tab and its board (3.0.0: nobody looks for clickers over the network any more; Wuber Eats has the tab).
+# Tests that went with the Clickers tab and its board (3.0.0: nobody looks for clickers over the network any more; Wappi Eats has the tab).
 # (28 Dec: the board itself came back without a tab: tests/v3_find_clickers/ has its tests again, core_test.lua and net_test.lua.)
 # tools/v3/README.md says how a line looks.
 tests/clickers/a_core_test.lua  the board itself: asks, the list, offers; v3_find_clickers/core_test.lua has them again
@@ -30,5 +30,5 @@ fewer tests/bugsnext/said_names_296_test.lua  two cases: names of places on the 
 fewer tests/v3_crew/double_test.lua  two cases: double clicks on the board's offers; the one about the setup's button is there in its new shape
 fewer tests/v3_crew/draw_test.lua  one case: the offers' names beside their button
 fewer tests/v3_crew/pages_test.lua  one case: where Ask my guild stands
-fewer tests/v3_home/screen_test.lua  one case: four about the Wuber Eats card on Ride home became three about the row of an order; ordering is tested on the tab
-fewer tests/v3_home/summons_first_test.lua  two cases: finding the Wuber Eats card on Ride home; it is the Eats tab now, one press away (v3_eats_tab/tabs_test.lua)
+fewer tests/v3_home/screen_test.lua  one case: four about the Wappi Eats card on Ride home became three about the row of an order; ordering is tested on the tab
+fewer tests/v3_home/summons_first_test.lua  two cases: finding the Wappi Eats card on Ride home; it is the Eats tab now, one press away (v3_eats_tab/tabs_test.lua)

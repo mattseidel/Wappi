@@ -1,17 +1,17 @@
 -- tests/lib/evidence.lua: the evidence ledger's library (job 2882). Rules: tests/fixtures/client/rules.lua. Harness: H.rule("<id>").
---   local E = dofile(T.dir .. "/lib/evidence.lua")      -- one shared instance per process (package.loaded["wuber_evidence"])
+--   local E = dofile(T.dir .. "/lib/evidence.lua")      -- one shared instance per process (package.loaded["wappi_evidence"])
 --   local rules = E.load("tests/fixtures/client/rules.lua")
 --   E.check(rules)                  -> list of problems ("" list = a well-formed ledger): a rule with no evidence, a bad level, a duplicate id ...
 --   E.note(fx, label)               -> remember a probe fixture the fake game learned from (tests/lib/probe_learn.lua L.load / L.note call it)
 --   E.rows(rules, E.learned, build) -> one row per rule with its EFFECTIVE evidence (see below)
 --   E.readHits(path) / E.leaning(rows, hits) / E.guessTests(rows, hits)   -> which tests lean on which rule
---   E.probeBuild(savedVariablesText) -> build, run id (the newest run in a WuberProbe.lua)   E.staleness(fixtureBuild, installedBuild) -> "STALE ..." | "OK ..."
+--   E.probeBuild(savedVariablesText) -> build, run id (the newest run in a WappiProbe.lua)   E.staleness(fixtureBuild, installedBuild) -> "STALE ..." | "OK ..."
 -- Effective evidence of a rule:
 --   "measured"      a fixture with source = "game" (and a build) that has the rule's fed_by field non-empty was noted. The fixture's build is kept.
 --                   A fixture whose source is "sim", "synthetic", missing or anything else NEVER counts (false-confidence guard).
 --   "measured, old" as above, but the build is not the installed client's build (when one is given)
 --   otherwise the level written in rules.lua (one-real-case | docs | borrowed | guess). "measured" written there is a problem: it cannot be claimed by hand.
-local KEY = "wuber_evidence"
+local KEY = "wappi_evidence"
 if package.loaded[KEY] then return package.loaded[KEY] end
 local E = {}
 package.loaded[KEY] = E
@@ -121,7 +121,7 @@ function E.countBy(rows)
 	return n
 end
 
--- a hits file: lines "<id>\t<test>\t<count>" (tests/run.lua with WUBER_RULE_LOG=<file>); several files or runs add up
+-- a hits file: lines "<id>\t<test>\t<count>" (tests/run.lua with WAPPI_RULE_LOG=<file>); several files or runs add up
 function E.readHits(path, into)
 	local hits = into or {}
 	local f = io.open(path, "rb")
@@ -164,12 +164,12 @@ function E.testsOn(rows, hits, levels)
 	return list
 end
 
--- the newest run of a WuberProbe.lua SavedVariables text: build, run id, run epoch (nil, why when there is none)
+-- the newest run of a WappiProbe.lua SavedVariables text: build, run id, run epoch (nil, why when there is none)
 function E.probeBuild(text)
 	local imp = loadfile(here .. "/../../tools/rec/import.lua")
 	local IMP = imp and imp("--lib")
 	if not IMP then return nil, "tools/rec/import.lua not found next to the tests" end
-	local db, why = IMP.loadSaved(text, "WuberProbeDB")
+	local db, why = IMP.loadSaved(text, "WappiProbeDB")
 	if not db then return nil, why end
 	local best
 	for _, run in ipairs(type(db.runs) == "table" and db.runs or {}) do

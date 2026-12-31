@@ -73,7 +73,7 @@ test("v300 shards: another summoner's shards count; a count nobody can tell neve
 	DR.peers["bea lock"].shards = -1
 	eq(DR.ShardsShort(), false, "not told")
 	DR.SummonerHasApp = function(k) return k == me end
-	eq(DR.ShardsShort(), false, "without Wuber: cannot be told")
+	eq(DR.ShardsShort(), false, "without Wappi: cannot be told")
 	DR.CastOrder, DR.SummonerHasApp, DR.peers["bea lock"] = order, has, nil
 end)
 
@@ -111,7 +111,7 @@ test("v300 shards: an invite the game turned away goes out again, but never whil
 	end
 end)
 
--- Bo is invited from a whisper and holds the last Soul Shard; then their Wuber asks for the ride
+-- Bo is invited from a whisper and holds the last Soul Shard; then their Wappi asks for the ride
 local function lastOne(shards)
 	local w, a, DR = open(shards)
 	w:addBot(T.BOB, { spot = "Orgrimmar", acceptsInvites = false, faction = a.player.faction })
@@ -138,7 +138,7 @@ test("v300 shards: the last shard is kept for an invited rider: their booking ge
 	local w, a, DR, k, ask = lastOne(1)
 	eq(DR.AutoPauseReason(), "shards", "setup: none for one more")
 	eq(ask(T.BOB, "AbCdEf"):match("^%S+ %S+ A~1~AbCdEf~10000") ~= nil, true, "a yes at the fare")
-	eq(DR.customers[k].wuberRide, "AbCdEf", "the row has the booking")
+	eq(DR.customers[k].wappiRide, "AbCdEf", "the row has the booking")
 	eq(DR.customers[k].state, "invited", "and stays invited")
 	eq(#w.invites, 1, "one invite in all")
 	ok(ask(T.ANA, "BcDeFg"):find("N~1~BcDeFg~closed", 1, true), "somebody new hears no")
@@ -157,7 +157,7 @@ test("v300 shards: any other reason to pause as well: the invited rider is kept 
 		stop(a, DR)
 		eq(ask(T.BOB, "AbCdEf"), "", name .. ": nothing is said")
 		eq(DR.customers[k] and DR.customers[k].state, "invited", name .. ": still invited")
-		eq(DR.customers[k].wuberRide, nil, name .. ": no booking on the row")
+		eq(DR.customers[k].wappiRide, nil, name .. ": no booking on the row")
 		T.clean(w)
 	end
 end)

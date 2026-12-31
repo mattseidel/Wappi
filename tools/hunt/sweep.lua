@@ -2,7 +2,7 @@
 --   lua5.1 tools/hunt/sweep.lua --list
 --   lua5.1 tools/hunt/sweep.lua --one "session=reload,phone=drive_direct" --promise tips.first_open [--verbose] [--shrink]
 --   lua5.1 tools/hunt/sweep.lua --mode pairs|random|walk [--seed N] [--n N] [--steps N | --steps A-B] [--promise id-prefix]
---          [--shard K/N] [--addon <folder with another Wuber>] [--out dir] [--no-shrink] [--verbose] [--skip id,id]
+--          [--shard K/N] [--addon <folder with another Wappi>] [--out dir] [--no-shrink] [--verbose] [--skip id,id]
 --          [--budget-seconds S | --total-seconds T] [--deadline-seconds W] [--max-shrinks N] [--shrink-seconds S]
 --          [--repro-dir dir]
 --   lua5.1 tools/hunt/sweep.lua --one "sit" --mode walk [--n 3] [--steps 300]   (long sessions from one fixed start)
@@ -21,7 +21,7 @@
 -- still running is stopped 20 s later). What a budget or the deadline drops is counted and printed.
 -- --skip id,id: these promises are never checked in this run (an id ending in "." skips all that start with it).
 -- --resume dir: (pairs/random) skip each (promise, situation) that the sweep in dir (its results.*.txt) ran and passed,
--- when that promise's file, the dials, the hunt's core and the Wuber are the same as then (they are written as resumed
+-- when that promise's file, the dials, the hunt's core and the Wappi are the same as then (they are written as resumed
 -- pass lines, not run). --no-cache: never read or write the pairwise set cache (tests/out/hunt/cache).
 -- --make-sets: only make (and cache) the pairwise sets of this shard's promises; prints the time. Without --out, --one
 -- writes to tests/out/hunt/one-<time>-<id>/ (parallel runs never overwrite each other).
@@ -123,7 +123,7 @@ end
 -- --list
 ---------------------------------------------------------------------------
 if o.list then
-	out("Wuber: " .. Hunt.addonInfo())
+	out("Wappi: " .. Hunt.addonInfo())
 	loadReport()
 	out(("%d dials, %d promises, %d actions"):format(#Hunt.dialOrder, #Hunt.promiseOrder, #Hunt.actionOrder))
 	local byPhase = {}
@@ -169,7 +169,7 @@ do
 	end
 	OUT = Hunt.norm(dir or (Hunt.ROOT .. "/tests/out/hunt/" .. RUN))
 end
--- a run against another Wuber (--addon) keeps its repro files with its results, not with the repo's KNOWN list
+-- a run against another Wappi (--addon) keeps its repro files with its results, not with the repo's KNOWN list
 -- (--repro-dir: somewhere else, e.g. while trying a new promise; KNOWN.md then goes next to that folder)
 local REPRO = o.reproDir and Hunt.norm(o.reproDir) or (o.addon and (OUT .. "/repro")) or (Hunt.ROOT .. "/tests/hunt/repro")
 local KNOWN = (o.reproDir and (REPRO .. "/../KNOWN.md")) or (o.addon and (OUT .. "/KNOWN.md")) or (Hunt.ROOT .. "/tests/hunt/KNOWN.md")
@@ -770,7 +770,7 @@ if o.shrinkPart then
 	os.exit(0)
 end
 
-out("Wuber: " .. Hunt.addonInfo())
+out("Wappi: " .. Hunt.addonInfo())
 loadReport()
 
 if o.makeSets then

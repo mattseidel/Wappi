@@ -1,5 +1,5 @@
 -- The shared parts of version 3, all on a few pages: every card kind, row, list, pill style, box, sheet, floating card and portal, with
--- long words, in the looks and themes asked for. It is no screen of Wuber's and players never see it: here a part that looks flat,
+-- long words, in the looks and themes asked for. It is no screen of Wappi's and players never see it: here a part that looks flat,
 -- uneven, cramped or unreadable shows before thirty screens are built on it.
 --   python tools/gallery.py --parts [cards,rows] [--languages deDE] [--looks all] [--themes classic,daylight,molten]
 -- which runs  lua5.1 tests/gallery/parts.lua <folder> <pages|all> <looks> <themes> <language or -> <screen>  and draws what that writes:
@@ -11,7 +11,7 @@ package.path = root .. "/tests/?.lua;" .. package.path
 arg = { [0] = root .. "/tests/run.lua" }
 local H = require("harness")
 local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
-E.tag({ Wuber = H.ADDONS.Wuber })
+E.tag({ Wappi = H.ADDONS.Wappi })
 local Scene = assert(loadfile(root .. "/tests/gallery/scene.lua"))(H, E)
 local Wear = dofile(root .. "/tests/gallery/wear.lua")
 local TL = dofile(root .. "/tools/preview/textlayout.lua")
@@ -137,7 +137,7 @@ function Page.rows()
 	end
 	item({ title = "Grimwick", who = "Grimwick", sub = say("Undercity Express", "Unterstadt-Express"), price = 5000, fav = true, dot = "good" })
 	item({ title = "Millicent Hexenmeisterin", who = "Millicent", sub = say("4 open seats · 12 minutes", "4 freie Plätze · 12 Minuten Wartezeit"), price = 25000, picked = true, dot = "waiting" })
-	item({ kind = "vig", title = "Zul'jara", who = "Zul", sub = say("WUBER HOUR", "WUBER-STUNDE"), price = 15000,
+	item({ kind = "vig", title = "Zul'jara", who = "Zul", sub = say("WAPPI HOUR", "WAPPI-STUNDE"), price = 15000,
 		chips = { { id = "a", text = "VIG", tone = "vig" }, { id = "b", text = say("Danger nearby", "Gefahr in der Nähe"), tone = "warn" }, { id = "c", text = "x2", tone = "good" } } })
 	item({ kind = "warn", title = "Tobi", who = "Tobi", sub = say("Not in range, move closer", "Außer Reichweite, geh näher heran"), subTone = "warn", price = 5000 })
 	item({ title = "Morgana", who = "Morgana", sub = say("Offline since 21:47", "Offline seit 21:47 Uhr"), price = 7000, off = say("She is offline", "Sie ist offline") })
@@ -225,7 +225,7 @@ function Page.buttons()
 	for i, p in ipairs(signs) do p:SetParent(b) p:SetPoint("BOTTOMLEFT", (i - 1) * 168, i * 7 + 12) end
 end
 
-local REPORT = "Wuber bug report\nWuber 3.0.0\nWindow: open, folded\nRole: rider\nRide: none\n\nWhat happened:\n(not filled in)"
+local REPORT = "Wappi bug report\nWappi 3.0.0\nWindow: open, folded\nRole: rider\nRide: none\n\nWhat happened:\n(not filled in)"
 function Page.boxes()
 	local b = pane(0, 360, 620, say("Boxes", "Textfelder"))
 	local y = 44
@@ -291,7 +291,7 @@ end
 
 -- taller than its page: the column scrolls between soft edges
 function Page.tall()
-	local s = T.Sheet(behind(0, 360, 620), nil, say("Requests Wuber was unsure about", "Anfragen, bei denen Wuber unsicher war"), { head = 44 })
+	local s = T.Sheet(behind(0, 360, 620), nil, say("Requests Wappi was unsure about", "Anfragen, bei denen Wappi unsicher war"), { head = 44 })
 	for i = 1, 14 do
 		local r = T.ItemRow(s.column.body, { left = "badge", right = { "price" } })
 		r:Set({ title = "Hildegard " .. i, sub = say("any lock in kargath? need a lift", "Hexenmeister in Kargath? Brauche eine Mitfahrt"), icon = "crown", price = 2500 * i }) s.column:Add(r)
@@ -308,10 +308,10 @@ end
 
 function Page.wide()
 	local s = T.Sheet(behind(0, 900, 620), nil, say("Send feedback", "Rückmeldung senden"), { head = 44, width = 520 })
-	local t = T.Text(s.column.body, "body", "white", "LEFT", "bold") t:SetText(say("What would make Wuber better?", "Was würde Wuber besser machen?")) s.column:Add(t)
+	local t = T.Text(s.column.body, "body", "white", "LEFT", "bold") t:SetText(say("What would make Wappi better?", "Was würde Wappi besser machen?")) s.column:Add(t)
 	local f = T.Field(s.column.body, 324, 110, { multi = true, max = 500 }) s.column:Add(f)
 	t = T.Text(s.column.body, "body", "quiet", "LEFT", "regular")
-	t:SetText(say("The Wuber Helper sends it after you log out or /reload. Only your words and your Wuber version are sent.", "Der Wuber Helper schickt es, nachdem du dich ausgeloggt hast. Nur deine Worte und deine Wuber-Version werden gesendet."))
+	t:SetText(say("The Wappi Helper sends it after you log out or /reload. Only your words and your Wappi version are sent.", "Der Wappi Helper schickt es, nachdem du dich ausgeloggt hast. Nur deine Worte und deine Wappi-Version werden gesendet."))
 	s.column:Add(t)
 	s:MainButton(say("Send", "Absenden")):SetOff(say("Type something first.", "Schreib zuerst etwas."))
 	s:Open()
@@ -326,13 +326,13 @@ function Page.float()
 		return f
 	end
 	p:SetPoint("TOPLEFT", 860, -20) p:Set({ open = 1, hot = 1 })
-	card("WuberPartsOne", { 60, 380 }, say("Your summon is ready", "Deine Beschwörung ist bereit"), function(col)
+	card("WappiPartsOne", { 60, 380 }, say("Your summon is ready", "Deine Beschwörung ist bereit"), function(col)
 		local t = T.Text(col.body, "body", "quiet", "LEFT", "regular") t:SetText(say("Accept it when the game asks.", "Nimm sie an, wenn das Spiel fragt.")) col:Add(t)
 		col:Row({ T.Pill(col.body, say("Thank the driver", "Fahrerin danken"), "primary", 170, 40), T.Pill(col.body, say("Not now", "Jetzt nicht"), "dark", 110, 40) }, { breaks = true })
 	end)
-	card("WuberPartsTwo", { 460, 330 }, "WUBER HOUR", function(col)
+	card("WappiPartsTwo", { 460, 330 }, "WAPPI HOUR", function(col)
 		local gold = T.Card(col.body, 300, 52, { kind = "gold" }) two(gold, say("Fares are lower now", "Fahrten sind jetzt günstiger"), say("Until 22:00", "Bis 22:00 Uhr")) col:Add(gold, { h = 52 })
-		local t = T.Text(col.body, "body", "quiet", "LEFT", "regular") t:SetText(say("Your own price today. Wuber asks again tomorrow.", "Dein eigener Preis für heute. Wuber fragt morgen wieder.")) col:Add(t)
+		local t = T.Text(col.body, "body", "quiet", "LEFT", "regular") t:SetText(say("Your own price today. Wappi asks again tomorrow.", "Dein eigener Preis für heute. Wappi fragt morgen wieder.")) col:Add(t)
 		col:Add(T.MainButton(col.body, say("Set my price", "Meinen Preis festlegen")))
 	end)
 	local sheet = T.SheetCard(host, 320, 210, say("A card of its own", "Eine Karte für sich"))
@@ -362,8 +362,8 @@ local function start()
 	H.textMetrics, TL.PX, TL.SNAP, TL.SIZE_SNAP = TL, ph / 768, "round", "round"
 	w = H.NewWorld({})
 	w.oneKeyboard = true -- (tests/gallery/scene.lua)
-	c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", locale = locale, languageOn = locale ~= nil, addons = { "Wuber" },
-		screenW = pw / ph * 768, screenH = 768, physW = pw, physH = ph, saved = { Wuber = { coach = true } } })
+	c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", locale = locale, languageOn = locale ~= nil, addons = { "Wappi" },
+		screenW = pw / ph * 768, screenH = 768, physW = pw, physH = ph, saved = { Wappi = { coach = true } } })
 	w:advance(15)
 	W, T, UI, FX, new = c.W, c.W.Theme, c.W.UI, c.W.FX, c.env.CreateFrame
 	assert(T.HasArt(), "the new pictures are there")
@@ -392,7 +392,7 @@ for _, id in ipairs(run) do
 			for _, e in ipairs(w.errors or {}) do error(tostring(e)) end
 			local scene = assert(Scene.take(c))
 			local mine, box = {}, nil
-			for _, name in ipairs({ "WuberPartsOne", "WuberPartsTwo", "WuberTip" }) do mine[#mine + 1] = c.env[name] end
+			for _, name in ipairs({ "WappiPartsOne", "WappiPartsTwo", "WappiTip" }) do mine[#mine + 1] = c.env[name] end
 			mine[#mine + 1] = host
 			local drawn = {}
 			for obj, it in pairs(scene.of) do

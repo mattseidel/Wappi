@@ -1,7 +1,7 @@
 -- tests/soak/long_session_test.lua: a streamer's long session (6-10 hours) in the fake game, checked hour by hour.
 --
 -- One session, seeded (the same code gives the same run), on the fake game's clock: Ana, a Warlock driver, opens at
--- Undercity with auto-invite on and stays open; a rider with Wuber sits in Orgrimmar; riders without Wuber come and go
+-- Undercity with auto-invite on and stays open; a rider with Wappi sits in Orgrimmar; riders without Wappi come and go
 -- (they whisper or ask in Trade; Ana invites, summons, they pay and leave); Trade spam every few seconds; Bea, a second
 -- driver, opens and closes. 3 zone changes, 2 /reloads and a disconnect:
 --   1:30 Ana /reloads; 2:20 the rider goes to Thunder Bluff; 2:30 Ana disconnects (back 90 s later with her saved data:
@@ -23,19 +23,19 @@
 --       log), the rider Core and Net (the driver list, booking), Trade spam, all the breaks above;
 --   (b) the rider's window: the rider in full (every module, the window opened and shut every hour), Ana and Bea as
 --       Net-only drivers (booking: her row hears the rider's request), the rider's breaks;
---   (c) WUBER_LONG_FULL=1 only (about 4 CPU minutes): (a) with Ana in full (her big button floating, the mini console).
+--   (c) WAPPI_LONG_FULL=1 only (about 4 CPU minutes): (a) with Ana in full (her big button floating, the mini console).
 -- The fake's clock: OnUpdate scripts step twice a second and a ticker of under a second runs once a second (each still
 -- counted), so a part fits.
--- WUBER_LONG_HOURS (default 10), WUBER_LONG_SEED (default 5330), WUBER_LONG_PRINT=1 prints the hourly table.
+-- WAPPI_LONG_HOURS (default 10), WAPPI_LONG_SEED (default 5330), WAPPI_LONG_PRINT=1 prints the hourly table.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local S = H.state
 
-local HOURS = tonumber(os.getenv("WUBER_LONG_HOURS") or "") or 10
-local SEED = tonumber(os.getenv("WUBER_LONG_SEED") or "") or 5330
-local PRINT = os.getenv("WUBER_LONG_PRINT") ~= nil
+local HOURS = tonumber(os.getenv("WAPPI_LONG_HOURS") or "") or 10
+local SEED = tonumber(os.getenv("WAPPI_LONG_SEED") or "") or 5330
+local PRINT = os.getenv("WAPPI_LONG_PRINT") ~= nil
 
-local ANA, BEA, RIDER = "Ana Smith", "Bea Jones", "Wuber TestCharacter"
+local ANA, BEA, RIDER = "Ana Smith", "Bea Jones", "Wappi TestCharacter"
 local SPOT = "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
@@ -66,11 +66,11 @@ local function upvalue(fn, name)
 end
 
 -- every table reachable from the addon's namespace by a stable path, with its entries (widgets are not walked; functions
--- written in Wuber/ are walked through their upvalues: each module's local tables). Saved data (W.db, WuberDB) is left
+-- written in Wappi/ are walked through their upvalues: each module's local tables). Saved data (W.db, WappiDB) is left
 -- out: it grows by design, each list with its own cap.
 local function addonFn(f)
 	local info = debug.getinfo(f, "S")
-	return (info and info.source or ""):find("[/\\@]Wuber[/\\]%u%w*[/\\]") ~= nil
+	return (info and info.source or ""):find("[/\\@]Wappi[/\\]%u%w*[/\\]") ~= nil
 end
 -- a table's keys in a fixed order: strings, then numbers, each sorted, then the rest. Walked in pairs() order, a table
 -- reached by two paths took whichever the walk met first, and that order changes with the table addresses: after the
@@ -252,10 +252,10 @@ local function median(list)
 end
 
 -- o.ana: "engine" (Core, Net, Drive), "net" (Core and Net, a Net-only driver) or "full"; o.rider: "light" or "full";
--- o.bea: a second driver; o.bots: riders without Wuber and Trade spam; o.anaBreaks / o.riderBreaks: the breaks
+-- o.bea: a second driver; o.bots: riders without Wappi and Trade spam; o.anaBreaks / o.riderBreaks: the breaks
 local ENGINE_FOLDERS = { Core = true, Net = true, Drive = true }
 local function engineRewrite(addon, file, text)
-	if addon ~= "Wuber" then return text end
+	if addon ~= "Wappi" then return text end
 	local top = file:match("^([^\\/]+)[\\/]")
 	return (top and ENGINE_FOLDERS[top]) and text or ""
 end
@@ -520,8 +520,8 @@ local function session(o)
 			x.timersA, x.kindsA = timersOf(w, ac)
 			x.timersR, x.kindsR = timersOf(w, rc)
 			collectgarbage("collect")
-			x.mapA, x.entriesA = tableMap(ac.W, rawget(ac.env, "WuberDB"))
-			x.mapR, x.entriesR = tableMap(rc.W, rawget(rc.env, "WuberDB"))
+			x.mapA, x.entriesA = tableMap(ac.W, rawget(ac.env, "WappiDB"))
+			x.mapR, x.entriesR = tableMap(rc.W, rawget(rc.env, "WappiDB"))
 			x.kb = collectgarbage("count")
 			hours[h] = x
 			if PRINT then
@@ -594,7 +594,7 @@ test("long session soak (b): the rider's window, " .. HOURS .. " h (seed " .. SE
 	session({ name = "b", ana = "net", rider = "full", bea = true, riderBreaks = true, anaBreaks = true })
 end)
 
-if os.getenv("WUBER_LONG_FULL") then
+if os.getenv("WAPPI_LONG_FULL") then
 	test("long session soak (c): the driver's full window under traffic, " .. HOURS .. " h (seed " .. SEED .. ")", function()
 		session({ name = "c", ana = "full", rider = "light", bea = true, bots = true, spam = 3, anaBreaks = true, riderBreaks = true })
 	end)

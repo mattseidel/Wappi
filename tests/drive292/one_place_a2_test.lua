@@ -1,4 +1,4 @@
--- A2 (Wuber 2.9.2): Crew stations require an online, alive, recently heard summoner (with loading-screen grace).
+-- A2 (Wappi 2.9.2): Crew stations require an online, alive, recently heard summoner (with loading-screen grace).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -10,7 +10,7 @@ local function crewSaved(me, names, captain)
 	for _, n in ipairs(names) do
 		if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end
 	end
-	return { Wuber = { chars = { [key(me)] = { wizard = true, captain = (me == captain) and "" or captain,
+	return { Wappi = { chars = { [key(me)] = { wizard = true, captain = (me == captain) and "" or captain,
 		runner = (me == captain), crew = crew } } } }
 end
 
@@ -330,10 +330,10 @@ test("one_place_a2: booked rider at an away station is not silently dropped", fu
 	T.clean(w)
 end)
 
-test("one_place_a2: crew Warlock without Wuber (app = false) relies on online and alive, not HI", function()
+test("one_place_a2: crew Warlock without Wappi (app = false) relies on online and alive, not HI", function()
 	local w = T.newWorld()
 	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", shards = 10, saved = {
-		Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true,
+		Wappi = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true,
 			crew = { { name = BEA, role = "lock", app = false } } } } },
 	} })
 	w:addBot(BEA, { spot = "Undercity", class = "WARLOCK" })

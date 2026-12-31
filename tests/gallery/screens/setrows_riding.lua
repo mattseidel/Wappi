@@ -39,14 +39,14 @@ return {
 		{ id = "extras_off", title = "the rest, Stowaways off", data = { off = true }, after = to("stowOff"), shows = { "Extras", "Stowaways" } },
 	},
 	allow = {
-		{ kind = "clipped", state = "extras", words = { "Auto-accept my driver's invite", "Only the driver you booked, or the Mage bringing your Wuber Eats order; nobody else." }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "extras", words = { "Auto-accept my driver's invite", "Only the driver you booked, or the Mage bringing your Wappi Eats order; nobody else." }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "extras_off", words = { "Only your rides, payments, invites, watched places and warnings still come up." }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "changed,first", words = { "Show" }, reason = "it crosses an edge of the page, which scrolls" },
 		-- (one long page that scrolls: what stands at an edge of the view is cut there, in one language or another)
-		{ kind = "clipped", state = "changed,first", words = { "Wuber Eats: on/off", "Mages deliver conjured water and food to you." }, reason = "it crosses an edge of the page, which scrolls" },
-		{ kind = "clipped", state = "drivers", words = { "Only the player you just whispered from \"Heard in chat\", once, for 5 minutes.", "A card after a summon from a seller you found in \"Heard in chat\".", "Accept the invite of a seller I whispered", "Wuber Eats", "You found %s in \"Heard in chat\"" }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "changed,first", words = { "Wappi Eats: on/off", "Mages deliver conjured water and food to you." }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "drivers", words = { "Only the player you just whispered from \"Heard in chat\", once, for 5 minutes.", "A card after a summon from a seller you found in \"Heard in chat\".", "Accept the invite of a seller I whispered", "Wappi Eats", "You found %s in \"Heard in chat\"" }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "heard", words = { "Show when Mages are delivering" }, reason = "it crosses an edge of the page, which scrolls" },
-		{ kind = "clipped", state = "extras", words = { "Share drivers with my guild and group", "Hidden messages ask your guild and group which Wuber drivers they know. Nothing shows in chat." }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "extras", words = { "Share drivers with my guild and group", "Hidden messages ask your guild and group which Wappi drivers they know. Nothing shows in chat." }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "extras_off,simple_end", words = { "Suggestions", "heading: Suggestions", "Flight offers", "A summon that beats flying: beside the flight map and on it.", "Favourite drivers online", "A note with a Ride button when a favourite starts driving." }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "suggestions", words = { "Drivers", "Heard in chat", "Show drivers' notes", "Suggestions", "Offer a ride when your next quest step is near an open driver.",
 			"The short line a driver adds under their place.", "Sort and Open now buttons", "Show them above the drivers on Ride home." }, reason = "it crosses an edge of the page, which scrolls" },

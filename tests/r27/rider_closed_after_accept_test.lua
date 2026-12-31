@@ -33,7 +33,7 @@ for _, word in ipairs({ "closed", "paused" }) do
 	test("rider closed after accept: in the driver's group, a late N " .. word .. " keeps the ride", function()
 		local w, r, d = setup(true)
 		eq(r.W.ride.state, "ingroup", "setup: the rider joined the driver's group")
-		d.W.SendTo("Wuber TestCharacter", "N", r.W.ride.id, word)
+		d.W.SendTo("Wappi TestCharacter", "N", r.W.ride.id, word)
 		w:advance(3)
 		eq(r.W.ride.state, "ingroup", "the driver already has the rider in the group: N " .. word .. " must not show the decline screen")
 		T.clean(w)
@@ -42,7 +42,7 @@ for _, word in ipairs({ "closed", "paused" }) do
 	test("rider closed after accept: invited by the driver, a late N " .. word .. " keeps the ride", function()
 		local w, r, d = setup(false)
 		eq(r.W.ride.state, "invited", "setup: the driver invited the rider")
-		d.W.SendTo("Wuber TestCharacter", "N", r.W.ride.id, word)
+		d.W.SendTo("Wappi TestCharacter", "N", r.W.ride.id, word)
 		w:advance(3)
 		eq(r.W.ride.state, "invited", "the driver already invited the rider: N " .. word .. " must not show the decline screen")
 		T.clean(w)
@@ -52,18 +52,18 @@ end
 test("rider closed after accept: control: dropped from the group (N busy) still ends the ride", function()
 	local w, r, d = setup(true)
 	eq(r.W.ride.state, "ingroup", "setup")
-	d.W.SendTo("Wuber TestCharacter", "N", r.W.ride.id, "busy")
+	d.W.SendTo("Wappi TestCharacter", "N", r.W.ride.id, "busy")
 	w:advance(3)
 	eq(r.W.ride.state, "declined", "control: a real decline from the driver still ends the ride")
 	T.clean(w)
 end)
 
--- The driver took the rider from their chat whisper (invited, in the group) before the rider's Wuber request reached it;
+-- The driver took the rider from their chat whisper (invited, in the group) before the rider's Wappi request reached it;
 -- that request then lands while the driver is paused or closed. It is for a rider the driver already serves: no N closed.
 local function chatTaken(w, d, r)
 	local DR = d.W.Drive
-	local key = d.W.Key("Wuber TestCharacter")
-	DR.Request("Wuber TestCharacter", "whisper", "WTB summon to Ratchet")
+	local key = d.W.Key("Wappi TestCharacter")
+	DR.Request("Wappi TestCharacter", "whisper", "WTB summon to Ratchet")
 	w:advance(8)
 	local c = DR.customers[key]
 	ok(c and c.state ~= "queued" and c.state ~= "lead", "setup: the driver invited the rider it heard in chat (state " .. tostring(c and c.state) .. ")")

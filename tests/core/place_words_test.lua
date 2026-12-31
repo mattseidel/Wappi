@@ -1,4 +1,4 @@
--- Tests of W.PlaceFromWords (the matcher behind "/wuber <place>" and the "Where to?" box), and of that command.
+-- Tests of W.PlaceFromWords (the matcher behind "/wappi <place>" and the "Where to?" box), and of that command.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/lib/player.lua")(T) -- what the player sees and presses
@@ -32,7 +32,7 @@ test("place words: Horde lines, short forms, typos, lead-in words and ties", fun
 		{ "gadgetzen", "Gadgetzan" }, { "gadgetzam", "Gadgetzan" }, { "uc", "Undercity" }, { "org", "Orgrimmar" },
 		{ "tb", "Thunder Bluff" }, { "thunder", "Thunder Bluff" }, { "booty", "Booty Bay" }, { "bb", "Booty Bay" },
 		{ "booty bay", "Booty Bay" }, { "take me to booty bay please", "Booty Bay" },
-		{ "hey wuber summon me to uc", "Undercity" }, { "i want a ride to winterspirng", "Winterspring" },
+		{ "hey wappi summon me to uc", "Undercity" }, { "i want a ride to winterspirng", "Winterspring" },
 		{ "lights hope", "Light's Hope Chapel" }, { "Light's Hope", "Light's Hope Chapel" }, { "mara", "Maraudon" },
 		{ "the barrens", "The Barrens" }, { "crossraods", "Crossroads" },
 		{ "zul", "ask" }, { "sil", "ask" }, { "tanaris or feralas", "ask" }, { "tanaris or booty bay", "Booty Bay" },
@@ -102,14 +102,14 @@ test("place words: every town and city of the first 79 places is offered to its 
 	end
 end)
 
-test("place words: /wuber feathermoon opens its page for an Alliance character, not for a Horde one", function()
+test("place words: /wappi feathermoon opens its page for an Alliance character, not for a Horde one", function()
 	for faction, usable in pairs({ Horde = false, Alliance = true }) do
 		local w = T.newWorld()
 		local r = T.rider(w, T.TESTCHAR, { faction = faction })
 		T.settle(w)
 		local W = r.W
 		local sent = W.net.sent
-		r:slash("/wuber feathermoon")
+		r:slash("/wappi feathermoon")
 		if W.UI.state.splashing then W.UI.EndSplash() end
 		w:advance(0.5)
 		W.UI.RefreshNow()
@@ -237,14 +237,14 @@ test("place words: the game's own names for cities and zones, in any script", fu
 	T.clean(w)
 end)
 
-test("place words: /wuber and /ride open the place's page and send nothing", function()
+test("place words: /wappi and /ride open the place's page and send nothing", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANA, { spot = "Booty Bay", netOnly = true })
 	T.goOnline(d, { price = 10000 })
 	local r = T.rider(w, T.TESTCHAR)
 	T.settle(w)
 	local W = r.W
-	for _, line in ipairs({ "/wuber booty", "/ride take me to booty bay" }) do
+	for _, line in ipairs({ "/wappi booty", "/ride take me to booty bay" }) do
 		W.UI.Toggle(false)
 		local sent = W.net.sent
 		r:slash(line)
@@ -274,18 +274,18 @@ test("place words: a zone lists its drivers; unsure words go into Where to?; hel
 		W.UI.RefreshNow()
 		return W.UI.state.filter, P.box(r):GetText()
 	end
-	local f, text = typed("/wuber tanaris")
+	local f, text = typed("/wappi tanaris")
 	eq(f and f.place, "Tanaris", "the zone's list")
 	eq(W.UI.state.screen, "home", "on Home")
 	local card = W.UI.state.cards[d.W.myKey]
 	ok(card and card:IsShown(), "the Gadgetzan driver is listed for Tanaris")
-	f, text = typed("/wuber zul")
+	f, text = typed("/wappi zul")
 	eq(f and f.place, nil, "two places fit: none picked")
 	eq(text, "zul", "the words are in the box")
-	f, text = typed("/wuber take me to nowhereville")
+	f, text = typed("/wappi take me to nowhereville")
 	eq(f and f.place, nil, "nothing fits")
 	eq(text, "nowhereville", "the words are in the box")
-	for _, line in ipairs({ "/wuber help", "/wuber settings", "/wuber options", "/wuber please help" }) do
+	for _, line in ipairs({ "/wappi help", "/wappi settings", "/wappi options", "/wappi please help" }) do
 		W.UI.Toggle(false)
 		r:slash(line)
 		w:advance(0.5)

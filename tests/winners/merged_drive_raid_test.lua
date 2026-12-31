@@ -24,7 +24,7 @@ test("breakit Drive.Raid: a rider sees their real place in the summon queue (2 c
 	        [myKey] = { name = r.player.name, state = "queued", order = 5 },
 	        [r.W.Key(C[1])] = { name = C[2], state = C[3], order = 1 },
 	    }
-	    r:slash("/wuber")
+	    r:slash("/wappi")
 	    w:advance(1)
 	    ok(#r:findText(C[4]) > 0, C[5])
 	    ok(#r:findText(C[6]) == 0, C[7])

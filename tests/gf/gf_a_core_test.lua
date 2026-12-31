@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
-local NOTE = "Wuber summons to Ashenvale"
+local NOTE = "Wappi summons to Ashenvale"
 
 -- a driver online, a rider who hears him; on: the rider's setting
 local function world(on)
@@ -63,7 +63,7 @@ test("gf a1: setting off (default): Search says off and no Group Finder call hap
 	T.clean(w)
 end)
 
-test("gf a2: a known driver whose note mentions Wuber is listed with his zone after a search from a click", function()
+test("gf a2: a known driver whose note mentions Wappi is listed with his zone after a search from a click", function()
 	local w, d, r = world(true)
 	ok(r.W.drivers[r.W.Key(T.ANITA)], "the rider hears the driver")
 	d:lfgPost(NOTE, 1001, "Ashenvale")
@@ -83,7 +83,7 @@ test("gf a3: the GROUPFINDER message fires when the listed drivers change", func
 	T.clean(w)
 end)
 
-test("gf b1: a known driver whose note does not mention Wuber is not listed", function()
+test("gf b1: a known driver whose note does not mention Wappi is not listed", function()
 	local w, d, r = world(true)
 	d:lfgPost("LFM dungeon run", 1001, "Ashenvale")
 	search(r)
@@ -92,11 +92,11 @@ test("gf b1: a known driver whose note does not mention Wuber is not listed", fu
 	T.clean(w)
 end)
 
-test("gf b2: an unknown leader whose note mentions Wuber only adds to the count, no driver entry", function()
+test("gf b2: an unknown leader whose note mentions Wappi only adds to the count, no driver entry", function()
 	local w, d, r = world(true)
 	local bob = T.rider(w, T.BOB)
 	T.settle(w)
-	bob:lfgPost("wuber portals, whisper me", 1001, "Duskwood")
+	bob:lfgPost("wappi portals, whisper me", 1001, "Duskwood")
 	search(r)
 	local GF = r.W.GroupFinder
 	eq(GF.ExtraCount(), 1)
@@ -115,7 +115,7 @@ test("gf c1: Search outside a click is refused by the game (the screens must cal
 	T.clean(w)
 end)
 
-test("gf c2: ten minutes of timers and events with the setting on: Wuber never searches by itself", function()
+test("gf c2: ten minutes of timers and events with the setting on: Wappi never searches by itself", function()
 	local w, d, r = world(true)
 	d:lfgPost(NOTE, 1001, "Ashenvale")
 	for _ = 1, 10 do
@@ -259,7 +259,7 @@ test("gf i4: StillListed: offline but listed (setting on); not while online", fu
 	T.clean(w)
 end)
 
-test("gf j1: Wuber never calls CreateListing or UpdateListing in a full session", function()
+test("gf j1: Wappi never calls CreateListing or UpdateListing in a full session", function()
 	local w, d, r = world(true)
 	d.W.db.groupFinder = true
 	d:lfgPost(NOTE, 1001, "Ashenvale")

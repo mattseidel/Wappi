@@ -1,5 +1,5 @@
 -- Review of 2.8.1, note 2: a BALLER rider who pays the fare in one trade and the +5g tip (W.BALLER_TIP) in a second
--- trade with the driver, shortly after, gets the award exactly as one trade of fare + tip does (Wuber/Net/Rides.lua,
+-- trade with the driver, shortly after, gets the award exactly as one trade of fare + tip does (Wappi/Net/Rides.lua,
 -- countPaid). Fare only: BALLER is cleared once the tip window ends, never before, and nothing is awarded.
 -- A stranger's trade in the window never counts.
 local T = ...
@@ -15,7 +15,7 @@ local function setup()
 	local RW, DW, OW = rider.W, driver.W, obs.W
 	local DR = DW.Drive
 	local c = { name = TESTCHAR, key = DW.Key(TESTCHAR), state = "arrived", price = 5000, paid = 0, at = DW.Now(),
-		source = "wuber", wuberRide = "balAbc" }
+		source = "wappi", wappiRide = "balAbc" }
 	DR.customers[c.key] = c
 	RW.db.tipPct = 0
 	local wall = (rider.env.time and rider.env.time()) or RW.Now()

@@ -14,7 +14,7 @@ local function page(locale, count, fn)
 	local plain = H.textMetrics
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", screenW = 1920, screenH = 1080, locale = locale, languageOn = locale ~= "enUS" or nil,
-		saved = { Wuber = { coach = true, sizeAsked = true, suggestions = false, tipsOn = false } } })
+		saved = { Wappi = { coach = true, sizeAsked = true, suggestions = false, tipsOn = false } } })
 	T.settle(w)
 	w:advance(20)
 	H.textMetrics = TL
@@ -50,11 +50,11 @@ for _, locale in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"
 				local words = W.Lf("Drivers to %s", W.PlaceLabel(p.name))
 				head.title:SetText(words)
 				local high = head:Fit(wide)
-				local size = head.title.wuberBase
+				local size = head.title.wappiBase
 				if size ~= W.Theme.SIZE.title then smaller = smaller + 1 end
 				for again = 2, 4 do
 					eq(head:Fit(wide), high, words .. ": the height, time " .. again)
-					eq(head.title.wuberBase, size, words .. ": the size, time " .. again)
+					eq(head.title.wappiBase, size, words .. ": the size, time " .. again)
 				end
 			end
 			ok(smaller > 0, "some places are drawn smaller, or this test sees nothing")
@@ -70,7 +70,7 @@ test("v3 home: 60 drivers and \"kar\" typed letter by letter: no frame of the ga
 			local worst = Late.advance(w, r, 0.4)
 			ok(worst <= 60, ("%q: %d sizes told in one frame"):format(words, worst))
 		end
-		eq(s.header.wuberText, "Drivers to Kargath")
+		eq(s.header.wappiText, "Drivers to Kargath")
 		-- drivers are heard, and the page is drawn again
 		for i = 1, 8 do
 			W.drivers.driver1.price = 10000 + i * 1000

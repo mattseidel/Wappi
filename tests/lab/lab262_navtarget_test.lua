@@ -1,4 +1,4 @@
--- Tests for 2.6.2 step 01e NAVTARGET in lab/WuberLab/GameFacts6.lua:
+-- Tests for 2.6.2 step 01e NAVTARGET in lab/WappiLab/GameFacts6.lua:
 --   1. NAVTARGET in G.IDS as "moment"; no extra button added
 --   2. Polestar absent -> REFUSED, no calls on _G.Polestar
 --   3. Nav.API.version == 2 (or minor < 1) -> REFUSED, Target/Follow/Estimate/Navigate never called
@@ -11,8 +11,8 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-H.ADDONS.WuberLab = LAB_DIR
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+H.ADDONS.WappiLab = LAB_DIR
 
 local function setup(opts)
 	opts = opts or {}
@@ -23,14 +23,14 @@ local function setup(opts)
 		level = 60,
 		money = 100000,
 		faction = opts.faction or "Horde",
-		addons = { "Wuber", "WuberLab" },
+		addons = { "Wappi", "WappiLab" },
 	})
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WuberLabDB and c.env.WuberLabDB.facts or {}
+	local f = c.env.WappiLabDB and c.env.WappiLabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -49,8 +49,8 @@ local function findButtonIn(frame, label)
 end
 
 local function findPanelButton(c, label)
-	c.ns.WuberLab.GameFacts.Open()
-	local b = findButtonIn(c.env.WuberLabFactsPanel, label)
+	c.ns.WappiLab.GameFacts.Open()
+	local b = findButtonIn(c.env.WappiLabFactsPanel, label)
 	if b then c:scrollIntoView(b) end -- the list is longer than its window: the player turns the wheel before the click
 	return b
 end
@@ -68,7 +68,7 @@ end
 
 test("lab 262 navtarget: NAVTARGET in G.IDS as moment and no extra panel button", function()
 	local _, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	local ids = {}
 	for _, row in ipairs(G.IDS) do ids[row[1]] = row[3] end
 	eq(ids.NAVTARGET, "moment", "NAVTARGET is moment")
@@ -206,7 +206,7 @@ test("lab 262 navtarget: loading Polestar_Codex or ADDON_ACTION_BLOCKED makes st
 	-- Now test ADDON_ACTION_BLOCKED
 	loaded.Polestar_Codex = false
 	c.env.Polestar.Nav.API.Target = function()
-		c:fire("ADDON_ACTION_BLOCKED", "WuberLab", "NavTargetTest")
+		c:fire("ADDON_ACTION_BLOCKED", "WappiLab", "NavTargetTest")
 		return { map = 1454, x = 0.5, y = 0.5, kind = "goto", title = "Bank" }
 	end
 	c:clickOn(btn)

@@ -1,6 +1,6 @@
--- Polestar lesson 13: saved data (WuberDB) can load as nothing on a cold restart while the file on disk is fine.
--- Wuber cannot tell that from a new install: every saved value, the first-open guide flag and the remembered
--- ruleset live in WuberDB (the only SavedVariables entry), so nothing else survives to compare with.
+-- Polestar lesson 13: saved data (WappiDB) can load as nothing on a cold restart while the file on disk is fine.
+-- Wappi cannot tell that from a new install: every saved value, the first-open guide flag and the remembered
+-- ruleset live in WappiDB (the only SavedVariables entry), so nothing else survives to compare with.
 -- These tests pin today's behaviour. What can be re-derived from the live game is (the ruleset, from the realm name).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -12,15 +12,15 @@ local function emptied(realm)
 	T.settle(w)
 	r.env.UnitGUID = function() return "Player-" .. "9999-0000ABCD" end -- built in two parts so the scrub check sees no real-looking id -- a server that is not a founder server
 	r.realm = realm
-	local db = r.env.WuberDB
+	local db = r.env.WappiDB
 	for k in pairs(db) do db[k] = nil end
 	r.W.db = nil
-	r.env.WuberDB = nil
+	r.env.WappiDB = nil
 	r.W.InitDB()
 	return w, r
 end
 
--- guard: nothing outside WuberDB records that this account used Wuber, so an empty load is a new install
+-- guard: nothing outside WappiDB records that this account used Wappi, so an empty load is a new install
 test("Polestar 13 guard: an empty saved table is taken for a new install (no first-open guide, no news card, no note)", function()
 	local w, r = emptied("")
 	local db = r.W.db

@@ -9,7 +9,7 @@
 -- Events: listens SETTINGS; fires SETTINGS
 -- Standalone: no
 -- Test: tests/ui/driver/sheets_test.lua
--- From: UI_Drive.lua 2111-2668 (Wuber 2.2.1); the shift card: UI.Driver.Earnings (2.2.3)
+-- From: UI_Drive.lua 2111-2668 (Wappi 2.2.1); the shift card: UI.Driver.Earnings (2.2.3)
 --
 local _, W = ...
 local Mod = W.Module("UI.Driver.Sheets", { "UI.Driver.Screens", "UI.Driver.Wizard" })
@@ -59,7 +59,7 @@ D.screens.sheet = function(parent)
 	s.price = T.Field(b, 140, 32, { justify = "RIGHT", max = 16, onChange = function() s.check() end,
 		onEnter = function() s.commit(true) end })
 	s.price:SetPoint("TOPRIGHT", b, "TOPRIGHT", -20, -y)
-	T.Tip(s.price.edit, "My price", "What one summon costs. Type 50s, 1g or 1g 50s, then Enter or Save. Wuber's lowest fare is 50s.")
+	T.Tip(s.price.edit, "My price", "What one summon costs. Type 50s, 1g or 1g 50s, then Enter or Save. Wappi's lowest fare is 50s.")
 	s.priceNote = T.Text(b, "caption", "muted", "RIGHT", "regular")
 	s.priceNote:SetPoint("TOPRIGHT", b, "TOPRIGHT", -22, -(y + 36))
 	s.priceNote:SetWidth(300)
@@ -102,7 +102,7 @@ D.screens.sheet = function(parent)
 	end
 	s.alsoLabel = rowLabel("Also called", 0)
 	s.also = T.Field(b, 190, 30, { placeholder = "uc, under city", max = 60 })
-	T.Tip(s.also.edit, "Also called", "Other words riders use for this place, separated by commas (uc, under city). Wuber spots them in chat.")
+	T.Tip(s.also.edit, "Also called", "Other words riders use for this place, separated by commas (uc, under city). Wappi spots them in chat.")
 	s.nameLabel = rowLabel("Name riders see", 0)
 	s.service = T.Field(b, 190, 32, { max = 32, onChange = function() s.check() end, onEnter = function() s.commit(true) end,
 		placeholder = W.myName or "Your name" })
@@ -117,7 +117,7 @@ D.screens.sheet = function(parent)
 		local x, row = 20, 0
 		for i, h in ipairs(s.hits) do
 			local name = list and placeName(list[i])
-			local wd = name and math.min(320, math.floor(T.MeasureText(name, h.label.wuberBase or "caption", h.label.wuberWeight) + 36))
+			local wd = name and math.min(320, math.floor(T.MeasureText(name, h.label.wappiBase or "caption", h.label.wappiWeight) + 36))
 			-- a name that does not fit the rest of the row wraps onto the next row (the sheet grows by it), never skipped
 			if name and x > 20 and x + wd > 340 then x = 20 row = row + 1 end
 			if name then
@@ -125,7 +125,7 @@ D.screens.sheet = function(parent)
 				-- width first, so the label fits that room at its normal size; pills past the card's edge are not placed
 				h:SetWidth(wd)
 				h:SetLabel(name)
-				h.label.wuberRoom = wd - 26 -- (the label sits 13 in from each edge)
+				h.label.wappiRoom = wd - 26 -- (the label sits 13 in from each edge)
 				h:ClearAllPoints()
 				h:SetPoint("TOPLEFT", b, "TOPLEFT", x, -(s.yChoose + 38 + (s.capH or 0) + row * 32))
 				x = x + wd + 6
@@ -148,10 +148,10 @@ D.screens.sheet = function(parent)
 			s.priceNote:SetTextColor(T.RGB("red"))
 			okPrice = false
 		elseif copper < floor then
-			s.priceNote:SetText("Wuber's lowest fare is " .. money(floor) .. ": it'll be " .. money(floor))
+			s.priceNote:SetText("Wappi's lowest fare is " .. money(floor) .. ": it'll be " .. money(floor))
 			s.priceNote:SetTextColor(T.RGB("muted"))
 		else
-			s.priceNote:SetText("Wuber's lowest fare is " .. money(floor))
+			s.priceNote:SetText("Wappi's lowest fare is " .. money(floor))
 			s.priceNote:SetTextColor(T.RGB("muted"))
 		end
 		local name = s.service:Text()
@@ -251,7 +251,7 @@ D.screens.sheet = function(parent)
 		local floor = W.MIN_PRICE or 5000
 		if copper < floor then
 			copper = floor
-			toast("Wuber's lowest fare is " .. money(floor) .. ": your price is " .. money(floor), "info")
+			toast("Wappi's lowest fare is " .. money(floor) .. ": your price is " .. money(floor), "info")
 		end
 		if type(DR.SetPrice) == "function" then dr("SetPrice", math.floor(copper + 0.5)) else c.price = math.floor(copper + 0.5) end
 		-- with 2+ stations the place is where each Warlock stands: it isn't changed here
@@ -295,8 +295,8 @@ D.screens.sheet = function(parent)
 end
 
 ---------------------------------------------------------------------------
--- (Group Finder, B1) "List me in the Group Finder": the steps and the note to paste, in a Wuber-owned box the driver selects and
--- copies. Wuber never creates the listing: he does it in Blizzard's own window. Words: W.GroupFinder.DRAFT_WORDS (drafts).
+-- (Group Finder, B1) "List me in the Group Finder": the steps and the note to paste, in a Wappi-owned box the driver selects and
+-- copies. Wappi never creates the listing: he does it in Blizzard's own window. Words: W.GroupFinder.DRAFT_WORDS (drafts).
 ---------------------------------------------------------------------------
 
 D.screens.gflist = function(parent)
@@ -372,7 +372,7 @@ local function pickRow(parent, onTick)
 	r.name = T.Text(r, "body", "white", "LEFT", "bold")
 	r.name:SetPoint("TOPLEFT", r, "TOPLEFT", 48, -8)
 	r.name:SetPoint("RIGHT", r, "RIGHT", -128, 0)
-	r.app = T.Chip(r, "Wuber", "glow")
+	r.app = T.Chip(r, "Wappi", "glow")
 	r.app:SetPoint("TOPRIGHT", r, "TOPRIGHT", -62, -6)
 	r.sub = T.Text(r, "caption", "muted", "LEFT", "regular")
 	r.sub:SetPoint("TOPLEFT", r, "TOPLEFT", 48, -27)
@@ -381,7 +381,7 @@ local function pickRow(parent, onTick)
 	r.toggle:SetPoint("RIGHT", r, "RIGHT", -10, 0)
 	T.Tip(r.toggle, "Summons for the raid", function()
 		if r.p and r.p.me then return "On: you summon raiders too." end
-		if r.p and not r.p.app then return "On: this Warlock has no Wuber, so your big button asks them in raid chat to summon each raider." end
+		if r.p and not r.p.app then return "On: this Warlock has no Wappi, so your big button asks them in raid chat to summon each raider." end
 		return "On: this Warlock gets a card to say yes; then their big button summons the next raider."
 	end)
 	r:EnableMouse(true)
@@ -423,13 +423,13 @@ D.screens.raidpick = function(parent)
 			elseif type(DR.AddPlainSummoner) == "function" then
 				-- nil: the crew is full, he is not added, so no "summons" toast (the switch flips back off)
 				if dr("AddPlainSummoner", p.name) then
-					toast(short(p.name) .. " summons (no Wuber: your button calls them in raid chat)", "info")
+					toast(short(p.name) .. " summons (no Wappi: your button calls them in raid chat)", "info")
 				else
 					crewFull()
 				end
 			else
 				if dr("AddPlainHelper", p.name, "L") then
-					toast(short(p.name) .. " summons (no Wuber: your button calls them in raid chat)", "info")
+					toast(short(p.name) .. " summons (no Wappi: your button calls them in raid chat)", "info")
 				else
 					crewFull()
 				end
@@ -462,7 +462,7 @@ D.screens.raidpick = function(parent)
 			local said = not n and ((type(o) == "table" and o.state) or p.offer)
 			r.name:SetText(p.me and ("You (" .. short(p.name) .. ")") or short(p.name))
 			r.name:SetTextColor(T.RGB(D.ClassColour and D.ClassColour(p.class) or "glow"))
-			r.app:SetChip(p.app and "Wuber" or "no Wuber", p.app and "glow" or "off")
+			r.app:SetChip(p.app and "Wappi" or "no Wappi", p.app and "glow" or "off")
 			local bits = {}
 			if n then bits[#bits + 1] = n == 1 and "summons first" or ("summons " .. (({ "", "second", "third" })[n] or (n .. "th"))) end
 			if waiting then bits[#bits + 1] = "waiting for a yes" elseif said == "no" then bits[#bits + 1] = "said no" end
@@ -473,7 +473,7 @@ D.screens.raidpick = function(parent)
 			r.num:SetText(n and tostring(n) or "")
 			setShown(r.icon, not n)
 			r.toggle:SetOn(n ~= nil or waiting == true)
-			r.tipText = p.app and "Has Wuber: gets the big button and the portal call." or "No Wuber: you call them in raid chat when it's their turn."
+			r.tipText = p.app and "Has Wappi: gets the big button and the portal call." or "No Wappi: you call them in raid chat when it's their turn."
 			r:ClearAllPoints()
 			r:SetPoint("TOPLEFT", c, "TOPLEFT", 20, -y)
 			r:Show()
@@ -544,7 +544,7 @@ D.screens.menu = function(parent)
 	end)
 	T.Tip(s.doBlock, "Block", "They won't be invited or summoned again by your crew. Undo it in Blocked.")
 	function s.pick(id)
-		-- round 9: "Get Wuber", "Note..." and "Gifted" (UI.Driver.Customers)
+		-- round 9: "Get Wappi", "Note..." and "Gifted" (UI.Driver.Customers)
 		if D.CustomerPick and D.CustomerPick(s, id) then return end
 		if id == "top" or id == "rdrop" then
 			D.RaidAction(s.c, id == "top" and "top" or "drop")
@@ -656,7 +656,7 @@ D.screens.menu = function(parent)
 		end
 		local reason = (c and (N(c.paid) or 0) == 0 and (c.state == "arrived" or c.state == "waiting")) and "didn't pay" or "blocked by hand"
 		s.reason:SetText(reason)
-		local sub = S(c and c.wuberLabel) or (c and c.source == "wuber" and "Booked through Wuber") or nil
+		local sub = S(c and c.wappiLabel) or (c and c.source == "wappi" and "Booked through Wappi") or nil
 		-- (2.3) the app rider's passphrase in the header
 		local pass = D.Passphrase and D.Passphrase(c) or nil
 		if pass then sub = (sub and (sub .. " · ") or "") .. pass end
@@ -698,7 +698,7 @@ D.screens.retire = function(parent)
 	card.title:SetText("Your old summoning addon is still on")
 	card.text = para(card, "caption", "muted", INNER - 32, 3)
 	card.text:SetPoint("TOPLEFT", card, "TOPLEFT", 16, -44)
-	card.text:SetText("Your price, crew, messages, blocked list and earnings are copied into Wuber. Switch the old addon off and Wuber drives from now on.")
+	card.text:SetText("Your price, crew, messages, blocked list and earnings are copied into Wappi. Switch the old addon off and Wappi drives from now on.")
 	card.go = T.Pill(card, "Switch it off and reload", "primary", INNER - 32, 40)
 	card.go:SetPoint("BOTTOMLEFT", card, "BOTTOMLEFT", 16, 46)
 	safeScript(card.go, "OnClick", function()
@@ -711,7 +711,7 @@ D.screens.retire = function(parent)
 		card.text:SetText("Untick your old summoning addon in the AddOns list (Esc > AddOns), then type /reload.")
 		card.text:SetTextColor(T.RGB("red"))
 	end)
-	T.Tip(card.go, "Switch it off", "Turns your old summoning addon off and reloads your interface. Wuber then drives with everything it had.")
+	T.Tip(card.go, "Switch it off", "Turns your old summoning addon off and reloads your interface. Wappi then drives with everything it had.")
 	card.later = T.Pill(card, "Later", "ghost", 100, 30)
 	card.later:SetPoint("BOTTOM", card, "BOTTOM", 0, 10)
 	card.later.label:SetTextColor(T.RGB("muted"))
@@ -756,8 +756,8 @@ end
 
 
 -- (2.3) The fair split under the tiles: "Farra · 9 clicks · 1g 40s" per person (from
--- the cut taken when the shift closed: D.lastShift.cut), the rule in small words, "Wuber never
--- moves gold", and "Post to party" (a share pill: the secure WuberShareButton posts it on the
+-- the cut taken when the shift closed: D.lastShift.cut), the rule in small words, "Wappi never
+-- moves gold", and "Post to party" (a share pill: the secure WappiShareButton posts it on the
 -- player's click, once per card). Without a crew's casts or clicks the card is as in 2.2.
 local SPLIT_MAX = 6
 
@@ -824,7 +824,7 @@ local function buildSplit(s, b, sh)
 			or "Posts the split in party chat (raid chat in a raid), once, on your click.")
 			.. (line and ("\n\n" .. line) or "") .. "\n\nNothing is paid by this: trade your helpers their share."
 	end)
-	-- the share overlay (UI.Share, the secure WuberShareButton) docks over the pill; once per card
+	-- the share overlay (UI.Share, the secure WappiShareButton) docks over the pill; once per card
 	local function textFn()
 		local sum = D.lastShift
 		if not adv() or not (sum and sum.cut) or s.sharedAt == sum.at or not sh.open then return nil end
@@ -932,8 +932,8 @@ function D.PaintSplit(s, sh)
 			l = { name = T.Text(b, "sub", "white", "LEFT", "medium"), what = T.Text(b, "sub", "gold", "RIGHT", "bold") }
 			l.name:SetWidth(230)
 			l.what:SetWidth(86)
-			l.name.wuberMin = T.SIZE.sub -- one size for every row: never shrunk to fit
-			l.what.wuberMin = T.SIZE.sub
+			l.name.wappiMin = T.SIZE.sub -- one size for every row: never shrunk to fit
+			l.what.wappiMin = T.SIZE.sub
 			p.lines[i] = l
 		end
 		-- one size: a line too long for 230 px drops its casts and clicks, never shrinks

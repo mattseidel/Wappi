@@ -1,6 +1,6 @@
--- the layout check covers the "Skip the bird" card (Wuber/UI/Bird.lua): FILE_SCREENS maps the file to the
+-- the layout check covers the "Skip the bird" card (Wappi/UI/Bird.lua): FILE_SCREENS maps the file to the
 -- lab's gated "bird" shot, the sweep opens the fake flight map so that shot is taken at every size, and a text half
--- over a pill ("straddle") is a problem (the card's "Don't show again" over "Open Wuber" before B1's fix).
+-- over a pill ("straddle") is a problem (the card's "Don't show again" over "Open Wappi" before B1's fix).
 -- Run by tests/run.lua (T = its helper table); lua tests/run.lua "layout bird"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -36,7 +36,7 @@ end)
 
 test("layout bird: the 9-size sweep takes the bird card (and a text half over a pill is a kind)", function()
 	-- (3.0.0) the tour's shots alone, so one bird shot a run whatever scenes tests/gallery has of this card
-	local cmd = ('"%s" tools/layout-check.lua --files Wuber/UI/Bird.lua --no-scenes 2>&1'):format(lua():gsub("\\", "/"))
+	local cmd = ('"%s" tools/layout-check.lua --files Wappi/UI/Bird.lua --no-scenes 2>&1'):format(lua():gsub("\\", "/"))
 	local p = io.popen("cd " .. root .. " && " .. cmd)
 	local out = p and p:read("*a") or ""
 	if p then p:close() end
@@ -45,5 +45,5 @@ test("layout bird: the 9-size sweep takes the bird card (and a text half over a 
 	ok(out:find(" 0 broken", 1, true), "nothing broken: " .. out)
 	ok(out:find("screens bird", 1, true) or out:find("bird", 1, true), "the bird screen was selected")
 	-- before B1's fix the card is flagged; after it, clean: either way no other kind of failure
-	if out:find("result 1", 1, true) then ok(out:find("straddle: half over [^\n]*Open Wuber"), "the flag is the label over the pill: " .. out) end
+	if out:find("result 1", 1, true) then ok(out:find("straddle: half over [^\n]*Open Wappi"), "the flag is the label over the pill: " .. out) end
 end)

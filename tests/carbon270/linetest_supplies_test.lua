@@ -1,6 +1,6 @@
 -- Proof test for Settings "What would this line do?" (Drive.LineTest) with portal + food/water lines (#793 / PR #843):
 -- DR.WouldDo must match DR.PublicLine by holding portal requests that also ask for Mage food/water as "lead" unless
--- an active Wuber Eats Mage can supply what was asked, while still skipping offers below the driver's price.
+-- an active Wappi Eats Mage can supply what was asked, while still skipping offers below the driver's price.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -23,7 +23,7 @@ test("carbon270 line tester: portal request asking for food or water matches Dri
 	eq(DR.WouldDo("lf port uc and food", "public").action, "lead", "portal + food without Mage is held as a lead")
 	eq(DR.WouldDo("wtb port to uc and water 50s", "public").action, "skip", "offer below price still skips")
 
-	-- 2. Active Wuber Eats Mage in group with water (no food): water line invites, food line stays a lead
+	-- 2. Active Wappi Eats Mage in group with water (no food): water line invites, food line stays a lead
 	local origEats, origClass, origOnline = W.Eats, DR.UnitClassKey, DR.Online
 	DR.units["mage helper"] = "party1"
 	DR.UnitClassKey = function(k) return k == "mage helper" and "MAGE" or "WARLOCK" end

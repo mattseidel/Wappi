@@ -399,7 +399,7 @@ local function today(c, box, fx, moment)
 			elseif hero.spin.driver and not hero.spin.driver:IsShown() then
 				hero.spin:Start()
 			end
-		end]], "=Wuber/UI/Rider/Ride.lua"))(hero, Th))
+		end]], "=Wappi/UI/Rider/Ride.lua"))(hero, Th))
 	W.FX.Flipbook(hero, "summon_loop", 182):SetPoint("CENTER")
 	if moment == "opening" then W.FX.Flipbook(hero, "portal_key", 38):SetPoint("RIGHT") end
 	return hero
@@ -453,7 +453,7 @@ test("v3 portal: one that fails says so once and stands still, the others go on"
 	bad.swirlSpeed = "fast"
 	w:advance(2)
 	eq(#w.errors, 0, "the game never hears of it")
-	ok(tostring(W.lastError):find("fx portal", 1, true) or tostring(W.lastError):find("fx driver", 1, true), "Wuber notes it: " .. tostring(W.lastError))
+	ok(tostring(W.lastError):find("fx portal", 1, true) or tostring(W.lastError):find("fx driver", 1, true), "Wappi notes it: " .. tostring(W.lastError))
 	eq(W.FX.Stats().portals, 1, "one goes on")
 	local a = good.swirl:GetRotation()
 	w:advance(0.5)

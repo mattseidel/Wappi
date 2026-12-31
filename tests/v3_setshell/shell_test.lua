@@ -172,7 +172,7 @@ test("setshell: Help's Replay brings the guide, and a click on the address, box 
 	UI.OpenHelp()
 	w:advance(1)
 	local help = UI.settings.help
-	local guide = function() local g = rawget(c.env, "WuberGuideCard") return g ~= nil and H.visible(g) end
+	local guide = function() local g = rawget(c.env, "WappiGuideCard") return g ~= nil and H.visible(g) end
 	ok(not guide(), "no guide before the click")
 	local box = help.urlBox
 	c:scrollIntoView(box)

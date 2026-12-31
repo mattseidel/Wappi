@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Map.Route (Wuber/UI/Map/Route.lua).
+-- Bug hunt wave 4 promises for UI.Map.Route (Wappi/UI/Map/Route.lua).
 -- Prefix: b7maproute.
 return function(Hunt)
 	local function makePanel(ctx, w, h)
@@ -13,7 +13,7 @@ return function(Hunt)
 		id = "b7maproute.route_on_panel_shows_holder",
 		area = "MapRoute",
 		text = "W.Map.RouteOnPanel draws a visible route holder between two distinct points on a panel.",
-		source = "Wuber/UI/Map/Route.lua:302-331",
+		source = "Wappi/UI/Map/Route.lua:302-331",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -30,7 +30,7 @@ return function(Hunt)
 		id = "b7maproute.hide_route_on_panel_hides_holder",
 		area = "MapRoute",
 		text = "W.Map.HideRouteOnPanel hides the route holder previously drawn on that panel.",
-		source = "Wuber/UI/Map/Route.lua:298-300",
+		source = "Wappi/UI/Map/Route.lua:298-300",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -49,7 +49,7 @@ return function(Hunt)
 		id = "b7maproute.handle_hide_hides_holder",
 		area = "MapRoute",
 		text = "Calling :Hide() on the handle returned by RouteOnPanel hides the route.",
-		source = "Wuber/UI/Map/Route.lua:317",
+		source = "Wappi/UI/Map/Route.lua:317",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -68,7 +68,7 @@ return function(Hunt)
 		id = "b7maproute.nil_endpoint_hides_route",
 		area = "MapRoute",
 		text = "Passing nil as either endpoint to RouteOnPanel hides an existing route on that panel.",
-		source = "Wuber/UI/Map/Route.lua:310-313",
+		source = "Wappi/UI/Map/Route.lua:310-313",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -87,7 +87,7 @@ return function(Hunt)
 		id = "b7maproute.identical_endpoints_hide_route",
 		area = "MapRoute",
 		text = "When fromXY and toXY are closer than one dot gap, RouteOnPanel hides the route.",
-		source = "Wuber/UI/Map/Route.lua:113",
+		source = "Wappi/UI/Map/Route.lua:113",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -106,7 +106,7 @@ return function(Hunt)
 		id = "b7maproute.named_xy_tables_supported",
 		area = "MapRoute",
 		text = "RouteOnPanel accepts { x = ..., y = ... } tables as well as { x, y } arrays.",
-		source = "Wuber/UI/Map/Route.lua:291-296",
+		source = "Wappi/UI/Map/Route.lua:291-296",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -123,7 +123,7 @@ return function(Hunt)
 		id = "b7maproute.zero_sized_frame_hides_route",
 		area = "MapRoute",
 		text = "RouteOnPanel on a zero-sized frame does not show a route.",
-		source = "Wuber/UI/Map/Route.lua:310-313",
+		source = "Wappi/UI/Map/Route.lua:310-313",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -140,7 +140,7 @@ return function(Hunt)
 		id = "b7maproute.non_frame_returns_nil",
 		area = "MapRoute",
 		text = "Passing a non-frame value to RouteOnPanel safely returns nil.",
-		source = "Wuber/UI/Map/Route.lua:303",
+		source = "Wappi/UI/Map/Route.lua:303",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -158,7 +158,7 @@ return function(Hunt)
 		id = "b7maproute.out_of_bounds_segment_clipped_off",
 		area = "MapRoute",
 		text = "A route segment completely outside the panel bounds is clipped and hidden.",
-		source = "Wuber/UI/Map/Route.lua:114-115",
+		source = "Wappi/UI/Map/Route.lua:114-115",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -175,7 +175,7 @@ return function(Hunt)
 		id = "b7maproute.hide_route_when_map_closed",
 		area = "MapRoute",
 		text = "Map.Route UpdateRoute hides the world map route when the world map is closed.",
-		source = "Wuber/UI/Map/Route.lua:254-255",
+		source = "Wappi/UI/Map/Route.lua:254-255",
 		kind = "scenario",
 		check = function(ctx)
 			local Route = ctx:mod("UI.Map.Route")

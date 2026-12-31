@@ -1,5 +1,5 @@
 -- Core.Base W.SaveCharFacts: the saved file says each character's side, server id and realm type, so a tool that
--- reads the file (the Wuber Helper) need not ask the player. Nothing here is shown or sent.
+-- reads the file (the Wappi Helper) need not ask the player. Nothing here is shown or sent.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
@@ -28,7 +28,7 @@ local function entry(c)
 	return c.W.db.chars[c.W.myKey]
 end
 
--- A loading screen (and the end of a login): the moment Wuber writes the facts down.
+-- A loading screen (and the end of a login): the moment Wappi writes the facts down.
 local function loadingScreen(w, c)
 	c:fire("PLAYER_ENTERING_WORLD", false, false)
 	w:advance(0.1)
@@ -84,7 +84,7 @@ test("char facts: while the game gives no answer about the side, the saved one s
 	clean(w)
 end)
 
--- Every realm kind the game can name, in both regions: the saved realm type is the one Wuber works out.
+-- Every realm kind the game can name, in both regions: the saved realm type is the one Wappi works out.
 local KINDS = {
 	{ "PvE", "PvE" }, { "Normal", "PvE" }, { "PvP", "PvP" }, { "RP", "RP" }, { "Roleplay", "RP" },
 	{ "RP PvP", "RPPvP" }, { "RP-PvP", "RPPvP" }, { "Hardcore", "HC" }, { "HC", "HC" },
@@ -104,7 +104,7 @@ test("char facts: every realm kind in both regions and on both sides: realm type
 				n = n + 1
 				local c, id = clients[side], 7000 + n
 				local what = side .. " on a " .. region .. " " .. kind[1] .. " realm"
-				c.W.db.chars[c.W.myKey] = nil -- as a character Wuber has never seen
+				c.W.db.chars[c.W.myKey] = nil -- as a character Wappi has never seen
 				namedRealm(c, "CAMWOW " .. region .. "3 Realm 2 " .. kind[1], id, n)
 				loadingScreen(w, c)
 				local e = entry(c)
@@ -139,7 +139,7 @@ test("char facts: the game names no realm: the server id is still saved, and the
 	eq(entry(c).server, 9871, "the server id stays")
 
 	-- a second character of the account on the same server id: it gets the realm type without ever asking for it
-	local second = w:addClient("Nameless Two", { spot = "Orgrimmar", class = "MAGE", faction = "Horde", saved = { Wuber = c.W.db } })
+	local second = w:addClient("Nameless Two", { spot = "Orgrimmar", class = "MAGE", faction = "Horde", saved = { Wappi = c.W.db } })
 	noRealmName(second, 9871, 2)
 	loadingScreen(w, second)
 	eq(entry(second).ruleset, "US-HC", "the account's memory of the server id fills the second character's realm type")

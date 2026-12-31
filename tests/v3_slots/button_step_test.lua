@@ -13,7 +13,7 @@ local function sells(...)
 	local w = T.newWorld()
 	local d = w:addClient(DRIVER, { spot = "Undercity", class = "WARLOCK", shards = 10 })
 	w:advance(10)
-	local s = setmetatable({ w = w, d = d, W = d.W, DR = d.W.Drive, b = d.env.WuberDriveButton }, S)
+	local s = setmetatable({ w = w, d = d, W = d.W, DR = d.W.Drive, b = d.env.WappiDriveButton }, S)
 	s.DR.SetOpen(true)
 	w:advance(5)
 	for _, name in ipairs({ ... }) do
@@ -233,7 +233,7 @@ test("button step: raid summons: the raider on show is taken off the list in tha
 		end
 		w:group(names)
 		T.settle(w)
-		local s = setmetatable({ w = w, d = d, W = d.W, DR = d.W.Drive, b = d.env.WuberDriveButton }, S)
+		local s = setmetatable({ w = w, d = d, W = d.W, DR = d.W.Drive, b = d.env.WappiDriveButton }, S)
 		ok(s.DR.SetMode("raid"), "control: raid summons")
 		s.DR.RaidPick(DRIVER, true)
 		ok(s.DR.SetOpen(true), "Start")

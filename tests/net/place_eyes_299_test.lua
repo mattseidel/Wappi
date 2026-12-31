@@ -4,7 +4,7 @@
 -- not offered, until about 15 minutes at one place. Everybody else stays as they are, whatever they do in an evening.
 --   honest      a crew on tour, places tried out, flights, borders, city gates, stations, raids, boats, reloads, late messages
 --   both ways   back and forth, with and without a version, slower and faster; and who tries to put another driver there
---   the evening 200 honest drivers with rough movement (WUBER_EYES_SEEDS: how many, usually 1; WUBER_EYES_HOURS: how long, usually half an hour)
+--   the evening 200 honest drivers with rough movement (WAPPI_EYES_SEEDS: how many, usually 1; WAPPI_EYES_HOURS: how long, usually half an hour)
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "one place, eyes"
 local T = ...
 local eq, ok = T.eq, T.ok
@@ -546,7 +546,7 @@ test("the tile, the map, the prices, the booking, the list and the click agree, 
 	T.clean(e.w)
 end)
 
--- (what one player's Wuber thinks of a driver stays with that player: the table it gives to another says the driver's own word)
+-- (what one player's Wappi thinks of a driver stays with that player: the table it gives to another says the driver's own word)
 test("a table for somebody else says of a driver who is left out what the driver said", function()
 	local e = Eyes.rider()
 	local W = e.r.W
@@ -569,8 +569,8 @@ end)
 -- An evening
 ---------------------------------------------------------------------------
 
-local SEEDS, FIRST = tonumber(os.getenv("WUBER_EYES_SEEDS") or "") or 1, tonumber(os.getenv("WUBER_EYES_FIRST") or "") or 1
-local HOURS = tonumber(os.getenv("WUBER_EYES_HOURS") or "") or 0.5
+local SEEDS, FIRST = tonumber(os.getenv("WAPPI_EYES_SEEDS") or "") or 1, tonumber(os.getenv("WAPPI_EYES_FIRST") or "") or 1
+local HOURS = tonumber(os.getenv("WAPPI_EYES_HOURS") or "") or 0.5
 for seed = FIRST, FIRST + SEEDS - 1 do
 	test("200 honest drivers for an evening, seed " .. seed .. ": every one of them is offered at every moment", function()
 		local out = Eyes.evening({ seed = seed, hours = HOURS, gap = 900 })

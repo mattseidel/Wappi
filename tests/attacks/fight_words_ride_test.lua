@@ -13,7 +13,7 @@ for _, loc in ipairs({ "deDE", "ruRU" }) do
 		local tail = loc:sub(1, 2) .. "-" .. way
 		A.attack("words-finding-" .. tail, "the page that looks for a driver: one more driver said no", function()
 			local S = C.booked(SCREENS.place, C.language(loc))
-			C.holdsStill(S, S.r.W.UI.state.screens.finding.cancel, S.r.env.WuberCancelButton, way, function()
+			C.holdsStill(S, S.r.W.UI.state.screens.finding.cancel, S.r.env.WappiCancelButton, way, function()
 				C.declineNow(S, T.ANITA)
 				eq(S.r.W.ride.driverKey, S.bkey, "control: the second driver is asked")
 			end, cancelled)
@@ -22,7 +22,7 @@ for _, loc in ipairs({ "deDE", "ruRU" }) do
 		A.attack("words-ride-" .. tail, "the ride's page: enemies near the driver", function()
 			local S = C.booked(SCREENS.confirm, C.language(loc))
 			C.accepted(S)
-			C.holdsStill(S, S.r.W.UI.state.screens.found.cancel, S.r.env.WuberCancelButton, way, function()
+			C.holdsStill(S, S.r.W.UI.state.screens.found.cancel, S.r.env.WappiCancelButton, way, function()
 				S.a.offer.danger = 2
 				C.waitFor(S, "the danger", function() return S.r.W.drivers[S.akey].danger == 2 end)
 			end, cancelled)
@@ -31,7 +31,7 @@ for _, loc in ipairs({ "deDE", "ruRU" }) do
 		A.attack("words-joined-" .. tail, "the ride's page: the driver invites and the rider joins the group", function()
 			local S = C.booked(SCREENS.confirm, C.language(loc))
 			C.accepted(S)
-			C.holdsStill(S, S.r.W.UI.state.screens.found.cancel, S.r.env.WuberCancelButton, way, function()
+			C.holdsStill(S, S.r.W.UI.state.screens.found.cancel, S.r.env.WappiCancelButton, way, function()
 				C.stage(S, "invited")
 				C.joined(S)
 			end, cancelled)

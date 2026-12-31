@@ -1,4 +1,4 @@
--- tests/speed/longrun_mem_lib.lua: shared 6-hour memory & churn simulation for Wuber 2.8.1.
+-- tests/speed/longrun_mem_lib.lua: shared 6-hour memory & churn simulation for Wappi 2.8.1.
 -- Used by tests/speed/longrun_mem_*_test.lua (one file per role so CI shards run them in parallel).
 -- Measures live Lua memory floor (collectgarbage("count") after full GC every 10 simulated minutes)
 -- and exact idle garbage churn (KB/min with GC stopped for a 1-minute probe each interval).
@@ -9,10 +9,10 @@ local M = {}
 
 M.FLOOR_GROWTH_LIMIT_KB = 1024
 M.IDLE_RATE_LIMIT_KB_MIN = 1130
-M.DEFAULT_TOTAL_MIN = tonumber(os.getenv("WUBER_LONGRUN_MINUTES") or "") or 360 -- 6 hours
+M.DEFAULT_TOTAL_MIN = tonumber(os.getenv("WAPPI_LONGRUN_MINUTES") or "") or 360 -- 6 hours
 M.INTERVAL_MIN = 10
 M.RELOAD_AT_MIN = 181 -- hour 3 (non-multiple of INTERVAL_MIN=10 so it runs inside the loop)
-M.FRAME_STEP = tonumber(os.getenv("WUBER_LONGRUN_FRAMESTEP") or "") or 1.0
+M.FRAME_STEP = tonumber(os.getenv("WAPPI_LONGRUN_FRAMESTEP") or "") or 1.0
 
 local ZONES = {
 	{ name = "Orgrimmar", mapID = 1454 },
@@ -157,7 +157,7 @@ local function injectMinuteTraffic(w, c, role, minute, proto, idleProbe)
 	elseif role == "mage_eats" then
 		if minute % 5 == 0 then
 			local buyer = CHATTER_NAMES[ci]
-			w:inject(buyer, "Wuber Eats: can I grab 2 stacks of water?", "WHISPER", c)
+			w:inject(buyer, "Wappi Eats: can I grab 2 stacks of water?", "WHISPER", c)
 		end
 	elseif role == "rider" then
 		if minute % 5 == 0 then
@@ -202,7 +202,7 @@ function M.run(T, role)
 		money = 1000000,
 		screenW = 1920,
 		screenH = 1080,
-		addons = { "Wuber" },
+		addons = { "Wappi" },
 	})
 
 	-- Fixed bot pool so harness memory does not grow across 6 hours
@@ -264,7 +264,7 @@ function M.run(T, role)
 		if minute == totalMin then floorH6 = floorNow end
 
 		-- Clear unbounded test-harness event/chat/sound history buffers between intervals
-		-- (not Wuber tables; tests/harness.lua appends to these forever).
+		-- (not Wappi tables; tests/harness.lua appends to these forever).
 		if c then
 			c.fired = {}
 			c.removedChannels = {}
@@ -274,7 +274,7 @@ function M.run(T, role)
 		end
 	end
 
-	-- Fallback if run with WUBER_LONGRUN_MINUTES < 60 (smoke test)
+	-- Fallback if run with WAPPI_LONGRUN_MINUTES < 60 (smoke test)
 	if not floorH1 then floorH1 = floorStart end
 	if not floorH6 then floorH6 = floors[minute] or fullGC() end
 	local idleAvg = (idleCount > 0) and (idleSum / idleCount) or 0

@@ -15,7 +15,7 @@ test("r33 h2 AUD-112: a crew member's danger at another station counts as 'Hot d
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = (n == CAL) and "Orgrimmar" or "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(n, names, ANA) } })
+		cs[i] = w:addClient(n, { spot = (n == CAL) and "Orgrimmar" or "Undercity", class = "WARLOCK", saved = { Wappi = crewSaved(n, names, ANA) } })
 	end
 	local ana, bea, cal = cs[1], cs[2], cs[3]
 	w:group(names)

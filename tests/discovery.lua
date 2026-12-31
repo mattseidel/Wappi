@@ -1,6 +1,6 @@
--- Discovery: adverts in public chat (the driver's one-click advert, "[Wuber]"-tagged lines
+-- Discovery: adverts in public chat (the driver's one-click advert, "[Wappi]"-tagged lines
 -- heard), rulesets and seeds, drivers announcing themselves to the founders, the founders'
--- directory, the "How Wuber finds drivers" page and the OpenMap hint. Loaded by run.lua.
+-- directory, the "How Wappi finds drivers" page and the OpenMap hint. Loaded by run.lua.
 
 local T = ...
 local ringsOff = dofile((T.dir or "tests") .. "/lib/rings_off.lua")(setmetatable({ dir = T.dir or "tests" }, { __index = T }))
@@ -9,9 +9,9 @@ local newWorld, driver, rider, settle, goOnline, clean = T.newWorld, T.driver, T
 local msgs, fields, needUI, openDrive, HAVE_UI = T.msgs, T.fields, T.needUI, T.openDrive, T.HAVE_UI
 local S = H.state
 
-local ANITA, FARRA, HAYLEY, ROCKS, TESTCHAR = "Anita Lift", "Farra Way", "Hayley Cab", "Wuber Rocks", "Wuber TestCharacter"
+local ANITA, FARRA, HAYLEY, ROCKS, TESTCHAR = "Anita Lift", "Farra Way", "Hayley Cab", "Wappi Rocks", "Wappi TestCharacter"
 local BOB = "Bob Stone"
-local AD = "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver, get the Wuber addon on CurseForge"
+local AD = "[Wappi] Summons to Ratchet 50s - I'm a Wappi driver, get the Wappi addon on GitHub"
 
 local function posts(w, from)
 	local out = {}
@@ -39,8 +39,8 @@ end
 
 local function visible(f) return f ~= nil and H.visible(f) end
 
-local function goButton(d) return d.env.WuberGoButton end
-local function advertButton(d) return d.env.WuberAdvertButton end
+local function goButton(d) return d.env.WappiGoButton end
+local function advertButton(d) return d.env.WappiAdvertButton end
 
 ---------------------------------------------------------------------------
 -- The driver's advert
@@ -62,8 +62,8 @@ test("advert: GO ONLINE is one click that also posts ONE line in Trade; then at 
 	eq(d.W.Char().drive, true, "online by the same click")
 	local p = posts(w, BOB)
 	eq(#p, 1, "one line posted")
-	-- SPEC3 1.1 adverts: the driver's own line (the "advert" message) with the [Wuber] tag first
-	ok(p[1].text:find("^%[Wuber%] "), "tagged: " .. p[1].text)
+	-- SPEC3 1.1 adverts: the driver's own line (the "advert" message) with the [Wappi] tag first
+	ok(p[1].text:find("^%[Wappi%] "), "tagged: " .. p[1].text)
 	ok(p[1].text:find("Ratchet", 1, true) and p[1].text:find("1g", 1, true), "place and fare: " .. p[1].text)
 	eq(p[1].channel, "Trade", "in Trade (Ratchet is not a capital)")
 	eq(p[1].how, "macro", "by the secure macro button")
@@ -161,20 +161,20 @@ test("advert: channel choice (Services in a capital, else Trade, LookingForGroup
 	eq(select(3, W.AdvertChannel()), "lookingforgroup", "no Trade: LookingForGroup")
 	set({ "General - Durotar" })
 	eq(select(3, W.AdvertChannel()), "general", "only General (with its zone)")
-	set({ "WuberNet" })
+	set({ "WappiNet" })
 	eq(W.AdvertChannel(), nil, "none")
 	local plan, why = W.AdvertPlan("Ratchet", 5000)
 	eq(why, "channel", "no channel, no plan")
 	set({ "2. Trade - City" })
 	eq(W.ChannelBase("Trade (Services) - City"), "services", "the Services spelling")
-	eq(W.AdvertText("uc", 15000), "[Wuber] Selling summons to Undercity, 1g 50s. Pay after you land. /w me or get the Wuber addon. Warlocks: it sells for you too.", "place and price")
-	eq(W.AdvertText("Unknown", 100), "[Wuber] Selling summons, 50s. Pay after you land. /w me or get the Wuber addon. Warlocks: it sells for you too.", "no place, the lowest fare")
+	eq(W.AdvertText("uc", 15000), "[Wappi] Selling summons to Undercity, 1g 50s. Pay after you land. /w me or get the Wappi addon. Warlocks: it sells for you too.", "place and price")
+	eq(W.AdvertText("Unknown", 100), "[Wappi] Selling summons, 50s. Pay after you land. /w me or get the Wappi addon. Warlocks: it sells for you too.", "no place, the lowest fare")
 	ok(not W.AdvertText("|cffff0000www.gold|r", 5000):find("|", 1, true), "no codes")
 	clean(w)
 end)
 
 ---------------------------------------------------------------------------
--- Hearing "[Wuber]" lines
+-- Hearing "[Wappi]" lines
 ---------------------------------------------------------------------------
 
 test("tagged line: its sender is asked (Q) and listed once he answers with his own D; untagged adverts never", function()
@@ -190,7 +190,7 @@ test("tagged line: its sender is asked (Q) and listed once he answers with his o
 	local q0 = #whispered(w, "Q", TESTCHAR, BOB)
 	-- untagged summon and portal adverts from anyone: nothing
 	for _, line in ipairs({ "WTS summons to UC 50s", "Warlock summons, any zone, 1g", "Travel for FREE - Get your portals from me",
-		"LF warlock summon to Ratchet", "wuberish is cool" }) do
+		"LF warlock summon to Ratchet", "wappiish is cool" }) do
 		w:chatFrom("Some Body", line, "CHANNEL", "Trade")
 	end
 	w:chatFrom(BOB, "WTS summon to Ratchet 50s", "CHANNEL", "Trade")
@@ -199,13 +199,13 @@ test("tagged line: its sender is asked (Q) and listed once he answers with his o
 	eq(r.W.fallback.unconfirmed["some body"], nil, "nobody taken from untagged lines")
 	eq(r.W.net.advertsHeard, 0, "no adverts counted")
 	-- the tag, any case, from Bob's own click
-	w:chatFrom(BOB, "[WUBER] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
+	w:chatFrom(BOB, "[WAPPI] Summons to Ratchet 50s - I'm a Wappi driver", "CHANNEL", "Trade")
 	w:advance(1)
 	eq(r.W.net.advertsHeard, 1, "a tagged line counted")
 	ok(r.W.fallback.unconfirmed["bob stone"], "Bob is a name to ask")
 	eq(r.W.drivers["bob stone"], nil, "but not shown yet")
 	w:advance(6)
-	ok(#whispered(w, "Q", TESTCHAR, BOB) > q0, "Wuber whispered Bob a Q")
+	ok(#whispered(w, "Q", TESTCHAR, BOB) > q0, "Wappi whispered Bob a Q")
 	local x = r.W.drivers["bob stone"]
 	ok(x, "listed after his own D")
 	eq(x.via, "WHISPER", "by whisper")
@@ -213,20 +213,20 @@ test("tagged line: its sender is asked (Q) and listed once he answers with his o
 	eq(fired(r, "ADVERT", "heard"), 1, "heard fired")
 	eq(fired(r, "ADVERT", "confirmed"), 1, "confirmed fired")
 	local lines = table.concat(r.W.NetStatusLines(), " ")
-	ok(lines:find("[Wuber] adverts heard: 1.", 1, true), "status: " .. lines)
+	ok(lines:find("[Wappi] adverts heard: 1.", 1, true), "status: " .. lines)
 	ok(lines:find("Ruleset: EU-PvE.", 1, true), "status ruleset: " .. lines)
 	eq(#r.W.NetStatusLines(), 2, "no more status lines than before")
 	-- a tagged line from someone who never answers: asked twice at most, then dropped
-	w:chatFrom("Fake Lock", "[Wuber] cheap summons", "CHANNEL", "Trade")
+	w:chatFrom("Fake Lock", "[Wappi] cheap summons", "CHANNEL", "Trade")
 	w:advance(120)
 	ok(#whispered(w, "Q", TESTCHAR, "Fake Lock") <= 2, "a non-answer is asked twice at most")
 	eq(r.W.drivers["fake lock"], nil, "never shown")
 	-- /say and /yell too; our own line is ignored
-	w:chatFrom("Yell Lock", "[wuber] summons here", "YELL")
+	w:chatFrom("Yell Lock", "[wappi] summons here", "YELL")
 	w:advance(1)
 	ok(r.W.fallback.advertHeard["yell lock"], "a yell counts")
-	r.W.HeardChatLine("[Wuber] me", TESTCHAR, "Trade", "Trade")
-	eq(r.W.fallback.advertHeard["wuber testcharacter"], nil, "not ourselves")
+	r.W.HeardChatLine("[Wappi] me", TESTCHAR, "Trade", "Trade")
+	eq(r.W.fallback.advertHeard["wappi testcharacter"], nil, "not ourselves")
 	clean(w)
 end)
 
@@ -376,7 +376,7 @@ local function measureOk(c)
 	return bad
 end
 
-test("How Wuber finds drivers: opens from Settings, the empty state and the signal bars; scrolls; nothing cut off", function()
+test("How Wappi finds drivers: opens from Settings, the empty state and the signal bars; scrolls; nothing cut off", function()
 	local w = newWorld()
 	local r = rider(w)
 	settle(w)
@@ -392,13 +392,13 @@ test("How Wuber finds drivers: opens from Settings, the empty state and the sign
 	r:clickText("Why can't I see anyone?")
 	w:advance(1)
 	ok(UI.HelpShown(), "opened from the empty state")
-	ok(#r:findText("How Wuber finds drivers") > 0, "the title")
+	ok(#r:findText("How Wappi finds drivers") > 0, "the title")
 	for _, t in ipairs({ "on your realm", "a few seconds late", "OpenMap", "server type", "Ping drivers", "Tell me when a driver opens" }) do
 		ok(#r:findText(t) > 0, "says " .. t)
 	end
 	eq(#measureOk(r), 0, "text cut off: " .. list(measureOk(r)))
 	ok(#helpTexts(r) >= 7, "every card's one text (no titles now), and the footer")
-	ok(not visible(r.env.WuberRequestButton), "no secure button over the page")
+	ok(not visible(r.env.WappiRequestButton), "no secure button over the page")
 	-- scrolls
 	local h = UI.settings.help
 	ok((h.scrollMax or 0) > 0, "taller than the window")
@@ -416,8 +416,8 @@ test("How Wuber finds drivers: opens from Settings, the empty state and the sign
 	r.env.IsMacClient = function() return true end
 	UI.UpdateStatusBar()
 	local sig = UI.state.phone.signal
-	local tip = sig.wuberTip.text
-	ok(tostring(type(tip) == "function" and tip(sig) or tip):find("Few drivers? Click to see how Wuber finds them", 1, true), "the tip line")
+	local tip = sig.wappiTip.text
+	ok(tostring(type(tip) == "function" and tip(sig) or tip):find("Few drivers? Click to see how Wappi finds them", 1, true), "the tip line")
 	r:clickOn(sig)
 	w:advance(1)
 	ok(UI.HelpShown(), "opened from the signal bars")
@@ -454,7 +454,7 @@ test("OpenMap: the hint shows once without OpenMap, never with it; the Settings 
 	w:advance(1)
 	local function tip(c) -- (3.0.0: said in the row's tip, no longer in the row)
 		local row = c.W.UI.settings.controls.mapPins.row
-		local text = row.wuberTip.text
+		local text = row.wappiTip.text
 		return type(text) == "function" and text(row) or text
 	end
 	ok(tip(r):find("Best with OpenMap: not installed", 1, true), "the map row's tip says so")
@@ -476,7 +476,7 @@ test("Settings: advert and starter list toggles under Driving change what happen
 	local c = d.W.UI.settings.controls
 	ok(c.advertOnline and c.starter, "both toggles")
 	ok(#d:findText("Post an advert when I go online") > 0, "its label")
-	ok(#d:findText("List me in Wuber's starter list") > 0, "its label")
+	ok(#d:findText("List me in Wappi's starter list") > 0, "its label")
 	ok(d:scrollIntoView(c.advertOnline), "the player scrolls to the advert toggle")
 	d:click(c.advertOnline)
 	w:advance(1)

@@ -1,4 +1,4 @@
--- tests/lib/reload_clicks.lua: the buttons of every screen, clicked in a Wuber that a /reload loaded without its new files.
+-- tests/lib/reload_clicks.lua: the buttons of every screen, clicked in a Wappi that a /reload loaded without its new files.
 --
 -- local Clicks = dofile(T.dir .. "/lib/reload_clicks.lua")(T)
 --   Clicks.walk(version, part, dir)     this tree (or a changed copy of it in dir) as a game started with that release loads it, then the
@@ -9,23 +9,23 @@
 --
 -- What this finds: an old file that needs something from a new file when its screen is drawn, when the mouse is over a control and when it
 -- is clicked (a Lua error), and a control that is gone or whose click no longer does what tests/buttons/effects.lua says of it. Every
--- finding is looked at in a whole Wuber too: what is the same there is not the /reload's.
+-- finding is looked at in a whole Wappi too: what is the same there is not the /reload's.
 -- What it does not: a protected button is never clicked here (the ride tests do that), a control that no screen of the tour shows is not
 -- there to click, and a screen of the tour that is not in tests/buttons/ has no row in effects.lua, so on it only errors count.
 -- tests/reload/needs_test.lua reads the code of all of those.
 return function(T)
 local H = T.H
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 local Eff = dofile(T.dir .. "/buttons/effects.lua")
 local Clicks = { Old = Old }
-local TRACE = os.getenv("WUBER_RELOAD_TRACE") == "1"
+local TRACE = os.getenv("WAPPI_RELOAD_TRACE") == "1"
 
--- Many screens of the tour change one of Wuber's answers for their shot and take it back after it (L.PhotoKit's stub). That needs a tour
--- under way, and starting the real one would quiet Wuber's senders: so the kit is given an empty tour to note its changes in.
+-- Many screens of the tour change one of Wappi's answers for their shot and take it back after it (L.PhotoKit's stub). That needs a tour
+-- under way, and starting the real one would quiet Wappi's senders: so the kit is given an empty tour to note its changes in.
 local function startTour(L)
 	local get = L.PhotoKit.tour
 	local name = debug.getupvalue(get, 1)
-	assert(name == "tour", "lab/WuberLab/Photo.lua: L.PhotoKit.tour no longer reads the tour: " .. tostring(name))
+	assert(name == "tour", "lab/WappiLab/Photo.lua: L.PhotoKit.tour no longer reads the tour: " .. tostring(name))
 	local tour = { gen = 0, saved = {}, seen = {}, list = {}, plan = {}, shots = 0, visited = {}, shot = {}, skipped = {}, missed = {},
 		rides = {}, failed = {} }
 	-- (the kit holds it too: Lua 5.1's debug.setupvalue does not tell the garbage collector about a value it puts into an upvalue that
@@ -36,7 +36,7 @@ end
 
 -- (3.0.0) Shots of a page that a new file makes, or of the button to it: while a release lacks that file they are in neither window, before
 -- the parts are counted out. The button is absent then (Needs.KNOWN), and the other shots of the crew and the setup draw those pages
--- without it here; tests/buttons/ clicks these ones in a whole Wuber.
+-- without it here; tests/buttons/ clicks these ones in a whole Wappi.
 local PAGE_OF = { find_clickers = "UI/Driver/FindClickers.lua", crew_find = "UI/Driver/FindClickers.lua", wizard_find_clickers = "UI/Driver/FindClickers.lua",
 	wizard_canclick = "UI/Driver/ICanClick.lua", wizard_canclick_first = "UI/Driver/ICanClick.lua", wizard_canclick_off = "UI/Driver/ICanClick.lua" }
 local lacks = {} -- the files the release of this walk has not
@@ -65,7 +65,7 @@ local function pass(part, defaults, only)
 	-- what has gone wrong since the last look, under the screen it happened on
 	local function look()
 		local function add(e)
-			e = "a Lua error: " .. (tostring(e):match("[^\n]*"):gsub("%S*/Wuber/", ""))
+			e = "a Lua error: " .. (tostring(e):match("[^\n]*"):gsub("%S*/Wappi/", ""))
 			p.errors[#p.errors + 1] = { screen = at, id = on, text = e }
 		end
 		for _, c in ipairs(ctx.w.clients) do
@@ -124,15 +124,15 @@ local function pass(part, defaults, only)
 	return p
 end
 
--- what a walk's clicks did that the effects table (made on a whole Wuber) does not say: control -> words, and its screen. A control
--- without a row there is in it with whatever its click did (new = true): only a whole Wuber can say whether that is right.
--- (3.0.0) A field without words is named after its shape, and without Theme/Pictures.lua a pill stands where a whole Wuber has a rounded
+-- what a walk's clicks did that the effects table (made on a whole Wappi) does not say: control -> words, and its screen. A control
+-- without a row there is in it with whatever its click did (new = true): only a whole Wappi can say whether that is right.
+-- (3.0.0) A field without words is named after its shape, and without Theme/Pictures.lua a pill stands where a whole Wappi has a rounded
 -- one: the same control.
 local function pillOf(id) return (id:gsub("^%[rounded%]", "[pill]")) end
 local function roundedOf(id) return (id:gsub("^%[pill%]", "[rounded]")) end
 -- (3.0.0) A look can be chosen only when the window can be glass: without Theme/Pictures.lua, until the restart, Quick setup begins with the
 -- themes (UI/QuickSetup.lua) and Settings > This window leaves the looks and "My look" out (UI/Settings/ThemePicker.lua, lookRows). So these
--- are not there then, on these screens only; in a whole Wuber tests/buttons/ clicks them.
+-- are not there then, on these screens only; in a whole Wappi tests/buttons/ clicks them.
 -- AFTER_RESTART[file][control] = { [screen] = true }: that control waits for that one file, and only while the release lacks it.
 local PICTURES = {}
 local AFTER_RESTART = {
@@ -178,19 +178,19 @@ local function strange(p)
 end
 
 function Clicks.walk(version, part, dir)
-	local dirs = dir and { Wuber = dir } or nil
+	local dirs = dir and { Wappi = dir } or nil
 	lacks = {}
 	for _, file in ipairs(Old.missing(version, dir)) do lacks[file] = true end
-	local p = pass(part, { knownFiles = { Wuber = Old.get(version).known }, addonDirs = dirs })
+	local p = pass(part, { knownFiles = { Wappi = Old.get(version).known }, addonDirs = dirs })
 	if not p.good then return { "the walk stopped: " .. tostring(p.r) } end
 	local r, bad = p.r, {}
 	local want, got = table.concat(Old.missing(version, dir), ", "), table.concat(p.ctx.c.notLoaded, ", ")
 	if want ~= got then bad[#bad + 1] = "control: not loaded are [" .. got .. "], and it should be [" .. want .. "]" end
 	if r.screens == 0 then bad[#bad + 1] = "no screen of " .. part .. " came up" end
 	-- (some screens of the tour need more than this world has, or are not shown again after an earlier screen's click: tried again on their
-	-- own, and what does not come up then must fail to come up in a whole Wuber as well)
+	-- own, and what does not come up then must fail to come up in a whole Wappi as well)
 	if next(r.skippedScreens) then
-		local alone = pass(part, { knownFiles = { Wuber = Old.get(version).known }, addonDirs = dirs }, { screens = r.skippedScreens })
+		local alone = pass(part, { knownFiles = { Wappi = Old.get(version).known }, addonDirs = dirs }, { screens = r.skippedScreens })
 		if not alone.good then return { "the walk stopped: " .. tostring(alone.r) } end
 		r.skippedScreens, r.screens = alone.r.skippedScreens, r.screens + alone.r.screens
 		for _, e in ipairs(alone.errors) do p.errors[#p.errors + 1] = e end
@@ -202,7 +202,7 @@ function Clicks.walk(version, part, dir)
 		H.clientDefaults = nil
 		for _, s in ipairs(p.screens(whole)) do
 			if r.skippedScreens[s.id] and p.Lib.show(whole, s) then
-				bad[#bad + 1] = "screen " .. s.id .. " came up in a whole Wuber and not here: " .. r.skippedScreens[s.id]
+				bad[#bad + 1] = "screen " .. s.id .. " came up in a whole Wappi and not here: " .. r.skippedScreens[s.id]
 			end
 		end
 	end
@@ -213,11 +213,11 @@ function Clicks.walk(version, part, dir)
 		if (c.errors or 0) > 0 then bad[#bad + 1] = c.screen .. ": the click on " .. id .. " raised an error" end
 	end
 	if n == 0 then bad[#bad + 1] = "nothing was clicked" end
-	-- Errors, and clicks that did something else than their row says or have none. An error stands unless a whole Wuber raises it too. A
-	-- click is played in a whole Wuber, on its own screen without the other clicks. What a click does can hang on the screens and clicks
+	-- Errors, and clicks that did something else than their row says or have none. An error stands unless a whole Wappi raises it too. A
+	-- click is played in a whole Wappi, on its own screen without the other clicks. What a click does can hang on the screens and clicks
 	-- before it, so one that differs is played again in both windows, once like that and once with every click of these screens, and then
-	-- the whole part is: it stands only if the half-new Wuber and the whole one never did the same under the same conditions.
-	local half, full = { knownFiles = { Wuber = Old.get(version).known }, addonDirs = dirs }, dirs and { addonDirs = dirs } or nil
+	-- the whole part is: it stands only if the half-new Wappi and the whole one never did the same under the same conditions.
+	local half, full = { knownFiles = { Wappi = Old.get(version).known }, addonDirs = dirs }, dirs and { addonDirs = dirs } or nil
 	local odd = strange(p)
 	for step = 1, 4 do
 		if #p.errors == 0 and not next(odd) then break end
@@ -236,7 +236,7 @@ function Clicks.walk(version, part, dir)
 			for _, e in ipairs(again.errors) do p.errors[#p.errors + 1] = e end
 		end
 		local whole = pass(part, full, step < 4 and only or nil)
-		if not whole.good then return { "the walk of a whole Wuber stopped: " .. tostring(whole.r) } end
+		if not whole.good then return { "the walk of a whole Wappi stopped: " .. tostring(whole.r) } end
 		local too, same, left = {}, strange(whole), {}
 		for _, e in ipairs(whole.errors) do too[e.text] = true end
 		for _, e in ipairs(p.errors) do if not too[e.text] then left[#left + 1] = e end end
@@ -244,14 +244,14 @@ function Clicks.walk(version, part, dir)
 		for id, x in pairs(odd) do
 			if x.gone then if not whole.r.seen[id] then odd[id] = nil end
 			-- (a toast goes by the clock, so in one of the two windows it may have gone before its turn to be clicked. The same words up in
-			-- a whole Wuber, and a click that did no more than take them away: the same toast.)
+			-- a whole Wappi, and a click that did no more than take them away: the same toast.)
 			elseif x.new and x.what == "changed something" and p.said[id] and whole.up[p.said[id]] then odd[id] = nil
 			else
-				local twin = same[id] or same[roundedOf(id)] -- (a pill here, a rounded one in a whole Wuber: pillOf above)
+				local twin = same[id] or same[roundedOf(id)] -- (a pill here, a rounded one in a whole Wappi: pillOf above)
 				if twin and here[id] and twin.what == here[id].what then odd[id] = nil end
 			end
 		end
-		if step == 1 then -- (a control without a row that a whole Wuber has on these screens and this one has not)
+		if step == 1 then -- (a control without a row that a whole Wappi has on these screens and this one has not)
 			for id, screen in pairs(whole.r.seen) do
 				if p.on[screen] and not p.r.seen[id] and not odd[id] and not Eff.rowsFor(p.group)[id] and not waitsForRestart(p, id, { on = screen }) then odd[id] = { screen = screen, what = "is not there", gone = true } end
 			end
@@ -259,13 +259,13 @@ function Clicks.walk(version, part, dir)
 		if TRACE then for id, x in pairs(odd) do print(("odd after look %d: %s, %s %s"):format(step, tostring(x.screen), id, x.what)) end end
 	end
 	for _, e in ipairs(p.errors) do bad[#bad + 1] = e.screen .. ": " .. e.text end
-	for id, x in pairs(odd) do bad[#bad + 1] = ("%s: %s %s; in a whole Wuber it is otherwise"):format(tostring(x.screen), id, x.what) end
+	for id, x in pairs(odd) do bad[#bad + 1] = ("%s: %s %s; in a whole Wappi it is otherwise"):format(tostring(x.screen), id, x.what) end
 	table.sort(bad)
 	return bad, r, n, p
 end
 
--- (a release that lacks nothing gives the Wuber tests/buttons/ walks, and one that lacks what an older one lacks gives that one's
--- half-loaded Wuber: neither makes a test. Clicks.releases() are those that do.)
+-- (a release that lacks nothing gives the Wappi tests/buttons/ walks, and one that lacks what an older one lacks gives that one's
+-- half-loaded Wappi: neither makes a test. Clicks.releases() are those that do.)
 function Clicks.releases()
 	local out, done = {}, {}
 	for _, version in ipairs(Old.versions) do

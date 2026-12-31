@@ -240,8 +240,8 @@ end)
 local SPOT = "Ratchet"
 
 -- The random draws of a run differ between platforms (the hosted runners draw other numbers than a Windows PC), so a test must
--- not depend on one of them: WUBER_LIST_SEED=n runs the whole file with another seed (a sweep before a push).
-local SEED = tonumber(os.getenv("WUBER_LIST_SEED")) or 5
+-- not depend on one of them: WAPPI_LIST_SEED=n runs the whole file with another seed (a sweep before a push).
+local SEED = tonumber(os.getenv("WAPPI_LIST_SEED")) or 5
 
 local function alpha(i)
 	local s = ""

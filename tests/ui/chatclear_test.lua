@@ -1,5 +1,5 @@
 -- Tests of the chat frame rule (BRIEF19 R6, the author 20 Nov 01:56: "on my squarer window the chat
--- ends up underneath"). No Wuber frame at its default place - the phone, the floating big button
+-- ends up underneath"). No Wappi frame at its default place - the phone, the floating big button
 -- and its console, toasts (the update notice is one), the crew offer - sits over the game's chat
 -- frame, read where it is now (a UI pack may move it), on narrow, square and wide screens. A
 -- place the player chose is never moved. Loaded by tests/run.lua with its helper table T.
@@ -103,9 +103,9 @@ end
 -- button's scale), which is what has to fit for a place to count as clear
 local function buttonBox(d)
 	local env = d.env
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	if not (b and b:IsVisible()) then return nil end
-	local r = union(box(b), box(env.WuberDriveMini))
+	local r = union(box(b), box(env.WappiDriveMini))
 	local br = H.rect(b)
 	r.tall = br.h + 300 * b:GetEffectiveScale()
 	return r
@@ -130,13 +130,13 @@ for _, size in ipairs(SIZES) do
 			w:advance(1.5)
 			clear(where .. ", window closed: the big button and its console", buttonBox(d), chat, sw, sh)
 			clear(where .. ", window closed: a toast", toastBox(W, sw, sh), chat, sw, sh)
-			W.UI.Toast("Wuber 9.9.9 is out", "update")
+			W.UI.Toast("Wappi 9.9.9 is out", "update")
 			w:advance(0.5)
 			clear(where .. ": the update notice", toastBox(W, sw, sh), chat, sw, sh)
 			W.UI.CrewOffer("Vexember-Realm", "Vex's portals")
 			w:advance(0.5)
-			clear(where .. ": the crew offer", box(d.env.WuberCrewOffer), chat, sw, sh)
-			d.env.WuberCrewOffer:Hide()
+			clear(where .. ": the crew offer", box(d.env.WappiCrewOffer), chat, sw, sh)
+			d.env.WappiCrewOffer:Hide()
 			-- the window open at its default place (Ride: the button floats beside it)
 			W.UI.Toggle(true)
 			w:advance(1.5)
@@ -195,7 +195,7 @@ test("UI chat clear R6: a place the player chose is never moved, for the window 
 	W.UI.Toggle(false)
 	w:advance(1)
 	-- the button dragged onto the chat (its saved place, in its own units)
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	W.db.drive.button.pos = { "BOTTOMLEFT", "BOTTOMLEFT", 40, 400 / b:GetScale() }
 	W.Drive.Button.Place()
 	w:advance(2)
@@ -208,7 +208,7 @@ end)
 test("UI chat clear R6: the chat frame moves under the floating button: it moves away within a second or two", function()
 	local w, d, W = setup(SIZES[2])
 	local env = d.env
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	w:advance(1)
 	local bb = buttonBox(d)
 	ok(bb ~= nil, "the button floats")
@@ -257,7 +257,7 @@ test("UI chat clear R6 review: another docked tab selected: the chat box stays (
 	w:advance(2)
 	local before = W.UI.ChatBox()
 	ok(before ~= nil, "the chat box is seen")
-	local n = countPlaces(env.WuberDriveButton)
+	local n = countPlaces(env.WappiDriveButton)
 	-- the Combat Log tab: the default frame hides, the other docked one shows in its place
 	for _ = 1, 3 do
 		cf1:Hide()
@@ -299,7 +299,7 @@ test("UI chat clear R6 review: the edit box shown and hidden for each line typed
 	eb:Hide()
 	w:advance(2)
 	local before = W.UI.ChatBox()
-	local n = countPlaces(env.WuberDriveButton)
+	local n = countPlaces(env.WappiDriveButton)
 	for _ = 1, 4 do
 		eb:Show()
 		w:advance(0.6)
@@ -344,11 +344,11 @@ local SQUARE = { "2662x2089 at UI scale 0.74", 1331, 1044, 2662, 2089 }
 
 local function overPhone(d, W)
 	local ph = phoneBox(W)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	if not (ph and b and b:IsVisible()) then return nil end
 	local r = H.rect(b)
 	if hits(r, ph) then return ("the button (%.0f,%.0f %.0fx%.0f) on the phone (%.0f..%.0f)"):format(r.l, r.b, r.w, r.h, ph.l, ph.l + ph.w) end
-	local m = box(d.env.WuberDriveMini)
+	local m = box(d.env.WappiDriveMini)
 	if m and hits(m, ph) then return ("its console (%.0f,%.0f %.0fx%.0f) on the phone (%.0f..%.0f)"):format(m.l, m.b, m.w, m.h, ph.l, ph.l + ph.w) end
 	return nil
 end
@@ -371,7 +371,7 @@ test("UI chat clear R6 review: 2662x2089, the unfolded Customers page (window ce
 	w:advance(2)
 	why = overPhone(d, W)
 	ok(why == nil, "settled: " .. tostring(why))
-	ok(d.env.WuberDriveButton:IsVisible(), "the button is seen")
+	ok(d.env.WappiDriveButton:IsVisible(), "the button is seen")
 	clear("Customers unfolded: the button", buttonBox(d), H.rect(d.env.DEFAULT_CHAT_FRAME), 1331, 1044)
 	T.clean(w)
 end)
@@ -391,7 +391,7 @@ test("UI chat clear R6 review: 2662x2089, the unfolded Home page at the default 
 	w:advance(2)
 	why = overPhone(d, W)
 	ok(why == nil, "settled: " .. tostring(why))
-	ok(d.env.WuberDriveMini and d.env.WuberDriveMini:IsVisible(), "its console shows (there is room)")
+	ok(d.env.WappiDriveMini and d.env.WappiDriveMini:IsVisible(), "its console shows (there is room)")
 	clear("Home unfolded: the button and its console", buttonBox(d), H.rect(d.env.DEFAULT_CHAT_FRAME), 1331, 1044, { phoneBox(W) })
 	T.clean(w)
 end)
@@ -491,13 +491,13 @@ for _, size in ipairs(HUD_SIZES) do
 		if W.UI.IsShown() then W.UI.Toggle(false) end
 		w:advance(1.5)
 		clearHud(size[1] .. ", window closed: the big button and its console", buttonBox(d), hud, sw, sh)
-		W.UI.Toast("Wuber 9.9.9 is out", "update")
+		W.UI.Toast("Wappi 9.9.9 is out", "update")
 		w:advance(0.5)
 		clearHud(size[1] .. ": a toast", toastBox(W, sw, sh), hud, sw, sh)
 		W.UI.CrewOffer("Vexember-Realm", "Vex's portals")
 		w:advance(0.5)
-		clearHud(size[1] .. ": the crew offer", box(d.env.WuberCrewOffer), hud, sw, sh)
-		d.env.WuberCrewOffer:Hide()
+		clearHud(size[1] .. ": the crew offer", box(d.env.WappiCrewOffer), hud, sw, sh)
+		d.env.WappiCrewOffer:Hide()
 		-- the window open at its default place
 		W.UI.Toggle(true)
 		w:advance(1.5)
@@ -532,7 +532,7 @@ test("UI HUD clear B4: shot 39, the unfolded Customers page at the tour's place:
 	local env = d.env
 	local hud = placeHud(d)
 	-- the button's automatic place, which the unfolded phone covers (a place the player chose is never moved: the next test)
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	W.Drive.Button.Place()
 	-- the tour's place: the wide phone centred
 	W.db.pos = { "TOPLEFT", "TOPLEFT", math.floor((1372 / Fit.defaultScale(d) - 720) / 2 + 0.5), -130 }
@@ -552,7 +552,7 @@ test("UI HUD clear B4: shot 39, the unfolded Customers page at the tour's place:
 		local name = HUD_FRAMES[i] and HUD_FRAMES[i][1] or "the chat"
 		ok(not hits(r, k), ("the button (%.0f,%.0f %.0fx%.0f) off %s (%.0f,%.0f %.0fx%.0f)"):format(r.l, r.b, r.w, r.h, name, k.l, k.b, k.w, k.h))
 	end
-	local m = box(env.WuberDriveMini)
+	local m = box(env.WappiDriveMini)
 	if m then
 		for _, k in ipairs(hud) do ok(not hits(m, k), "its console off the bars and chat") end
 		ok(not hits(m, ph), "its console off the phone")
@@ -564,7 +564,7 @@ test("UI HUD clear B4: shot 39 with a button place the player chose: the unfoldi
 	local w, d, W = setup(HUD_SIZES[1])
 	local env = d.env
 	placeHud(d)
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	W.db.drive.button.pos = { "CENTER", "CENTER", 0, 0 }
 	W.Drive.Button.Place()
 	w:advance(1)
@@ -596,7 +596,7 @@ test("UI HUD clear B4: places the player chose are never moved, even over the ba
 	W.UI.Toggle(false)
 	w:advance(1)
 	-- the button's own place on the bars, the window shut: it stays
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	-- (its console hangs under it, so high enough for that to stay on the screen)
 	W.db.drive.button.pos = { "BOTTOMLEFT", "BOTTOMLEFT", 700 / b:GetScale(), 450 / b:GetScale() }
 	W.Drive.Button.Place()
@@ -622,7 +622,7 @@ test("UI HUD clear B4: hidden bars do not count, faded-out ones do (alpha never 
 	-- fade never re-places the big button
 	w:advance(2)
 	local before = W.UI.HudBoxes()
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	local moves = { 0 }
 	local orig = b.ClearAllPoints
 	b.ClearAllPoints = function(self, ...) moves[1] = moves[1] + 1 return orig(self, ...) end
@@ -649,7 +649,7 @@ test("UI HUD clear B4: hidden bars do not count, faded-out ones do (alpha never 
 	T.clean(w)
 end)
 
-test("UI HUD clear B4 review: the default place is never saved: unfolding there (sliding left off the screen's edge) leaves WuberDB.pos unset", function()
+test("UI HUD clear B4 review: the default place is never saved: unfolding there (sliding left off the screen's edge) leaves WappiDB.pos unset", function()
 	for _, size in ipairs({ SQUARE, HUD_SIZES[1], HUD_SIZES[5] }) do
 		local w, d, W = setup(size)
 		if size ~= SQUARE then placeHud(d) else placeChat(d, CHATS[1]) end

@@ -1,6 +1,6 @@
 -- (2.9.1) "Take turns" for two Warlocks in one crew: off by default (the main caster summons until out of Soul Shards);
 -- on, the Warlock with the most Soul Shards summons next. The captain's switch alone decides for the whole crew (CFG
--- field 16), so every window computes the same cast order and the same next caster. A crew with an older Wuber keeps
+-- field 16), so every window computes the same cast order and the same next caster. A crew with an older Wappi keeps
 -- the main caster first everywhere, so two windows never each think it is the other's turn.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -25,7 +25,7 @@ local function setup(opts)
 		if me ~= BEA then crew[#crew + 1] = { name = BEA, role = "lock", app = true } end
 		for _, n in ipairs({ BOB, CAM }) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		local mine = me == ANA
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = opts.anaShards or 5, saved = saved(ANA) })
 	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = opts.beaShards or 12, saved = saved(BEA) })
@@ -56,7 +56,7 @@ local function next_(c) return c.W.Drive.NextCaster(DAN) end
 local function lastCfg(w, name)
 	for i = #w.addonLog, 1, -1 do
 		local e = w.addonLog[i]
-		if e.from == name and e.prefix == "WUBERT" and e.text:find("^CFG~") then
+		if e.from == name and e.prefix == "WAPPIT" and e.text:find("^CFG~") then
 			local f = {}
 			for v in (e.text .. "~"):gmatch("([^~]*)~") do f[#f + 1] = v end
 			return e.text, f
@@ -146,7 +146,7 @@ end)
 
 test("2.9.1 take turns: a crew Warlock on 2.9.0 keeps the captain first on every window: no deadlock", function()
 	local w, ana, bea = setup({ turns = true })
-	-- stub: the fake game runs one Wuber for everybody; Bea's window plays 2.9.0, which reads no field 16 and sorts
+	-- stub: the fake game runs one Wappi for everybody; Bea's window plays 2.9.0, which reads no field 16 and sorts
 	-- the captain first (her HI says 2.9.0)
 	bea.W.Drive.TakeTurnsHeard = nil
 	bea.W.Drive.TakesTurns = function() return false end
@@ -189,8 +189,8 @@ test("2.9.1 take turns: what was heard goes when she leaves the crew", function(
 	T.clean(w)
 end)
 
--- (c2 lift) non-Wuber Warlock (-1 shards), chosen-list tie-break, and 3-Warlock mixed 2.9.0/2.9.1 fallback
-test("2.9.1 take turns: chosen list + non-Wuber Warlock (-1 sorts after >0 and before 0; tie-break by chosen order)", function()
+-- (c2 lift) non-Wappi Warlock (-1 shards), chosen-list tie-break, and 3-Warlock mixed 2.9.0/2.9.1 fallback
+test("2.9.1 take turns: chosen list + non-Wappi Warlock (-1 sorts after >0 and before 0; tie-break by chosen order)", function()
 	local CAL = "Cal Brown"
 	local w = H.NewWorld({})
 	w.helperEvents = false
@@ -201,7 +201,7 @@ test("2.9.1 take turns: chosen list + non-Wuber Warlock (-1 sorts after >0 and b
 		crew[#crew + 1] = { name = CAL, role = "lock", app = false }
 		for _, n in ipairs({ BOB, CAM }) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		local mine = me == ANA
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true, summoners = mine and summoners or nil } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true, summoners = mine and summoners or nil } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 5, saved = saved(ANA, { CAL, BEA, ANA }) })
 	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 12, saved = saved(BEA) })
@@ -215,8 +215,8 @@ test("2.9.1 take turns: chosen list + non-Wuber Warlock (-1 sorts after >0 and b
 	w:advance(3)
 	ana.W.Drive.Do("ADD", DAN)
 	w:advance(1.5)
-	-- Off: non-Wuber chosen[1] (-1) stays first
-	eq(ana.W.Drive.CastOrder()[1], key(CAL), "off: non-Wuber chosen[1] (-1) stays first")
+	-- Off: non-Wappi chosen[1] (-1) stays first
+	eq(ana.W.Drive.CastOrder()[1], key(CAL), "off: non-Wappi chosen[1] (-1) stays first")
 	eq(bea.W.Drive.CastOrder()[1], key(CAL), "same on crew client")
 	-- On: >0 (Ana 5), then -1 (Cal), then 0 (Bea 0)
 	ana.W.Drive.SetOpt("takeTurns", true)
@@ -229,7 +229,7 @@ test("2.9.1 take turns: chosen list + non-Wuber Warlock (-1 sorts after >0 and b
 	setShards(w, bea, BEA, 8)
 	eq(ana.W.Drive.CastOrder()[1], key(BEA), "chosen tie-break: Bea before Ana on captain")
 	eq(bea.W.Drive.CastOrder()[1], key(BEA), "chosen tie-break: Bea before Ana on crew")
-	-- (c4 lift) When both Wuber locks hit 0, non-Wuber (-1) sorts first, then chosen order (BEA before ANA)
+	-- (c4 lift) When both Wappi locks hit 0, non-Wappi (-1) sorts first, then chosen order (BEA before ANA)
 	setShards(w, ana, ANA, 0)
 	setShards(w, bea, BEA, 0)
 	eq(table.concat(ana.W.Drive.CastOrder(), ","), key(CAL) .. "," .. key(BEA) .. "," .. key(ANA), "on: -1 before 0, chosen tie-break")
@@ -247,7 +247,7 @@ test("2.9.1 take turns: 3-Warlock crew with one 2.9.0 peer falls back to captain
 		end
 		for _, n in ipairs({ BOB, CAM }) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
 		local mine = me == ANA
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = crew, captain = mine and "" or ANA, wizard = true } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 5, saved = saved(ANA) })
 	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 12, saved = saved(BEA) })

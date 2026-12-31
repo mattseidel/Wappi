@@ -59,7 +59,7 @@ function Hunt.writeB20Repro(slug, case, res, extra)
 		"-- KNOWN: " .. known,
 		"-- Verdict: " .. tostring(extra.verdict or "unjudged"),
 		"-- Promise: " .. tostring(spec.text),
-		"-- Run alone from the repo root: lua5.1 " .. rel .. "  [--verbose] [--addon <Wuber folder>]",
+		"-- Run alone from the repo root: lua5.1 " .. rel .. "  [--verbose] [--addon <Wappi folder>]",
 		"-- Exit 1 and the plain line while the failure reproduces, 0 when it passes, 2 when it cannot tell.",
 		"local here = ((arg and arg[0]) or \"\"):gsub(\"\\\\\", \"/\"):match(\"^(.*)/[^/]*$\") or \"tests/hunt-b20\"",
 		"local initPath = here .. \"/init.lua\"",

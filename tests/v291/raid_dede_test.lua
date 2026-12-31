@@ -46,7 +46,7 @@ local function makeRow(unitW, unitH, cfg, locale, scale, wdt)
 	local c = w:addClient("Anita Lift", {
 		spot = "Undercity", class = "WARLOCK", money = 100000,
 		locale = locale, languageOn = locale ~= nil,
-		addons = { "Wuber" }, screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h,
+		addons = { "Wappi" }, screenW = unitW, screenH = unitH, physW = cfg.w, physH = cfg.h,
 	})
 	w:advance(15)
 	local W = c.W

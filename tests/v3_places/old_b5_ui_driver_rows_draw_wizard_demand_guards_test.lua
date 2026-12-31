@@ -32,20 +32,20 @@ local function setupDriver(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Driver/Demand.lua guards
+-- Wappi/UI/Driver/Demand.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Demand.lua:64 (return -> nil: Demand list breaks alphabetical tie when riders and newest match)
--- guards Wuber/UI/Driver/Demand.lua:94 (cmp ==->~=: Here() skips W.SamePlace)
--- guards Wuber/UI/Driver/Demand.lua:110 (drop statement: Serve it when away omits toast)
--- guards Wuber/UI/Driver/Demand.lua:111 (return -> nil: Serve it when away returns nil instead of false)
--- guards Wuber/UI/Driver/Demand.lua:113 (return -> nil: Serve it when here returns nil)
--- guards Wuber/UI/Driver/Demand.lua:139 (swap and->or: Serve it tooltip omits go-there hint when away)
--- guards Wuber/UI/Driver/Demand.lua:140 (swap and->or: Serve it tooltip breaks when here)
--- guards Wuber/UI/Driver/Demand.lua:144 (return -> nil: Demand row tooltip body is nil)
--- guards Wuber/UI/Driver/Demand.lua:214 (drop statement: Demand sheet note text omitted)
--- guards Wuber/UI/Driver/Demand.lua:237 (cmp ==->~=: Demand empty note offset wrong)
--- guards Wuber/UI/Driver/Demand.lua:243 (drop statement: Demand sheet subtitle omitted)
+-- guards Wappi/UI/Driver/Demand.lua:64 (return -> nil: Demand list breaks alphabetical tie when riders and newest match)
+-- guards Wappi/UI/Driver/Demand.lua:94 (cmp ==->~=: Here() skips W.SamePlace)
+-- guards Wappi/UI/Driver/Demand.lua:110 (drop statement: Serve it when away omits toast)
+-- guards Wappi/UI/Driver/Demand.lua:111 (return -> nil: Serve it when away returns nil instead of false)
+-- guards Wappi/UI/Driver/Demand.lua:113 (return -> nil: Serve it when here returns nil)
+-- guards Wappi/UI/Driver/Demand.lua:139 (swap and->or: Serve it tooltip omits go-there hint when away)
+-- guards Wappi/UI/Driver/Demand.lua:140 (swap and->or: Serve it tooltip breaks when here)
+-- guards Wappi/UI/Driver/Demand.lua:144 (return -> nil: Demand row tooltip body is nil)
+-- guards Wappi/UI/Driver/Demand.lua:214 (drop statement: Demand sheet note text omitted)
+-- guards Wappi/UI/Driver/Demand.lua:237 (cmp ==->~=: Demand empty note offset wrong)
+-- guards Wappi/UI/Driver/Demand.lua:243 (drop statement: Demand sheet subtitle omitted)
 test("mutation b5 ui driver demand: Demand sheet sorts ties, sets title/note, and Serve it checks Here", function()
 	local w, a, W, D, DR, getToast = setupDriver({ spot = "Orgrimmar" })
 	local origBounty, origRole, origMode, origSame, origHere = W.Bounty, DR.Role, DR.Mode, W.SamePlace, W.DestHere
@@ -60,7 +60,7 @@ test("mutation b5 ui driver demand: Demand sheet sorts ties, sets title/note, an
 	D.ShowSheet("demand")
 	local ds = D.ui.sheets and D.ui.sheets.demand
 	ok(ds ~= nil, "demand sheet built")
-	eq(ds.note:GetText(), "Riders still pay your price. Wuber never moves gold.", "demand note text set")
+	eq(ds.note:GetText(), "Riders still pay your price. Wappi never moves gold.", "demand note text set")
 	eq(ds.frame.sub:GetText(), "Places nobody summons to right now", "demand subtitle set")
 	w:advance(1)
 	ok(ds.empty:IsShown() and ds.empty:GetText() ~= "", "it says that nobody asks")
@@ -76,8 +76,8 @@ test("mutation b5 ui driver demand: Demand sheet sorts ties, sets title/note, an
 	}
 	D.ShowSheet("demand")
 	w:advance(1)
-	eq(ds.rows[1].wuberShown.place, "Ashenvale", "sorted alphabetically 1")
-	eq(ds.rows[5].wuberShown.place, "Ratchet", "sorted alphabetically 5")
+	eq(ds.rows[1].wappiShown.place, "Ashenvale", "sorted alphabetically 1")
+	eq(ds.rows[5].wappiShown.place, "Ratchet", "sorted alphabetically 5")
 	-- Check row tooltip (line 144) and Serve it tooltip when away (line 139) vs here (line 140)
 	local rTip = tipText(a, ds.rows[1])
 	ok(rTip:find("Riders want to go here", 1, true) ~= nil, "demand row tooltip set: " .. tostring(rTip))
@@ -90,7 +90,7 @@ test("mutation b5 ui driver demand: Demand sheet sorts ties, sets title/note, an
 	ok(getToast() and tostring(getToast()):find("Go to Ashenvale to serve them", 1, true) ~= nil, "away Serve it toast shown")
 	-- Click Serve it on Orgrimmar row (index 4) -> opens price/place sheet
 	local hereRow = ds.rows[4]
-	eq(hereRow.wuberShown.place, "Orgrimmar", "Orgrimmar row at index 4")
+	eq(hereRow.wappiShown.place, "Orgrimmar", "Orgrimmar row at index 4")
 	local hTip = tipText(a, hereRow.serve)
 	ok(hTip:find("Opens your price and place with Orgrimmar chosen", 1, true) ~= nil, "here Serve it tooltip names place")
 	a:clickOn(hereRow.serve)

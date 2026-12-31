@@ -3,7 +3,7 @@
 --   (a) driver pauses (manual Pause/Resume, crew Warlock pause, AFK, flight, instance)
 --   (b) crew leaves and returns (leaving the group, disconnecting offline in the group, rejoining, reconnecting, closed short)
 --   (c) group full (party capped at MaxGroup=5 with 0 seats, 5-player party converting to a 10-player raid)
---   (d) rider booked while paused (whisper, public chat, Wuber app request)
+--   (d) rider booked while paused (whisper, public chat, Wappi app request)
 --   (e) /reload mid-state (after reaching the crew/pause/full/booked state)
 -- When crew_setup = "off" (the default), nothing in the world is altered so upstream promises behave unchanged.
 
@@ -98,7 +98,7 @@ return function(Hunt)
 		end
 	end
 
-	local function joinWuberCrew(ctx, cap, mem)
+	local function joinWappiCrew(ctx, cap, mem)
 		local capName, memName = cap.player.name, mem.player.name
 		if key(mem.W.Drive.char().captain or "") == key(capName) and cap.W.Drive.CrewEntry(key(memName)) then return end
 		local okO, why = cap.W.Drive.OfferCrew(memName)
@@ -113,7 +113,7 @@ return function(Hunt)
 	end
 
 	-- Builds a complete 3-person crew in the shop's group and switches crewRule on.
-	local function setupCrew(ctx, withWuber)
+	local function setupCrew(ctx, withWappi)
 		local shop = shopClient(ctx)
 		local caster = casterClient(ctx)
 		if not (shop and caster and shop.W and shop.W.Drive) then
@@ -134,7 +134,7 @@ return function(Hunt)
 		local added = {}
 		for i = 1, need do
 			local n = freeFrom(ctx, MATE_POOL)
-			if withWuber then
+			if withWappi then
 				local cls = (i == 1) and "WARLOCK" or "PRIEST"
 				local mc = ctx.w:addClient(n, { spot = spot, class = cls, shards = 10, money = 100000, crewRule = true })
 				installHooks(ctx, mc)
@@ -151,8 +151,8 @@ return function(Hunt)
 		local ch = shop.W.Char and shop.W.Char()
 		if ch then ch.wizard = true ch.welcomed = true end
 		for _, n in ipairs(added) do
-			if withWuber then
-				joinWuberCrew(ctx, shop, ctx.w:clientOf(n))
+			if withWappi then
+				joinWappiCrew(ctx, shop, ctx.w:clientOf(n))
 			else
 				shop.W.Drive.AddPlainHelper(n)
 			end
@@ -194,16 +194,16 @@ return function(Hunt)
 		ctx.facts.secondMate = added[2] or ctx.facts.crewMates[1]
 		ctx.facts.shopName = shop.player.name
 		ctx.peers.shop = shop
-		ctx:note("crew_setup: " .. (withWuber and "wuber_crew" or "plain_helpers") .. " (" .. table.concat(groupNames, ", ") .. ")")
+		ctx:note("crew_setup: " .. (withWappi and "wappi_crew" or "plain_helpers") .. " (" .. table.concat(groupNames, ", ") .. ")")
 	end
 
 	local function closeShopCleanly(ctx, shop)
 		local env = shop.env
 		shop.W.Driver.SetOnline(false)
-		local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS")
-		local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
+		local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS")
+		local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
 		if shown and dlg and (dlg.OnAlt or dlg.OnAccept) then
-			env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+			env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 			;(dlg.OnAlt or dlg.OnAccept)()
 		end
 		ctx:advance(1)
@@ -229,7 +229,7 @@ return function(Hunt)
 	---------------------------------------------------------------------------
 	Hunt.dial{
 		name = "crew_setup",
-		about = "whether the three-person crew rule is active, with plain helpers or Wuber crew mates",
+		about = "whether the three-person crew rule is active, with plain helpers or Wappi crew mates",
 		phase = 62,
 		default = "off",
 		excludes = {},
@@ -264,10 +264,10 @@ return function(Hunt)
 		end,
 		values = {
 			{ id = "off", about = "crew rule off (upstream solo-capable test mode)" },
-			{ id = "plain_helpers", about = "crew rule on: two plain helpers (no Wuber) in the driver's group",
+			{ id = "plain_helpers", about = "crew rule on: two plain helpers (no Wappi) in the driver's group",
 				excludes = { role = { "rider" }, group = { "party", "raid" } },
 				apply = function(ctx) setupCrew(ctx, false) end },
-			{ id = "wuber_crew", about = "crew rule on: crew mates run Wuber in the driver's group",
+			{ id = "wappi_crew", about = "crew rule on: crew mates run Wappi in the driver's group",
 				excludes = { role = { "rider" }, group = { "party", "raid" } },
 				apply = function(ctx) setupCrew(ctx, true) end },
 		},
@@ -455,7 +455,7 @@ return function(Hunt)
 			spot = away,
 			class = "MAGE",
 			money = 1000000,
-			saved = { Wuber = { autoAccept = false, coach = true, newsSeen = Hunt.version() } },
+			saved = { Wappi = { autoAccept = false, coach = true, newsSeen = Hunt.version() } },
 		})
 		r.player.acceptsInvites = false
 		ctx.peers.extraRider = r
@@ -506,7 +506,7 @@ return function(Hunt)
 		end
 		ctx:advance(2.5)
 		ctx.facts.appAsk = { ride = ride, why = why, staleCache = sentDirect, stateAfter = r.W.ride and r.W.ride.state or nil }
-		ctx:note(BOOKER_NAME .. " requests via Wuber (" .. tostring(r.W.ride and r.W.ride.state or why) .. ")")
+		ctx:note(BOOKER_NAME .. " requests via Wappi (" .. tostring(r.W.ride and r.W.ride.state or why) .. ")")
 	end
 
 	Hunt.dial{
@@ -520,7 +520,7 @@ return function(Hunt)
 				apply = doWhisperAsk },
 			{ id = "public_asked", about = "a buyer asks 'lf summon <dest>' in Trade chat in this state",
 				apply = doPublicAsk },
-			{ id = "app_asked", about = "a Wuber rider clicks Request for this driver in this state",
+			{ id = "app_asked", about = "a Wappi rider clicks Request for this driver in this state",
 				apply = doAppAsk },
 			{ id = "reload_mid", about = "the player runs /reload right in the middle of this state",
 				apply = function(ctx)

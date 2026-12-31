@@ -23,7 +23,7 @@ test("r46.m: the emblem says portal, the look is still named Orb", function()
 	T.settle(w)
 	local E = r.W.Emblem
 	eq(E.LOOKS[1].desc, "a small portal just above the name, quicker")
-	eq(E.LOOKS[2].desc, "Wuber's portal, bigger and higher up")
+	eq(E.LOOKS[2].desc, "Wappi's portal, bigger and higher up")
 	eq(E.LOOKS[3].desc, "a small faint portal, slow")
 	eq(E.LOOKS[2].name, "Orb", "the name stays")
 	eq(E.Status().model, "custom portal")

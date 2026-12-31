@@ -16,7 +16,7 @@ local WHO = "Who summons?"
 local BEA, CAL, HAL = { "Bea Jones", "lock", { shards = 12 } }, { "Cal Brown", "lock", { app = false } }, { "Hal Birch", "lock" }
 local FRIENDS = { { "Dan Pike", "WARLOCK" }, { "Eve Moss", "MAGE" } }
 -- (the game's own group: the page takes only who really stands in it) d.group = { { name, class } }, d.joined = { [name] = role } in the
--- crew with Wuber, d.offers = { [name] = state }, d.asks = who whispered for a summon before,
+-- crew with Wappi, d.offers = { [name] = state }, d.asks = who whispered for a summon before,
 -- d.known = who was in a crew with this driver before
 local function group(g, d)
 	local W, DR = g.W, g.W.Drive
@@ -83,13 +83,13 @@ return {
 		{ id = "alone", title = "nobody in the group", shows = { "You need %d clickers", "Invite friends or your own characters to your group.", "Invite a friend" } },
 		{ id = "one", title = "one friend in the group", data = { group = { FRIENDS[2] } }, shows = { "You need %d clicker", "Eve Moss", "Invite a friend" } },
 		{ id = "two", title = "two friends in the group: one click and the driver is open", data = { group = FRIENDS },
-			shows = { "You're ready to drive!", { "Wuber invites and whispers riders for you.", part = true }, "Dan Pike", "Eve Moss", "Start" } },
+			shows = { "You're ready to drive!", { "Wappi invites and whispers riders for you.", part = true }, "Dan Pike", "Eve Moss", "Start" } },
 		{ id = "leader", title = "two friends in the group, one of them leads it: Start rests", data = { group = FRIENDS, leader = "Dan Pike" },
 			shows = { "Riders can't see you", "%s leads the group: only the leader can invite. Ask %s to make you leader.", "Start" } },
 		{ id = "far", title = "two friends in the group, one of them far away", data = { group = FRIENDS, far = "Eve Moss" }, shows = { "You need %d clicker", "Not here", "Start" } },
 		{ id = "noshards", title = "two friends in the group, no Soul Shards", data = { group = { FRIENDS[2], { "Finn Oakley", "ROGUE" } }, noshards = true },
 			shows = { "No Soul Shards on this Warlock", "Drain Soul a mob as it dies to make more.", "Start" } },
-		{ id = "asked", title = "what stands under a name: joined, no Wuber, said no, and one who asked for a ride", data = {
+		{ id = "asked", title = "what stands under a name: joined, no Wappi, said no, and one who asked for a ride", data = {
 			group = { { "Bea Jones", "WARLOCK" }, { "Eve Moss", "MAGE" }, { "Finn Oakley", "ROGUE" }, { "Wolfgangbert", "WARLOCK" } },
 			joined = { ["Bea Jones"] = "lock" }, offers = { ["Eve Moss"] = "waiting", ["Wolfgangbert"] = "no" }, asks = "Finn Oakley" },
 			after = shown(function(v) return v.people.order[4] end), shows = { "Joined", "Waiting", "Rider?", "Said no" } },
@@ -103,7 +103,7 @@ return {
 		{ id = "other_alone", title = "another class alone", data = { nolock = true }, shows = { "You need a Warlock", "Invite a friend" } },
 		{ id = "other_one", title = "another class with a Warlock friend", data = { nolock = true, group = { FRIENDS[1] } }, shows = { "You need %d clicker", "Dan Pike", "Invite a friend" } },
 		{ id = "other_two", title = "another class with a Warlock friend and one more", data = { nolock = true, group = FRIENDS }, shows = { "You're ready to drive!", "Start" } },
-		{ id = "who", title = "Advanced: the order, one without Wuber, one not ticked", data = { crew = { BEA, CAL, HAL }, chosen = { "me", "Bea Jones", "Cal Brown" }, at = 3, advanced = true },
+		{ id = "who", title = "Advanced: the order, one without Wappi, one not ticked", data = { crew = { BEA, CAL, HAL }, chosen = { "me", "Bea Jones", "Cal Brown" }, at = 3, advanced = true },
 			words = { folded = 65 }, -- (Spanish; in English it is 60)
 			after = shown(function(v) return v.any end, function(v) return v.summoners.order[4] end),
 			shows = { WHO, "Bea Jones", "Cal Brown", "Hal Birch", { "summons first", part = true }, "Tick to summon", "Done" } },

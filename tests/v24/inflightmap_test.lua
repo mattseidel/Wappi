@@ -1,4 +1,4 @@
--- Wuber 2.4, part 6c: mid-flight offer marks the offered driver's pin as chosen on the world map. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, part 6c: mid-flight offer marks the offered driver's pin as chosen on the world map. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 

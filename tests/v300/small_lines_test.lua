@@ -89,7 +89,7 @@ test("v300 small lines: a crew offer's card that nobody answers makes room for t
 	local DR = c.W.Drive
 	c.W.UI.CrewOffer("Anita Lift", "Stormwind")
 	w:advance(2)
-	local f = c.env.WuberCrewOffer
+	local f = c.env.WappiCrewOffer
 	ok(f and f:IsShown(), "control: the card")
 	DR.pendingOffers["bob stone"] = { name = "Bob Stone", service = "Bob's", at = c.env.GetTime() }
 	local drawn, was = 0, c.W.Driver.Refresh
@@ -126,7 +126,7 @@ test("v300 small lines: where the crew offer's three buttons are too wide, No th
 	Th.FitWidth = function(fs, text, ...) return wide[text] or text == c.W.L["Hide them"] and 130 or was(fs, text, ...) end
 	c.W.UI.CrewOffer("Anita Lift", "Stormwind")
 	w:advance(1)
-	local f = c.env.WuberCrewOffer
+	local f = c.env.WappiCrewOffer
 	eq(f.no:GetWidth(), 92, "as wide as its words need")
 	wide["No thanks"], wide.Yes = 20, 150
 	c.W.UI.CrewOffer("Bob Stone", "Stormwind")
@@ -175,7 +175,7 @@ end)
 test("v300 small lines: who chose English on a German client gets the first thank-you line in English", function()
 	for _, english in ipairs({ true, false }) do
 		local w = T.newWorld()
-		local c = w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", money = 100000, saved = { Wuber = { showEnglish = english or nil } },
+		local c = w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", money = 100000, saved = { Wappi = { showEnglish = english or nil } },
 			prepare = function(env) env.GetLocale = function() return "deDE" end end })
 		T.settle(w)
 		eq(c.W.Locale.Code(), english and "enUS" or "deDE")

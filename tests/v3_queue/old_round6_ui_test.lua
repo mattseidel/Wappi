@@ -68,7 +68,7 @@ test("r6 ui: repeat - a returning rider's row says '3rd ride with you'; a first 
 	a.W.Char().wizard = true
 	local t0 = a.env.GetTime()
 	local cs = { { name = DAN, key = key(DAN), state = "queued", at = t0, source = "whisper" },
-		{ name = GUS, key = key(GUS), state = "queued", at = t0, source = "wuber" } }
+		{ name = GUS, key = key(GUS), state = "queued", at = t0, source = "wappi" } }
 	DR.Sorted = function() return cs end
 	DR.customers = { [key(DAN)] = cs[1], [key(GUS)] = cs[2] }
 	local counts = { [DAN] = 2, [GUS] = 0 }

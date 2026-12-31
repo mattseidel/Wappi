@@ -6,7 +6,7 @@
 -- What it does, per gate:
 --   click-ratchet   lua5.1 tools/click-ratchet.lua --update (lowers tests/click-ratchet.txt; never raises it)
 --   guess-ratchet   recounts evidence = "guess" rows per family into tests/fixtures/client/guess-ratchet.txt (lower only, or --raise)
---   api-ledger      runs the API gate with WUBER_GATE_FINDINGS set; a called API with no row gets a stub row (evidence "guess",
+--   api-ledger      runs the API gate with WAPPI_GATE_FINDINGS set; a called API with no row gets a stub row (evidence "guess",
 --                   "TODO" in fake and source: finish it by hand), a row no longer called is removed
 --   tour-probes     runs the b4 button gate and the three b4 probe gates the same way; a control with no row gets a TODO.lua line
 --                   (button gate) or a skip row saying "no probe yet" (probe files), a row whose control is gone is removed, a TODO
@@ -210,8 +210,8 @@ function U.family(name)
 	return "world"
 end
 
-local function wuberFiles()
-	local p = io.popen("git ls-files Wuber")
+local function wappiFiles()
+	local p = io.popen("git ls-files Wappi")
 	local list = {}
 	if p then
 		for line in p:lines() do if line:match("%.lua$") then list[#list + 1] = line end end
@@ -235,13 +235,13 @@ local function firstUse(name, files)
 			end
 		end
 	end
-	return first or "Wuber/Wuber.toc:1", math.max(calls, 1)
+	return first or "Wappi/Wappi.toc:1", math.max(calls, 1)
 end
 
 ---------------------------------------------------------------------------
 -- Running a gate with findings on
 ---------------------------------------------------------------------------
-local LUA = os.getenv("WUBER_LUA") or (arg and arg[-1]) or "lua5.1"
+local LUA = os.getenv("WAPPI_LUA") or (arg and arg[-1]) or "lua5.1"
 
 local function run(cmd)
 	local p = assert(io.popen(WIN and ('"' .. cmd .. ' 2>&1"') or (cmd .. " 2>&1"), "r"))
@@ -256,7 +256,7 @@ local function findings(G, g)
 	spit(path, "") -- (the run appends to it)
 	local parts = {}
 	for _, f in ipairs(g.files) do parts[#parts + 1] = G.part(f) end
-	local env = WIN and ('set "WUBER_GATE_FINDINGS=' .. path .. '"&& ') or ("WUBER_GATE_FINDINGS='" .. path .. "' ")
+	local env = WIN and ('set "WAPPI_GATE_FINDINGS=' .. path .. '"&& ') or ("WAPPI_GATE_FINDINGS='" .. path .. "' ")
 	local out = run(env .. '"' .. LUA .. '" tests/run.lua --files=' .. table.concat(parts, ",") .. (g.updateFilter and (' "' .. g.updateFilter .. '"') or ""))
 	local list = {}
 	for line in (slurp(path) or ""):gmatch("[^\r\n]+") do
@@ -342,7 +342,7 @@ end
 UPDATE["api-ledger"] = function(G, g, report)
 	local list, summary = findings(G, g)
 	report.log[#report.log + 1] = "ran the API gate: " .. summary
-	local files = wuberFiles()
+	local files = wappiFiles()
 	local byFile = {}
 	local function slot(fam) local p = "tests/fixtures/client/api/" .. fam .. ".lua" byFile[p] = byFile[p] or { drops = {}, adds = {} } return byFile[p] end
 	for _, f in ipairs(list) do

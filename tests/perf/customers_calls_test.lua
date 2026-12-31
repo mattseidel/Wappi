@@ -1,4 +1,4 @@
--- Customers screen (Wuber/UI/Driver/Customers.lua, s.update and the scroll cue): a refresh that changes nothing, and a
+-- Customers screen (Wappi/UI/Driver/Customers.lua, s.update and the scroll cue): a refresh that changes nothing, and a
 -- tick where only a timer text changes, leave every row alone, with fewer game calls. What must not change: the screen
 -- after a change of data and back looks exactly like a screen painted fresh. What must change: the calls (and the
 -- Lua garbage) a steady refresh of 20 rows makes.

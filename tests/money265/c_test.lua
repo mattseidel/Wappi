@@ -16,8 +16,8 @@ end
 -- Two Warlock windows in one crew (Ana captain), a rider in the group.
 local function crewWorld()
 	local w = H.NewWorld({})
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = crewSaved(ANA, ANA) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = crewSaved(BEA, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = crewSaved(ANA, ANA) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = crewSaved(BEA, ANA) } })
 	w:addBot(DAN, { spot = SPOT, class = "MAGE" })
 	w:group({ ANA, BEA, DAN })
 	w:advance(1)

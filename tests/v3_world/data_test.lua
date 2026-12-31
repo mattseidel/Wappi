@@ -527,7 +527,7 @@ end
 
 -- a tooltip's words (a part's tip may be asked when it is shown)
 local function tipOf(p, k)
-	local v = p.wuberTip[k]
+	local v = p.wappiTip[k]
 	if type(v) == "function" then return v(p) end
 	return v
 end
@@ -596,7 +596,7 @@ test("v3.world data: what is drawn is what the data says", function()
 		end
 		eq(#d.wishes, wm.coinCount, "coins")
 		for i, e in ipairs(d.wishes) do
-			eq(e.title, wm.coins[i].wuberTip.title) eq(e.tip, wm.coins[i].wuberTip.text) eq(e.count, wm.coins[i].count:GetText())
+			eq(e.title, wm.coins[i].wappiTip.title) eq(e.tip, wm.coins[i].wappiTip.text) eq(e.count, wm.coins[i].count:GetText())
 			-- (beside its place: where exactly depends on the pins there)
 			local at, px, py = wm.coinAt[e.id], Mod.Project(e.cont, e.wx, e.wy)
 			local cx, cy = drawn(wm.coins[i])
@@ -612,7 +612,7 @@ test("v3.world data: what is drawn is what the data says", function()
 		for _, p in ipairs(d.points) do
 			if p.shown then
 				n = n + 1
-				eq(p.title, wm.nodes[n].wuberTip.title) eq(p.tip, wm.nodes[n].wuberTip.text)
+				eq(p.title, wm.nodes[n].wappiTip.title) eq(p.tip, wm.nodes[n].wappiTip.text)
 				placed(p, wm.nodes[n].dot, 0, 0, p.title)
 			end
 		end

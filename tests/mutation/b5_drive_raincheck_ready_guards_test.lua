@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/Ready.lua.
+-- Mutation run guards for Wappi/Drive/Ready.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -12,14 +12,14 @@ end
 
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/Ready.lua guards
+-- Wappi/Drive/Ready.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Ready.lua:80 (drop statement: Unblacklist leaves blocklist entry)
--- guards Wuber/Drive/Ready.lua:81 (drop statement: Unblacklist leaves refusal entry)
--- guards Wuber/Drive/Ready.lua:82 (drop statement: Unblacklist leaves askedToastAt throttle)
--- guards Wuber/Drive/Ready.lua:134 (swap and->or: BlockedAskToast crashes on nil name)
--- guards Wuber/Drive/Ready.lua:135 (cmp ~=->==: BlockedAskToast fails on non-blocked rider)
+-- guards Wappi/Drive/Ready.lua:80 (drop statement: Unblacklist leaves blocklist entry)
+-- guards Wappi/Drive/Ready.lua:81 (drop statement: Unblacklist leaves refusal entry)
+-- guards Wappi/Drive/Ready.lua:82 (drop statement: Unblacklist leaves askedToastAt throttle)
+-- guards Wappi/Drive/Ready.lua:134 (swap and->or: BlockedAskToast crashes on nil name)
+-- guards Wappi/Drive/Ready.lua:135 (cmp ~=->==: BlockedAskToast fails on non-blocked rider)
 test("mutation b5 drive ready: Unblacklist clears blocklist, refusals, and ask-toast throttle; BlockedAskToast handles nil and non-blocked", function()
 	local w, a, DR = setupDriver()
 	eq(DR.BlockedAskToast(nil), false, "nil name returns false cleanly")
@@ -37,7 +37,7 @@ test("mutation b5 drive ready: Unblacklist clears blocklist, refusals, and ask-t
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Ready.lua:163 (cmp ==->~=: Readiness skips provider lock message)
+-- guards Wappi/Drive/Ready.lua:163 (cmp ==->~=: Readiness skips provider lock message)
 test("mutation b5 drive ready: Readiness reports provider lock when DR.Lock returns provider", function()
 	local w, a, DR = setupDriver()
 	local origLock = DR.Lock
@@ -46,13 +46,13 @@ test("mutation b5 drive ready: Readiness reports provider lock when DR.Lock retu
 	DR.Lock = origLock
 	local found = false
 	for _, l in ipairs(lines) do
-		if l.ok == false and l.text:find("Another addon drives for Wuber now", 1, true) then found = true end
+		if l.ok == false and l.text:find("Another addon drives for Wappi now", 1, true) then found = true end
 	end
 	eq(found, true, "provider lock line present in Readiness")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Ready.lua:181 (swap and->or: Choose summoner fix crashes when W.UI is nil)
+-- guards Wappi/Drive/Ready.lua:181 (swap and->or: Choose summoner fix crashes when W.UI is nil)
 test("mutation b5 drive ready: Readiness Choose summoner fix handles nil W.UI cleanly", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.BEA, { spot = "Orgrimmar", class = "MAGE" })
@@ -73,8 +73,8 @@ test("mutation b5 drive ready: Readiness Choose summoner fix handles nil W.UI cl
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Ready.lua:258 (swap and->or: Readiness stations line mishandles off/unready flags)
--- guards Wuber/Drive/Ready.lua:260 (drop statement: Readiness omits Stations summary line)
+-- guards Wappi/Drive/Ready.lua:258 (swap and->or: Readiness stations line mishandles off/unready flags)
+-- guards Wappi/Drive/Ready.lua:260 (drop statement: Readiness omits Stations summary line)
 test("mutation b5 drive ready: Readiness lists multi-station summary with open/ready flags", function()
 	local w, a, DR = setupDriver()
 	local origStations = DR.Stations
@@ -94,10 +94,10 @@ test("mutation b5 drive ready: Readiness lists multi-station summary with open/r
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Ready.lua:298 (cmp ==->~=: Readiness marks whisperMode off as ok=nil instead of false)
--- guards Wuber/Drive/Ready.lua:299 (return -> nil: Readiness returns nil)
--- guards Wuber/Drive/Ready.lua:304 (cmp ==->~=: Ready returns true when a line has ok=false)
--- guards Wuber/Drive/Ready.lua:306 (return true->false: Ready returns false when all lines pass)
+-- guards Wappi/Drive/Ready.lua:298 (cmp ==->~=: Readiness marks whisperMode off as ok=nil instead of false)
+-- guards Wappi/Drive/Ready.lua:299 (return -> nil: Readiness returns nil)
+-- guards Wappi/Drive/Ready.lua:304 (cmp ==->~=: Ready returns true when a line has ok=false)
+-- guards Wappi/Drive/Ready.lua:306 (return true->false: Ready returns false when all lines pass)
 test("mutation b5 drive ready: Ready reflects Readiness ok=false on whisperMode off and true when ready", function()
 	local w, a, DR = setupDriver()
 	a.W.Char().wizard = true

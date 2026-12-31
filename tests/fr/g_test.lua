@@ -50,7 +50,7 @@ test("fr g (HUNT-135): the newer version is told in one chat line, no pop-up; He
 	ok(UI.HelpShown(), "Help opens")
 	local st = UI.settings
 	ok(st.help.urlBox and st.help.urlBox:IsShown(), "the address box is on screen")
-	ok(#r:findText("/wuber updates off", false, true) > 0, "it says how to turn the line off")
+	ok(#r:findText("/wappi updates off", false, true) > 0, "it says how to turn the line off")
 	ok(st.help.scroll > 0, "scrolled down to the address")
 	T.clean(w)
 end)

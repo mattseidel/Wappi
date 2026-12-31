@@ -1,10 +1,10 @@
--- Living themes keep Wuber's phone (2.9.0, the maintainer: "please tell me it will still look like an iphone").
+-- Living themes keep Wappi's phone (2.9.0, the maintainer: "please tell me it will still look like an iphone").
 -- Every look draws the same handset as the default: the same rounded body and corners, bezel, status bar, island,
 -- home bar and window boxes. A living skin draws nothing outside the handset's outline (19 Dec, the maintainer:
 -- "The edge of the phone needs to be crisp. It needs to look like the edge of a phone."): no glow, halo or box round
 -- the phone, no painted rim against the bezel; its art lies inside the screen, under the bezel.
 -- The painted look shows on the real screens (Home, Drive, Settings), not only in the Settings previews.
--- With WUBER_SHOTS_DIR set it also writes each look's whole phone as a scene for tools/living-shots.py.
+-- With WAPPI_SHOTS_DIR set it also writes each look's whole phone as a scene for tools/living-shots.py.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -103,7 +103,7 @@ test("living phone: no skin draws anything outside the handset's outline (no glo
 	local W, w, c = open()
 	local ui = W.Mod("UI.Kit").ui
 	local ph, win = ui.phone, W.UI.state.win
-	ok(win.wuberPhoneArt == nil and ph.art == nil, "the default look makes no painted look at all")
+	ok(win.wappiPhoneArt == nil and ph.art == nil, "the default look makes no painted look at all")
 	look(W, w, "classic")
 	local pr = H.rect(ph)
 	-- the default phone: only its own drop shadow, faint aura and side keys reach past the outline
@@ -118,7 +118,7 @@ test("living phone: no skin draws anything outside the handset's outline (no glo
 	local checked = 0
 	for _, id in ipairs(SKINS) do
 		look(W, w, id)
-		ok(win.wuberPhoneArt ~= nil and ph.art == win.wuberPhoneArt, id .. ": the painted look is attached to the real phone")
+		ok(win.wappiPhoneArt ~= nil and ph.art == win.wappiPhoneArt, id .. ": the painted look is attached to the real phone")
 		for _, reduce in ipairs({ false, true }) do
 			W.db.reduceMotion = reduce
 			W.FX.Motion.Refresh()
@@ -150,7 +150,7 @@ test("living phone: no skin draws anything outside the handset's outline (no glo
 		W.db.reduceMotion = false
 		for p in pairs(aura) do ok(not shown(p), id .. ": the coloured aura round the phone is off") end
 		-- (2.9.0 polish) the 2 px living edge: inside the screen on both sides, in the BACKGROUND layer, under the bezel
-		local art = win.wuberPhoneArt
+		local art = win.wappiPhoneArt
 		ok(type(art.edgeL) == "table" and #art.edgeL >= 3 and type(art.edgeR) == "table" and #art.edgeR >= 3,
 			id .. ": multi-segment living inner edge on both sides")
 		local wbox = toBox(wr)
@@ -166,7 +166,7 @@ test("living phone: no skin draws anything outside the handset's outline (no glo
 	ok(checked == #SKINS * 16, "every skin checked at every step (" .. checked .. ")")
 	look(W, w, "classic")
 	for p in pairs(aura) do ok(shown(p), "back to the default: its own faint aura is back") end
-	ok(not shown(win.wuberPhoneArt.rimL) and not shown(win.wuberPhoneArt.rimR), "back to the default: the living inner edge is gone")
+	ok(not shown(win.wappiPhoneArt.rimL) and not shown(win.wappiPhoneArt.rimR), "back to the default: the living inner edge is gone")
 	eq(#w.errors, 0, "Lua errors (" .. table.concat(w.errors, "; ") .. ")")
 	T.clean(w)
 end)
@@ -208,7 +208,7 @@ test("living phone: no text on Home, Drive or Settings sits on or under the pain
 	local W, w, c = open()
 	local win = W.UI.state.win
 	look(W, w, SKINS[1])
-	local art = win.wuberPhoneArt
+	local art = win.wappiPhoneArt
 	local client = S[c.env.UIParent].client
 	local bad = {}
 	local pages = {
@@ -247,7 +247,7 @@ end)
 test("living phone: the living inner edge rises over time, and Intensity Off or Reduce motion keep it still", function()
 	local W, w = open()
 	look(W, w, "frost")
-	local art = W.UI.state.win.wuberPhoneArt
+	local art = W.UI.state.win.wappiPhoneArt
 	local seen = {}
 	for _ = 1, 20 do
 		w:advance(0.1)
@@ -300,7 +300,7 @@ test("living phone: bottom tab bar is one solid strip with equal-width tabs, no 
 			ok(math.abs(widths[i] - widths[1]) <= E.K.SLOP, id .. ": equal tab widths (" .. widths[i] .. " vs " .. widths[1] .. ")")
 		end
 	end
-	ok(bar.wuberTabUnderline == nil, "the clean bar has no underline or other switchable extra")
+	ok(bar.wappiTabUnderline == nil, "the clean bar has no underline or other switchable extra")
 	eq(#w.errors, 0, "Lua errors (" .. table.concat(w.errors, "; ") .. ")")
 	T.clean(w)
 end)
@@ -355,7 +355,7 @@ test("living phone: header art has top/bottom fade scrims, and Drive's welcome, 
 	T.clean(w)
 end)
 
--- Pictures: with WUBER_SHOTS_DIR set, the whole phone (Home) in the default look and every skin, for tools/living-shots.py.
+-- Pictures: with WAPPI_SHOTS_DIR set, the whole phone (Home) in the default look and every skin, for tools/living-shots.py.
 local function enc(v)
 	local t = type(v)
 	if t == "number" then return ("%.4f"):format(v) end
@@ -418,7 +418,7 @@ local function phoneScene(W, client, ph, pr, id)
 end
 
 test("living phone: shots of the whole phone in every look are written for the picture tool", function()
-	local dir = os.getenv("WUBER_SHOTS_DIR")
+	local dir = os.getenv("WAPPI_SHOTS_DIR")
 	local W, w, c = open()
 	local client = S[c.env.UIParent].client
 	local ph = W.Mod("UI.Kit").ui.phone
@@ -445,19 +445,19 @@ test("living phone: shots of the whole phone in every look are written for the p
 	T.clean(w)
 end)
 
--- Moving pictures (the maintainer wants to see the looks' motion on his phone): with WUBER_ANIM_DIR set, each look's
+-- Moving pictures (the maintainer wants to see the looks' motion on his phone): with WAPPI_ANIM_DIR set, each look's
 -- whole phone (Ride and Drive) is written frame by frame while the fake game's clock steps the real motion code
 -- (FX/Living/Motion.lua, Particles.lua) at 60 game frames a second, one scene every 1/20 s, Reduce motion off,
 -- Intensity medium (the default), for one turn of the living edge (4 s for the default look, which has no motion); then still.json
--- with Reduce motion on. Without WUBER_ANIM_DIR it only checks the clock can be stepped that finely.
+-- with Reduce motion on. Without WAPPI_ANIM_DIR it only checks the clock can be stepped that finely.
 test("living phone: animation frames of every look are written for the picture tool", function()
-	local dir = os.getenv("WUBER_ANIM_DIR")
+	local dir = os.getenv("WAPPI_ANIM_DIR")
 	local W, w, c = open()
 	local client = S[c.env.UIParent].client
 	local ph = W.Mod("UI.Kit").ui.phone
-	local FPS = tonumber(os.getenv("WUBER_ANIM_FPS")) or 20 -- (WUBER_ANIM_FPS: scenes a second, e.g. 30 for a smooth side-by-side)
+	local FPS = tonumber(os.getenv("WAPPI_ANIM_FPS")) or 20 -- (WAPPI_ANIM_FPS: scenes a second, e.g. 30 for a smooth side-by-side)
 	w.frameStep = 1 / 60
-	local only = os.getenv("WUBER_ANIM_ONLY")
+	local only = os.getenv("WAPPI_ANIM_ONLY")
 	local looks = { "classic" }
 	for _, id in ipairs(SKINS) do looks[#looks + 1] = id end
 	local written = 0

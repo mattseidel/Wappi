@@ -1,4 +1,4 @@
--- Wuber Eats fixes for 2.8.2 (bugs 5, 6, 7 and 8 of the "Does Wuber Eats work?" check). Each test failed before the fix:
+-- Wappi Eats fixes for 2.8.2 (bugs 5, 6, 7 and 8 of the "Does Wappi Eats work?" check). Each test failed before the fix:
 --   5. A Mage the game marks Away was still offered to buyers and her orders died after 45 s; a Mage who let orders run
 --      out stayed listed. Now Away pauses Delivering like a driver's automatic pause (the beacon says "on 0", an order is
 --      answered busy), and 2 orders in a row left unanswered switch Delivering off with a line saying so.

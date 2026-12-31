@@ -1,6 +1,6 @@
 -- (2.7.3 hunt) Unknown is not zero: a value the client never heard must not read as a real one.
 --   A driver's own D whose seats field (9) is empty or garbled: seats unknown (nil), never 0 = "Group full"; "0" stays 0.
---   A driver addon on WuberAPI whose beacon gives no seats: its D carries an empty field 9 and riders read it as unknown.
+--   A driver addon on WappiAPI whose beacon gives no seats: its D carries an empty field 9 and riders read it as unknown.
 -- lua5.1 tests/run.lua "unknown not zero"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -32,12 +32,12 @@ test("unknown not zero: a D with an empty or garbled seats field leaves seats un
 	T.clean(w)
 end)
 
-test("unknown not zero: a WuberAPI driver addon that gives no seats is not Group full for riders", function()
+test("unknown not zero: a WappiAPI driver addon that gives no seats is not Group full for riders", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })
 	local nm = "Oth Addon"
 	local dc = w:addClient(nm, { spot = "Ratchet", class = "WARLOCK", shards = 10 })
-	dc.env.WuberAPI.SetDriver({ name = "Other Rides", beacon = function() return { dest = "Ratchet", price = 7000, state = "open" } end,
+	dc.env.WappiAPI.SetDriver({ name = "Other Rides", beacon = function() return { dest = "Ratchet", price = 7000, state = "open" } end,
 		onRequest = function() end, onCancel = function() end, onRating = function() end })
 	local b = dc.W.DriverBeacon()
 	ok(b ~= nil, "control: the addon's beacon is read")
@@ -45,13 +45,13 @@ test("unknown not zero: a WuberAPI driver addon that gives no seats is not Group
 	local args = { dc.W.Mod("Net.Beacons").beaconArgs(b) }
 	eq(args[9] == nil and "" or tostring(args[9]), "", "field 9 of its D is empty")
 	local seats = 3
-	dc.env.WuberAPI.SetDriver({ name = "Other Rides", beacon = function() return { dest = "Ratchet", price = 7000, state = "open", seats = seats } end,
+	dc.env.WappiAPI.SetDriver({ name = "Other Rides", beacon = function() return { dest = "Ratchet", price = 7000, state = "open", seats = seats } end,
 		onRequest = function() end, onCancel = function() end, onRating = function() end })
 	eq(dc.W.DriverBeacon().seats, 3, "control: seats the addon gives still go out")
 	seats = 0
 	eq(dc.W.DriverBeacon().seats, 0, "and its 0 is a full group")
 	-- a rider hearing the D with field 9 empty
-	dc.env.WuberAPI.SetDriver({ name = "Other Rides", beacon = function() return { dest = "Ratchet", price = 7000, state = "open" } end,
+	dc.env.WappiAPI.SetDriver({ name = "Other Rides", beacon = function() return { dest = "Ratchet", price = 7000, state = "open" } end,
 		onRequest = function() end, onCancel = function() end, onRating = function() end })
 	local f = { dc.W.Mod("Net.Beacons").beaconArgs(dc.W.DriverBeacon()) }
 	for i = 1, 16 do if f[i] == nil then f[i] = "" else f[i] = tostring(f[i]) end end

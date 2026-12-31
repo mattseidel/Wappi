@@ -20,7 +20,7 @@ local function world()
 	return w, r, r.W, r.W.Plates
 end
 
--- the kinds of Wuber frame (crown, badge, pioneer) shown on a player's plate
+-- the kinds of Wappi frame (crown, badge, pioneer) shown on a player's plate
 local function kinds(r, name)
 	local out = {}
 	for _, f in ipairs(r:onPlate(name)) do if f.plateKind then out[#out + 1] = f.plateKind end end
@@ -89,7 +89,7 @@ test("fx.nameplates: a plain player's plate gets nothing", function()
 	local w, r, W, P = world()
 	r:showPlate(T.BOB, { force = true })
 	eq(P.Count(), 0)
-	eq(#kinds(r, T.BOB), 0, "no Wuber frame on it")
+	eq(#kinds(r, T.BOB), 0, "no Wappi frame on it")
 	T.clean(w)
 end)
 
@@ -151,27 +151,27 @@ test("fx.nameplates: the tooltip line - founder, driver with price and destinati
 	local w, r, W, P = world()
 	local bob, anita = W.Key(T.BOB), W.Key(T.ANITA)
 	local text, red, green, blue = P.TooltipLine(anita)
-	ok(text:find(" Wuber founder$"), "founder: " .. tostring(text)) -- Nameplates.lua:447-450
+	ok(text:find(" Wappi founder$"), "founder: " .. tostring(text)) -- Nameplates.lua:447-450
 	ok(near(red, 0.976) and near(green, 0.773) and near(blue, 0.243), "gold")
 	eq(P.TooltipLine(bob), nil, "a plain player has none")
 	W.drivers[bob] = { badge = "bolt", price = 5000, dest = "Undercity" }
 	text, red, green, blue = P.TooltipLine(bob)
-	ok(text:find("Wuber driver \194\183 " .. W.Money(5000) .. " to Undercity", 1, true), "driver: " .. tostring(text)) -- Nameplates.lua:453-470
+	ok(text:find("Wappi driver \194\183 " .. W.Money(5000) .. " to Undercity", 1, true), "driver: " .. tostring(text)) -- Nameplates.lua:453-470
 	-- (3.0: the theme's violet, paler, as the words over the world have it; it was a violet of its own)
 	local pale = P.TINT.word
 	ok(near(red, pale[1]) and near(green, pale[2]) and near(blue, pale[3]), "the theme's violet")
 	ok(blue > 0.9 and red > green and blue > red, "which is violet")
 	W.drivers[bob] = { badge = "bolt", dest = "Undercity" }
-	ok(P.TooltipLine(bob):find("Wuber driver \194\183 to Undercity", 1, true), "no price: just the destination")
+	ok(P.TooltipLine(bob):find("Wappi driver \194\183 to Undercity", 1, true), "no price: just the destination")
 	W.drivers[bob] = { badge = "bolt" }
 	text = P.TooltipLine(bob)
-	ok(text:find("Wuber driver", 1, true) and not text:find("\194\183", 1, true), "no price or destination: just 'Wuber driver'")
+	ok(text:find("Wappi driver", 1, true) and not text:find("\194\183", 1, true), "no price or destination: just 'Wappi driver'")
 	W.PIONEERS = { riders = { ["EU-PvE"] = { T.BOB } }, drivers = {} }
 	text = P.TooltipLine(bob)
-	ok(text:find("Wuber driver", 1, true) and text:find(W.Theme.PIONEER.rider.tip, 1, true) and text:find("\n", 1, true), "Pioneer line under the driver's")
+	ok(text:find("Wappi driver", 1, true) and text:find(W.Theme.PIONEER.rider.tip, 1, true) and text:find("\n", 1, true), "Pioneer line under the driver's")
 	W.drivers[bob] = nil
 	text = P.TooltipLine(bob)
-	eq(text, "|TInterface\\AddOns\\Wuber\\Media\\pin:14:14|t " .. W.Theme.PIONEER.rider.tip, "a Pioneer who does not drive: the Pioneer line") -- Nameplates.lua:451-457
+	eq(text, "|TInterface\\AddOns\\Wappi\\Media\\pin:14:14|t " .. W.Theme.PIONEER.rider.tip, "a Pioneer who does not drive: the Pioneer line") -- Nameplates.lua:451-457
 	T.clean(w)
 end)
 

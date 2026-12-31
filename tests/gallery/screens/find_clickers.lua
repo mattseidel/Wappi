@@ -43,7 +43,7 @@ return {
 	end,
 	frame = function(g) return g.W.Mod("UI.Driver.FindClickers").view.frame end,
 	states = {
-		{ id = "asking", title = "asking, and nobody has answered", shows = { HEAD, "Asking for %d clickers", { "Ends by itself in %d min", part = true }, "Stop", "Nobody yet. Wuber keeps asking." } },
+		{ id = "asking", title = "asking, and nobody has answered", shows = { HEAD, "Asking for %d clickers", { "Ends by itself in %d min", part = true }, "Stop", "Nobody yet. Wappi keeps asking." } },
 		{ id = "people", title = "three can click, two of them near", data = { can = THREE },
 			shows = { HEAD, "Asking for %d clickers", "Can click for you", "Bea Jones", "Cal Reed", "Dan Moor", "Invite" } },
 		{ id = "invited", title = "one is missing; one offered, one is invited", data = { friend = "Eve Moss", can = { THREE[1], THREE[3] }, offered = { "Wolfgangbert" } },

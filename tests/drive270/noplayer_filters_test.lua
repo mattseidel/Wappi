@@ -34,7 +34,7 @@ local function crewGone()
 	local w = T.newWorld()
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(15)
@@ -51,7 +51,7 @@ end
 local function syncWhispers(w)
 	local n = 0
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.from == ANA and e.target == BEA and e.text:match("^BK") then n = n + 1 end
+		if e.prefix == "WAPPIT" and e.from == ANA and e.target == BEA and e.text:match("^BK") then n = n + 1 end
 	end
 	return n
 end

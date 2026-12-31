@@ -1,17 +1,17 @@
 -- Lab Auto Quick Mode: verifies login clean, main window open/close, touched-scenes filtering (< 3 min),
--- one-line PASS/FAIL output, WuberLabDB.autoCheck fields, WuberDB exact restoration, zero network traffic,
+-- one-line PASS/FAIL output, WappiLabDB.autoCheck fields, WappiDB exact restoration, zero network traffic,
 -- /lab auto all full tour, and Lab bar Auto check / Full Auto check wiring.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-local BAR_DIR = H.root .. "/lab/WuberLabBar"
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+local BAR_DIR = H.root .. "/lab/WappiLabBar"
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
 	test("lab auto quick: AutoCheck.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local function serialize(v, out)
 	local ty = type(v)
@@ -42,7 +42,7 @@ end
 
 local function dbText(c)
 	local out = {}
-	serialize(c.env.WuberDB, out)
+	serialize(c.env.WappiDB, out)
 	return table.concat(out)
 end
 
@@ -78,7 +78,7 @@ local function sentDuring(w, name, marks, endAt)
 end
 
 local function client(w)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.1, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -86,7 +86,7 @@ local function client(w)
 end
 
 local function runAuto(c, w, opts, stopAfter)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	local started, why = L.AutoStart(opts)
 	ok(started, "AutoStart succeeded: " .. tostring(why))
 	local endAt = w.time
@@ -119,19 +119,19 @@ local function screenIds(ac)
 	return set, list
 end
 
-test("auto_quick: clean quick run checks login, window open/close, touched scenes, estimate < 180 s, restores WuberDB, zero network", function()
+test("auto_quick: clean quick run checks login, window open/close, touched scenes, estimate < 180 s, restores WappiDB, zero network", function()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w)
 	local W = c.W
-	c.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home", "console_open" } }
+	c.env.WappiLabBarSteps = { name = "STEPS-Q", quick = { "home", "console_open" } }
 	noClock(W)
 	local before = dbText(c)
 	local sentAt = sentMarks(w)
 
 	local ac, endAt = runAuto(c, w, { mode = "quick" })
 	eq(ac.mode, "quick", "mode is quick")
-	eq(ac.quickSource, "steps.quick", "used WuberLabBarSteps.quick")
+	eq(ac.quickSource, "steps.quick", "used WappiLabBarSteps.quick")
 	ok(type(ac.summaryLine) == "string", "summaryLine stored")
 	ok(ac.loginClean and ac.loginClean.ok == true and ac.loginClean.count == 0, "loginClean passed")
 	ok(ac.windowCheck and ac.windowCheck.ok == true and ac.windowCheck.opened == true and ac.windowCheck.closed == true, "windowCheck opened and closed")
@@ -152,14 +152,14 @@ test("auto_quick: clean quick run checks login, window open/close, touched scene
 	eq(table.concat(ids, ","), "console_open,home", "walked only quick scenes")
 	eq(sentDuring(w, "Anita Lift", sentAt, endAt), 0, "zero network traffic sent")
 	noClock(W)
-	eq(dbText(c), before, "WuberDB restored identically")
+	eq(dbText(c), before, "WappiDB restored identically")
 end)
 
 test("auto_quick: emits PASS line cleanly when login, window, and screen checks all pass", function()
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	-- Make AutoScan return an empty scene so the probe tests a pure PASS end-to-end
 	local origHook = L.TourStart
 	L.TourStart = function(o)
@@ -170,7 +170,7 @@ test("auto_quick: emits PASS line cleanly when login, window, and screen checks 
 		end
 		return origHook(o)
 	end
-	c.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
+	c.env.WappiLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
 	local ac = runAuto(c, w, { mode = "quick" })
 	L.TourStart = origHook
 	eq(ac.verdict, "PASS", "pure quick run verdict PASS: " .. tostring(ac.summaryLine))
@@ -183,34 +183,34 @@ test("auto_quick: login clean FAILS on session Lua error, ignores other addons",
 	local w0 = newWorld()
 	w0:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c0 = client(w0)
-	local L0 = c0.ns.WuberLab
+	local L0 = c0.ns.WappiLab
 	L0.LuaError("Interface/AddOns/OtherAddon/Foo.lua:1: third party", "handler")
-	c0.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
+	c0.env.WappiLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
 	local ac0 = runAuto(c0, w0, { mode = "quick" })
 	eq(ac0.loginClean.ok, true, "third-party addon error ignored")
 
-	-- Wuber Lua error fails loginClean and overall verdict
+	-- Wappi Lua error fails loginClean and overall verdict
 	local w1 = newWorld()
 	w1:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c1 = client(w1)
-	local L1 = c1.ns.WuberLab
-	L1.LuaError("Interface/AddOns/Wuber/Core/Base.lua:10: injected boom", "handler")
-	c1.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
+	local L1 = c1.ns.WappiLab
+	L1.LuaError("Interface/AddOns/Wappi/Core/Base.lua:10: injected boom", "handler")
+	c1.env.WappiLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
 	local ac1 = runAuto(c1, w1, { mode = "quick" })
-	eq(ac1.loginClean.ok, false, "Wuber Lua error fails loginClean")
+	eq(ac1.loginClean.ok, false, "Wappi Lua error fails loginClean")
 	ok(ac1.loginClean.count >= 1, "error count recorded")
 	eq(ac1.verdict, "FAIL", "overall verdict is FAIL")
 	ok(ac1.summaryLine:find("^Auto check %(quick%): FAIL — ") and ac1.summaryLine:find("Lua error"), "FAIL summary cites Lua error: " .. tostring(ac1.summaryLine))
 	ok(chatHas(c1, "Auto check %(quick%): FAIL — "), "FAIL line emitted to chat")
 end)
 
-test("auto_quick: only saved errors of this session and this Wuber version fail login clean, old ones are shown as old", function()
+test("auto_quick: only saved errors of this session and this Wappi version fail login clean, old ones are shown as old", function()
 	local w = newWorld()
 	local c = client(w)
-	local L = c.ns.WuberLab
-	local BOOM = "Interface/AddOns/Wuber/Core/Base.lua:10: injected boom"
-	local now, ver = L.Epoch(), L.RunWuberVersion()
-	ok(ver ~= "none", "Wuber is loaded: " .. tostring(ver))
+	local L = c.ns.WappiLab
+	local BOOM = "Interface/AddOns/Wappi/Core/Base.lua:10: injected boom"
+	local now, ver = L.Epoch(), L.RunWappiVersion()
+	ok(ver ~= "none", "Wappi is loaded: " .. tostring(ver))
 	local function check(errors)
 		L.db.errors = errors
 		return L.AutoErrorCount()
@@ -232,19 +232,19 @@ test("auto_quick: only saved errors of this session and this Wuber version fail 
 	eq(check(3).old, 3, "and shown as that many")
 
 	-- this session: fails, in both shapes; another version or another addon does not
-	r = check({ { msg = BOOM, at = now + 1, wuber = ver } })
+	r = check({ { msg = BOOM, at = now + 1, wappi = ver } })
 	eq(r.ok, false, "an error of this session and version fails")
 	eq(r.count, 1, "counted once")
 	eq(check({ { at = now, list = { { msg = BOOM, last = now + 1 } } } }).ok, false, "a session record with an error of this session fails")
-	r = check({ { msg = BOOM, at = now + 1, wuber = "0.0.1" } })
-	eq(r.ok, true, "an error of another Wuber version does not fail")
+	r = check({ { msg = BOOM, at = now + 1, wappi = "0.0.1" } })
+	eq(r.ok, true, "an error of another Wappi version does not fail")
 	eq(r.old, 1, "it is old")
 	r = check({ { msg = "Interface/AddOns/OtherAddon/Foo.lua:1: x", at = now + 1 } })
 	eq(r.ok and r.old == 0, true, "another addon's error is neither")
 
 	-- a new error of this session still fails with old ones around, and a whole quick run passes the login check with old ones only
 	L.db.errors = { { at = now - 86400, over = 0, list = { { msg = BOOM, last = now - 86000 } } } }
-	c.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
+	c.env.WappiLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
 	local ac = runAuto(c, w, { mode = "quick" })
 	eq(ac.loginClean.ok, true, "the quick run's login check passes: " .. tostring(ac.loginClean.detail))
 	eq(ac.runErrors, 0, "no run errors")
@@ -263,7 +263,7 @@ test("auto_quick: main window open/close FAILS when open fails, close fails, or 
 		if show == true then return end
 		return origToggle1(show)
 	end
-	c1.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
+	c1.env.WappiLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
 	local ac1 = runAuto(c1, w1, { mode = "quick" })
 	c1.W.UI.Toggle = origToggle1
 	eq(ac1.windowCheck.ok, false, "open failure detected")
@@ -280,7 +280,7 @@ test("auto_quick: main window open/close FAILS when open fails, close fails, or 
 		if show == false then return end
 		return origToggle2(show)
 	end
-	c2.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
+	c2.env.WappiLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
 	local ac2 = runAuto(c2, w2, { mode = "quick" })
 	c2.W.UI.Toggle = origToggle2
 	eq(ac2.windowCheck.ok, false, "close failure detected")
@@ -297,7 +297,7 @@ test("auto_quick: main window open/close FAILS when open fails, close fails, or 
 		if name == "Trips" then error("tab exploded") end
 		return origTab3(name)
 	end
-	c3.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
+	c3.env.WappiLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
 	local ac3 = runAuto(c3, w3, { mode = "quick" })
 	c3.W.UI.SelectTab = origTab3
 	eq(ac3.windowCheck.ok, false, "SelectTab error detected")
@@ -309,22 +309,22 @@ test("auto_quick: fallback order is steps.quick -> steps.auto -> core, and /lab 
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 
 	-- steps.auto fallback
-	c.env.WuberLabBarSteps = { name = "STEPS-A", auto = { "trips" } }
+	c.env.WappiLabBarSteps = { name = "STEPS-A", auto = { "trips" } }
 	local acAuto = runAuto(c, w, { mode = "quick" })
 	eq(acAuto.quickSource, "steps.auto", "fell back to steps.auto")
 	eq(acAuto.subset, "trips", "subset from steps.auto")
 
 	-- stale unknown IDs in steps.quick fall back to core cleanly instead of failing
-	c.env.WuberLabBarSteps = { name = "STEPS-STALE", quick = { "nonexistent_scene_id" } }
+	c.env.WappiLabBarSteps = { name = "STEPS-STALE", quick = { "nonexistent_scene_id" } }
 	local acStale = runAuto(c, w, { mode = "quick" })
 	eq(acStale.quickSource, "core", "stale steps.quick fell back to core")
 	eq(acStale.subset, "home console_open", "stale steps.quick used core subset")
 
 	-- core fallback when neither quick nor auto set
-	c.env.WuberLabBarSteps = { name = "STEPS-NONE" }
+	c.env.WappiLabBarSteps = { name = "STEPS-NONE" }
 	local acCore = runAuto(c, w, { mode = "quick" })
 	eq(acCore.quickSource, "core", "fell back to core")
 	eq(acCore.subset, "home console_open", "core subset is home console_open")
@@ -338,7 +338,7 @@ test("auto_quick: fallback order is steps.quick -> steps.auto -> core, and /lab 
 	eq((L.db.autoCheck or {}).mode, "quick", "/lab auto quick ran quick mode")
 
 	-- /lab auto all still runs full tour even when quick is set
-	c.env.WuberLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
+	c.env.WappiLabBarSteps = { name = "STEPS-Q", quick = { "home" } }
 	c:slash("/lab auto all")
 	ok(L.AutoRunning(), "/lab auto all started")
 	L.AutoStop("test")
@@ -366,30 +366,30 @@ test("auto_quick: Lab bar Auto check runs /lab auto quick and More > Full Auto c
 	end
 	local fn1 = assert(loadfile(BAR_DIR .. "/StepsData.lua"))
 	setfenv(fn1, c.env)
-	fn1("WuberLabBar", {})
-	ok(type(c.env.WuberLabBarSteps.quick) == "table" and #c.env.WuberLabBarSteps.quick > 0, "StepsData.lua has quick list")
+	fn1("WappiLabBar", {})
+	ok(type(c.env.WappiLabBarSteps.quick) == "table" and #c.env.WappiLabBarSteps.quick > 0, "StepsData.lua has quick list")
 	local fn2 = assert(loadfile(BAR_DIR .. "/Bar.lua"))
 	setfenv(fn2, c.env)
-	fn2("WuberLabBar", {})
+	fn2("WappiLabBar", {})
 	c:fire("PLAYER_LOGIN")
 	settle(w)
 
 	local seen = {}
-	c.env.SlashCmdList.WUBERLAB = function(cmd) seen[#seen + 1] = cmd end
+	c.env.SlashCmdList.WAPPILAB = function(cmd) seen[#seen + 1] = cmd end
 	local function findButton(parent, label)
 		for _, ch in ipairs({ parent:GetChildren() }) do
 			if ch.GetText and ch:GetText() == label then return ch end
 		end
 	end
 
-	local bar = c.env.WuberLabBarFrame
+	local bar = c.env.WappiLabBarFrame
 	local autoBtn = findButton(bar, "Auto check")
 	ok(autoBtn, "Auto check button exists on Lab bar")
 	c:clickOn(autoBtn)
 	ok(seen[#seen] == "auto quick", "Auto check button ran auto quick (got " .. tostring(seen[#seen]) .. ")")
 
 	local moreBtn = findButton(bar, "More")
-	local reloadBtn = c.env.WuberLabBarReload
+	local reloadBtn = c.env.WappiLabBarReload
 	ok(moreBtn and reloadBtn, "More and Reload exist")
 	local fullBtn = findButton(reloadBtn:GetParent(), "Full Auto check")
 	ok(fullBtn, "Full Auto check item exists in More menu")

@@ -46,8 +46,8 @@ local function hoverBody(c, region)
 	return text
 end
 
--- guards Wuber/UI/Rider/Confirm.lua:666 (swap and->or: tierChip tooltip breaks pluralization when 1 ride to next tier)
--- guards Wuber/UI/Rider/Confirm.lua:668 (return -> nil: tierChip tooltip returns nil at Gold tier)
+-- guards Wappi/UI/Rider/Confirm.lua:666 (swap and->or: tierChip tooltip breaks pluralization when 1 ride to next tier)
+-- guards Wappi/UI/Rider/Confirm.lua:668 (return -> nil: tierChip tooltip returns nil at Gold tier)
 test("mutation b5 ui rider confirm: tierChip tooltip formats 1-more-ride and Gold max-tier text", function()
 	local w, _, r = setupRiderAndDriver()
 	r.W.db.adv = true

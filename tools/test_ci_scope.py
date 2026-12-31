@@ -25,9 +25,9 @@ class Docs(unittest.TestCase):
             self.assertTrue(S.docs_only([p]), p)
 
     def test_full_run(self):
-        for p in ("Wuber/README.md", "lab/README.md", "tests/README.md", "tools/x.md", ".github/workflows/ci.yml",
-                  ".github/PULL_REQUEST_TEMPLATE.md", "Wuber/Locales/deDE.lua", "tests/fixtures/test-times.txt",
-                  "docs/x.lua", ".agents/run.py", "site/app.js", "site/logo.png", "x.sh", "Wuber/Wuber.toc",
+        for p in ("Wappi/README.md", "lab/README.md", "tests/README.md", "tools/x.md", ".github/workflows/ci.yml",
+                  ".github/PULL_REQUEST_TEMPLATE.md", "Wappi/Locales/deDE.lua", "tests/fixtures/test-times.txt",
+                  "docs/x.lua", ".agents/run.py", "site/app.js", "site/logo.png", "x.sh", "Wappi/Wappi.toc",
                   "scrub-patterns.public.txt", "release/page.html"):
             self.assertFalse(S.docs_only([p]), p)
             self.assertFalse(S.docs_only(["README.md", p]), p)
@@ -36,9 +36,9 @@ class Docs(unittest.TestCase):
 
 class Layout(unittest.TestCase):
     def test_paths_that_always_need_it(self):
-        for p in ("Wuber/UI/Rider/Trips.lua", "Wuber/Theme/Theme.lua", "Wuber/Locales/deDE.lua", "Wuber/Media/a.tga",
-                  "Wuber/FX/Effects.lua", "Wuber/Features/TeaTime/Feature.lua", "Wuber/Features/TeaTime/Tea.lua", "Wuber/Wuber.toc", "Wuber/Bindings.xml", "Wuber/Core/Words.lua",
-                  "lab/WuberLab/AutoLayout.lua", "lab/WuberLab/Photo.lua", "tests/layout/run.lua", "tests/lib/fakes8.lua",
+        for p in ("Wappi/UI/Rider/Trips.lua", "Wappi/Theme/Theme.lua", "Wappi/Locales/deDE.lua", "Wappi/Media/a.tga",
+                  "Wappi/FX/Effects.lua", "Wappi/Features/TeaTime/Feature.lua", "Wappi/Features/TeaTime/Tea.lua", "Wappi/Wappi.toc", "Wappi/Bindings.xml", "Wappi/Core/Words.lua",
+                  "lab/WappiLab/AutoLayout.lua", "lab/WappiLab/Photo.lua", "tests/layout/run.lua", "tests/lib/fakes8.lua",
                   "tests/harness.lua", "tests/fixtures/probe/game-a.lua", "tests/locale/fit_known.lua",
                   "tools/layout-check.lua", "tools/preview/fontmetrics.lua", "tools/ci-scope.py",
                   ".github/workflows/checks-heavy.yml", ".github/actions/merge-check/action.yml"):
@@ -46,16 +46,16 @@ class Layout(unittest.TestCase):
 
     def test_paths_that_do_not(self):
         for p in ("tools/ci-shard.sh", "tools/release.sh", "tests/net/a_test.lua", "tests/fixtures/test-times.txt",
-                  ".github/workflows/ci.yml", "README.md", "Wuber/Net/Rings.lua"):
+                  ".github/workflows/ci.yml", "README.md", "Wappi/Net/Rings.lua"):
             self.assertFalse(layout([p]), p)
 
     def test_a_features_own_test_does_not(self):
-        p = "Wuber/Features/TeaTime/tests/tea_test.lua"
+        p = "Wappi/Features/TeaTime/tests/tea_test.lua"
         self.assertFalse(layout([p], before=None, after='f:SetPoint("TOP")', lines=['say("clickers offline")']))
-        self.assertTrue(layout([p, "Wuber/Features/TeaTime/Tea.lua"]))
+        self.assertTrue(layout([p, "Wappi/Features/TeaTime/Tea.lua"]))
 
     def test_addon_logic_files(self):
-        p = ["Wuber/Drive/Rank.lua"]
+        p = ["Wappi/Drive/Rank.lua"]
         self.assertFalse(layout(p, lines=["local x = 2", "-- two words here: \"not text\""]))
         self.assertTrue(layout(p, lines=['say("clickers offline")']))
         self.assertTrue(layout(p, after='f:SetPoint("TOP")'))
@@ -102,7 +102,7 @@ class Git(unittest.TestCase):
     def test_decide(self):
         self.assertEqual(self.run_in(["README.md"]), ((True, True), (False, False), (True, True)))
         self.assertEqual(self.run_in(["tools/x.py"])[1], (True, False))
-        self.assertEqual(self.run_in(["Wuber/UI/x.lua"])[1], (True, True))
+        self.assertEqual(self.run_in(["Wappi/UI/x.lua"])[1], (True, True))
 
 
 if __name__ == "__main__":

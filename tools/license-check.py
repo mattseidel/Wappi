@@ -4,9 +4,9 @@
     python tools/license-check.py [repo root]      exit 0 clean, 1 with a list of problems
 
 Checks:
-  - LICENSE (and Wuber/LICENSE, the copy that goes in the release zip) is the full GPL-3.0 text, the same bytes;
+  - LICENSE (and Wappi/LICENSE, the copy that goes in the release zip) is the full GPL-3.0 text, the same bytes;
   - NOTICE and README name GPL-3.0-only;
-  - every .toc file outside tests/ has no "MIT" in a ## License / ## X-License line; Wuber/Wuber.toc and the lab's
+  - every .toc file outside tests/ has no "MIT" in a ## License / ## X-License line; Wappi/Wappi.toc and the lab's
     toc say "## X-License: GPL-3.0-only".
 """
 import os
@@ -28,15 +28,15 @@ def read(root, rel):
 def check(root):
     bad = []
     texts = {}
-    for rel in ("LICENSE", "Wuber/LICENSE"):
+    for rel in ("LICENSE", "Wappi/LICENSE"):
         t = read(root, rel)
         texts[rel] = t
         if t is None:
             bad.append("%s: missing" % rel)
         elif not all(m in t for m in MARKS) or re.search(r"\bMIT License\b", t[:400]):
             bad.append("%s: not the GNU GPL version 3 text" % rel)
-    if texts["LICENSE"] is not None and texts["Wuber/LICENSE"] is not None and texts["LICENSE"] != texts["Wuber/LICENSE"]:
-        bad.append("Wuber/LICENSE differs from LICENSE")
+    if texts["LICENSE"] is not None and texts["Wappi/LICENSE"] is not None and texts["LICENSE"] != texts["Wappi/LICENSE"]:
+        bad.append("Wappi/LICENSE differs from LICENSE")
     for rel in ("NOTICE", "README.md"):
         t = read(root, rel)
         if t is None or WANT not in t:
@@ -51,7 +51,7 @@ def check(root):
             for i, line in enumerate(t.splitlines(), 1):
                 if re.match(r"##\s*(X-)?Licen[sc]e\s*:", line, re.I) and re.search(r"\bMIT\b", line, re.I):
                     bad.append("%s:%d: toc still says MIT" % (rel, i))
-            if rel in ("Wuber/Wuber.toc", "lab/WuberLab/WuberLab.toc") and not re.search(
+            if rel in ("Wappi/Wappi.toc", "lab/WappiLab/WappiLab.toc") and not re.search(
                     r"^## X-License: *%s\s*$" % re.escape(WANT), t, re.M):
                 bad.append("%s: no '## X-License: %s'" % (rel, WANT))
     return bad

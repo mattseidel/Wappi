@@ -22,12 +22,12 @@ local function crew(spots)
 		crewList[#crewList + 1] = { name = names[i], role = "lock", app = true }
 	end
 	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, summoners = summoners,
+		saved = { Wappi = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, summoners = summoners,
 			crew = crewList } } } } })
 	local group = { ANA }
 	for i = 1, #spots do
 		w:addClient(names[i], { spot = spots[i], class = "WARLOCK",
-			saved = { Wuber = { chars = { [key(names[i])] = { wizard = true, captain = ANA,
+			saved = { Wappi = { chars = { [key(names[i])] = { wizard = true, captain = ANA,
 				crew = { { name = ANA, role = "lock", app = true } } } } } } })
 		group[#group + 1] = names[i]
 	end
@@ -59,11 +59,11 @@ test("r28 AUD-47: with two stations, 'WTB summon to org' in chat is invited for 
 	T.clean(w)
 end)
 
-test("r28 AUD-47: with two stations, a [Wuber] advert naming the other station is never a buyer", function()
+test("r28 AUD-47: with two stations, a [Wappi] advert naming the other station is never a buyer", function()
 	local w, DR = crew({ "Orgrimmar" })
 	eq(DR.MultiStation(), true, "two stations")
 	w:addBot("Dan Miller", { spot = "Thunder Bluff" })
-	local line = "[Wuber] summons to org, ask for a ride"
+	local line = "[Wappi] summons to org, ask for a ride"
 	eq(DR.PublicWant(line), nil, "a tagged line is an advert")
 	DR.PublicLine(line, "Dan Miller", true)
 	w:advance(3)

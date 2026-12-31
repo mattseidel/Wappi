@@ -3,7 +3,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 -- Round 46 lead (found by the independent read of the round's diff): HUNT-45 made a hand-marked ride's gold count
 -- in the drive stats, and it also counted it for the runner when the mark was for another summoner who got the
--- gold (no Wuber there): that ride and its gold are the summoner's (the crew view), never the runner's own.
+-- gold (no Wappi there): that ride and its gold are the summoner's (the crew view), never the runner's own.
 test("r46 lead: a ride marked paid by hand for another summoner adds no gold to my own drive stats", function()
 	local w = T.newWorld()
 	local ana = w:addClient(T.ANA, { spot = "Ratchet", class = "MAGE" })

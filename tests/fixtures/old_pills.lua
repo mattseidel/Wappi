@@ -1,7 +1,7 @@
 -- tests/fixtures/old_pills.lua: the code of two bugs the offline harness passed and the real client
 -- showed, as git has it. Each entry is one hunk of the fix commit: `fixed` is today's
 -- text (found exactly once in the file, else the test says this fixture is out of date) and `old` is
--- what the file said before the fix. tests/harness_draw.lua loads Wuber with the old text put back
+-- what the file said before the fix. tests/harness_draw.lua loads Wappi with the old text put back
 -- (the client's opts.rewrite) and checks that the harness now draws the bug as the game did.
 -- Made from: git show <commit> -- <file> (the hunks listed); regenerate the same way if a file moves.
 return {
@@ -15,7 +15,7 @@ return {
 -- glyph and word are at full strength; the others are the quiet words of the glass.
 local function paintTab(b)
 	local active = b.tabName == ui.tab
-	local c = active and "accent" or ((b.hover or b.wuberPressed) and "white" or "offText")
+	local c = active and "accent" or ((b.hover or b.wappiPressed) and "white" or "offText")
 	if b.pick then
 		if active then b.pick:SetColor(T.Look("tabbar.pick")) end
 		local bend = math.min(T.Look("picked.radius"), HEAD.bar / 2 - 5) -- (the corner of what is chosen, in this look)
@@ -30,14 +30,14 @@ local function paintTab(b)
 		c = (active or c == "white") and "white" or "quiet"
 	end
 	if b.picture then
-		b.glyph:SetAlpha(b.wuberPressed and 0.75 or 1)
+		b.glyph:SetAlpha(b.wappiPressed and 0.75 or 1)
 		return
 	end
 	if b.tabName ~= "Eats" then b.glyph:SetVertexColor(T.RGB(c)) end -- (the courier's head has colours of its own)
 	b.label:SetTextColor(T.RGB(c))
 	local weight = active and "bold" or "medium"
-	if b.wuberTabWeight ~= weight and type(T.SetFont) == "function" then
-		b.wuberTabWeight = weight
+	if b.wappiTabWeight ~= weight and type(T.SetFont) == "function" then
+		b.wappiTabWeight = weight
 		T.SetFont(b.label, "caption", weight)
 	end
 end
@@ -114,7 +114,7 @@ local function tabButton(name)
 	local width = T.TextWidth(b.label, name)
 	if width <= 0 then width = #name * 8 end
 	b:SetWidth(math.floor(width + 36))
-	b.label.wuberRoom = math.floor(width + 36) - 30
+	b.label.wappiRoom = math.floor(width + 36) - 30
 	T.Fit(b.label)
 	b:HookScript("OnClick", function(self)
 		if ui.settingsOpen and UI.CloseSettings then W.Safe("settings", UI.CloseSettings, true) end

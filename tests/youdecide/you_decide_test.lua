@@ -18,12 +18,12 @@ local function setup(o)
 	local w = T.newWorld()
 	local char = { captain = "", wizard = true, frontDoor = true }
 	for k, v in pairs(o.char or {}) do char[k] = v end
-	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Wuber = { drive = o.drive and { opts = o.drive }, chars = { [key(ANA)] = char } } } }
+	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Wappi = { drive = o.drive and { opts = o.drive }, chars = { [key(ANA)] = char } } } }
 	if o.screen then opts.screenW, opts.screenH = o.screen[1], o.screen[2] end
 	if o.locale then
 		w:setLocale(o.locale)
 		opts.locale = o.locale
-		opts.saved.Wuber.languageTest = true
+		opts.saved.Wappi.languageTest = true
 		opts.prepare = function(env) env.GetLocale = function() return o.locale end end
 	end
 	local a = w:addClient(ANA, opts)
@@ -31,7 +31,7 @@ local function setup(o)
 	return w, a, a.W.Drive, a.W.Driver
 end
 
-local function card(a) return rawget(a.env, "WuberYouDecide") end
+local function card(a) return rawget(a.env, "WappiYouDecide") end
 local function shown(a) local c = card(a) return c ~= nil and H.visible(c) end
 
 -- every chat line (a secure macro or SendChatMessage) and every invite this client makes from now on
@@ -220,7 +220,7 @@ test("you decide: the price row does what it says (skipLowOffers on: skipped; of
 	eq(lit(a, "price"), true, "skipping is today's default")
 	ok(DR.OfferBelowPrice("LF summon to Undercity 50s", "Undercity"), "on: a request naming 50s is skipped")
 	local tell = answerFor(a, "price", false)
-	ok(tostring(tell.wuberTip.text):find(a.W.L["Lowest price I accept"], 1, true), "the tooltip names the lowest price setting")
+	ok(tostring(tell.wappiTip.text):find(a.W.L["Lowest price I accept"], 1, true), "the tooltip names the lowest price setting")
 	click(w, a, tell)
 	eq(DR.opts().skipLowOffers, false, "off")
 	ok(not DR.OfferBelowPrice("LF summon to Undercity 50s", "Undercity"), "off: answered, at the driver's own price")
@@ -379,8 +379,8 @@ test("you decide: in Settings the rows the setup asks about carry its mark over 
 		want[name] = nil
 		seen = seen + 1
 		eq(r.markLine and r.markLine:GetText(), a.W.L["You Drive, You Decide"], name .. ": the mark")
-		eq(r.markLine and r.markLine.wuberWeight, "bold", name .. ": the mark is bold")
-		eq(r.title.wuberWeight, "bold", name .. ": the name in the Theme's bold weight")
+		eq(r.markLine and r.markLine.wappiWeight, "bold", name .. ": the mark is bold")
+		eq(r.title.wappiWeight, "bold", name .. ": the name in the Theme's bold weight")
 		local mr, tr = H.rect(r.markLine), H.rect(r.title)
 		ok(mr and tr and mr.b >= tr.b + tr.h - 0.5, name .. ": the mark is over the name")
 		ok(mr.l >= H.rect(r).l and mr.l + mr.w <= H.rect(r).l + H.rect(r).w + 0.5, name .. ": the mark inside its row")
@@ -538,7 +538,7 @@ for _, loc in ipairs(NINE) do
 			for _, r in ipairs(card(a).rows) do
 				if card(a).wide == 440 then eq(r.seg.stacked, false, loc .. ": the answers stand side by side: " .. r.id) end
 			end
-			ok(card(a).intro:GetText() ~= "Click what you want Wuber to do.", loc .. ": translated")
+			ok(card(a).intro:GetText() ~= "Click what you want Wappi to do.", loc .. ": translated")
 			T.clean(w)
 		end
 	end) end)
@@ -559,8 +559,8 @@ end)
 test("you decide: every row has its picture; a row without one leaves no gap", function()
 	local w, a, DR, D = setup()
 	for _, id in ipairs({ "reply", "invite", "price", "leavers", "clickers-none" }) do
-		eq(D.SETUP_ART[id], "Interface\\AddOns\\Wuber\\Media\\drive\\" .. id, "the picture of " .. id)
-		local f = io.open(T.dir .. "/../Wuber/Media/drive/" .. id .. ".tga", "rb")
+		eq(D.SETUP_ART[id], "Interface\\AddOns\\Wappi\\Media\\drive\\" .. id, "the picture of " .. id)
+		local f = io.open(T.dir .. "/../Wappi/Media/drive/" .. id .. ".tga", "rb")
 		ok(f ~= nil, "its file is there: " .. id)
 		if f then f:close() end
 	end

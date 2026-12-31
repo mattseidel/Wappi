@@ -1,11 +1,11 @@
--- Wuber Eats 2.6.4 step 09c: one "Start delivering" button for Mages on the card and in the console.
+-- Wappi Eats 2.6.4 step 09c: one "Start delivering" button for Mages on the card and in the console.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats start delivering"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local MAGE, BUYER = T.ANA, T.BEA
 
--- SendChatMessage counted on a client (before Wuber loads, so any copy Wuber keeps is the spy)
+-- SendChatMessage counted on a client (before Wappi loads, so any copy Wappi keeps is the spy)
 local function spyChat(counter)
 	return function(env)
 		local real = env.SendChatMessage
@@ -85,7 +85,7 @@ test("eats start delivering: while delivering, the console stays open and its De
 	eq(Em.Delivering(), true, "delivering on")
 	eq(card.mageOpen, true, "console open")
 	ok(not H.visible(card.mageBtn), "no Deliver as a Mage button")
-	local con = card.conHolder and card.conHolder.wuberEatsConsole
+	local con = card.conHolder and card.conHolder.wappiEatsConsole
 	ok(con and con.deliver and H.visible(con.deliver), "the Delivering pill shows in the console")
 	m:clickOn(con.deliver)
 	w:advance(0.5)
@@ -136,7 +136,7 @@ test("eats start delivering: Settings Show opens console and does NOT switch Del
 	eq(Em.SignedUp(), false, "Show does not sign up")
 	eq(Em.Delivering(), false, "Show does not start Delivering")
 	ok(not (card.mageBtn and H.visible(card.mageBtn)), "no card button while the console is open (2.8.0, the V4 design: the console is the screen once open; no 'Deliver as a Mage' button on the card)")
-	local con = card.conHolder and card.conHolder.wuberEatsConsole
+	local con = card.conHolder and card.conHolder.wappiEatsConsole
 	ok(con and con.signup and H.visible(con.signup), "Start delivering button waiting inside console")
 	eq(E.text(con.signup.label), L["Start delivering"], "console button reads Start delivering")
 	eq(chat.n, 0, "nothing posted in chat")

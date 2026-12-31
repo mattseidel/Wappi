@@ -1,5 +1,5 @@
 -- The same messages as main: what is asked by the buttons of Ride home that no ride is about: the raid's "Summon me" and
--- its Cancel, an order of Wuber Eats. Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
+-- its Cancel, an order of Wappi Eats. Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
 local T = ...
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
@@ -8,7 +8,7 @@ local ok, eq, H = T.ok, T.eq, T.H
 -- how often a player asked whether a Mage delivers. When it goes changed in 3.0.0 (allowed.lua), so the scripts count it themselves
 local function asks(w, name)
 	local n = 0
-	for _, e in ipairs(X.sent(w, name, "WUBER", "E")) do if e.text:find("^E~1~e1~a~") then n = n + 1 end end
+	for _, e in ipairs(X.sent(w, name, "WAPPI", "E")) do if e.text:find("^E~1~e1~a~") then n = n + 1 end end
 	return n
 end
 
@@ -16,7 +16,7 @@ X.same("a raider asks for a summon and takes it back by the buttons of Ride home
 	local LEAD, RAY = "Lea Dorn", "Ray Ash"
 	w:addBot(LEAD, { spot = "Blackrock Mountain", class = "WARRIOR" })
 	local cal = w:addClient(T.CAL, { spot = "Blackrock Mountain", class = "WARLOCK", shards = 20 })
-	local ray = w:addClient(RAY, { spot = "Orgrimmar", class = "ROGUE", saved = { Wuber = { eatsCard = false } } }) -- (no Eats, so no ask for Mages: that one goes later in 3.0.0 and would move what follows)
+	local ray = w:addClient(RAY, { spot = "Orgrimmar", class = "ROGUE", saved = { Wappi = { eatsCard = false } } }) -- (no Eats, so no ask for Mages: that one goes later in 3.0.0 and would move what follows)
 	local names = { LEAD, T.CAL, RAY }
 	for i = 1, 5 do
 		local n = "Raider R" .. string.char(96 + i)
@@ -48,15 +48,15 @@ X.same("a raider asks for a summon and takes it back by the buttons of Ride home
 	P.clickWords(ray, "Summon me")
 	w:advance(3)
 	eq(asked(), 1, "and on it again")
-end, "WUBERT.HI, WUBERT.RQ 2, WUBERT.RA", nil, {
+end, "WAPPIT.HI, WAPPIT.RQ 2, WAPPIT.RA", nil, {
 	{ "the raid's Request a summon does nothing", "UI/Rider/Home.lua", "local ok, why = call(DRr.RaidAsk)", "local ok, why = true" },
 })
 
 local cardAfter -- seconds until main's card came
-X.same("Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", function(w)
+X.same("Wappi Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", function(w)
 	local WATER, BREAD = 5350, 5349
 	local m = w:addClient(T.ANA, { spot = "Orgrimmar", class = "MAGE", money = 100000 })
-	local b = P.rider(w, T.BEA, { class = "PRIEST", saved = { Wuber = { helperNudgeOff = true } } }) -- (no card of the Helper's before the one of Eats; a class with mana: 3.0.0 starts the others with food)
+	local b = P.rider(w, T.BEA, { class = "PRIEST", saved = { Wappi = { helperNudgeOff = true } } }) -- (no card of the Helper's before the one of Eats; a class with mana: 3.0.0 starts the others with food)
 	T.settle(w)
 	m:setBag(WATER, 80)
 	m:setBag(BREAD, 40)
@@ -66,9 +66,9 @@ X.same("Wuber Eats: an order made with the buttons of the buyer's card, accepted
 	P.idle(w, 60)
 	P.answer(w, b)
 	b.W.UI.Toggle(false)
-	-- main's card comes by itself and its Order button leads to Wuber Eats; this tree brings no card (3.0.0): its buyer presses the mark
+	-- main's card comes by itself and its Order button leads to Wappi Eats; this tree brings no card (3.0.0): its buyer presses the mark
 	-- on the minimap button at that moment
-	local mark = b.W.MIN_PRICE_HEARD and b.env.WuberEatsMinimapMark
+	local mark = b.W.MIN_PRICE_HEARD and b.env.WappiEatsMinimapMark
 	if b.W.MIN_PRICE_HEARD then
 		w:advance(assert(cardAfter, "main's run is the first"))
 		eq(P.sees(b, "Order"), nil, "no card by itself")

@@ -35,10 +35,10 @@ function W.Box() return W.UI.WIDTH + 1 end
 function W.Quiet() return 0 end
 ]]
 local FILES = {
-	["Wuber/A.lua"] = A, ["Wuber/B.lua"] = B, ["Wuber/Wuber.toc"] = "A.lua\nB.lua\n",
+	["Wappi/A.lua"] = A, ["Wappi/B.lua"] = B, ["Wappi/Wappi.toc"] = "A.lua\nB.lua\n",
 	["tests/run.lua"] = 'for _, p in ipairs({ "t/old_test" }) do load(p) end\nlocal NOT_AUTO = { lib = true, fixtures = true, out = true }\n',
 	["tests/harness.lua"] = "return {}\n",
-	["tests/fixtures/alpha-known.txt"] = "Wuber/B.lua | return 0\n",
+	["tests/fixtures/alpha-known.txt"] = "Wappi/B.lua | return 0\n",
 	["tests/fixtures/data.txt"] = "one\n",
 	["tests/safety-tests.txt"] = "safe/* 1\nlater/* 0\n",
 	["tests/lib/deep.lua"] = "return 1\n",
@@ -63,7 +63,7 @@ local FILES = {
 	["tests/t/plain_test.lua"] = "eq(1, 1)\n",
 	["tests/t/pic.txt"] = "a picture\n",
 	["tests/t/old_test.lua"] = "eq(2, 2)\n",
-	["Wuber/Features/Mark/tests/mark_test.lua"] = "eq(3, 3)\n", -- (a feature's test lives in the feature's folder)
+	["Wappi/Features/Mark/tests/mark_test.lua"] = "eq(3, 3)\n", -- (a feature's test lives in the feature's folder)
 }
 local function write(rel, text)
 	if text == nil then os.remove(MINI .. "/" .. rel) return end
@@ -72,7 +72,7 @@ local function write(rel, text)
 	f:close()
 end
 local function folders()
-	local dirs = { "Wuber", "tests/fixtures", "tests/lib", "tests/safe", "tests/t", "tests/new", "rec", "Wuber/Features/Mark/tests" }
+	local dirs = { "Wappi", "tests/fixtures", "tests/lib", "tests/safe", "tests/t", "tests/new", "rec", "Wappi/Features/Mark/tests" }
 	for i, d in ipairs(dirs) do
 		local p = MINI .. "/" .. d
 		dirs[i] = WINDOWS and ('if not exist "' .. p:gsub("/", "\\") .. '" mkdir "' .. p:gsub("/", "\\") .. '"') or ('mkdir -p "' .. p .. '"')
@@ -84,13 +84,13 @@ local function hashes(text) local by = {} for _, f in ipairs(C.functions(text)) 
 local map, made -- the joined map, made once; the folder, once a test
 local function fresh()
 	if not made then folders() made = true end
-	for _, new in ipairs({ "tests/new/x_test.lua", "Wuber/Features/Mark/tests/two_test.lua", "tests/fixtures/gone.txt", "tests/t/extra.txt" }) do write(new, nil) end
+	for _, new in ipairs({ "tests/new/x_test.lua", "Wappi/Features/Mark/tests/two_test.lua", "tests/fixtures/gone.txt", "tests/t/extra.txt" }) do write(new, nil) end
 	for rel, text in pairs(FILES) do write(rel, text) end
 	if map then return end
 	local a, b = hashes(A), hashes(B)
 	local function key(t, want) for k, h in pairs(t) do if k:find(want, 1, true) then return h end end error("no function " .. want) end
 	local mainA, mainB = C.functions(A)[1].hash, C.functions(B)[1].hash
-	local function ran(...) return "ran\tWuber/A.lua\t" .. table.concat({ mainA, ... }, " ") .. "\nran\tWuber/B.lua\t" .. mainB end
+	local function ran(...) return "ran\tWappi/A.lua\t" .. table.concat({ mainA, ... }, " ") .. "\nran\tWappi/B.lua\t" .. mainB end
 	local boot = ran()
 	local parts = {
 		{ "t/fare_test", "", ran(key(a, "Fare"), key(a, "pad")) }, { "t/tip_test", "", ran(key(a, "Tip")) },
@@ -101,7 +101,7 @@ local function fresh()
 		{ "t/help_test", "", "" }, { "t/named_test", "", "" }, { "t/bare_test", "", "" }, { "t/spawn_test", "s", "" }, { "t/memory_test", "m", boot }, { "t/clock_test", "m", boot },
 		{ "t/plain_test", "", "" }, { "t/old_test", "", "miss\ttests/v3_new/retired.txt" }, { "features/Mark/mark_test", "", "" }, { "safe/ride_test", "", "" },
 	}
-	local out = { "record 1", "machinery\ttests/harness.lua", "machinery\tWuber/Wuber.toc", "machinery\ttests/t/old_test.lua", "machinery\ttests/safety-tests.txt", "machinery\ttests/v3_old/retired.txt" }
+	local out = { "record 1", "machinery\ttests/harness.lua", "machinery\tWappi/Wappi.toc", "machinery\ttests/t/old_test.lua", "machinery\ttests/safety-tests.txt", "machinery\ttests/v3_old/retired.txt" }
 	for _, p in ipairs(parts) do
 		out[#out + 1] = "part\t" .. p[1] .. "\t1\t" .. p[2]
 		out[#out + 1] = "read\t" .. C.partFile(p[1])
@@ -151,7 +151,7 @@ end
 
 test("affected tests: nothing changed, or only words and spaces: the safety tests and the ones nobody can judge", function()
 	eq(after(), "", "nothing changed")
-	eq(after({ ["Wuber/A.lua"] = "-- a new line of words\n" .. swap(A, "return pad(n) * 2", "return  pad(n)*2 --[[ twice ]]") }), "", "comments and spaces")
+	eq(after({ ["Wappi/A.lua"] = "-- a new line of words\n" .. swap(A, "return pad(n) * 2", "return  pad(n)*2 --[[ twice ]]") }), "", "comments and spaces")
 end)
 
 test("affected tests: a test file the runner only looked for, and one more line on the safety list, change no other test", function()
@@ -161,33 +161,33 @@ test("affected tests: a test file the runner only looked for, and one more line 
 end)
 
 test("affected tests: a changed function picks the test files it ran in, and the ones that measure", function()
-	eq(after({ ["Wuber/A.lua"] = swap(A, "* 2 end", "* 3 end") }), "t/fare_test t/memory_test", "W.Fare")
-	eq(after({ ["Wuber/A.lua"] = swap(A, "return n + GAP", "return n - GAP") }), "t/fare_test t/memory_test", "a local function under it")
-	eq(after({ ["Wuber/B.lua"] = swap(B, "return W.UI.WIDTH + 1", "return W.UI.WIDTH") }), "t/box_test t/memory_test", "W.Box")
+	eq(after({ ["Wappi/A.lua"] = swap(A, "* 2 end", "* 3 end") }), "t/fare_test t/memory_test", "W.Fare")
+	eq(after({ ["Wappi/A.lua"] = swap(A, "return n + GAP", "return n - GAP") }), "t/fare_test t/memory_test", "a local function under it")
+	eq(after({ ["Wappi/B.lua"] = swap(B, "return W.UI.WIDTH + 1", "return W.UI.WIDTH") }), "t/box_test t/memory_test", "W.Box")
 end)
 
 test("affected tests: a changed value picks the test files whose code writes its name", function()
-	eq(after({ ["Wuber/A.lua"] = swap(A, "GAP = 4", "GAP = 5") }), "t/fare_test t/memory_test", "a local of the file")
-	eq(after({ ["Wuber/A.lua"] = swap(A, "WIDTH = 100", "WIDTH = 90") }), "t/box_test t/memory_test t/pages_test t/patch_test",
+	eq(after({ ["Wappi/A.lua"] = swap(A, "GAP = 4", "GAP = 5") }), "t/fare_test t/memory_test", "a local of the file")
+	eq(after({ ["Wappi/A.lua"] = swap(A, "WIDTH = 100", "WIDTH = 90") }), "t/box_test t/memory_test t/pages_test t/patch_test",
 		"a field: the code of another file, a walk over its table, a test that writes the name")
-	eq(after({ ["Wuber/A.lua"] = swap(A, "UI.WIDTH = 100\n", "") }), "t/box_test t/memory_test t/pages_test t/patch_test", "the field is gone")
-	eq(after({ ["Wuber/A.lua"] = A .. "function UI.New() end\n" }), "t/memory_test t/pages_test", "a new field: only a walk can meet it")
-	eq(after({ ["Wuber/A.lua"] = swap(A, "function W.Tip(n) return n end\n", "") }), "t/memory_test t/tip_test", "a function is gone")
+	eq(after({ ["Wappi/A.lua"] = swap(A, "UI.WIDTH = 100\n", "") }), "t/box_test t/memory_test t/pages_test t/patch_test", "the field is gone")
+	eq(after({ ["Wappi/A.lua"] = A .. "function UI.New() end\n" }), "t/memory_test t/pages_test", "a new field: only a walk can meet it")
+	eq(after({ ["Wappi/A.lua"] = swap(A, "function W.Tip(n) return n end\n", "") }), "t/memory_test t/tip_test", "a function is gone")
 end)
 
 test("affected tests: a changed local is followed through the statements that hand it on, also under its own name", function()
 	-- local STEP (A) -> UI.STEP = STEP (A) -> local STEP = W.UI.STEP (B) -> W.Walk (B)
-	eq(after({ ["Wuber/A.lua"] = swap(A, "local STEP = 7", "local STEP = 8") }), "t/memory_test t/pages_test t/walk_test", "exported and taken in under the same name")
-	eq(after({ ["Wuber/A.lua"] = swap(A, "UI.STEP = STEP", "UI.STEP = 8") }), "t/memory_test t/pages_test t/walk_test", "the export itself")
-	eq(after({ ["Wuber/B.lua"] = swap(B, "local STEP = W.UI.STEP", "local STEP = 7") }), "t/memory_test t/walk_test", "the taking in: nothing before it")
-	eq(after({ ["Wuber/B.lua"] = swap(B, "EDGE = 3", "EDGE = 4") }), "t/edge_test t/memory_test", "through a table")
+	eq(after({ ["Wappi/A.lua"] = swap(A, "local STEP = 7", "local STEP = 8") }), "t/memory_test t/pages_test t/walk_test", "exported and taken in under the same name")
+	eq(after({ ["Wappi/A.lua"] = swap(A, "UI.STEP = STEP", "UI.STEP = 8") }), "t/memory_test t/pages_test t/walk_test", "the export itself")
+	eq(after({ ["Wappi/B.lua"] = swap(B, "local STEP = W.UI.STEP", "local STEP = 7") }), "t/memory_test t/walk_test", "the taking in: nothing before it")
+	eq(after({ ["Wappi/B.lua"] = swap(B, "EDGE = 3", "EDGE = 4") }), "t/edge_test t/memory_test", "through a table")
 end)
 
 test("affected tests: a changed statement that acts while the file loads picks every test file that loaded it", function()
 	local loaders = "t/box_test t/clock_test t/edge_test t/fare_test t/memory_test t/pages_test t/patch_test t/quiet_test t/tip_test t/walk_test"
-	eq(after({ ["Wuber/A.lua"] = swap(A, '"LOGIN"', '"LOGOUT"') }), loaders, "changed")
-	eq(after({ ["Wuber/A.lua"] = A .. "W.UI = nil\nif W.old then W.Fare = nil end\n" }), loaders, "added")
-	eq(after({ ["Wuber/A.lua"] = "local early = ...\n" .. A .. "error(early)\n" }), loaders, "an error at the end")
+	eq(after({ ["Wappi/A.lua"] = swap(A, '"LOGIN"', '"LOGOUT"') }), loaders, "changed")
+	eq(after({ ["Wappi/A.lua"] = A .. "W.UI = nil\nif W.old then W.Fare = nil end\n" }), loaders, "added")
+	eq(after({ ["Wappi/A.lua"] = "local early = ...\n" .. A .. "error(early)\n" }), loaders, "an error at the end")
 end)
 
 test("affected tests: files a test reads, helpers it names (through a helper too), folders it lists, itself, and new ones", function()
@@ -205,12 +205,12 @@ end)
 test("affected tests: every doubt means everything", function()
 	all({ ["tests/run.lua"] = FILES["tests/run.lua"] .. "x = 1\n" }, "machinery", "the runner")
 	all({ ["tests/harness.lua"] = "return { 1 }\n" }, "machinery", "the fake game")
-	all({ ["Wuber/Wuber.toc"] = "B.lua\nA.lua\n" }, "machinery", "the file list")
+	all({ ["Wappi/Wappi.toc"] = "B.lua\nA.lua\n" }, "machinery", "the file list")
 	all({ ["tests/fixtures/gone.txt"] = "here\n" }, "looked for in vain", "a file appears")
 	all({ ["tests/t/pic.txt"] = false }, "a file a test found is gone", "a file goes")
-	all({ ["Wuber/B.lua"] = B .. "local x = (\n" }, "does not compile", "code that cannot be cut up")
-	all({ ["Wuber/B.lua"] = B .. "function W.Open()\n" }, "cannot cut up", "a function without its end")
-	all({ ["Wuber/B.lua"] = B .. 'local s = "return 0"\n' }, "alpha-known", "a line the fake game looks up is there twice")
+	all({ ["Wappi/B.lua"] = B .. "local x = (\n" }, "does not compile", "code that cannot be cut up")
+	all({ ["Wappi/B.lua"] = B .. "function W.Open()\n" }, "cannot cut up", "a function without its end")
+	all({ ["Wappi/B.lua"] = B .. 'local s = "return 0"\n' }, "alpha-known", "a line the fake game looks up is there twice")
 	all({ ["tests/safety-tests.txt"] = "# none\n" }, "no safety test is named", "an empty safety list")
 	all({ ["tests/safety-tests.txt"] = false }, "no safety test is named", "no safety list")
 	all({ ["tests/safety-tests.txt"] = "safe/ride_test\n" }, "a safety test is not there", "a line without its number")
@@ -236,12 +236,12 @@ test("affected tests: the sets of the map come back as they were written", funct
 end)
 
 test("affected tests: a feature's test in the feature's own folder is picked when it is new or changed, and is no addon code", function()
-	local mark, two = "Wuber/Features/Mark/tests/mark_test.lua", "Wuber/Features/Mark/tests/two_test.lua"
+	local mark, two = "Wappi/Features/Mark/tests/mark_test.lua", "Wappi/Features/Mark/tests/two_test.lua"
 	eq(after({ [mark] = "eq(3, 4)\n" }), "features/Mark/mark_test", "changed")
 	eq(after({ [two] = "eq(1, 1)\n" }), "features/Mark/two_test", "new")
 	eq(C.partOf(mark), "features/Mark/mark_test")
 	eq(C.partFile("features/features_test"), "tests/features/features_test.lua", "the tests of the feature folders themselves")
 	eq(C.partOf("tests/lib/files.lua"), nil, "a helper")
 	eq(C.isAddon(mark), false)
-	eq(C.isAddon("Wuber/Features/Mark/Main.lua"), true)
+	eq(C.isAddon("Wappi/Features/Mark/Main.lua"), true)
 end)

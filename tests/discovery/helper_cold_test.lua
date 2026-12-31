@@ -1,4 +1,4 @@
--- Tests for 2.6.5: the Wuber Helper's list as the cold-start seed. A new player with no channel used to ask the founders and
+-- Tests for 2.6.5: the Wappi Helper's list as the cold-start seed. A new player with no channel used to ask the founders and
 -- the same first 8 names of the starter list, 2 a round; a Helper driver who was also a starter name stayed a guess. With
 -- no channel the Helper's drivers are now asked by how lately the Helper heard them (10-minute steps; inside a step each
 -- client shuffles for itself), and a name that bounces is dropped until that driver is heard again.
@@ -32,7 +32,7 @@ local function newRider(w, name, seeds, data, noChannel)
 		allowMissing = true, seeds = seeds and { ["EU-PvE"] = seeds } or nil })
 	if noChannel then c.refuseJoins = 99 end
 	if data then
-		c.env.WuberHelperData = data
+		c.env.WappiHelperData = data
 		c.W.Mod("Net.Discovery").loadHelperList()
 	end
 	return c
@@ -56,7 +56,7 @@ local function coldScene(withHelper)
 	local open = {}
 	for i = 25, 27 do
 		local d = w:addClient(seeds[i], { spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", realm = REALM, allowMissing = true })
-		d:slash("/wuber drive on")
+		d:slash("/wappi drive on")
 		open[#open + 1] = d
 	end
 	local entries = {}
@@ -100,7 +100,7 @@ test("helper cold start: a cold start in a joined, silent channel asks the same 
 		for i = 25, 27 do -- (open drivers who are on no channel: it stays silent)
 			local d = w:addClient(seeds[i], { spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", realm = REALM, allowMissing = true })
 			d.refuseJoins = 99
-			d:slash("/wuber drive on")
+			d:slash("/wappi drive on")
 		end
 		local entries = {} -- (one age step each, so the order is the Helper's and not a draw)
 		for i = 25, 27 do entries[#entries + 1] = { seeds[i], BASE - 600 * (i - 25) } end

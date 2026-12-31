@@ -5,7 +5,7 @@ local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
 local allocKB = dofile(T.dir .. "/lib/alloc.lua")(T.H)
 
--- a D heard on the channel. o: dest, price, state, queue, team, rank, speed (usual summon), hour (WUBER HOUR), ver, ahead
+-- a D heard on the channel. o: dest, price, state, queue, team, rank, speed (usual summon), hour (WAPPI HOUR), ver, ahead
 local function beacon(w, name, o)
 	o = o or {}
 	local f = {}
@@ -23,7 +23,7 @@ local function names(list)
 	for i, d in ipairs(list) do out[i] = (d.d or d.driver or d).name end
 	return table.concat(out, ",")
 end
--- hour: the realm's clock stands inside WUBER HOUR (16:20 to 17:20), else outside it
+-- hour: the realm's clock stands inside WAPPI HOUR (16:20 to 17:20), else outside it
 local function rider(opts, hour)
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, opts)
@@ -102,7 +102,7 @@ test("quiet price: from 1g on a cheap driver is picked like anyone else, however
 	beacon(w, "Aye One", { price = 29000 })
 	local share = offered(r)
 	ok(math.abs((share["Low Lock"] or 0) - 0.5) < 0.16 and math.abs((share["Aye One"] or 0) - 0.5) < 0.16, "2g and 2g 90s share the riders")
-	-- under 1g: last of those who are free, 99s as an older Wuber's 50s
+	-- under 1g: last of those who are free, 99s as an older Wappi's 50s
 	for _, c in ipairs({ { 9900, "3.0.0" }, { 5000, "2.9.10" } }) do
 		beacon(w, "Low Lock", { price = c[1], ver = c[2] })
 		eq(quiet(r), "Low Lock", c[1] .. " is very low")
@@ -167,7 +167,7 @@ test("quiet price: a free driver under 1g is before a dearer one who has riders 
 	end
 end)
 
-test("quiet price: in WUBER HOUR its drivers at 67s are first, before a cheap one, and an older Wuber's 50s stays last", function()
+test("quiet price: in WAPPI HOUR its drivers at 67s are first, before a cheap one, and an older Wappi's 50s stays last", function()
 	local w, r, DL = rider(nil, true)
 	for _, n in ipairs({ "Aye One", "Bee Two", "Cee Three" }) do beacon(w, n, { price = 50000 }) end
 	beacon(w, "Cheap Lock", { price = 10000 })
@@ -177,7 +177,7 @@ test("quiet price: in WUBER HOUR its drivers at 67s are first, before a cheap on
 	eq(DL.OpenFor("Ratchet")[2].name, "Cheap Lock", "then 1g")
 	ok((offered(r)["Hour Lock"] or 0) > 0.99, "for every rider")
 	beacon(w, "Old Lock", { price = 5000, ver = "2.9.10" })
-	eq(quiet(r), "Old Lock", "50s of an older Wuber, not in the hour")
+	eq(quiet(r), "Old Lock", "50s of an older Wappi, not in the hour")
 	local list = DL.OpenFor("Ratchet")
 	eq(list[1].name, "Hour Lock", "the hour's driver is still first")
 	eq(list[#list].name, "Old Lock", "and 50s last")
@@ -185,8 +185,8 @@ test("quiet price: in WUBER HOUR its drivers at 67s are first, before a cheap on
 	T.clean(w)
 end)
 
-test("quiet price: never a favourite, WUBER HOUR, or a guild ride on the house", function()
-	-- (2.9.6) the hour's mark counts while it is WUBER HOUR by the realm's clock, and at no other time
+test("quiet price: never a favourite, WAPPI HOUR, or a guild ride on the house", function()
+	-- (2.9.6) the hour's mark counts while it is WAPPI HOUR by the realm's clock, and at no other time
 	local w0, r0 = rider()
 	beacon(w0, "Fair Lock", { price = 20000 })
 	beacon(w0, "Hour Lock", { price = 6700, hour = true })
@@ -196,7 +196,7 @@ test("quiet price: never a favourite, WUBER HOUR, or a guild ride on the house",
 	beacon(w, "Fair Lock", { price = 20000 })
 	beacon(w, "Low Lock", { price = 5000 })
 	beacon(w, "Hour Lock", { price = 6700, hour = true })
-	eq(quiet(r), "Low Lock", "WUBER HOUR's 67s is not a low fare")
+	eq(quiet(r), "Low Lock", "WAPPI HOUR's 67s is not a low fare")
 	r.W.ToggleFav("Low Lock")
 	eq(quiet(r), "", "a favourite never is")
 	r.W.ToggleFav("Low Lock")
@@ -323,7 +323,7 @@ test("quiet price: every page's list of drivers follows the rider's sort: last u
 	bar.SetOrder("best")
 	eq(names(UI.Drivers()), "Fair Lock,Dear Lock,Low Lock,Busy Lock,Shut Lock", "Best: behind the others who are open")
 	eq(names(UI.Drivers()), names(DL.Sorted("list")), "the same order as the engine's")
-	eq(names(UI.Drivers()), names(DL.Sorted("best")), "and nobody with a VIG mark: the order Wuber picks by")
+	eq(names(UI.Drivers()), names(DL.Sorted("best")), "and nobody with a VIG mark: the order Wappi picks by")
 	bar.SetOrder("price")
 	eq(names(UI.Drivers()), "Low Lock,Fair Lock,Dear Lock,Busy Lock,Shut Lock", "Price: where the fare belongs")
 	bar.SetOrder("ready")

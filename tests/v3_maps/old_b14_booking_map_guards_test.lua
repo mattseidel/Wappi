@@ -4,10 +4,10 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Map/Route.lua guards
+-- Wappi/UI/Map/Route.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Map/Route.lua:113 (swap or->and: RouteDraw hides route shorter than gapPx)
+-- guards Wappi/UI/Map/Route.lua:113 (swap or->and: RouteDraw hides route shorter than gapPx)
 test("mutation b14 booking Map Route hides route when too short or outside clip", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -26,8 +26,8 @@ test("mutation b14 booking Map Route hides route when too short or outside clip"
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Route.lua:138 (cmp ==->~=: RouteDraw fades first two dots)
--- guards Wuber/UI/Map/Route.lua:170 (swap and->or: RouteDraw skips anim:Play when ReduceMotion is on)
+-- guards Wappi/UI/Map/Route.lua:138 (cmp ==->~=: RouteDraw fades first two dots)
+-- guards Wappi/UI/Map/Route.lua:170 (swap and->or: RouteDraw skips anim:Play when ReduceMotion is on)
 test("mutation b14 booking Map Route caps dots at MAX_DOTS, fades first dots, and obeys ReduceMotion", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -67,7 +67,7 @@ test("mutation b14 booking Map Route caps dots at MAX_DOTS, fades first dots, an
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Route.lua:148 (if cond negated: UpdateRoute hides destination ring when off-screen)
+-- guards Wappi/UI/Map/Route.lua:148 (if cond negated: UpdateRoute hides destination ring when off-screen)
 test("mutation b14 booking Map Route hides destination ring when destination is outside ViewRect", function()
 	local w = T.newWorld()
 	local r = T.rider(w, nil, { spot = "Undercity" })
@@ -95,7 +95,7 @@ test("mutation b14 booking Map Route hides destination ring when destination is 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Route.lua:205 (if cond negated: RouteEnds uses driver spot only on place map)
+-- guards Wappi/UI/Map/Route.lua:205 (if cond negated: RouteEnds uses driver spot only on place map)
 test("mutation b14 booking Map Route UpdateRoute hides cross-continent route and uses driver spot on same map", function()
 	local w = T.newWorld()
 	local r = T.rider(w, nil, { spot = "Undercity" })
@@ -131,8 +131,8 @@ test("mutation b14 booking Map Route UpdateRoute hides cross-continent route and
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Route.lua:310 (if cond negated: RouteOnPanel hides existing route on invalid XY)
--- guards Wuber/UI/Map/Route.lua:322 (local value -> nil: RouteOnPanel caps frame level at 9000)
+-- guards Wappi/UI/Map/Route.lua:310 (if cond negated: RouteOnPanel hides existing route on invalid XY)
+-- guards Wappi/UI/Map/Route.lua:322 (local value -> nil: RouteOnPanel caps frame level at 9000)
 test("mutation b14 booking Map Route RouteOnPanel hides on invalid XY and caps frame level at 9000", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -152,12 +152,12 @@ test("mutation b14 booking Map Route RouteOnPanel hides on invalid XY and caps f
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Map/Base.lua guards
+-- Wappi/UI/Map/Base.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Map/Base.lua:212 (return -> nil: PinsOn returns true by default and false when mapPins==false)
--- guards Wuber/UI/Map/Base.lua:221 (swap and->or: OM requires api.major == 1)
--- guards Wuber/UI/Map/Base.lua:228 (swap and->or: OMHas checks api.version >= version)
+-- guards Wappi/UI/Map/Base.lua:212 (return -> nil: PinsOn returns true by default and false when mapPins==false)
+-- guards Wappi/UI/Map/Base.lua:221 (swap and->or: OM requires api.major == 1)
+-- guards Wappi/UI/Map/Base.lua:228 (swap and->or: OMHas checks api.version >= version)
 test("mutation b14 booking Map Base PinsOn and OpenMap version checks", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -180,8 +180,8 @@ test("mutation b14 booking Map Base PinsOn and OpenMap version checks", function
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Base.lua:309 (swap or->and: MapXY returns nil across continents)
--- guards Wuber/UI/Map/Base.lua:322 (swap or->and: BlizzardPos returns nil outside 0..1)
+-- guards Wappi/UI/Map/Base.lua:309 (swap or->and: MapXY returns nil across continents)
+-- guards Wappi/UI/Map/Base.lua:322 (swap or->and: BlizzardPos returns nil outside 0..1)
 test("mutation b14 booking Map Base MapXY rejects cross-continent and BlizzardPos rejects out-of-bounds", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -203,7 +203,7 @@ test("mutation b14 booking Map Base MapXY rejects cross-continent and BlizzardPo
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Base.lua:354 (swap and->or: Drivers filters out hidden drivers)
+-- guards Wappi/UI/Map/Base.lua:354 (swap and->or: Drivers filters out hidden drivers)
 test("mutation b14 booking Map Base Drivers filters out hidden drivers", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -225,9 +225,9 @@ test("mutation b14 booking Map Base Drivers filters out hidden drivers", functio
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Base.lua:391 (drop statement: PriceRanks sorts prices ascending)
--- guards Wuber/UI/Map/Base.lua:409 (swap or->and: Prominence returns 0.7 for single open driver)
--- guards Wuber/UI/Map/Base.lua:410 (return -> nil: Prominence ranks cheaper open drivers higher)
+-- guards Wappi/UI/Map/Base.lua:391 (drop statement: PriceRanks sorts prices ascending)
+-- guards Wappi/UI/Map/Base.lua:409 (swap or->and: Prominence returns 0.7 for single open driver)
+-- guards Wappi/UI/Map/Base.lua:410 (return -> nil: Prominence ranks cheaper open drivers higher)
 test("mutation b14 booking Map Base PriceRanks and Prominence rank cheaper open drivers higher", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -250,7 +250,7 @@ test("mutation b14 booking Map Base PriceRanks and Prominence rank cheaper open 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Base.lua:435 (swap and->or: BadgeInfo prefixes bare texture names with Media path)
+-- guards Wappi/UI/Map/Base.lua:435 (swap and->or: BadgeInfo prefixes bare texture names with Media path)
 test("mutation b14 booking Map Base BadgeInfo prefixes bare texture names", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -264,15 +264,15 @@ test("mutation b14 booking Map Base BadgeInfo prefixes bare texture names", func
 		full = { name = "Full", tex = "Interface\\Icons\\INV_Misc_Coin_01" },
 	}
 	local b1 = BaseMod.BadgeInfo("bare")
-	eq(b1.tex, "Interface\\AddOns\\Wuber\\Media\\badge_skull", "bare texture gets Media prefix")
+	eq(b1.tex, "Interface\\AddOns\\Wappi\\Media\\badge_skull", "bare texture gets Media prefix")
 	local b2 = BaseMod.BadgeInfo("full")
 	eq(b2.tex, "Interface\\Icons\\INV_Misc_Coin_01", "full path kept as-is")
 	W.BADGES = origB
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Base.lua:144 (swap or->and: TopClickable picks highest strata/level)
--- guards Wuber/UI/Map/Base.lua:168 (local value -> nil: ClickOver fires up only when pressed and released on same frame)
+-- guards Wappi/UI/Map/Base.lua:144 (swap or->and: TopClickable picks highest strata/level)
+-- guards Wappi/UI/Map/Base.lua:168 (local value -> nil: ClickOver fires up only when pressed and released on same frame)
 test("mutation b14 booking Map Base ClickOver picks topmost frame and requires matching press/release", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

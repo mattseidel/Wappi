@@ -58,7 +58,7 @@ local function makeWorld(opts)
 		class = class,
 		simple = opts.simple,
 		crewRule = true,
-		saved = { Wuber = { chars = savedChars } },
+		saved = { Wappi = { chars = savedChars } },
 	})
 	d.crewRule = true
 	w:addBot(C1, { spot = SPOT, class = "MAGE" })
@@ -103,10 +103,10 @@ local function injectOpenDriver(w, name, dest, state)
 end
 
 local function minimapHoverLines(d)
-	local mm = d.env.WuberMinimapButton
-	ok(mm ~= nil, "WuberMinimapButton exists")
+	local mm = d.env.WappiMinimapButton
+	ok(mm ~= nil, "WappiMinimapButton exists")
 	H.state[mm].scripts.OnEnter(mm)
-	local card = d.env.WuberTip
+	local card = d.env.WappiTip
 	local out = {}
 	if card and card:IsShown() then
 		for _, l in ipairs(card.lines or {}) do
@@ -136,7 +136,7 @@ end
 
 test("riders looking: 1 ask gives none; 2 Q asks give gold dot, hover line, Drive tab mark, and never a notice", function()
 	local w, d, notices = makeWorld()
-	local mm = d.env.WuberMinimapButton
+	local mm = d.env.WappiMinimapButton
 	d.W.db.coach = true
 	d.W.Char().frontDoor = true
 	d.W.UI.Toggle(true)
@@ -181,7 +181,7 @@ end)
 
 test("riders looking (12 Dec places): BusyZones + Bounty merged busiest first, deduplicated per rider, open driver's place left out, and N more at 5 in the hover", function()
 	local w, d, notices = makeWorld()
-	local mm = d.env.WuberMinimapButton
+	local mm = d.env.WappiMinimapButton
 	local oldMetrics = H.textMetrics
 	H.textMetrics = dofile("tools/preview/textlayout.lua")
 	local okM, errM = pcall(function()
@@ -265,7 +265,7 @@ end)
 test("riders looking: Settings switch 'Tell me when riders are waiting' (default on) and all guards (open, combat, instance, non-Warlock, follower) tested both ways", function()
 	local w, d, notices = makeWorld()
 	local W, DR, D = d.W, d.W.Drive, d.W.Driver
-	local mm = d.env.WuberMinimapButton
+	local mm = d.env.WappiMinimapButton
 
 	-- Open Settings > Driving: switch is there and ON by default
 	W.db.coach = true
@@ -368,25 +368,25 @@ test("riders looking: Settings switch 'Tell me when riders are waiting' (default
 	askQ(wMage, R1)
 	askQ(wMage, R2)
 	wMage:advance(1)
-	ok(not (dMage.env.WuberMinimapButton.wantedDot and dMage.env.WuberMinimapButton.wantedDot:IsShown()), "non-Warlock: no dot")
+	ok(not (dMage.env.WappiMinimapButton.wantedDot and dMage.env.WappiMinimapButton.wantedDot:IsShown()), "non-Warlock: no dot")
 	T.clean(wMage)
 
 	local wFol, dFol = makeWorld({ captain = "Zed Driver" })
 	askQ(wFol, R1)
 	askQ(wFol, R2)
 	wFol:advance(1)
-	ok(not (dFol.env.WuberMinimapButton.wantedDot and dFol.env.WuberMinimapButton.wantedDot:IsShown()), "follower Warlock: no dot")
+	ok(not (dFol.env.WappiMinimapButton.wantedDot and dFol.env.WappiMinimapButton.wantedDot:IsShown()), "follower Warlock: no dot")
 	dFol.W.Drive.char().captain = ""
 	askQ(wFol, R3)
 	wFol:advance(1)
-	ok(dFol.env.WuberMinimapButton.wantedDot and dFol.env.WuberMinimapButton.wantedDot:IsShown(), "promoted to captain: dot shows")
+	ok(dFol.env.WappiMinimapButton.wantedDot and dFol.env.WappiMinimapButton.wantedDot:IsShown(), "promoted to captain: dot shows")
 	T.clean(wFol)
 end)
 
 test("riders looking: turning off drive.watchBounty excludes already-received Bounty wishes while keeping BusyZones asks", function()
 	local w, d, notices = makeWorld({ grouped = false })
 	local W = d.W
-	local mm = d.env.WuberMinimapButton
+	local mm = d.env.WappiMinimapButton
 	W.db.coach = true
 	W.Char().frontDoor = true
 	W.UI.Toggle(true)
@@ -469,7 +469,7 @@ end)
 test("riders looking: Simple-mode Warlock sees and toggles Tell me when riders are waiting with its own tooltip", function()
 	local w, d, notices = makeWorld({ simple = true, neverDrove = true })
 	local W = d.W
-	local mm = d.env.WuberMinimapButton
+	local mm = d.env.WappiMinimapButton
 	eq(W.Advanced(), false, "Warlock is in Simple mode")
 
 	W.UI.Toggle(true)
@@ -480,10 +480,10 @@ test("riders looking: Simple-mode Warlock sees and toggles Tell me when riders a
 	local st = W.UI.settings
 	local ctl = st and st.controls and st.controls.ridersWaiting
 	ok(ctl ~= nil and H.visible(ctl), "ridersWaiting switch is visible in Simple mode Settings > Driving")
-	local tipText = tostring(ctl and ctl.wuberTip and ctl.wuberTip.text or "")
+	local tipText = tostring(ctl and ctl.wappiTip and ctl.wappiTip.text or "")
 	ok(tipText:find("minimap button", 1, true) ~= nil and tipText:find("Off: no dot.", 1, true) ~= nil,
 		"tooltip describes the riders-waiting nudge: " .. tipText)
-	ok(tipText:find("Wuber does not know where riders stand", 1, true) == nil,
+	ok(tipText:find("Wappi does not know where riders stand", 1, true) == nil,
 		"tooltip does not reuse BusyZones explanation")
 
 	d:scrollIntoView(ctl)

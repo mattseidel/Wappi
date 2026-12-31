@@ -22,7 +22,7 @@ local function driver(own)
 	w.channel = d.W.CHANNEL
 	return w, d, b
 end
--- (a whisper to somebody the game does not know tells Wuber that they are gone)
+-- (a whisper to somebody the game does not know tells Wappi that they are gone)
 local function there(w, name)
 	if name:find("^%a+ %a+$") and not w:player(name) then w:addBot(name) end
 end
@@ -139,7 +139,7 @@ test("call: the first three in the rider's own order answer the first try, the o
 	T.clean(w)
 end)
 
-test("call: marks, WUBER HOUR, close fares and very low ones stand as in a rider's booking", function()
+test("call: marks, WAPPI HOUR, close fares and very low ones stand as in a rider's booking", function()
 	-- three free drivers stand before me, or not: then the first try gets no offer, or one
 	local function answers(own, others, prepare)
 		local w, d = driver(own)

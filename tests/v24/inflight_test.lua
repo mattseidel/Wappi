@@ -1,4 +1,4 @@
--- Wuber 2.4, part 6: W.OnTaxi, W.FlightLeft and dropping summoned flights. (3.0.0) No offer comes up in the air. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, part 6: W.OnTaxi, W.FlightLeft and dropping summoned flights. (3.0.0) No offer comes up in the air. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -118,7 +118,7 @@ test("v24 inflight: nothing comes up in the air, with an open driver to where th
 		w:advance(10)
 		eq(onScreen(), before, "nothing comes up")
 	end
-	eq(r.env.WuberInFlight, nil, "the card is not made at all")
+	eq(r.env.WappiInFlight, nil, "the card is not made at all")
 	eq(#w.errors, 0, table.concat(w.errors, "\n"))
 	T.clean(w)
 end)

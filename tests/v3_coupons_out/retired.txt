@@ -5,7 +5,7 @@ tests/drive/raincheck_test.lua  rainchecks are gone; its two cases about any rid
 tests/gallery/screens/moments_offer.lua  the gallery's scene of the raincheck offer, which is gone
 tests/layout/coupon_screens.lua  the layout scenes of coupons, which are gone
 tests/mayopen/mo_c_raincheck_test.lua  rainchecks are gone (3.0.0), and it looked at nothing else
-tests/net/raincheck_test.lua  rainchecks are gone (3.0.0): what an older Wuber still sends about them is in tests/v300/no_coupons_old_players_test.lua
+tests/net/raincheck_test.lua  rainchecks are gone (3.0.0): what an older Wappi still sends about them is in tests/v300/no_coupons_old_players_test.lua
 tests/p242/c_raincheck_test.lua  rainchecks are gone (3.0.0), and it looked at nothing else
 tests/pi282/drive_raincheck_test.lua  rainchecks are gone (3.0.0), and it looked at nothing else
 tests/promises/raincheck.lua  the promises about rainchecks, which are gone

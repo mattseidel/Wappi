@@ -20,7 +20,7 @@ local function rrDB()
 end
 
 -- guard: was pending since #231, the after-reload half of scenario 14
-test("scenario 14 (after the reload): the retire card reloads into Wuber alone: no RR, no lock, the import kept", function()
+test("scenario 14 (after the reload): the retire card reloads into Wappi alone: no RR, no lock, the import kept", function()
 	local w = T.newWorld()
 	local c = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", loadRR = "1.4.1", saved = { RitualRides = rrDB() } })
 	c.W.Char().wizard = true

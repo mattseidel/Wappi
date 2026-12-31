@@ -18,7 +18,7 @@ test("fr.k2: HUNT-132 a narrow route header puts the tag on its own row, nothing
 	h:Set("Undercity", "Ratchet", "zeppelin")
 	ok(h.from:IsTruncated() ~= true, "the origin is whole")
 	ok(h.to:IsTruncated() ~= true, "the destination is whole")
-	eq(h.from.wuberText or h.from:GetText(), "Undercity", "the origin's words")
+	eq(h.from.wappiText or h.from:GetText(), "Undercity", "the origin's words")
 	ok(h.via:IsShown(), "the tag is shown")
 	ok(h.viaBelow, "on a row of its own")
 	ok(h:GetHeight() > oneRowH and h:GetHeight() <= oneRowH + 32, "the pill grew by the tag's row (" .. h:GetHeight() .. " vs " .. oneRowH .. ")")

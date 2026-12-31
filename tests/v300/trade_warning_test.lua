@@ -41,7 +41,7 @@ end
 local function has(r, text) return #r:findText(text, nil, true) > 0 end
 -- which strips are up: "red", "gold", "both" or "none"
 local function strips(r)
-	local red, gold = has(r, WRONG), has(r, "Wuber: ")
+	local red, gold = has(r, WRONG), has(r, "Wappi: ")
 	return red and gold and "both" or red and "red" or gold and "gold" or "none"
 end
 
@@ -97,8 +97,8 @@ test("v300 trade warning: the same corner, width and layer as the pay strip, and
 	end
 	open(w, r, MIA)
 	w:advance(1)
-	local gold = place(strip("Wuber: "))
-	ok(not H.visible(strip("Wuber: ").ground.parts.M), "the pay strip has no ground of its own")
+	local gold = place(strip("Wappi: "))
+	ok(not H.visible(strip("Wappi: ").ground.parts.M), "the pay strip has no ground of its own")
 	close(w, r)
 	open(w, r, SLY)
 	w:advance(1)
@@ -248,7 +248,7 @@ test("v300 trade warning: the words fit in every language, with long names, and 
 		ok(found, loc .. ": the words")
 		local card = found
 		while card:GetParent() ~= r.env.TradeFrame do card = card:GetParent() end
-		eq(card.wuberSurface.kind, "alert", loc .. ": a red card")
+		eq(card.wappiSurface.kind, "alert", loc .. ": a red card")
 		ok(found:GetNumLines() <= 3, loc .. ": " .. found:GetNumLines() .. " lines")
 		ok(not found:IsTruncated(), loc .. ": cut")
 		ok(found:GetStringHeight() <= card:GetHeight() - 12, loc .. ": " .. found:GetStringHeight() .. " high in " .. card:GetHeight())
@@ -287,7 +287,7 @@ local function quiet(w, r, name, why)
 	for _ = 1, 5 do
 		local n = #r:findText(WRONG, nil, true)
 		ok(n <= 1, why .. ": the toast alone")
-		ok(not has(r, "Wuber: "), why .. ": no pay strip")
+		ok(not has(r, "Wappi: "), why .. ": no pay strip")
 		w:advance(1)
 	end
 	eq(strips(r), "none", why .. ": nothing stays")
@@ -380,7 +380,7 @@ test("v300 trade warning: a stranger who joins the group while the trade is open
 	eq(strips(r), "red")
 	w:join(w:player(MIA), w:player(SLY))
 	w:advance(0.2)
-	ok(not has(r, "Wuber: "), "no pay strip")
+	ok(not has(r, "Wappi: "), "no pay strip")
 	w:advance(5)
 	eq(strips(r), "none", "in the group now")
 	w:leave(SLY)

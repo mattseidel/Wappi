@@ -1,4 +1,4 @@
--- Horde's silently killed first name (WuberRideH, once WuberNet) (the maintainer's in-game check, 13 Dec 2026, tests 9 and 9b): /join of it does
+-- Horde's silently killed first name (WappiRideH, once WappiNet) (the maintainer's in-game check, 13 Dec 2026, tests 9 and 9b): /join of it does
 -- nothing at all. GetChannelName stays 0, a send to id 0 answers 7, and the game prints no notice. GetChannelList may
 -- still list the name, or may not. The unit harness's w:disableChannel is the other kind (listed, deaf, NOT_ALLOWED_IN_CHANNEL),
 -- so this file fakes the silent kind itself. Spec v4 B8 (the control steps on past a name that does not let her in; no sign within
@@ -12,21 +12,21 @@ local EU = "CAMWOW EU5 Realm 5 PvE"
 
 local function chan(c) return c.W.Mod("Net.Channels") end
 
--- The game of 13 Dec: a Horde join of the first name (WuberRideH) silently does nothing. listed: the name still shows in GetChannelList
+-- The game of 13 Dec: a Horde join of the first name (WappiRideH) silently does nothing. listed: the name still shows in GetChannelList
 -- with id 0 (as in test 9); else it is not listed at all.
 local function silentKill(w, listed)
 	local real = w.joinChannel
 	function w.joinChannel(self, client, name)
-		if type(name) == "string" and name:lower() == "wuberrideh" and (client.player.faction or "Horde") == "Horde" then
+		if type(name) == "string" and name:lower() == "wappirideh" and (client.player.faction or "Horde") == "Horde" then
 			client.joinCalls = (client.joinCalls or 0) + 1
 			if listed then
-				for _, c in ipairs(client.player.channels) do if c.name:lower() == "wuberrideh" then return end end
+				for _, c in ipairs(client.player.channels) do if c.name:lower() == "wappirideh" then return end end
 				local used = {}
 				for _, c in ipairs(client.player.channels) do used[c.index] = true end
 				local i = 1
 				while used[i] do i = i + 1 end
 				-- (pending for good: listed, but GetChannelName gives 0)
-				table.insert(client.player.channels, { index = i, name = "WuberRideH", pending = true, deaf = true })
+				table.insert(client.player.channels, { index = i, name = "WappiRideH", pending = true, deaf = true })
 				table.sort(client.player.channels, function(a, b) return a.index < b.index end)
 			end
 			return
@@ -36,7 +36,7 @@ local function silentKill(w, listed)
 end
 
 local function speaking(c)
-	return c.W.OnNetwork() and type(c.W.CHANNEL) == "string" and c.W.CHANNEL:lower() ~= "wuberrideh"
+	return c.W.OnNetwork() and type(c.W.CHANNEL) == "string" and c.W.CHANNEL:lower() ~= "wappirideh"
 end
 
 test("Horde: a first-name join that gives id 0 and no notice moves to the next name within 45 s, and riders follow", function()
@@ -100,7 +100,7 @@ local KINDS = {
 		function w.joinChannel(self, client, name)
 			real(self, client, name)
 			if hordeClient(client) then
-				for _, c in ipairs(client.player.channels) do if c.name:lower() == "wuberrideh" then c.deaf = true end end
+				for _, c in ipairs(client.player.channels) do if c.name:lower() == "wappirideh" then c.deaf = true end end
 			end
 		end
 	end,
@@ -113,12 +113,12 @@ local KINDS = {
 			joining = false
 		end
 		function w.channelDisabledFor(self, client, name)
-			if not joining and tostring(name):lower() == "wuberrideh" and hordeClient(client) then return true end
+			if not joining and tostring(name):lower() == "wappirideh" and hordeClient(client) then return true end
 			return realOff(self, client, name)
 		end
 	end,
 	-- every join is answered NOT_ALLOWED_IN_CHANNEL, every send 7
-	refused = function(w) w:disableChannel("WuberRideH", hordeClient) end,
+	refused = function(w) w:disableChannel("WappiRideH", hordeClient) end,
 }
 
 local function cold(kind)

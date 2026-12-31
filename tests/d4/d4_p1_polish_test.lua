@@ -1,6 +1,6 @@
 -- Design round 4, group P1: two polish items from the merged pictures.
 -- 1. the ride page's portal: nothing of the page crosses the edge under the header row (3.0.0: the page starts there; it was a dark bar).
--- 2. Wuber's tip card (WuberTip) has a one-pixel outline in the line token's colour, so it reads on any card2 background.
+-- 2. Wappi's tip card (WappiTip) has a one-pixel outline in the line token's colour, so it reads on any card2 background.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -66,7 +66,7 @@ for _, founder in ipairs({ false, true }) do
 	end)
 end
 
-test("d4 p1: Wuber's tip card has a one-pixel outline in the line token's colour at full alpha, round its card2 fill", function()
+test("d4 p1: Wappi's tip card has a one-pixel outline in the line token's colour at full alpha, round its card2 fill", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(5)
@@ -75,7 +75,7 @@ test("d4 p1: Wuber's tip card has a one-pixel outline in the line token's colour
 	f:SetSize(120, 30)
 	c.W.Theme.Tip(f, "A title", "One plain sentence.")
 	S[f].scripts.OnEnter(f)
-	local card = c.env.WuberTip
+	local card = c.env.WappiTip
 	ok(card and H.visible(card), "the tip shows")
 	local line, raised = c.W.Theme.C.line, c.W.Theme.C.raised
 	local function near(col, want) return col and math.abs(col[1] - want[1]) < 0.01 and math.abs(col[2] - want[2]) < 0.01 and math.abs(col[3] - want[3]) < 0.01 end

@@ -1,5 +1,5 @@
--- Mutation guard tests for Wuber/Net/Inbox.lua,
--- Wuber/Net/Discovery.lua, Wuber/Drive/AutoLines.lua, and Wuber/Drive/Cut.lua.
+-- Mutation guard tests for Wappi/Net/Inbox.lua,
+-- Wappi/Net/Discovery.lua, Wappi/Drive/AutoLines.lua, and Wappi/Drive/Cut.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -19,12 +19,12 @@ local function setupDriver(name, spot)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/Net/Inbox.lua guards
+-- Wappi/Net/Inbox.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Net/Inbox.lua:62 (cmp ~=->==: channel-kind D over PARTY is accepted instead of ignored)
--- guards Wuber/Net/Inbox.lua:63 (cmp ~=->==: whisper-only kind B over CHANNEL is accepted instead of ignored)
--- guards Wuber/Net/Inbox.lua:112 (drop statement: whisper kind B fails to record fb.booked and clear fb.riders)
+-- guards Wappi/Net/Inbox.lua:62 (cmp ~=->==: channel-kind D over PARTY is accepted instead of ignored)
+-- guards Wappi/Net/Inbox.lua:63 (cmp ~=->==: whisper-only kind B over CHANNEL is accepted instead of ignored)
+-- guards Wappi/Net/Inbox.lua:112 (drop statement: whisper kind B fails to record fb.booked and clear fb.riders)
 test("mutation b17 inbox enforces channel vs whisper trust and records B booking", function()
 	local w, c, W = setupClient()
 	local fb = W.Mod("Net.Base").fb
@@ -47,8 +47,8 @@ test("mutation b17 inbox enforces channel vs whisper trust and records B booking
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Inbox.lua:162 (cmp ==->~=: own PASSWORD_CHANGED notice triggers channelPassword(false))
--- guards Wuber/Net/Inbox.lua:169 (cmp ==->~=: WRONG_PASSWORD notice does not trigger channelPassword(true))
+-- guards Wappi/Net/Inbox.lua:162 (cmp ==->~=: own PASSWORD_CHANGED notice triggers channelPassword(false))
+-- guards Wappi/Net/Inbox.lua:169 (cmp ==->~=: WRONG_PASSWORD notice does not trigger channelPassword(true))
 test("mutation b17 inbox ignores self PASSWORD_CHANGED and handles WRONG_PASSWORD", function()
 	local w, c, W = setupClient()
 	local BaseMod = W.Mod("Net.Base")
@@ -71,11 +71,11 @@ end)
 
 
 ---------------------------------------------------------------------------
--- Wuber/Net/Discovery.lua guards
+-- Wappi/Net/Discovery.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Net/Discovery.lua:161 (cmp >->=: prunePeers fails to cap contacts at PEERS_MAX)
--- guards Wuber/Net/Discovery.lua:164 (cmp <-->=: prunePeers evicts newest instead of oldest)
+-- guards Wappi/Net/Discovery.lua:161 (cmp >->=: prunePeers fails to cap contacts at PEERS_MAX)
+-- guards Wappi/Net/Discovery.lua:164 (cmp <-->=: prunePeers evicts newest instead of oldest)
 test("mutation b17 discovery Contacts caps at PEERS_MAX and evicts oldest", function()
 	local w, c, W = setupClient()
 	local NETK = W.Mod("Net.Base").NETK
@@ -100,7 +100,7 @@ test("mutation b17 discovery Contacts caps at PEERS_MAX and evicts oldest", func
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:194 (swap and->or: founders kept in KnownDrivers off founder ruleset)
+-- guards Wappi/Net/Discovery.lua:194 (swap and->or: founders kept in KnownDrivers off founder ruleset)
 test("mutation b17 discovery KnownDrivers excludes founders off founder ruleset", function()
 	local w, c, W = setupClient()
 	local origOnFounder = W.OnFounderRuleset
@@ -121,8 +121,8 @@ test("mutation b17 discovery KnownDrivers excludes founders off founder ruleset"
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua:489 (cmp >->=: PruneDirectory keeps expired or future-dated entries)
--- guards Wuber/Net/Discovery.lua:544 (cmp >->=: DirectoryNames exceeds MAX_BYTES 250-byte limit)
+-- guards Wappi/Net/Discovery.lua:489 (cmp >->=: PruneDirectory keeps expired or future-dated entries)
+-- guards Wappi/Net/Discovery.lua:544 (cmp >->=: DirectoryNames exceeds MAX_BYTES 250-byte limit)
 test("mutation b17 discovery PruneDirectory and DirectoryNames enforce TTL and 250-byte cap", function()
 	local w, c, W = setupClient()
 	local NETK = W.Mod("Net.Base").NETK
@@ -152,10 +152,10 @@ test("mutation b17 discovery PruneDirectory and DirectoryNames enforce TTL and 2
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/AutoLines.lua guards
+-- Wappi/Drive/AutoLines.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/AutoLines.lua:93 (cmp ~=->==: SetLineOn(kind, false) creates empty d.lines table)
+-- guards Wappi/Drive/AutoLines.lua:93 (cmp ~=->==: SetLineOn(kind, false) creates empty d.lines table)
 test("mutation b17 autolines SetLineOn false does not create saved lines table", function()
 	local w, d, W, DR = setupDriver()
 	W.db.drive.lines = nil
@@ -166,10 +166,10 @@ test("mutation b17 autolines SetLineOn false does not create saved lines table",
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoLines.lua:109 (cmp <-->=: paced allows whisper under global L.gap)
--- guards Wuber/Drive/AutoLines.lua:111 (cmp <-->=: paced allows second line to same person under L.person)
--- guards Wuber/Drive/AutoLines.lua:125 (swap and->or: unclear whisper customer accepted by CanLine)
--- guards Wuber/Drive/AutoLines.lua:233 (cmp >->=: TryLine sends whisper longer than 255 bytes)
+-- guards Wappi/Drive/AutoLines.lua:109 (cmp <-->=: paced allows whisper under global L.gap)
+-- guards Wappi/Drive/AutoLines.lua:111 (cmp <-->=: paced allows second line to same person under L.person)
+-- guards Wappi/Drive/AutoLines.lua:125 (swap and->or: unclear whisper customer accepted by CanLine)
+-- guards Wappi/Drive/AutoLines.lua:233 (cmp >->=: TryLine sends whisper longer than 255 bytes)
 test("mutation b17 autolines CanLine and TryLine enforce sender trust, pacing and 255-byte limit", function()
 	local w, d, W, DR = setupDriver()
 	DR.SetOpen(true)
@@ -183,7 +183,7 @@ test("mutation b17 autolines CanLine and TryLine enforce sender trust, pacing an
 	}
 	DR.customers[key] = c
 	DR.units[key] = "party1"
-	-- Unclear whisper (auto ~= "whisper" and not WuberLine) must be rejected
+	-- Unclear whisper (auto ~= "whisper" and not WappiLine) must be rejected
 	local can, why = DR.CanLine("greet", c)
 	eq(can, false, "unclear whisper rejected")
 	ok(why and why:find("clear request"), "reason mentions clear request")
@@ -214,11 +214,11 @@ test("mutation b17 autolines CanLine and TryLine enforce sender trust, pacing an
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/Cut.lua guards
+-- Wappi/Drive/Cut.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Cut.lua:96 (cmp >->=: writeLog fails to trim l.cut at CUT_LOG_MAX)
--- guards Wuber/Drive/Cut.lua:130 (swap and->or: unclosed previous shift saved tally not logged on new shift)
+-- guards Wappi/Drive/Cut.lua:96 (cmp >->=: writeLog fails to trim l.cut at CUT_LOG_MAX)
+-- guards Wappi/Drive/Cut.lua:130 (swap and->or: unclosed previous shift saved tally not logged on new shift)
 test("mutation b17 cut logs previous saved shift on new shift and trims at CUT_LOG_MAX", function()
 	local w, d, W, DR = setupDriver()
 	local log = W.db.drive.log
@@ -241,9 +241,9 @@ test("mutation b17 cut logs previous saved shift on new shift and trims at CUT_L
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cut.lua:247 (cmp >->=: DR.Cut sorts smallest share first)
--- guards Wuber/Drive/Cut.lua:248 (cmp <-->=: DR.Cut breaks share ties in reverse name order)
--- guards Wuber/Drive/Cut.lua:264 (cmp >->=: DR.CutText exceeds TEXT_MAX 240 bytes)
+-- guards Wappi/Drive/Cut.lua:247 (cmp >->=: DR.Cut sorts smallest share first)
+-- guards Wappi/Drive/Cut.lua:248 (cmp <-->=: DR.Cut breaks share ties in reverse name order)
+-- guards Wappi/Drive/Cut.lua:264 (cmp >->=: DR.CutText exceeds TEXT_MAX 240 bytes)
 test("mutation b17 cut orders rows by share desc then name asc and caps CutText at 240 bytes", function()
 	local w, d, W, DR = setupDriver()
 	W.db.drive.log.shift = { start = 5000 }

@@ -1,9 +1,9 @@
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
-test("v292 pi tips: /wuber tips restarts from tip 1 after the last tip", function()
+test("v292 pi tips: /wappi tips restarts from tip 1 after the last tip", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	local W = c.W
 	local Mod = W.Mod("UI.Tips")
 	w:advance(2)
@@ -25,7 +25,7 @@ test("v292 pi tips: /wuber tips restarts from tip 1 after the last tip", functio
 	eq(Mod.state.current, nil, "past the last tip: done line is up")
 	W.SlashCommand("tips")
 	w:advance(1)
-	ok(H.visible(card), "/wuber tips shows a tip card")
-	eq(Mod.state.current and Mod.state.current.id, list[1].id, "/wuber tips restarts from the first tip")
+	ok(H.visible(card), "/wappi tips shows a tip card")
+	eq(Mod.state.current and Mod.state.current.id, list[1].id, "/wappi tips restarts from the first tip")
 	T.clean(w)
 end)

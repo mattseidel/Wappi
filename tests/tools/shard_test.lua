@@ -46,8 +46,8 @@ test("suite-par: two shards' files join into the serial order, counts, failures 
 		local tr = { skip = function(name) skipped[#skipped + 1] = name end }
 		for i, n in ipairs(names) do
 			if not sh.skip(n, tr) then
-				H.used.method.Show = "Wuber/UI/" .. n .. ".lua:1" -- first use: the earliest test's
-				H.unknown["Frame:Foo"] = "Wuber/" .. n .. ".lua:2" -- last write: the latest test's
+				H.used.method.Show = "Wappi/UI/" .. n .. ".lua:1" -- first use: the earliest test's
+				H.unknown["Frame:Foo"] = "Wappi/" .. n .. ".lua:2" -- last write: the latest test's
 				part[#part + 1] = records[i]
 				sh.done(n, i ~= 3, i == 3 and "boom\nline two" or nil, true)
 			end
@@ -67,8 +67,8 @@ test("suite-par: two shards' files join into the serial order, counts, failures 
 	eq(res.failures[1], "three")
 	ok(said[1] and said[1]:find("FAIL  three  (shard 1)", 1, true) and said[1]:find("boom\n      line two", 1, true), tostring(said[1]))
 	eq(slurp(root .. "/out/joined.txt"), table.concat(records), "the transcript in test order, byte for byte")
-	eq(H.used.method.Show, "Wuber/UI/one.lua:1", "first use: from test 1")
-	eq(H.unknown["Frame:Foo"], "Wuber/four.lua:2", "last write: from test 4")
+	eq(H.used.method.Show, "Wappi/UI/one.lua:1", "first use: from test 1")
+	eq(H.unknown["Frame:Foo"], "Wappi/four.lua:2", "last write: from test 4")
 	ok(slurp(root .. "/out/times.txt"):find("\tfour\n", 1, true), "the times for the next run")
 	-- a shard that did not finish: no end line
 	local path = SH.partName(root, "results", 2, 2, "txt")

@@ -15,9 +15,9 @@ end
 
 test("v300 one gold: the console, closed with a question on it: Open is the gold one", function()
 	local w, a, v, redraw = P.page({ closed = true, hour = true })
-	ok(v.wuberHourCard:IsVisible() and v.open:IsVisible(), "control: both are there")
+	ok(v.wappiHourCard:IsVisible() and v.open:IsVisible(), "control: both are there")
 	eq(golds(a), tostring(v.open.label:GetText()))
-	eq(v.wuberHourCard.joinBtn.style, "dark", "the question waits")
+	eq(v.wappiHourCard.joinBtn.style, "dark", "the question waits")
 	-- the driver opens: the question is the thing to do now
 	a.W.Drive.IsOpen = function() return true end
 	redraw()
@@ -29,7 +29,7 @@ end)
 
 test("v300 one gold: the console, two questions at once: the first one from the top", function()
 	local w, a, v = P.page({ hour = true, raidCard = true })
-	ok(v.wuberHourCard:IsVisible() and v.raidCard:IsVisible(), "control: both are there")
+	ok(v.wappiHourCard:IsVisible() and v.raidCard:IsVisible(), "control: both are there")
 	eq(golds(a), "Open for 15 minutes")
 	T.clean(w)
 end)
@@ -37,7 +37,7 @@ end)
 -- Ana drives with two who could click in her group, and neither is in the crew yet
 local function unmarked()
 	local w = T.newWorld()
-	local a = w:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Wuber = { chars = { ["ana smith"] = {
+	local a = w:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Wappi = { chars = { ["ana smith"] = {
 		captain = "", wizard = true, welcomed = true, crew = {} } } } } })
 	a.crewRule = true
 	for _, n in ipairs({ "Bea Jones", "Cal Brown" }) do w:addBot(n, { spot = "Undercity", class = "MAGE" }) end

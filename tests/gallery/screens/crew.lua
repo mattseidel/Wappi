@@ -71,7 +71,7 @@ return {
 			g.W.Drive.SetOpt("cutRule", "equal")
 			Made.set(g, { crew = { BEA, CAL, HAL }, advanced = true })
 		end, after = part("wizard"), shows = { HEAD, "Fair split", "By clicks", "Equal", "Run the setup again" } },
-		-- (2.9.6: whoever runs Wuber has the switch "my window" on their card; the clicker here has no Wuber, so that Leave is in the picture)
+		-- (2.9.6: whoever runs Wappi has the switch "my window" on their card; the clicker here has no Wappi, so that Leave is in the picture)
 		{ id = "member", title = "in somebody else's crew", data = { member = "Bea Jones", crew = { { "Bea Jones", "lock", { captain = true, shards = 7 } },
 				{ "Cal Brown", "helper", { app = false } } } },
 			shows = { HEAD, "You're in %s's crew: you get the call to click the portal, and their invites are accepted for you.", "Bea Jones", "Cal Brown", "Leave this crew" } },

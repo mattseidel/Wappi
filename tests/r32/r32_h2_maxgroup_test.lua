@@ -2,7 +2,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 -- HUNT-28, mended in the Settings round: the merged "Group size" row shows "Auto" on its slider (the second line
--- says what auto means); DR.MaxGroup is still what Wuber really keeps, and the option is left unchanged.
+-- says what auto means); DR.MaxGroup is still what Wappi really keeps, and the option is left unchanged.
 
 local function slider(d)
 	d.W.UI.Toggle(true)
@@ -21,7 +21,7 @@ test("r32 h2: Largest group on auto shows DR.MaxGroup with a crew of two helpers
 	ch.crew = { { name = "Fay Moss", key = "fay moss" }, { name = "Gus Pike", key = "gus pike" } }
 	local sl = slider(d)
 	ok(sl and sl.get, "the slider exists")
-	eq(DR.MaxGroup(), 10, "Wuber keeps the group to 10")
+	eq(DR.MaxGroup(), 10, "Wappi keeps the group to 10")
 	eq(sl.label:GetText(), "Auto", "the row reads Auto")
 	eq(d.W.Drive.opts().maxGroup, nil, "reading it leaves the option unchanged")
 	d.W.Drive.opts().maxGroup = 8

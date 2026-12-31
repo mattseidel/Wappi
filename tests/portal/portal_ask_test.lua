@@ -43,7 +43,7 @@ test("portal 1: defaults (answerPortals true, saved false stays false, autoPubli
 	eq(DR.OPT_DEFAULTS.autoPublic, false, "autoPublic default is still false")
 	eq(DR.opts().autoPublic, false, "Invite public chat riders is false by default")
 
-	a.env.WuberDB.drive.opts.answerPortals = false
+	a.env.WappiDB.drive.opts.answerPortals = false
 	DR.InitDB()
 	eq(DR.opts().answerPortals, false, "saved false stays false")
 	T.clean(w)
@@ -260,10 +260,10 @@ end)
 
 test("portal 13: helper window (autoPublic off) relays public portal ask via ASK and leader (autoPublic on) invites and whispers", function()
 	local w = T.newWorld()
-	local lead = T.driver(w, T.ANITA, { spot = "Orgrimmar", saved = { Wuber = { chars = {
+	local lead = T.driver(w, T.ANITA, { spot = "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = T.BOB, role = "lock", app = true } }, captain = "", wizard = true },
 	} } } })
-	local helper = T.driver(w, T.BOB, { spot = "Orgrimmar", saved = { Wuber = { chars = {
+	local helper = T.driver(w, T.BOB, { spot = "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.BOB)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	w:group({ T.ANITA, T.BOB })
@@ -292,10 +292,10 @@ end)
 
 test("portal 14: helper window relays public portal ask when leader has autoPublic off (no invite, leader whispers)", function()
 	local w = T.newWorld()
-	local lead = T.driver(w, T.ANITA, { spot = "Orgrimmar", saved = { Wuber = { chars = {
+	local lead = T.driver(w, T.ANITA, { spot = "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = T.BOB, role = "lock", app = true } }, captain = "", wizard = true },
 	} } } })
-	local helper = T.driver(w, T.BOB, { spot = "Orgrimmar", saved = { Wuber = { chars = {
+	local helper = T.driver(w, T.BOB, { spot = "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.BOB)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	w:group({ T.ANITA, T.BOB })

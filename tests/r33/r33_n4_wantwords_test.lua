@@ -12,7 +12,7 @@ end
 test("audit C39b-6: a whisper for an unlisted place starting with our 2-letter alias is auto-invited", function()
 	local w = T.newWorld()
 	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, crew = {} } } } } })
+		saved = { Wappi = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, crew = {} } } } } })
 	w:advance(10)
 	local DR = ana.W.Drive
 	DR.SetDest("Sunken Temple")
@@ -42,7 +42,7 @@ end
 test("audit C39b-7: a rival's advert containing 'can invite' is read as a buyer and invited", function()
 	local w = T.newWorld()
 	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, crew = {} } } } } })
+		saved = { Wappi = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, crew = {} } } } } })
 	w:advance(10)
 	local DR = ana.W.Drive
 	ok(DR.SetOpen(true))

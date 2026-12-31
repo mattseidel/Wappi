@@ -63,12 +63,12 @@ test("glow up: the screens' atlas (256 x 64) loads and FX.GlowBadge / FX.GlowSig
 	local w = T.newWorld()
 	local obs, W = observer(w)
 	local FX = W.FX
-	local aw, ah, bits = readTga("Wuber/Media/fx/glow_ui.tga")
+	local aw, ah, bits = readTga("Wappi/Media/fx/glow_ui.tga")
 	ok(aw, "Media/fx/glow_ui.tga ships")
 	eq(aw, 256, "256 wide")
 	eq(ah, 64, "64 high")
 	eq(bits, 32, "32-bit")
-	eq(W.GLOW.TEX, "Interface\\AddOns\\Wuber\\Media\\fx\\glow_ui", "W.GLOW.TEX is the screens' atlas")
+	eq(W.GLOW.TEX, "Interface\\AddOns\\Wappi\\Media\\fx\\glow_ui", "W.GLOW.TEX is the screens' atlas")
 	local tex = obs.env.UIParent:CreateTexture()
 	eq(FX.GlowBadge(tex, 3), true, "badge 3")
 	local S = T.S or T.H.S
@@ -112,7 +112,7 @@ test("glow up: the screens' atlas (256 x 64) loads and FX.GlowBadge / FX.GlowSig
 	local n = 0
 	for name, sh in pairs(GL.SHEETS) do
 		n = n + 1
-		local fw, fh = readTga("Wuber/" .. W.GLOW.ART:gsub("^Interface\\AddOns\\Wuber\\", ""):gsub("\\", "/") .. sh.file .. ".tga")
+		local fw, fh = readTga("Wappi/" .. W.GLOW.ART:gsub("^Interface\\AddOns\\Wappi\\", ""):gsub("\\", "/") .. sh.file .. ".tga")
 		ok(fw and fw > 0 and fh > 0, "sheet " .. name .. " (" .. sh.file .. ") ships")
 		ok(sh.n <= sh.cols * sh.rows, "sheet " .. name .. ": its grid holds its frames")
 		ok(sh.still >= 0 and sh.still < sh.n, "sheet " .. name .. ": its still frame exists")
@@ -514,7 +514,7 @@ test("glow up: the moment: rider kicker, line and sound; same tier a toast only;
 	eq(card.kicker:GetText(), "GLOW UP", "the kicker")
 	eq(card.line:GetText(), "Your tip took Bob to BLAZING", "the line")
 	ok(card.panel.bg:IsShown(), "on a solid panel")
-	eq(obs.sounds[#obs.sounds], "Interface\\AddOns\\Wuber\\Media\\sound\\glow_up_silver.ogg", "BLAZING's sound")
+	eq(obs.sounds[#obs.sounds], "Interface\\AddOns\\Wappi\\Media\\sound\\glow_up_silver.ogg", "BLAZING's sound")
 	-- no Scale animation on the card (it holds text)
 	for _, g in ipairs({ card:GetAnimationGroups() }) do
 		for _, a in ipairs({ g:GetAnimations() }) do ok(a:GetObjectType() ~= "Scale", "no Scale on the card") end
@@ -529,7 +529,7 @@ test("glow up: the moment: rider kicker, line and sound; same tier a toast only;
 	-- BALLER
 	FX.OnGlow({ side = "rider", tier = 4, up = true, baller = true }, "Bob")
 	eq(card.kicker:GetText(), "BALLER GLOW UP", "BALLER kicker")
-	eq(obs.sounds[#obs.sounds], "Interface\\AddOns\\Wuber\\Media\\sound\\glow_up_gold.ogg", "SUPERNOVA's sound")
+	eq(obs.sounds[#obs.sounds], "Interface\\AddOns\\Wappi\\Media\\sound\\glow_up_gold.ogg", "SUPERNOVA's sound")
 	w:advance(2.1)
 	-- the driver's own tier-up from DRIVE_GLOW
 	W.Fire("DRIVE_GLOW", 1, 0, "tip", "Bob Stone", 12000)
@@ -539,7 +539,7 @@ test("glow up: the moment: rider kicker, line and sound; same tier a toast only;
 	eq(#toasts, 1, "one toast")
 	eq(toasts[1].message, "GLOW UP: you're LIT\n+1g 20s from Bob", "with the sum in it")
 	w:advance(M.GLOW_MOMENT.PAID_HOLD + 0.1)
-	eq(obs.sounds[#obs.sounds], "Interface\\AddOns\\Wuber\\Media\\sound\\glow_up_bronze.ogg", "LIT's sound, after the coin's")
+	eq(obs.sounds[#obs.sounds], "Interface\\AddOns\\Wappi\\Media\\sound\\glow_up_bronze.ogg", "LIT's sound, after the coin's")
 	w:advance(0.5)
 	-- the same tier on the driver's side: nothing from the moment
 	M.StopGlow()
@@ -1309,7 +1309,7 @@ end
 -- the painted ring's centre in a sheet's frame, as a share of the cell's height from its top: the ellipse's widest row
 local function ringRow(GL, name, frame)
 	local sh = GL.SHEETS[name]
-	local wd, ht, get = tgaPixels("Wuber/Media/fx/glow_up/" .. sh.file .. ".tga")
+	local wd, ht, get = tgaPixels("Wappi/Media/fx/glow_up/" .. sh.file .. ".tga")
 	if not wd then return nil end
 	local cw, ch = wd / sh.cols, ht / sh.rows
 	local x0, y0 = (frame % sh.cols) * cw, math.floor(frame / sh.cols) * ch

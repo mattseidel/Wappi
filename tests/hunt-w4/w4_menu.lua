@@ -1,4 +1,4 @@
--- Wave 4 (issue 211): the driver's ROW MENU (Wuber/UI/Driver/Sheets.lua D.screens.menu, opened by a queue row's "...").
+-- Wave 4 (issue 211): the driver's ROW MENU (Wappi/UI/Driver/Sheets.lua D.screens.menu, opened by a queue row's "...").
 -- Every step is a click on the frame on top (c:clickOn); the menu is read from D.ui.sheets.menu.
 return function(Hunt)
 	local X = Hunt.w4
@@ -68,7 +68,7 @@ return function(Hunt)
 		ctx.me:clickOn(it)
 		ctx:advance(0.6)
 	end
-	local function P(p) p.area, p.kind, p.source = "RowMenu", "scenario", p.source or "Wuber/UI/Driver/Sheets.lua (D.screens.menu)" Hunt.promise(p) end
+	local function P(p) p.area, p.kind, p.source = "RowMenu", "scenario", p.source or "Wappi/UI/Driver/Sheets.lua (D.screens.menu)" Hunt.promise(p) end
 	P{ id = "w4menu.dots_open_menu", needs = NEEDS,
 		text = "Clicking the ... on a rider's queue row opens the row menu with that rider's name at its top.",
 		check = function(ctx)
@@ -93,7 +93,7 @@ return function(Hunt)
 			if row(ctx, name) then ctx:fail("You pick Take off the list for " .. name .. " and the row is still on your console.", X.seen(ctx)) end
 			for i = before + 1, #(ctx.w.whispers or {}) do
 				local w = ctx.w.whispers[i]
-				if w.from == ctx.name and w.to == name then ctx:fail("You take " .. name .. " off the list and Wuber whispers them: " .. tostring(w.text)) end
+				if w.from == ctx.name and w.to == name then ctx:fail("You take " .. name .. " off the list and Wappi whispers them: " .. tostring(w.text)) end
 			end
 		end }
 	P{ id = "w4menu.block_asks_why_first", needs = NEEDS,

@@ -164,7 +164,7 @@ test("deaf name 300: the rider is let in, but no question of theirs is taken the
 end)
 
 -- One seat beside the rider's own name, four wishes for it (2.9.20 and 3.0.0 together): the trial above, the first name of a rider it
--- refused (lookHome), the visit to WuberNet, and the early look at the next name.
+-- refused (lookHome), the visit to WappiNet, and the early look at the next name.
 -- (3.0.0) The trial may end before the refusal is looked at: the refused name is no place any more, or the drivers name the second one by then.
 -- The refusal counts all the same: the next question there came 4 minutes later instead of half a minute.
 test("deaf name 300: a first name that refuses the rider while it is tried is no deaf name: it is asked again, and the rider goes there once it lets them in", function()
@@ -187,7 +187,7 @@ test("deaf name 300: a first name that refuses the rider while it is tried is no
 	end
 end)
 test("deaf name 300: the saved name gives nothing and the first one refuses the rider: the driver on the third name is listed within 15 s", function()
-	-- (three wish for the one seat then: the first name asked again, the visit to WuberNet, and the early look, which finds the driver)
+	-- (three wish for the one seat then: the first name asked again, the visit to WappiNet, and the early look, which finds the driver)
 	for seed = 1, 3 do for _, saved in ipairs({ true, false }) do
 		local w, tag = world(seed), (saved and "saved" or "new") .. ", seed " .. seed .. ": "
 		w.channelLimit, w.numberEarly = 20, true
@@ -227,7 +227,7 @@ test("deaf name 300: the saved name gives nothing and the first one refuses the 
 end)
 
 -- A rider whom the first name refuses. The window was open once an hour ago: since then the second name is the rider's, and the first one
--- is asked from beside it as soon as the window opens again. v.joined: when WuberNet was joined last; v.late: s the rider's own words on
+-- is asked from beside it as soon as the window opens again. v.joined: when WappiNet was joined last; v.late: s the rider's own words on
 -- a channel take; v.silent: the second name takes the rider's joins and gives and takes nothing.
 local function onSecond(seed)
 	local w = world(seed)
@@ -249,7 +249,7 @@ local function onSecond(seed)
 		return 0
 	end
 	function w.joinChannel(self, client, name)
-		if client == v.r and name:lower() == "wubernet" then v.joined = self.time end
+		if client == v.r and name:lower() == "wappinet" then v.joined = self.time end
 		local a, b = join(self, client, name)
 		self:after(self.joinDelay + 0.001, silent, client, "silent")
 		return a, b
@@ -264,8 +264,8 @@ local function onSecond(seed)
 	return v
 end
 
-test("deaf name 300: the rider's own words are back a second late: the visit to WuberNet begins as soon as the first name has refused, whatever the look's beat", function()
-	-- (on a busy evening one rider in fifteen was held back for this one second and was on WuberNet six seconds later: the seat beside the
+test("deaf name 300: the rider's own words are back a second late: the visit to WappiNet begins as soon as the first name has refused, whatever the look's beat", function()
+	-- (on a busy evening one rider in fifteen was held back for this one second and was on WappiNet six seconds later: the seat beside the
 	-- second name still counted for the first one by then, and the join was tried again only at the next look, five seconds on)
 	for _, late in ipairs({ 0, 0.8, 1.6 }) do for beat = 0, 4 do
 		local v, tag = onSecond(1), ("%.1f s late, beat %d: "):format(late, beat)
@@ -273,7 +273,7 @@ test("deaf name 300: the rider's own words are back a second late: the visit to 
 		v.late = late
 		Swarm.setWindow(v.r, true)
 		local took = til(v.w, 40, function() return v.joined ~= nil end)
-		ok(took and took <= (late <= 1 and 4 or 6), tag .. "WuberNet joined after " .. tostring(took))
+		ok(took and took <= (late <= 1 and 4 or 6), tag .. "WappiNet joined after " .. tostring(took))
 		T.clean(v.w)
 	end end
 end)
@@ -281,7 +281,7 @@ end)
 -- (beat: s later that the window is opened. The moment decides which stop of Net.ChannelSpread the driver and the rider draw first: when
 -- it is the same one they meet there after 6 s, else on the third name after 16 s at the latest, as it was before every open driver
 -- held stops. So five moments, and the limit of a rider who draws no luck.)
-test("deaf name 300: the second name gives nothing and nobody answers on WuberNet: the driver on the third name is listed within 16 s, whenever the window opens", function()
+test("deaf name 300: the second name gives nothing and nobody answers on WappiNet: the driver on the third name is listed within 16 s, whenever the window opens", function()
 	for seed = 1, 3 do for _, beat in ipairs({ 0, 2, 4, 9, 17 }) do
 		local v, tag = onSecond(seed), ("seed %d, beat %d: "):format(seed, beat)
 		local w, r, two = v.w, v.r, chan(v.r).Name(2)

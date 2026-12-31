@@ -11,7 +11,7 @@ local Row = assert(loadfile(T.dir .. "/ruleset/realm_row.lua"))()(T)
 
 -- a new rider on server id `server`, past the first minute, the window still shut
 local function add(w, name, server, db, seeds)
-	local c = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", money = 100000, realm = "", saved = db and { Wuber = db } or nil, allowMissing = true, seeds = seeds })
+	local c = w:addClient(name, { spot = "Orgrimmar", class = "MAGE", money = 100000, realm = "", saved = db and { Wappi = db } or nil, allowMissing = true, seeds = seeds })
 	local old = c.env.UnitGUID
 	c.env.UnitGUID = function(unit)
 		if unit == "player" then return "Player-" .. server .. "-0A1B2C3D" end

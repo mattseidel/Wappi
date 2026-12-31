@@ -18,7 +18,7 @@ local function setup()
 	local crew = { { name = BEA, role = "lock", app = false }, { name = CAL, role = "lock", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wuber = { coach = true, chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wappi = { coach = true, chars = chars } } })
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "WARLOCK" }) end
 	T.settle(w)
 	local g = w:group({ ANA, BEA, CAL })
@@ -52,7 +52,7 @@ local function openWithSetting(w, a, DR)
 	ok(DR.IsOpen(), "the Open click opened the driver")
 end
 
--- a rider with Wuber asks Ana for a ride and is taken into the group; the rider's window is open on the ride
+-- a rider with Wappi asks Ana for a ride and is taken into the group; the rider's window is open on the ride
 local function riderJoins(w, a, DR)
 	local r = T.rider(w, nil, { spot = "Orgrimmar" })
 	T.settle(w)

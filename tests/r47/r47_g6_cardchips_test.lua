@@ -13,7 +13,7 @@ test("r47 g6: the PvP shield on a driver card passes hover and clicks to the car
 	local c = mkcard(r, { danger = 2 })
 	local sh = c.shield
 	ok(sh and sh:IsShown(), "control: a hot-drop driver card shows the shield")
-	ok(sh.wuberTip, "control: the shield carries its tooltip")
+	ok(sh.wappiTip, "control: the shield carries its tooltip")
 	local clicks = {}
 	r.mouseOver = sh
 	c:ClearAllPoints() c:SetPoint("CENTER", r.env.UIParent, "CENTER", 0, 0)

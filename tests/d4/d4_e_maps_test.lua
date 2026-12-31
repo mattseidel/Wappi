@@ -71,7 +71,7 @@ test("d4 e: the World view draws no gold except on price tags (routes and arrow 
 	ok(wm.seaArrow and wm.seaArrow.label and wm.seaArrow.label:IsVisible(), "control: the sea arrow is drawn")
 	local acc = W.Theme.C.accent
 	local function isAccent(c) return c and math.abs(c[1] - acc[1]) < 0.01 and math.abs(c[2] - acc[2]) < 0.01 and math.abs(c[3] - acc[3]) < 0.01 end
-	-- (3.0.0) the arrow is a head on the crossing itself, its words stand on a solid tag in the text's own ink; Wuber's portal, not a
+	-- (3.0.0) the arrow is a head on the crossing itself, its words stand on a solid tag in the text's own ink; Wappi's portal, not a
 	-- ring, opens at the booked place
 	ok(isAccent(colourOf(wm.seaArrow.head1)) and isAccent(colourOf(wm.seaArrow.head2)), "the arrow is the accent violet")
 	ok(wm.seaArrow.tag:IsVisible(), "its words stand on a tag")
@@ -151,7 +151,7 @@ test("d4 e: the you-are-here dot is a flat dot with flat rings (no glow or blurr
 	-- (3.0.0: Home has a map only beside its list, in the wide window, and makes it when that first opens: so it is opened wide here, and
 	-- the dot is looked at where it stands on the map of here. Until then the narrow window had the map too.)
 	w = T.newWorld()
-	r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", faction = "Horde", screenW = 1920, screenH = 1080, saved = { Wuber = { coach = true } } })
+	r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", faction = "Horde", screenW = 1920, screenH = 1080, saved = { Wappi = { coach = true } } })
 	r.wide = true -- (the harness has no room for the wide window unless a test asks for it)
 	T.settle(w)
 	r.W.db.mapView = "here"

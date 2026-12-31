@@ -6,12 +6,12 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, BOB = T.TESTCHAR, T.BOB
 
--- a rider whose Wuber draws nothing over heads
+-- a rider whose Wappi draws nothing over heads
 local function noPlates(w, name)
 	local n = 0
 	local c = T.rider(w, name, { prepare = function(_, cl)
 		cl.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("/", "\\") == "FX\\Nameplates.lua" then
+			if addon == "Wappi" and file:gsub("/", "\\") == "FX\\Nameplates.lua" then
 				n = n + 1
 				return 'local _, W = ...\nW.Module("FX.Nameplates", { "Theme.Widgets" })\nW.Plates = {}\n'
 			end
@@ -148,7 +148,7 @@ test("v3 engine: before the first driver is heard nobody has looked who is lit, 
 	local w = T.newWorld()
 	local c = T.rider(w, TESTCHAR, { prepare = function(_, cl)
 		cl.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("/", "\\") == "FX\\Nameplates.lua" then
+			if addon == "Wappi" and file:gsub("/", "\\") == "FX\\Nameplates.lua" then
 				return text .. "\nW.testGlowAtLoad = { W.Plates.GLOW.dirty, W.Plates.GLOW.lit }\n"
 			end
 			return text
@@ -222,7 +222,7 @@ test("v3 engine: a GLOW UP paid for in a fight is over the driver's head once th
 end)
 
 test("v3 engine: FX/Nameplates.lua saves nothing and holds no marks of its own", function()
-	local _, root = T.H.tocFiles("Wuber")
+	local _, root = T.H.tocFiles("Wappi")
 	local f = assert(io.open(root .. "/FX/Nameplates.lua", "rb"))
 	local text = f:read("*a"):gsub("%-%-[^\n]*", "")
 	f:close()

@@ -1,4 +1,4 @@
-# Globals Wuber's files read and write (tools/check.lua check 3). Made with
+# Globals Wappi's files read and write (tools/check.lua check 3). Made with
 # `lua5.1 tools/check.lua --write-globals`; adding a name is a reviewed change.
 read AcceptGroup
 read C_AddOns
@@ -146,9 +146,9 @@ read UnitOnTaxi
 read UnitRace
 read WorldFrame
 read WorldMapFrame
-read WuberAPI
-read WuberDB
-read WuberFrame
+read WappiAPI
+read WappiDB
+read WappiFrame
 read _G
 read canaccessvalue
 read date
@@ -173,10 +173,11 @@ read tonumber
 read tostring
 read type
 read unpack
-write BINDING_HEADER_WUBER
-write BINDING_NAME_WUBER_TOGGLE
-write SLASH_WUBER1
-write SLASH_WUBER2
-write Wuber
+write BINDING_HEADER_WAPPI
+write BINDING_NAME_WAPPI_TOGGLE
+write SLASH_WAPPI1
+write SLASH_WAPPI2
+write Wappi
+write WappiAPI
 write WuberAPI
-write WuberDB
+write WappiDB

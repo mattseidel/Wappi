@@ -1,4 +1,4 @@
--- Wuber Eats: two Mages of one name on servers of two realm types. The one I can reach stays on my list whatever the other one says.
+-- Wappi Eats: two Mages of one name on servers of two realm types. The one I can reach stays on my list whatever the other one says.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -19,7 +19,7 @@ local function rider()
 	eq(r.W.RulesetKnown(), "US-RP", "control: my realm type is known")
 	return w, r
 end
-local function mage(w, r, fee, tag) w:inject("Twin Mage", "E~1~e1~1~A~40~40~" .. fee .. "~1453~0" .. (tag and "~~~~" .. tag or ""), "CHANNEL", r, "WUBER", r.W.CHANNEL) end
+local function mage(w, r, fee, tag) w:inject("Twin Mage", "E~1~e1~1~A~40~40~" .. fee .. "~1453~0" .. (tag and "~~~~" .. tag or ""), "CHANNEL", r, "WAPPI", r.W.CHANNEL) end
 local function row(r) for _, c in ipairs(r.W.Eats.Couriers()) do if c.key == r.W.Key("Twin Mage") then return c end end end
 
 test("v300 mage same name: a word from another realm type neither takes the Mage of mine away nor changes her fee", function()

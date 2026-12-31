@@ -8,7 +8,7 @@ local P = X.P
 
 local DRU, LEA, CAL, RAY, SPOT = "Dru Oak", "Lea Dorn", T.CAL, "Ray Ash", "Blackrock Mountain"
 
--- a raid at Blackrock: Dru runs raid summons with the Warlock Cal; Ray waits in Orgrimmar with Wuber (tests/drive/raid_test.lua)
+-- a raid at Blackrock: Dru runs raid summons with the Warlock Cal; Ray waits in Orgrimmar with Wappi (tests/drive/raid_test.lua)
 local function raid()
 	local w = H.NewWorld({})
 	w:addBot(LEA, { spot = SPOT, class = "WARRIOR" })

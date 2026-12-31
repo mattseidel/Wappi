@@ -13,7 +13,7 @@ local function setup(wide)
 	T.settle(w)
 	w:advance(5)
 	c.W.db.coach = true
-	c.env.WuberHelperData = {} -- (the Wuber Helper runs: Help has its row "Got an idea?")
+	c.env.WappiHelperData = {} -- (the Wappi Helper runs: Help has its row "Got an idea?")
 	local UI = c.W.UI
 	UI.Toggle(true)
 	w:advance(3)
@@ -91,7 +91,7 @@ test("p242 r2a: the footer shows in both widths", function()
 		local w, c, UI = setup(wide)
 		UI.OpenHelp("settings")
 		w:advance(2)
-		ok(#c:findText("Wuber answers riders and thanks your driver for you", false, true) > 0, "footer shown, wide=" .. tostring(wide))
+		ok(#c:findText("Wappi answers riders and thanks your driver for you", false, true) > 0, "footer shown, wide=" .. tostring(wide))
 		T.clean(w)
 	end
 end)

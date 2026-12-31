@@ -93,7 +93,7 @@ test("pi282: smileys, brackets, seller adverts and look-alikes never become a po
 		"WTS port TB>UC",
 		"Selling ports TB->UC 1g",
 		"Portals TB>UC and Org>UC, tips",
-		"[Wuber] port TB>UC",
+		"[Wappi] port TB>UC",
 		"port TB>UC up, tips",
 		"ports TB>UC from TB",
 		"lol uc :) tb",

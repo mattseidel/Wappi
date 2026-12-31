@@ -1,5 +1,5 @@
--- While the Wuber window is moved, the driver's big docked card ("Open - waiting for riders") must stay on its slot.
--- It is a secure button anchored to UIParent, so it is re-placed by a 0.25 s ticker (Wuber/Drive/Button.lua, W.Every(0.25)),
+-- While the Wappi window is moved, the driver's big docked card ("Open - waiting for riders") must stay on its slot.
+-- It is a secure button anchored to UIParent, so it is re-placed by a 0.25 s ticker (Wappi/Drive/Button.lua, W.Every(0.25)),
 -- and during a drag it is left behind the window.
 local T = ...
 local test, ok = T.test, T.ok
@@ -12,7 +12,7 @@ test("playtest F1: the docked big card follows the window within one frame while
 	W.Char().wizard = true
 	W.UI.Toggle(true) w:advance(2) W.UI.SelectTab("Drive") w:advance(2)
 	local DR = W.Drive
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	ok(DR.Button.Docked() and b:IsShown(), "control: docked in the Drive tab")
 	local slot = W.Driver.Slot()
 	ok(slot, "control: found the console slot")
@@ -25,7 +25,7 @@ test("playtest F1: the docked big card follows the window within one frame while
 	ok(math.abs(gx0) < 1 and math.abs(gy0) < 1, "control: the card starts on its slot")
 	local top = W.UI.state.top
 	top:GetScript("OnDragStart")(top)
-	local win = d.env.WuberFrame
+	local win = d.env.WappiFrame
 	local p, rel, rp, x, y = win:GetPoint(1)
 	win:ClearAllPoints()
 	win:SetPoint(p, rel, rp, x + 120, y - 80)
@@ -46,13 +46,13 @@ test("playtest F1: in combat the card is not moved or re-anchored while the wind
 	local W = d.W
 	W.Char().wizard = true
 	W.UI.Toggle(true) w:advance(2) W.UI.SelectTab("Drive") w:advance(2)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	T.ok(W.Drive.Button.Docked() and b:IsShown(), "control: docked")
 	local l0, b0 = b:GetLeft(), b:GetBottom()
 	w:enterCombat(d) w:advance(0.5)
 	local top = W.UI.state.top
 	top:GetScript("OnDragStart")(top)
-	local win = d.env.WuberFrame
+	local win = d.env.WappiFrame
 	local p, rel, rp, x, y = win:GetPoint(1)
 	win:ClearAllPoints()
 	win:SetPoint(p, rel, rp, x + 120, y - 80)
@@ -75,11 +75,11 @@ test("playtest F1: the card stays the topmost frame at its centre while followin
 	local W = d.W
 	W.Char().wizard = true
 	W.UI.Toggle(true) w:advance(2) W.UI.SelectTab("Drive") w:advance(2)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	local topmost = dofile(T.H.root .. "/tests/lib/topmost.lua")
 	local top = W.UI.state.top
 	top:GetScript("OnDragStart")(top)
-	local win = d.env.WuberFrame
+	local win = d.env.WappiFrame
 	local p, rel, rp, x, y = win:GetPoint(1)
 	win:ClearAllPoints()
 	win:SetPoint(p, rel, rp, x + 60, y - 40)

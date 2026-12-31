@@ -1,4 +1,4 @@
--- tests/v3_plates/mouse_test.lua: nothing Wuber draws over heads takes the mouse. The crown over your own head hangs in the middle of
+-- tests/v3_plates/mouse_test.lua: nothing Wappi draws over heads takes the mouse. The crown over your own head hangs in the middle of
 -- the game world, right where a player points and clicks: hover, both buttons and the wheel reach what lies under it.
 -- (The fake game does not turn the mouse on when a frame gets an OnEnter, as the real one very likely does: so no such script at all.)
 local T = ...
@@ -25,7 +25,7 @@ test("over heads: with the pointer on your own crown, what is under it gets the 
 	local crown = c.W.Plates.SelfCrown()
 	ok(crown and crown:IsVisible(), "control: the crown is over your head")
 	eq(table.concat(takers(crown), ", "), "", "it takes nothing")
-	eq(crown.wuberTip, nil, "and has no tooltip")
+	eq(crown.wappiTip, nil, "and has no tooltip")
 	-- something of the game's under it
 	local heard = {}
 	local under = c.env.CreateFrame("Button", nil, c.env.UIParent)

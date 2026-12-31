@@ -1,47 +1,48 @@
-# Wuber
+# Wappi
 
-**[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)** · [Website](https://wuber.io/) · [Watch live](https://www.youtube.com/@WuberAddon/live) · [Support on Ko-fi](https://ko-fi.com/wuber)
+> Wappi is a modified version of **Wuber** by Anita Lift (GPL-3.0-only), renamed and changed by Matthew Seidel from 31 December 2026. It is not made or endorsed by the author of Wuber. See [NOTICE](NOTICE).
 
-**Wuber - Summoning Portals, Food & Water Delivery.** Warlock summon service and summoning portals, plus Mage conjured food and water delivery, in WoW Forever: book in one click.
+**[Get Wappi](https://github.com/mattseidel/Wappi/releases)**
 
-Wuber is a World of Warcraft addon that lets you call a summon the way you would call a ride. It shows which Warlocks are online, where they are and what they charge, and you book one with a click. Warlocks can drive too: the Drive tab runs a queue, invites riders, opens the trade for the fare and keeps a small ledger.
+**Wappi - Summoning Portals, Food & Water Delivery.** Warlock summon service and summoning portals, plus Mage conjured food and water delivery, in WoW Forever: book in one click.
 
-Summons are paid for in game gold between players; Wuber never takes or moves gold by itself and never sends a chat line without a click of yours, except the optional auto-reply a driver switches on.
+Wappi is a World of Warcraft addon that lets you call a summon the way you would call a ride. It shows which Warlocks are online, where they are and what they charge, and you book one with a click. Warlocks can drive too: the Drive tab runs a queue, invites riders, opens the trade for the fare and keeps a small ledger.
+
+Summons are paid for in game gold between players; Wappi never takes or moves gold by itself and never sends a chat line without a click of yours, except the optional auto-reply a driver switches on.
 
 ## For players
 Read the [player guide](docs/PLAYER-GUIDE.md).
 
-In game, type `/wuber` (or `/ride`) to open Wuber. Useful subcommands: `/wuber advanced` (Simple/Advanced mode), `/wuber drive`, `/wuber price`, `/wuber ping`, `/wuber map`, `/wuber minimap`, `/wuber status`, `/wuber tips`, `/wuber why`, `/wuber updates`, `/wuber bug`, `/wuber test`, and `/wuber emblem`.
+In game, type `/wappi` (or `/ride`) to open Wappi. Useful subcommands: `/wappi advanced` (Simple/Advanced mode), `/wappi drive`, `/wappi price`, `/wappi ping`, `/wappi map`, `/wappi minimap`, `/wappi status`, `/wappi tips`, `/wappi why`, `/wappi updates`, `/wappi bug`, `/wappi test`, and `/wappi emblem`.
 
-In Settings under Window, the `Theme` control switches the Wuber window live without `/reload` (`Classic`, `Daylight`, `Night`, `Fel`).
+In Settings under Window, the `Theme` control switches the Wappi window live without `/reload` (`Classic`, `Daylight`, `Night`, `Fel`).
 
 ## Install
-1. Get the latest version from [Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber) (or download the release zip from this repository's Releases when it has one).
-2. Unzip so that the folder `Wuber` sits inside your game's `Interface\AddOns` folder.
-3. Start the game, tick Wuber on the AddOns list and type `/wuber`.
+1. Get the latest version from this repository's [Releases](https://github.com/mattseidel/Wappi/releases) when it has one.
+2. Unzip so that the folder `Wappi` sits inside your game's `Interface\AddOns` folder.
+3. Start the game, tick Wappi on the AddOns list and type `/wappi`.
 
-To run from a clone of this repository, copy (or link) the `Wuber` folder from the repository into `Interface\AddOns`.
+To run from a clone of this repository, copy (or link) the `Wappi` folder from the repository into `Interface\AddOns`.
 
 ## Run the checks
-Wuber has a fake copy of the game's API, so the whole addon is tested without starting the game.
+Wappi has a fake copy of the game's API, so the whole addon is tested without starting the game.
 
 You need Lua 5.1 (not LuaJIT; the tests rely on 5.1's table order), Python 3, and Git Bash on Windows. See [docs/RUNNING-TESTS.md](docs/RUNNING-TESTS.md) for setup, what a pass looks like and where failures are written.
 
     lua5.1 tools/check.lua                       # syntax, globals and bytecode
     lua5.1 tests/run.lua "<text>"                # only tests whose name contains the text
     lua5.1 tests/run.lua                         # every test (serial)
-    WUBER_LUA=lua5.1 bash tools/suite-par.sh .   # the whole suite in parallel shards
+    WAPPI_LUA=lua5.1 bash tools/suite-par.sh .   # the whole suite in parallel shards
     lua5.1 tools/layout-check.lua                # screens: nothing clipped or covered
     python scrub-check.py . --patterns scrub-patterns.public.txt   # no personal data in the tree
     python test_scrub_check.py                   # tests for the scrub checker itself
 
 ## Layout
-- `Wuber/`: the addon (Core, Net, Drive, UI, FX, Theme, Media).
+- `Wappi/`: the addon (Core, Net, Drive, UI, FX, Theme, Media).
 - `tests/`: the fake game (tests/harness.lua) and the tests.
 - `tools/`: checks and the scripts that draw the textures.
 - `lab/`: an in-game test addon for what only the real game can show (the addon itself never mentions it).
 - `brand/`: logo art (not shipped in the addon).
-- `streamer-kit/`: OBS scenes, overlays and guides for players who stream with Wuber (not part of the addon; see its README).
 - `ARCHITECTURE.md`: what each file does and what it may use.
 - `AGENTS.md`, `ROLES.md`, `CODE-RULES.md`: how a person or an AI assistant should work in this repository.
 
@@ -49,8 +50,16 @@ You need Lua 5.1 (not LuaJIT; the tests rely on 5.1's table order), Python 3, an
 Work is tracked in the Issues tab. Open a branch, make the change with a test, open a pull request. Any new words that players see need the maintainer's approval first. See CONTRIBUTING.md.
 
 ## Credits
-Font: Inter (SIL Open Font License 1.1). Logo art by Anita Lift. Arcane effects pack: six pieces from the Google pack and three from the Claude pack, rendered with Blender (see docs/FX-REPORT.md).
+**Anita Lift** created [Wuber](https://github.com/WuberAddon/wuber), the addon Wappi is built on. The design, the code and the original art are Anita Lift's work; full credit goes to the author.
+
+Wappi is maintained by **Matthew Seidel** ([LinkedIn](https://www.linkedin.com/in/matthew-seidel/) · [GitHub](https://github.com/mattseidel)), who made the rename and the pixel-art logo and sounds.
+
+## Not for profit
+I will not monetize Wappi. What I get out of it is showing it in my portfolio.
+
+## Third-party
+Font: Inter (SIL Open Font License 1.1). Pixel-art logo and sounds by the Wappi fork. Arcane effects pack: six pieces from the Google pack and three from the Claude pack, rendered with Blender (see docs/FX-REPORT.md).
 
 ## Licence
-GNU General Public License, version 3 only (GPL-3.0-only; see LICENSE). Releases tagged before this change stay under the MIT License. Inter fonts are under the SIL Open Font License; the art and logo are not relicensed (see NOTICE and docs/THIRD-PARTY.md).
-World of Warcraft is a trademark of Blizzard Entertainment; Wuber is not affiliated with Blizzard.
+GNU General Public License, version 3 only (GPL-3.0-only; see LICENSE). Releases tagged before this change stay under the MIT License. Inter fonts are under the SIL Open Font License; the original textures are not relicensed (see NOTICE and docs/THIRD-PARTY.md).
+World of Warcraft is a trademark of Blizzard Entertainment; Wappi is not affiliated with Blizzard.

@@ -3,7 +3,7 @@
 # Usage: bash tools/quick-check.sh [repo or worktree] [--since <ref>] [--layout] [--build-map] [--list] [--no-ratchet] [--no-map]
 #   --no-map       leave the coverage map out (the light gate of tools/pr-checks.sh; the hosted suite runs the rest): the changed test
 #                  files, the test files written for or naming a changed file, and (17 Dec 2026, after 6 of 17 pull requests passed
-#                  here and failed the hosted suite) in seconds more: the cheap whole-repo tests in one process when Wuber/ changed,
+#                  here and failed the hosted suite) in seconds more: the cheap whole-repo tests in one process when Wappi/ changed,
 #                  the light bookkeeping gates (tools/gates.lua --light), and the older tests a changed function, saved key or Lab
 #                  file reaches (tools/reach-tests.lua; QC_REACH_SECS = its budget of recorded test time, default 120, 0 = off).
 #   --since <ref>  the diff base (default QC_BASE, else HEAD~1: after a merge, everything the merge brought in);
@@ -14,7 +14,7 @@
 #                  cache it; a round does this once on its base. Cache: tests/out/coverage-map.txt here and a shared copy
 #                  in QC_CACHE (optional).
 #   --list         print what would run (the selected test names and parts, "chunk <i>: <n> tests, about <s> s, limit <l> s"), run nothing
-#   --surface / --no-surface   the "surface" group (below) on / off; QC_SURFACE=0|1|auto does the same (auto = on when a Wuber/ Lua file changed)
+#   --surface / --no-surface   the "surface" group (below) on / off; QC_SURFACE=0|1|auto does the same (auto = on when a Wappi/ Lua file changed)
 #   --all-gates    run the bookkeeping gates (tools/gates.lua) even when nothing they watch changed; QC_GATES=all does the same.
 #                  The default is QC_GATES=scoped on this PC and all on a hosted runner (GITHUB_ACTIONS=true): a gate whose watched
 #                  files did not change is left out of the selection here; the hosted suite, rounds and releases run every gate.
@@ -23,23 +23,23 @@
 #                  hosted quick-changed job and tools/pr-checks.sh outside --suite/--wide: the hosted suite jobs run every test plain
 #                  on the same commit, so the plain run was the same work twice. The checks (check.lua, arch-guard, unwrap-check,
 #                  ratchet) still run. Without a coverage map the cheap whole-repo tests are left to the hosted suite too.
-# A changed Wuber/ Lua file is also read by tools/unwrap-check.py --lost-only (Python: python, or PYTHON): a text origin/main shows
+# A changed Wappi/ Lua file is also read by tools/unwrap-check.py --lost-only (Python: python, or PYTHON): a text origin/main shows
 #   through W.L["..."] that the branch writes as a plain string again fails (a merge that took an older copy of a file).
 # What runs (at most QC_JOBS = 8 processes at once; Lua 5.1 only, never LuaJIT: the maintainer has not approved a LuaJIT trial):
 #   1. tools/check.lua and the cheap whole-repo tests (TOC files, HAVE_UI, TOC order, headers, Media, metadata ...), as before;
-#   Wuber/Locales/*.lua is data: it picks the locale and text fit test files, never the coverage map's tests.
-#   2. every test the coverage map says ran code of a changed Wuber/ file (tests/run.lua --names=<file>, in balanced chunks of at most
+#   Wappi/Locales/*.lua is data: it picks the locale and text fit test files, never the coverage map's tests.
+#   2. every test the coverage map says ran code of a changed Wappi/ file (tests/run.lua --names=<file>, in balanced chunks of at most
 #      about QC_CHUNK_SECS (default 240) estimated seconds each, so a version bump (Core/Base.lua or the TOC: every test, about
 #      4,400 s) is about 20 chunks the queue spreads over QC_JOBS processes. Each chunk's time limit fits its own estimate:
 #      300 s + 4 x the estimate (a small chunk keeps the old 300 s; job 4696: one chunk of the whole selection hit 300 s and
 #      900 s with 0 failures, so a version-bump pull request could not finish the light gate);
-#   3. a changed Wuber file the map has never seen, a changed test file, the TOC / xml / Media: the file-name map of
+#   3. a changed Wappi file the map has never seen, a changed test file, the TOC / xml / Media: the file-name map of
 #      tools/tests-for.lua (whole test parts, run.lua --files=). No map at all: step 3 for every changed file.
 #   4. a change to tests/run.lua, tests/lib, the harness, fakes, fixtures, transcripts: it prints "FULL SUITE NEEDED" (never
 #      silent) and still runs 1.
-# The "surface" group (tests/surface-guard.lua): the tests selected in 2 and 3 run a second time with WUBER_SURFACE=1, so the fake game
+# The "surface" group (tests/surface-guard.lua): the tests selected in 2 and 3 run a second time with WAPPI_SURFACE=1, so the fake game
 #   refuses what the real client refuses (undocumented or protected calls, secret values). Hits show as "surface: <test>" failures; the
-#   hardware-click rule stays off (WUBER_SURFACE_HW=on tries it). Allowed names, with a reason each: tests/surface/allow.lua.
+#   hardware-click rule stays off (WAPPI_SURFACE_HW=on tries it). Allowed names, with a reason each: tests/surface/allow.lua.
 # Prints ONE last line: "quick-check: PASS (<n> tests, <f> changed files, <s> s)" or "quick-check: FAIL: <what failed>"; exit 0 / 1.
 #   A test run killed by its time limit prints "chunk <name> TIMED OUT after <s> s (no failing test); it was running: <test>"; when
 #   nothing else failed the last line is "quick-check: TIMEOUT: ..." and the exit code is 3.
@@ -64,11 +64,11 @@ while [ $# -gt 0 ]; do
   shift
 done
 [ -n "$dir" ] || dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LUA="${WUBER_LUA:-${LUA:-lua5.1}}"
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WuberLab}"
+LUA="${WAPPI_LUA:-${LUA:-lua5.1}}"
+export WAPPI_LAB_DIR="${WAPPI_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WappiLab}"
 JOBS="${QC_JOBS:-8}"
 [ "$JOBS" -gt 8 ] && JOBS=8
-CACHE="${QC_CACHE:-${TMPDIR:-/tmp}/wuber-qc-cache}"
+CACHE="${QC_CACHE:-${TMPDIR:-/tmp}/wappi-qc-cache}"
 cd "$dir" || { echo "quick-check: FAIL: no such directory $dir"; exit 1; }
 tmp="tests/out/quick-check"
 mkdir -p "$tmp"   # a folder every run reuses (no folder deletes); only its own files are removed below
@@ -94,11 +94,11 @@ if [ -z "$since" ]; then git rev-parse --verify -q HEAD~1 >/dev/null && since="H
 diffbase=$(git merge-base "$since" HEAD 2>/dev/null) || diffbase="$since"
 changed=$( { git diff --name-only "$diffbase" 2>/dev/null; git ls-files --others --exclude-standard 2>/dev/null; } | sort -u )
 nchanged=$(printf '%s\n' "$changed" | grep -c .)
-wfiles=$(printf '%s\n' "$changed" | grep -E '^Wuber/.*\.lua$')
+wfiles=$(printf '%s\n' "$changed" | grep -E '^Wappi/.*\.lua$')
 # a locale file is data (words, no logic): it picks the locale and text fit tests (below), not every test that loaded it
-locfiles=$(printf '%s\n' "$wfiles" | grep -E '^Wuber/Locales/')
-codefiles=$(printf '%s\n' "$wfiles" | grep -vE '^Wuber/Locales/')
-otherfiles=$(printf '%s\n' "$changed" | grep -E '^(tests/|Wuber/.*\.(toc|xml)$|Wuber/Media/)')
+locfiles=$(printf '%s\n' "$wfiles" | grep -E '^Wappi/Locales/')
+codefiles=$(printf '%s\n' "$wfiles" | grep -vE '^Wappi/Locales/')
+otherfiles=$(printf '%s\n' "$changed" | grep -E '^(tests/|Wappi/.*\.(toc|xml)$|Wappi/Media/)')
 
 # the bookkeeping gates nothing they watch changed (tools/gates.lua --skip): their test-name starts and test parts are left out
 gateskip=""; gateparts=""; gatenames=""
@@ -113,7 +113,7 @@ for c in "${QC_MAP:-}" "tests/out/coverage-map.txt" "$CACHE/coverage-map.txt"; d
   [ "$usemap" = 1 ] && [ -n "$c" ] && [ -f "$c" ] && { MAP="$c"; break; }
 done
 
-ALWAYS=( "every TOC file exists and parses" "tests/lib/files.lua accounts for every Wuber TOC file" "HAVE_UI is true:"
+ALWAYS=( "every TOC file exists and parses" "tests/lib/files.lua accounts for every Wappi TOC file" "HAVE_UI is true:"
   "tools/check.lua passes:" "TOC order: SPEC3's list" "tools/map.lua lists" "module headers: every hook slot"
   "every Media texture the Lua names exists" "every effect sheet FX.lua names exists" "TOC metadata: Author"
   # whole-repo bookkeeping the coverage map cannot pick (they read files, they call no addon code); the two gates are still left
@@ -150,7 +150,7 @@ if [ -n "$MAP" ]; then
 elif [ "$usemap" = 0 ]; then
   notes+=("--no-map: only the tests of the changed files and what they reach; the hosted suite runs the rest")
   # the cheap whole-repo tests, by exact name in ONE process (about 5 s): tools/check.lua runs below anyway, the gates come as parts
-  if printf '%s\n' "$changed" | grep -q '^Wuber/' && [ -f tests/fixtures/test-times.txt ]; then
+  if printf '%s\n' "$changed" | grep -q '^Wappi/' && [ -f tests/fixtures/test-times.txt ]; then
     for a in "${ALWAYS[@]}"; do
       case "$a" in "tools/check.lua passes:"|"b4 api gate"|"guess ratchet") continue ;; esac
       cut -f2- tests/fixtures/test-times.txt | tr -d '\r' | grep -F -- "$a"
@@ -179,7 +179,7 @@ if printf '%s' "$tf" | grep -q "full suite needed"; then
   notes+=("FULL SUITE NEEDED: $(printf '%s\n' $restfiles | grep -E '^tests/(run|lib/|harness|fixtures/|transcripts/)' | head -3 | tr '\n' ' ')changed test machinery")
 fi
 parts=$(printf '%s\n' "$tf" | sed -n 's/^tests: --files=//p')
-# a changed Wuber file's own test parts too (its Test: line, the part named for it, a part that names its module): the map says what ran
+# a changed Wappi file's own test parts too (its Test: line, the part named for it, a part that names its module): the map says what ran
 # its code, this says what is written for it
 if [ -n "$codefiles" ]; then
   sp=$("$LUA" tools/tests-for.lua --quiet --strict $codefiles 2>&1 | sed -n 's/^tests: --files=//p')
@@ -201,7 +201,7 @@ done
 if [ -n "$locfiles" ]; then
   nloc=0
   for h in $( { ls tests/locale/*_test.lua tests/localisation/*_test.lua tests/*/*{locale,fit,glyph,font}*_test.lua 2>/dev/null
-      grep -lE 'Wuber/Locales|LocalePacks' tests/*/*_test.lua 2>/dev/null; } | sort -u ); do
+      grep -lE 'Wappi/Locales|LocalePacks' tests/*/*_test.lua 2>/dev/null; } | sort -u ); do
     if [[ "$h" =~ ^tests/([A-Za-z0-9_]+)/([A-Za-z0-9_]+_test)\.lua$ ]] && folder_part "${BASH_REMATCH[1]}"; then
       parts="${parts:+$parts,}${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"; nloc=$((nloc + 1))
     fi
@@ -217,12 +217,12 @@ parts=$(printf '%s' "$parts" | tr ',' '\n' | grep . | sort -u | paste -sd, -)
 # the older tests a changed function, saved key or Lab file reaches (tools/reach-tests.lua): the file-name map above cannot see them
 REACH_SECS="${QC_REACH_SECS:-120}"
 case "$REACH_SECS" in ''|*[!0-9]*) REACH_SECS=120 ;; esac
-if [ "$usemap" = 0 ] && [ "$REACH_SECS" -gt 0 ] && [ -f tools/reach-tests.lua ] && printf '%s\n' "$changed" | grep -qE '^(Wuber|lab)/.*\.lua$'; then
-  { git -c diff.noprefix=false -c diff.mnemonicPrefix=false diff -U0 --no-color --no-ext-diff "$diffbase" -- Wuber lab ':!Wuber/Locales'
-    for f in $(git ls-files --others --exclude-standard -- Wuber lab | grep '\.lua$'); do
+if [ "$usemap" = 0 ] && [ "$REACH_SECS" -gt 0 ] && [ -f tools/reach-tests.lua ] && printf '%s\n' "$changed" | grep -qE '^(Wappi|lab)/.*\.lua$'; then
+  { git -c diff.noprefix=false -c diff.mnemonicPrefix=false diff -U0 --no-color --no-ext-diff "$diffbase" -- Wappi lab ':!Wappi/Locales'
+    for f in $(git ls-files --others --exclude-standard -- Wappi lab | grep '\.lua$'); do
       echo "+++ b/$f"; echo "@@ -0,0 +1,$(wc -l < "$f" | tr -d ' ') @@"; sed 's/^/+/' "$f"; echo
     done; } > "$tmp/reach-diff.txt" 2>/dev/null
-  git ls-files -co --exclude-standard -- Wuber lab tests > "$tmp/reach-tree.txt"
+  git ls-files -co --exclude-standard -- Wappi lab tests > "$tmp/reach-tree.txt"
   "$LUA" tools/reach-tests.lua --diff="$tmp/reach-diff.txt" --tree="$tmp/reach-tree.txt" --budget="$REACH_SECS" --have="$parts" 2>&1 | tr -d '\r' > "$tmp/reach.txt"
   rp=$(sed -n 's/^reach: \([^[:space:]]*\).*/\1/p' "$tmp/reach.txt" | paste -sd, -)
   if grep -q '^reached: ' "$tmp/reach.txt"; then notes+=("older tests the change reaches: $(sed -n 's/^reached: //p' "$tmp/reach.txt") (why: $tmp/reach.txt)")
@@ -241,9 +241,9 @@ case "$surface" in
   *) surface=0; [ -n "$wfiles" ] && surface=1; printf '%s\n' "$otherfiles" | grep -qE '^tests/(surface|harness|fixtures/surface)' && surface=1 ;;
 esac
 [ -f tests/surface-guard.lua ] || surface=0
-# a whole test part gets 600 s; WUBER_QUICK_PART_TIMEOUT raises it where the machine is slow and the change is large
+# a whole test part gets 600 s; WAPPI_QUICK_PART_TIMEOUT raises it where the machine is slow and the change is large
 # (the hosted job: a pull request that touches the test machinery runs every part, guarded, with --no-plain)
-PART_TIMEOUT="${WUBER_QUICK_PART_TIMEOUT:-600}"
+PART_TIMEOUT="${WAPPI_QUICK_PART_TIMEOUT:-600}"
 case "$PART_TIMEOUT" in ''|*[!0-9]*) PART_TIMEOUT=600 ;; esac
 # The part chunks are sized from tests/fixtures/test-times.txt (tools/quick-plan.lua): as many as it takes for each to be planned
 # at about half the limit; the queue below runs JOBS of them at a time and the rest after. A hosted runner plans them too, at an
@@ -258,7 +258,7 @@ if [ -n "$parts" ] && [ -f tools/quick-plan.lua ]; then
   # (200 parts a call: a Windows command line holds about 32,000 characters)
   for ((i = 0; i < ${#_parts[@]}; i += 200)); do
     batch=$(printf '%s,' "${_parts[@]:i:200}")
-    WUBER_LIST_PARTS=1 timeout "$PART_TIMEOUT" "$LUA" tests/run.lua --files="${batch%,}" >> "$tmp/list.out" 2>&1
+    WAPPI_LIST_PARTS=1 timeout "$PART_TIMEOUT" "$LUA" tests/run.lua --files="${batch%,}" >> "$tmp/list.out" 2>&1
   done
   plan=$("$LUA" tools/quick-plan.lua --list="$tmp/list.out" --parts="$parts" --out="$tmp" --target="$plan_target" --jobs="$JOBS" --times=tests/fixtures/test-times.txt | tr -d '\r' | grep '^pchunk')
   [ -n "$plan" ] || notes+=("the chunk planner gave nothing (tools/quick-plan.lua): the parts are dealt by name")
@@ -294,7 +294,7 @@ if [ "$surface" = 1 ]; then
     case "${cmds[$k]}" in
       *"tests/run.lua --names="*|*"tests/run.lua --files="*)
         twin="${cmds[$k]//> $tmp\//> $tmp/s-}"
-        cmds+=("WUBER_SURFACE=1 WUBER_SURFACE_LOG=$tmp/s-hits-$k.tsv $twin"); labels+=("surface of ${labels[$k]}") ;;
+        cmds+=("WAPPI_SURFACE=1 WAPPI_SURFACE_LOG=$tmp/s-hits-$k.tsv $twin"); labels+=("surface of ${labels[$k]}") ;;
     esac
   done
 fi
@@ -304,7 +304,7 @@ if [ "$plain" = 0 ]; then
   _c=(); _l=()
   for k in "${!cmds[@]}"; do
     case "${cmds[$k]}" in
-      "WUBER_SURFACE=1 "*) ;;
+      "WAPPI_SURFACE=1 "*) ;;
       *"tests/run.lua "*) continue ;;
     esac
     _c+=("${cmds[$k]}"); _l+=("${labels[$k]}")
@@ -336,7 +336,7 @@ pids=(); running=0
 for k in "${!cmds[@]}"; do
   [ "$running" -ge "$JOBS" ] && { wait -n; running=$((running - 1)); }
   of="${cmds[$k]##*> }"; of="${of%% *}"
-  ( case "$of" in *.out) export WUBER_TEST_MARK="${of%.out}.now" ;; esac; eval "${cmds[$k]}" ) & pids[$k]=$!
+  ( case "$of" in *.out) export WAPPI_TEST_MARK="${of%.out}.now" ;; esac; eval "${cmds[$k]}" ) & pids[$k]=$!
   running=$((running + 1))
 done
 bad=(); slow=(); declare -A timedout=(); ntests=0
@@ -383,16 +383,16 @@ for o in "$tmp"/s-n*.out "$tmp"/s-p*.out; do
     bad+=("surface: $(basename "$o" .out | sed 's/^s-//')"); echo "--- surface group $o (the guard's lines say API name and file:line)"; grep -v "^PASS" "$o" | head -15
   fi
 done
-[ "$surface" = 1 ] && notes+=("surface group: $nsurf tests ran again with WUBER_SURFACE=1")
+[ "$surface" = 1 ] && notes+=("surface group: $nsurf tests ran again with WAPPI_SURFACE=1")
 [ "$plain" = 0 ] && ntests=$nsurf
 secs=$(awk "BEGIN{printf \"%.1f\", $(date +%s.%N) - $t0}")
 
 if [ "$layout" = 1 ]; then
-  LAYOUT_TIMEOUT="${WUBER_LAYOUT_TIMEOUT:-1800}"
+  LAYOUT_TIMEOUT="${WAPPI_LAYOUT_TIMEOUT:-1800}"
   case "$LAYOUT_TIMEOUT" in ''|*[!0-9]*) LAYOUT_TIMEOUT=1800 ;; esac
   scope=$("$LUA" tools/quick-select.lua --layout-scope $wfiles)
   case "$scope" in
-    none*) notes+=("layout: no Wuber file changed, nothing to draw") ;;
+    none*) notes+=("layout: no Wappi file changed, nothing to draw") ;;
     narrow*) notes+=("layout: only the screens of the changed files (--quick)")
       lo=$(timeout "$LAYOUT_TIMEOUT" "$LUA" tools/layout-check.lua --quick --files $wfiles 2>&1 | tail -4)
       printf '%s\n' "$lo" | grep -q "GAUNTLET layout result=pass\|nothing to check" || { bad+=("layout"); echo "--- layout"; printf '%s\n' "$lo"; } ;;

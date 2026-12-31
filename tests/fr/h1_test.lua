@@ -24,14 +24,14 @@ test("fr h1: the step marks stand clear of the words over and under them (ING-09
 	ok(H.visible(s.steps) and #s.steps == 5, "the five steps show")
 	for _, part in ipairs({ s.sub, s.card, s.title }) do
 		ok(H.visible(part), "control: the words show")
-		ok(part:GetBottom() >= s.steps:GetTop() + 2 or part:GetTop() <= s.steps:GetBottom() - 2, "clear of: " .. tostring(part.wuberText or "the driver"))
+		ok(part:GetBottom() >= s.steps:GetTop() + 2 or part:GetTop() <= s.steps:GetBottom() - 2, "clear of: " .. tostring(part.wappiText or "the driver"))
 	end
 	T.clean(w)
 end)
 
 test("fr h1: pay look: the long welcome line wraps, whole, and nothing stands on it", function()
 	local w, r, s = payScreen({ dest = "Feathermoon Stronghold", summoner = "Bea Jones" })
-	ok(s.sub.wuberText:find("Welcome to Feathermoon Stronghold", 1, true), "the line")
+	ok(s.sub.wappiText:find("Welcome to Feathermoon Stronghold", 1, true), "the line")
 	ok(H.truncation(s.sub, true) == nil, "nothing cut")
 	ok(s.sub:GetBottom() >= s.card:GetTop() and s.sub:GetTop() <= s.title:GetBottom() + 0.5, "between the title and the driver")
 	T.clean(w)
@@ -41,6 +41,6 @@ test("fr h1: pay card: the flight line is whole, wrapped not cut (HUNT-138)", fu
 	local w, r, s = payScreen()
 	local fl = s.flight
 	ok(fl and fl:IsShown(), "the flight line shows")
-	ok(H.truncation(fl, true) == nil, "nothing cut: " .. tostring(fl and fl.wuberText))
+	ok(H.truncation(fl, true) == nil, "nothing cut: " .. tostring(fl and fl.wappiText))
 	T.clean(w)
 end)

@@ -20,7 +20,7 @@ return {
 		{ id = "two", title = "two cast at once", data = { warn = { warn("casting", "Cora Frost"), warn("casting", "Dora Vale") } }, shows = { { "Open · waiting for riders", anywhere = true }, "Stop driving", "Scroll cast detected", "Kick & Block" } },
 		{ id = "hopped", title = "came by the scroll: ask the hop fee", data = { warn = { warn("hopped", "Cora Frost", 5000) } },
 			shows = { { "Open · waiting for riders", anywhere = true }, "Stop driving", "Hopped with a scroll", "Ask hop fee (%s)", "Block", "Dismiss" } },
-		{ id = "autokick", title = "Wuber kicked and blocked them", data = { warn = { warn("autokick", "Cora Frost") } }, shows = { { "Open · waiting for riders", anywhere = true }, "Stop driving", "Scroll abuse blocked", "Unblock", "Dismiss" } },
+		{ id = "autokick", title = "Wappi kicked and blocked them", data = { warn = { warn("autokick", "Cora Frost") } }, shows = { { "Open · waiting for riders", anywhere = true }, "Stop driving", "Scroll abuse blocked", "Unblock", "Dismiss" } },
 		{ id = "early", title = "arrived before the summon: a warning only", data = { warn = { warn("early", "Cora Frost") } },
 			shows = { { "Open · waiting for riders", anywhere = true }, "Stop driving", "Arrived early (warn only)", "Block", "Dismiss" } },
 		{ id = "mixed", title = "a cast, a hop and an early one", views = { "folded" }, data = { warn = { warn("casting", "Cora Frost"), warn("hopped", "Dora Vale"), warn("early", "Edda Snow") } },

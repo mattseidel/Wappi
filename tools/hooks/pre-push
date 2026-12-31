@@ -4,7 +4,7 @@
 here="$(cd "$(dirname "$0")" && pwd)"
 py="${PYTHON:-python3}"
 command -v "$py" >/dev/null 2>&1 || py=python
-if [ -n "$WUBER_TEXT_PATTERNS" ]; then
-  exec "$py" "$here/../release-text-check.py" --pre-push --patterns "$WUBER_TEXT_PATTERNS"
+if [ -n "$WAPPI_TEXT_PATTERNS" ]; then
+  exec "$py" "$here/../release-text-check.py" --pre-push --patterns "$WAPPI_TEXT_PATTERNS"
 fi
 exec "$py" "$here/../release-text-check.py" --pre-push

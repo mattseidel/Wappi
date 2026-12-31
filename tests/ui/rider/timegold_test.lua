@@ -100,7 +100,7 @@ test("time is gold: the place page says the flight, the ride and the saving, and
 	T.clean(w)
 end)
 
-test("time is gold: what an older Wuber saved as the worth of time changes nothing", function()
+test("time is gold: what an older Wappi saved as the worth of time changes nothing", function()
 	local w, r, W = world()
 	local Mod = W.Mod("UI.Rider.Booking")
 	local info = Mod.DialInfo({ dest = DEST, price = 20000, queue = 0 }, 20000)
@@ -196,7 +196,7 @@ test("time is gold: no line on the card leads to a setting, in Simple mode neith
 	end
 end)
 
-test("time is gold: Settings asks no worth of time; what an older Wuber saved stays as it is", function()
+test("time is gold: Settings asks no worth of time; what an older Wappi saved stays as it is", function()
 	local w, r, W = world()
 	W.db.timeValue, W.db.timeValueSet = 250000, true
 	W.UI.Toggle(true)

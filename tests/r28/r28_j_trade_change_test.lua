@@ -38,6 +38,6 @@ test("r28 AUD-63: the driver giving change back is a fare, not a tip", function(
 	w:typeTradeMoney(w:player(ANITA), 0, 50, 0) -- the driver puts 50s change in
 	w:tradeAccept(dan) w:tradeAccept(w:player(ANITA))
 	w:advance(3)
-	eq(tipSeen, 0, "net the driver got 50s (the fare); Wuber logs a tip of " .. tostring(tipSeen) .. " copper and paid=" .. tostring(c.paid))
+	eq(tipSeen, 0, "net the driver got 50s (the fare); Wappi logs a tip of " .. tostring(tipSeen) .. " copper and paid=" .. tostring(c.paid))
 	T.clean(w)
 end)

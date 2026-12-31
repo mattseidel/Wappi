@@ -1,5 +1,5 @@
 -- 2.9.6: what a message says is shown only as what it stands for. A name (whom to pay, who casts) is a character's name in
--- any of the languages the game has; a clicker's place is a place the game or Wuber knows; and the names one player passes on
+-- any of the languages the game has; a clicker's place is a place the game or Wappi knows; and the names one player passes on
 -- leave room for the names of others. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H

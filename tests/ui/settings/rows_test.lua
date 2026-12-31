@@ -72,7 +72,7 @@ test("ui.settings.rows r13 I7: no row's name or line runs under its button or sw
 							if overlapY and lr.l + lr.w > cr.l - 2 then
 								bad[#bad + 1] = ("%s %s: %q ends at %d, its control starts at %d"):format(wide and "unfolded" or "folded", key, text, lr.l + lr.w, cr.l)
 							end
-							local need = W.Theme.MeasureText(text, fs.wuberPx or 13, fs.wuberWeight)
+							local need = W.Theme.MeasureText(text, fs.wappiPx or 13, fs.wappiWeight)
 							if fs:CanWordWrap() == false and need / 1.03 > lr.w + 1 then
 								bad[#bad + 1] = ("%s %s: %q needs %d px, has %d"):format(wide and "unfolded" or "folded", key, text, need, lr.w)
 							end
@@ -110,19 +110,19 @@ test("ui.settings.rows: BRIEF18 00:55 the two invite switches say what each cove
 		local t = st.controls[key]
 		ok(t, key .. ": the switch")
 		local row = t.row or t:GetParent()
-		local tip = row.wuberTip or t.wuberTip
+		local tip = row.wappiTip or t.wappiTip
 		local body = tip and (type(tip.text) == "function" and tip.text(row) or tip.text) or ""
 		return row.label:GetText(), row.desc:GetText(), body
 	end
 	local l1, d1, t1 = texts("drive.autoInvite")
 	eq(l1, "Invite riders who whisper me")
-	eq(d1, "Whispers and Wuber app requests.")
+	eq(d1, "Whispers and Wappi app requests.")
 	ok(t1:find("app requests", 1, true), "its tooltip names the other way in (the 20 rewrites, W-7): " .. t1)
 	ok(t1:find("A place you don't summon to waits in your list", 1, true), "and says who is never invited: " .. t1)
 	local l2, d2, t2 = texts("drive.autoPublic")
 	eq(l2, "Invite public chat riders")
 	ok(d2:find("chat channels you read", 1, true), "the line names the channels: " .. d2)
-	ok(t2:find("Wuber can misread chat, so it asks you once when you switch this on", 1, true) and t2:find("Off: click a name to invite", 1, true),
+	ok(t2:find("Wappi can misread chat, so it asks you once when you switch this on", 1, true) and t2:find("Off: click a name to invite", 1, true),
 		"its tooltip keeps the safety fact and the off case (the 20 rewrites, W-5): " .. t2)
 	T.clean(w)
 end)
@@ -145,7 +145,7 @@ test("ui.settings.rows: BRIEF19 R4 Invite public chat riders: off by default, sa
 	local function answer(yes)
 		ok(shown(), "the warning is on screen")
 		local dlg = d.env.StaticPopupDialogs[which]
-		ok(dlg.text:find("^Wuber reads public chat channels %(Trade, LookingForGroup, Services, World, General%) and invites players who seem to want your place%."), dlg.text)
+		ok(dlg.text:find("^Wappi reads public chat channels %(Trade, LookingForGroup, Services, World, General%) and invites players who seem to want your place%."), dlg.text)
 		d.env.StaticPopup_Hide(which)
 		if yes then dlg.OnAccept() else dlg.OnCancel() end
 		w:advance(0.5)
@@ -197,14 +197,14 @@ test("ui.settings.rows: R4 review #6 the warning can't be shown: the switch stay
 	T.clean(w)
 end)
 
--- summons are paid: the footer never calls Wuber free
-test("ui.settings.rows: BRIEF22 T1 the footer does not call Wuber free", function()
+-- summons are paid: the footer never calls Wappi free
+test("ui.settings.rows: BRIEF22 T1 the footer does not call Wappi free", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
 	T.settle(w)
 	local txt = d.W.Mod("UI.Settings.Rows").aboutText()
 	ok(not txt:lower():find("free", 1, true), "no 'free' in the footer: " .. txt)
-	ok(txt:find("summons on demand", 1, true) and txt:find("wuber.io", 1, true), "still says what it is: " .. txt)
+	ok(txt:find("summons on demand", 1, true) and txt:find("github.com/mattseidel/Wappi", 1, true), "still says what it is: " .. txt)
 	T.clean(w)
 end)
 
@@ -224,7 +224,7 @@ test("ui.settings.rows: E1-05 Driving labels fit even with +5% real-game text wi
 	sl:Set(40)
 	local slText = sl.label:GetText()
 	eq(slText, "40 people", "slider value 40 shows 40 people")
-	local slNeed = Measure(slText, sl.label.wuberPx or "sub", sl.label.wuberWeight or "bold") * 1.05
+	local slNeed = Measure(slText, sl.label.wappiPx or "sub", sl.label.wappiWeight or "bold") * 1.05
 	local slHave = sl.label:GetWidth()
 	if slHave < slNeed then
 		bad[#bad + 1] = ("drive.maxGroup %q: have %.1f px, need %.1f px (+5%%)"):format(slText, slHave, slNeed)
@@ -234,7 +234,7 @@ test("ui.settings.rows: E1-05 Driving labels fit even with +5% real-game text wi
 	ok(lseg, "drive.leavers segmented control")
 	for i, b in ipairs(lseg.buttons or {}) do
 		local txt = b.label:GetText()
-		local need = Measure(txt, b.label.wuberPx or "sub", b.label.wuberWeight or "medium") * 1.05
+		local need = Measure(txt, b.label.wappiPx or "sub", b.label.wappiWeight or "medium") * 1.05
 		local have = b.label:GetWidth()
 		if have < need then
 			bad[#bad + 1] = ("drive.leavers[%d] %q: have %.1f px, need %.1f px (+5%%)"):format(i, txt, have, need)
@@ -244,7 +244,7 @@ test("ui.settings.rows: E1-05 Driving labels fit even with +5% real-game text wi
 	T.clean(w)
 end)
 
--- (2.6.2 step 08b) Settings > Driving "Always / When riders wait / Only in Wuber" stays inside its card
+-- (2.6.2 step 08b) Settings > Driving "Always / When riders wait / Only in Wappi" stays inside its card
 -- at the three sizes in English and all nine languages, with no truncated segment labels.
 test("ui.settings.rows: 2.6.2 08b drive.onScreen fits inside its card in all languages and sizes", function()
 	local locales = { "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
@@ -271,7 +271,7 @@ test("ui.settings.rows: 2.6.2 08b drive.onScreen fits inside its card in all lan
 				end
 				for i, b in ipairs(oseg.buttons or {}) do
 					local txt = b.label and b.label:GetText() or ""
-					local need = (Measure(txt, b.label.wuberPx or "sub", b.label.wuberWeight or "medium") or 0) * 1.05
+					local need = (Measure(txt, b.label.wappiPx or "sub", b.label.wappiWeight or "medium") or 0) * 1.05
 					local have = b.label and b.label:GetWidth() or 0
 					if have < need then
 						bad[#bad + 1] = ("%s@%s[%d] %q: lblW %.1f < need %.1f"):format(loc, tostring(sc), i, txt, have, need)
@@ -319,7 +319,7 @@ test("ui.settings.rows: 2.6.2 08b stacked T.Segmented switches bg out of capsule
 end)
 
 -- (2.6.3 11c) Simple Settings > Riding: "Share drivers with my guild and group" (groupShare) moves to Advanced; "Show sellers heard in chat" (heardSellers)
--- and "Wuber Eats: on/off" (eatsOff) stay in Simple. Saved values are preserved.
+-- and "Wappi Eats: on/off" (eatsOff) stay in Simple. Saved values are preserved.
 local function openRidingMode(c, w, adv)
 	c.W.db.coach = true
 	c.W.SetAdvanced(adv and true or false)
@@ -346,7 +346,7 @@ test("11c simple settings riding: Simple hides groupShare and heardSellers while
 	local st = openRidingMode(r, w, false)
 	ok(not H.visible(st.controls.groupShare), "Simple: Share drivers is hidden")
 	ok(not H.visible(st.controls.heardSellers), "Simple: Show sellers heard in chat is hidden (3.0.0)")
-	ok(H.visible(st.controls.eatsOff), "Simple: Wuber Eats: on/off stays visible")
+	ok(H.visible(st.controls.eatsOff), "Simple: Wappi Eats: on/off stays visible")
 	ok(H.visible(st.controls.flightOffers), "Simple: Flight offers stays visible")
 	eq(st.controls.bookMaxGold, nil, "3.0.0: no limit to set: every place says its price")
 
@@ -354,7 +354,7 @@ test("11c simple settings riding: Simple hides groupShare and heardSellers while
 	ok(H.visible(st.controls.groupShare), "Advanced: Share drivers is shown")
 	eq(st.controls.clickersBoard, nil, "no switch for a board of clickers (24 Dec)")
 	ok(H.visible(st.controls.heardSellers), "Advanced: Show sellers heard in chat is shown")
-	ok(H.visible(st.controls.eatsOff), "Advanced: Wuber Eats: on/off is shown")
+	ok(H.visible(st.controls.eatsOff), "Advanced: Wappi Eats: on/off is shown")
 
 	local gsRow = st.controls.groupShare.row or st.controls.groupShare:GetParent()
 	local aaRow = st.controls.autoAccept.row or st.controls.autoAccept:GetParent()
@@ -386,7 +386,7 @@ test("ui.settings.rows: every DR.COMMAND_TOGGLES driver switch is in Settings an
 	}
 	for _, item in ipairs(expected) do
 		local ctl = st.controls["drive." .. item.key]
-		if item.quiet then -- (3.0.0: what Wuber does anyway: its row stands for whoever switched it off)
+		if item.quiet then -- (3.0.0: what Wappi does anyway: its row stands for whoever switched it off)
 			ok(ctl == nil or not H.visible(ctl), "drive." .. item.key .. ": no row while it is on")
 			W.Drive.SetOpt(item.key, false)
 			w:advance(1)
@@ -413,9 +413,9 @@ end)
 test("11c simple settings riding: saved OFF and ON values for groupShare are preserved, and the board's of 2.9 is no matter across Simple and Advanced", function()
 	local w = T.newWorld()
 	local rOff = w:addClient("Off Rider", { spot = "Orgrimmar", class = "MAGE",
-		saved = { Wuber = { advanced = false, groupShare = false, clickersBoard = false } } })
+		saved = { Wappi = { advanced = false, groupShare = false, clickersBoard = false } } })
 	local rOn = w:addClient("On Rider", { spot = "Orgrimmar", class = "MAGE",
-		saved = { Wuber = { advanced = false, groupShare = true, clickersBoard = true } } })
+		saved = { Wappi = { advanced = false, groupShare = true, clickersBoard = true } } })
 	T.settle(w)
 
 	eq(rOff.W.db.groupShare, false, "OFF saved: groupShare stays false in Simple")
@@ -451,7 +451,7 @@ test("ui.settings.rows: every DR.COMMAND_TOGGLES driver switch is in Settings an
 	}
 	for _, item in ipairs(expected) do
 		local ctl = st.controls["drive." .. item.key]
-		if item.quiet then -- (3.0.0: what Wuber does anyway: its row stands for whoever switched it off)
+		if item.quiet then -- (3.0.0: what Wappi does anyway: its row stands for whoever switched it off)
 			ok(ctl == nil or not H.visible(ctl), "drive." .. item.key .. ": no row while it is on")
 			W.Drive.SetOpt(item.key, false)
 			w:advance(1)
@@ -484,10 +484,10 @@ test("11c simple settings riding: Settings search flags moved rows as Advanced i
 	local mShareS = findSettingMatch(r.W, "Share drivers", "Share drivers with my guild and group")
 	eq(findSettingMatch(r.W, "Clickers board", "Show the Clickers tab"), nil, "the board of 2.9 is not found")
 	local mHeardS = findSettingMatch(r.W, "sellers heard", "Show sellers heard in chat")
-	local mEatsS = findSettingMatch(r.W, "Wuber Eats", "Wuber Eats: on/off")
+	local mEatsS = findSettingMatch(r.W, "Wappi Eats", "Wappi Eats: on/off")
 	ok(mShareS and mShareS.key == "riding" and mShareS.adv == true, "Simple search: Share drivers found under riding with adv=true")
 	ok(mHeardS and mHeardS.key == "riding" and mHeardS.adv == true, "Simple search: heardSellers found under riding with adv=true (3.0.0)")
-	ok(mEatsS and mEatsS.key == "riding" and mEatsS.adv == false, "Simple search: Wuber Eats stays adv=false")
+	ok(mEatsS and mEatsS.key == "riding" and mEatsS.adv == false, "Simple search: Wappi Eats stays adv=false")
 
 	openRidingMode(r, w, true)
 	local mShareA = findSettingMatch(r.W, "Share drivers", "Share drivers with my guild and group")
@@ -518,7 +518,7 @@ test("ui.settings.rows: every DR.COMMAND_TOGGLES driver switch is in Settings an
 	}
 	for _, item in ipairs(expected) do
 		local ctl = st.controls["drive." .. item.key]
-		if item.quiet then -- (3.0.0: what Wuber does anyway: its row stands for whoever switched it off)
+		if item.quiet then -- (3.0.0: what Wappi does anyway: its row stands for whoever switched it off)
 			ok(ctl == nil or not H.visible(ctl), "drive." .. item.key .. ": no row while it is on")
 			W.Drive.SetOpt(item.key, false)
 			w:advance(1)

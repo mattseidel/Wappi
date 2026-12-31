@@ -4,7 +4,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- a German language file in place of Wuber/Locales/deDE.lua (the shipped one is not translated yet)
+-- a German language file in place of Wappi/Locales/deDE.lua (the shipped one is not translated yet)
 local PACK = table.concat({
 	"local _, W = ...",
 	"W.LocalePacks = W.LocalePacks or {}",
@@ -19,7 +19,7 @@ local PACK = table.concat({
 	'L["No tip now: try again out of combat."] = "Jetzt kein Tipp: versuch es nach dem Kampf."',
 	'L["Pioneer"] = "Pionier"',
 	'L["Wide"] = "Breit"',
-	'L["What\'s new in Wuber 2.4"] = "Neu in Wuber 2.4"',
+	'L["What\'s new in Wappi 2.4"] = "Neu in Wappi 2.4"',
 	'L["Reduce motion now stops the arcane effects at once."] = "Weniger Bewegung stoppt die Arkan-Effekte sofort."',
 	'L["Ride"] = "Fahrt"',
 	'L["Trips"] = "Fahrten"',
@@ -32,7 +32,7 @@ local function client(locale)
 	local w = T.newWorld()
 	local c = w:addClient("Lingo", { spot = "Orgrimmar", class = "MAGE", locale = locale, languageOn = locale ~= nil,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return PACK end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return PACK end
 			return text
 		end })
 	return c.W, w, c
@@ -57,10 +57,10 @@ test("locale ui-core: a German client reads milestones, levels, themes, months a
 	T.clean(w)
 end)
 
-test("locale ui-core: a German client's /wuber tips answers in German (UI/Commands.lua)", function()
+test("locale ui-core: a German client's /wappi tips answers in German (UI/Commands.lua)", function()
 	local W, w, c = client("deDE")
 	w:enterCombat(c) -- (3.0.0: it brings a tip, and says in the chat why none comes)
-	c:slash("/wuber tips")
+	c:slash("/wappi tips")
 	ok(said(c, "Jetzt kein Tipp: versuch es nach dem Kampf."), "German chat line: " .. table.concat(c.chatLines, " | "))
 	ok(not said(c, "No tip now"), "no English line")
 	T.clean(w)
@@ -75,7 +75,7 @@ test("locale ui-core: an English client reads the same English as before", funct
 	eq(W.Theme.THEMES.classic.name, "Classic", "theme name")
 	eq(W.Ago(5), "just now", "a moment ago")
 	w:enterCombat(c)
-	c:slash("/wuber tips")
+	c:slash("/wappi tips")
 	ok(said(c, "No tip now: try again out of combat."), "English chat line: " .. table.concat(c.chatLines, " | "))
 	T.clean(w)
 end)
@@ -96,7 +96,7 @@ test("locale ui-core: a German client's tab bar reads Fahrt, Fahrten, Fahren and
 	eq(labels.Ride, "Fahrt", "Ride tab label")
 	eq(labels.Trips, "Fahrten", "Trips tab label")
 	eq(labels.Drive, "Fahren", "Drive tab label")
-	eq(labels.Eats, "Eats", "the Eats tab: of Wuber Eats, a name")
+	eq(labels.Eats, "Eats", "the Eats tab: of Wappi Eats, a name")
 	eq(labels.Clickers, nil, "no Clickers tab")
 	W.UI.SelectTab("Trips")
 	eq(W.UI.state.tab, "Trips", "the tab is still chosen by its English id")

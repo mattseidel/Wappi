@@ -15,6 +15,6 @@ Paste everything below the line into CurseForge (Markdown), or use the full HTML
 - **Clicker toasts & Stay:** Get a quiet toast when a Warlock needs a clicker, and choose to **Stay** a minute for the next portal when another rider is waiting.
 
 ### Riders & general
-- **Faster discovery & lighter calls:** Riders see open drivers sooner, drivers' clients pass the driver list around less often so busy drivers send fewer whispers, drivers whose list turns out to be false are dropped within about half a minute, and Wuber makes fewer calls into the game.
+- **Faster discovery & lighter calls:** Riders see open drivers sooner, drivers' clients pass the driver list around less often so busy drivers send fewer whispers, drivers whose list turns out to be false are dropped within about half a minute, and Wappi makes fewer calls into the game.
 - **Realm type & `/reload` recovery:** Choose and remember your realm type in **Settings** (`This window` -> `Realm type`) when the game omits your realm name, and recover in-progress rides cleanly across `/reload` or logout.
-- **Docks, Wuber Eats & feedback:** Cross-continent drivers offered at docks and zeppelins, one-button **Start delivering** and daily per-buyer rating limits in Wuber Eats, in-game **Send feedback** on the Help page, and a quiet note if your Wuber Helper is out of date.
+- **Docks, Wappi Eats & feedback:** Cross-continent drivers offered at docks and zeppelins, one-button **Start delivering** and daily per-buyer rating limits in Wappi Eats, in-game **Send feedback** on the Help page, and a quiet note if your Wappi Helper is out of date.

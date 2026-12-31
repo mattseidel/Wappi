@@ -151,7 +151,7 @@ test("living crossfade: an attached flipbook and a moment flipbook crossfade on 
 	card:SetPoint("CENTER")
 	card:Show()
 	M.ReadyFlash(card)
-	local rf = card.wuberReadyFlip
+	local rf = card.wappiReadyFlip
 	ok(rf and rf.tex2 ~= nil, "the Ready flash flipbook has its twin")
 	w:advance(2)
 	ok(rf and not shown(rf.tex) and not shown(rf.tex2), "the moment ends with both hidden")

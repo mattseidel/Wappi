@@ -76,7 +76,7 @@ test("ui.driver.demand: the folded console shows one line above the queue (round
 	local D = W.Driver
 	local v = D.ui.console
 	ok(v.demand and T.H.visible(v.demand), "the line shows")
-	eq(v.demand.text.wuberText, "3 riders want Gadgetzan", "its words")
+	eq(v.demand.text.wappiText, "3 riders want Gadgetzan", "its words")
 	-- (round 13, I9) it sits above the queue (under three riders it was out of sight)
 	local qCard = (v.stayCard and v.stayCard:IsShown()) and v.stayCard or v.empty
 	ok(v.demand:GetBottom() > qCard:GetTop(), "above the queue")
@@ -86,13 +86,13 @@ test("ui.driver.demand: the folded console shows one line above the queue (round
 	local s = W.UI.drive.screens.demand
 	ok(s and s.frame.open, "the sheet opened")
 	ok(T.H.visible(s.rows[1]), "one row")
-	eq(s.rows[1].place.wuberText, "Gadgetzan", "the place")
-	eq(s.rows[1].asks.wuberText, "3 riders", "how many")
-	ok(s.rows[1].rest.wuberText:find("50s–1g · newest ", 1, true), s.rows[1].rest.wuberText)
+	eq(s.rows[1].place.wappiText, "Gadgetzan", "the place")
+	eq(s.rows[1].asks.wappiText, "3 riders", "how many")
+	ok(s.rows[1].rest.wappiText:find("50s–1g · newest ", 1, true), s.rows[1].rest.wappiText)
 	-- one rider: "1 rider wants"
 	W.Bounty.Demand = function() return { { place = "Ratchet", riders = 1 } } end
 	D.RefreshNow()
-	eq(v.demand.text.wuberText, "1 rider wants Ratchet", "singular")
+	eq(v.demand.text.wappiText, "1 rider wants Ratchet", "singular")
 	-- none: the line goes
 	W.Bounty.Demand = function() return {} end
 	D.RefreshNow()
@@ -107,10 +107,10 @@ test("ui.driver.demand: Serve it opens the price and place sheet with the place,
 	w:advance(1)
 	local s = W.UI.drive.screens.demand
 	local uc, gz = s.rows[1], s.rows[2]
-	eq(uc.place.wuberText, "Undercity", "first row")
+	eq(uc.place.wappiText, "Undercity", "first row")
 	eq(uc.serve.style, "primary", "Serve it is the strong button where I stand")
 	-- not here: the pill is quiet and its click doesn't open the sheet
-	eq(gz.place.wuberText, "Gadgetzan", "second row")
+	eq(gz.place.wappiText, "Gadgetzan", "second row")
 	eq(gz.serve.style, "dark", "not where I stand: a quiet one")
 	a:clickOn(gz.serve)
 	w:advance(1)
@@ -135,8 +135,8 @@ test("ui.driver.demand: the Wanted nearby card (unfolded console) lists up to fi
 	local card = D.DemandCard(host, 340)
 	local h = card:Update()
 	ok(h > 0 and card:IsShown(), "it shows")
-	eq(card.rows[1].place.wuberText, "Gadgetzan", "the top place")
-	eq(card.rows[2].place.wuberText, "Ratchet", "the next")
+	eq(card.rows[1].place.wappiText, "Gadgetzan", "the top place")
+	eq(card.rows[2].place.wappiText, "Ratchet", "the next")
 	W.Bounty.Demand = function() return {} end
 	eq(card:Update(), 0, "nothing: height 0")
 	ok(not card:IsShown(), "hidden")
@@ -154,7 +154,7 @@ test("ui.driver.demand: newest is an age (round 9 C5): the real demand reads min
 	DR.Sorted = function() return {} end
 	local t = W.Mod("Net.Base").now()
 	W.bounties = W.bounties or {}
-	W.bounties["Gadgetzan"] = { ["wuber testcharacter"] = { copper = 5000, at = t - 600, untilAt = t + 900, name = "Wuber TestCharacter" } }
+	W.bounties["Gadgetzan"] = { ["wappi testcharacter"] = { copper = 5000, at = t - 600, untilAt = t + 900, name = "Wappi TestCharacter" } }
 	W.bounties["Ratchet"] = { ["bob stone"] = { copper = 5000, at = t - 30, untilAt = t + 900, name = "Bob Stone" } }
 	local Mod = W.Mod("UI.Driver.Demand")
 	local l = Mod.List()
@@ -167,10 +167,10 @@ test("ui.driver.demand: newest is an age (round 9 C5): the real demand reads min
 	W.Driver.ShowSheet("demand")
 	w:advance(1)
 	local s = W.UI.drive.screens.demand
-	local sub = s.rows[2].rest.wuberText
+	local sub = s.rows[2].rest.wappiText
 	ok(sub:find("newest 10 min ago", 1, true), "ten minutes ago: " .. sub)
 	ok(not sub:find(" h ago", 1, true), "never hours: " .. sub)
-	ok(s.rows[1].rest.wuberText:find("newest just now", 1, true), s.rows[1].rest.wuberText)
+	ok(s.rows[1].rest.wappiText:find("newest just now", 1, true), s.rows[1].rest.wappiText)
 	T.clean(w)
 end)
 
@@ -209,7 +209,7 @@ test("ui.driver.demand 2.9.2: open Kargath driver in Simple mode with active rid
 
 	local v = D.ui.console
 	ok(v.placesPill and v.placesPill:IsShown(), "compact Places pill shows while Open in Simple mode with riders in queue")
-	ok(v.placesPill.sub.wuberText:find("Thunder Bluff", 1, true), "pill names Thunder Bluff: " .. tostring(v.placesPill.sub.wuberText))
+	ok(v.placesPill.sub.wappiText:find("Thunder Bluff", 1, true), "pill names Thunder Bluff: " .. tostring(v.placesPill.sub.wappiText))
 	-- Must sit strictly BELOW active riders (never shifting riders or D.Slot())
 	local lastRider = v.rows and v.rows[2]
 	ok(lastRider and T.H.visible(lastRider), "two active riders shown")
@@ -229,7 +229,7 @@ test("ui.driver.demand 2.9.2: open Kargath driver in Simple mode with active rid
 	local ps = W.UI.drive.screens.places
 	ok(ps and ps.frame:IsShown(), "Places screen is visible")
 	ok(#ps.rows >= 2, "rows built for heard places")
-	ok(ps.rows[1].place.wuberText:find("Thunder Bluff", 1, true), "Thunder Bluff ranked first: " .. tostring(ps.rows[1].place.wuberText))
+	ok(ps.rows[1].place.wappiText:find("Thunder Bluff", 1, true), "Thunder Bluff ranked first: " .. tostring(ps.rows[1].place.wappiText))
 	-- Zero mentions of VIG or "free" anywhere in visible Places text
 	local allVis = table.concat(a:visibleTexts(), " | "):lower()
 	ok(not allVis:find("vig", 1, true), "never mentions VIG on Places screen")
@@ -249,7 +249,7 @@ test("ui.driver.demand 2.9.2: open Kargath driver in Simple mode with active rid
 	DR.char().price = savedPrice
 	local karRow
 	for _, r in ipairs(ps.rows) do
-		if r:IsShown() and r.wuberShown and r.wuberShown.place == "Kargath" then karRow = r break end
+		if r:IsShown() and r.wappiShown and r.wappiShown.place == "Kargath" then karRow = r break end
 	end
 	ok(karRow and karRow.serve and T.H.visible(karRow.serve), "Kargath row has Serve it button")
 	eq(karRow.serve.label:GetText(), "Serve it", "Serve it label when standing there")
@@ -309,14 +309,14 @@ test("ui.driver.demand 2.9.2: zero toasts or sounds while Open or in combat; Go 
 	local sentBefore = #w.addonLog
 	local tbRow
 	for _, r in ipairs(ps.rows) do
-		if r:IsShown() and r.wuberShown and r.wuberShown.place == "Thunder Bluff" then tbRow = r break end
+		if r:IsShown() and r.wappiShown and r.wappiShown.place == "Thunder Bluff" then tbRow = r break end
 	end
 	ok(tbRow and tbRow.serve and T.H.visible(tbRow.serve), "Thunder Bluff row has Go there button")
 	alertSounds = 0
 	a:clickOn(tbRow.serve)
 	w:advance(0.5)
 	ok(ps.travelNote and ps.travelNote:IsShown(), "calm inline travel note shows")
-	ok(ps.travelNote.text.wuberText:find("Travel to Thunder Bluff first", 1, true), "travel note explains Wuber summons where you stand")
+	ok(ps.travelNote.text.wappiText:find("Travel to Thunder Bluff first", 1, true), "travel note explains Wappi summons where you stand")
 	eq(DR.char().dest, destBefore, "Go there never changes dest")
 	eq(DR.char().price, priceBefore, "Go there never changes price")
 	eq(#w.addonLog, sentBefore, "Go there sends 0 wire messages")
@@ -450,8 +450,8 @@ test("ui.driver.demand 2.9.5: the place I am online at never says Serve it or Go
 	card:SetPoint("TOPLEFT", a.env.UIParent, "TOPLEFT", 10, -10)
 	card:Update()
 	local r = card.rows[1]
-	eq(r.wuberShown.place, "Undercity", "my place is on the card")
-	eq(r.word.wuberText, "Open", "its status word")
+	eq(r.wappiShown.place, "Undercity", "my place is on the card")
+	eq(r.word.wappiText, "Open", "its status word")
 	ok(not r.serve:IsShown(), "and no Serve it")
 	local sheets = 0
 	local realSheet = D.ShowSheet
@@ -464,12 +464,12 @@ test("ui.driver.demand 2.9.5: the place I am online at never says Serve it or Go
 	local ps = W.UI.drive.screens.places
 	ok(ps and not ps.travelNote:IsShown(), "and no 'Travel to'")
 	local row
-	for _, x in ipairs(ps.rows) do if x:IsShown() and x.wuberShown.place == "Undercity" then row = x end end
+	for _, x in ipairs(ps.rows) do if x:IsShown() and x.wappiShown.place == "Undercity" then row = x end end
 	ok(row and not row.serve:IsShown(), "no button on its row in the list")
 	here = "Kargath"
 	card:Update()
 	ps.update()
-	eq(r.word.wuberText, "Open", "a few steps away: the same")
+	eq(r.word.wappiText, "Open", "a few steps away: the same")
 	ok(not r.serve:IsShown() and not row.serve:IsShown(), "and never Go there")
 	W.DriverBeacon = function() return nil end
 	here = "Undercity"

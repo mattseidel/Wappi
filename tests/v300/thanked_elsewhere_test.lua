@@ -9,7 +9,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 test("v300 thanked elsewhere: the fare that comes after the thank-you ends the ride", function()
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == ANA and "" or ANA, wizard = true } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == ANA and "" or ANA, wizard = true } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(ANA, BEA) })
 	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(BEA, ANA) })

@@ -1,16 +1,16 @@
 local T = ...
 local test, ok = T.test, T.ok
 
--- Crew page, a member's news line (Wuber/UI/Driver/Crew.lua fitSub) with Settings "Share notes with my own accounts"
+-- Crew page, a member's news line (Wappi/UI/Driver/Crew.lua fitSub) with Settings "Share notes with my own accounts"
 -- off: the card then has no "my window" switch, so the line is never given the 6% spare room the switch path gives it
--- (Customers.lua CrewOwnMark, wuberSpare 1.06). Inter's measure said "not heard lately · not in your group" fits
+-- (Customers.lua CrewOwnMark, wappiSpare 1.06). Inter's measure said "not heard lately · not in your group" fits
 -- (187.6 of 190) while the game drew it at 203.5, so it was cut ("not heard lately · not in y..."), at every size.
 -- Found by the bug hunt (universal.layout, Wizard.lua:123 sub, opt_shareNotes=off). The line wraps, it is never cut.
 
 local ANA, BEA = "Ana Smith", "Bea Jones"
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 
--- the nine sizes of the layout check: game window (pixels, game UI scale) x Wuber size
+-- the nine sizes of the layout check: game window (pixels, game UI scale) x Wappi size
 local WINDOWS = { { 2662, 2089, 0.7353 }, { 1920, 1080, 1.0 }, { 3840, 2160, 1.0 } }
 local SCALES = { 1, 1.5, 2.2 }
 
@@ -20,11 +20,11 @@ local function crewPage(pw, ph, ui, sc, crew)
 	local unitW = pw / ph * unitH
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "lock", app = true } } } }
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", screenW = unitW, screenH = unitH, physW = pw, physH = ph,
-		saved = { Wuber = { chars = chars, scale = sc, scaleV = 2 } } })
+		saved = { Wappi = { chars = chars, scale = sc, scaleV = 2 } } })
 	T.settle(w)
 	local DR = a.W.Drive
 	DR.SetOpt("shareNotes", false)
-	-- a Warlock crew member with Wuber, not heard from lately and not in the group (the crew-ready rule shows this often)
+	-- a Warlock crew member with Wappi, not heard from lately and not in the group (the crew-ready rule shows this often)
 	DR.Crew = function()
 		if crew then return crew end
 		return { { name = BEA, key = key(BEA), role = "lock", app = true, silent = true, here = false } }

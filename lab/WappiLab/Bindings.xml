@@ -1,0 +1,8 @@
+<Bindings>
+	<!-- Wappi Lab (developer only, never ship). Esc > Options > Keybindings > WappiLab.
+	     Huh: one "huh" line in the lab's log (the clock time, the last 30 s of the usage trail),
+	     then one screenshot. Trail.lua has the code (L.HuhKey). -->
+	<Binding name="WAPPILAB_HUH" header="WAPPILAB" runOnUp="false">
+		if WappiLab and WappiLab.HuhKey then WappiLab.HuhKey() end
+	</Binding>
+</Bindings>

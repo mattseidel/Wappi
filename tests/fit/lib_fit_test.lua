@@ -18,7 +18,7 @@ test("Fit helper: catches clipped label, outside child, and truncated string (an
 	T.settle(w)
 
 	local env = c.env
-	local root = env.CreateFrame("Frame", "WuberFitTestRoot", env.UIParent)
+	local root = env.CreateFrame("Frame", "WappiFitTestRoot", env.UIParent)
 	root:SetPoint("CENTER", env.UIParent, "CENTER", 0, 0)
 	root:SetSize(200, 120)
 	root:Show()
@@ -33,7 +33,7 @@ test("Fit helper: catches clipped label, outside child, and truncated string (an
 	eq(#Fit.check(c, root), 0, "clean root has 0 problems")
 
 	-- 2. Clipped label: a clip frame whose child label overflows its side
-	local clipBox = env.CreateFrame("Frame", "WuberFitTestClip", root)
+	local clipBox = env.CreateFrame("Frame", "WappiFitTestClip", root)
 	clipBox:SetPoint("TOPLEFT", root, "TOPLEFT", 10, -35)
 	clipBox:SetSize(60, 24)
 	clipBox:SetClipsChildren(true)
@@ -61,7 +61,7 @@ test("Fit helper: catches clipped label, outside child, and truncated string (an
 	clipBox:Hide()
 
 	-- 3. Outside child: child frame extending past root's right edge
-	local outside = env.CreateFrame("Frame", "WuberFitTestOutside", root)
+	local outside = env.CreateFrame("Frame", "WappiFitTestOutside", root)
 	outside:SetPoint("TOPLEFT", root, "TOPLEFT", 160, -40)
 	outside:SetSize(80, 30)
 	outside:Show()
@@ -109,7 +109,7 @@ test("Fit helper: defaultScale, SIZES, freshWorld, centerOf, growth, and drive s
 	eq(c2.W.db.sizeAsked, nil, "freshWorld({ firstRun = true }) leaves sizeAsked nil")
 
 	-- centerOf returns screen center
-	local box = c.env.CreateFrame("Frame", "WuberFitCenterBox", c.env.UIParent)
+	local box = c.env.CreateFrame("Frame", "WappiFitCenterBox", c.env.UIParent)
 	box:SetPoint("BOTTOMLEFT", c.env.UIParent, "BOTTOMLEFT", 100, 200)
 	box:SetSize(80, 40)
 	box:Show()

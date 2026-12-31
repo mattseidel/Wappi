@@ -9,16 +9,16 @@ local G = dofile(T.dir .. "/lib/place_grid.lua")(T)
 local CAP, LOCK, OTHER, ONE, TWO = P.SECOND, P.DRIVER, P.THIRD, P.CLICK1, P.CLICK2
 local CREW = "Ratchet"
 
--- o: spot (the captain's), class (theirs), lock (the ticked Warlock's town), plain (that Warlock has no Wuber), other (a Warlock beside
+-- o: spot (the captain's), class (theirs), lock (the ticked Warlock's town), plain (that Warlock has no Wappi), other (a Warlock beside
 -- the captain who is not ticked), clicks (where the two clickers stand)
 local function crew(w, o)
 	local app = not o.plain
 	local list = { { name = LOCK, role = "lock", app = app }, { name = ONE, role = "helper", app = false }, { name = TWO, role = "helper", app = false } }
 	if o.other then list[3] = { name = OTHER, role = "lock", app = false } end
-	local cap = w:addClient(CAP, { spot = o.spot, class = o.class or "MAGE", shards = o.class == "WARLOCK" and 20 or 0, saved = { Wuber = { chars = {
+	local cap = w:addClient(CAP, { spot = o.spot, class = o.class or "MAGE", shards = o.class == "WARLOCK" and 20 or 0, saved = { Wappi = { chars = {
 		[P.key(CAP)] = { captain = "", crew = list, summoners = { P.key(LOCK) }, wizard = true, price = 10000 } } } } })
 	if app then
-		w:addClient(LOCK, { spot = o.lock or CREW, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [P.key(LOCK)] = {
+		w:addClient(LOCK, { spot = o.lock or CREW, class = "WARLOCK", shards = 20, saved = { Wappi = { chars = { [P.key(LOCK)] = {
 			captain = CAP, crew = { { name = CAP, role = o.class == "WARLOCK" and "lock" or "helper", app = true }, list[2], list[3] }, wizard = true, price = 10000 } } } } })
 	else
 		w:addBot(LOCK, { spot = o.lock or CREW, class = "WARLOCK", shards = 20 })
@@ -54,7 +54,7 @@ end
 
 local function failed(w)
 	local n = 0
-	for _, e in ipairs(X.sent(w, CAP, "WUBER", "S")) do if e.text:find("~failed", 1, true) then n = n + 1 end end
+	for _, e in ipairs(X.sent(w, CAP, "WAPPI", "S")) do if e.text:find("~failed", 1, true) then n = n + 1 end end
 	return n
 end
 
@@ -71,7 +71,7 @@ local function land(w, cap, r)
 end
 
 for _, plain in ipairs({ false, true }) do
-	local who = plain and " (that one has no Wuber)" or ""
+	local who = plain and " (that one has no Wappi)" or ""
 	test("v300 summon landing: a Warlock captain summons by their own hand while only a Warlock in another town is ticked" .. who, function()
 		local w = T.newWorld()
 		local cap = crew(w, { spot = "Orgrimmar", class = "WARLOCK", clicks = "Orgrimmar", plain = plain })
@@ -135,7 +135,7 @@ end
 
 -- a flight: the captain's window says so to the game's question, and the places below go by
 for _, unseen in ipairs({ false, true }) do
-	test("v300 summon landing: the captain flies past while a Warlock without Wuber summons" .. (unseen and " (their cast is not seen from up there)" or ""), function()
+	test("v300 summon landing: the captain flies past while a Warlock without Wappi summons" .. (unseen and " (their cast is not seen from up there)" or ""), function()
 		local w = T.newWorld()
 		local cap = crew(w, { spot = "Orgrimmar", plain = true })
 		if unseen then
@@ -178,7 +178,7 @@ for _, unseen in ipairs({ false, true }) do
 	end)
 end
 
-test("v300 summon landing: a captain beside a Warlock without Wuber names the town they stand in, in every town", function()
+test("v300 summon landing: a captain beside a Warlock without Wappi names the town they stand in, in every town", function()
 	G.with(function()
 		local w = T.newWorld()
 		local cap = crew(w, { spot = CREW, plain = true })

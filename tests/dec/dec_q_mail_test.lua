@@ -1,5 +1,5 @@
--- Decisions round, group Q: payment by mail (Drive.Mail). Wuber prepares and explains; the player sends the mail
--- himself. The driver's Wuber only READS the inbox headers at an open mailbox and notes a mail with money from a
+-- Decisions round, group Q: payment by mail (Drive.Mail). Wappi prepares and explains; the player sends the mail
+-- himself. The driver's Wappi only READS the inbox headers at an open mailbox and notes a mail with money from a
 -- rider who still owes ("Mail seen: 5g from Dan, 21 Nov."); a mail never makes a ride paid. The rider is told what
 -- to do in plain words, on his own Done screen and by a whisper only the driver's click sends.
 -- Loaded by tests/run.lua with its helper table T.
@@ -25,7 +25,7 @@ local function team()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(n, names, ANA) } })
+		cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(n, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(1)
@@ -35,7 +35,7 @@ local function team()
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button shows")
 	return c:click(b)
 end
@@ -93,13 +93,13 @@ test("dec q: the calls that fill, send or empty a mail are on the forbidden list
 	w.violations = {}
 	-- the reading calls are not refused
 	eq(c.env.GetInboxNumItems(), 0, "the inbox can be counted (closed: 0)")
-	-- check.lua: the names fail in addon code; Wuber's mail module names none of them
+	-- check.lua: the names fail in addon code; Wappi's mail module names none of them
 	local root = T.dir .. "/.."
 	local list = T.CHECK.readForbidden(root)
 	for _, name in ipairs(WRITES) do
 		eq(#T.CHECK.scanForbidden("local function f() " .. name .. "(1) end", list), 1, "check.lua refuses " .. name)
 	end
-	local src = T.readFile(root .. "/Wuber/Drive/Mail.lua")
+	local src = T.readFile(root .. "/Wappi/Drive/Mail.lua")
 	ok(src and #src > 1000, "the mail module's source")
 	eq(#T.CHECK.scanForbidden(src, list), 0, "Drive.Mail names no forbidden call")
 	for _, word in ipairs({ "MailFrame", "SendMailNameEditBox", "SendMailMoney", "MoneyInputFrame", "ShowUIPanel", "OpenMail" }) do
@@ -124,12 +124,12 @@ test("dec q: a rider who walks out owing is on the mail list; \"you can still pa
 		if p.kind == "mailpay" then owedKind = p end
 	end
 	ok(owedKind, "one of the whispers this window owes")
-	eq(DR.Text("mailpay", owedKind.c), "You can still pay by mail, Dan: send 1g to Ana Smith by mail, subject Wuber.", "the line")
+	eq(DR.Text("mailpay", owedKind.c), "You can still pay by mail, Dan: send 1g to Ana Smith by mail, subject Wappi.", "the line")
 	eq(mailWhispers(w), 0, "nothing is whispered by itself")
 	w:advance(20)
 	eq(mailWhispers(w), 0, "nor later, without a click")
 	local p = DR.Plan()
-	ok(p.macrotext and p.macrotext:find("/w Dan-Miller You can still pay by mail, Dan: send 1g to Ana Smith by mail, subject Wuber.", 1, true),
+	ok(p.macrotext and p.macrotext:find("/w Dan-Miller You can still pay by mail, Dan: send 1g to Ana Smith by mail, subject Wappi.", 1, true),
 		"the big button's click carries it: " .. tostring(p.macrotext))
 	ok(tostring(p.say):find("how to pay by mail", 1, true), "the button says what the click does: " .. tostring(p.say))
 	press(ana)
@@ -150,7 +150,7 @@ test("dec q: a mail with money from a rider who left owing adds a note and an al
 	local DR = ana.W.Drive
 	local rides, copper = DR.session.rides, DR.session.copper
 	local paidBefore, alertsBefore = fired(ana, "DRIVE_PAID"), fired(ana, "DRIVE_ALERT")
-	w:mail(ana, { sender = DAN, money = 10000, subject = "Wuber" })
+	w:mail(ana, { sender = DAN, money = 10000, subject = "Wappi" })
 	w:advance(2)
 	eq(DR.MailNote(DAN), nil, "a mail is only seen at an open mailbox")
 	w:openMailbox(ana)
@@ -192,7 +192,7 @@ test("dec q: a mail from a stranger, without money, cash on delivery, sent back 
 	w:advance(2)
 	local DR = c.W.Drive
 	DR.MailOwes({ name = DAN, key = "dan miller", price = 50000, paid = 0 }, 50000)
-	w:mail(c, { sender = "Eve Long", money = 50000, subject = "Wuber" }) -- a stranger
+	w:mail(c, { sender = "Eve Long", money = 50000, subject = "Wappi" }) -- a stranger
 	w:mail(c, { sender = DAN, money = 0, subject = "hello" }) -- no money
 	w:mail(c, { sender = DAN, money = 0, cod = 50000, subject = "pay me" }) -- cash on delivery
 	w:mail(c, { sender = DAN, money = 50000, returned = true }) -- the driver's own mail, sent back
@@ -240,7 +240,7 @@ test("dec q: a rider who does not owe gets no note; one still on a row who owes 
 	eq(owes.state, "arrived", "he is here and has not paid")
 	eq(DR.Due(owes), 10000, "the fare is due")
 	local paidBefore = fired(ana, "DRIVE_PAID")
-	w:mail(ana, { sender = DAN, money = 10000, subject = "Wuber" })
+	w:mail(ana, { sender = DAN, money = 10000, subject = "Wappi" })
 	w:mail(ana, { sender = BEA, money = 70000, subject = "a gift" }) -- somebody who owes nothing
 	w:openMailbox(ana)
 	w:advance(1)
@@ -304,9 +304,9 @@ test("dec q: the rider's Done screen, after a ride that ended unpaid, says what 
 		for k, v in pairs(extra or {}) do x[k] = v end
 		return x
 	end
-	eq(Mail.RiderLine(ride({ unpaid = true })), "Still owe the fare? Send 5g to Mia Runner by mail, subject Wuber.", "the real amount and the real driver")
-	eq(Mail.RiderLine(ride({ unpaid = true, paidSoFar = 20000 })), "Still owe the fare? Send 3g to Mia Runner by mail, subject Wuber.", "what is still owed")
-	eq(Mail.RiderLine(ride({ unpaid = true, payee = "Bea Jones" })), "Still owe the fare? Send 5g to Bea Jones by mail, subject Wuber.", "who was to be paid")
+	eq(Mail.RiderLine(ride({ unpaid = true })), "Still owe the fare? Send 5g to Mia Runner by mail, subject Wappi.", "the real amount and the real driver")
+	eq(Mail.RiderLine(ride({ unpaid = true, paidSoFar = 20000 })), "Still owe the fare? Send 3g to Mia Runner by mail, subject Wappi.", "what is still owed")
+	eq(Mail.RiderLine(ride({ unpaid = true, payee = "Bea Jones" })), "Still owe the fare? Send 5g to Bea Jones by mail, subject Wappi.", "who was to be paid")
 	eq(Mail.RiderLine(ride({ paid = 50000 })), nil, "a paid ride")
 	local never = ride({ unpaid = true })
 	never.arrivedAt = nil
@@ -323,7 +323,7 @@ test("dec q: the rider's Done screen, after a ride that ended unpaid, says what 
 	eq(scr.title:GetText(), "Ride ended")
 	ok(H.visible(scr.unpaidText), "the unpaid card's words show")
 	local text = scr.unpaidText:GetText() or ""
-	ok(text:find("Still owe the fare? Send 5g to Mia Runner by mail, subject Wuber.", 1, true), "the card says it: " .. text)
+	ok(text:find("Still owe the fare? Send 5g to Mia Runner by mail, subject Wappi.", 1, true), "the card says it: " .. text)
 	ok(text:find("Drivers can block riders who don't pay.", 1, true), "the old words stay")
 	-- every word inside its card
 	local card, words = H.rect(scr.unpaidText:GetParent()), H.rect(scr.unpaidText)

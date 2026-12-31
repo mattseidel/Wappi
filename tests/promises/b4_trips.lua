@@ -1,4 +1,4 @@
--- New promises for Trips and Azeroth Wrapped (Wuber/UI/Rider/Trips.lua, Wuber/UI/Rider/Wrapped.lua).
+-- New promises for Trips and Azeroth Wrapped (Wappi/UI/Rider/Trips.lua, Wappi/UI/Rider/Wrapped.lua).
 -- Prefix: b4trips. Written from source contracts, tooltips/help text, and docs/PLAYER-GUIDE.md.
 return function(Hunt)
 	local function is(sit, dial, want)
@@ -75,23 +75,23 @@ return function(Hunt)
 
 	local function view(ctx)
 		local m = tripsMod(ctx)
-		if not (m and type(m.view) == "function") then ctx:cannot("this Wuber has no Trips tab (UI.Rider.Trips)") end
+		if not (m and type(m.view) == "function") then ctx:cannot("this Wappi has no Trips tab (UI.Rider.Trips)") end
 		return m.view()
 	end
 
 	local function wrappedMod(ctx)
 		local m = ctx:mod("UI.Rider.Wrapped")
-		if not (m and type(m.Due) == "function") then ctx:cannot("this Wuber has no Wrapped (UI.Rider.Wrapped)") end
+		if not (m and type(m.Due) == "function") then ctx:cannot("this Wappi has no Wrapped (UI.Rider.Wrapped)") end
 		return m
 	end
 
 	local function atTrips(ctx, again)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/wappi")
+			ctx:note("/wappi")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wuber") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /wappi") end
 			ctx:advance(2.2)
 		end
 		local WR = ctx:mod("UI.Rider.Wrapped")
@@ -133,9 +133,9 @@ return function(Hunt)
 	local function setAdvanced(ctx, want)
 		local isAdv = type(ctx.W.Advanced) == "function" and ctx.W.Advanced() == true
 		if isAdv ~= want then
-			ctx.me:slash("/wuber advanced")
+			ctx.me:slash("/wappi advanced")
 			ctx:advance(0.6)
-			ctx:note("switch /wuber advanced to " .. tostring(want))
+			ctx:note("switch /wappi advanced to " .. tostring(want))
 		end
 		local nowAdv = type(ctx.W.Advanced) == "function" and ctx.W.Advanced() == true
 		if nowAdv ~= want then ctx:na("could not switch Advanced mode to " .. tostring(want)) end
@@ -175,7 +175,7 @@ return function(Hunt)
 		id = "b4trips.empty_trips_message",
 		area = "Trips",
 		text = "When you have no paid rides yet, Trips shows 'No trips yet. Your first ride shows up here.', 'Your first ride starts the count', and 'New rider' with '3 more to Bronze'.",
-		source = "Wuber/UI/Rider/Trips.lua:297,432,438,461",
+		source = "Wappi/UI/Rider/Trips.lua:297,432,438,461",
 		kind = "scenario",
 		when = function(sit) return NOCOMBAT(sit) and is(sit, "ride", { none = true, requested = true, invited = true, summoning = true, arrived = true, timedout = true }) end,
 		check = function(ctx)
@@ -230,7 +230,7 @@ return function(Hunt)
 		id = "b4trips.gold_level_top_message",
 		area = "Trips",
 		text = "Once you have 25 or more paid rides, Trips shows 'Gold Rider' and 'The top level. Legend.' instead of asking for more rides to the next level.",
-		source = "Wuber/UI/Rider/Trips.lua:432,442-443",
+		source = "Wappi/UI/Rider/Trips.lua:432,442-443",
 		kind = "scenario",
 		when = function(sit) return NOCOMBAT(sit) and sit.session ~= "first" end,
 		check = function(ctx)
@@ -303,7 +303,7 @@ return function(Hunt)
 		id = "b4trips.trip_row_tooltip_details",
 		area = "Trips",
 		text = "Hovering a trip row shows a tooltip with the destination, the driver, and how many stars you gave, for a ride from before version 3.",
-		source = "Wuber/UI/Rider/Trips.lua:199-208",
+		source = "Wappi/UI/Rider/Trips.lua:199-208",
 		kind = "scenario",
 		when = function(sit) return NOCOMBAT(sit) and sit.session ~= "first" end,
 		check = function(ctx)
@@ -330,7 +330,7 @@ return function(Hunt)
 		id = "b4trips.milestone_tooltip_earned_vs_locked",
 		area = "Trips",
 		text = "Hovering an earned milestone on Trips says 'Earned' plus how to earn it, while hovering a locked milestone says 'How to earn: ...'.",
-		source = "Wuber/UI/Rider/Trips.lua:165-174",
+		source = "Wappi/UI/Rider/Trips.lua:165-174",
 		kind = "scenario",
 		when = NOCOMBAT,
 		check = function(ctx)
@@ -396,7 +396,7 @@ return function(Hunt)
 		id = "b4trips.wrapped_chip_cycles_past_months",
 		area = "Wrapped",
 		text = "In Advanced mode, when no Wrapped card is due and you have rides in multiple past months, left-clicking the Wrapped chip opens the newest past month and right-clicking cycles to the earlier months.",
-		source = "Wuber/UI/Rider/Wrapped.lua:212-230",
+		source = "Wappi/UI/Rider/Wrapped.lua:212-230",
 		kind = "scenario",
 		needs = { day = "same" },
 		when = function(sit) return NOCOMBAT(sit) and sit.session ~= "first" end,
@@ -480,7 +480,7 @@ return function(Hunt)
 		id = "b4trips.wrapped_unfolded_month_list",
 		area = "Wrapped",
 		text = "When Trips is unfolded and you open a Wrapped story, the side pane shows 'Your <Month> in short' with clickable rows that jump the story to that slide.",
-		source = "Wuber/UI/Rider/Wrapped.lua:393,415",
+		source = "Wappi/UI/Rider/Wrapped.lua:393,415",
 		kind = "scenario",
 		needs = { day = "next_month", fold = "unfolded" },
 		when = function(sit) return NOCOMBAT(sit) and sit.session ~= "first" end,

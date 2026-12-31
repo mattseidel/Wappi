@@ -56,7 +56,7 @@ test("r46 q: three counted summons show 'Your summons: about 45 sec' and the car
 	ok(c, "the takings card")
 	local h = c:GetHeight()
 	oneLine(W, c, h - baseH)
-	local tip = c.avgHit and c.avgHit.wuberTip
+	local tip = c.avgHit and c.avgHit.wappiTip
 	ok(tip, "the line has its own tooltip")
 	eq(tip.title, "Your summons")
 	eq(tip.text, "Request to arrival, averaged over your last 3 counted summons. Counted: no queue, arrived, paid by trade. Cast to arrival: about 20 sec.")

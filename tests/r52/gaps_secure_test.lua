@@ -44,7 +44,7 @@ test("ui.secure: the lines a blocked Request click shows", function()
 	T.clean(w)
 end)
 
--- a driver (Anita, Ratchet) online and a rider (Wuber, Orgrimmar) who has heard her
+-- a driver (Anita, Ratchet) online and a rider (Wappi, Orgrimmar) who has heard her
 local function setup()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA)
@@ -74,7 +74,7 @@ end)
 test("ui.secure: the Request overlay sits over Confirm's pill with no macro; a click whispers by macro, books and empties it", function()
 	local w, r = setup()
 	T.openConfirm(r, AKEY)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	ok(b and H.visible(b), "the overlay is up over the Request pill")
 	eq(b:GetAttribute("macrotext"), "", "no macro until the click itself") -- set only in PreClick, Secure.lua:289-300
 	local before = #w:whispersTo(ANITA, "macro")
@@ -90,7 +90,7 @@ end)
 test("ui.secure: the driver is gone between opening Confirm and the click: no whisper, the gone-offline line", function()
 	local w, r = setup()
 	T.openConfirm(r, AKEY)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	ok(b and H.visible(b), "setup: the overlay is up")
 	local before = #w:whispersTo(ANITA, "macro")
 	r.W.drivers[AKEY] = nil -- (no DRIVERS fired: the overlay is still up when the click comes)
@@ -106,7 +106,7 @@ end)
 test("ui.secure: the Request overlay goes when Confirm is left", function()
 	local w, r = setup()
 	T.openConfirm(r, AKEY)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	ok(b and H.visible(b), "setup: up")
 	r.W.UI.Show("home")
 	w:advance(1)
@@ -119,11 +119,11 @@ end)
 test("ui.secure: hideOverlays empties every macro and hides every overlay out of combat, and touches nothing in combat", function()
 	local w, r, _, Mod = setup()
 	T.openConfirm(r, AKEY)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	ok(b and H.visible(b), "setup: up")
 	Mod.hideOverlays()
 	ok(not H.visible(b), "hidden")
-	for _, name in ipairs({ "WuberRequestButton", "WuberCancelButton", "WuberGoButton", "WuberAdvertButton", "WuberShareButton" }) do
+	for _, name in ipairs({ "WappiRequestButton", "WappiCancelButton", "WappiGoButton", "WappiAdvertButton", "WappiShareButton" }) do
 		local f = r.env[name]
 		ok(f, name .. " exists") -- buildSecure, Secure.lua:283-385
 		eq(f:GetAttribute("macrotext"), "", name .. ": no macro")
@@ -146,7 +146,7 @@ end)
 test("ui.secure: a click in combat books without a whisper, once; a second click books nothing more", function()
 	local w, r = setup()
 	T.openConfirm(r, AKEY)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	ok(b and H.visible(b), "setup: up")
 	local before = #w:whispersTo(ANITA, "macro")
 	-- the lockdown came before the overlay was put away (no PLAYER_REGEN_DISABLED yet): Secure.lua:195-199
@@ -170,12 +170,12 @@ test("ui.secure: a click in combat books without a whisper, once; a second click
 end)
 
 -- NEEDS FAKE-GAME: a Cancel test needs the ride screen's cancel pill (ui.screens[...].cancel) drawn under
--- WuberCancelButton while the ride is still cancellable; the fixtures for that screen were not checked in this round.
+-- WappiCancelButton while the ride is still cancellable; the fixtures for that screen were not checked in this round.
 -- test("ui.secure: Cancel whispers the cancel line by macro (never a line with 'summon') and clears the ride", function()
 -- 	local w, r = setup()
 -- 	T.requestVia(r, AKEY)
 -- 	w:advance(1)
--- 	local b = r.env.WuberCancelButton
+-- 	local b = r.env.WappiCancelButton
 -- 	ok(H.visible(b), "the cancel overlay")
 -- 	r:click(b)
 -- 	local last = w:whispersTo(ANITA, "macro")

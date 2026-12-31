@@ -45,7 +45,7 @@ test("v3 messages page: a driver opens a message, writes it, sees it as it will 
 	local w, a, _, DR, v = open()
 	a:clickOn(row(v, "greet")) w:advance(1)
 	eq(v.title:GetText(), "Greeting") ok(not H.visible(v.cards), "the list has gone")
-	eq(v.editor.field:Text(), DR.OwnTemplate("greet", { name = "Dan", key = "dan" })) -- (3.0.0: Wuber's own words name who is paid once that is known)
+	eq(v.editor.field:Text(), DR.OwnTemplate("greet", { name = "Dan", key = "dan" })) -- (3.0.0: Wappi's own words name who is paid once that is known)
 	ok(v.editor.field:Text():find("{payto}", 1, true), "it says whom to pay: " .. v.editor.field:Text())
 	typed(v, "Hop in, {name}!")
 	eq(preview(v), "Hop in, Dan!")

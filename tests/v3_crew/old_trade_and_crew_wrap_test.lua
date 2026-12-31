@@ -8,9 +8,9 @@ local function key(name)
 	return (name:lower():gsub("[%s%-]+", " "))
 end
 
--- guards Wuber/UI/Driver/Crew.lua:102, Wuber/UI/Driver/Crew.lua:106, Wuber/UI/Driver/Crew.lua:107,
--- Wuber/UI/Driver/Crew.lua:296, Wuber/UI/Driver/Crew.lua:298, Wuber/UI/Driver/Crew.lua:304,
--- Wuber/UI/Driver/Crew.lua:309, Wuber/UI/Driver/Crew.lua:320, Wuber/UI/Driver/Crew.lua:324, Wuber/UI/Driver/Crew.lua:325
+-- guards Wappi/UI/Driver/Crew.lua:102, Wappi/UI/Driver/Crew.lua:106, Wappi/UI/Driver/Crew.lua:107,
+-- Wappi/UI/Driver/Crew.lua:296, Wappi/UI/Driver/Crew.lua:298, Wappi/UI/Driver/Crew.lua:304,
+-- Wappi/UI/Driver/Crew.lua:309, Wappi/UI/Driver/Crew.lua:320, Wappi/UI/Driver/Crew.lua:324, Wappi/UI/Driver/Crew.lua:325
 test("guards2 b20 wrap 1: Crew page wraps member news with shareNotes off, colours offline red, and grows Just you card cleanly", function()
 	-- 1. Member news line with Share notes off at 3840x2160 @ 2.2 wraps (card height > 60) and is never cut
 	local w = T.newWorld()
@@ -20,7 +20,7 @@ test("guards2 b20 wrap 1: Crew page wraps member news with shareNotes off, colou
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "lock", app = true } } } }
 	local a = w:addClient(ANA, {
 		spot = "Undercity", class = "WARLOCK", screenW = unitW, screenH = unitH, physW = pw, physH = ph,
-		saved = { Wuber = { chars = chars, scale = sc, scaleV = 2 } },
+		saved = { Wappi = { chars = chars, scale = sc, scaleV = 2 } },
 	})
 	T.settle(w)
 	local DR = a.W.Drive
@@ -72,7 +72,7 @@ test("guards2 b20 wrap 1: Crew page wraps member news with shareNotes off, colou
 	-- 2. Disconnected in-group member heard recently (silent=false) says "offline" in red; online peer uses muted colour
 	local w2 = T.newWorld()
 	local chars2 = { [key(ANA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "helper", app = true }, { name = CAL, role = "helper", app = true } } } }
-	local a2 = w2:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = { chars = chars2 } } })
+	local a2 = w2:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = { chars = chars2 } } })
 	a2.crewRule = true
 	w2:addBot(BEA, { spot = "Undercity", class = "MAGE" })
 	w2:addBot(CAL, { spot = "Undercity", class = "MAGE" })
@@ -91,8 +91,8 @@ test("guards2 b20 wrap 1: Crew page wraps member news with shareNotes off, colou
 	local scr2 = a2.W.UI.drive.screens.crew
 	local mBea, mCal = scr2.members.list[1], scr2.members.list[2]
 	if mBea.name:GetText():find("Cal", 1, true) then mBea, mCal = mCal, mBea end
-	eq(mBea.sub:GetText(), "offline", "disconnected in-group Wuber helper sub says offline")
-	eq(mCal.sub:GetText(), "Clicks the portal", "online Wuber helper sub says role without offline")
+	eq(mBea.sub:GetText(), "offline", "disconnected in-group Wappi helper sub says offline")
+	eq(mCal.sub:GetText(), "Clicks the portal", "online Wappi helper sub says role without offline")
 	local rr, rg, rb = a2.W.Theme.RGB("bad") -- (version 3: the red that can be read on every look)
 	local mr, mg, mb = a2.W.Theme.RGB("muted")
 	local br, bg, bb = mBea.sub:GetTextColor()
@@ -106,7 +106,7 @@ test("guards2 b20 wrap 1: Crew page wraps member news with shareNotes off, colou
 	local chars3 = { [key(ANA)] = { captain = "", wizard = true, crew = {} } }
 	local a3 = w3:addClient(ANA, {
 		spot = "Undercity", class = "WARLOCK", screenW = unitW, screenH = unitH, physW = pw, physH = ph,
-		saved = { Wuber = { chars = chars3, scale = sc, scaleV = 2 } },
+		saved = { Wappi = { chars = chars3, scale = sc, scaleV = 2 } },
 	})
 	w3:addBot(BOB, { spot = "Undercity", class = "MAGE" })
 	T.settle(w3)

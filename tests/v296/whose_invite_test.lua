@@ -1,7 +1,7 @@
 -- 2.9.6, whose group invite it is. While a ride waits for its driver, only an invite from the driver or from somebody the driver named
--- is the ride's. Any other one is the rider's own business: it moves nothing, Wuber's button never answers it and Wuber never declines
+-- is the ride's. Any other one is the rider's own business: it moves nothing, Wappi's button never answers it and Wappi never declines
 -- it; the rider reads whose it is. The game turns a second invite away while one is open ("X is already in a group."), so the driver's
--- Wuber invites again, and the rider's Wuber asks again as soon as the other box is gone.
+-- Wappi invites again, and the rider's Wappi asks again as soon as the other box is gone.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "296 whose invite"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -49,7 +49,7 @@ local function scene(opts)
 		if me == captain and class[me] ~= "WARLOCK" then char.runner, char.summoners = true, { key(ANA) } end
 		char.bookOwn = {}
 		for _, n in ipairs(opts.own or {}) do if n ~= me then char.bookOwn[key(n)] = true end end
-		c[me] = w:addClient(me, { spot = "Undercity", class = class[me], shards = 10, saved = { Wuber = { chars = { [key(me)] = char } } } })
+		c[me] = w:addClient(me, { spot = "Undercity", class = class[me], shards = 10, saved = { Wappi = { chars = { [key(me)] = char } } } })
 	end
 	local group = {}
 	for i, n in ipairs(names) do group[i] = n end
@@ -98,7 +98,7 @@ test("296 whose invite: a friend's invite while the rider only looks at the list
 	w:invite(bob, FAY)
 	w:advance(10)
 	ok(r.popups.PARTY_INVITE, "the box is still up")
-	eq(r.declinedGroup, nil, "Wuber declined nothing")
+	eq(r.declinedGroup, nil, "Wappi declined nothing")
 	ok(not sees(r, "isn't your driver"), "and says nothing")
 	r.popups.PARTY_INVITE.inviteAccepted = 1
 	r.env.AcceptGroup() r.popups.PARTY_INVITE = nil
@@ -154,7 +154,7 @@ test("296 whose invite: a box left open when the ride is asked for: Fay declines
 	ok(w.turnedAway and w.turnedAway >= 1, "setup: the game turned Ana's invite away")
 	ok(r.W.RideActive(), "the ride stands")
 	ok(sees(r, "Bob isn't your driver"), "the page says whose invite is open")
-	eq(r.declinedGroup, nil, "Wuber declined nothing")
+	eq(r.declinedGroup, nil, "Wappi declined nothing")
 	decline(r)
 	local s = until_(w, 6, function() return together(r, ana) end)
 	ok(s, "Fay is in Ana's group: " .. tostring(r.W.ride.state) .. " " .. tostring(r.W.ride.reason))
@@ -168,7 +168,7 @@ test("296 whose invite: a box nobody answers runs out, and Ana's invite comes th
 	w:invite(bob, FAY) -- (a moment before Ana's)
 	local s = until_(w, 75, function() return together(r, ana) end)
 	ok(s and s > 55, "Fay is in Ana's group after the box ran out: " .. tostring(s) .. " " .. tostring(r.W.ride.state) .. " " .. tostring(r.W.ride.reason))
-	eq(r.declinedGroup, nil, "Wuber declined nothing")
+	eq(r.declinedGroup, nil, "Wappi declined nothing")
 	T.clean(w)
 end)
 
@@ -188,7 +188,7 @@ test("296 whose invite: a driver whose invite could not come because of somebody
 	end
 end)
 
-test("296 whose invite: a rider with an older Wuber says nothing when the box is gone; Ana's own next tries get in", function()
+test("296 whose invite: a rider with an older Wappi says nothing when the box is gone; Ana's own next tries get in", function()
 	local w, ana, r, bob = scene()
 	ok(r.W.RequestRide(key(ANA)), "setup: requested")
 	w:invite(bob, FAY)
@@ -332,7 +332,7 @@ test("296 whose invite: the driver's own marked window leads and invites by hand
 	w:uninvite(c[CAL], "Gua Stone")
 	w:invite(c[CAL], FAY)
 	w:advance(1)
-	ana.W.SendStage(r.W.ride.id, "invited", FAY, nil, { CAL }) -- (Ana's Wuber names her own windows)
+	ana.W.SendStage(r.W.ride.id, "invited", FAY, nil, { CAL }) -- (Ana's Wappi names her own windows)
 	w:advance(2)
 	eq(r.W.ride.inviter, key(CAL), "the ride's")
 	ok(sees(r, "Accept invite"), "the button is there")
@@ -361,8 +361,8 @@ test("296 whose invite: a clicker who leads and invites by hand: the game's own 
 end)
 
 -- The driver is heard as paused, also when only the lead of the group went to somebody else of the crew, who may only click and is
--- not named to the rider. The page calls nobody a stranger then; Wuber still answers no invite the driver did not name.
-test("296 whose invite: while the driver is heard as paused nobody is called a stranger, and Wuber still answers nothing", function()
+-- not named to the rider. The page calls nobody a stranger then; Wappi still answers no invite the driver did not name.
+test("296 whose invite: while the driver is heard as paused nobody is called a stranger, and Wappi still answers nothing", function()
 	for _, clicker in ipairs({ true, false }) do
 		local w, ana, r, bob, c = scene({ names = clicker and { ANA, BEA, DEE } or { ANA }, full = true })
 		local tag = clicker and "a clicker who leads now: " or "a friend, the driver on a break: "
@@ -429,14 +429,14 @@ test("296 whose invite: a Mage booked for a scroll hop with a friend's box open:
 	local A = ana.W.Drive
 	w:invite(bob, FAY)
 	w:advance(2)
-	A.Request(FAY, "wuber", "WTB summon to Undercity (Wuber)")
+	A.Request(FAY, "wappi", "WTB summon to Undercity (Wappi)")
 	local row = A.customers[key(FAY)]
 	ok(row, "setup: Ana has Fay")
 	row.scrollHop = true
 	w:advance(10)
 	ok((w.turnedAway or 0) >= 1, "setup: turned away")
 	eq(row.state, "invited", "Ana's row waits")
-	eq(r.declinedGroup, nil, "Wuber declined nothing")
+	eq(r.declinedGroup, nil, "Wappi declined nothing")
 	decline(r)
 	w:advance(25)
 	ok(r.popups.PARTY_INVITE and r.player.pendingInvite == ana.player, "then Ana's box is up")

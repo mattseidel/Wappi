@@ -6,23 +6,23 @@
 #     1. check.lua  2. only the tests for the changed files (tools/quick-check.sh --since <merge base> --no-map: the changed test files and
 #     the test files written for or naming a changed module, never the coverage map's thousands), in chunks side by side by the shard rules; a branch that
 #     only adds tests or edits Markdown runs those test files once, in 1 process, with the click ratchet  3. the scrub check, both lists
-#     (--private, else WUBER_PRIVATE_PATTERNS). Below-normal priority. NO layout check, NO languages pass and NO whole suite: the hosted
+#     (--private, else WAPPI_PRIVATE_PATTERNS). Below-normal priority. NO layout check, NO languages pass and NO whole suite: the hosted
 #     checks run all three on every pull request and are required to merge. Aim: under 2 minutes. It prints "pr-checks: PASS (light gate)"
 #     and the summary line "pr-checks: mode=light ... => PASS ..."; paste the summary line into the pull request description.
 #     Run one local gate at a time. --layout auto|full|quick, --mode fast, --mode full, --suite, --wide, --baseline, --record and
 #     --hosted ask for more and run the gates below.
-#   SMALL change (the maintainer, 3 Dec 2026), when every change is docs or Markdown outside Wuber/ (not the rule files), release/ text,
+#   SMALL change (the maintainer, 3 Dec 2026), when every change is docs or Markdown outside Wappi/ (not the rule files), release/ text,
 #     lab/, a NEW test file in an existing tests/ folder, or a tools/ script that is not gate or CI machinery (pr-scope.lua lists them):
 #     ONLY the scrub check (and the click ratchet, 2 seconds, when it adds a test file), in seconds; it prints "pr-checks: PASS (small change: scrub only)". The hosted checks and main's own hosted
 #     full suite are the safety net; a red main is fixed first. --mode small on a branch that is not small is refused (exit 2).
-#   FAST gate (--mode fast, or --layout auto|full|quick), when every change is a NEW test file in an existing tests/ folder or a Markdown file outside Wuber/ and lab/:
+#   FAST gate (--mode fast, or --layout auto|full|quick), when every change is a NEW test file in an existing tests/ folder or a Markdown file outside Wappi/ and lab/:
 #     1. lua5.1 tools/check.lua   2. the click ratchet   3. the new test files (and the test files that name a changed Markdown
 #     file) 3 times, in 3 processes at once   4. the scrub check. No full suite and no layout check here: the hosted checks run the
 #     full suite on every pull request, and a branch like that cannot change another test's result except through shared state.
 #   FAST gate for changed code (the maintainer, 4 Dec 2026; the default until 9 Dec 2026), the same flags on anything else (addon code,
 #   tools, a changed or deleted test, test machinery): 1. check.lua  2. tools/quick-check.sh --since <merge base> (the tests for the
 #   changed files plus every test file the branch adds or edits; with --no-plain when addon Lua changed, so each runs once: qc_once)  3. a SHORT layout check on the changed screens only (layout-check.lua
-#   --no-languages --quick --files <the changed Wuber/ files>: 2 game windows, only the shots those files draw)  4. the languages pass when
+#   --no-languages --quick --files <the changed Wappi/ files>: 2 game windows, only the shots those files draw)  4. the languages pass when
 #   words players see changed  5. scrub. Seconds to many minutes. It prints "pr-checks: PASS (fast gate)".
 #   The hosted full suite on every pull request is the required check; a release is proven by the hosted checks on the release commit
 #   (tools/release.sh; --local-wide there also runs --wide here).
@@ -35,13 +35,13 @@
 #        (no whole suite). Add --suite (or --full-suite) to run the whole suite locally as before: rounds, releases, a transcript compare.
 #        --baseline and --record always mean --suite.
 #     2 (with --suite). the full suite (tools/suite-par.sh, --shards N, default 8 when the PC is free; more than 8 only in wide mode, below); --baseline <file> compares the transcript with that file
-#        (WUBER_BASELINE, --compare-transcript); --record <file> records this tree's transcript and copies it there
-#     3. AT THE SAME TIME as 2, the layout check (when anything under Wuber/ changed): --layout full (every shot and the route walks), quick (--quick), none, or
-#        auto (the default: full, but skipped when nothing under Wuber/ or the layout check's own files changed)
+#        (WAPPI_BASELINE, --compare-transcript); --record <file> records this tree's transcript and copies it there
+#     3. AT THE SAME TIME as 2, the layout check (when anything under Wappi/ changed): --layout full (every shot and the route walks), quick (--quick), none, or
+#        auto (the default: full, but skipped when nothing under Wappi/ or the layout check's own files changed)
 #        (always with --no-languages: the languages pass is its own step, LANGUAGES below)
 #     LANGUAGES (text fit gate), in the FAST and the FULL gate alike (never in the light gate): when the branch adds or changes words players see
-#        (tools/text-scope.sh decides, the same script the hosted layout-languages job asks: Wuber/Locales, Wuber/UI, Wuber/Theme,
-#        player text in a Wuber/Drive file, or the gate's own files), the hosted job's own command runs here too:
+#        (tools/text-scope.sh decides, the same script the hosted layout-languages job asks: Wappi/Locales, Wappi/UI, Wappi/Theme,
+#        player text in a Wappi/Drive file, or the gate's own files), the hosted job's own command runs here too:
 #        lua5.1 tools/layout-check.lua --languages-only --jobs 8 (the nine languages at 1920x1080@1, each with its margin, judged by
 #        tests/locale/fit_known.lua; a few minutes). While Wow.exe runs, --jobs drops to 2 (friendly_jobs) and the pass waits for the
 #        other phases instead of running beside them. A failure prints one line a problem, "pr-checks: languages FAIL: <scene> |
@@ -54,7 +54,7 @@
 #                                [--suite | --full-suite] [--wide] [--hosted] [--plan]
 # WIDE MODE (release proofs and other whole-suite runs that should finish fast): only the explicit --wide flag switches it on.
 #   --wide means the full gate with the whole suite at --shards N (default 16, at most 16). Wide mode needs the suite lock
-#   (WUBER_SUITE_LOCK set; refused with exit 2 without it, so nothing else heavy runs beside it), does not apply the game's
+#   (WAPPI_SUITE_LOCK set; refused with exit 2 without it, so nothing else heavy runs beside it), does not apply the game's
 #   2-shard limit (a release proof runs at its width also while the game runs), and prints "pr-checks: wide suite" lines with
 #   the start time and how long the suite took. Without --wide, --suite --shards N included: default 8 and never more than 8
 #   when the PC is free, at most 4 while another full suite holds or waits for the suite lock, at most 2 shards while Wow.exe runs.
@@ -70,10 +70,10 @@
 # CPU (tools/cpu-friendly.sh): the run drops itself to below-normal priority at the start, so every process it starts is
 # below normal too, and looks for the game (Wow.exe) at the start and before each phase: while it runs, at most 2 shards
 # (never more than half the cores; without the game 8, or 4 while another suite holds the suite lock) and the fast gate's runs at most 2 at a time; it prints a "pr-checks: cpu" line when that changes.
-# Lua 5.1: lua5.1 on the PATH, or LUA / WUBER_LUA. Python: python, or PYTHON.
+# Lua 5.1: lua5.1 on the PATH, or LUA / WAPPI_LUA. Python: python, or PYTHON.
 # Every step's full output goes to tests/out/pr-checks-<step>.txt; the LAST line printed is the summary:
 #   pr-checks: mode=<small|light|fast|full> check=<ok|FAIL> suite=<passed>/<failed>[x3] transcript=<same|DIFF|recorded|-> layout=<problems|skip|-> languages=<problems|skip|-> scrub=<0|HITS>/<0|HITS|-> => PASS|FAIL in <m>m<s>s
-#   A run over 10 minutes (WUBER_SLOW_SECS, 600) whose tests the coverage map picked ends ", <N> tests picked because of <file>".
+#   A run over 10 minutes (WAPPI_SLOW_SECS, 600) whose tests the coverage map picked ends ", <N> tests picked because of <file>".
 # On PASS it also prints, before the summary, a line of its own: "pr-checks: PASS (small change: scrub only)", "pr-checks: PASS (fast gate)"
 # or "pr-checks: PASS (full gate)" (the line
 # tools/pr-gate-check.py looks for in the pull request description) and, for the light full gate, what it means.
@@ -107,7 +107,7 @@ if [ "$wide" = 1 ]; then
   if ! [[ "$shards" =~ ^[0-9]+$ ]] || [ "$shards" -lt 1 ]; then echo "pr-checks: --shards $shards is not a count from 1 to 16; using 16"; shards=16; fi
   [ "$shards" -gt 16 ] && { echo "pr-checks: --shards $shards: at most 16; using 16"; shards=16; }
 fi
-LUA="${WUBER_LUA:-${LUA:-lua5.1}}"
+LUA="${WAPPI_LUA:-${LUA:-lua5.1}}"
 PY="${PYTHON:-python}"
 here="$(cd "$(dirname "$0")" && pwd)"
 # CPU-friendly run (tools/cpu-friendly.sh); a copy of this script without it keeps 4 shards at most and normal priority
@@ -144,7 +144,7 @@ if [ "$plan" = 0 ] && [ -f tools/safety-list-check.py ]; then
   "$PY" tools/safety-list-check.py --base "$(git merge-base "$base" HEAD 2>/dev/null || echo "$base")" || { echo "pr-checks: FAIL: a safety test went (above)"; exit 1; }
 fi
 # the lab addon checked is the worktree's own (suite-par.sh would take the one beside the script that runs it)
-export WUBER_LAB_DIR="$PWD/lab/WuberLab"
+export WAPPI_LAB_DIR="$PWD/lab/WappiLab"
 # 0. what the branch changed: committed since the merge base, uncommitted, and untracked (as added)
 scope_in() {
   local mb; mb=$(git merge-base "$base" HEAD 2>/dev/null) || mb="$base"
@@ -184,7 +184,7 @@ gate="$smode"; [ "$light" = 1 ] && [ "$mode" != full ] && gate=fast
 # the LIGHT gate, the default (the maintainer, 9 Dec 2026): every branch that is not small, when nothing asked for more
 if [ "$mode" = auto ] && [ "$smode" != small ] && [ "$wholesuite" = 0 ] && [ "$hosted" = 0 ] && [ "$layout_given" = 0 ]; then
   gate=light
-  [ -n "$private" ] || private="${WUBER_PRIVATE_PATTERNS:-}"
+  [ -n "$private" ] || private="${WAPPI_PRIVATE_PATTERNS:-}"
 fi
 mbase=$(git merge-base "$base" HEAD 2>/dev/null) || mbase="$base"
 # since last pass: the fast gate for changed code starts from the head it last passed on, when that head still describes this branch
@@ -203,7 +203,7 @@ fi
 # the summary line's tail: the run time, and for a slow run the file that picked the most tests
 took() {
   local t="in $((SECONDS / 60))m$((SECONDS % 60))s" why=""
-  if [ "$SECONDS" -ge "${WUBER_SLOW_SECS:-600}" ] && [ -f "$out/pr-checks-quick.txt" ] && [ "$quick_ran" = 1 ]; then
+  if [ "$SECONDS" -ge "${WAPPI_SLOW_SECS:-600}" ] && [ -f "$out/pr-checks-quick.txt" ] && [ "$quick_ran" = 1 ]; then
     why=$(sed -n 's/^picked: //p' "$out/pr-checks-quick.txt" | tr -d '\r' | tail -n 1)
   fi
   printf '%s%s' "$t" "${why:+, $why}"
@@ -233,8 +233,8 @@ if [ "$plan" = 1 ]; then
   [ -n "$last" ] && echo "pr-checks: plan since=$last (last pass)"
   exit 0
 fi
-if [ "$wide" = 1 ] && [ -z "$WUBER_SUITE_LOCK" ]; then
-  echo "pr-checks: REFUSED wide mode ($shards shards): set WUBER_SUITE_LOCK (the suite lock) so nothing else heavy runs beside it"; exit 2
+if [ "$wide" = 1 ] && [ -z "$WAPPI_SUITE_LOCK" ]; then
+  echo "pr-checks: REFUSED wide mode ($shards shards): set WAPPI_SUITE_LOCK (the suite lock) so nothing else heavy runs beside it"; exit 2
 fi
 echo "pr-checks: $gate gate: $sreason"
 if [ "$gate" = light ]; then
@@ -252,7 +252,7 @@ gpid=""
 start_languages() {
   local ljobs; ljobs=$(friendly_jobs 8)
   echo "pr-checks: languages pass ($langwhy): $LUA tools/layout-check.lua --languages-only --jobs $ljobs"
-  timeout "${WUBER_LAYOUT_TIMEOUT:-1800}" "$LUA" tools/layout-check.lua --languages-only --jobs "$ljobs" > "$out/pr-checks-languages.txt" 2>&1 &
+  timeout "${WAPPI_LAYOUT_TIMEOUT:-1800}" "$LUA" tools/layout-check.lua --languages-only --jobs "$ljobs" > "$out/pr-checks-languages.txt" 2>&1 &
   gpid=$!
 }
 # HOSTED MODE (--hosted): run check.lua, quick-check, and scrub locally, require pushed branch, then trigger ci.yml and watch.
@@ -273,7 +273,7 @@ run_scrub_local() {
 }
 # EACH PICKED TEST ONCE (8 Dec 2026): quick-check runs the picked tests plain and again with the surface guard, and the hosted suite
 # already runs every test plain on the same commit. So outside --suite/--full-suite/--wide it gets --no-plain, only when its surface
-# group will run (its own rule: a Wuber/ Lua file or the guard's own files changed): without that group --no-plain would run no test.
+# group will run (its own rule: a Wappi/ Lua file or the guard's own files changed): without that group --no-plain would run no test.
 # $1: the diff base quick-check gets. Sets qcflags.
 # quick-check with $qcjobs processes since $since; sets st and fail. A chunk killed by its time limit (exit 3) is named here and
 # is its own result, quick-TIMEOUT: still not a PASS.
@@ -290,16 +290,16 @@ qc_once() {
     0|off) return 0 ;;
     1|on) ;;
     *) { git diff --name-only "$(git merge-base "$1" HEAD 2>/dev/null || echo "$1")"; git ls-files --others --exclude-standard; } 2>/dev/null |
-         grep -E '^Wuber/.*\.lua$|^tests/(surface|harness|fixtures/surface)' >/dev/null || return 0 ;;
+         grep -E '^Wappi/.*\.lua$|^tests/(surface|harness|fixtures/surface)' >/dev/null || return 0 ;;
   esac
   qcflags=(--no-plain)
   echo "pr-checks: quick-check --no-plain: each picked test runs once, with the surface guard (the hosted suite runs every test plain)"
 }
 if [ "$hosted" = 1 ]; then
-  GH="${WUBER_GH:-gh}"
-  h_start_timeout="${WUBER_HOSTED_START_TIMEOUT:-600}"
-  h_watch_timeout="${WUBER_HOSTED_WATCH_TIMEOUT:-2700}"
-  h_poll="${WUBER_HOSTED_POLL:-10}"
+  GH="${WAPPI_GH:-gh}"
+  h_start_timeout="${WAPPI_HOSTED_START_TIMEOUT:-600}"
+  h_watch_timeout="${WAPPI_HOSTED_WATCH_TIMEOUT:-2700}"
+  h_poll="${WAPPI_HOSTED_POLL:-10}"
   branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
   head_sha=$(git rev-parse HEAD 2>/dev/null)
   remote_sha=$(git rev-parse "origin/$branch" 2>/dev/null)
@@ -445,12 +445,12 @@ start_layout() {
   [ "$layout" = quick ] && lflags=(--quick)
   [ "$layout" = full ] && lflags=(--no-languages)
   if [ "$layout" = changed ]; then
-    # the fast gate: 2 game windows, only the shots the changed Wuber/ files draw (all shots when only the layout check's own files changed)
+    # the fast gate: 2 game windows, only the shots the changed Wappi/ files draw (all shots when only the layout check's own files changed)
     lflags=(--no-languages --quick)
-    mapfile -t lfiles < <({ git diff --name-only --diff-filter=AMR "$mbase" -- Wuber/; git ls-files --others --exclude-standard -- Wuber/; } 2>/dev/null | sort -u | grep .)
+    mapfile -t lfiles < <({ git diff --name-only --diff-filter=AMR "$mbase" -- Wappi/; git ls-files --others --exclude-standard -- Wappi/; } 2>/dev/null | sort -u | grep .)
     [ "${#lfiles[@]}" -gt 0 ] && lflags+=(--files "${lfiles[@]}")
   fi
-  timeout "${WUBER_LAYOUT_TIMEOUT:-1800}" "$LUA" tools/layout-check.lua "${lflags[@]}" > "$out/pr-checks-layout.txt" 2>&1 &
+  timeout "${WAPPI_LAYOUT_TIMEOUT:-1800}" "$LUA" tools/layout-check.lua "${lflags[@]}" > "$out/pr-checks-layout.txt" 2>&1 &
   lpid=$!
 }
 [ "$layout" != "none" ] && [ "$beside" = 1 ] && start_layout
@@ -468,7 +468,7 @@ fi
 # 2. the suite
 if [ "$suite" = 1 ] && [ "$light" = 0 ]; then
   flags=()
-  if [ -n "$baseline" ]; then flags=(--compare-transcript); export WUBER_BASELINE="$baseline"; fi
+  if [ -n "$baseline" ]; then flags=(--compare-transcript); export WAPPI_BASELINE="$baseline"; fi
   if [ -n "$record" ]; then flags=(--record-transcript); fi
   if [ "$wide" = 1 ]; then
     wstart=$SECONDS
@@ -476,7 +476,7 @@ if [ "$suite" = 1 ] && [ "$light" = 0 ]; then
   else
     shards=$(friendly_shards "$shards")
   fi
-  WUBER_LUA="$LUA" bash tools/suite-par.sh . "$shards" "${flags[@]}" > "$out/pr-checks-suite.txt" 2>&1
+  WAPPI_LUA="$LUA" bash tools/suite-par.sh . "$shards" "${flags[@]}" > "$out/pr-checks-suite.txt" 2>&1
   code=$?
   [ "$wide" = 1 ] && echo "pr-checks: wide suite: finished $(date '+%Y-%m-%d %H:%M:%S'), took $(( (SECONDS - wstart) / 60 ))m $(( (SECONDS - wstart) % 60 ))s (exit $code)"
   counts=$(grep -E '[0-9]+ passed, [0-9]+ failed' "$out/pr-checks-suite.txt" | tail -n 1)
@@ -521,7 +521,7 @@ if [ "$langs" = run ]; then
 fi
 # 4. the scrub check on the committed tree
 run_scrub_local
-# warning only: test stubs of Wuber's own functions (tools/stub-report.lua). It never changes the verdict.
+# warning only: test stubs of Wappi's own functions (tools/stub-report.lua). It never changes the verdict.
 [ -f tools/stub-report.lua ] && { "$LUA" tools/stub-report.lua --base "$base" || true; }
 verdict=PASS; [ "$fail" = 1 ] && verdict=FAIL
 if [ "$fail" = 0 ] && [ "$smode" = small ]; then

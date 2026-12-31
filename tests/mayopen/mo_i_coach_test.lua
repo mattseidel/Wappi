@@ -5,7 +5,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local L = assert(loadfile(T.dir .. "/mayopen/lib.lua"))(T)
 
 test("mayopen i: P19 a cinematic stops the guide for now, never done, and it comes back", function()
-	local w, c = L.settled({ Wuber = {} })
+	local w, c = L.settled({ Wappi = {} })
 	local UI = c.W.UI
 	UI.Toggle(true)
 	w:advance(8)

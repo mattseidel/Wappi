@@ -444,7 +444,7 @@ for _, mode in ipairs({ "callback", "hook" }) do
 		eq(st.forbiddenCalls, 0, "no forbidden TomTom functions ever called")
 		eq(st.forbiddenReads, 0, "private, waypoints, db never read")
 		eq(st.crazyArrowTouches, 0, "TomTomCrazyArrow frame never touched")
-		eq(st.setArrowCalls, st.expectedSetArrow or 0, "Wuber never called SetCrazyArrow itself")
+		eq(st.setArrowCalls, st.expectedSetArrow or 0, "Wappi never called SetCrazyArrow itself")
 		eq(#w.errors, 0, "no Lua errors")
 
 		T.clean(w)
@@ -504,7 +504,7 @@ for _, mode in ipairs({ "callback", "hook" }) do
 			loaded = true,
 			useCallback = useCallback,
 			extraPrepare = function(_, _, tt, state, fireTarget)
-				-- Simulate TomTom restoring a saved waypoint right after Wuber attaches (before PLAYER_ENTERING_WORLD)
+				-- Simulate TomTom restoring a saved waypoint right after Wappi attaches (before PLAYER_ENTERING_WORLD)
 				if useCallback then
 					local origReg = tt.RegisterCallback
 					tt.RegisterCallback = function(owner, event, fn)

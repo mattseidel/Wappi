@@ -65,7 +65,7 @@ local CUTS = {
 	{
 		label = "#267: the Messages lines are not cut",
 		screens = { "messages_line" },
-		patterns = { "\"You're next, Dan", "\"Welcome to Feathermoon", "\"Wuber whispers it without" },
+		patterns = { "\"You're next, Dan", "\"Welcome to Feathermoon", "\"Wappi whispers it without" },
 		kind = "cut",
 		fmt = "what",
 	},
@@ -145,8 +145,8 @@ local function draw(cfg, opts)
 	seen[cfg.id] = into
 end
 local function look(screens)
-	local oldLab = H.ADDONS.WuberLab
-	H.ADDONS.WuberLab = H.root .. "/lab/WuberLab"
+	local oldLab = H.ADDONS.WappiLab
+	H.ADDONS.WappiLab = H.root .. "/lab/WappiLab"
 	local good, err = pcall(function()
 		if not Run then
 			local E = assert(loadfile(H.root .. "/tests/layout/engine.lua"))(H)
@@ -163,7 +163,7 @@ local function look(screens)
 		end
 	end)
 	H.measuredCut = nil
-	H.ADDONS.WuberLab = oldLab
+	H.ADDONS.WappiLab = oldLab
 	if not good then error(err, 0) end
 	return seen
 end

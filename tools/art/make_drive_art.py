@@ -1,5 +1,5 @@
 """You Drive, You Decide (2.8.0): one small picture per setup page, from the painted pictures.
-    python tools/art/make_drive_art.py                 writes Wuber/Media/drive/<page>.tga and checks each one
+    python tools/art/make_drive_art.py                 writes Wappi/Media/drive/<page>.tga and checks each one
     python tools/art/make_drive_art.py --src DIR       makes the small sources in tools/art/drive-src/ again from the
                                                        1024 x 1024 paintings in DIR first (NN-<words>.png, PAGES)
     python tools/art/make_drive_art.py --sheet out.png also a look sheet: every picture at 72 px (the slot) on dark

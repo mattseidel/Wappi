@@ -65,7 +65,7 @@ test("themeswitcher b8: nine themes exist with parchment, ocean, rose, persist a
 
 	for _, id in ipairs(NEW_THEMES) do
 		local w2 = T.newWorld()
-		local c2 = T.rider(w2, T.ANA, { saved = { Wuber = { theme = id } } })
+		local c2 = T.rider(w2, T.ANA, { saved = { Wappi = { theme = id } } })
 		T.settle(w2)
 		eq(c2.W.db.theme, id, id .. ": saved theme preserved across InitDB")
 		eq(c2.W.Theme.ThemeId(), id, id .. ": ThemeId matches at login")
@@ -124,7 +124,7 @@ test("themeswitcher b8: clicking Parchment, Ocean, Rose in Settings via Client:c
 			w:advance(0.2)
 			c:clickOn(btn)
 			w:advance(0.2)
-			eq(c.W.db.theme, id, id .. ": saved to WuberDB.theme after clickOn")
+			eq(c.W.db.theme, id, id .. ": saved to WappiDB.theme after clickOn")
 			eq(c.W.Theme.activeTheme, id, id .. ": activeTheme updated after clickOn")
 			eq(ctl.value, id, id .. ": control value updated")
 			ok(btn.on == true and btn.ring.parts.TL:IsShown(), id .. ": clicked button marked chosen")

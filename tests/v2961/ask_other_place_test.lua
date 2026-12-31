@@ -7,7 +7,7 @@ local ANA, BEA, DAN = "Ana Smith", "Bea Jones", "Dan Miller"
 
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local function saved(me, other)
-	return { Wuber = { chars = { [key(me)] = { wizard = true, captain = me == ANA and "" or ANA, crew = { { name = other, role = "lock", app = true } } } } } }
+	return { Wappi = { chars = { [key(me)] = { wizard = true, captain = me == ANA and "" or ANA, crew = { { name = other, role = "lock", app = true } } } } } }
 end
 
 -- Ana leads in Orgrimmar, Bea summons to Undercity; Dan rides to Orgrimmar and their summon is out
@@ -48,7 +48,7 @@ test("298 other place: asked for after a cancel or a summon that did not reach t
 			ask("abcdeB", dest)
 			local tag = how .. ", " .. dest .. ": "
 			ok(DR.customers[key(DAN)] == c, tag .. "the same row")
-			eq(c.wuberRide, "abcdeB", tag .. "with the new ride")
+			eq(c.wappiRide, "abcdeB", tag .. "with the new ride")
 			eq(c.station, dest, tag .. "for the place they asked for")
 			eq(c.forPlace, dest, tag .. "and it is remembered")
 			eq(b.W.Drive.customers[key(DAN)].station, dest, tag .. "in the other window too")

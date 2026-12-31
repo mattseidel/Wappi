@@ -178,12 +178,12 @@ test("setdriving screen: a note with a web address is not saved, and says why un
 	T.clean(w)
 end)
 
-test("setdriving screen: the lowest price waits for no switch, and says Wuber's lowest fare", function()
+test("setdriving screen: the lowest price waits for no switch, and says Wappi's lowest fare", function()
 	local w, c, st = open()
 	local low = st.controls["drive.lowestPrice"]
 	eq(st.controls["drive.skipLowOffers"], nil, "one row for it (3.0.0)")
 	ok(not low.disabled) eq(subOf(low), "Empty: lower offers are skipped.")
-	eq(low.row.note:GetText(), "Wuber's lowest fare is 1g, except during WUBER HOUR.")
+	eq(low.row.note:GetText(), "Wappi's lowest fare is 1g, except during WAPPI HOUR.")
 	c:scrollIntoView(low)
 	c:clickOn(low.edit)
 	low.edit:SetText("horse")

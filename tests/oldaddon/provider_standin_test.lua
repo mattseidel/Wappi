@@ -1,5 +1,5 @@
--- A driver addon that is still installed next to Wuber (job 2743): the stand-in in tests/fixtures/addons/OldDriver
--- registers itself through WuberAPI.SetDriver. These tests check what Wuber does with such an addon: what riders see,
+-- A driver addon that is still installed next to Wappi (job 2743): the stand-in in tests/fixtures/addons/OldDriver
+-- registers itself through WappiAPI.SetDriver. These tests check what Wappi does with such an addon: what riders see,
 -- how its requests, declines, cancels and queue places travel, and which window beacons. (Loaded by tests/run.lua.)
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -28,16 +28,16 @@ local function senders(w, kind, since)
 	return s, n
 end
 
-test("old driver addon: it is the driver, Wuber's own driving stays off, only the leader's window beacons", function()
+test("old driver addon: it is the driver, Wappi's own driving stays off, only the leader's window beacons", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
 	T.settle(w)
 	for _, c in ipairs(cs) do
-		eq(c.W.Drive.Lock(), "rr", c.player.name .. " Wuber's engine is locked while the old addon is loaded")
+		eq(c.W.Drive.Lock(), "rr", c.player.name .. " Wappi's engine is locked while the old addon is loaded")
 		eq(c.W.Provider(), "Ritual Rides", c.player.name .. " provider set")
-		eq(c.env.WuberAPI.Driving(), "provider")
-		eq(c.W.Driver and c.W.Driver.SetOnline(true), false, "Wuber's own driver mode stays off with a provider")
+		eq(c.env.WappiAPI.Driving(), "provider")
+		eq(c.W.Driver and c.W.Driver.SetOnline(true), false, "Wappi's own driver mode stays off with a provider")
 	end
 	w:advance(10)
 	local s, n = senders(w, "D")
@@ -64,7 +64,7 @@ test("old driver addon: a beacon that is nil (closed window) sends nothing and t
 	T.clean(w)
 end)
 
-test("old driver addon: a request reaches onRequest once, is accepted through WuberAPI, and a Wuber cancel reaches onCancel", function()
+test("old driver addon: a request reaches onRequest once, is accepted through WappiAPI, and a Wappi cancel reaches onCancel", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r = T.rider(w)
@@ -74,7 +74,7 @@ test("old driver addon: a request reaches onRequest once, is accepted through Wu
 	r.W.RequestRide("ana smith")
 	w:advance(3)
 	eq(SI.count(SI.customers), 1, "one customer in the old addon")
-	eq(#T.msgs(w, "A", T.ANA, "WHISPER"), 1, "accepted through WuberAPI.Accept")
+	eq(#T.msgs(w, "A", T.ANA, "WHISPER"), 1, "accepted through WappiAPI.Accept")
 	r.W.CancelRide()
 	w:advance(3)
 	eq(SI.count(SI.customers), 0, "off the old addon's list")
@@ -113,7 +113,7 @@ test("old driver addon: a decline travels as N with its reason: closed, price, b
 	T.clean(w)
 end)
 
-test("old driver addon: a queued Wuber rider is told their place (P through WuberAPI.Queue)", function()
+test("old driver addon: a queued Wappi rider is told their place (P through WappiAPI.Queue)", function()
 	local w = T.newWorld()
 	local cs = team(w)
 	local r1 = T.rider(w)
@@ -163,7 +163,7 @@ test("old driver addon: with a provider, a whispered Q is answered by the leader
 	w:group({ T.ANITA, "Farra Way", "Hayley Cab" })
 	w:advance(1)
 	for i = 2, 3 do cs[i].env.RitualRides.cfg.lead = false end
-	local r = T.rider(w, "Wuber Rocks", { copy = "other" })
+	local r = T.rider(w, "Wappi Rocks", { copy = "other" })
 	w:splitChannel(r, "other")
 	T.settle(w, 20)
 	r.W.Ping()

@@ -3,7 +3,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 test("r47 e3: audit C27r-6: the empty Home's ring pulse runs again after a search is cleared", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false, openMapHint = true } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = { coach = false, openMapHint = true } } })
 	w:advance(15)
 	local W = r.W
 	W.UI.Toggle(true)

@@ -1,4 +1,4 @@
--- tests/lib/fakes8.lua: game fakes for round 8 (Wuber 2.3.0, the lead's row).
+-- tests/lib/fakes8.lua: game fakes for round 8 (Wappi 2.3.0, the lead's row).
 -- Loaded once by tests/harness.lua (H.fakes8); F.api runs for every client while its game API
 -- is built. Nothing here creates a frame, fires an event or schedules a timer unless a test calls
 -- one of the World/Client helpers below, so the behaviour transcript of every older test stays
@@ -223,7 +223,7 @@ return function(H, World, Client)
 		local function vec(x, y) return { x = x, y = y, GetXY = function() return x, y end } end
 		-- Enum.FlightPathState of a slot's type word (TaxiMapDocumentation.lua)
 		local STATE = { CURRENT = 0, REACHABLE = 1 }
-		-- C_TaxiMap (the real client has it: WuberDB.flightNodes.H holds 27 node ids read from it): the
+		-- C_TaxiMap (the real client has it: WappiDB.flightNodes.H holds 27 node ids read from it): the
 		-- open map's nodes when they carry ids (H.realTaxi's lists do) and uiMapID is their continent;
 		-- else an empty list. Hand-made node lists have no ids, so older tests see nothing new.
 		api.C_TaxiMap = {

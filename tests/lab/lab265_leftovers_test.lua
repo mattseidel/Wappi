@@ -1,6 +1,6 @@
--- Wuber Lab, the four older "look" rows of the 2.6.5 Auto round (12 Dec 2026). Each was the check's own fault, not Wuber's:
---   264-07 / 264-06a  the 2.6.4 Realm type and Driving Trophy shelf checks asked for W.RealmType and a module "UI.Shelf", names Wuber
---                     never had ("check returned false" on every Wuber). They now read the real thing: W.Ruleset and the Settings >
+-- Wappi Lab, the four older "look" rows of the 2.6.5 Auto round (12 Dec 2026). Each was the check's own fault, not Wappi's:
+--   264-07 / 264-06a  the 2.6.4 Realm type and Driving Trophy shelf checks asked for W.RealmType and a module "UI.Shelf", names Wappi
+--                     never had ("check returned false" on every Wappi). They now read the real thing: W.Ruleset and the Settings >
 --                     Window row; UI.OpenShelf over the Trips tab and its Driving group.
 --   BUTTONS-CLICK     Earnings' "30 days" was held to the heat map's title, which Simple mode does not draw; the round was in Simple
 --                     mode because a check that broke half-way (11b) never put Advanced, the crew functions and the character's
@@ -14,17 +14,17 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/AutoSteps7.lua") then
 	test("lab 2.6.5 leftovers: AutoSteps7.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
--- a Wuber with one line changed: the exact text must be in the file (a changed file fails the test loudly, not silently)
+-- a Wappi with one line changed: the exact text must be in the file (a changed file fails the test loudly, not silently)
 local function undo(file, find, repl)
 	return function(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
+		if addon ~= "Wappi" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
 		text = text:gsub("\r\n", "\n")
 		local s, e = text:find(find, 1, true)
 		if not s then error("the changed copy's text is not in " .. file .. ": " .. find) end
@@ -35,7 +35,7 @@ end
 local function world(rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -46,7 +46,7 @@ end
 
 -- the Auto check over the named screens, to its end: the saved result
 local function auto(w, c, words)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	local started, why = L.AutoStart({ words = words })
 	ok(started, "the Auto check started: " .. tostring(why))
 	for _ = 1, 3000 do
@@ -69,7 +69,7 @@ local function says(r) return r and (tostring(r.status) .. ": " .. tostring(r.de
 -- 264-07 / 264-06a
 -- ---------------------------------------------------------------------------
 
-test("lab 2.6.5 leftovers: the 2.6.4 local checks pass on the current Wuber (Realm type row, Driving Trophy shelf)", function()
+test("lab 2.6.5 leftovers: the 2.6.4 local checks pass on the current Wappi (Realm type row, Driving Trophy shelf)", function()
 	local w, c = world()
 	local last = auto(w, c, { "a_264_checks" })
 	for _, kind in ipairs({ "2.6.4 Realm type", "2.6.4 Pioneer wiring", "3.0.0 Eats tab", "2.6.4 Driving Trophy shelf" }) do
@@ -82,7 +82,7 @@ test("lab 2.6.5 leftovers: the 2.6.4 local checks pass on the current Wuber (Rea
 	clean(w)
 end)
 
-test("lab 2.6.5 leftovers: guard, a Wuber whose Settings lost the Server type row says look for 264-07", function()
+test("lab 2.6.5 leftovers: guard, a Wappi whose Settings lost the Server type row says look for 264-07", function()
 	local w, c = world(undo("UI/Settings/ThemePicker.lua", "st.realmTypeRow = r", "st.realmTypeRowGone = r"))
 	local r = row(auto(w, c, { "a_264_checks" }), "2.6.4 Realm type")
 	eq(r and r.status, "look", says(r))
@@ -90,7 +90,7 @@ test("lab 2.6.5 leftovers: guard, a Wuber whose Settings lost the Server type ro
 	clean(w)
 end)
 
-test("lab 2.6.5 leftovers: guard, a Wuber whose Trophy shelf lost its Driving group says look for 264-06a", function()
+test("lab 2.6.5 leftovers: guard, a Wappi whose Trophy shelf lost its Driving group says look for 264-06a", function()
 	local w, c = world(undo("UI/Rider/Shelf.lua", '{ id = "driving", title = W.L["Driving"] },', ""))
 	local r = row(auto(w, c, { "a_264_checks" }), "2.6.4 Driving Trophy shelf")
 	eq(r and r.status, "look", says(r))
@@ -129,7 +129,7 @@ end)
 
 test("lab 2.6.5 leftovers: a check that breaks half-way (11b) is put back: Advanced, the crew functions and the character's flags, and Earnings' 30 days still passes after it", function()
 	local w, c = world()
-	local W, L = c.W, c.ns.WuberLab
+	local W, L = c.W, c.ns.WappiLab
 	W.SetAdvanced(true)
 	w:advance(1)
 	local UI, D, DR = W.UI, W.Driver, W.Drive
@@ -204,7 +204,7 @@ end)
 
 test("lab 2.6.5 leftovers: guard, a key whose action does nothing still fails the key binding check", function()
 	local w, c = world()
-	c.env.SlashCmdList["WUBER"] = function() end
+	c.env.SlashCmdList["WAPPI"] = function() end
 	local r = row(auto(w, c, { "a_keybinding" }), "binding runs")
 	eq(r and r.status, "look", says(r))
 	ok(r and tostring(r.detail):find("the window was true, after the key's action true", 1, true), "and says the window never moved: " .. says(r))

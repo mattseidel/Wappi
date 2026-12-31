@@ -91,8 +91,8 @@ test("player outcomes: ring-told driver appears under Open now without Group ful
 	ok(confirm and H.visible(confirm.frame), "Confirm screen opened for Bea Told")
 	ok(confirm.request and confirm.request:IsShown(), "Request button is shown")
 	ok(confirm.request:IsEnabled(), "Request button is enabled/active")
-	local reqBtn = r.env.WuberRequestButton
-	ok(reqBtn and reqBtn:IsShown(), "secure WuberRequestButton overlay is shown")
+	local reqBtn = r.env.WappiRequestButton
+	ok(reqBtn and reqBtn:IsShown(), "secure WappiRequestButton overlay is shown")
 
 	T.clean(w)
 end)
@@ -190,7 +190,7 @@ test("player outcomes: paid ride survives driver /reload and remains visible in 
 		w:join(d.player, w:player(n))
 	end
 	w:advance(0.5)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	ok(b and H.visible(b), "Drive button is visible for summon")
 	local cast = false
 	for _ = 1, 4 do
@@ -295,10 +295,10 @@ test("player outcomes: gifted summon shows Gift state to rider and demands no go
 	eq(priceText, r.W.L["Gift"], "rider card price shows Gift instead of gold fare")
 	eq(r.W.UI.PayTotal({ price = r.W.ride.price, raw = r.W.ride }), 0, "PayTotal is 0 for gifted ride")
 
-	-- Open trade: Wuber must not show the gold payment strip demanding gold
+	-- Open trade: Wappi must not show the gold payment strip demanding gold
 	w:openTrade(d, r)
 	w:advance(0.5)
-	local tradeStrip = r.env.WuberTradePay
+	local tradeStrip = r.env.WappiTradePay
 	ok(not tradeStrip or not tradeStrip:IsShown(), "no gold payment strip is shown on trade for gifted ride")
 
 	T.clean(w)
@@ -324,7 +324,7 @@ test("player outcomes: Bug and Improve sheets draw above docked Drive strip and 
 	w:advance(3)
 
 	local v = W.Driver.ui and W.Driver.ui.console
-	local btn = d.env.WuberDriveButton
+	local btn = d.env.WappiDriveButton
 	ok(v and v.statusBox and H.visible(v.statusBox), "driver status strip is visible")
 	ok(v.fare and H.visible(v.fare), "driver fare button is visible")
 	ok(W.Drive.Button.Docked() and btn and btn:IsShown(), "docked Drive button is visible")

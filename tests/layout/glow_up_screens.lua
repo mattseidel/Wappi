@@ -101,7 +101,7 @@ function X.install(L, W)
 				local chip = d.ui and d.ui.console and d.ui.console.glowChip
 				if not (chip and chip:IsVisible()) then return "the GLOW UP chip is not in view" end
 				if chip.text:IsTruncated() then return "the chip's words are cut" end
-				chip.wuberTipShown = true
+				chip.wappiTipShown = true
 				w.Theme.RefreshTip(chip)
 				if w.Theme.TipOwner() ~= chip then return "the chip's tooltip did not show" end
 				return true

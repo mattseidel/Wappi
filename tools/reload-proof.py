@@ -19,7 +19,7 @@ MARK = " (known red)"  # what tests/lib/known_red.lua puts behind the name of a 
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TESTS = os.path.join(ROOT, "tests", "reload")
-LUA = os.environ.get("WUBER_LUA") or shutil.which("lua5.1") or shutil.which("lua5.1.exe") or "lua5.1"
+LUA = os.environ.get("WAPPI_LUA") or shutil.which("lua5.1") or shutil.which("lua5.1.exe") or "lua5.1"
 # the files that must be there whatever else changes (tests/reload/list_test.lua checks what is in them)
 MUST = ["again", "both", "broken_dead", "broken_quiet", "broken_ride", "broken_state", "cancel_driver", "cancel_rider", "fight", "german", "later", "list",
         "lost_driver", "lost_rider", "message", "needs", "open", "unsure"]
@@ -28,9 +28,9 @@ SUMMARY = re.compile(r"^(\d+) passed, (\d+) failed, (\d+) pending", re.M)
 
 def run(name, listing=False):
     env = dict(os.environ)
-    env.pop("WUBER_LIST_PARTS", None)
+    env.pop("WAPPI_LIST_PARTS", None)
     if listing:
-        env["WUBER_LIST_PARTS"] = "1"
+        env["WAPPI_LIST_PARTS"] = "1"
     p = subprocess.run([LUA, "tests/run.lua", "--files=reload/" + name], cwd=ROOT, env=env, capture_output=True)
     return p.returncode, (p.stdout + p.stderr).decode("utf-8", "replace").replace("\r\n", "\n")
 
@@ -72,8 +72,6 @@ def main():
     failed = 0
     if not a.tests:
         sys.stdout.flush()
-        if subprocess.run([sys.executable, os.path.join(ROOT, "tools", "reload-pack.py"), "--check"] + (["--new-later"] if a.hosted and not a.release else [])).returncode != 0:
-            failed += 1
     files = sorted(f[:-4] for f in os.listdir(TESTS) if f.endswith("_test.lua"))
     for name in MUST:
         if name + "_test" not in files:

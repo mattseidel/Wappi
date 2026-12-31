@@ -1,4 +1,4 @@
--- The type rule of the layout sweep (design round 3): every text that shows in a Wuber frame is drawn at one of the
+-- The type rule of the layout sweep (design round 3): every text that shows in a Wappi frame is drawn at one of the
 -- seven sizes of T.SCALE and in one of the files of T.FONTS. A text drawn at any other size (a raw fs:SetFont(path, 13)),
 -- or in another font file (the game's own Arial, Friz Quadrata), is a layout hit of kind "type" (key "type"), named by
 -- the shot, the text and what was found. tests/layout/allow.lua can allow it (reason = ...) or list it (known = ...).
@@ -6,7 +6,7 @@
 -- judges the list here, as it does the word rule (tests/layout/words.lua).
 local Type = {}
 
--- The sizes and files the theme allows, from a client's Wuber: { sizes = { [px] = true }, files = { [path] = true } },
+-- The sizes and files the theme allows, from a client's Wappi: { sizes = { [px] = true }, files = { [path] = true } },
 -- or nil when that client has no theme (a made-up screen with no addon: the caller passes its own).
 function Type.allowed(c)
 	local W = type(c) == "table" and c.W
@@ -16,7 +16,7 @@ function Type.allowed(c)
 	-- (a tree from before the scale, T.SCALE missing, is judged by the same seven)
 	for _, px in ipairs(type(T.SCALE) == "table" and T.SCALE or { 11, 12, 14, 17, 22, 28, 40 }) do out.sizes[px] = true end
 	for _, path in pairs(T.FONTS) do out.files[tostring(path):gsub("/", "\\"):lower()] = true end
-	-- (localisation) a Russian, Korean or Chinese client draws Wuber in its own font (Core/Locale.lua W.Locale.font),
+	-- (localisation) a Russian, Korean or Chinese client draws Wappi in its own font (Core/Locale.lua W.Locale.font),
 	-- the theme's one file then: Inter has no Cyrillic, Hangul or Han
 	local lf = type(W.Locale) == "table" and W.Locale.font
 	if type(lf) == "string" then

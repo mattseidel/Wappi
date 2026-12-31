@@ -33,7 +33,7 @@ test("note tip line #81: the Note sheet's tip line is shown whole and ends above
 	eq((f:GetText():gsub("\n", " · ")), full, "the label holds the whole line")
 	-- the whole line at full size: it wraps (the fake game's own measure of a wrapped label, as the other pages' tests use)
 	ok(f:GetNumLines() == 2 and not f:IsTruncated(), "the line wraps instead of being cut or shrunk (width " .. f:GetStringWidth() .. " in " .. f:GetWidth() .. " px)")
-	eq(f.wuberBase, a.W.Theme.SIZE.sub, "at full size")
+	eq(f.wappiBase, a.W.Theme.SIZE.sub, "at full size")
 	ok(s.field:GetTop() <= f:GetTop() - f:GetStringHeight() + 0.5, "the note box starts below two lines of the tip line: field " .. s.field:GetTop() .. ", label " .. f:GetTop())
 	T.clean(w)
 	T.H.textMetrics = was

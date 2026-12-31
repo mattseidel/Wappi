@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wuber earnings</title>
+<title>Wappi earnings</title>
 <style>
 :root {
 	--bg: #121117; --panel: #1a1921; --panel2: #201f29; --line: #2d2b38; --text: #ecebf2; --muted: #9a97a8; --faint: #6b6879;
@@ -74,7 +74,7 @@ td.n, th.n { text-align: right; }
 <main>
 	<header>
 		<div>
-			<h1><span>Wuber</span> earnings heatmap <span id="demo" class="badge" hidden>demo data</span></h1>
+			<h1><span>Wappi</span> earnings heatmap <span id="demo" class="badge" hidden>demo data</span></h1>
 			<div class="sub" id="sub"></div>
 		</div>
 		<div class="controls">
@@ -125,20 +125,20 @@ td.n, th.n { text-align: right; }
 	<section>
 		<div class="row">
 			<div>
-				<h2 id="h-wuber">Wuber requests, by weekday and hour</h2>
-				<div class="note">Ride requests that reached you through the Wuber app, per hour the game was running. Declined: closed, paused, another place, a price riders were not shown, or a blocked player.</div>
+				<h2 id="h-wappi">Wappi requests, by weekday and hour</h2>
+				<div class="note">Ride requests that reached you through the Wappi app, per hour the game was running. Declined: closed, paused, another place, a price riders were not shown, or a blocked player.</div>
 			</div>
-			<div class="seg" id="wuberMetric"><button data-m="wreq" class="on">Received</button><button data-m="wdec">Declined</button></div>
+			<div class="seg" id="wappiMetric"><button data-m="wreq" class="on">Received</button><button data-m="wdec">Declined</button></div>
 		</div>
-		<div class="grid" id="wuber"></div>
-		<div class="legend" id="legend-wuber"></div>
+		<div class="grid" id="wappi"></div>
+		<div class="legend" id="legend-wappi"></div>
 	</section>
 
 	<section>
 		<div class="row">
 			<div>
 				<h2>Rival drivers online, by weekday and hour</h2>
-				<div class="note">Other Wuber drivers (not your crew), the most seen at once in each hour, averaged over the days logged. Fewer rivals and many buyers: a good time to be open.</div>
+				<div class="note">Other Wappi drivers (not your crew), the most seen at once in each hour, averaged over the days logged. Fewer rivals and many buyers: a good time to be open.</div>
 			</div>
 		</div>
 		<div class="grid" id="rivals"></div>
@@ -182,7 +182,7 @@ const g = (copper) => {
 };
 const hours = (m) => (m / 60).toFixed(1).replace(/\.0$/, '') + 'h';
 const range = (h) => `${pad(h)}:00–${pad((h + 1) % 24)}:00`;
-const state = { days: 0, goldMetric: 'rate', askMetric: 'mine', wuberMetric: 'wreq' };
+const state = { days: 0, goldMetric: 'rate', askMetric: 'mine', wappiMetric: 'wreq' };
 
 function within(day) {
 	if (!state.days) return true;
@@ -347,13 +347,13 @@ function render() {
 		[t.match || 0, 'named your spot'], [t.noplace || 0, 'named no place'], [t.elsewhere || 0, 'wanted somewhere else'], [t.unclear || 0, 'unclear'],
 	].map(([n, k]) => `<div><b>${n}</b><span>${k}</span></div>`).join('');
 
-	// Wuber requests
-	const wGrid = $('wuber');
+	// Wappi requests
+	const wGrid = $('wappi');
 	header(wGrid);
-	const wm = state.wuberMetric;
+	const wm = state.wappiMetric;
 	const wval = (s) => s.seen >= 10 ? s[wm] / (s.seen / 60) : null;
 	const wsc = scale(week.flat().map(wval).filter((v) => v != null), TEAL_RAMP);
-	$('h-wuber').textContent = (wm === 'wreq' ? 'Wuber requests' : 'Wuber requests declined') + ', by weekday and hour';
+	$('h-wappi').textContent = (wm === 'wreq' ? 'Wappi requests' : 'Wappi requests declined') + ', by weekday and hour';
 	for (let wd = 0; wd < 7; wd++) {
 		wGrid.appendChild(Object.assign(document.createElement('div'), { className: 'lab', textContent: DAYS[wd] }));
 		for (let h = 0; h < 24; h++) {
@@ -364,7 +364,7 @@ function render() {
 			wGrid.appendChild(cell(v > 0 ? '' : 'zero', v > 0 ? (v >= 10 ? Math.round(v) : v.toFixed(1)) : '0', v > 0 ? wsc.color(v) : null, tipHtml));
 		}
 	}
-	rampLegend($('legend-wuber'), TEAL_RAMP, '0.1/h', wsc.max.toFixed(1) + '/h', `<span style="margin-left:14px"><i class="sw empty"></i>game not running</span><span>${t.wreq} received, ${t.wdec} declined in this range</span>`);
+	rampLegend($('legend-wappi'), TEAL_RAMP, '0.1/h', wsc.max.toFixed(1) + '/h', `<span style="margin-left:14px"><i class="sw empty"></i>game not running</span><span>${t.wreq} received, ${t.wdec} declined in this range</span>`);
 
 	// rival drivers
 	const rGrid = $('rivals');
@@ -433,9 +433,9 @@ function seg(id, key, attr, parse) {
 seg('range', 'days', 'days', Number);
 seg('goldMetric', 'goldMetric', 'm');
 seg('askMetric', 'askMetric', 'm');
-seg('wuberMetric', 'wuberMetric', 'm');
-try { const saved = localStorage.getItem('wuberTarget'); if (saved) $('target').value = saved; } catch (e) {}
-$('target').addEventListener('input', () => { try { localStorage.setItem('wuberTarget', $('target').value); } catch (e) {} render(); });
+seg('wappiMetric', 'wappiMetric', 'm');
+try { const saved = localStorage.getItem('wappiTarget'); if (saved) $('target').value = saved; } catch (e) {}
+$('target').addEventListener('input', () => { try { localStorage.setItem('wappiTarget', $('target').value); } catch (e) {} render(); });
 render();
 </script>
 </body>

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""The shared pictures of version 3 (Wuber/Media/v3): one set that draws every window, card, button, sheet and pop-up at
+"""The shared pictures of version 3 (Wappi/Media/v3): one set that draws every window, card, button, sheet and pop-up at
 any size, in all four looks and in any theme colour.
 
-    python tools/art/make_v3_art.py                 # draws every picture into Wuber/Media/v3
+    python tools/art/make_v3_art.py                 # draws every picture into Wappi/Media/v3
     python tools/art/make_v3_art.py --only layer    # only the pictures whose name starts with this
     python tools/art/make_v3_art.py --lua FILE      # writes no picture, only the table of sizes and places for the Lua side
 
@@ -29,7 +29,7 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter, map_coordinates, zoom
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MEDIA = os.path.join(HERE, "..", "..", "Wuber", "Media")
+MEDIA = os.path.join(HERE, "..", "..", "Wappi", "Media")
 OUT = os.path.join(MEDIA, "v3")
 
 THEMES = ("arcane_plasma", "fel_fire", "molten", "frost", "liquid_gold", "shadow", "midnight_neon", "daylight_deluxe",
@@ -481,7 +481,7 @@ GLYPH.update({
 
 
 def media_tool():
-    """tools/make_media.py: it holds the outlines of Wuber's badges, ranks and medals."""
+    """tools/make_media.py: it holds the outlines of Wappi's badges, ranks and medals."""
     def load():
         spec = importlib.util.spec_from_file_location("make_media", os.path.join(HERE, "..", "make_media.py"))
         tool = importlib.util.module_from_spec(spec)

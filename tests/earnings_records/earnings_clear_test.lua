@@ -80,7 +80,7 @@ test("earnings clear 2: every per-hour figure names the span it averages", funct
 		eq(plain(e.chart.title:GetText() .. " · " .. e.chart.span:GetText()), "Gold an hour, by time of day · " .. span, "the chart's legend")
 		ok(not e.chart.title:IsTruncated() and not e.chart.span:IsTruncated(), "the legend is not cut")
 		local bar = e.chart.bars[tonumber(a.env.date and a.env.date("%H") or os.date("%H", a.env.time()))]
-		local tip = bar.wuberTip.text
+		local tip = bar.wappiTip.text
 		if type(tip) == "function" then tip = tip(bar) end
 		ok(plain(tip):find("per open hour · " .. span, 1, true), "a bar's tooltip: " .. plain(tip))
 	end
@@ -134,7 +134,7 @@ test("earnings clear 5: the labels that name the span are whole in all nine lang
 			local spans = { a.W.L["average, today"], a.W.L["average, last 7 days"], a.W.L["average, last 30 days"] }
 			for name, fs in pairs({ sub = e.perSub, legend = e.chart.span, best = e.bestHour.words }) do
 				if name ~= "best" then ok(plain(fs:GetText()):find(spans[i], 1, true), loc .. " " .. name .. ": " .. plain(fs:GetText())) end
-				ok(not fs:IsTruncated(), tostring(fs:GetWidth()) .. " lines=" .. tostring(fs.wuberLines) .. " wrapped=" .. tostring(fs.wuberWrapped) .. " font=" .. tostring(select(2, fs:GetFont())) .. " sw=" .. tostring(fs:GetStringWidth()) .. " h=" .. tostring(fs:GetStringHeight()) .. " " .. loc .. " " .. name .. " is cut: " .. plain(fs:GetText()))
+				ok(not fs:IsTruncated(), tostring(fs:GetWidth()) .. " lines=" .. tostring(fs.wappiLines) .. " wrapped=" .. tostring(fs.wappiWrapped) .. " font=" .. tostring(select(2, fs:GetFont())) .. " sw=" .. tostring(fs:GetStringWidth()) .. " h=" .. tostring(fs:GetStringHeight()) .. " " .. loc .. " " .. name .. " is cut: " .. plain(fs:GetText()))
 			end
 		end
 		T.clean(w)

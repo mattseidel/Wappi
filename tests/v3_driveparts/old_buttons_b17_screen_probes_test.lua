@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 4. The driver console (Wuber/UI/Driver/Build.lua; the fare, today's take and the mode bar: State.lua; Open, Pause, Advertise,
+-- 4. The driver console (Wappi/UI/Driver/Build.lua; the fare, today's take and the mode bar: State.lua; Open, Pause, Advertise,
 -- Warlocks: Console.lua)
 ---------------------------------------------------------------------------
 

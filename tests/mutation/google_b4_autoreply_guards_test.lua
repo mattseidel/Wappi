@@ -1,4 +1,4 @@
--- Guard tests for Wuber/Drive/AutoReply.lua (Batch 4, lane d1).
+-- Guard tests for Wappi/Drive/AutoReply.lua (Batch 4, lane d1).
 -- Each test guards a line from the mutation audit that no other test protected.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -26,7 +26,7 @@ local function with(tbl, over, fn)
 	if not good then error(err, 0) end
 end
 
--- guards Wuber/Drive/AutoReply.lua:301 (swap and->or: CanReply crashes when MaxGroup is missing while GroupSize is present)
+-- guards Wappi/Drive/AutoReply.lua:301 (swap and->or: CanReply crashes when MaxGroup is missing while GroupSize is present)
 test("mutation b4 autoreply: CanReply skips group-cap check cleanly when MaxGroup is absent", function()
 	local w, a, DR = openOrgDriver()
 	with(DR, { MaxGroup = false }, function()
@@ -37,7 +37,7 @@ test("mutation b4 autoreply: CanReply skips group-cap check cleanly when MaxGrou
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:117 (swap or->and: ReplyHeard(nil) crashes on #key instead of returning false)
+-- guards Wappi/Drive/AutoReply.lua:117 (swap or->and: ReplyHeard(nil) crashes on #key instead of returning false)
 test("mutation b4 autoreply: ReplyHeard returns false cleanly when given nil or empty key", function()
 	local w, a, DR = openOrgDriver()
 	eq(DR.ReplyHeard(nil), false, "nil key returns false")
@@ -45,7 +45,7 @@ test("mutation b4 autoreply: ReplyHeard returns false cleanly when given nil or 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:473 (local value -> nil: failed send wipes a pre-existing reply stamp instead of restoring it)
+-- guards Wappi/Drive/AutoReply.lua:473 (local value -> nil: failed send wipes a pre-existing reply stamp instead of restoring it)
 test("mutation b4 autoreply: a failed TryReply send restores any pre-existing reply stamp", function()
 	local w, a, DR = openOrgDriver()
 	local k = a.W.Key("Dan Miller")
@@ -63,7 +63,7 @@ test("mutation b4 autoreply: a failed TryReply send restores any pre-existing re
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:483 (drop statement: failed send leaves new sessionReplied timestamp instead of restoring beforeSess)
+-- guards Wappi/Drive/AutoReply.lua:483 (drop statement: failed send leaves new sessionReplied timestamp instead of restoring beforeSess)
 test("mutation b4 autoreply: a failed retry restores the prior session reply record for wall-clock jump checks", function()
 	local w, a, DR = openOrgDriver()
 	eq(DR.TryReply("Dan Miller", "WTB summon to Orgrimmar", "invite"), true, "initial whisper succeeds")

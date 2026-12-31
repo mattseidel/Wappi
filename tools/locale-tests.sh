@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run Wuber's localised-client tests (tests/localisation/localised_clients_test.lua) for one locale or all.
+# Run Wappi's localised-client tests (tests/localisation/localised_clients_test.lua) for one locale or all.
 # The fake game plays the client in that language (tests/lib/locales.lua); known failures are listed in
 # tests/localisation/known_failures.lua and tests/localisation/KNOWN-FAILURES.md.
 #
@@ -9,7 +9,7 @@
 #   bash tools/locale-tests.sh --list       the locales
 #   bash tools/locale-tests.sh --help
 #
-# Uses WUBER_LUA (default lua5.1). Prints one line per locale: PASS/FAIL, passed and failed counts; the full
+# Uses WAPPI_LUA (default lua5.1). Prints one line per locale: PASS/FAIL, passed and failed counts; the full
 # output of a failing locale follows its line. Exit 0 only when every locale passed.
 set -u
 LOCALES="enUS deDE frFR esES esMX ptBR ruRU koKR zhCN zhTW"
@@ -18,14 +18,14 @@ case "${1:-}" in
 	--list) echo "$LOCALES"; exit 0 ;;
 esac
 cd "$(dirname "$0")/.." || exit 2
-LUA="${WUBER_LUA:-lua5.1}"
+LUA="${WAPPI_LUA:-lua5.1}"
 if [ "$1" = "all" ]; then set -- $LOCALES; fi
 for loc in "$@"; do
 	case " $LOCALES " in *" $loc "*) ;; *) echo "unknown locale: $loc (one of: $LOCALES)"; exit 2 ;; esac
 done
 NICE=""
 if command -v nice >/dev/null 2>&1; then NICE="nice -n 10"; fi
-TMP="$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/wuber-locale-$$")"
+TMP="$(mktemp -d 2>/dev/null || echo "${TMPDIR:-/tmp}/wappi-locale-$$")"
 mkdir -p "$TMP"
 running=0
 for loc in "$@"; do

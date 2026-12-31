@@ -1,4 +1,4 @@
--- r54 C: dragging the Wuber window never shows or hides another Wuber frame.
+-- r54 C: dragging the Wappi window never shows or hides another Wappi frame.
 -- Promise: while the window is dragged (ui.top OnDragStart .. OnDragStop), the driver's big button keeps the state
 -- it had (docked in the Drive tab stays docked; its floating mini console does not open) however long the drag lasts.
 local T = ...
@@ -18,7 +18,7 @@ local function dragCase(step)
 	return function()
 		local w, d, W = setup()
 		local DR = W.Drive
-		local b = d.env.WuberDriveButton
+		local b = d.env.WappiDriveButton
 		ok(DR.Button.Docked() and b:IsShown(), "control: docked in the Drive tab")
 		local top = W.UI.state.top
 		top:GetScript("OnDragStart")(top)

@@ -21,7 +21,7 @@ test("clickers queue: an H never replaces a queued D, Q or W; everything goes ou
 	local kinds = {}
 	for i = start + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBER" and e.chatType == "CHANNEL" and (e.target == nil or type(e.target) == "number") then
+		if e.prefix == "WAPPI" and e.chatType == "CHANNEL" and (e.target == nil or type(e.target) == "number") then
 			kinds[#kinds + 1] = e.text:match("^([^~]*)") .. (e.text:match("^H~1~A~([^~]*)") or "")
 		end
 	end

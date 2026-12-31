@@ -47,7 +47,7 @@ local function moving(r)
 	return n
 end
 -- the shown frames with a script that runs every frame, made by the pins' file, by the file that turns the portals, or by a set of lights
--- that turn together (Theme/Anim.lua, A.SpinSet: the lights of the pins' rings; its frame says so, wuberSpinSet)
+-- that turn together (Theme/Anim.lua, A.SpinSet: the lights of the pins' rings; its frame says so, wappiSpinSet)
 local function updaters(r)
 	local n = 0
 	for _, f in ipairs(r.updaters or {}) do
@@ -55,7 +55,7 @@ local function updaters(r)
 		local fn = s and s.scripts and s.scripts.OnUpdate
 		if fn and H.visible(f) then
 			local src = tostring(debug.getinfo(fn, "S").source):gsub("\\", "/")
-			if src:find("FX/Effects.lua", 1, true) or src:find("UI/Map/Pins.lua", 1, true) or f.wuberSpinSet then n = n + 1 end
+			if src:find("FX/Effects.lua", 1, true) or src:find("UI/Map/Pins.lua", 1, true) or f.wappiSpinSet then n = n + 1 end
 		end
 	end
 	return n

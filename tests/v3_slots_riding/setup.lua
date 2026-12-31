@@ -99,7 +99,7 @@ return function(T)
 
 	function S.look(c) return page(c, c.W.Mod("UI.Rider.Ride")) end
 
-	-- the words under the trade window -> the text, copper to type, over (the red line's text); nil when nothing of Wuber's is there
+	-- the words under the trade window -> the text, copper to type, over (the red line's text); nil when nothing of Wappi's is there
 	function S.strip(c)
 		local f = Rides.strip(c)
 		if not (f and visible(f.words)) then return nil end

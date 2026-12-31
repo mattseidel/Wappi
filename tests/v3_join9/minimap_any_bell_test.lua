@@ -19,7 +19,7 @@ test("v3 join9 minimap: the bell for any driver counts the drivers it would ring
 	local function shown()
 		W.Fire("DRIVERS")
 		w:advance(2)
-		local b = r.env.WuberMinimapButton
+		local b = r.env.WappiMinimapButton
 		return b.count and b.count:IsShown() and tonumber(b.count:GetText()) or 0
 	end
 	eq(shown(), 0, "no bell")

@@ -1,4 +1,4 @@
--- The minimap icon stands beside Wuber's open window, not on a corner of it, wherever the minimap has such a place: on a row of the page
+-- The minimap icon stands beside Wappi's open window, not on a corner of it, wherever the minimap has such a place: on a row of the page
 -- it looked like a part of that page. Loaded by tests/run.lua.
 local T = ...
 local test, ok = T.test, T.ok
@@ -17,13 +17,13 @@ local function halfUnder(wide)
 	T.settle(w)
 	d.W.db.coach, d.W.db.sizeAsked = true, true
 	local env, S = d.env, d.W.UI.state
-	local mm = env.WuberMinimapButton
+	local mm = env.WappiMinimapButton
 	w:advance(1)
 	local home = rect(mm)
 	if wide then d.W.UI.Show("drive") else d.W.UI.Toggle(true) end
 	w:advance(1)
 	if wide and not d.W.UI.Fold.IsUnfolded() then d.W.UI.Fold.Toggle() w:advance(1) end
-	local win, e = env.WuberFrame, env.WuberFrame:GetEffectiveScale()
+	local win, e = env.WappiFrame, env.WappiFrame:GetEffectiveScale()
 	local box = rect(S.phone)
 	local l = win:GetLeft() + ((home[1] + home[2]) / 2 - box[2]) / e
 	local t = win:GetTop() + ((home[3] + home[4]) / 2 - (box[3] + box[4]) / 2) / e - env.UIParent:GetTop() * env.UIParent:GetEffectiveScale() / e

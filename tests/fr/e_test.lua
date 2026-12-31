@@ -18,7 +18,7 @@ test("fx.e: a greeting the counter shows over the limit is refused with the same
 	ok(#txt < DR.TEXT_MAX, "typed length is under the limit: " .. #txt)
 	e.field:SetText(txt)
 	s.preview()
-	local shown = tonumber(tostring(e.meter.wuberText or e.meter:GetText()):match("^(%d+)"))
+	local shown = tonumber(tostring(e.meter.wappiText or e.meter:GetText()):match("^(%d+)"))
 	ok(shown and shown > DR.TEXT_MAX, "the counter is over the limit: " .. tostring(shown))
 	local okSave, why = DR.SetTemplate("greet", txt)
 	eq(okSave, false, "Save refuses it")

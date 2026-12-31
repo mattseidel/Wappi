@@ -11,14 +11,14 @@
 -- Events: listens (none); fires (none)
 -- Standalone: no
 -- Test: tests/core/places_test.lua
--- From: Places.lua 1-547 (Wuber 2.2.1)
+-- From: Places.lua 1-547 (Wappi 2.2.1)
 --
 -- Places: the summon spots riders ask for. Each has the map it sits on (uiMapID) and where
 -- on that map (x, y from 0 to 1), so a pin can be placed, plus the names riders type.
 --
 --   W.PLACES               the list (see the fields below)
 --   W.PlaceLabel(name)     the text to SHOW for a place (a name or a W.PLACES entry): the client's own map name for a
---                          city or zone when Wuber shows a language, else the English name given. Display only.
+--                          city or zone when Wappi shows a language, else the English name given. Display only.
 --   W.NormPlace(text)      "Light's Hope" -> "lights hope"
 --   W.FindPlace(text)      a place from what a rider typed ("uc", "org", "booty"), or nil
 --   W.SearchPlaces(text)   every place that starts with / contains what was typed
@@ -179,14 +179,14 @@ for _, p in ipairs(W.PLACES) do
 end
 
 -- The text to SHOW for a place. Given a place name (or a W.PLACES entry): for a city or zone with a map, on a client whose
--- language Wuber shows, the client's own map name; otherwise exactly what was given (nil stays nil). The English name
+-- language Wappi shows, the client's own map name; otherwise exactly what was given (nil stays nil). The English name
 -- stays the identity everywhere it is sent, saved, compared or looked up: use this only at a draw call.
 local shownByName = {}
 for _, p in ipairs(W.PLACES) do
 	if (p.kind == "city" or p.kind == "zone") and p.mapID and not shownByName[p.name] then shownByName[p.name] = p end
 end
 -- (language rounds) a zone a translated client still names in English (the German WoW Forever client gives back
--- "Winterspring" for Winterquell): Wuber's own word for it, when the language file has one. Only used when the
+-- "Winterspring" for Winterquell): Wappi's own word for it, when the language file has one. Only used when the
 -- client's name is the English one unchanged, so a client that names it itself always wins.
 local ZONE_WORDS = W.LWords(function() return { Winterspring = W.LC("zone", "Winterspring") } end)
 function W.PlaceLabel(place)
@@ -409,7 +409,7 @@ local function isSpamWord(set, word)
 end
 
 -- Why a service name is refused ("word", "digits", "letters", "link"), or nil if it is fine.
--- Whole words only, so "Orgrimmar Express", "Goldshire Cabs" and "Wuber Network" pass;
+-- Whole words only, so "Orgrimmar Express", "Goldshire Cabs" and "Wappi Network" pass;
 -- "g o l d" and "go ld" are caught by joining the short pieces.
 local function spamReason(text, sentence, own)
 	-- Core/Words.lua not loaded (a /reload after an update that added it): refuse, never a weaker check or an error
@@ -624,7 +624,7 @@ end
 function W.TravelSaved(dest)
 	local place = exact(dest) or W.FindPlace(dest)
 	if not place or W.InInstance() then return nil end
-	-- a flight measured from here (by this account, or shared by another Wuber user) beats the
+	-- a flight measured from here (by this account, or shared by another Wappi user) beats the
 	-- speed model; the third value says so
 	local measured, src = nil, nil
 	if W.FlightTime then measured, src = W.FlightTime(nil, dest) end

@@ -135,8 +135,8 @@ test("v300 notes: the flight map's prices go on looking at the windows after one
 	w:advance(1)
 	local Pins = W.Mod("UI.FlightPins")
 	eq(#Pins.Pins(), 1, "control: a price")
-	-- one of Wuber's own small windows, at a place that is a fraction of a dot
-	local f = r.env.CreateFrame("Frame", "WuberCrewOffer", r.env.UIParent)
+	-- one of Wappi's own small windows, at a place that is a fraction of a dot
+	local f = r.env.CreateFrame("Frame", "WappiCrewOffer", r.env.UIParent)
 	f:SetSize(100, 40)
 	local function left(x)
 		f:ClearAllPoints()

@@ -22,10 +22,10 @@ return {
 		if g.state == "tip" then -- (the mouse comes again for the next look: a tip is written in the colours of its moment)
 			g.c:moveMouse(5, 5)
 			g.wait(0.3)
-			g.c:moveMouse(g.env.WuberMinimapButton:GetCenter())
+			g.c:moveMouse(g.env.WappiMinimapButton:GetCenter())
 			g.wait(0.3)
 		end
-		return g.env.WuberMinimapButton
+		return g.env.WappiMinimapButton
 	end,
 	states = {
 		{ id = "rest", title = "at rest" },
@@ -56,7 +56,7 @@ return {
 		{ id = "tip", title = "the mouse is on it", shows = { { "%d driver open now", anywhere = true } }, after = function(g)
 			driver(g, "Bob Stone", "Ratchet", 6000)
 			shut(g)
-			local x, y = g.env.WuberMinimapButton:GetCenter()
+			local x, y = g.env.WappiMinimapButton:GetCenter()
 			g.c:moveMouse(x, y)
 			g.wait(0.5)
 		end },

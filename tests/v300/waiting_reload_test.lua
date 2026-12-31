@@ -51,7 +51,7 @@ test("v300 the driver is away for minutes with a summon out: back, there is a mo
 	T.clean(w)
 end)
 
-test("v300 a list saved by the Wuber from before has no such time: it waits as it did", function()
+test("v300 a list saved by the Wappi from before has no such time: it waits as it did", function()
 	local w, d = waiting()
 	w:advance(50)
 	d.W.Drive.Snapshot()

@@ -26,20 +26,20 @@ test("d3 h2: the dial's second verdict line adds the drawn size plus the line sp
 	dial:SetSize(324, 88)
 	r.W.Mod("UI.Rider.Booking").Verdict = function() return "This is a long verdict that cannot possibly fit on one line of the dial, so it must go on a second line" end
 	dial:Set(info)
-	ok(dial.verdict.wuberMeasure.height > dial.verdict.wuberPx * 2, "control: the verdict wrapped")
-	local px = dial.verdict.wuberPx
+	ok(dial.verdict.wappiMeasure.height > dial.verdict.wappiPx * 2, "control: the verdict wrapped")
+	local px = dial.verdict.wappiPx
 	-- (3.0.0) the short form keeps its even air and grows by the whole line; both lines and the small one stand inside it
 	ok(dial.extra - before >= Th.DrawnSize(px), "the dial grew: " .. tostring(before) .. " -> " .. tostring(dial.extra))
 	local _, _, _, _, top = dial.verdict:GetPoint(1)
 	local _, _, _, _, under = dial.line:GetPoint(1)
-	ok(dial.line:IsShown() and -under >= -top + dial.verdict.wuberMeasure.height - 0.5, "the small line starts under both lines")
-	ok(-under + dial.line.wuberMeasure.height <= dial:GetHeight() + 0.5, "and its height holds them all: " .. dial:GetHeight())
+	ok(dial.line:IsShown() and -under >= -top + dial.verdict.wappiMeasure.height - 0.5, "the small line starts under both lines")
+	ok(-under + dial.line.wappiMeasure.height <= dial:GetHeight() + 0.5, "and its height holds them all: " .. dial:GetHeight())
 	ok(dial:Fit(324) - one >= Th.DrawnSize(px) + Th.Spacing(px), "as tall as it likes, it grows by a whole line: " .. dial:GetHeight() .. " from " .. one)
 	T.clean(w)
 end))
 
 test("d3 h2: the Tips card grows by one line of text for each extra line (1, 2 and 3+ lines)", function()
-	local words = "Wuber only says what to type and the trade needs your own steps. "
+	local words = "Wappi only says what to type and the trade needs your own steps. "
 	local first
 	for rep = 1, 4 do
 		local w, r = world()

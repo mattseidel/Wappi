@@ -33,7 +33,7 @@ test("v300 own settings back: a price from a window with a fast clock moves neit
 	for _, n in ipairs({ ANA, BEA, CAL }) do
 		local mates = {}
 		for _, m in ipairs({ ANA, BEA, CAL }) do if m ~= n then mates[#mates + 1] = { name = m, role = "lock", app = true } end end
-		c[n] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(n)] = {
+		c[n] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(n)] = {
 			crew = mates, captain = n == ANA and "" or ANA, wizard = true, price = 10000 } } } } })
 	end
 	w:group({ ANA, BEA, CAL })

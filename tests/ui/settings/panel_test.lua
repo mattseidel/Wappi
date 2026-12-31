@@ -87,7 +87,7 @@ test("ui.settings.panel: BRIEF22 T3 Driving opens with its always rows (whisper 
 	ok((rows["Invite public chat riders"].group:GetParent()) == st.driveAdv, "the public chat invite is an Advanced row")
 	for _, n in ipairs(names) do
 		ok(rows[n], n .. ": still a row")
-		ok(rows[n].wuberTip, n .. ": has a tooltip")
+		ok(rows[n].wappiTip, n .. ": has a tooltip")
 		local hit = false
 		for _, e in ipairs(st.index) do if e.label == n then hit = true end end
 		ok(hit, n .. ": in the search index")
@@ -112,7 +112,7 @@ test("ui.settings.panel: BRIEF22 T2 a founder sees 'Founder (automatic)' in Your
 	local f
 	for _, b in ipairs(st.badges) do if b.founder then f = b end end
 	ok(f, "the founder tile is there")
-	ok(f.wuberTip and tostring(f.wuberTip.title or f.wuberTip[1] or ""):find("Founder (automatic)", 1, true), "tooltip title says Founder (automatic)")
+	ok(f.wappiTip and tostring(f.wappiTip.title or f.wappiTip[1] or ""):find("Founder (automatic)", 1, true), "tooltip title says Founder (automatic)")
 	eq(st.badgeName:GetText(), "Star", "(r54 B) a founder with Star picked: the label names Star")
 	ok(not f.chosen, "a founder with Star picked: the crown tile is not ringed")
 	d:scrollIntoView(f)
@@ -163,7 +163,7 @@ test("ui.settings.panel: round 9 - every text box shows its whole default text (
 		local text = f:Text()
 		if text ~= "" then
 			seen = seen + 1
-			local room = R(f.edit).w / (R(d.env.WuberFrame).w / d.env.WuberFrame:GetWidth())
+			local room = R(f.edit).w / (R(d.env.WappiFrame).w / d.env.WappiFrame:GetWidth())
 			local need = Th.MeasureText(text, 11, "medium")
 			ok(need <= room, "fits: \"" .. text .. "\" needs " .. need .. ", has " .. room)
 		end
@@ -180,7 +180,7 @@ test("ui.settings.panel: S11 unfolded - a narrow section list, the rows right of
 	d.W.db.fold = { v = 1, pages = {}, narrow = false }
 	local st = open(d, w)
 	ok(d.W.UI.Fold.IsUnfolded(), "unfolded")
-	local win = R(d.env.WuberFrame)
+	local win = R(d.env.WappiFrame)
 	local nav = R(st.nav.rows[1])
 	ok(nav.w <= win.w * 0.35, "the list is narrow: " .. nav.w .. " of " .. win.w)
 	local clip = R(st.clip)
@@ -273,7 +273,7 @@ test("ui.settings.panel: B9 - Bug report is the first row of the home, seen with
 	for _, b in ipairs(st.find.cards) do if b.key == "bug" then bug = b end end
 	ok(bug and H.visible(bug), "Bug report on the home")
 	eq(st.find.home.offset, 0, "control: nobody scrolled")
-	local win = R(c.env.WuberFrame)
+	local win = R(c.env.WappiFrame)
 	local r = R(bug)
 	ok(r.b >= win.b + 20, "inside the window: card bottom " .. r.b .. ", window bottom " .. win.b)
 	for _, b in ipairs(st.find.cards) do
@@ -315,7 +315,7 @@ end)
 test("ui.settings.panel: E3b-06 - wide Help has no contents list, reads like folded Help (whole pane wide), Got an idea leads to Send feedback", function()
 	local w = T.newWorld()
 	local c = T.rider(w)
-	c.env.WuberHelperData = {} -- (the row is there only where the Wuber Helper runs: it delivers the words)
+	c.env.WappiHelperData = {} -- (the row is there only where the Wappi Helper runs: it delivers the words)
 	T.settle(w)
 	local UI = c.W.UI
 	-- measure folded Help first
@@ -338,7 +338,7 @@ test("ui.settings.panel: E3b-06 - wide Help has no contents list, reads like fol
 	w:advance(1)
 	ok(help.wide, "Help is in wide mode")
 	eq(help.nav, nil, "wide Help has no contents list")
-	local win, clip = R(c.env.WuberFrame), R(help.clip)
+	local win, clip = R(c.env.WappiFrame), R(help.clip)
 	-- (H24-07: Help unfolded takes the whole unfolded pane, twice the folded page; this line used to pin the empty right half)
 	eq(math.floor(clip.w + 0.5), math.floor(foldedW * 2 + 0.5), "wide Help clip is the whole unfolded pane, twice the folded width")
 	ok(clip.l >= win.l - 0.5 and clip.l + clip.w <= win.l + win.w + 0.5, "wide Help clip is inside the window")
@@ -363,7 +363,7 @@ test("ui.settings.panel: Help offers no idea to send where nothing would send it
 	T.settle(w)
 	local rows = c.W.Mod("UI.Settings.Panel").Data("help").rows
 	eq(#rows, 1, "the guide alone") eq(rows[1].id, "coach")
-	c.env.WuberHelperData = {}
+	c.env.WappiHelperData = {}
 	rows = c.W.Mod("UI.Settings.Panel").Data("help").rows
 	eq(#rows, 2) eq(rows[2].id, "feedback")
 	T.clean(w)

@@ -28,7 +28,7 @@ test("offers wire: heardRequest reads field 8 as ride.offer and drops a non-numb
 	eq(r and r.price, 10000, "field 3 stays the price the rider saw")
 	T.clean(w)
 	w, d, r = incoming(base .. "~Ab12Cd34~7000")
-	eq(r and r.offer, 7000, "with the raincheck of an older Wuber in field 7")
+	eq(r and r.offer, 7000, "with the raincheck of an older Wappi in field 7")
 	eq(r and r.price, 10000, "which changes nothing")
 	T.clean(w)
 	w, d, r = incoming(base .. "~~lots")

@@ -8,7 +8,7 @@ local FROM, USE, ASK, BACK = B.FROM, B.USE, B.ASK, B.BACK
 -- no error at all: the big button is simply not made any more, because what makes it moved into the new file
 test("reload broken: a button that is silently gone, without any Lua error, is caught", function()
 	local dir = copy("Drive/Button.lua", "function DR.BuildButton()\n", "function DR.BuildButton()\n\tif not W.ReloadNew then return end\n", USE)
-	red({ who = "driver", at = "group", dir = dir }, "WuberDriveButton")
+	red({ who = "driver", at = "group", dir = dir }, "WappiDriveButton")
 end)
 
 test("reload broken: a click on a screen no ride passes is caught by the walk over every button", function()

@@ -7,12 +7,12 @@ local SPOT = "Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- A Warlock driver ANA whose crew is short (2 of 3 in the group) and a Wuber player DAN (a Mage) elsewhere.
+-- A Warlock driver ANA whose crew is short (2 of 3 in the group) and a Wappi player DAN (a Mage) elsewhere.
 local function setup()
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = chars } } })
 	a.crewRule = true
 	local d = w:addClient(DAN, { spot = "Orgrimmar", class = "MAGE" })
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end

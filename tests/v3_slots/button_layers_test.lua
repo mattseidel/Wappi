@@ -98,7 +98,7 @@ test("button layers: with the map open the button's own tip lies over it", funct
 	local S = B.setup(MAPS[5], nil, true)
 	S.d:hoverOn(S.big)
 	S.w:advance(0.5)
-	local tip = S.d.env.WuberTip
+	local tip = S.d.env.WappiTip
 	ok(tip and tip:IsShown(), "control: the tip shows")
 	eq(tip:GetFrameStrata(), S.big:GetFrameStrata(), "the same layer")
 	ok(tip:GetFrameLevel() > S.big:GetFrameLevel(), "the tip is above: " .. tip:GetFrameLevel() .. " and " .. S.big:GetFrameLevel())

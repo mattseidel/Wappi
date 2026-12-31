@@ -1,7 +1,7 @@
 -- Issue 213 (fake game audit, settings): Settings rows whose only probe checked the saved value, given a probe of their
 -- EFFECT, each clicked through the topmost frame (Client:scrollIntoView + Client:clickOn, never OnClick by hand):
---   showEnglish (2.5.0)   "Show Wuber in English": after a /reload a German client shows English, and German again
---   starter               "List me in Wuber's starter list": another Wuber hears the driver as unlisted, then listed
+--   showEnglish (2.5.0)   "Show Wappi in English": after a /reload a German client shows English, and German again
+--   starter               "List me in Wappi's starter list": another Wappi hears the driver as unlisted, then listed
 --   drive.acceptUnder     "Count a smaller payment as paid": a payment under the price counts as paid only when on
 -- Loaded by tests/run.lua with its helper table T. Prefix "fake b7 213" (the issue's proof command "fake b7" selects it).
 local T = ...
@@ -36,17 +36,17 @@ end
 -- showEnglish
 ---------------------------------------------------------------------------
 
--- a client whose game is in German (the fake's GetLocale says so before Wuber loads)
+-- a client whose game is in German (the fake's GetLocale says so before Wappi loads)
 local function prepareLocale(locale) return function(env) env.GetLocale = function() return locale end end end
 
 -- a /reload of the same character that keeps the client's language (World:reload starts a client without
--- opts.prepare, so the window after it would be English whatever Wuber saved)
+-- opts.prepare, so the window after it would be English whatever Wappi saved)
 local function reloadKeep(w, c, locale)
 	local p = c.player
 	c:fire("PLAYER_LOGOUT")
 	local saved = {}
 	for _, addon in ipairs(c.allAddons or c.addons) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local sv = addon == "Wappi" and "WappiDB" or (addon .. "DB")
 		local v = rawget(c.env, sv)
 		if v == nil then v = c.saved[addon] end
 		saved[addon] = v
@@ -59,7 +59,7 @@ local function reloadKeep(w, c, locale)
 	return n
 end
 
-test("fake b7 213 settings effect: Show Wuber in English, clicked on a German client, shows English after a /reload and German after the next", function()
+test("fake b7 213 settings effect: Show Wappi in English, clicked on a German client, shows English after a /reload and German after the next", function()
 	local w = T.newWorld()
 	local c = w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", allowMissing = not T.HAVE_UI, prepare = prepareLocale("deDE") })
 	T.settle(w)
@@ -71,7 +71,7 @@ test("fake b7 213 settings effect: Show Wuber in English, clicked on a German cl
 	eq(sw.on, true, "the switch is on")
 	eq(c.W.Locale.Code(), "deDE", "the words change at the /reload, not half-way")
 	c = reloadKeep(w, c, "deDE")
-	eq(c.W.Locale.Code(), "enUS", "after the /reload Wuber shows English")
+	eq(c.W.Locale.Code(), "enUS", "after the /reload Wappi shows English")
 	eq(c.W.Locale.Active(), false, "and is no translated client now")
 	st = openSection(c, w, "window", false)
 	sw = st.controls.showEnglish
@@ -79,7 +79,7 @@ test("fake b7 213 settings effect: Show Wuber in English, clicked on a German cl
 	click(c, w, sw, "showEnglish off")
 	eq(sw.on, false, "the switch is off")
 	c = reloadKeep(w, c, "deDE")
-	eq(c.W.Locale.Code(), "deDE", "after the next /reload Wuber shows German again")
+	eq(c.W.Locale.Code(), "deDE", "after the next /reload Wappi shows German again")
 	eq(#w.errors, 0, "no Lua errors: " .. table.concat(w.errors, "; "))
 	T.clean(w)
 end)
@@ -88,7 +88,7 @@ end)
 -- starter
 ---------------------------------------------------------------------------
 
-test("fake b7 213 settings effect: List me in Wuber's starter list off makes other Wubers hear the driver as unlisted; on lists him again", function()
+test("fake b7 213 settings effect: List me in Wappi's starter list off makes other Wappis hear the driver as unlisted; on lists him again", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA)
 	local r = T.rider(w, T.TESTCHAR)

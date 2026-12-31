@@ -1,7 +1,7 @@
 -- tests/lib/old_ways.lua: two things a driver of version 3 has no setting for, for tests that need them all the same.
 --
 -- local Old = dofile(T.dir .. "/lib/old_ways.lua")
---   Old.switch(client, on)   this driver has a Wuber older than 3.0.0, with its "Take the next rider while one is on the way" on or off:
+--   Old.switch(client, on)   this driver has a Wappi older than 3.0.0, with its "Take the next rider while one is on the way" on or off:
 --                            obeyed at the portal, told to the crew (CFG field 15), and off, one ride makes the driver busy for riders
 --   Old.oneRide(client)      the group is full as soon as one rider is on the way, so whoever asks next waits in the line
 -- Both are stubs on this one window: a /reload makes a new window, which needs it again.

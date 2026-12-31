@@ -40,17 +40,17 @@ test("v300 trade partner: not named yet, nothing says what to type; the page say
 		local s = setup()
 		eq(s.pay().typed, nil, "control: no trade yet")
 		s.open(who)
-		ok(not has(s.r, "Wuber: "), who .. ": no strip yet")
+		ok(not has(s.r, "Wappi: "), who .. ": no strip yet")
 		eq(s.pay().typed, nil, who .. ": the page neither")
 		ok(has(s.r, "Mia") and has(s.r, "5g"), who .. ": the page still says who is paid and how much")
 		s.named = true
 		s.w:advance(1.5)
 		s.W.UI.RefreshNow()
 		if who == MIA then
-			ok(has(s.r, "Wuber: "), "the strip says the fare")
+			ok(has(s.r, "Wappi: "), "the strip says the fare")
 			eq(s.pay().typed, 50000, "and so does the page")
 		else
-			ok(not has(s.r, "Wuber: ") and has(s.r, "Sly isn't your driver or crew"), "the red words")
+			ok(not has(s.r, "Wappi: ") and has(s.r, "Sly isn't your driver or crew"), "the red words")
 			eq(s.pay().typed, nil, "nothing to type")
 		end
 		eq(#s.w.errors, 0, tostring(s.w.errors[1]))

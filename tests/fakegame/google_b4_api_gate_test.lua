@@ -1,6 +1,6 @@
--- tests/fakegame/google_b4_api_gate_test.lua: gate ensuring every client API name Wuber calls
--- (scanned from Wuber/Wuber.toc against tests/surface/apisurface.lua) has a row in exactly one
--- tests/fixtures/client/api/*.lua file, and no ledger row is stale (no longer called by Wuber).
+-- tests/fakegame/google_b4_api_gate_test.lua: gate ensuring every client API name Wappi calls
+-- (scanned from Wappi/Wappi.toc against tests/surface/apisurface.lua) has a row in exactly one
+-- tests/fixtures/client/api/*.lua file, and no ledger row is stale (no longer called by Wappi).
 local T = ...
 local H = T.H
 local test, ok = T.test, T.ok
@@ -20,7 +20,7 @@ for w in ([[strsplit strjoin strtrim strlen strsub strupper strlower strfind str
 	STDLIB[w] = true
 end
 
-local WUBER_NS = { W = true, UI = true, DR = true, D = true, T = true, FX = true, A = true, Mod = true }
+local WAPPI_NS = { W = true, UI = true, DR = true, D = true, T = true, FX = true, A = true, Mod = true }
 
 local function lex(src)
 	local ty, va, n = {}, {}, 0
@@ -112,8 +112,8 @@ local function tocFiles(root, toc)
 end
 
 local function scanCalledApis(root, S)
-	local files = tocFiles(root, "Wuber/Wuber.toc")
-	local wuberMethodDefs, wuberGlobalDefs, parsed = {}, {}, {}
+	local files = tocFiles(root, "Wappi/Wappi.toc")
+	local wappiMethodDefs, wappiGlobalDefs, parsed = {}, {}, {}
 
 	for _, rel in ipairs(files) do
 		local f = assert(io.open(root .. "/" .. rel, "rb"))
@@ -130,8 +130,8 @@ local function scanCalledApis(root, S)
 					last = va[q]
 					chain = chain + 1
 				end
-				if chain > 1 then wuberMethodDefs[last] = true
-				elseif va[i - 1] ~= "local" then wuberGlobalDefs[last] = true end
+				if chain > 1 then wappiMethodDefs[last] = true
+				elseif va[i - 1] ~= "local" then wappiGlobalDefs[last] = true end
 			end
 		end
 	end
@@ -139,12 +139,12 @@ local function scanCalledApis(root, S)
 	local function isClientMethod(v)
 		if STDLIB[v] or v:find("^On[A-Z]") then return false end
 		if S.methods[v] then
-			if wuberMethodDefs[v] and (v == "IsPaused" or v == "GetView" or v == "RegisterCallback") then
+			if wappiMethodDefs[v] and (v == "IsPaused" or v == "GetView" or v == "RegisterCallback") then
 				return false
 			end
 			return true
 		end
-		return S.called.m[v] and not wuberMethodDefs[v]
+		return S.called.m[v] and not wappiMethodDefs[v]
 	end
 
 	local function isClientNs(ns, fn)
@@ -153,7 +153,7 @@ local function scanCalledApis(root, S)
 	end
 
 	local function isClientGlobal(v)
-		if STDLIB[v] or wuberGlobalDefs[v] then return false end
+		if STDLIB[v] or wappiGlobalDefs[v] then return false end
 		return S.globals[v] or S.curated[v] or S.blizz[v] or S.called.g[v]
 	end
 
@@ -198,7 +198,7 @@ local function scanCalledApis(root, S)
 				nsInFile[v] = true
 			end
 		end
-		if F.rel == "Wuber/Net/Community.lua" then nsAlias["CX"] = "C_Club" end
+		if F.rel == "Wappi/Net/Community.lua" then nsAlias["CX"] = "C_Club" end
 
 		for i = 1, n do
 			local t, v = ty[i], va[i]
@@ -208,7 +208,7 @@ local function scanCalledApis(root, S)
 				if pv == "function" then
 					-- definition
 				elseif pv == ":" and ty[i - 1] == "o" then
-					-- (2.9.0) a method Wuber defines itself, "function Owner.sub:Name(", is a definition, not a call (Living Themes'
+					-- (2.9.0) a method Wappi defines itself, "function Owner.sub:Name(", is a definition, not a call (Living Themes'
 					-- TabUnderlineProto:Select shares its name with a client mixin method and was counted as 42 client calls)
 					local j = i - 1
 					while j > 2 and (va[j] == ":" or va[j] == ".") and ty[j - 1] == "n" do j = j - 2 end
@@ -221,7 +221,7 @@ local function scanCalledApis(root, S)
 					elseif owner and nsAlias[owner] then
 						local ns = nsAlias[owner]
 						if isClientNs(ns, v) then found[ns .. "." .. v] = true end
-					elseif not (owner and (WUBER_NS[owner] or owner:find("Mod$"))) then
+					elseif not (owner and (WAPPI_NS[owner] or owner:find("Mod$"))) then
 						for ns in pairs(nsInFile) do
 							if isClientNs(ns, v) then found[ns .. "." .. v] = true end
 						end
@@ -254,7 +254,7 @@ local function scanCalledApis(root, S)
 					end
 				elseif (va[i - 1] == "{" or va[i - 1] == ",") and (va[i + 1] == "," or va[i + 1] == "}") then
 					if (S.globals[v] or (S.called.g[v] and v:find("^[A-Z]") and #v >= 6 and not v:find("^On[A-Z]") and not S.methods[v]))
-						and not STDLIB[v] and not wuberGlobalDefs[v] and not v:find("^[A-Z0-9_]+$") then
+						and not STDLIB[v] and not wappiGlobalDefs[v] and not v:find("^[A-Z0-9_]+$") then
 						found[v] = true
 					else
 						for ns in pairs(nsInFile) do
@@ -310,7 +310,7 @@ test("b4 api gate: every called client API has a unique ledger row and no row is
 
 	ok(#missing == 0, #missing .. " called API(s) with no row in tests/fixtures/client/api/*.lua:\n  " .. table.concat(missing, "\n  ") .. GF.hint("api-ledger"))
 	ok(#dupes == 0, #dupes .. " API(s) present in two family files (keep one by hand):\n  " .. table.concat(dupes, "\n  "))
-	ok(#stale == 0, #stale .. " ledger row(s) no longer called by Wuber:\n  " .. table.concat(stale, "\n  ") .. GF.hint("api-ledger"))
+	ok(#stale == 0, #stale .. " ledger row(s) no longer called by Wappi:\n  " .. table.concat(stale, "\n  ") .. GF.hint("api-ledger"))
 end)
 
 test("b4 api gate: failure hint prints exact update-gates command", function()

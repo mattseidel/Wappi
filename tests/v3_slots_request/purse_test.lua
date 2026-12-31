@@ -1,5 +1,5 @@
 -- tests/v3_slots_request/purse_test.lua: nobody is asked for a summon the rider cannot pay. The purse (GetMoney) against the fare that would be
--- due, before the driver is asked: the button is grey and says how much is needed, it follows the gold at once, Wuber's own choice of a
+-- due, before the driver is asked: the button is grey and says how much is needed, it follows the gold at once, Wappi's own choice of a
 -- driver leaves out who is dearer, and the lists keep them, the fare in grey. Who owes nothing is never stopped, nor a purse that can't be read,
 -- nor a ride under way; and nobody hears what is in the purse. Run through tests/run.lua.
 local T = ...
@@ -75,7 +75,7 @@ for _, page in ipairs(X.PAGES) do
 	end
 end
 
--- Wuber's own choice -------------------------------------------------------
+-- Wappi's own choice -------------------------------------------------------
 test("purse: a place asks only who the purse can pay, a dearer favourite too stays out, and the button says no more than that", function()
 	local S = X.scene({ rider = { money = 10150 }, second = { price = 10200 } })
 	S.W.ToggleFav(S.bkey)
@@ -253,7 +253,7 @@ test("purse: nobody hears what is in it and nothing is saved", function()
 			if e.from == S.r.player.name then mine = mine + 1 clean(e.msg or e.text or table.concat(T.fields(e), "~"), "a message") end
 		end
 		for i = whispers + 1, #S.w.whispers do clean(S.w.whispers[i].text, "a whisper") end
-		ok(mine > 0, "control: the rider's Wuber sent something")
+		ok(mine > 0, "control: the rider's Wappi sent something")
 		local seen = {}
 		local function walk(t, path)
 			if seen[t] then return end

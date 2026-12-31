@@ -1,7 +1,7 @@
 -- The flat effects (2.6.0, the maintainer's approved preview): the coin in parts.tga and the portal mark, drawn by
 -- tools/make_media.py. (2.6.5: the arrival, milestone and paid art became the after-dark moments; their checks are in
 -- tests/fx/after_dark_test.lua, and the flat sheets' own checks left with the sheets.)
--- Every SHEETS entry in Wuber/FX/Effects.lua has its file with the stated size and a grid its books fit in; the
+-- Every SHEETS entry in Wappi/FX/Effects.lua has its file with the stated size and a grid its books fit in; the
 -- one-shots end dark; the frames show the flat pieces (violet disc, gold twin, white star, green tile, gold coin);
 -- rows 0-191 of parts.tga are unchanged; the coin shower has 12 bigger coins and no rays; EFFECTS.paid plays
 -- the paid book; arrival, milestone and paid are their flat book alone, timed to it; the portal mark's spiral
@@ -12,8 +12,8 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local MEDIA = T.dir .. "/../Wuber/Media"
-local SRC = T.readFile(T.dir .. "/../Wuber/FX/Effects.lua") or ""
+local MEDIA = T.dir .. "/../Wappi/Media"
+local SRC = T.readFile(T.dir .. "/../Wappi/FX/Effects.lua") or ""
 
 local function tgaPixels(s, idLen, kind, w, h)
 	local off, want = 18 + idLen, w * h * 4

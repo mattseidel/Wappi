@@ -1,5 +1,5 @@
 -- 2.9.6: a driver's own word counts before others'.
---   hour      WUBER HOUR marks count in that hour by the realm's clock and at its price, and go when it is over
+--   hour      WAPPI HOUR marks count in that hour by the realm's clock and at its price, and go when it is over
 --   state     another driver's table never changes the state or price a driver gave herself; she is asked, her answer does
 --   order     a driver known only from others' tables stands below every open one heard first-hand, in every list, and names
 --             no price and wins no suggestion before them; with told rows alone everything is as it was
@@ -31,17 +31,17 @@ local function row(r, name) return r.W.drivers[r.W.Key(name)] end
 local function setClock(r, h, m) r.env.GetGameTime = function() return h, m end end
 
 ---------------------------------------------------------------------------
--- WUBER HOUR
+-- WAPPI HOUR
 ---------------------------------------------------------------------------
 
-test("own word 296 hour: a WUBER HOUR mark counts in the hour by the realm's clock, a minute at both ends, and at 67s or less", function()
+test("own word 296 hour: a WAPPI HOUR mark counts in the hour by the realm's clock, a minute at both ends, and at 67s or less", function()
 	local w = T.newWorld({ seed = 11 })
 	local r = T.rider(w, ME)
 	T.settle(w)
 	local function mark(h, m, price)
 		setClock(r, h, m)
 		say(w, r, "Hour Driver", { price = price or 6700, f = { [33] = "1" } })
-		return row(r, "Hour Driver").wuberHour
+		return row(r, "Hour Driver").wappiHour
 	end
 	eq(mark(12, 0), nil, "noon")
 	eq(mark(16, 18), nil, "16:18, two minutes before")
@@ -54,7 +54,7 @@ test("own word 296 hour: a WUBER HOUR mark counts in the hour by the realm's clo
 	eq(mark(17, 21), nil, "17:21")
 	r.env.GetGameTime = function() return nil end
 	say(w, r, "Hour Driver", { price = 6700, f = { [33] = "1" } })
-	eq(row(r, "Hour Driver").wuberHour, nil, "no clock yet")
+	eq(row(r, "Hour Driver").wappiHour, nil, "no clock yet")
 	setClock(r, 12, 0)
 	say(w, r, "Hour Driver", { price = 9000, f = { [33] = "1" } })
 	say(w, r, "Plain Driver", { price = 5000 })
@@ -72,11 +72,11 @@ test("own word 296 hour: the marks go when the hour is over, with no word from t
 	say(w, r, "Hour Driver", { price = 6700, f = { [33] = "1" } })
 	say(w, r, "Plain Driver", { price = 5000 })
 	w:advance(15)
-	eq(row(r, "Hour Driver").wuberHour, true, "still the hour")
+	eq(row(r, "Hour Driver").wappiHour, true, "still the hour")
 	eq(r.W.DriversSorted()[1].name, "Hour Driver", "first in the hour")
 	setClock(r, 17, 21)
 	w:advance(12)
-	eq(row(r, "Hour Driver").wuberHour, nil, "over")
+	eq(row(r, "Hour Driver").wappiHour, nil, "over")
 	eq(r.W.DriversSorted()[1].name, "Plain Driver", "the lower fare is first again")
 	T.clean(w)
 end)
@@ -415,10 +415,10 @@ test("own word 296 order: a told fare names no price while an open driver heard 
 	local about = table.concat(W.Mod("UI.Rider.Confirm").aboutLines(W.UI.Driver(W.Key("Ann Own"))), " | ")
 	ok(not about:find(W.Money(5000), 1, true) and not about:find(W.Money(4000), 1, true), "no usual fare made of told ones: " .. about)
 	-- the minimap button's tip
-	local b = r.env.WuberMinimapButton
+	local b = r.env.WappiMinimapButton
 	b:GetScript("OnEnter")(b)
 	local tip = {}
-	for _, fs in ipairs(r.env.WuberTip.lines or {}) do if fs:IsShown() then tip[#tip + 1] = tostring(fs:GetText()) end end
+	for _, fs in ipairs(r.env.WappiTip.lines or {}) do if fs:IsShown() then tip[#tip + 1] = tostring(fs:GetText()) end end
 	b:GetScript("OnLeave")(b)
 	tip = table.concat(tip, " | ")
 	ok(tip:find(SPOT .. " " .. W.Money(9000), 1, true), "the minimap tip's fare: " .. tip)
@@ -452,10 +452,10 @@ test("own word 296 order: the dungeon card names a driver heard first-hand befor
 	T.settle(w)
 	local card = { instances = { { name = "Wailing Caverns", raid = false, bosses = {} } } }
 	put(r, "Tod Told", "Crossroads", 5000, { told = true })
-	local _, lines = r.openMap.sections.Wuber(card)
+	local _, lines = r.openMap.sections.Wappi(card)
 	ok(lines and lines[1]:find("Tod Told", 1, true), "told alone: as before")
 	put(r, "Ann Own", "Gadgetzan", 9000)
-	_, lines = r.openMap.sections.Wuber(card)
+	_, lines = r.openMap.sections.Wappi(card)
 	ok(lines[1]:find("Ann Own", 1, true), "heard first-hand goes first: " .. lines[1])
 	T.clean(w)
 end)
@@ -501,7 +501,7 @@ test("own word 296 version: the founder's word stands in for a higher one others
 end)
 
 test("own word 296 version: a third of the players who say a newer one decide, and they may lower a saved one", function()
-	local w, r = versionRider({ Wuber = { newer = { ver = "3.9.9", at = H.EPOCH - 3600 } } }, 30)
+	local w, r = versionRider({ Wappi = { newer = { ver = "3.9.9", at = H.EPOCH - 3600 } } }, 30)
 	local W = r.W
 	eq(W.NewerVersion(), "3.9.9", "saved before")
 	for i, n in ipairs({ "ea", "eb" }) do W.HeardVersion(n, "3.9.9") end
@@ -540,7 +540,7 @@ test("own word 296 version: 3.0.0 is announced to a 2.9.x copy, by two drivers' 
 		for _, n in ipairs(who) do say(w, r, n, { ver = "3.0.0" }) end
 		w:advance(30)
 		eq(r.W.NewerVersion(), "3.0.0", "heard from " .. #who)
-		eq(told[1] and told[1].text, "Wuber 3.0.0 is out. Get it on CurseForge.", "the line")
+		eq(told[1] and told[1].text, "Wappi 3.0.0 is out. Get it on GitHub.", "the line")
 		eq(told[1] and told[1].kind, "chat", "in the own chat window")
 		eq(#told, 1, "once")
 		T.clean(w)
@@ -549,7 +549,7 @@ end)
 
 test("own word 296 version: a saved one that cannot be is cleared at login, one that can stays", function()
 	for i, c in ipairs({ { "99.99.99", nil }, { "4.0.0", nil }, { "3.0.0", "3.0.0" }, { "2.9.7", "2.9.7" } }) do
-		local w, r = versionRider({ Wuber = { newer = { ver = c[1], at = H.EPOCH - 86400 } } }, 20 + i)
+		local w, r = versionRider({ Wappi = { newer = { ver = c[1], at = H.EPOCH - 86400 } } }, 20 + i)
 		eq(r.W.db.newer and r.W.db.newer.ver, c[2], "saved " .. c[1])
 		eq(r.W.NewerVersion(), c[2], "the notice for " .. c[1])
 		T.clean(w)
@@ -586,7 +586,7 @@ local function unknownServer(seed, saved)
 	local guid = r.env.UnitGUID
 	r.env.UnitGUID = function(unit) if unit == "player" then return "Player-" .. 7150 .. "-0A1B2C3D" end return guid(unit) end
 	local at = r.env.time() - 60
-	r.env.WuberHelperData = { v = 1, made = at, checked = at, helper = "1.1.4", servers = { [6945] = "EU-PvE", [7138] = "EU-PvP" },
+	r.env.WappiHelperData = { v = 1, made = at, checked = at, helper = "1.1.4", servers = { [6945] = "EU-PvE", [7138] = "EU-PvP" },
 		["EU-PvE"] = { H = { "Moxie Gearspark|d|0|0" }, A = { "Moxie Gearspark|d|0|0" } } }
 	r.W.Mod("Net.Discovery").loadHelperList()
 	T.settle(w)
@@ -633,10 +633,10 @@ test("own word 296 realm: a guessed type leaves no saved driver, contact or pass
 	local contact = W.db.peers[W.Key("Pvp Driver")]
 	ok(contact and W.SeenHere(contact), "a contact")
 	-- the guess goes (another list is loaded): what was saved here still counts here
-	r.env.WuberHelperData = nil
+	r.env.WappiHelperData = nil
 	ok(W.SeenHere(s) and W.SeenHere(contact), "with no type at all")
 	eq(W.SeenHere({ ruleset = "EU-PvP", heardOn = 7138 }), false, "one saved on another server does not")
-	r.env.WuberHelperData = { v = 1, ["EU-PvE"] = { H = {}, A = {} } }
+	r.env.WappiHelperData = { v = 1, ["EU-PvE"] = { H = {}, A = {} } }
 	-- the names in a K
 	ok(table.concat(W.Mod("Net.Rings").names("somebody else"), ","):find("Pvp Driver", 1, true), "passed on to others")
 	W.db.seenDrivers[W.Key("Saved Driver")] = { name = "Saved Driver", at = r.env.time() - 60, ruleset = "EU-PvP" }

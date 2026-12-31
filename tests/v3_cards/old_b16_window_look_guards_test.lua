@@ -11,10 +11,10 @@ local function makeRider()
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/TipTexts.lua
+-- Wappi/UI/TipTexts.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/TipTexts.lua:80 (cmp ==-> ~=: tipOf matches exact tip id)
+-- guards Wappi/UI/TipTexts.lua:80 (cmp ==-> ~=: tipOf matches exact tip id)
 test("mutation b16 tiptexts Show opens exact tip by id and rejects unknown id", function()
 	local w, c, W, UI = makeRider()
 	local TipTexts = W.Mod("UI.TipTexts")
@@ -24,7 +24,7 @@ test("mutation b16 tiptexts Show opens exact tip by id and rejects unknown id", 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/TipTexts.lua:90 (negate if: Show returns false for tip with unknown screen)
+-- guards Wappi/UI/TipTexts.lua:90 (negate if: Show returns false for tip with unknown screen)
 test("mutation b16 tiptexts Show returns false when tip screen is unknown", function()
 	local w, c, W, UI = makeRider()
 	local TipTexts = W.Mod("UI.TipTexts")
@@ -32,7 +32,7 @@ test("mutation b16 tiptexts Show returns false when tip screen is unknown", func
 	T.clean(w)
 end)
 
--- guards Wuber/UI/TipTexts.lua:132 (negate if: Target returns nil for unknown target)
+-- guards Wappi/UI/TipTexts.lua:132 (negate if: Target returns nil for unknown target)
 test("mutation b16 tiptexts Target returns nil for unknown target and frame for known target", function()
 	local w, c, W, UI = makeRider()
 	local TipTexts = W.Mod("UI.TipTexts")

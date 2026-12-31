@@ -11,10 +11,10 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Map/Base.lua
+-- Wappi/UI/Map/Base.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Map/Base.lua:174 (cmp ==->~=: map helper call rejects non-nil or accepts nil)
+-- guards Wappi/UI/Map/Base.lua:174 (cmp ==->~=: map helper call rejects non-nil or accepts nil)
 test("mutation b6 maps: W.Map.SetShown updates mapPins setting", function()
 	local w, c = setupClient()
 	c.W.Map.SetShown(false)
@@ -24,7 +24,7 @@ test("mutation b6 maps: W.Map.SetShown updates mapPins setting", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Base.lua:448 (cmp ==->~=: Chosen returns stale driverKey when ride is ended)
+-- guards Wappi/UI/Map/Base.lua:448 (cmp ==->~=: Chosen returns stale driverKey when ride is ended)
 test("mutation b6 maps: Map.Base BadgeInfo prepends Media path and Chosen respects live ride state", function()
 	local w, c = setupClient()
 	local MB = c.W.Mod("UI.Map.Base")
@@ -32,7 +32,7 @@ test("mutation b6 maps: Map.Base BadgeInfo prepends Media path and Chosen respec
 	c.W.BADGES = { skull = { name = "Skull", tex = "badge_skull" } }
 	local bi = MB.BadgeInfo("skull")
 	c.W.BADGES = origBadges
-	ok(bi ~= nil and bi.tex == "Interface\\AddOns\\Wuber\\Media\\badge_skull", "prepends Media path to bare badge tex")
+	ok(bi ~= nil and bi.tex == "Interface\\AddOns\\Wappi\\Media\\badge_skull", "prepends Media path to bare badge tex")
 	c.W.drivers["d1"] = { name = "Dan", dest = "Orgrimmar", state = "open", price = 5000 }
 	c.W.ride = { state = "done", driverKey = "d1" }
 	c.W.Map.focus = nil

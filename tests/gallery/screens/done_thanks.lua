@@ -1,4 +1,4 @@
--- Rider: after a summon from a seller heard in chat, who isn't on Wuber.
+-- Rider: after a summon from a seller heard in chat, who isn't on Wappi.
 local function data(g)
 	local card = { key = "seller", name = g.data[1], place = g.data[2] }
 	g.W.Heard.Card = function() return card end

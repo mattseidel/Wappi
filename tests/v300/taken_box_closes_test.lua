@@ -1,4 +1,4 @@
--- The rider takes the summon with Wuber's button. The game leaves its own box open then: it is closed once the rider stands at the
+-- The rider takes the summon with Wappi's button. The game leaves its own box open then: it is closed once the rider stands at the
 -- place, and only that box. While they are still where they were, and for a newer summon, the game's box is the way in and stays.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -29,7 +29,7 @@ local function accept(w, r)
 	P.clickWords(r, "Accept summon")
 end
 
-test("v300 taken box: accepted with Wuber and arrived: the game's box is closed, without a no, and the ride goes on", function()
+test("v300 taken box: accepted with Wappi and arrived: the game's box is closed, without a no, and the ride goes on", function()
 	local w, d, r, no = summoned()
 	accept(w, r)
 	w:advance(0.5)
@@ -111,12 +111,12 @@ test("v300 taken box: the next loading screen shows the taken box again while it
 	T.clean(w)
 end)
 
-test("v300 taken box: accepted on the game's own box: Wuber does nothing to it, as before", function()
+test("v300 taken box: accepted on the game's own box: Wappi does nothing to it, as before", function()
 	local w, _, r = summoned()
 	local hidden = r.hiddenPopups or 0
 	P.takeSummon(w, r)
 	P.reach(w, r, "arrived")
 	w:advance(3)
-	eq(r.hiddenPopups or 0, hidden, "Wuber hides nothing")
+	eq(r.hiddenPopups or 0, hidden, "Wappi hides nothing")
 	T.clean(w)
 end)

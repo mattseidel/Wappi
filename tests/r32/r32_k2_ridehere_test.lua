@@ -14,7 +14,7 @@ test("r32 k2: Ride here on the map opens that place's drivers when the last ride
 	ok(#r:findText("Where to?") == 0, "starts on the Done screen, not Home")
 	r.W.Map.BookPlace({ name = "Orgrimmar" })
 	w:advance(2)
-	local shown = r.env.WuberFrame and r.env.WuberFrame:IsShown()
+	local shown = r.env.WappiFrame and r.env.WappiFrame:IsShown()
 	ok(shown, "the window is open")
 	-- (3.0.0) the place stands in the search box, so its hint "Where to?" is not to be seen: the page's title names the place
 	eq(r.W.UI.state.screen, "home", "Home shows, not the old Done screen")

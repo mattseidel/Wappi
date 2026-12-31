@@ -61,7 +61,7 @@ test("danger words: the driver card says Danger beside the shield, amber then re
 		ok(c.subText:find("Danger", 1, true), "with its word: " .. c.subText)
 		local code = r.W.Theme.Code(case[2] == "red" and "danger2" or "danger1")
 		ok(c.sub:GetText():find(code .. "Danger", 1, true), "level " .. case[1] .. " is " .. case[2])
-		local tip = c.shield.wuberTip
+		local tip = c.shield.wappiTip
 		eq(tip.title, HEAD, "the tooltip's head")
 		noPvP(tip.title, "the tooltip's head")
 		noPvP(type(tip.text) == "function" and tip.text(c.shield) or tip.text, "the tooltip's words")
@@ -97,8 +97,8 @@ test("danger words: the ride alert and the driver's chip say danger, not PvP", f
 	for _, key in ipairs({ "Danger nearby", "Danger nearby · riders are warned" }) do
 		noPvP(r.W.L[key], key)
 	end
-	for _, path in ipairs({ "Wuber/UI/Rider/Cards.lua", "Wuber/UI/Rider/Confirm.lua", "Wuber/UI/Rider/Ride.lua",
-		"Wuber/UI/Driver/State.lua", "Wuber/UI/Driver/Build.lua", "Wuber/UI/Driver/Draw.lua", "Wuber/UI/Driver/Console.lua" }) do
+	for _, path in ipairs({ "Wappi/UI/Rider/Cards.lua", "Wappi/UI/Rider/Confirm.lua", "Wappi/UI/Rider/Ride.lua",
+		"Wappi/UI/Driver/State.lua", "Wappi/UI/Driver/Build.lua", "Wappi/UI/Driver/Draw.lua", "Wappi/UI/Driver/Console.lua" }) do
 		local f = assert(io.open(T.dir .. "/../" .. path, "rb"))
 		local src = f:read("*a")
 		f:close()

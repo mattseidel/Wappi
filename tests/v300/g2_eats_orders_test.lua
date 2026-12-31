@@ -1,4 +1,4 @@
--- Wuber Eats: the answers a window gives by itself never fill its line of messages, and the Mage of my own server stays on the list as she
+-- Wappi Eats: the answers a window gives by itself never fill its line of messages, and the Mage of my own server stays on the list as she
 -- said it herself.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -76,7 +76,7 @@ local function rider()
 	return w, r
 end
 local function mage(w, r, on, fee, tag, whisper)
-	w:inject("Twin Mage", "E~1~e1~" .. on .. "~A~40~40~" .. fee .. "~1453~0" .. (tag and "~~~~" .. tag or ""), whisper and "WHISPER" or "CHANNEL", r, not whisper and "WUBER" or nil, not whisper and r.W.CHANNEL or nil)
+	w:inject("Twin Mage", "E~1~e1~" .. on .. "~A~40~40~" .. fee .. "~1453~0" .. (tag and "~~~~" .. tag or ""), whisper and "WHISPER" or "CHANNEL", r, not whisper and "WAPPI" or nil, not whisper and r.W.CHANNEL or nil)
 	for _, c in ipairs(r.W.Eats.Couriers()) do if c.key == r.W.Key("Twin Mage") then return c end end
 end
 

@@ -5,7 +5,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 -- r50 (job 2609): these bugs are fixed in 2.4.1; their proofs now run as normal tests
 local FIXED = { ["H24-01"] = true, ["H24-02"] = true, ["H24-03"] = true, ["H24-04"] = true, ["H24-05"] = true, ["H24-08"] = true, ["H24-15"] = true }
 local function proof(id, name, fn)
-	if os.getenv("WUBER_H24_PROOF") or FIXED[id] then
+	if os.getenv("WAPPI_H24_PROOF") or FIXED[id] then
 		test(id .. ": " .. name, fn)
 	else
 		test(id .. " (expected fail until fixed): " .. name, function()

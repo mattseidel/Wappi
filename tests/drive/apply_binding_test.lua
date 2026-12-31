@@ -80,7 +80,7 @@ test("apply binding: binds the chosen key to the Drive button when active", func
 	eq(bound[1].owner, DR.button, "binds on DR.button")
 	eq(bound[1].isPriority, true, "uses priority override binding")
 	eq(bound[1].key, "F9", "binds the configured key")
-	eq(bound[1].buttonName, "WuberDriveButton", "targets WuberDriveButton")
+	eq(bound[1].buttonName, "WappiDriveButton", "targets WappiDriveButton")
 	eq(bound[1].mouseButton, "LeftButton", "triggers LeftButton")
 
 	cleared, bound = {}, {}
