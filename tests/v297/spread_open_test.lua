@@ -83,7 +83,7 @@ test("297 spread open: the first three names do not let a new rider in: twenty d
 end)
 
 test("297 spread open: a rider with 2.9.30 finds them there too", function()
-	found(6, 4, dofile(T.dir .. "/lib/baseline.lua")(T, { sha = "da365835cc75feee388088e0f3b72cd37177ddc9" }).dir()) -- (the tag v2.9.30)
+	found(6, 4, dofile(T.dir .. "/lib/baseline.lua")(T, { sha = "9a5cd547aff4312ff56c610b094b3e04c046a181" }).dir()) -- (the tag v2.9.30)
 end)
 
 test("297 spread open: one name does not let her in: a driver within ten seconds, no later than without the stops", function()

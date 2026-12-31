@@ -8,7 +8,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local H = T.H
 
-local BASE = "eef37d4ccebd8e7c610667def5b9fe4b95ce2644"
+local BASE = "3502a0588351d29801887e51fe69689220c09362"
 
 local function sh(cmd)
 	local f = io.popen(cmd .. " 2>&1")

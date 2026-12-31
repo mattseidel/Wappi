@@ -36,7 +36,7 @@ MAX_SERIAL = 999999
 WORLDS = [region + "-" + rule for region in ("EU", "US") for rule in ("PvE", "PvP", "RP", "RPPvP", "HC")]
 # The start of every public number tests/fixtures/vig-proofs.txt ever had. Their private halves lay in temporary folders: none may be
 # released. tests/tools/vig_vectors.py writes no fixture with a key that is not named here; never take one out.
-TEST_KEYS = ("f45cddd2ff6a5c0d5727f4fdc93380c7",)
+TEST_KEYS = ("f45cddd2ff6a5c0d5727f4fdc93380c7", "946196314c5628aeaecad66efc6d1dd1")
 
 
 def say(text):

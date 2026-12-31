@@ -25,6 +25,7 @@ local function setup(home)
 	end
 	T.settle(w)
 	local W = r.W
+	W.DriverList.CLOSE_FARE = 0 -- every copper counts here: close fares would be shared out by a hash of the test names
 	local toasts, real = {}, W.UI.Toast
 	W.UI.Toast = function(t, ...) toasts[#toasts + 1] = tostring(t) return real(t, ...) end
 	W.db.coach, W.db.advanced = true, false

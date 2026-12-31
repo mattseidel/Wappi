@@ -337,7 +337,7 @@ end)
 -- the whole Wappi folder of a release (git archive of the tag), as tests/eats/listen_ask_283_test.lua; nil and why
 local function releaseDir(tag)
 	local repo = (T.dir .. "/.."):gsub("\\", "/")
-	local p = io.popen('git -C "' .. repo .. '" rev-parse --verify --quiet "' .. tag .. '^{commit}" 2>&1')
+	local p = io.popen('git -C "' .. repo .. '" rev-parse --verify --quiet "wappi/' .. tag .. '^{commit}" 2>&1')
 	local rev = p and p:read("*a") or ""
 	if p then p:close() end
 	rev = rev:match("^(%x%x%x%x%x%x%x+)%s*$")

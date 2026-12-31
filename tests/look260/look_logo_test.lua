@@ -13,7 +13,7 @@ local function mediaName(tex)
 	local s = T.S[tex] -- the path set (GetTexture answers a file id, as the game does)
 	local p = s and s.texture
 	if type(p) ~= "string" then return nil end
-	return p:match("[Ww]uber[\\/]Media[\\/]([%w_]+)$")
+	return p:match("[Ww]appi[\\/]Media[\\/]([%w_]+)$")
 end
 
 -- every texture region under root: { name, w, h, tex }

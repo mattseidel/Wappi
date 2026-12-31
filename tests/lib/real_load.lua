@@ -186,7 +186,7 @@ end
 -- and it errors instead (tests/lib/oldcommit.lua): what a safety test asks for.
 function RL.release(repo, tag, must)
 	repo = repo:gsub("\\", "/")
-	local rev = sh('git -C "' .. repo .. '" rev-parse --verify --quiet "' .. tag .. '^{commit}"')
+	local rev = sh('git -C "' .. repo .. '" rev-parse --verify --quiet "wappi/' .. tag .. '^{commit}"')
 	rev = rev and rev:match("^(%x%x%x%x%x%x%x+)%s*$")
 	if must and not rev then rev = dofile((debug.getinfo(1, "S").source:gsub("^@", ""):gsub("real_load%.lua$", "")) .. "oldcommit.lua")(repo, tag) end
 	if not rev then return nil, "no " .. tag .. " in this clone (no git, or a shallow checkout without tags)" end

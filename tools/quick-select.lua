@@ -45,7 +45,7 @@ if layoutScope then
 	for pre in lc:match("local FILE_SCREENS = (%b{})"):gmatch('{ "([^"]+)", {') do prefixes[#prefixes + 1] = pre end
 	local any = false
 	for _, f in ipairs(files) do
-		local rel = f:match("[Ww]uber/(.*)$")
+		local rel = f:match("[Ww]appi/(.*)$")
 		if rel then
 			any = true
 			local hit = false
@@ -87,7 +87,7 @@ local function add(n)
 end
 local mostN, mostFile = 0, nil -- the changed file that ran in the most tests: why a run is slow
 for _, f in ipairs(files) do
-	local rel = f:match("[Ww]uber/(.*)$")
+	local rel = f:match("[Ww]appi/(.*)$")
 	-- a locale file is data (words, no logic): the map's tests for it are left out; tools/quick-check.sh runs the locale and
 	-- text fit tests for it instead
 	if rel and rel:match("%.lua$") and not rel:match("^Locales/") then

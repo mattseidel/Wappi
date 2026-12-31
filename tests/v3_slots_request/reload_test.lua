@@ -9,6 +9,7 @@ local function reload(S)
 	S.r = S.w:reload(S.r)
 	S.W, S.UI, S.env = S.r.W, S.r.W.UI, S.r.env
 	S.W.db.coach = true
+	S.W.DriverList.CLOSE_FARE = 0 -- every copper counts: close fares are shared out by a hash of the test names
 	local real = S.UI.Toast
 	S.UI.Toast = function(text, ...) S.toasts[#S.toasts + 1] = tostring(text) return real(text, ...) end
 end

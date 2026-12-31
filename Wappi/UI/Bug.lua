@@ -462,7 +462,9 @@ local function reportSheet(claim)
 	Bug[at] = f
 	if claim then f.main = f:MainButton("") end
 	local body = f.column.body
-	f.step1, f.step2 = T.Text(body, "title", "white", "LEFT", "bold"), T.Text(body, "title", "white", "LEFT", "bold")
+	f.step1, f.step2 = T.Text(body, "title", "white", "LEFT", "bold"), T.Text(body, "sub", "white", "LEFT", "bold") -- (step2 holds a long address)
+	f.step2:SetWordWrap(true)
+	f.step2:SetMaxLines(2) -- (the address is long: some languages need a second line)
 	f.tick = T.Icon(body, "check", 20, "glow")
 	-- (its height is the page's, never the text's: a long log is not measured line by line)
 	f.copy = T.Field(body, 200, REPORT_LEAST, { multi = true, colour = "raised", size = "caption", max = 0,

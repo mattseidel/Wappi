@@ -175,7 +175,8 @@ return function(T, opts)
 		if x and #x == 40 and #y == 40 and git("merge-base " .. y .. " " .. main, true, where) == y then head = x end
 		local base = git("merge-base " .. head .. " " .. main, true, where)
 		if #base ~= 40 then return "git cannot say which main commit was merged in last (" .. git("merge-base " .. head .. " " .. main, false, where) .. " " .. said .. ")" end
-		if base == Base.sha then return nil end
+		-- the pin may be the Wappi-names child of that commit (tools/translate-old.py)
+		if base == Base.sha or base == git("rev-parse --verify --quiet " .. Base.sha .. "~1", true, root) then return nil end
 		if git("cat-file -t " .. base .. ":" .. PIN, true, where) == "blob" and git("merge-base " .. Base.sha .. " " .. base, true, where) == Base.sha then return nil end
 		if said ~= "" and git("merge-base " .. base .. " " .. Base.sha, true, where) == base and git("merge-base " .. Base.sha .. " " .. head, true, where) == Base.sha then
 			return PIN .. " names " .. Base.sha .. ", which is newer than the main this clone knows, and main could not be fetched (" .. said .. "): fetch origin main and run this again"

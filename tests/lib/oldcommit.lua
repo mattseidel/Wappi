@@ -17,14 +17,14 @@ return function(repo, name)
 		return (out:gsub("%s+$", ""))
 	end
 	local function have()
-		local rev = git('rev-parse --verify --quiet "' .. (isTag and "refs/tags/" .. name or name) .. '^{commit}"')
+		local rev = git('rev-parse --verify --quiet "' .. (isTag and "refs/tags/wappi/" .. name or name) .. '^{commit}"')
 		-- (a full id is echoed whether the commit is there or not: ask for its files)
 		return #rev == 40 and rev:match("^%x+$") and git('cat-file -t "' .. rev .. ':Wappi"') == "tree" and rev or nil
 	end
 	local rev = have()
 	if rev then return rev end
 	local depth = git("rev-parse --is-shallow-repository") == "true" and "--depth=1 " or "" -- (a full clone never becomes shallow)
-	local what = isTag and "refs/tags/" .. name .. ":refs/tags/" .. name or name
+	local what = isTag and "refs/tags/wappi/" .. name .. ":refs/tags/wappi/" .. name or name
 	local said, other = "", 0
 	-- several test processes may want it at once, and git lets one at a time write a shallow clone's list: a try that loses waits
 	for _ = 1, 60 do

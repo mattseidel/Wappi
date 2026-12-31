@@ -7,7 +7,7 @@ local test, ok, eq = T.test, T.ok, T.eq
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 -- the old windows run 2.9.31 (its tag), not main's last commit
-X.Base.dir = dofile(T.dir .. "/lib/baseline.lua")(T, { sha = "f8986658cf21512c1b6b4eb91e443ae247befb09" }).dir
+X.Base.dir = dofile(T.dir .. "/lib/baseline.lua")(T, { sha = "f38bbcf0b6359a818f146c9b961d46730224bbad" }).dir
 
 local SAYS = { old = "2.9.31", new = "3.0.0" }
 local PAIRS = { { "new", "new" }, { "old", "new" }, { "new", "old" } }

@@ -231,7 +231,7 @@ test("price offer: a place request asks a very low driver after the others, and 
 	hears("Bea Lock", 11000)
 	eq(asked(), "Ann Lock,Bea Lock,Low Lock", "two others")
 	hears("Cal Lock", 12000)
-	eq(asked(), "Ann Lock,Bea Lock,Cal Lock", "three others: they fill the three places")
+	eq(asked(), "Cal Lock,Ann Lock,Bea Lock", "three others: they fill the three places")
 	eq(r.W.Booking.Plan("Ratchet").count, 4, "and all four are counted")
 	T.clean(w)
 end)

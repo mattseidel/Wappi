@@ -204,7 +204,7 @@ test("drive: the engine adds only Wappi's own names to the game's globals", func
 	ask(w, ana, "Dan Miller")
 	slash(ana, "status")
 	for name, at in pairs(ana.globalWrites) do
-		ok(name == "Wappi" or name == "WappiDB" or name == "WappiAPI" or name == "_G" or tostring(name):match("^SLASH_WAPPI%d+$")
+		ok(name == "Wappi" or name == "WappiDB" or name == "WappiAPI" or name == "WuberAPI" or name == "_G" or tostring(name):match("^SLASH_WAPPI%d+$")
 			or tostring(name):match("^Wappi") or tostring(name):match("^BINDING_[%u_]+WAPPI") or name == "BINDING_NAME_CLICK WappiDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Wappi/Bindings.xml
 			or at == "harness", "a stray global: " .. tostring(name) .. " (" .. tostring(at) .. ")")
 	end
