@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory() as tmp:
         git("update-index", "-z", "--index-info", data=b"\0".join(lines) + b"\0", env=env)
         tree = git("write-tree", env=env).decode().strip()
         date = git("log", "-1", "--format=%cI", rev).decode().strip()
-        who = dict(env, GIT_AUTHOR_NAME="Wappi", GIT_AUTHOR_EMAIL="wappi@users.noreply.github.com", GIT_AUTHOR_DATE=date,
-                   GIT_COMMITTER_NAME="Wappi", GIT_COMMITTER_EMAIL="wappi@users.noreply.github.com", GIT_COMMITTER_DATE=date)
+        who = dict(env, GIT_AUTHOR_NAME="Wappi", GIT_AUTHOR_EMAIL="noreply@users.noreply.github.com", GIT_AUTHOR_DATE=date,
+                   GIT_COMMITTER_NAME="Wappi", GIT_COMMITTER_EMAIL="noreply@users.noreply.github.com", GIT_COMMITTER_DATE=date)
         new = git("commit-tree", tree, "-p", rev, "-m", "The old release under the Wappi names", env=who).decode().strip()
         print(ref, new, flush=True)
