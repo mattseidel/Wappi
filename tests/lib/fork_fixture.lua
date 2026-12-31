@@ -12,6 +12,8 @@ local rows = {
 }
 return function(path, text)
 	if not text or not path:gsub("\\", "/"):find("Wappi/Core/Base%.lua$") then return text end
+	-- an older release a test loads (Wuber's own, tests/lib/oldwappi.lua) has those already
+	if not text:find("W.VIG_ON", 1, true) then return text end
 	for _, row in ipairs(rows) do
 		local a, b = text:find(row[1], 1, true)
 		if not a then error("fork_fixture: Core/Base.lua no longer has: " .. row[1]) end
