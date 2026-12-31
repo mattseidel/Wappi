@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Toasts (Wuber/UI/Toasts.lua).
+-- Bug hunt wave 4 promises for UI.Toasts (Wappi/UI/Toasts.lua).
 -- Prefix: b11toasts.
 return function(Hunt)
 	local function inCombat(ctx) return ctx.me.player.combat and true or false end
@@ -6,14 +6,14 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11toasts.toast_shows_and_hides_after_duration",
 		area = "Toasts",
-		text = "UI.Toast shows WuberToast and UI.ToastShowing becomes false after it finishes.",
-		source = "Wuber/UI/Toasts.lua:340-460",
+		text = "UI.Toast shows WappiToast and UI.ToastShowing becomes false after it finishes.",
+		source = "Wappi/UI/Toasts.lua:340-460",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
 			local UI = ctx.W.UI
-			UI.Toast("Hello Wuber", "info")
+			UI.Toast("Hello Wappi", "info")
 			ctx:advance(0.1)
 			if not UI.ToastShowing() then
 				ctx:fail("UI.ToastShowing() was false right after UI.Toast.", "")
@@ -29,7 +29,7 @@ return function(Hunt)
 		id = "b11toasts.multiple_toasts_queue_sequentially",
 		area = "Toasts",
 		text = "Multiple UI.Toast calls queue and display one after another.",
-		source = "Wuber/UI/Toasts.lua:340-460",
+		source = "Wappi/UI/Toasts.lua:340-460",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -51,7 +51,7 @@ return function(Hunt)
 		id = "b11toasts.undo_toast_sets_pending_and_invokes_on_click",
 		area = "Toasts",
 		text = "UI.UndoToast sets UI.UndoPending() and clicking Undo runs the callback and clears pending.",
-		source = "Wuber/UI/Toasts.lua:470-570",
+		source = "Wappi/UI/Toasts.lua:470-570",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -64,7 +64,7 @@ return function(Hunt)
 			if not UI.UndoPending() then
 				ctx:fail("UI.UndoPending() was false while UndoToast was active.", "")
 			end
-			local f = ctx.me.env.WuberToast
+			local f = ctx.me.env.WappiToast
 			local btn = f and f.undo
 			if not (btn and ctx:visible(btn)) then ctx:na("undo button not visible") end
 			ctx.me:clickOn(btn)
@@ -82,7 +82,7 @@ return function(Hunt)
 		id = "b11toasts.undo_toast_expires_after_10s_without_running_undo",
 		area = "Toasts",
 		text = "UI.UndoToast clears UI.UndoPending() after 10 seconds without invoking undo if unclicked.",
-		source = "Wuber/UI/Toasts.lua:470-570",
+		source = "Wappi/UI/Toasts.lua:470-570",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -106,7 +106,7 @@ return function(Hunt)
 		id = "b11toasts.chat_box_nil_when_hidden_and_returns_box_when_shown",
 		area = "Toasts",
 		text = "UI.ChatBox returns nil when DEFAULT_CHAT_FRAME is hidden and a 4-number box when visible.",
-		source = "Wuber/UI/Toasts.lua:67-79",
+		source = "Wappi/UI/Toasts.lua:67-79",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -132,7 +132,7 @@ return function(Hunt)
 		id = "b11toasts.clear_of_chat_unchanged_when_already_clear",
 		area = "Toasts",
 		text = "UI.ClearOfChat returns the input coordinates and false when already clear of chat.",
-		source = "Wuber/UI/Toasts.lua:90-109",
+		source = "Wappi/UI/Toasts.lua:90-109",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -151,7 +151,7 @@ return function(Hunt)
 		id = "b11toasts.clear_of_chat_moves_overlapping_box",
 		area = "Toasts",
 		text = "UI.ClearOfChat moves a box that overlaps DEFAULT_CHAT_FRAME to a clear spot.",
-		source = "Wuber/UI/Toasts.lua:90-109",
+		source = "Wappi/UI/Toasts.lua:90-109",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -176,7 +176,7 @@ return function(Hunt)
 		id = "b11toasts.hud_boxes_ignores_huge_holder_frames",
 		area = "Toasts",
 		text = "UI.HudBoxes collects visible HUD bars and ignores frames covering >40% of the screen.",
-		source = "Wuber/UI/Toasts.lua:136-147",
+		source = "Wappi/UI/Toasts.lua:136-147",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -200,7 +200,7 @@ return function(Hunt)
 		id = "b11toasts.clear_of_hud_moves_box_off_hud_bar",
 		area = "Toasts",
 		text = "UI.ClearOfHud moves a box away from a visible action bar.",
-		source = "Wuber/UI/Toasts.lua:179-240",
+		source = "Wappi/UI/Toasts.lua:179-240",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -221,8 +221,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11toasts.toast_place_sets_anchor",
 		area = "Toasts",
-		text = "UI.ToastPlace positions WuberToast without errors.",
-		source = "Wuber/UI/Toasts.lua:290-339",
+		text = "UI.ToastPlace positions WappiToast without errors.",
+		source = "Wappi/UI/Toasts.lua:290-339",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,

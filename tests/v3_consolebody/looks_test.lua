@@ -57,7 +57,7 @@ test("v3 looks: a place that is ready, one with too few people and a closed one 
 		a:moveMouse(1, 1)
 		w:advance(0.3)
 		local tips = {}
-		for i = 2, 4 do tips[#tips + 1] = v.fchips[i].wuberOffer.tip end
+		for i = 2, 4 do tips[#tips + 1] = v.fchips[i].wappiOffer.tip end
 		ok(tips[1] ~= tips[2] and tips[2] ~= tips[3] and tips[1] ~= tips[3], "three tooltips: " .. table.concat(tips, " | "))
 		ok(tips[3]:find("closed", 1, true) and not tips[3]:find("not enough", 1, true), "a closed place says so: " .. tips[3])
 		-- the one that opens again
@@ -297,14 +297,14 @@ end)
 
 -- What the reach card found, as the "!" in the header shows it (the words are its own: tests/drive/reach_test.lua tests the rule)
 local WELL = { open = true, listed = true, bstate = "open", seats = 3, price = 5000, maxGroup = 5, groupSize = 2, canInvite = true, age = 600,
-	live = "WuberRideH", speaking = "WuberRideH", joinedLive = true, joinedAny = true, echoLive = true, echoOn = "WuberRideH", othersLive = 60 }
+	live = "WappiRideH", speaking = "WappiRideH", joinedLive = true, joinedAny = true, echoLive = true, echoOn = "WappiRideH", othersLive = 60 }
 local WRONG = {
 	{ "full", "Riders see \"Group full\"", "bad", { seats = 0 } },
 	{ "paused", "Riders see you as paused", "warn", { bstate = "paused" } },
 	{ "busy", "Riders see you as busy", "warn", { bstate = "busy", parked = true } },
 	{ "not listed", "Riders can't see you", "bad", { listed = false } },
-	{ "resting", "Wuber's channel isn't answering", "warn", { resting = true, restLeft = 40 } },
-	{ "pause", "Wuber's channel is resting here for 24 h", "warn", { paused24 = true, pauseHours = 24 } },
+	{ "resting", "Wappi's channel isn't answering", "warn", { resting = true, restLeft = 40 } },
+	{ "pause", "Wappi's channel is resting here for 24 h", "warn", { paused24 = true, pauseHours = 24 } },
 	{ "not joined", "You're not on the riders' channel", "bad", { joinedLive = false, echoLive = false } },
 	{ "no echo", "Your messages aren't getting through", "bad", { echoLive = false, doubt = true } },
 	{ "realm type", "Server type: US PvP", "warn", { saidType = "US PvE", myType = "US PvP" } }, -- (in the place of "Most riders listen on ...", which 2.9.16 took away)
@@ -347,7 +347,7 @@ test("v3 looks: beside a red or amber mark the header says what is wrong, not th
 	end
 	says = facts({ age = 20, echoLive = false })
 	redraw()
-	eq(words(v.openHeader, "checks"):GetText(), open, "while Wuber only checks, nothing is wrong yet")
+	eq(words(v.openHeader, "checks"):GetText(), open, "while Wappi only checks, nothing is wrong yet")
 	says = facts()
 	redraw()
 	eq(words(v.openHeader, "again"):GetText(), open, "well again")

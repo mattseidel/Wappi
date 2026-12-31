@@ -26,7 +26,7 @@ local function grabs(f, seen, out)
 	for _, r in ipairs({ f:GetRegions() }) do
 		if r.GetTextureFilePath then
 			local p = r:GetTextureFilePath()
-			local pill = type(p) == "string" and (p:find("pill", 1, true) or p:find("v3\\corner", 1, true) and f.wuberPill) -- (3.0.0: the new pictures)
+			local pill = type(p) == "string" and (p:find("pill", 1, true) or p:find("v3\\corner", 1, true) and f.wappiPill) -- (3.0.0: the new pictures)
 			if pill and r:IsShown() then out[#out + 1] = r end
 		end
 	end

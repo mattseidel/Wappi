@@ -36,7 +36,7 @@ return {
 	},
 	states = {
 		{ id = "nobody", title = "nobody; riders who leave without paying are blocked by themselves", shows = { "Blocked", "Nobody blocked",
-			"Players Wuber won't invite or summon. Your crew shares this list.", "Type a name above and click Block. Riders who leave without paying are blocked by themselves." } },
+			"Players Wappi won't invite or summon. Your crew shares this list.", "Type a name above and click Block. Riders who leave without paying are blocked by themselves." } },
 		{ id = "nobody_off", title = "nobody; that switch is off", data = { auto = false }, shows = { "Blocked", "Nobody blocked",
 			"Type a name above and click Block. Riders who leave without paying are not blocked by themselves: that switch is off in Settings." } },
 		{ id = "few", title = "three players, one with no reason", data = { names = { "Mia Stone", "Wolfgangbert", "Eve Night" } }, shows = { "Blocked", "Mia Stone", "Eve Night", "Unblock" } },

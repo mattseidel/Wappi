@@ -133,7 +133,7 @@ test("stow city: the rare one still goes only to a neutral town with guards, and
 end)
 
 test("stow city: a saved pickup and a Passenger list from before the new pool still work", function()
-	local saved = { Wuber = {
+	local saved = { Wappi = {
 		stow = { list = { s1 = { n = 3, first = 1700000000, where = "Crossroads", best = 6.5, clean = true },
 			s3 = { n = 1, first = 1700000100, where = "Thalanaar" } } },
 	} }

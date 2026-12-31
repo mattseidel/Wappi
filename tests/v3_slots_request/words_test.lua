@@ -1,4 +1,4 @@
--- What the pages of Request say has to be true: the first fare of a place, the cap of WUBER HOUR, an answered wish, who is open, and why a
+-- What the pages of Request say has to be true: the first fare of a place, the cap of WAPPI HOUR, an answered wish, who is open, and why a
 -- click asked nobody.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -62,12 +62,12 @@ test("v3 request words: a very low fare that is the only one at its place is sho
 	end
 end)
 
--- WUBER HOUR is a promise of 67s at most: a driver who carries the hour's mark at a higher fare is not shown with "67s cap" over a button that
+-- WAPPI HOUR is a promise of 67s at most: a driver who carries the hour's mark at a higher fare is not shown with "67s cap" over a button that
 -- says 2g 50s.
 local function page(price)
 	local S = X.scene({})
 	local key = S.W.Key("Hour Moon")
-	S.W.drivers[key] = { name = "Hour Moon", key = key, addr = "Hour Moon", dest = C.PLACE, price = price, wuberHour = true, state = "open", team = 3, crew = 3, queue = 0, heard = S.env.GetTime(), service = "Hour" }
+	S.W.drivers[key] = { name = "Hour Moon", key = key, addr = "Hour Moon", dest = C.PLACE, price = price, wappiHour = true, state = "open", team = 3, crew = 3, queue = 0, heard = S.env.GetTime(), service = "Hour" }
 	S.w:addBot("Hour Moon", { spot = C.PLACE, class = "WARLOCK" })
 	S.W.Fire("DRIVERS")
 	S.UI.Show("confirm", key)
@@ -75,15 +75,15 @@ local function page(price)
 	return S, P.words(S.r, P.page(S.r))
 end
 
-test("v3 request words: a driver with the hour's mark who asks 2g 50s is not shown as WUBER HOUR", function()
+test("v3 request words: a driver with the hour's mark who asks 2g 50s is not shown as WAPPI HOUR", function()
 	local S, said = page(25000)
 	ok(said:find("Summon me · 2g 50s", 1, true), "control: the button says her price: " .. said:sub(1, 300))
-	ok(not said:find("WUBER HOUR", 1, true), "the card over it: " .. said:sub(1, 200))
+	ok(not said:find("WAPPI HOUR", 1, true), "the card over it: " .. said:sub(1, 200))
 	T.clean(S.w)
 end)
 test("v3 request words: at 67s the card stands", function()
 	local S, said = page(6700)
-	ok(said:find("WUBER HOUR", 1, true), said:sub(1, 200))
+	ok(said:find("WAPPI HOUR", 1, true), said:sub(1, 200))
 	ok(not said:find("67s cap", 1, true), "(3.0.0) the price stands on the page three times already: " .. said:sub(1, 200))
 	T.clean(S.w)
 end)
@@ -143,7 +143,7 @@ test("v3 request words: Where to?, the network is away: the button says that it 
 	S.w:advance(0.6)
 	local words = P.words(S.r, P.page(S.r))
 	ok(not words:find("Summon me", 1, true), "Summon me, while nobody can be asked: " .. words:sub(1, 200))
-	ok(words:find("Wuber can't send messages right now.", 1, true), "why: " .. words:sub(1, 300))
+	ok(words:find("Wappi can't send messages right now.", 1, true), "why: " .. words:sub(1, 300))
 	local b = P.button(S.r, "See all drivers")
 	ok(b, "control: the button is there")
 	local sent = X.click(S, b, 0.6)

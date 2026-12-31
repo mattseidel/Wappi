@@ -4,7 +4,7 @@ local test = T.test
 -- r50 (job 2609): these bugs are fixed in 2.4.1; their proofs now run as normal tests
 local FIXED = { ["AU24-01"] = true, ["AU24-02"] = true, ["AU24-03"] = true, ["AU24-06"] = true, ["AU24-09"] = true, ["AU24-10"] = true, ["AU24-12"] = true, ["AU24-13"] = true, ["AU24-15"] = true, ["AU24-17"] = true, ["AU24-18"] = true, ["AU24-19"] = true, ["AU24-20"] = true, ["AU24-21"] = true, ["AU24-22"] = true, ["AU24-26"] = true, ["AU24-27"] = true, ["AU24-28"] = true, ["AU24-29"] = true, ["AU24-31"] = true, ["AU24-33"] = true, ["AU24-34"] = true, ["AU24-35"] = true }
 local function proof(id, name, fn)
-	if os.getenv("WUBER_AU24_PROOF") or FIXED[id] then
+	if os.getenv("WAPPI_AU24_PROOF") or FIXED[id] then
 		test(id .. ": " .. name, fn)
 	else
 		test(id .. " (expected fail until fixed): " .. name, function()
@@ -28,15 +28,15 @@ proof("AU24-19", "the switch to raid summons does not say a rider who paid and l
 	w:advance(8)
 	local DR = d.W.Drive
 	local c = DR.customers[key(T.TESTCHAR)]
-	ok(c and c.state == "joined", "setup: Wuber is in the group")
+	ok(c and c.state == "joined", "setup: Wappi is in the group")
 	DR.SetState(c, "paid")
 	c.gone = true -- he paid and left the group (Drive.Queue left(c)); the thanks can still go out
 	d.W.Driver.SetMode("raid") -- (3.0.3: Stop never asks, the switch to raid summons does)
 	w:advance(1)
 	local env = d.env
-	local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS")
-	local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-	if shown then env.StaticPopup_Hide("WUBER_CLOSE_RIDERS") end
+	local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS")
+	local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+	if shown then env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS") end
 	ok(not shown, "asked: " .. tostring(dlg and dlg.text))
 	T.clean(w)
 end)

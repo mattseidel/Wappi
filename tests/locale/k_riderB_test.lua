@@ -1,4 +1,4 @@
--- Localisation of the rider's Home, map, driver cards, heard rows and booking dial (Wuber/UI/Rider/Home.lua, HomeMap.lua,
+-- Localisation of the rider's Home, map, driver cards, heard rows and booking dial (Wappi/UI/Rider/Home.lua, HomeMap.lua,
 -- Cards.lua, HeardRows.lua, Booking.lua): sentences with names and numbers are one key with places (W.Lf / W.Plural), so a
 -- language pack's sentence is filled in, and an English client reads the same bytes as before. Loaded by tests/run.lua
 -- (tests/locale is found by folder) with its helper table T.

@@ -1,4 +1,4 @@
--- Demand (Wuber/UI/Driver/Demand.lua): the "Wanted nearby" card and the "What riders want" sheet. A refresh that changes
+-- Demand (Wappi/UI/Driver/Demand.lua): the "Wanted nearby" card and the "What riders want" sheet. A refresh that changes
 -- nothing leaves the rows alone, and a tick where only the "newest 2 min ago" text moved writes that text alone. What must
 -- not change: after a change of data and back, the card and the sheet look like ones painted fresh. What must change:
 -- the calls (and the Lua garbage) a steady refresh of five rows makes.

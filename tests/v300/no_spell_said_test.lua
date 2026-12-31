@@ -8,7 +8,7 @@ local SHORT = "No summoning spell on this Warlock"
 local LONG = "The summoning spell isn't known yet: a Warlock trainer teaches it at level 20."
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Ana drives; Cal (o: class, level, knowsRitual) and Dot the Warrior are the crew, all with Wuber; Ana looks at the Crew page
+-- Ana drives; Cal (o: class, level, knowsRitual) and Dot the Warrior are the crew, all with Wappi; Ana looks at the Crew page
 local function page(o)
 	local w = H.NewWorld({})
 	w.helperEvents = false
@@ -17,7 +17,7 @@ local function page(o)
 		for _, m in ipairs({ { ANA, "lock" }, { CAL, o.class == "MAGE" and "helper" or "lock" }, { DOT, "helper" } }) do
 			if m[1] ~= me then crew[#crew + 1] = { name = m[1], role = m[2], app = true } end
 		end
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true } } } }
 	end
 	local ana = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK", shards = 9, saved = saved(ANA) })
 	local cal = w:addClient(CAL, { spot = "Ratchet", class = o.class or "WARLOCK", level = o.level, knowsRitual = o.knows == true, shards = 5, saved = saved(CAL) })
@@ -35,7 +35,7 @@ end
 -- the member's row as drawn: its second line and its tooltip
 local function row(c, name)
 	for _, r in ipairs(c.W.Driver.ui.subs.crew.members.list) do
-		if r.person and r.person.key == key(name) then return r.sub:GetText(), r.wuberShown and r.wuberShown.tip or nil end
+		if r.person and r.person.key == key(name) then return r.sub:GetText(), r.wappiShown and r.wappiShown.tip or nil end
 	end
 	error(name .. " has no row")
 end

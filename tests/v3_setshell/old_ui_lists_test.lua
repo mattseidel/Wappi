@@ -18,7 +18,7 @@ end
 
 local function scene()
 	local w = T.newWorld()
-	local c = w:addClient("Wuber TestCharacter", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1920, screenH = 1080, money = 1000000 })
+	local c = w:addClient("Wappi TestCharacter", { spot = "Orgrimmar", class = "WARLOCK", screenW = 1920, screenH = 1080, money = 1000000 })
 	w:addBot("Sly Fox", { spot = "Orgrimmar" })
 	T.settle(w)
 	c.wide = true

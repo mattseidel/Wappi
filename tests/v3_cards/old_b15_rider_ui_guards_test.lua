@@ -4,11 +4,11 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Tips.lua guards
+-- Wappi/UI/Tips.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Tips.lua:467 (negate if: ShowNow refuses in combat)
--- guards Wuber/UI/Tips.lua:468 (negate if: ShowNow refuses during active ride)
+-- guards Wappi/UI/Tips.lua:467 (negate if: ShowNow refuses in combat)
+-- guards Wappi/UI/Tips.lua:468 (negate if: ShowNow refuses during active ride)
 test("mutation b15 tips ShowNow refuses in combat and during an active ride", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

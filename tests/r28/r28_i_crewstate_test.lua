@@ -7,14 +7,14 @@ local function crewSaved(me, crewList, captain)
 end
 local function build()
 	local w = H.NewWorld({})
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, {
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = crewSaved(ANA, {
 		{ name = CAL, role = "helper", app = true } }) } })
-	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = crewSaved(CAL, {}, ANA) } })
+	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = crewSaved(CAL, {}, ANA) } })
 	w:group({ ANA, CAL })
 	w:advance(3)
 	return w, ana, cal
 end
--- Queue.lua's gift logging asks DR.Selling(), so a window that is not Selling logs no Wuber payment.
+-- Queue.lua's gift logging asks DR.Selling(), so a window that is not Selling logs no Wappi payment.
 local function notOpen(cal, why)
 	local D = cal.W.Drive
 	ok(not D.IsOpen(), why .. ": not Open")

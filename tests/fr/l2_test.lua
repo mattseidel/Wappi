@@ -1,5 +1,5 @@
 -- Fix round 2.4, group l2: HUNT-122 (one tap on a chat lead invites with whisper invites off) and
--- HUNT-123 (an auto-invite is counted only when Wuber really invited). Loaded by tests/run.lua with T.
+-- HUNT-123 (an auto-invite is counted only when Wappi really invited). Loaded by tests/run.lua with T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local function invitesTo(w, name)

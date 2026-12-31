@@ -17,11 +17,11 @@ end
 test("issue 158: with the Skip the bird card up the topmost frame at the milestone's line is the line, and a click on it opens Trips", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1920, screenH = 1080,
-		saved = { Wuber = { coach = true, newsSeen = "2.3.4" } } })
+		saved = { Wappi = { coach = true, newsSeen = "2.3.4" } } })
 	w:advance(15)
 	local W = r.W
 	W.drivers = W.drivers or {}
-	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wuber", heard = r.env.GetTime() }
+	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wappi", heard = r.env.GetTime() }
 	local Bird = W.Mod("UI.Bird")
 	w:advance(5)
 	W.UI.Toggle(true)
@@ -41,7 +41,7 @@ test("issue 158: with the Skip the bird card up the topmost frame at the milesto
 		.. tostring(hit and (hit:GetName() or hit:GetObjectType())))
 	r:clickOn(pop)
 	w:advance(1)
-	ok(W.UI.state.win and W.UI.state.win:IsShown(), "Wuber is open")
+	ok(W.UI.state.win and W.UI.state.win:IsShown(), "Wappi is open")
 	eq(W.UI.state.tab, "Trips", "on the Trips tab")
 	T.clean(w)
 end)

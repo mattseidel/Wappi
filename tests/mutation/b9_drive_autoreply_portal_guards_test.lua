@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/AutoReply.lua (portal-request answer).
+-- Mutation run guards for Wappi/Drive/AutoReply.lua (portal-request answer).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -24,10 +24,10 @@ local function setupDriver(spot, opts)
 	return w, d, d.W, d.W.Drive
 end
 
--- guards Wuber/Drive/AutoReply.lua:235 (cmp ==->~=: empty or >160 char text accepted)
--- guards Wuber/Drive/AutoReply.lua:236 (swap and->or: game link check broken)
--- guards Wuber/Drive/AutoReply.lua:240 (if cond negated: price filter inverted)
-test("mutation b9 drive.autoreply.portal: PortalAsk rejects empty, >160 chars, links, wuber tag, and prices", function()
+-- guards Wappi/Drive/AutoReply.lua:235 (cmp ==->~=: empty or >160 char text accepted)
+-- guards Wappi/Drive/AutoReply.lua:236 (swap and->or: game link check broken)
+-- guards Wappi/Drive/AutoReply.lua:240 (if cond negated: price filter inverted)
+test("mutation b9 drive.autoreply.portal: PortalAsk rejects empty, >160 chars, links, wappi tag, and prices", function()
 	local w, _, _, DR = setupDriver("Orgrimmar")
 	local p1, why1 = DR.PortalAsk("")
 	eq(p1, nil, "empty rejected")
@@ -40,9 +40,9 @@ test("mutation b9 drive.autoreply.portal: PortalAsk rejects empty, >160 chars, l
 	eq(pLink, nil, "game link rejected")
 	eq(whyLink, "game link", "game link reason")
 
-	local pWub, whyWub = DR.PortalAsk("[Wuber] portal to Orgrimmar")
-	eq(pWub, nil, "wuber tag rejected")
-	eq(whyWub, "wuber tag", "wuber tag reason")
+	local pWub, whyWub = DR.PortalAsk("[Wappi] portal to Orgrimmar")
+	eq(pWub, nil, "wappi tag rejected")
+	eq(whyWub, "wappi tag", "wappi tag reason")
 
 	local pPrice, whyPrice = DR.PortalAsk("WTB portal to Orgrimmar 15g")
 	eq(pPrice, nil, "price rejected")
@@ -50,8 +50,8 @@ test("mutation b9 drive.autoreply.portal: PortalAsk rejects empty, >160 chars, l
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:196 (cmp >-><=: edit1 length diff >1 accepted)
--- guards Wuber/Drive/AutoReply.lua:224 (swap or->and: portal typo requires both portal and teleport)
+-- guards Wappi/Drive/AutoReply.lua:196 (cmp >-><=: edit1 length diff >1 accepted)
+-- guards Wappi/Drive/AutoReply.lua:224 (swap or->and: portal typo requires both portal and teleport)
 test("mutation b9 drive.autoreply.portal: PortalAsk accepts 1-edit portal typos and rejects 2-edit words", function()
 	local w, _, _, DR = setupDriver("Orgrimmar")
 	eq(DR.PortalAsk("WTB portel to Orgrimmar"), "Orgrimmar", "1-edit substitution accepted")
@@ -63,9 +63,9 @@ test("mutation b9 drive.autoreply.portal: PortalAsk accepts 1-edit portal typos 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:256 (swap and->or: buyer with soft sell word rejected)
--- guards Wuber/Drive/AutoReply.lua:275 (swap or->and: port me/tp me/startsPortal requires all three)
--- guards Wuber/Drive/AutoReply.lua:280 (swap and->or: sellish without buyer/question accepted)
+-- guards Wappi/Drive/AutoReply.lua:256 (swap and->or: buyer with soft sell word rejected)
+-- guards Wappi/Drive/AutoReply.lua:275 (swap or->and: port me/tp me/startsPortal requires all three)
+-- guards Wappi/Drive/AutoReply.lua:280 (swap and->or: sellish without buyer/question accepted)
 test("mutation b9 drive.autoreply.portal: PortalAsk distinguishes buyers from sellers and handles port/tp shapes", function()
 	local w, _, _, DR = setupDriver("Orgrimmar")
 	eq(DR.PortalAsk("LF portal to Orgrimmar whisper me"), "Orgrimmar", "buyer with soft-sell whisper accepted")
@@ -76,7 +76,7 @@ test("mutation b9 drive.autoreply.portal: PortalAsk distinguishes buyers from se
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:323 (unserved destination rejected)
+-- guards Wappi/Drive/AutoReply.lua:323 (unserved destination rejected)
 test("mutation b9 drive.autoreply.portal: PortalAsk handles from-to routing and rejects multiple destinations or unserved", function()
 	local w, _, _, DR = setupDriver("Orgrimmar")
 	eq(DR.PortalAsk("WTB portal from Undercity to Orgrimmar"), "Orgrimmar", "destination after to is matched")
@@ -87,8 +87,8 @@ test("mutation b9 drive.autoreply.portal: PortalAsk handles from-to routing and 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:608 (cmp ~=->==: unknown verdict accepted)
--- guards Wuber/Drive/AutoReply.lua:611 (cmp ==->~=: answerPortals == false still whispers)
+-- guards Wappi/Drive/AutoReply.lua:608 (cmp ~=->==: unknown verdict accepted)
+-- guards Wappi/Drive/AutoReply.lua:611 (cmp ==->~=: answerPortals == false still whispers)
 test("mutation b9 drive.autoreply.portal: TryReply sends nothing when off or answerPortals is false or verdict invalid", function()
 	local w, d, _, DR = setupDriver("Orgrimmar", { autoReply = true, answerPortals = false })
 	local okOff, whyOff = DR.TryReply("Bob-Realm", "WTB portal to Orgrimmar", "portal", false)
@@ -104,8 +104,8 @@ test("mutation b9 drive.autoreply.portal: TryReply sends nothing when off or ans
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:401 (if cond negated: portal hourly cap skipped)
--- guards Wuber/Drive/AutoReply.lua:407 (if cond negated: PORTAL_REPLY_HOURLY check inverted)
+-- guards Wappi/Drive/AutoReply.lua:401 (if cond negated: portal hourly cap skipped)
+-- guards Wappi/Drive/AutoReply.lua:407 (if cond negated: PORTAL_REPLY_HOURLY check inverted)
 test("mutation b9 drive.autoreply.portal: TryReply enforces 10/hour portal cap and resets after 1 hour", function()
 	local w, d, _, DR = setupDriver("Orgrimmar", { autoReply = true, answerPortals = true })
 	for i = 1, DR.PORTAL_REPLY_HOURLY do
@@ -126,8 +126,8 @@ test("mutation b9 drive.autoreply.portal: TryReply enforces 10/hour portal cap a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:618 (swap and->or: relayPlace branch misfires)
--- guards Wuber/Drive/AutoReply.lua:640 (local value -> nil: the normal whisper text not used for portal)
+-- guards Wappi/Drive/AutoReply.lua:618 (swap and->or: relayPlace branch misfires)
+-- guards Wappi/Drive/AutoReply.lua:640 (local value -> nil: the normal whisper text not used for portal)
 test("mutation b9 drive.autoreply.portal: TryReply handles relayPlace and only whispers once per player per hour", function()
 	local w, d, _, DR = setupDriver("Orgrimmar", { autoReply = true, answerPortals = true })
 	w:addBot("RelayAsk-Realm", { spot = "Ratchet", faction = "Horde" })

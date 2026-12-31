@@ -15,7 +15,7 @@ local function team()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(n, names, ANA) } })
+		cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(n, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(1)
@@ -24,7 +24,7 @@ local function team()
 	return w, cs[1], cs[2], cs[3]
 end
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b and H.visible(b), c.player.name .. ": big button not there")
 	return c:click(b)
 end

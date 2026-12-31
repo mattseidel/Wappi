@@ -7,18 +7,18 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 
--- a client whose game and Wuber are in loc (the real language pack, the saved test switch on), or English (nil)
+-- a client whose game and Wappi are in loc (the real language pack, the saved test switch on), or English (nil)
 local function client(w, name, class, loc)
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { Wuber = { languageTest = true } }
+		opts.saved = { Wappi = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Wappi shows")
 	return c
 end
 
@@ -93,8 +93,8 @@ local function resetProbe(loc, wide)
 	local b = s.editor.reset
 	local lab = b.label
 	local out = { text = plain(lab:GetText()), cut = H.truncation(lab), cutGame = H.truncation(lab, true), w = b:GetWidth(), h = b:GetHeight(),
-		px = lab.wuberPx, base = lab.wuberBase, wrapped = lab.wuberWrapped or false, shown = H.visible(b), room = H.textRoom(lab),
-		need = d.W.Theme.MeasureText(lab:GetText(), lab.wuberBase, lab.wuberWeight) }
+		px = lab.wappiPx, base = lab.wappiBase, wrapped = lab.wappiWrapped or false, shown = H.visible(b), room = H.textRoom(lab),
+		need = d.W.Theme.MeasureText(lab:GetText(), lab.wappiBase, lab.wappiWeight) }
 	T.clean(w)
 	return out
 end
@@ -164,7 +164,7 @@ local function skipProbe(loc)
 	local v = W.Driver.ui.console
 	ok(v and v.skip and v.status, "the console's status line and its Skip pill")
 	local sk, lab = v.skip, v.skip.label
-	local need = W.Theme.MeasureText(lab:GetText(), lab.wuberBase, lab.wuberWeight)
+	local need = W.Theme.MeasureText(lab:GetText(), lab.wappiBase, lab.wappiWeight)
 	local out = { text = plain(lab:GetText()), w = sk:GetWidth(), h = sk:GetHeight(), need = need, gameW = lab:GetStringWidth(),
 		right = (v.status:GetRight() or 0) - (sk:GetRight() or 0), left = (sk:GetLeft() or 0) - (v.status:GetLeft() or 0) }
 	T.clean(w)
@@ -275,10 +275,10 @@ local function coachProbe(loc)
 				if not H.visible(p) then break end -- (nothing is left to skip on the last tip)
 				local lab = p.label
 				-- Russian has no Inter: the game's width, which the fake reads by bytes (two a Cyrillic letter), so half of it
-				local need = (loc == "ruRU") and lab:GetStringWidth() / 2 or W.Theme.MeasureText(lab:GetText(), lab.wuberBase, lab.wuberWeight)
+				local need = (loc == "ruRU") and lab:GetStringWidth() / 2 or W.Theme.MeasureText(lab:GetText(), lab.wappiBase, lab.wappiWeight)
 				local pr, br = H.rect(p), H.rect(b)
 				out.pills[#out.pills + 1] = { tip = i, name = name, text = plain(lab:GetText()), w = p:GetWidth(), h = p:GetHeight(),
-					room = H.textRoom(lab) or 0, need = need, cut = H.truncation(lab), px = lab.wuberPx, base = lab.wuberBase,
+					room = H.textRoom(lab) or 0, need = need, cut = H.truncation(lab), px = lab.wappiPx, base = lab.wappiBase,
 					inside = pr.l >= br.l and pr.l + pr.w <= br.l + br.w }
 			end
 			local sr, nr = H.rect(b.skip), H.rect(b.next)

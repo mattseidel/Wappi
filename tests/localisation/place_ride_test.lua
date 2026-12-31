@@ -68,8 +68,8 @@ local function crew(anaLang, beaLang, spot, tag)
 	for _, me in ipairs({ ANITA, BEA }) do
 		w:setLocale(me == ANITA and anaLang or beaLang)
 		local old = me == BEA and dir
-		c[me] = w:addClient(me, { spot = spot, class = "WARLOCK", shards = 10, addonDirs = old and { Wuber = dir } or nil, version = not old and NEW or nil,
-			saved = { Wuber = { chars = { [me:lower()] = { wizard = true, price = 50000,
+		c[me] = w:addClient(me, { spot = spot, class = "WARLOCK", shards = 10, addonDirs = old and { Wappi = dir } or nil, version = not old and NEW or nil,
+			saved = { Wappi = { chars = { [me:lower()] = { wizard = true, price = 50000,
 				crew = { { name = me == ANITA and BEA or ANITA, role = "lock", app = true }, { name = CAL, role = "helper", app = false } }, captain = me == BEA and ANITA or "" } } } } })
 	end
 	w:group({ ANITA, BEA, CAL })

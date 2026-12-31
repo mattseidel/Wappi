@@ -13,7 +13,7 @@ for _, loc in ipairs({ "deDE", "ruRU" }) do
 		local function opens(spot, faction, swap)
 			local S = C.scene({ rider = C.language(loc), faction = faction, second = { price = 10200, state = "busy", spot = spot } })
 			local b = C.open(S, SCREENS.home)
-			C.holdsStill(S, b, S.r.env.WuberRequestButton, way, function()
+			C.holdsStill(S, b, S.r.env.WappiRequestButton, way, function()
 				S.b.offer.state = "open"
 				C.waitFor(S, "the second driver", function() local d = S.r.W.drivers[S.bkey] return d and d.state == "open" end)
 			end, asked, swap)

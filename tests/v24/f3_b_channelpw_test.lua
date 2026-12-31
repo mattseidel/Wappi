@@ -1,10 +1,10 @@
--- Wuber 2.4 fix round 3, group B: a password on the hidden channel (LRN-04) and the channel slot (LRN section 9).
+-- Wappi 2.4 fix round 3, group B: a password on the hidden channel (LRN-04) and the channel slot (LRN section 9).
 -- Source of the notice names: Lego_ChannelTransport.lua:1663-1668 (another addon; the idea only). Not proven in game.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local OLD = "10 chat channels"
-local NEW = "The Wuber channel has a password; requests still work by whisper."
+local NEW = "The Wappi channel has a password; requests still work by whisper."
 
 local function capture(W)
 	local lines = {}
@@ -21,7 +21,7 @@ end
 test("v24 f3b: a refused join because of a password says so, not '10 chat channels'", function()
 	local w = T.newWorld()
 	-- somebody else owns the channel and has set a password before we log in
-	w.channels["wubernet"] = { name = "WuberNet", members = {}, password = "secret" }
+	w.channels["wappinet"] = { name = "WappiNet", members = {}, password = "secret" }
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })
 	local lines = capture(r.W)
 	w:advance(200)
@@ -45,10 +45,10 @@ test("v24 f3b: the owner clears a password that someone puts on the channel", fu
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })
 	T.settle(w)
 	ok(r.W.OnNetwork(), "setup: in the channel")
-	w:setChannelOwner("WuberNet", r)
-	w:setChannelPassword("WuberNet", "secret", "Stranger")
+	w:setChannelOwner("WappiNet", r)
+	w:setChannelPassword("WappiNet", "secret", "Stranger")
 	w:advance(2)
-	eq(w.channels["wubernet"].password, nil, "password cleared by the owner")
+	eq(w.channels["wappinet"].password, nil, "password cleared by the owner")
 	eq(r.passwordClears, 1, "SetChannelPassword(name, '') was called once")
 	T.clean(w)
 end)
@@ -57,17 +57,17 @@ test("v24 f3b: the owner's own clear comes back as a notice and is not answered;
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })
 	T.settle(w)
-	w:setChannelOwner("WuberNet", r)
-	w:setChannelPassword("WuberNet", "secret", "Stranger")
+	w:setChannelOwner("WappiNet", r)
+	w:setChannelPassword("WappiNet", "secret", "Stranger")
 	w:advance(5)
 	eq(r.passwordClears, 1, "one clear, although the clear itself was announced to the owner")
-	w:setChannelPassword("WuberNet", "again", "Stranger")
+	w:setChannelPassword("WappiNet", "again", "Stranger")
 	w:advance(5)
 	eq(r.passwordClears, 1, "no second clear within 30 s")
-	eq(w.channels["wubernet"].password, "again", "the second password stands for the moment")
+	eq(w.channels["wappinet"].password, "again", "the second password stands for the moment")
 	w:advance(40)
 	eq(r.passwordClears, 2, "one more clear once 30 s have passed")
-	eq(w.channels["wubernet"].password, nil, "and the channel is open again")
+	eq(w.channels["wappinet"].password, nil, "and the channel is open again")
 	w:advance(120)
 	eq(r.passwordClears, 2, "and then nothing more by itself")
 	T.clean(w)
@@ -77,9 +77,9 @@ test("v24 f3b: a member who is not the owner leaves the password alone", functio
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })
 	T.settle(w)
-	w:setChannelPassword("WuberNet", "secret", "Stranger")
+	w:setChannelPassword("WappiNet", "secret", "Stranger")
 	w:advance(2)
-	eq(w.channels["wubernet"].password, "secret", "not ours to clear")
+	eq(w.channels["wappinet"].password, "secret", "not ours to clear")
 	eq(r.passwordClears or 0, 0, "no clear call")
 	T.clean(w)
 end)
@@ -88,17 +88,17 @@ test("v24 f3b: no SetChannelPassword on this client leaves things alone and does
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })
 	T.settle(w)
-	w:setChannelOwner("WuberNet", r)
+	w:setChannelOwner("WappiNet", r)
 	rawset(r.env, "SetChannelPassword", false) -- the client has no such call (a global that is not a function)
-	w:setChannelPassword("WuberNet", "secret", "Stranger")
+	w:setChannelPassword("WappiNet", "secret", "Stranger")
 	w:advance(2)
-	eq(w.channels["wubernet"].password, "secret", "nothing cleared")
+	eq(w.channels["wappinet"].password, "secret", "nothing cleared")
 	T.clean(w)
 end)
 
--- Channel slot (section 9): a swap exchanges two channels, so Wuber only ever swaps its own channel with the channel
+-- Channel slot (section 9): a swap exchanges two channels, so Wappi only ever swaps its own channel with the channel
 -- right after it, of any kind, while a game channel sits after ours (tests/look260/channel_slot_test.lua). The fake
--- game's swap of two game channels, which Wuber leaves alone:
+-- game's swap of two game channels, which Wappi leaves alone:
 test("v24 f3b: the fake game's channel swap exchanges two slots", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Ratchet" })

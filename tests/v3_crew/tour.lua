@@ -127,7 +127,7 @@ TOUR[#TOUR + 1] = { at = 131, install = function(L, _, X, added)
 		tbl[key] = value
 	end
 	for _, s in ipairs({ { "crew_find", "Your crew while clickers are missing: Find clickers", "crew" },
-		{ "wizard_find_clickers", "The setup of a Warlock on their own: Find clickers under Invite a friend", "wizard" }, { "find_clickers", "Find clickers: Wuber is asking, three can click", "find" } }) do
+		{ "wizard_find_clickers", "The setup of a Warlock on their own: Find clickers under Invite a friend", "wizard" }, { "find_clickers", "Find clickers: Wappi is asking, three can click", "find" } }) do
 		L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = s[1], side = "driver", video = true, title = s[2], run = function(w)
 			local r = base.run(w)
 			if r ~= true then return r end

@@ -9,6 +9,7 @@ local function reload(S)
 	S.r = S.w:reload(S.r)
 	S.W, S.UI, S.env = S.r.W, S.r.W.UI, S.r.env
 	S.W.db.coach = true
+	S.W.DriverList.CLOSE_FARE = 0 -- every copper counts: close fares are shared out by a hash of the test names
 	local real = S.UI.Toast
 	S.UI.Toast = function(text, ...) S.toasts[#S.toasts + 1] = tostring(text) return real(text, ...) end
 end
@@ -24,7 +25,7 @@ for _, page in ipairs(X.PAGES) do
 			reload(S)
 			S.w:advance(15)
 			X.nobody(C.sent(S), "15 s after /reload")
-			local over = S.env.WuberRequestButton
+			local over = S.env.WappiRequestButton
 			ok(not over or not H.visible(over), "no invisible button is left on the screen")
 			X.nobody((X.press(S, x, y)), "a click where the button was")
 			if fight then S.w:leaveCombat(S.r) end

@@ -22,16 +22,16 @@ local function places(groups)
 	return table.concat(out, ", ")
 end
 
-test("v3 engine: place groups: somebody open first, then WUBER HOUR, more open drivers, the lower fare, the name", function()
+test("v3 engine: place groups: somebody open first, then WAPPI HOUR, more open drivers, the lower fare, the name", function()
 	local w, W = world()
 	local groups = W.DriverList.PlaceGroups({
-		driver("shut one", "Everlook", "paused", 5000, { wuberHour = true }),
+		driver("shut one", "Everlook", "paused", 5000, { wappiHour = true }),
 		driver("shut two", "Everlook", "busy", 5000),
 		driver("under one", "Undercity", "open", 6000),
 		driver("booty one", "Booty Bay", "open", 6000),
 		driver("kar one", "Kargath", "open", 5500),
 		driver("rat one", "Ratchet", "open", 9000), driver("rat two", "Ratchet", "open", 9500), driver("rat three", "Ratchet", "busy", 5000),
-		driver("gad one", "Gadgetzan", "open", 6700, { wuberHour = true }),
+		driver("gad one", "Gadgetzan", "open", 6700, { wappiHour = true }),
 	})
 	eq(places(groups), "Gadgetzan, Ratchet, Kargath, Booty Bay, Undercity, Everlook", "the order")
 	local by = {}
@@ -39,8 +39,8 @@ test("v3 engine: place groups: somebody open first, then WUBER HOUR, more open d
 	eq(by.Ratchet.count, 3, "every driver of the place is counted")
 	eq(by.Ratchet.openCount, 2, "the open ones too")
 	eq(by.Ratchet.minPrice, 9000, "the lowest fare of the open drivers, never a busy one's")
-	eq(by.Gadgetzan.wuberHour, true, "an open driver in WUBER HOUR marks the place")
-	eq(by.Everlook.wuberHour, false, "a paused one does not")
+	eq(by.Gadgetzan.wappiHour, true, "an open driver in WAPPI HOUR marks the place")
+	eq(by.Everlook.wappiHour, false, "a paused one does not")
 	eq(by.Everlook.openCount, 0, "nobody open there")
 	eq(by.Everlook.minPrice, 5000, "the fare they asked")
 	T.clean(w)
@@ -78,8 +78,8 @@ end)
 
 test("v3 engine: a place group's fare is a driver's own fare: never made lower, and never 0 when it is not known", function()
 	local w, W = world()
-	local groups = W.DriverList.PlaceGroups({ driver("dear one", "Ratchet", "open", 100000, { wuberHour = true }) })
-	eq(groups[1].minPrice, 100000, "what she asks, though WUBER HOUR is 67s at most: a click would ask her for that")
+	local groups = W.DriverList.PlaceGroups({ driver("dear one", "Ratchet", "open", 100000, { wappiHour = true }) })
+	eq(groups[1].minPrice, 100000, "what she asks, though WAPPI HOUR is 67s at most: a click would ask her for that")
 	groups = W.DriverList.PlaceGroups({ driver("a one", "Ratchet", "open", nil), driver("b two", "Ratchet", "open", 8000), driver("c three", "Everlook", "open", nil) })
 	eq(groups[1].minPrice, 8000, "the fare that is known")
 	eq(groups[2].place, "Everlook", "the place with no known fare after it")
@@ -124,13 +124,13 @@ test("v3 engine: place groups say the same of the screens' rows as of the driver
 		for i = 1, 30 do
 			local key = ("drv %02d"):format(i)
 			W.drivers[key] = driver(key, spots[roll(3) + 1], states[roll(4) + 1], roll(6) > 0 and 5000 + roll(3) * 500 or nil, { ahead = roll(3), queue = roll(2),
-				team = roll(3) + 1, avgSummon = roll(3) > 0 and 20 + roll(4) * 10 or nil, rank = roll(4) * 5, wuberHour = roll(8) == 0 or nil, creator = roll(12) == 0 or nil })
+				team = roll(3) + 1, avgSummon = roll(3) > 0 and 20 + roll(4) * 10 or nil, rank = roll(4) * 5, wappiHour = roll(8) == 0 or nil, creator = roll(12) == 0 or nil })
 		end
 		local a, b = W.DriverList.PlaceGroups(W.DriversSorted()), W.DriverList.PlaceGroups(W.UI.Drivers())
 		eq(places(b), places(a), "round " .. round .. ": the same places in the same order")
 		for i, g in ipairs(a) do
 			local at = "round " .. round .. ", " .. g.place .. ": "
-			for _, f in ipairs({ "count", "openCount", "minPrice", "wuberHour" }) do eq(b[i][f], g[f], at .. f) end
+			for _, f in ipairs({ "count", "openCount", "minPrice", "wappiHour" }) do eq(b[i][f], g[f], at .. f) end
 			if g.openCount > 0 then -- (nobody open: the first of the list given, and the two lists have an order of their own)
 				compared = compared + 1
 				eq(b[i].fastest.key, g.fastest.key, at .. "the first driver")
@@ -149,14 +149,14 @@ test("v3 engine: an entry that is no driver is passed over: the others keep thei
 	T.clean(w)
 end)
 
--- The order W.DriversSorted has always had, written out here ((3.0.0) without VIG, which moves nobody): an open driver in WUBER HOUR, the fare, WUBER HOUR, the founder,
+-- The order W.DriversSorted has always had, written out here ((3.0.0) without VIG, which moves nobody): an open driver in WAPPI HOUR, the fare, WAPPI HOUR, the founder,
 -- then (2.9.6) this player's own steady number for each driver, where the name stood before.
 local function reference(number)
 	return function(a, b)
-		local woa, wob = (a.wuberHour == true and a.state == "open"), (b.wuberHour == true and b.state == "open")
+		local woa, wob = (a.wappiHour == true and a.state == "open"), (b.wappiHour == true and b.state == "open")
 		if woa ~= wob then return woa end
 		if a.price ~= b.price then return a.price < b.price end
-		local wa, wb = a.wuberHour == true, b.wuberHour == true
+		local wa, wb = a.wappiHour == true, b.wappiHour == true
 		if wa ~= wb then return wa end
 		local ca, cb = a.creator == true, b.creator == true
 		if ca ~= cb then return ca end
@@ -176,7 +176,7 @@ test("v3 engine: W.DriversSorted has the order it had, with VIG drivers and with
 		W.drivers, vig = {}, {}
 		for i = 1, 40 do
 			local key = ("drv %02d"):format(i)
-			local d = driver(key, "Ratchet", roll(3) == 0 and "busy" or "open", 5000 + roll(4) * 500, { wuberHour = roll(4) == 0 or nil, creator = roll(9) == 0 or nil })
+			local d = driver(key, "Ratchet", roll(3) == 0 and "busy" or "open", 5000 + roll(4) * 500, { wappiHour = roll(4) == 0 or nil, creator = roll(9) == 0 or nil })
 			d.name = ("Lock %d"):format(roll(12))
 			W.drivers[key], want[i] = d, d
 			if round > 1 and roll(5) == 0 then vig[key] = true end

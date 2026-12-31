@@ -1,7 +1,7 @@
 -- Flight recorder, lane B1: the real game window measured from screenshots (SHOT-FACTS.md of the recorder's
--- scratch, 21 Nov 2026): Config.wtf GxWindowedResolution 2662x2089 at uiScale 1, and Wuber's phone (376 x 657
--- units) measured 1.97 real px per unit, so UIParent is about 1350 x 1060 units (an estimate from Wuber's own
--- size, not read from the game). The fake's default screen stays 1920 x 1080; this asks whether Wuber's windows
+-- scratch, 21 Nov 2026): Config.wtf GxWindowedResolution 2662x2089 at uiScale 1, and Wappi's phone (376 x 657
+-- units) measured 1.97 real px per unit, so UIParent is about 1350 x 1060 units (an estimate from Wappi's own
+-- size, not read from the game). The fake's default screen stays 1920 x 1080; this asks whether Wappi's windows
 -- stay on a screen of the real shape.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -17,7 +17,7 @@ local function onScreen(r, what)
 end
 
 local function check(saved, label)
-	local untag = E.tag({ Wuber = H.ADDONS.Wuber })
+	local untag = E.tag({ Wappi = H.ADDONS.Wappi })
 	local okRun, err = pcall(function()
 		local w = T.newWorld()
 		local r = T.rider(w, T.TESTCHAR, { screenW = SW, screenH = SH, saved = saved })
@@ -39,7 +39,7 @@ local function check(saved, label)
 		for _, p in ipairs(E.check(r, label)) do
 			if p.kind == "offscreen" then off[#off + 1] = p.what .. " " .. p.detail end
 		end
-		eq(#off, 0, label .. ": nothing of Wuber's off the screen (" .. table.concat(off, "; ") .. ")")
+		eq(#off, 0, label .. ": nothing of Wappi's off the screen (" .. table.concat(off, "; ") .. ")")
 		T.clean(w)
 		return n
 	end)
@@ -52,9 +52,9 @@ test("rec: real: a 1350 x 1060 screen (the real window's shape): the phone and i
 	check(nil, "default place")
 end)
 
--- the author's saved place in the real Wuber.lua: BOTTOMRIGHT -48, 44 at scale 1 (SHOT-FACTS: the phone's
+-- the author's saved place in the real Wappi.lua: BOTTOMRIGHT -48, 44 at scale 1 (SHOT-FACTS: the phone's
 -- right edge 60 px from the screen's edge in shot 112126_000951, as that place says)
 test("rec: real: a 1350 x 1060 screen: the real saved place (BOTTOMRIGHT -48, 44) keeps the phone on it", function()
 	if not T.HAVE_UI then return end
-	check({ Wuber = { pos = { "BOTTOMRIGHT", "BOTTOMRIGHT", -48, 44 } } }, "saved place")
+	check({ Wappi = { pos = { "BOTTOMRIGHT", "BOTTOMRIGHT", -48, 44 } } }, "saved place")
 end)

@@ -1,6 +1,6 @@
--- Review of 2.8.1, note 3: a kind U (BALLER) message needs a matching ride. Driver side (Wuber/Drive/Queue.lua,
+-- Review of 2.8.1, note 3: a kind U (BALLER) message needs a matching ride. Driver side (Wappi/Drive/Queue.lua,
 -- Mod.heardBaller): only a customer whose ride id equals the message's (both present) turns BALLER. Everyone
--- (Wuber/Net/Rides.lua, Mod.heardBaller): a U without a well-formed ride id (six letters, as W.NewRideId makes) is
+-- (Wappi/Net/Rides.lua, Mod.heardBaller): a U without a well-formed ride id (six letters, as W.NewRideId makes) is
 -- ignored and marks nobody. Bystanders with no ride to match still show shades from the sender's own key.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -14,7 +14,7 @@ local function world(cRide)
 	T.settle(w)
 	local DW = driver.W
 	local c = { name = TESTCHAR, key = DW.Key(TESTCHAR), state = "arrived", price = 5000, paid = 0, at = DW.Now(),
-		source = "wuber", wuberRide = cRide }
+		source = "wappi", wappiRide = cRide }
 	DW.Drive.customers[c.key] = c
 	return w, driver, rider, obs, c
 end
@@ -38,7 +38,7 @@ end)
 test("review281 U match: driver side, a customer with no ride id never turns BALLER", function()
 	local w, driver, _, _, c = world(nil)
 	heard(driver, { "rideAb", "1" })
-	eq(c.baller, nil, "no c.wuberRide: not BALLER")
+	eq(c.baller, nil, "no c.wappiRide: not BALLER")
 	T.clean(w)
 end)
 

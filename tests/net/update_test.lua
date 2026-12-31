@@ -1,4 +1,4 @@
--- Tests of Net.Update (round 11): "a newer Wuber is out". Loaded by tests/run.lua with its
+-- Tests of Net.Update (round 11): "a newer Wappi is out". Loaded by tests/run.lua with its
 -- helper table T. Parsing and comparing versions; who is believed (the founder alone on the founders'
 -- ruleset, else two different players; never a name in a payload); the cap on remembered players;
 -- the saved field (small, cleared once up to date); the line in the player's own chat window (once per session and once a day, only when idle,
@@ -7,7 +7,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local ANITA, TESTCHAR, BOB, BEA, CAL = T.ANITA, T.TESTCHAR, T.BOB, T.BEA, T.CAL
 
-local NOTE = "Wuber 2.3.1 is out. Get it on CurseForge."
+local NOTE = "Wappi 2.3.1 is out. Get it on GitHub."
 
 -- a driver's beacon over the channel saying version ver (field 11); more = text after it
 local function beacon(w, from, ver, service, more)
@@ -15,7 +15,7 @@ local function beacon(w, from, ver, service, more)
 	w:advance(0.5)
 end
 
--- a rider (Wuber) on the network, every time it is told of a newer Wuber recorded
+-- a rider (Wappi) on the network, every time it is told of a newer Wappi recorded
 local function setup(opts)
 	opts = opts or {}
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
@@ -26,7 +26,7 @@ local function setup(opts)
 	return w, r, r.W.Mod("Net.Update"), r:toldOfNewer()
 end
 
--- nothing Wuber sent carries the versions heard (no new traffic)
+-- nothing Wappi sent carries the versions heard (no new traffic)
 local function noneSent(w, what)
 	for _, e in ipairs(w.addonLog) do
 		if e.from == TESTCHAR then
@@ -42,7 +42,7 @@ test("net.update: contract (registered, deps, header, public names); idle: nothi
 		["W.NewerVersion"] = "function", ["W.UPDATE_URL"] = "string",
 		["Mod.count"] = "function", ["Mod.shown"] = "function", ["Mod.tryNotice"] = "function", ["Mod.U"] = "table",
 	})
-	eq(W.UPDATE_URL, "curseforge.com/wow/addons/wuber", "the address")
+	eq(W.UPDATE_URL, "github.com/mattseidel/Wappi/releases", "the address")
 	eq(W.NewerVersion(), nil, "nothing newer known")
 	eq(W.db.newer, nil, "nothing saved")
 	eq(W.db.updateNotes, nil, "the setting: nil = on (no saved default)")
@@ -96,7 +96,7 @@ test("net.update: the founder's beacon alone is trusted; saved small; one line i
 	eq(#told, 1, "told once")
 	eq(told[1] and told[1].text, NOTE, "its words")
 	eq(told[1] and told[1].kind, "chat", "in the own chat window, no pop-up")
-	ok(r:said("Wuber 2%.3%.1 is out%. Get it on CurseForge%."), "the line stands in the chat")
+	ok(r:said("Wappi 2%.3%.1 is out%. Get it on GitHub%."), "the line stands in the chat")
 	eq(#r:findText(NOTE, false, true), 0, "nothing on screen")
 	ok(not r.W.UI.ToastShowing(), "nothing told")
 	eq(#r.sounds, sounds, "no sound")
@@ -141,7 +141,7 @@ test("net.update: one player is not enough (nor twice); two different players ar
 	eq(r.W.db.newer.ver, "2.3.2", "saved")
 	w:advance(6)
 	eq(#told, 1, "told once")
-	eq(told[1] and told[1].text, "Wuber 2.3.2 is out. Get it on CurseForge.", "its words")
+	eq(told[1] and told[1].text, "Wappi 2.3.2 is out. Get it on GitHub.", "its words")
 	noneSent(w, "two players")
 	T.clean(w)
 end)
@@ -206,7 +206,7 @@ test("net.update: at most 50 players remembered; reports older than 24 h are dro
 end)
 
 test("net.update: saved across a relog; cleared once this copy is up to date; junk cleared", function()
-	local w, r, Mod, told = setup({ saved = { Wuber = { newer = { ver = "2.3.1", at = H.EPOCH - 86400 } } } })
+	local w, r, Mod, told = setup({ saved = { Wappi = { newer = { ver = "2.3.1", at = H.EPOCH - 86400 } } } })
 	eq(r.W.NewerVersion(), "2.3.1", "kept from the last session")
 	w:advance(8) -- 20 s after login
 	eq(#told, 1, "shown again after the relog")
@@ -215,32 +215,32 @@ test("net.update: saved across a relog; cleared once this copy is up to date; ju
 	eq(r.W.NewerVersion(), nil, "updated: nothing newer")
 	eq(r.W.db.newer, nil, "the saved field is cleared")
 	T.clean(w)
-	local w2, r2, _, told2 = setup({ saved = { Wuber = { newer = { ver = "2.3.0", at = H.EPOCH } } } })
+	local w2, r2, _, told2 = setup({ saved = { Wappi = { newer = { ver = "2.3.0", at = H.EPOCH } } } })
 	eq(r2.W.db.newer, nil, "the same version as ours: cleared at login")
 	w2:advance(10)
 	eq(#told2, 0, "nothing told")
 	T.clean(w2)
-	local w3, r3 = setup({ saved = { Wuber = { newer = "2.9.9" } } })
+	local w3, r3 = setup({ saved = { Wappi = { newer = "2.9.9" } } })
 	eq(r3.W.db.newer, nil, "not a table: cleared")
 	eq(r3.W.NewerVersion(), nil, "nothing")
 	T.clean(w3)
-	local w4, r4 = setup({ saved = { Wuber = { newer = { ver = "2.9.9 beta", at = H.EPOCH } } } })
+	local w4, r4 = setup({ saved = { Wappi = { newer = { ver = "2.9.9 beta", at = H.EPOCH } } } })
 	eq(r4.W.db.newer, nil, "not a version: cleared")
 	T.clean(w4)
 	-- not heard again for 15 days: forgotten (a forged version dies out)
-	local w5, r5, _, told5 = setup({ saved = { Wuber = { newer = { ver = "2.9.9", at = H.EPOCH - 15 * 86400 } } } })
+	local w5, r5, _, told5 = setup({ saved = { Wappi = { newer = { ver = "2.9.9", at = H.EPOCH - 15 * 86400 } } } })
 	eq(r5.W.db.newer, nil, "15 days old: cleared")
 	w5:advance(10)
 	eq(#told5, 0, "nothing told")
 	T.clean(w5)
 	-- heard again: kept another 14 days
-	local w6, r6 = setup({ saved = { Wuber = { newer = { ver = "2.3.1", at = H.EPOCH - 13 * 86400 } } } })
+	local w6, r6 = setup({ saved = { Wappi = { newer = { ver = "2.3.1", at = H.EPOCH - 13 * 86400 } } } })
 	eq(r6.W.NewerVersion(), "2.3.1", "13 days old: still kept")
 	beacon(w6, ANITA, "2.3.1")
 	ok(r6.W.db.newer.at >= H.EPOCH, "the founder said it again: its time is renewed")
 	T.clean(w6)
 	-- the setting off: a saved version tells nothing at login
-	local w7, r7, _, told7 = setup({ saved = { Wuber = { updateNotes = false, newer = { ver = "2.3.1", at = H.EPOCH } } } })
+	local w7, r7, _, told7 = setup({ saved = { Wappi = { updateNotes = false, newer = { ver = "2.3.1", at = H.EPOCH } } } })
 	w7:advance(15)
 	eq(#told7, 0, "off: nothing told after the relog")
 	eq(r7.W.NewerVersion(), "2.3.1", "still known")
@@ -323,7 +323,7 @@ end)
 -- the next login of the same account: what was saved, moved back by ago seconds (nil: as it is)
 local function again(r, ago)
 	local n = r.W.db.newer
-	return { saved = { Wuber = { coach = true, newer = { ver = n.ver, at = n.at, sure = n.sure, told = { ver = n.told.ver, at = n.told.at - (ago or 0) } } } } }
+	return { saved = { Wappi = { coach = true, newer = { ver = n.ver, at = n.at, sure = n.sure, told = { ver = n.told.ver, at = n.told.at - (ago or 0) } } } } }
 end
 
 test("net.update: at most once a day per account; a still newer version may be told the same day", function()
@@ -345,13 +345,13 @@ test("net.update: at most once a day per account; a still newer version may be t
 	w2:advance(60)
 	eq(#told2, 0, "not told again the same day")
 	eq(Mod2.shown(), false, "nor counted as shown")
-	eq(Mod2.Why(), "Update notice: already shown today (Wuber 2.3.1 is out).", "/wuber why says so")
+	eq(Mod2.Why(), "Update notice: already shown today (Wappi 2.3.1 is out).", "/wappi why says so")
 	eq(r2.W.NewerVersion(), "2.3.1", "still known")
 	-- a still newer one: told
 	beacon(w2, ANITA, "2.3.2")
 	w2:advance(6)
 	eq(#told2, 1, "a still newer one is told the same day")
-	eq(told2[1] and told2[1].text, "Wuber 2.3.2 is out. Get it on CurseForge.", "its words")
+	eq(told2[1] and told2[1].text, "Wappi 2.3.2 is out. Get it on GitHub.", "its words")
 	eq(r2.W.db.newer.told.ver, "2.3.2", "written down")
 	T.clean(w2)
 	-- back to a lower one the same day (the founder's word): not told
@@ -389,7 +389,7 @@ end)
 
 test("net.update: a damaged note of the last line never breaks anything: the line comes", function()
 	for i, bad in ipairs({ "yesterday", { ver = "x", at = H.EPOCH }, { ver = "2.3.1" }, { at = H.EPOCH }, {} }) do
-		local w, _, _, told = setup({ saved = { Wuber = { coach = true, newer = { ver = "2.3.1", at = H.EPOCH, told = bad } } } })
+		local w, _, _, told = setup({ saved = { Wappi = { coach = true, newer = { ver = "2.3.1", at = H.EPOCH, told = bad } } } })
 		w:advance(10)
 		eq(#told, 1, "told, case " .. i)
 		eq(#w.errors, 0, "no errors, case " .. i)
@@ -407,7 +407,7 @@ local function settings(r, w, where)
 	return r.W.UI.settings, r.W.Mod("UI.Settings.Find")
 end
 
-test("net.update: the setting off - nothing told; /wuber updates off saves it, on turns it back on", function()
+test("net.update: the setting off - nothing told; /wappi updates off saves it, on turns it back on", function()
 	local w, r, Mod, told = setup()
 	-- (Settings diet) the row left Settings: the typed command is the switch
 	r.W.SlashCommand("updates")
@@ -432,16 +432,16 @@ test("net.update: Settings - the read-only address at the end of Help; the foote
 	w:advance(1)
 	local f = st.help and st.help.urlBox
 	ok(f, "the address box (Help page)")
-	eq(f.edit:GetText(), "curseforge.com/wow/addons/wuber", "the address")
+	eq(f.edit:GetText(), "github.com/mattseidel/Wappi/releases", "the address")
 	f.edit:SetText("something else")
 	f.edit:GetScript("OnTextChanged")(f.edit, true)
-	eq(f.edit:GetText(), "curseforge.com/wow/addons/wuber", "typing changes nothing")
-	ok(f.edit.wuberTip, "a tooltip on the box")
+	eq(f.edit:GetText(), "github.com/mattseidel/Wappi/releases", "typing changes nothing")
+	ok(f.edit.wappiTip, "a tooltip on the box")
 	ok(not st.about:GetText():find("is out", 1, true), "nothing newer: the usual footer")
 	-- a newer version known: the footer says so
 	beacon(w, ANITA, "2.3.1")
 	r.W.UI.UpdateSettings()
-	ok(st.about:GetText():find("Wuber 2.3.1 is out", 1, true), "the footer says so: " .. st.about:GetText())
+	ok(st.about:GetText():find("Wappi 2.3.1 is out", 1, true), "the footer says so: " .. st.about:GetText())
 	T.clean(w)
 end)
 
@@ -460,7 +460,7 @@ test("release rule: this build's W.VERSION is a.b.c or a.b.c-dev, the TOC says t
 	T.settle(w)
 	local W = r.W
 	ok(W.VERSION:match("^%d+%.%d+%.%d+$") or W.VERSION:match("^%d+%.%d+%.%d+%-dev$"), "W.VERSION: " .. W.VERSION)
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc") or ""
+	local toc = T.readFile(T.dir .. "/../Wappi/Wappi.toc") or ""
 	eq(toc:match("## Version: ([^\r\n]+)"), W.VERSION, "the TOC's ## Version is W.VERSION")
 	eq(W.VerAtLeast(W.VERSION, "2.3.0"), true, "this build passes every 2.3.0 gate")
 	for _, g in ipairs({ { DEV, "2.3.0", true }, { DEV, "2.3.2", true }, { DEV, "2.3.3", false }, { "2.3.0-dev", "2.3.0", true },
@@ -548,7 +548,7 @@ test("release rule: the update notice ignores 2.3.2-dev, a peer's (beacon, R, HI
 	noneSent(w, "a -dev peer")
 	T.clean(w)
 	-- our own window says 2.3.2-dev: the notice is off, whatever others say; nothing breaks
-	local w2, r2, Mod2, told2 = setup({ ver = DEV, saved = { Wuber = { newer = { ver = "2.3.3", at = H.EPOCH } } } })
+	local w2, r2, Mod2, told2 = setup({ ver = DEV, saved = { Wappi = { newer = { ver = "2.3.3", at = H.EPOCH } } } })
 	eq(r2.W.ParseVersion(r2.W.VERSION), nil, "our version is not a.b.c")
 	eq(r2.W.NewerVersion(), nil, "a saved notice is not shown to a dev build")
 	beacon(w2, ANITA, "2.3.3")

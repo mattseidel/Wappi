@@ -19,7 +19,7 @@ return {
 	end,
 	frame = function(g)
 		if g.state == "window" then return g.UI.state.win end
-		if g.state == "elsewhere" then return g.env.WuberMinimapButton end
+		if g.state == "elsewhere" then return g.env.WappiMinimapButton end
 		if g.state == "nothing" then return nil end
 		return g.UI.GetTab("Trips")
 	end,

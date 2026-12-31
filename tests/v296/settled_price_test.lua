@@ -2,13 +2,13 @@
 --   the rule      for ten minutes a driver keeps the place of the highest price heard from them; a raise counts at once; time
 --                 alone moves them when it is over, with one redraw; what is shown, asked and limited is the present price
 --   every road    up and down, a little lower each time, another place, closing and opening, another realm type, the driver's
---                 own table, the community's channel, the WUBER HOUR mark: a lower price settles for ten minutes all the same
+--                 own table, the community's channel, the WAPPI HOUR mark: a lower price settles for ten minutes all the same
 --   own word      nobody else's word gets into a driver's record, and no price of one ride does
---   at once       a driver who travelled, a slip put right, WUBER HOUR, a rider who has just logged in
+--   at once       a driver who travelled, a slip put right, WAPPI HOUR, a rider who has just logged in
 --   the driver    the price hint and the board of places go by the same prices
 --   the cost      records stay small and go; a list of 300 costs no more to sort
 --   measured      one driver whose price moves, five steady ones, twenty riders: who is asked first
---                 (WUBER_SETTLE_SAY=1 prints the numbers)
+--                 (WAPPI_SETTLE_SAY=1 prints the numbers)
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "296 settled"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -51,7 +51,7 @@ local function names(list)
 	for i, d in ipairs(list) do out[i] = d.name end
 	return table.concat(out, ",")
 end
--- a driver's place, the same in every order of the rider's Wuber, or the orders where it is not
+-- a driver's place, the same in every order of the rider's Wappi, or the orders where it is not
 local function place(r, name)
 	local W = r.W
 	local plan = {}
@@ -131,7 +131,7 @@ test("296 settled: a raise counts at once", function()
 end)
 
 test("296 settled: time alone moves the driver when it is over: one redraw then, none before", function()
-	local s = scene(3, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local s = scene(3, { screenW = 1365, screenH = 768, saved = { Wappi = { coach = false } } })
 	local w, r = s.w, s.r
 	r.W.UI.Toggle(true)
 	w:advance(3)
@@ -560,7 +560,7 @@ test("296 settled: a rider who has just logged in goes by the present prices, an
 		for k, v in pairs(t) do out[#out + 1] = tostring(k) .. "=" .. (type(v) == "table" and dump(v, seen) or tostring(v)) end
 		return table.concat(out, ";")
 	end
-	local saved = dump(s.r.env.WuberDB)
+	local saved = dump(s.r.env.WappiDB)
 	for _, word in ipairs({ "orderPrice", "hourPrices", "calm", "till" }) do eq(saved:find(word .. "=", 1, true), nil, word .. " in the saved data") end
 	local w, r = rider(46)
 	say(w, r, FAIR[1], 8000)
@@ -571,7 +571,7 @@ test("296 settled: a rider who has just logged in goes by the present prices, an
 end)
 
 ---------------------------------------------------------------------------
--- WUBER HOUR
+-- WAPPI HOUR
 ---------------------------------------------------------------------------
 
 local MARK = { [33] = "1" }
@@ -646,7 +646,7 @@ test("296 settled hour: when the mark goes before the driver speaks, the row sta
 	eq(r.W.OrderPrice(row(r, MOVER)), 6700, "in the hour")
 	setClock(r, 17, 21)
 	w:advance(12)
-	eq(row(r, MOVER).wuberHour, nil, "setup: the mark went")
+	eq(row(r, MOVER).wappiHour, nil, "setup: the mark went")
 	s.fair()
 	eq(s.place(), 3, "last again")
 	T.clean(w)
@@ -675,7 +675,7 @@ test("296 settled hour: a dearer price in the driver's own table takes the mark 
 		local d = row(r, MOVER)
 		if d and d.price == 20000 then
 			told = true
-			eq(d.wuberHour, nil, "no mark at 2g")
+			eq(d.wappiHour, nil, "no mark at 2g")
 			eq(s.place(), 3, "last, " .. t .. " s")
 		end
 	end
@@ -747,7 +747,7 @@ test("296 settled: a list of 300, half of them settling, takes no more memory to
 		local n1, kb1 = cost(fn)
 		for i = 1, 300, 2 do local d = W.drivers[("driver %03d"):format(i)] d.orderPrice = d.price + 3000 end
 		local n2, kb2 = cost(fn)
-		if os.getenv("WUBER_SETTLE_SAY") then print(("%s: %d instructions, %.1f KB; with 150 settling %d, %.1f KB"):format(what, n1, kb1, n2, kb2)) end
+		if os.getenv("WAPPI_SETTLE_SAY") then print(("%s: %d instructions, %.1f KB; with 150 settling %d, %.1f KB"):format(what, n1, kb1, n2, kb2)) end
 		ok(n2 <= n1 * 1.2, what .. ": " .. n2 .. " instructions, " .. n1 .. " without")
 		ok(kb2 <= kb1 + 2, what .. ": " .. kb2 .. " KB, " .. kb1 .. " without")
 	end
@@ -760,7 +760,7 @@ end)
 local Swarm = dofile(T.dir .. "/lib/swarm.lua")(T.H)
 
 -- One driver whose price moves as pattern(seconds, W) says, five steady ones at 2g to 2g 80s (twice what 2.9.6 took: version 3's lowest is 1g), twenty riders with the window open.
--- settle: the seconds of the rule (0: without it). Returns whom the riders' Wuber would ask first, looked at every 5 s.
+-- settle: the seconds of the rule (0: without it). Returns whom the riders' Wappi would ask first, looked at every 5 s.
 local function evening(settle, pattern, minutes)
 	local w = T.newWorld({ seed = 80 })
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 40
@@ -813,7 +813,7 @@ test("296 settled measured: a price that jumps under the others every few second
 	-- one who goes under the others once and stays there
 	local function once(t) return t < 120 and 40000 or 19800 end
 	local lone = evening(600, once, 20)
-	if os.getenv("WUBER_SETTLE_SAY") then
+	if os.getenv("WAPPI_SETTLE_SAY") then
 		for name, o in pairs({ ["jumping, before"] = before, ["jumping, after"] = after, ["lowered once at 2 min, after"] = lone }) do
 			print(("%s: first in %.1f %% of %d looks (nobody listed: %d; in the first minute: %d of the %d; seen at the lower price: %.1f %%)"):format(name, o.share, o.looks, o.empty, o.early, o.first, o.lows / o.looks * 100))
 		end

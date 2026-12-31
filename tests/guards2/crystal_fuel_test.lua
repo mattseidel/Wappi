@@ -27,10 +27,10 @@ end
 local function label(g, a, what)
 	local n = a.W.Driver.FuelInfo()
 	eq(pictureShown(g), n ~= nil, what .. ": the picture shows exactly when the count is known")
-	eq(g.num.wuberText, n ~= nil and tostring(n) or "", what .. ": the number alone, no word")
+	eq(g.num.wappiText, n ~= nil and tostring(n) or "", what .. ": the number alone, no word")
 end
 
--- guards Wuber/UI/Driver/Build.lua PaintFuel
+-- guards Wappi/UI/Driver/Build.lua PaintFuel
 test("guards2 b20 crystal 1: PaintFuel shows the shard picture and the number in every state: closed, open, paused (by hand, flight, instance, away, crew), combat, any role; nothing for an unknown count", function()
 	local w = T.newWorld()
 	local chars = {
@@ -39,7 +39,7 @@ test("guards2 b20 crystal 1: PaintFuel shows the shard picture and the number in
 			crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } },
 		},
 	}
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 12, saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 12, saved = { Wappi = { chars = chars } } })
 	a.crewRule = true
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	w:addBot(CAL, { spot = SPOT, class = "MAGE" })
@@ -51,7 +51,7 @@ test("guards2 b20 crystal 1: PaintFuel shows the shard picture and the number in
 	W.db.fx, W.db.reduceMotion = "full", false
 
 	local g = paintConsoleFuel(a)
-	eq(g.num.wuberText, "12", "closed: the number")
+	eq(g.num.wappiText, "12", "closed: the number")
 	label(g, a, "closed")
 
 	ok(DR.SetOpen(true), "open")
@@ -92,7 +92,7 @@ test("guards2 b20 crystal 1: PaintFuel shows the shard picture and the number in
 	a.W.Driver.FuelInfo = function() return nil, "off", "" end
 	g = paintConsoleFuel(a)
 	eq(pictureShown(g), false, "unknown shard count: no picture")
-	eq(g.num.wuberText, "", "unknown shard count: no number")
+	eq(g.num.wappiText, "", "unknown shard count: no number")
 	eq(g.w, 1, "unknown shard count: no room")
 	a.W.Driver.FuelInfo = origFuel
 
@@ -131,7 +131,7 @@ test("guards2 b20 crystal 2: FuelGauge room: the picture takes its room, never y
 	ok(not g.crystal:IsShown(), "no count: no picture")
 
 	g:SetShards("12 shards", "white", "12")
-	eq(g.num.wuberText, "12", "with the picture: the number alone")
+	eq(g.num.wappiText, "12", "with the picture: the number alone")
 	ok(g.crystal:IsShown(), "with the picture: it shows")
 	local numW = g.textW
 	eq(g.w, numW + 5 + 18 + 3, "SetShards adds the gap (5) + the picture (the gauge's height, 18) + 3")
@@ -140,7 +140,7 @@ test("guards2 b20 crystal 2: FuelGauge room: the picture takes its room, never y
 	-- no picture: the words, so the count is never a bare number
 	g:SetCrystal(false)
 	g:SetShards("12 shards", "white", "12")
-	eq(g.num.wuberText, "12 shards", "no picture: the words")
+	eq(g.num.wappiText, "12 shards", "no picture: the words")
 	ok(not g.crystal:IsShown(), "no picture: nothing drawn")
 	eq(g.w, g.textW, "no picture: the words' own room")
 	ok(g.w > numW, "the words need more room than the number")
@@ -148,7 +148,7 @@ test("guards2 b20 crystal 2: FuelGauge room: the picture takes its room, never y
 	-- a count given without its number is shown in words as well
 	g:SetCrystal(true)
 	g:SetShards("12 shards", "white", nil)
-	eq(g.num.wuberText, "12 shards", "no number to go with the words: the words")
+	eq(g.num.wappiText, "12 shards", "no number to go with the words: the words")
 
 	-- a texture that cannot be made: the words, in a fresh gauge
 	local Th = W.Theme
@@ -158,12 +158,12 @@ test("guards2 b20 crystal 2: FuelGauge room: the picture takes its room, never y
 	bare:SetCrystal(true)
 	eq(bare.crystalOn, false, "no texture: the picture is not on")
 	bare:SetShards("12 shards", "white", "12")
-	eq(bare.num.wuberText, "12 shards", "no texture: the words come back")
+	eq(bare.num.wappiText, "12 shards", "no texture: the words come back")
 	Th.Tex = function(parent, name, ...) if name == "soulshard" then return nil end return origTex(parent, name, ...) end
 	local bare2 = D.FuelGauge(parent, 40, 18, "caption")
 	bare2:SetCrystal(true)
 	bare2:SetShards("1 shard", "white", "1")
-	eq(bare2.num.wuberText, "1 shard", "a texture that is not returned: the words come back")
+	eq(bare2.num.wappiText, "1 shard", "a texture that is not returned: the words come back")
 	Th.Tex = origTex
 
 	-- no W.FX at all: the picture does not depend on it
@@ -172,7 +172,7 @@ test("guards2 b20 crystal 2: FuelGauge room: the picture takes its room, never y
 	local plain = D.FuelGauge(parent, 40, 18, "caption")
 	plain:SetCrystal(true)
 	plain:SetShards("12 shards", "white", "12")
-	eq(plain.num.wuberText, "12", "no W.FX: still the number")
+	eq(plain.num.wappiText, "12", "no W.FX: still the number")
 	ok(plain.crystal and plain.crystal:IsShown(), "no W.FX: still the picture")
 	W.FX = origFX
 
@@ -189,7 +189,7 @@ test("guards2 b20 crystal 2: FuelGauge room: the picture takes its room, never y
 	DR.SetDest("Thunder Bluff")
 	D.RefreshNow()
 	ok(pictureShown(v.status.fuel), "long fare: the picture stays, the fare finds its room another way")
-	eq(v.status.fuel.num.wuberText, "12", "long fare: the number stays")
+	eq(v.status.fuel.num.wappiText, "12", "long fare: the number stays")
 	DR.char().price = 5000
 	DR.SetDest("Ratchet")
 	D.RefreshNow()
@@ -198,7 +198,7 @@ test("guards2 b20 crystal 2: FuelGauge room: the picture takes its room, never y
 	-- the mini console lays its pills out by the gauge's whole width and keeps the picture on a narrow button
 	DR.Button.Floating = function() return true end
 	w:advance(1)
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	local origBtnW = DR.button:GetWidth()
 	DR.button:SetWidth(170)
 	if W.UI.drive and W.UI.drive.mini then W.UI.drive.mini.dirty = true end
@@ -206,7 +206,7 @@ test("guards2 b20 crystal 2: FuelGauge room: the picture takes its room, never y
 	local mini = W.UI.drive and W.UI.drive.mini
 	ok(mini and mini.fuel ~= nil, "mini fuel gauge exists")
 	ok(pictureShown(mini.fuel), "narrow mini console: the picture stays")
-	eq(mini.fuel.num.wuberText, "12", "narrow mini console: the number")
+	eq(mini.fuel.num.wappiText, "12", "narrow mini console: the number")
 	DR.button:SetWidth(origBtnW)
 	T.clean(w)
 end)

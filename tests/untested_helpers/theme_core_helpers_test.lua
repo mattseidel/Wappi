@@ -1,7 +1,7 @@
 -- Tests for Theme and Core helpers that had no test of their own. Loaded by tests/run.lua (this folder is found by itself).
 
 do
--- Tests for T.RefreshShown in Wuber/Theme/Tokens.lua.
+-- Tests for T.RefreshShown in Wappi/Theme/Tokens.lua.
 -- Loaded automatically by tests/run.lua with helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

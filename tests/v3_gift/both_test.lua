@@ -7,7 +7,7 @@ local G = dofile(T.dir .. "/v3_guild_rides/lib.lua")(T)
 
 -- the driver on their page, the rider with the window open; s.plays: what the rider's surprise said each time it came
 local function open(o)
-	local s = G.scene(o or { wuber = true, guild = false, set = false })
+	local s = G.scene(o or { wappi = true, guild = false, set = false })
 	local D, R = s.d.W, s.r.W
 	s.plays, s.toasts, s.sent = {}, {}, #s.w.addonLog
 	local gift = R.Mod("UI.Gift")
@@ -28,7 +28,7 @@ local function open(o)
 		for i = s.sent + 1, #s.w.addonLog do
 			local e = s.w.addonLog[i]
 			local f = T.fields(e)
-			if e.prefix == "WUBER" and e.result == 0 and G.key(e.from) == G.key(G.LOCK) and f[1] == "S" and f[4] == "gift" then n = n + 1 end
+			if e.prefix == "WAPPI" and e.result == 0 and G.key(e.from) == G.key(G.LOCK) and f[1] == "S" and f[4] == "gift" then n = n + 1 end
 		end
 		return n
 	end
@@ -141,7 +141,7 @@ test("v3 gift, both windows: the rider has landed and stands on the pay page: th
 end)
 
 test("v3 gift, both windows: a guild ride is no gift: no button for it, its own words, and no surprise from the booking to the end", function()
-	local s = open({ wuber = true })
+	local s = open({ wappi = true })
 	G.join(s)
 	s.w:advance(8)
 	local r = s.row()

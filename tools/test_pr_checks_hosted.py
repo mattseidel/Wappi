@@ -75,7 +75,7 @@ class HostedGateTests(unittest.TestCase):
         self.sha = run_git(self.repo, "rev-parse", "HEAD")
 
         # Fake lua5.1 via python script? No, use real lua5.1 if set, else a tiny python shim
-        self.lua = os.environ.get("WUBER_LUA") or shutil.which("lua5.1")
+        self.lua = os.environ.get("WAPPI_LUA") or shutil.which("lua5.1")
         if not self.lua:
             shim = os.path.join(self.root, "lua-shim.sh")
             with open(shim, "w", encoding="utf-8", newline="\n") as f:
@@ -95,12 +95,12 @@ class HostedGateTests(unittest.TestCase):
 
     def run_pr_checks(self, gh_path, extra_env=None):
         env = os.environ.copy()
-        env["WUBER_GH"] = gh_path
-        env["WUBER_LUA"] = self.lua.replace("\\", "/")
+        env["WAPPI_GH"] = gh_path
+        env["WAPPI_LUA"] = self.lua.replace("\\", "/")
         env["PYTHON"] = sys.executable.replace("\\", "/")
-        env["WUBER_HOSTED_START_TIMEOUT"] = "2"
-        env["WUBER_HOSTED_POLL"] = "1"
-        env["WUBER_HOSTED_WATCH_TIMEOUT"] = "30"
+        env["WAPPI_HOSTED_START_TIMEOUT"] = "2"
+        env["WAPPI_HOSTED_POLL"] = "1"
+        env["WAPPI_HOSTED_WATCH_TIMEOUT"] = "30"
         if extra_env:
             env.update(extra_env)
         return subprocess.run(

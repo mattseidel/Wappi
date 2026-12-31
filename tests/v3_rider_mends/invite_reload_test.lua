@@ -1,5 +1,5 @@
 -- (3.0.0) A /reload of the rider's window while the driver's group invite is open, with "Auto-accept my driver's invite" off. The game opens
--- its box on PARTY_INVITE_REQUEST only (Blizzard_Game/Classic/EventRouting.lua:19) and asks for no waiting invite after a /reload: Wuber's own
+-- its box on PARTY_INVITE_REQUEST only (Blizzard_Game/Classic/EventRouting.lua:19) and asks for no waiting invite after a /reload: Wappi's own
 -- button is the way in then, for the driver's invite alone, for 60 s and for one click. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

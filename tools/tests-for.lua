@@ -2,20 +2,20 @@
 --
 --   lua5.1 tools/tests-for.lua [--run] [--quiet] [--strict] [--coverage [--map=<file>]] <file>...     (from the repo root)
 --
--- --coverage (round 25, L14): also lists, for a Wuber/ file, every test that tests/out/coverage-map.txt says
+-- --coverage (round 25, L14): also lists, for a Wappi/ file, every test that tests/out/coverage-map.txt says
 -- executed it ("by coverage"; build the map with  lua5.1 tools/coverage-map.lua "<filter>") and the test parts
 -- that run a fixture pinning the file (tests/fixtures/*.lua entries with file = "UI/X.lua": "by fixture"), next
 -- to today's name-based list ("by name"). No map: one line says how to build it, the rest is today's output.
 --
 -- Prints the test parts that cover each file and one line to paste:  tests/run.lua --files=a,b
 -- (run.lua's --files flag loads only those test parts; the tests written in run.lua itself are
--- the part called "run"). --run runs them (WUBER_LUA, WUBER_LAB_DIR, WUBER_RR141 as tools/suite-par.sh
+-- the part called "run"). --run runs them (WAPPI_LUA, WAPPI_LAB_DIR, WAPPI_RR141 as tools/suite-par.sh
 -- uses) and exits non-zero on any failure. Exit 2: could not run; exit 3: the change needs the full suite.
 --
--- A Wuber/ module file is covered by: the part named on its header "Test:" line; the part named
+-- A Wappi/ module file is covered by: the part named on its header "Test:" line; the part named
 -- <module>_test; every part that names the module in quotes ("UI.Fold": W.Mod, the contract) or its
--- path (UI/Fold.lua); and "run" when run.lua itself does. Wuber.toc, .xml, Media: round2 + core/registry_test.
--- A feature's file (Wuber/Features/<Name>/): every test in that folder. A changed test part runs itself; run.lua, tests/lib, harness, fakes, fixtures: the full suite (exit 3).
+-- path (UI/Fold.lua); and "run" when run.lua itself does. Wappi.toc, .xml, Media: round2 + core/registry_test.
+-- A feature's file (Wappi/Features/<Name>/): every test in that folder. A changed test part runs itself; run.lua, tests/lib, harness, fakes, fixtures: the full suite (exit 3).
 -- Tests are not always run in the part their module names: a wide module (Core.Base) matches
 -- many parts, it is just slower. "Not covered" means nothing names it: run "tests/run.lua <word>" by hand.
 -- Lua 5.1; no dependency but io.popen for --run.
@@ -86,10 +86,10 @@ parts.run = runText
 
 local function norm(f)
 	f = f:gsub("\\", "/")
-	local rel = f:match("[Ww]uber/(.*)$")
-	if not f:match("Wuber/Features/") and (f:match("^tests/") or f:match("/tests/")) then return f:match("tests/.*$") end
+	local rel = f:match("[Ww]appi/(.*)$")
+	if not f:match("Wappi/Features/") and (f:match("^tests/") or f:match("/tests/")) then return f:match("tests/.*$") end
 	if f:match("^tools/") or f:match("/tools/") then return f:match("tools/.*$") end
-	return rel and ("Wuber/" .. rel) or f
+	return rel and ("Wappi/" .. rel) or f
 end
 
 local chosen, chosenSet, why, full, uncovered = {}, {}, {}, false, {}
@@ -155,8 +155,8 @@ for _, raw in ipairs(files) do
 		elseif p:match("^v3_%w+/tour$") or p:match("^layout/[%w_]+_screens$") then pick("v3_safety/tour_test", f, "a part's shots")
 		elseif p:match("^gallery/screens/") then pick("gallery/gallery_test", f, "a declared screen")
 		else say("  " .. f .. ": not a part run.lua loads (a helper? run the suite)") full = true end
-	elseif f:match("^Wuber/.*%.lua$") then
-		local path = f:gsub("^Wuber/", ""):gsub("%.lua$", "")
+	elseif f:match("^Wappi/.*%.lua$") then
+		local path = f:gsub("^Wappi/", ""):gsub("%.lua$", "")
 		local text = slurp(root .. "/" .. f) or ""
 		local mod = text:match("%-%- Module:%s*([%w_%.]+)") or path:gsub("/", ".")
 		local direct = text:match("%-%- Test:%s*tests/([%w_/%.]+)")
@@ -164,7 +164,7 @@ for _, raw in ipairs(files) do
 			direct = direct:gsub("%.lua$", "")
 			if parts[direct] then pick(direct, f, "Test: line") else say("  " .. f .. ": its Test: line names " .. direct .. ", which run.lua does not load") end
 		end
-		for _, p in ipairs(partsOfFeature[f:match("^Wuber/Features/([^/]+)/") or ""] or {}) do pick(p, f, "its feature's test") end
+		for _, p in ipairs(partsOfFeature[f:match("^Wappi/Features/([^/]+)/") or ""] or {}) do pick(p, f, "its feature's test") end
 		local last = mod:match("([^%.]+)$"):lower()
 		local pathTail = path:match("([^/]+/[^/]+)$") or path
 		for _, p in ipairs(order) do
@@ -176,28 +176,28 @@ for _, raw in ipairs(files) do
 		for _, pat in ipairs({ '"' .. mod .. '"', pathTail .. ".lua" }) do
 			if runText:find(pat, 1, true) then pick("run", f, "run.lua names it") break end
 		end
-	elseif f:match("%.toc$") or f:match("%.xml$") or f:match("^Wuber/Media/") then
+	elseif f:match("%.toc$") or f:match("%.xml$") or f:match("^Wappi/Media/") then
 		pick("round2", f, "TOC / xml / media") pick("core/registry_test", f, "TOC / xml / media")
 		if f:match("%.toc$") then pick("run", f, "the TOC tests live in run.lua") end
 	else
 		say("  " .. f .. ": nothing to run for this file")
 	end
-	if coverage and f:match("^Wuber/.*%.lua$") then
+	if coverage and f:match("^Wappi/.*%.lua$") then
 		local seenTest = {}
-		for _, name in ipairs(covIndex and covIndex[f:gsub("^Wuber/", "")] or {}) do
+		for _, name in ipairs(covIndex and covIndex[f:gsub("^Wappi/", "")] or {}) do
 			if not seenTest[name] then
 				seenTest[name] = true
 				why[#why + 1] = ("  test %q <- %s (by coverage)"):format(name, f)
 				for _, p in ipairs(partsOfTest(name)) do pick(p, f, "by coverage") end
 			end
 		end
-		for fx in pairs(fixPins[f:gsub("^Wuber/", "")] or {}) do
+		for fx in pairs(fixPins[f:gsub("^Wappi/", "")] or {}) do
 			for _, p in ipairs(order) do
 				if parts[p]:find("fixtures/" .. fx, 1, true) then pick(p, f, "by fixture") end
 			end
 		end
 	end
-	if #chosen + #why == n0 and (f:match("^Wuber/") or f:match("^tests/")) and not full then uncovered[#uncovered + 1] = f end
+	if #chosen + #why == n0 and (f:match("^Wappi/") or f:match("^tests/")) and not full then uncovered[#uncovered + 1] = f end
 end
 
 if not quiet then for _, w in ipairs(why) do print(w) end end
@@ -214,25 +214,25 @@ print("tests: " .. flag)
 if not run then return end
 
 local function exists(p) local f = io.open(p, "rb") if f then f:close() return true end end
-local lua = os.getenv("WUBER_LUA")
+local lua = os.getenv("WAPPI_LUA")
 for _, c in ipairs({ root .. "/bin/lua5.1.exe" }) do
 	if not lua and exists(c) then lua = c end
 end
 lua = lua or "lua5.1"
-local lab = os.getenv("WUBER_LAB_DIR") or (root .. "/lab/WuberLab")
-local rr = os.getenv("WUBER_RR141") or ""
+local lab = os.getenv("WAPPI_LAB_DIR") or (root .. "/lab/WappiLab")
+local rr = os.getenv("WAPPI_RR141") or ""
 -- the run's output goes into this checkout (round 27: nine groups sharing one file in TEMP locked each other out)
 local out = root .. "/tests/out/tests-for.out"
 do
 	local f = io.open(out, "w")
-	if f then f:close() else out = (os.getenv("TEMP") or "/tmp") .. "/wuber-tests-for.out" end
+	if f then f:close() else out = (os.getenv("TEMP") or "/tmp") .. "/wappi-tests-for.out" end
 end
 local isWin = package.config:sub(1, 1) == "\\"
 local cmd
 if isWin then
-	cmd = ('set "WUBER_LAB_DIR=%s" && set "WUBER_RR141=%s" && cd /d "%s" && "%s" tests/run.lua %s > "%s" 2>&1'):format(lab, rr, root:gsub("/", "\\"), lua:gsub("/", "\\"), flag, out:gsub("/", "\\"))
+	cmd = ('set "WAPPI_LAB_DIR=%s" && set "WAPPI_RR141=%s" && cd /d "%s" && "%s" tests/run.lua %s > "%s" 2>&1'):format(lab, rr, root:gsub("/", "\\"), lua:gsub("/", "\\"), flag, out:gsub("/", "\\"))
 else
-	cmd = ('WUBER_LAB_DIR="%s" WUBER_RR141="%s" "%s" "%s/tests/run.lua" %s > "%s" 2>&1'):format(lab, rr, lua, root, flag, out)
+	cmd = ('WAPPI_LAB_DIR="%s" WAPPI_RR141="%s" "%s" "%s/tests/run.lua" %s > "%s" 2>&1'):format(lab, rr, lua, root, flag, out)
 end
 local t0 = os.time()
 local code = os.execute(cmd)

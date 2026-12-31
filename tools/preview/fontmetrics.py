@@ -2,14 +2,14 @@
 unhinted, as the game's vector text draws them), its ascent/descent, and kerning pairs, for the
 fake game's text measuring in preview mode (tests/harness.lua H.textMetrics) and for render.py.
   python tools/preview/fontmetrics.py            (run again only when a font file changes)
-  python tools/preview/fontmetrics.py --tokens   also prints the width table of Wuber/Theme/Tokens.lua (local
+  python tools/preview/fontmetrics.py --tokens   also prints the width table of Wappi/Theme/Tokens.lua (local
       INTER_W: characters 32..126 in thousandths of the font size, per weight) and ACCENT_W (the mean width of
       the small accented Latin-1 letters U+00DF..00FF, mean of the three weights): paste them there, never type them by hand"""
 import os, sys
 from PIL import ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FONTS = os.path.join(HERE, "..", "..", "Wuber", "Media", "fonts")
+FONTS = os.path.join(HERE, "..", "..", "Wappi", "Media", "fonts")
 RANGES = [(32, 127), (160, 384), (0x0400, 0x0500), (0x2010, 0x2070), (0x2190, 0x21FF), (0x2600, 0x2800), (0x00D7, 0x00D8)]
 
 

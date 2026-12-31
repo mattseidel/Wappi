@@ -178,7 +178,7 @@ winners/merged_net_requests_test 3
 winners/net_provider_test 3
 v3_engine/asked_first_test 11
 v3_engine/bounty_served_test 12
-v3_engine/has_wuber_mark_test 7
+v3_engine/has_wappi_mark_test 7
 v3_engine/pure_reads_test 3
 
 # Guards that fail when a line of the summon, pay or message code is taken out

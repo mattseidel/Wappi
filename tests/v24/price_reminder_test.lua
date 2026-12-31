@@ -9,8 +9,8 @@ local SPOT = "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, c.player.name .. ": no WuberDriveButton")
+	local b = c.env.WappiDriveButton
+	ok(b, c.player.name .. ": no WappiDriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:clickOn(b)
 end
@@ -268,7 +268,7 @@ test("drive.price_reminder: nothing for paid rider, not-yet-landed rider, lead, 
 	do
 		local w = H.NewWorld({})
 		local helperSaved = { chars = { [key(BEA)] = { captain = ANA, crew = { { name = ANA, role = "lock", app = true } }, wizard = true } } }
-		local b = w:addClient(BEA, { spot = SPOT, class = "WARRIOR", saved = { Wuber = helperSaved } })
+		local b = w:addClient(BEA, { spot = SPOT, class = "WARRIOR", saved = { Wappi = helperSaved } })
 		w:advance(5)
 		local DR = b.W.Drive
 		eq(DR.Role(), "helper", "clicker has helper role")
@@ -282,13 +282,13 @@ test("drive.price_reminder: nothing for paid rider, not-yet-landed rider, lead, 
 		T.clean(w)
 	end
 
-	-- 9. Driver window that does not speak to this rider (another crew Warlock with Wuber cast them and is in group)
+	-- 9. Driver window that does not speak to this rider (another crew Warlock with Wappi cast them and is in group)
 	do
 		local w = H.NewWorld({})
 		local crewA = { chars = { [key(ANA)] = { crew = { { name = BEA, role = "lock", app = true } }, captain = "", wizard = true } } }
 		local crewB = { chars = { [key(BEA)] = { crew = { { name = ANA, role = "lock", app = true } }, captain = ANA, wizard = true } } }
-		local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewA } })
-		local b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewB } })
+		local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewA } })
+		local b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewB } })
 		w:addBot(DAN, { spot = SPOT })
 		w:group({ ANA, BEA, DAN })
 		w:advance(5)
@@ -321,9 +321,9 @@ test("drive.price_reminder: walked rider (c.walked) asking 'how much?' gets no r
 	T.clean(w)
 end)
 
-test("drive.price_reminder: source guard - Wuber/Drive/Chat.lua has no SendChatMessage", function()
-	local f = assert(io.open("Wuber/Drive/Chat.lua", "rb"), "cannot open Wuber/Drive/Chat.lua")
+test("drive.price_reminder: source guard - Wappi/Drive/Chat.lua has no SendChatMessage", function()
+	local f = assert(io.open("Wappi/Drive/Chat.lua", "rb"), "cannot open Wappi/Drive/Chat.lua")
 	local src = f:read("*a")
 	f:close()
-	ok(not src:find("SendChatMessage", 1, true), "Wuber/Drive/Chat.lua must never call SendChatMessage")
+	ok(not src:find("SendChatMessage", 1, true), "Wappi/Drive/Chat.lua must never call SendChatMessage")
 end)

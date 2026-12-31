@@ -1,5 +1,5 @@
--- Mutation guard tests for Wuber/Core/Registry.lua, Wuber/Core/Wrapped.lua,
--- Wuber/Net/Bounty.lua, Wuber/Drive/Danger.lua, Wuber/Drive/Kitchen.lua, Wuber/Drive/Trade.lua.
+-- Mutation guard tests for Wappi/Core/Registry.lua, Wappi/Core/Wrapped.lua,
+-- Wappi/Net/Bounty.lua, Wappi/Drive/Danger.lua, Wappi/Drive/Kitchen.lua, Wappi/Drive/Trade.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -12,10 +12,10 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- Core.Registry (Wuber/Core/Registry.lua)
+-- Core.Registry (Wappi/Core/Registry.lua)
 ---------------------------------------------------------------------------
 
--- guards Wuber/Core/Registry.lua:31 (negate if: duplicate module definition must error)
+-- guards Wappi/Core/Registry.lua:31 (negate if: duplicate module definition must error)
 test("mutation b16 registry duplicate module name raises an error", function()
 	local w, _, W = setupClient()
 	local passed = pcall(W.Module, "Core.Registry", {})
@@ -23,7 +23,7 @@ test("mutation b16 registry duplicate module name raises an error", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Registry.lua:54 (negate if: missing dependency reported by CheckModules)
+-- guards Wappi/Core/Registry.lua:54 (negate if: missing dependency reported by CheckModules)
 test("mutation b16 registry CheckModules reports missing dependency", function()
 	local w, _, W = setupClient()
 	W.Module("Test.MissingDep", { "Test.DoesNotExist" })
@@ -41,7 +41,7 @@ test("mutation b16 registry CheckModules reports missing dependency", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Registry.lua:56 (cmp >=-> <: dependency loaded after dependent reported)
+-- guards Wappi/Core/Registry.lua:56 (cmp >=-> <: dependency loaded after dependent reported)
 test("mutation b16 registry CheckModules reports dependency loaded after dependent", function()
 	local w, _, W = setupClient()
 	W.Module("Test.SelfDep", { "Test.SelfDep" })
@@ -57,7 +57,7 @@ test("mutation b16 registry CheckModules reports dependency loaded after depende
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Registry.lua:61 (negate if: partialLoad skips missing W.Mod check)
+-- guards Wappi/Core/Registry.lua:61 (negate if: partialLoad skips missing W.Mod check)
 test("mutation b16 registry CheckModules skips missing W.Mod targets when partialLoad is true", function()
 	local w, _, W = setupClient()
 	W.Mod("Test.UnloadedTarget")
@@ -74,7 +74,7 @@ test("mutation b16 registry CheckModules skips missing W.Mod targets when partia
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Registry.lua:63 (negate if: missing W.Mod target reported when partialLoad is false)
+-- guards Wappi/Core/Registry.lua:63 (negate if: missing W.Mod target reported when partialLoad is false)
 test("mutation b16 registry CheckModules reports missing W.Mod target when partialLoad is false", function()
 	local w, _, W = setupClient()
 	W.Mod("Test.GhostMod")
@@ -91,7 +91,7 @@ test("mutation b16 registry CheckModules reports missing W.Mod target when parti
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Registry.lua:66 (drop statement: problems list is sorted)
+-- guards Wappi/Core/Registry.lua:66 (drop statement: problems list is sorted)
 test("mutation b16 registry CheckModules returns problems in sorted order", function()
 	local w, _, W = setupClient()
 	W.Module("Test.ZMod", { "Test.NoZ" })
@@ -108,10 +108,10 @@ test("mutation b16 registry CheckModules returns problems in sorted order", func
 end)
 
 ---------------------------------------------------------------------------
--- Core.Wrapped (Wuber/Core/Wrapped.lua)
+-- Core.Wrapped (Wappi/Core/Wrapped.lua)
 ---------------------------------------------------------------------------
 
--- guards Wuber/Core/Wrapped.lua:37 (return -> nil: MonthName returns empty string for invalid month)
+-- guards Wappi/Core/Wrapped.lua:37 (return -> nil: MonthName returns empty string for invalid month)
 test("mutation b16 wrapped MonthName returns empty string for out-of-range month", function()
 	local w, _, W = setupClient()
 	local Wrapped = W.Mod("Core.Wrapped")
@@ -120,7 +120,7 @@ test("mutation b16 wrapped MonthName returns empty string for out-of-range month
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Wrapped.lua:142 (cmp >-> >=: Month rejects out-of-range months)
+-- guards Wappi/Core/Wrapped.lua:142 (cmp >-> >=: Month rejects out-of-range months)
 test("mutation b16 wrapped Month returns nil for out-of-range month numbers", function()
 	local w, _, W = setupClient()
 	local Wrapped = W.Mod("Core.Wrapped")
@@ -130,7 +130,7 @@ test("mutation b16 wrapped Month returns nil for out-of-range month numbers", fu
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Wrapped.lua:87 (swap and->or / drop unpaid check: unpaid rides excluded)
+-- guards Wappi/Core/Wrapped.lua:87 (swap and->or / drop unpaid check: unpaid rides excluded)
 test("mutation b16 wrapped Month excludes unpaid rides from rides and spent", function()
 	local w, _, W = setupClient()
 	local Wrapped = W.Mod("Core.Wrapped")
@@ -145,7 +145,7 @@ test("mutation b16 wrapped Month excludes unpaid rides from rides and spent", fu
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Wrapped.lua:97 (cmp <-> >: tie-breaking for topPlace picks alphabetical first)
+-- guards Wappi/Core/Wrapped.lua:97 (cmp <-> >: tie-breaking for topPlace picks alphabetical first)
 test("mutation b16 wrapped Month breaks topPlace ties alphabetically", function()
 	local w, _, W = setupClient()
 	local Wrapped = W.Mod("Core.Wrapped")
@@ -159,14 +159,14 @@ test("mutation b16 wrapped Month breaks topPlace ties alphabetically", function(
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Wrapped.lua:130 (cmp >-> >=: driverMonth ignores 0-click helpers and deduplicates)
+-- guards Wappi/Core/Wrapped.lua:130 (cmp >-> >=: driverMonth ignores 0-click helpers and deduplicates)
 test("mutation b16 wrapped driverMonth counts unique helpers with positive clicks", function()
 	local w, _, W = setupClient()
 	local Wrapped = W.Mod("Core.Wrapped")
 	local a = Wrapped.Range(2026, 8)
 	W.db.drive = W.db.drive or {}
 	W.db.drive.log = {
-		rides = { tostring(a + 100) .. ",5000,Dan,Booty Bay,wuber,5000" },
+		rides = { tostring(a + 100) .. ",5000,Dan,Booty Bay,wappi,5000" },
 		cut = {
 			{ at = a + 120, clicks = { bea = 2, cal = 0 } },
 			{ at = a + 240, clicks = { bea = 1 } },
@@ -178,7 +178,7 @@ test("mutation b16 wrapped driverMonth counts unique helpers with positive click
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Wrapped.lua:181 (cmp ~=->==: savedHow shared is exact, not about)
+-- guards Wappi/Core/Wrapped.lua:181 (cmp ~=->==: savedHow shared is exact, not about)
 test("mutation b16 wrapped Month keeps about false for shared savedHow and true for estimated", function()
 	local w, _, W = setupClient()
 	local Wrapped = W.Mod("Core.Wrapped")
@@ -194,7 +194,7 @@ test("mutation b16 wrapped Month keeps about false for shared savedHow and true 
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Wrapped.lua:183 (cmp ==->~=: only flightExact == 1 adds to flightSaved)
+-- guards Wappi/Core/Wrapped.lua:183 (cmp ==->~=: only flightExact == 1 adds to flightSaved)
 test("mutation b16 wrapped Month adds flightCost to flightSaved only when flightExact is 1", function()
 	local w, _, W = setupClient()
 	local Wrapped = W.Mod("Core.Wrapped")
@@ -209,10 +209,10 @@ test("mutation b16 wrapped Month adds flightCost to flightSaved only when flight
 end)
 
 ---------------------------------------------------------------------------
--- Net.Bounty (Wuber/Net/Bounty.lua)
+-- Net.Bounty (Wappi/Net/Bounty.lua)
 ---------------------------------------------------------------------------
 
--- guards Wuber/Net/Bounty.lua:84 (cmp ~=->==: whole zones rejected by Bounty.Place and Pin)
+-- guards Wappi/Net/Bounty.lua:84 (cmp ~=->==: whole zones rejected by Bounty.Place and Pin)
 test("mutation b16 bounty Place rejects whole zones and accepts towns", function()
 	local w, _, W = setupClient()
 	eq(W.Bounty.Place("Elwynn Forest"), nil, "whole zone is not a valid bounty place")
@@ -223,7 +223,7 @@ test("mutation b16 bounty Place rejects whole zones and accepts towns", function
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:195 (negate if: pinning a place served by an open driver returns served)
+-- guards Wappi/Net/Bounty.lua:195 (negate if: pinning a place served by an open driver returns served)
 test("mutation b16 bounty Pin returns served when an open driver serves that place", function()
 	local w, _, W = setupClient()
 	W.drivers["bea jones"] = { name = "Bea Jones", state = "open", dest = "Booty Bay" }
@@ -233,7 +233,7 @@ test("mutation b16 bounty Pin returns served when an open driver serves that pla
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:216 (negate if: Cancel returns false with no bounty and true with active bounty)
+-- guards Wappi/Net/Bounty.lua:216 (negate if: Cancel returns false with no bounty and true with active bounty)
 test("mutation b16 bounty Cancel returns false when none active and true when active", function()
 	local w, _, W = setupClient()
 	W.db.bounty = nil
@@ -243,7 +243,7 @@ test("mutation b16 bounty Cancel returns false when none active and true when ac
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:284 (cmp ==->~=: watchBounty false ignores incoming W messages)
+-- guards Wappi/Net/Bounty.lua:284 (cmp ==->~=: watchBounty false ignores incoming W messages)
 test("mutation b16 bounty heard ignores incoming wishes when watchBounty is false", function()
 	local w, _, W = setupClient()
 	local BMod = W.Mod("Net.Bounty")
@@ -255,7 +255,7 @@ test("mutation b16 bounty heard ignores incoming wishes when watchBounty is fals
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:299 (cmp <-> >: same sender change accepted after CHANGE_GAP but blocked before)
+-- guards Wappi/Net/Bounty.lua:299 (cmp <-> >: same sender change accepted after CHANGE_GAP but blocked before)
 test("mutation b16 bounty heard enforces CHANGE_GAP for changed wish from same sender", function()
 	local w, _, W = setupClient()
 	local BMod = W.Mod("Net.Bounty")
@@ -271,7 +271,7 @@ test("mutation b16 bounty heard enforces CHANGE_GAP for changed wish from same s
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:338 (cmp <=-> >: outlier pledge above 3x median excluded from high)
+-- guards Wappi/Net/Bounty.lua:338 (cmp <=-> >: outlier pledge above 3x median excluded from high)
 test("mutation b16 bounty Demand excludes outlier pledges above 3x median from high", function()
 	local w, _, W = setupClient()
 	local BMod = W.Mod("Net.Bounty")
@@ -285,7 +285,7 @@ test("mutation b16 bounty Demand excludes outlier pledges above 3x median from h
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:344 (cmp >-> <: Demand sorts most wanted place first)
+-- guards Wappi/Net/Bounty.lua:344 (cmp >-> <: Demand sorts most wanted place first)
 test("mutation b16 bounty Demand sorts places with more riders first", function()
 	local w, _, W = setupClient()
 	local BMod = W.Mod("Net.Bounty")
@@ -300,7 +300,7 @@ test("mutation b16 bounty Demand sorts places with more riders first", function(
 end)
 
 ---------------------------------------------------------------------------
--- Drive.Danger (Wuber/Drive/Danger.lua)
+-- Drive.Danger (Wappi/Drive/Danger.lua)
 ---------------------------------------------------------------------------
 
 local function setupOpenDriver()
@@ -311,7 +311,7 @@ local function setupOpenDriver()
 	return w, c, W, DR
 end
 
--- guards Wuber/Drive/Danger.lua:94 (swap or->and: enemy player who cannot attack or be attacked is not danger)
+-- guards Wappi/Drive/Danger.lua:94 (swap or->and: enemy player who cannot attack or be attacked is not danger)
 test("mutation b16 danger unflagged enemy player who cannot fight is not counted", function()
 	local w, c, _, DR = setupOpenDriver()
 	c.env.UnitIsPlayer = function() return true end
@@ -325,7 +325,7 @@ test("mutation b16 danger unflagged enemy player who cannot fight is not counted
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Danger.lua:109 (cmp <-> >=: fight within GAP does not overwrite fightAt)
+-- guards Wappi/Drive/Danger.lua:109 (cmp <-> >=: fight within GAP does not overwrite fightAt)
 test("mutation b16 danger fought throttles updates within GAP seconds", function()
 	local w, c, _, DR = setupOpenDriver()
 	c.env.UnitIsPlayer = function() return true end
@@ -340,7 +340,7 @@ test("mutation b16 danger fought throttles updates within GAP seconds", function
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Danger.lua:137 (swap and->or: nameplate of fighting enemy while I am in combat raises level 2)
+-- guards Wappi/Drive/Danger.lua:137 (swap and->or: nameplate of fighting enemy while I am in combat raises level 2)
 test("mutation b16 danger DangerPlate raises level 2 only when both driver and enemy are fighting", function()
 	local w, c, _, DR = setupOpenDriver()
 	c.env.UnitIsPlayer = function() return true end
@@ -356,7 +356,7 @@ test("mutation b16 danger DangerPlate raises level 2 only when both driver and e
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Danger.lua:181 (cmp <-> >: level 2 fight expires after FIGHT seconds)
+-- guards Wappi/Drive/Danger.lua:181 (cmp <-> >: level 2 fight expires after FIGHT seconds)
 test("mutation b16 danger MyDanger expires level 2 after FIGHT seconds", function()
 	local w, c, _, DR = setupOpenDriver()
 	c.env.UnitIsPlayer = function() return true end
@@ -369,7 +369,7 @@ test("mutation b16 danger MyDanger expires level 2 after FIGHT seconds", functio
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Danger.lua:189 (cmp <=-> <: DangerWire returns nil when level is 0)
+-- guards Wappi/Drive/Danger.lua:189 (cmp <=-> <: DangerWire returns nil when level is 0)
 test("mutation b16 danger DangerWire returns nil at level 0 and formatted string at level 2", function()
 	local w, c, _, DR = setupOpenDriver()
 	eq(DR.DangerWire(), nil, "nil when level is 0")
@@ -382,7 +382,7 @@ test("mutation b16 danger DangerWire returns nil at level 0 and formatted string
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Danger.lua:203 (cmp <-> >=: DangerHeard clears peer danger on empty field)
+-- guards Wappi/Drive/Danger.lua:203 (cmp <-> >=: DangerHeard clears peer danger on empty field)
 test("mutation b16 danger DangerHeard clears peer danger when field is empty", function()
 	local w, _, _, DR = setupOpenDriver()
 	DR.DangerHeard("bea jones", "2:5:")
@@ -392,7 +392,7 @@ test("mutation b16 danger DangerHeard clears peer danger when field is empty", f
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Danger.lua:225 (cmp >-> <: stale peer danger past PEER_TTL drops to 0)
+-- guards Wappi/Drive/Danger.lua:225 (cmp >-> <: stale peer danger past PEER_TTL drops to 0)
 test("mutation b16 danger DangerLevel ignores stale peer report past PEER_TTL", function()
 	local w, _, _, DR = setupOpenDriver()
 	local origCrew = DR.IsCrewKey
@@ -407,10 +407,10 @@ test("mutation b16 danger DangerLevel ignores stale peer report past PEER_TTL", 
 end)
 
 ---------------------------------------------------------------------------
--- Drive.Kitchen (Wuber/Drive/Kitchen.lua)
+-- Drive.Kitchen (Wappi/Drive/Kitchen.lua)
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Kitchen.lua:59 (return -> true: non-numeric version rejected by RiderVersionOk)
+-- guards Wappi/Drive/Kitchen.lua:59 (return -> true: non-numeric version rejected by RiderVersionOk)
 test("mutation b16 kitchen RiderVersionOk rejects empty or non-numeric versions", function()
 	local w, _, W = setupClient()
 	local DR = W.Drive
@@ -419,7 +419,7 @@ test("mutation b16 kitchen RiderVersionOk rejects empty or non-numeric versions"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Kitchen.lua:62 (cmp >-> <: RiderVersionOk compares major.minor.patch properly)
+-- guards Wappi/Drive/Kitchen.lua:62 (cmp >-> <: RiderVersionOk compares major.minor.patch properly)
 test("mutation b16 kitchen RiderVersionOk enforces minimum version 2.3.0", function()
 	local w, _, W = setupClient()
 	local DR = W.Drive
@@ -429,7 +429,7 @@ test("mutation b16 kitchen RiderVersionOk enforces minimum version 2.3.0", funct
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Kitchen.lua:79 (cmp ~=->==: caster excluded from tapped helper count)
+-- guards Wappi/Drive/Kitchen.lua:79 (cmp ~=->==: caster excluded from tapped helper count)
 test("mutation b16 kitchen KitchenSend excludes caster from tapped helper count", function()
 	local w, _, W = setupClient()
 	local DR = W.Drive
@@ -438,7 +438,7 @@ test("mutation b16 kitchen KitchenSend excludes caster from tapped helper count"
 	DR.NetDriver = function() return true end
 	W.SendRitual = function(_, _, _, tapped) gotTapped = tapped end
 	local cust = {
-		wuberRide = "r-help-1", wuberBuyer = "Dan-Realm", wuberVer = "2.3.0",
+		wappiRide = "r-help-1", wappiBuyer = "Dan-Realm", wappiVer = "2.3.0",
 		caster = "ana smith", helps = { ["ana smith"] = true, ["bea jones"] = true, ["cal brown"] = true },
 	}
 	DR.KitchenSend(cust, "h")
@@ -447,7 +447,7 @@ test("mutation b16 kitchen KitchenSend excludes caster from tapped helper count"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Kitchen.lua:104 (swap or->and: phases q and t clear caster name)
+-- guards Wappi/Drive/Kitchen.lua:104 (swap or->and: phases q and t clear caster name)
 test("mutation b16 kitchen KitchenSend sends empty caster for q and t phases", function()
 	local w, _, W = setupClient()
 	local DR = W.Drive
@@ -456,7 +456,7 @@ test("mutation b16 kitchen KitchenSend sends empty caster for q and t phases", f
 	DR.NetDriver = function() return true end
 	W.SendRitual = function(_, _, _, _, _, caster) gotCaster = caster end
 	local cust = {
-		wuberRide = "r-qt-1", wuberBuyer = "Dan-Realm", wuberVer = "2.3.0",
+		wappiRide = "r-qt-1", wappiBuyer = "Dan-Realm", wappiVer = "2.3.0",
 		caster = W.myKey,
 	}
 	DR.KitchenSend(cust, "q")
@@ -465,7 +465,7 @@ test("mutation b16 kitchen KitchenSend sends empty caster for q and t phases", f
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Kitchen.lua:112 (swap or->and: duplicate sig suppressed and MAX cap enforced)
+-- guards Wappi/Drive/Kitchen.lua:112 (swap or->and: duplicate sig suppressed and MAX cap enforced)
 test("mutation b16 kitchen KitchenSend suppresses duplicate signature", function()
 	local w, _, W = setupClient()
 	local DR = W.Drive
@@ -473,7 +473,7 @@ test("mutation b16 kitchen KitchenSend suppresses duplicate signature", function
 	local count = 0
 	DR.NetDriver = function() return true end
 	W.SendRitual = function() count = count + 1 end
-	local cust = { wuberRide = "r-dup-1", wuberBuyer = "Dan-Realm", wuberVer = "2.3.0" }
+	local cust = { wappiRide = "r-dup-1", wappiBuyer = "Dan-Realm", wappiVer = "2.3.0" }
 	eq(DR.KitchenSend(cust, "q"), true, "first send goes")
 	w:advance(2)
 	eq(DR.KitchenSend(cust, "q"), nil, "duplicate sig suppressed")
@@ -482,14 +482,14 @@ test("mutation b16 kitchen KitchenSend suppresses duplicate signature", function
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Kitchen.lua:114 (cmp >=-> <: s phase bypasses GAP while h phase is held)
+-- guards Wappi/Drive/Kitchen.lua:114 (cmp >=-> <: s phase bypasses GAP while h phase is held)
 test("mutation b16 kitchen KitchenSend holds h within GAP but sends s immediately", function()
 	local w, _, W = setupClient()
 	local DR = W.Drive
 	local origNet, origSend = DR.NetDriver, W.SendRitual
 	DR.NetDriver = function() return true end
 	W.SendRitual = function() end
-	local cust = { wuberRide = "r-gap-1", wuberBuyer = "Dan-Realm", wuberVer = "2.3.0" }
+	local cust = { wappiRide = "r-gap-1", wappiBuyer = "Dan-Realm", wappiVer = "2.3.0" }
 	eq(DR.KitchenSend(cust, "q"), true, "initial q sent")
 	eq(DR.KitchenSend(cust, "h"), "held", "h within GAP is held")
 	eq(DR.KitchenSend(cust, "s"), true, "s bypasses GAP and sends immediately")
@@ -498,10 +498,10 @@ test("mutation b16 kitchen KitchenSend holds h within GAP but sends s immediatel
 end)
 
 ---------------------------------------------------------------------------
--- Drive.Trade (Wuber/Drive/Trade.lua)
+-- Drive.Trade (Wappi/Drive/Trade.lua)
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Trade.lua:105 (drop not t.giving: trade is not ready when driver puts gold in)
+-- guards Wappi/Drive/Trade.lua:105 (drop not t.giving: trade is not ready when driver puts gold in)
 test("mutation b16 trade TradeUpdate sets ready false when driver is giving gold", function()
 	local w, c, W = setupClient()
 	local DR = W.Drive
@@ -520,7 +520,7 @@ test("mutation b16 trade TradeUpdate sets ready false when driver is giving gold
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Trade.lua:124 (negate if: TRADE_SHOW in raid mode leaves DR.trade nil)
+-- guards Wappi/Drive/Trade.lua:124 (negate if: TRADE_SHOW in raid mode leaves DR.trade nil)
 test("mutation b16 trade TRADE_SHOW ignores trade in raid mode", function()
 	local w, c, W = setupClient()
 	local DR = W.Drive
@@ -532,7 +532,7 @@ test("mutation b16 trade TRADE_SHOW ignores trade in raid mode", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Trade.lua:146 (negate if: failed trade is never counted by TradeDone)
+-- guards Wappi/Drive/Trade.lua:146 (negate if: failed trade is never counted by TradeDone)
 test("mutation b16 trade TradeDone ignores trade marked failed", function()
 	local w, _, W = setupClient()
 	local DR = W.Drive
@@ -542,7 +542,7 @@ test("mutation b16 trade TradeDone ignores trade marked failed", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Trade.lua:152 (arith -> +: change given back is subtracted from payment)
+-- guards Wappi/Drive/Trade.lua:152 (arith -> +: change given back is subtracted from payment)
 test("mutation b16 trade TradeDone subtracts driver change from counted amount", function()
 	local w, _, W = setupClient()
 	local DR = W.Drive
@@ -559,7 +559,7 @@ test("mutation b16 trade TradeDone subtracts driver change from counted amount",
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Trade.lua:160 (negate if: gold from a crew member is not counted as summon payment)
+-- guards Wappi/Drive/Trade.lua:160 (negate if: gold from a crew member is not counted as summon payment)
 test("mutation b16 trade TradeDone ignores gold traded from a crew member", function()
 	local w, _, W = setupClient()
 	local DR = W.Drive
@@ -577,7 +577,7 @@ test("mutation b16 trade TradeDone ignores gold traded from a crew member", func
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Trade.lua:199 (swap and->or: TRADE_CLOSED sets closedBoth only when both accepted)
+-- guards Wappi/Drive/Trade.lua:199 (swap and->or: TRADE_CLOSED sets closedBoth only when both accepted)
 test("mutation b16 trade TRADE_CLOSED sets closedBoth only when both sides accepted", function()
 	local w, c, W = setupClient()
 	local DR = W.Drive
@@ -590,7 +590,7 @@ test("mutation b16 trade TRADE_CLOSED sets closedBoth only when both sides accep
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Trade.lua:229 (cmp >-> <: ERR_TRADE_COMPLETE more than 5s after close is ignored)
+-- guards Wappi/Drive/Trade.lua:229 (cmp >-> <: ERR_TRADE_COMPLETE more than 5s after close is ignored)
 test("mutation b16 trade UI_INFO_MESSAGE ignores trade complete more than 5s after close", function()
 	local w, c, W = setupClient()
 	local DR = W.Drive

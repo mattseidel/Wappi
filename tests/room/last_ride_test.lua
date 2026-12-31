@@ -52,8 +52,8 @@ test("last ride: the question before raid summons (3.0.3: Stop asks nothing) has
 
 	D.SetMode("raid")
 	w:advance(1)
-	local dlg = a.env.StaticPopupDialogs and a.env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-	local shown = a.env.StaticPopup_FindVisible and a.env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS")
+	local dlg = a.env.StaticPopupDialogs and a.env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+	local shown = a.env.StaticPopup_FindVisible and a.env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS")
 	ok(dlg and shown, "the question is shown for 1 unfinished rider")
 	eq(dlg and dlg.text, "1 rider is still with you. Stop anyway?", "only unfinished rider counted")
 	eq(dlg and dlg.button1, "Last ride", "button1 is Last ride")
@@ -61,7 +61,7 @@ test("last ride: the question before raid summons (3.0.3: Stop asks nothing) has
 	eq(dlg and dlg.button3, "Yes", "button3 is Yes")
 
 	-- Cancel keeps open and does not start Last ride
-	a.env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+	a.env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 	dlg.OnCancel()
 	w:advance(1)
 	ok(DR.IsOpen(), "Cancel keeps driver open")
@@ -70,8 +70,8 @@ test("last ride: the question before raid summons (3.0.3: Stop asks nothing) has
 	-- Last ride keeps open and turns Last ride on
 	D.SetMode("raid")
 	w:advance(1)
-	dlg = a.env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-	a.env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+	dlg = a.env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+	a.env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 	dlg.OnAccept()
 	w:advance(1)
 	ok(DR.IsOpen(), "Last ride keeps driver open")
@@ -80,8 +80,8 @@ test("last ride: the question before raid summons (3.0.3: Stop asks nothing) has
 	-- Yes (OnAlt) closes and goes over
 	D.SetMode("raid")
 	w:advance(1)
-	dlg = a.env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-	a.env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+	dlg = a.env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+	a.env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 	dlg.OnAlt()
 	w:advance(1)
 	ok(not DR.IsOpen(), "Yes closes at once")
@@ -124,7 +124,7 @@ test("last ride: refuses whisper, public, relay, and app request (declined busy)
 	-- Crew relay refused
 	eq(DR.Request("Whisp Rider", "relay", "summon"), nil, "relay DR.Request refused")
 
-	-- Wuber app request declined with busy
+	-- Wappi app request declined with busy
 	local declinedReason
 	local origDecline = a.W.DeclineRequest
 	a.W.DeclineRequest = function(id, reason, buyer)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wuber 3.0.0: the pictures of a gifted ride (Wuber/UI/Gift.lua): a wrapped present in parts, and wrapping paper for a card.
+"""Wappi 3.0.0: the pictures of a gifted ride (Wappi/UI/Gift.lua): a wrapped present in parts, and wrapping paper for a card.
 
     python tools/make_gift_media.py [--preview PNG]
 
@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_media as mm
 
 SS = 5  # drawn this many times larger, then brought down
-# name -> x, y, w, h in gift.tga (the same numbers stand in Wuber/UI/Gift.lua)
+# name -> x, y, w, h in gift.tga (the same numbers stand in Wappi/UI/Gift.lua)
 CELLS = {"body": (0, 0, 256, 224), "lid": (256, 0, 256, 128), "bow": (256, 128, 256, 160), "fan": (0, 224, 256, 288),
          "curl1": (256, 288, 64, 64), "curl2": (320, 288, 64, 64), "slip1": (384, 288, 64, 64), "slip2": (448, 288, 64, 64),
          "coin": (256, 352, 96, 96), "spool": (352, 352, 160, 96), "tail": (256, 448, 96, 64)}
@@ -90,7 +90,7 @@ def face(img, side, a, b, high, seed, rnd=2.0, stars=True, band=(0.39, 0.61)):
     y0, y1 = min(a[1], b[1]), max(a[1], b[1]) + high
     whole = mask(img.size, quad, rnd=rnd)
     lay(img, whole, ramp(img.size, y0, y1, *VIOLET[side]))
-    if stars:  # Wuber's little four-pointed stars, printed on the paper
+    if stars:  # Wappi's little four-pointed stars, printed on the paper
         pr = Image.new("L", img.size, 0)
         d = ImageDraw.Draw(pr)
         for i in range(5):

@@ -81,22 +81,22 @@ test("player lib: it finds the drawn button of every invisible one by the button
 	T.goOnline(d)
 	T.openConfirm(r, "anita lift")
 	w:advance(1.5)
-	local slots, src = r.W.UI.SlotButtons(), assert(io.open(H.root .. "/Wuber/UI/Secure.lua", "rb"))
+	local slots, src = r.W.UI.SlotButtons(), assert(io.open(H.root .. "/Wappi/UI/Secure.lua", "rb"))
 	local code = src:read("*a")
 	src:close()
 	ok(slots.request, "control: the page draws Request")
 	eq(P.request(r), slots.request, "P.request is that button")
 	-- (each button that Secure.lua makes: its name in the game and its slot)
 	local seen = 0
-	for name in code:gmatch('makeSecure%("(Wuber%a+Button)"') do
+	for name in code:gmatch('makeSecure%("(Wappi%a+Button)"') do
 		seen = seen + 1
 		ok(pcall(P.slot, r, name), "the library knows " .. name)
 	end
-	for name in code:gmatch('advertButton%("(Wuber%a+Button)"') do
+	for name in code:gmatch('advertButton%("(Wappi%a+Button)"') do
 		seen = seen + 1
 		ok(pcall(P.slot, r, name), "the library knows " .. name)
 	end
 	ok(seen >= 10, "control: ten buttons at least are read from the code (" .. seen .. ")")
-	ok(not pcall(P.slot, r, "WuberNoSuchButton"), "a name nobody knows is an error, not an empty place")
+	ok(not pcall(P.slot, r, "WappiNoSuchButton"), "a name nobody knows is an error, not an empty place")
 	T.clean(w)
 end)

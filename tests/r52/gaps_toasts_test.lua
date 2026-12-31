@@ -1,12 +1,12 @@
--- Tests of UI.Toasts (Wuber/UI/Toasts.lua). Loaded by tests/run.lua with its helper table T.
+-- Tests of UI.Toasts (Wappi/UI/Toasts.lua). Loaded by tests/run.lua with its helper table T.
 -- Final home: tests/ui/toasts_test.lua; add it to the per-module list in tests/run.lua.
 -- Pins: UI.Toast (nil or malformed text shows nothing, a repeat inside 2 s is not shown twice, one toast at a time,
 -- Pins:   each kind stays its own number of seconds, the sticky portal toast is not pushed off by a lesser one);
 -- Pins: the toast's look per kind (the '!' mark for warn and error, a glyph for the rest, an unknown kind looks like info);
--- Pins: a click runs the toast's action once and the toast is already gone when it runs; no action opens Wuber;
+-- Pins: a click runs the toast's action once and the toast is already gone when it runs; no action opens Wappi;
 -- Pins: UI.UndoToast / UI.UndoPending (the Undo button and a click on the toast run it once; no function, no Undo);
 -- Pins: UI.ChatBox, UI.ClearOfChat, UI.HudBoxes, UI.ClearOfHud (what counts as in the way, and where a box goes instead).
--- Why it matters to a player: toasts are how Wuber says "your driver accepted", "click the portal" and "3 settings reset".
+-- Why it matters to a player: toasts are how Wappi says "your driver accepted", "click the portal" and "3 settings reset".
 -- If they broke, the rider would miss the portal call, see the same line twice or one over the chat box, or lose an Undo.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -152,10 +152,10 @@ test("ui.toasts: a click runs the toast's action once, with the toast already go
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("ui.toasts: a click on a toast with no action opens Wuber", function()
+test("ui.toasts: a click on a toast with no action opens Wappi", function()
 	local w, r, UI = world()
 	if UI.IsShown() then UI.Toggle(false) w:advance(1.5) end
-	ok(not UI.IsShown(), "control: Wuber is closed")
+	ok(not UI.IsShown(), "control: Wappi is closed")
 	local t = UI.Toast("Just a note", "info")
 	t:GetScript("OnClick")(t)
 	w:advance(1)

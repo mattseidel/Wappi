@@ -1,7 +1,7 @@
--- Wuber 2.4 fix round 3, group E, part 3: the Soul Shard as a second proof that a summon went out. The ritual watcher
+-- Wappi 2.4 fix round 3, group E, part 3: the Soul Shard as a second proof that a summon went out. The ritual watcher
 -- (Drive/Cast.lua) has one verdict it gets wrong for want of proof: on a client that has told it before when a helper
 -- clicks the portal (opts.helpSeen), a channel that ends with no helper heard is "nothing was summoned". Two helpers
--- without Wuber who click within a moment of each other are never heard (a hold counts from 2 s), so a summon that DID
+-- without Wappi who click within a moment of each other are never heard (a hold counts from 2 s), so a summon that DID
 -- go out was reported failed: the rider went back to "summon again" with a summon box up. A shard that was still in
 -- the bag a second into the channel and is gone when the channel ends settles it: the summon went out.
 -- Sources (ideas only): the addon-learning notes FAKE-GAME-HINTS 39, LEARN-REPORT lesson 9 (TimbersRaidSummoner.lua:3100-3112,
@@ -30,7 +30,7 @@ local function setup(worldOpts)
 	DR.opts().helpSeen = lock.W.Build()
 	local c = DR.Find("Dan Moss")
 	ok(c and c.state == "joined", "Dan is in the group, ready to summon: " .. tostring(c and c.state))
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.WappiDriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	return w, lock, DR, c, b
 end
@@ -45,7 +45,7 @@ local function ends(w)
 	return table.concat(out, ",")
 end
 
-test("v24 f3 e shard proof: two quick helpers without Wuber, nobody heard, but the shard went: the summon is reported sent", function()
+test("v24 f3 e shard proof: two quick helpers without Wappi, nobody heard, but the shard went: the summon is reported sent", function()
 	local w, lock, DR, c, b = setup()
 	local shards = w:player(ANITA).shards
 	lock:click(b)
@@ -53,7 +53,7 @@ test("v24 f3 e shard proof: two quick helpers without Wuber, nobody heard, but t
 	eq(c.state, "summoning", "the ritual runs")
 	eq(w:player(ANITA).shards, shards, "the shard is still there mid-channel")
 	ok(w:clickPortal("Bob Helper"), "Bob clicks the portal")
-	ok(w:clickPortal("Bo Second"), "Bo clicks at once: neither held it for 2 s, neither has Wuber")
+	ok(w:clickPortal("Bo Second"), "Bo clicks at once: neither held it for 2 s, neither has Wappi")
 	w:advance(2.5)
 	eq(#w.summons, 1, "the summon went out")
 	eq(w:player(ANITA).shards, shards - 1, "and its shard is gone")

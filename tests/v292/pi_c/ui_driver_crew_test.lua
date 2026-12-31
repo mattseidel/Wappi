@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- 20261220-235910-H-Wuber-UI-Driver-Crew-lua.lua
+-- 20261220-235910-H-Wappi-UI-Driver-Crew-lua.lua
 local function screen(c) return c.W.Mod("UI.Driver.Screens").st.screens.crew end
 
 test("v292 pi UI.Driver.Crew: leave confirmation timer from an earlier click does not cancel a new one", function()
@@ -46,7 +46,7 @@ test("v292 pi UI.Driver.Crew: leave confirmation timer from an earlier click doe
 	T.clean(w)
 end)
 
--- 20261219-111132-H-Wuber-UI-Driver-Crew-lua.lua
+-- 20261219-111132-H-Wappi-UI-Driver-Crew-lua.lua
 test("v292 pi UI.Driver.Crew: Warlocks' part slider syncs quietly when drive.cutCaster changes", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })

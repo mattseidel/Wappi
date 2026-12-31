@@ -8,7 +8,7 @@ local function setup()
 	w:advance(15)
 	local W = r.W
 	W.drivers = W.drivers or {}
-	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wuber", heard = r.env.GetTime() }
+	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wappi", heard = r.env.GetTime() }
 	return w, r, W
 end
 

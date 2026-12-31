@@ -5,7 +5,7 @@
 --   simple, closed, short (the crew is not in the group), paused, auto ("away" "flight" "instance" "crew"), helper, me (a class other than
 --   Warlock is told in the declaration), pioneer (its number)
 --   last (riders to go on a last ride), left (minutes left of the raid end card's 15)
---   price, dest, places (2 or more: one price for so many places), hour (WUBER HOUR), today = { rides, copper }, shards
+--   price, dest, places (2 or more: one price for so many places), hour (WAPPI HOUR), today = { rides, copper }, shards
 --   advert: "ready" "due" "wait" "channel" "crew" "spam" "combat"
 --   plan = { title, sub, color, size }: what the big button says. next: the rider that Skip or Gift ride is about, S.rider(...)
 --   raid = { run, lead (false: neither lead nor assist), locks = { member }, queue = { raider }, away = { raider }, tonight, paused }
@@ -41,7 +41,7 @@ S.PLANS = {
 	paused = { title = "Paused", sub = "Click here to take riders again", color = "wait" },
 }
 
-local AD = { channel = "2. Trade", index = 2, macro = "/2 [Wuber] Summons to Undercity 2g", text = "[Wuber] Summons to Undercity 2g" }
+local AD = { channel = "2. Trade", index = 2, macro = "/2 [Wappi] Summons to Undercity 2g", text = "[Wappi] Summons to Undercity 2g" }
 
 local function adverts(W, DR, D, kind)
 	local why = { wait = { "wait", 700 }, channel = { "channel" }, spam = { "spam" }, crew = { "crew" }, combat = { "combat" } }
@@ -53,7 +53,7 @@ local function adverts(W, DR, D, kind)
 	D.realPlan = D.realPlan or D.AdvertPlan -- (one window may be given one state after the other)
 	D.AdvertPlan = kind == "crew" and function() return nil, "crew" end or D.realPlan
 	DR.NextAd, DR.AdvertText = always(nil), always(nil)
-	DR.AdvertDue, DR.WuberHourAdvertDue = always(kind == "due"), always(false)
+	DR.AdvertDue, DR.WappiHourAdvertDue = always(kind == "due"), always(false)
 end
 
 local function scrolls(DR, list)
@@ -122,7 +122,7 @@ function S.data(g)
 		return out
 	end
 	DR.Shards = always(d.shards or 14)
-	DR.WuberHourActive = always(d.hour == true)
+	DR.WappiHourActive = always(d.hour == true)
 	ch.price = d.price or 10000 -- (nobody drives for less than 1g)
 	DR.EffectivePrice = always(d.price or 10000)
 	W.DestHere = always(d.dest or "Undercity")
@@ -161,7 +161,7 @@ function S.data(g)
 	DR.Mode = DR.realMode
 	if d.raid then S.raid(g, d.raid) end
 	-- (nothing of consolebody's: its cards have scenes of their own)
-	D.ShowRaidCard, D.ShowWuberHourCard = always(false), always(false)
+	D.ShowRaidCard, D.ShowWappiHourCard = always(false), always(false)
 	DR.LeftUnpaidList, DR.LeftEarlyList, DR.DangerLevel = always({}), always({}), always(0)
 	W.Bounty.Demand, W.BusyZones.Summary = always({}), always(nil)
 	W.CommunityAvailable = always(false)

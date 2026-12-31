@@ -2,7 +2,7 @@
 -- itself and says what an entry looks like. `at` is the place in the tour: a shot finds the game as the shot before left it.
 local TOUR = {}
 
--- (2.6.0) the Wuber Eats card's scenes live in their own file
+-- (2.6.0) the Wappi Eats card's scenes live in their own file
 TOUR[#TOUR + 1] = { at = 310, file = "eats_screens.lua" }
 
 return TOUR

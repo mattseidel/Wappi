@@ -1,6 +1,6 @@
 -- Version 3: two players who could click stand in the driver's group and are not in the crew. The Drive tab, "Can riders see you?"
 -- and the pause say so by name, and one button takes them as helpers at once: they click the portal and count from that moment. Who has
--- Wuber is asked once, and with their Yes their own window is in the crew too. Only by the driver's click; a rider is never offered;
+-- Wappi is asked once, and with their Yes their own window is in the crew too. Only by the driver's click; a rider is never offered;
 -- nobody counts before that click. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -10,13 +10,13 @@ local SPOT = "Undercity"
 local BOTH = "In your group but not in your crew yet: Bea Jones, Cal Brown."
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Ana drives; Bea has Wuber (o.bea) or not, Cal and Dee do not
+-- Ana drives; Bea has Wappi (o.bea) or not, Cal and Dee do not
 local function setup(o)
 	o = o or {}
 	local crew = {}
 	for _, name in ipairs(o.crew or {}) do crew[#crew + 1] = { name = name, role = "helper", app = false } end
 	local w = T.newWorld()
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = {
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = { [key(ANA)] = {
 		captain = o.captain or "", wizard = true, welcomed = true, crew = crew, mode = o.mode } } } } })
 	a.crewRule = true
 	local b = o.bea and w:addClient(BEA, { spot = SPOT, class = "MAGE" }) or nil
@@ -78,14 +78,14 @@ test("mark crew 1: closed, the Ready card names who is here; one click takes the
 	a:clickOn(btn)
 	w:advance(1)
 	ok(DR.CrewEntry(key(BEA)) ~= nil and DR.CrewEntry(key(CAL)) ~= nil, "both are helpers now")
-	eq(DR.CrewEntry(key(CAL)).app, false, "Cal is a helper without Wuber")
+	eq(DR.CrewEntry(key(CAL)).app, false, "Cal is a helper without Wappi")
 	eq(DR.CrewHere(), 3, "three can click")
 	eq(#DR.char().crew, 2, "these two and nobody else")
 	eq(DR.CrewGuests(), nil, "nothing left to say")
 	eq(crewLine(DR), nil, "the crew line is no hindrance any more")
 	redraw(w, a)
 	eq(pill(a, "Add to crew"), nil, "the button is gone")
-	-- Bea has Wuber: one card, and her Yes puts her own window in the crew
+	-- Bea has Wappi: one card, and her Yes puts her own window in the crew
 	w:advance(3)
 	eq(DR.offers[key(BEA)] and DR.offers[key(BEA)].state, "waiting", "Bea is asked")
 	b.W.Drive.AnswerOffer(ANA, true)
@@ -150,7 +150,7 @@ test("mark crew 3: a rider is never offered as crew: booked, invited, by whisper
 	cust({ state = "arrived", walked = true })
 	eq(names(DR.CrewGuests()), BEA .. "," .. CAL, "nor one who stood here all along")
 	for what, more in pairs({
-		booked = { source = "wuber", wuberRide = "abcdef" }, invited = { source = "public", invitedAt = 1 }, manual = { source = "manual" },
+		booked = { source = "wappi", wappiRide = "abcdef" }, invited = { source = "public", invitedAt = 1 }, manual = { source = "manual" },
 		whispered = { source = "whisper" }, lead = { state = "lead", source = "whisper" }, asks = { msg = "summon pls" },
 		paid = { state = "paid", paid = 10000 }, done = { state = "done" }, gift = { gifted = true }, summoned = { tries = 1 }, landed = { state = "arrived" },
 	}) do
@@ -224,7 +224,7 @@ test("mark crew 5: raid summons, a crew member, a helper and a full crew see not
 	T.clean(w2)
 end)
 
-test("mark crew 6: a Warlock without Wuber can summon at once, as from the Crew page", function()
+test("mark crew 6: a Warlock without Wappi can summon at once, as from the Crew page", function()
 	local w, a, DR = setup({ lock = true, group = { ANA, BEA } })
 	ok(DR.AddCrewGuests(DR.CrewGuests().sig), "added")
 	eq(DR.CrewEntry(key(BEA)).role, "lock", "a Warlock")

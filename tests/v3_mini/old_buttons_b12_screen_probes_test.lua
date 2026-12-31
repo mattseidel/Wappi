@@ -13,7 +13,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 3. Wuber/UI/Driver/Mini.lua
+-- 3. Wappi/UI/Driver/Mini.lua
 ---------------------------------------------------------------------------
 
 local function showCrewOffer(ctx, fromName)

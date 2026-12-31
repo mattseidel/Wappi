@@ -24,7 +24,7 @@ end
 -- the Living Themes files load as empty chunks, as after a /reload with the old file list
 local function oldFileList(addon, file, text)
 	local f = file:gsub("\\", "/")
-	if addon == "Wuber" and (f:find("^Theme/Skins/") or f:find("^FX/Living/")) then return "" end
+	if addon == "Wappi" and (f:find("^Theme/Skins/") or f:find("^FX/Living/")) then return "" end
 	return text
 end
 
@@ -35,7 +35,7 @@ end
 for _, id in ipairs(SKINS) do
 	test("living default: a chosen skin (" .. id .. ") is kept by the next login", function()
 		local w = T.newWorld()
-		local c = client(w, { Wuber = { theme = id, quickSetupDone = true } })
+		local c = client(w, { Wappi = { theme = id, quickSetupDone = true } })
 		T.settle(w)
 		eq(c.W.db.theme, id, "db.theme still " .. id .. " after InitDB")
 		eq(c.W.Theme.activeTheme, id, "the skin is the active look")
@@ -45,7 +45,7 @@ end
 
 test("living default: a skin chosen in Settings comes back after a /reload", function()
 	local w = T.newWorld()
-	local c = client(w, { Wuber = { quickSetupDone = true } })
+	local c = client(w, { Wappi = { quickSetupDone = true } })
 	T.settle(w)
 	c.W.Theme.SetTheme("fel_fire")
 	eq(c.W.db.theme, "fel_fire", "chosen")
@@ -58,7 +58,7 @@ end)
 
 test("living default: an unknown theme id still falls back to classic", function()
 	local w = T.newWorld()
-	local c = client(w, { Wuber = { theme = "no_such_look", quickSetupDone = true } })
+	local c = client(w, { Wappi = { theme = "no_such_look", quickSetupDone = true } })
 	T.settle(w)
 	eq(c.W.db.theme, "classic", "unknown id reset")
 	T.clean(w)
@@ -66,7 +66,7 @@ end)
 
 test("living default: /reload with the old file list keeps the saved skin and shows classic colours, no errors", function()
 	local w = T.newWorld()
-	local c = client(w, { Wuber = { theme = "fel_fire", quickSetupDone = true } }, oldFileList)
+	local c = client(w, { Wappi = { theme = "fel_fire", quickSetupDone = true } }, oldFileList)
 	T.settle(w)
 	ok(not skinRegistered(c), "the skin files are not loaded in this window")
 	eq(c.W.db.theme, "fel_fire", "the saved choice is not overwritten")
@@ -87,19 +87,19 @@ test("living default: /reload with the old file list keeps the saved skin and sh
 end)
 
 test("living default: the setup card never opens by itself, fresh profile or existing profile", function()
-	for _, saved in ipairs({ false, { Wuber = { theme = "night", advanced = false, tipsSeen = {} } }, { Wuber = { quickSetupDone = false } } }) do
+	for _, saved in ipairs({ false, { Wappi = { theme = "night", advanced = false, tipsSeen = {} } }, { Wappi = { quickSetupDone = false } } }) do
 		local w = T.newWorld()
 		local c = client(w, saved or nil)
 		T.settle(w)
 		w:advance(60)
-		local f = c.env.WuberQuickSetupFrame
-		ok(f == nil or not f:IsShown(), "WuberQuickSetupFrame not shown")
+		local f = c.env.WappiQuickSetupFrame
+		ok(f == nil or not f:IsShown(), "WappiQuickSetupFrame not shown")
 		eq(c.W.UI.QuickSetup.IsShown(), false, "QuickSetup.IsShown")
 		T.clean(w)
 	end
 end)
 
-test("living default: /wuber theme setup still opens the setup card", function()
+test("living default: /wappi theme setup still opens the setup card", function()
 	local w = T.newWorld()
 	local c = client(w)
 	T.settle(w)
@@ -112,7 +112,7 @@ end)
 
 test("living default: a player who never opens the skin setting sees exactly what they see today", function()
 	for _, case in ipairs({ { name = "fresh", saved = nil, theme = "classic" },
-		{ name = "night", saved = { Wuber = { theme = "night", quickSetupDone = true } }, theme = "night" } }) do
+		{ name = "night", saved = { Wappi = { theme = "night", quickSetupDone = true } }, theme = "night" } }) do
 		local w = T.newWorld()
 		local c = client(w, case.saved)
 		T.settle(w)

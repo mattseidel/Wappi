@@ -5,7 +5,7 @@ local test, ok, eq = T.test, T.ok, T.eq
 
 local function setup(spot)
 	local w = T.newWorld()
-	local c = w:addClient(T.BOB, { spot = spot, class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient(T.BOB, { spot = spot, class = "MAGE", addons = { "Wappi" } })
 	w:advance(2)
 	return w, c.W, c.env
 end

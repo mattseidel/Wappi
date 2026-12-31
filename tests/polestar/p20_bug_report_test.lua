@@ -55,11 +55,11 @@ end)
 test("polestar p20: the report names the other addons", function()
 	local w, r = world()
 	stubAddons(r, {
-		{ name = "Wuber", loaded = true }, { name = "Bagnon", loaded = true },
+		{ name = "Wappi", loaded = true }, { name = "Bagnon", loaded = true },
 		{ name = "Details", loaded = true }, { name = "Sleeper", loaded = false },
 	})
 	local text = r.W.UI.Bug.Report("x")
-	ok(text:find("Other addons: 2 loaded", 1, true), "count of the others, not Wuber, not unloaded")
+	ok(text:find("Other addons: 2 loaded", 1, true), "count of the others, not Wappi, not unloaded")
 	ok(text:find("Bagnon", 1, true) and text:find("Details", 1, true), "folder names listed")
 	ok(not text:find("Sleeper", 1, true), "an addon that is not loaded is not listed")
 end)

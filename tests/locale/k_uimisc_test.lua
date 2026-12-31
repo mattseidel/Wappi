@@ -25,7 +25,7 @@ local function germanClient(w)
 	local r = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = "deDE", languageOn = true,
 		allowMissing = not T.HAVE_UI,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end })
 	T.settle(w)
@@ -40,7 +40,7 @@ local function englishClient(w)
 	return r
 end
 
--- what a /wuber command prints
+-- what a /wappi command prints
 local function said(W, cmd)
 	local out, old = {}, W.Print
 	W.Print = function(t) out[#out + 1] = tostring(t) end

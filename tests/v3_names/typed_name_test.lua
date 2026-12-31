@@ -1,6 +1,6 @@
 -- (3.0.0) A driver's typed service name keeps its letters: with marks, Greek, Cyrillic, Korean, Chinese, as the game's fonts have them. What stays
 -- refused: words of gold sellers in letters that look like others, and the name of another driver, a founder or a VIG written so. An older
--- Wuber that hears one does what it does with any text.
+-- Wappi that hears one does what it does with any text.
 -- Made-up names. Loaded by tests/run.lua with its helper table T.   Run: lua5.1 tests/run.lua --files=v3_names/typed_name_test
 local T = ...
 if not T.HAVE_UI then return end
@@ -42,7 +42,7 @@ test("v3 typed name: a driver types it, a rider reads it, 2.9.12 does what it do
 		local w = T.newWorld()
 		local d = T.driver(w, "Ana Smith")
 		local r = T.rider(w, T.TESTCHAR)
-		local old = dir and Swarm.addClient(w, "Olda Rider", { light = true, addonDirs = { Wuber = dir } })
+		local old = dir and Swarm.addClient(w, "Olda Rider", { light = true, addonDirs = { Wappi = dir } })
 		T.settle(w)
 		eq(d.W.Drive.SetService(p[1]), true, "saved")
 		eq(d.W.Char().service, p[1], "as typed")

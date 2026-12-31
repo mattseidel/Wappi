@@ -4,11 +4,11 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Driver/Wizard.lua guards
+-- Wappi/UI/Driver/Wizard.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Wizard.lua:464 (cmp ==->~=: SaveSummoners calls DR.SetSummoners when present)
--- guards Wuber/UI/Driver/Wizard.lua:467 (local value -> nil: SaveSummoners writes Char().summoners when SetSummoners absent)
+-- guards Wappi/UI/Driver/Wizard.lua:464 (cmp ==->~=: SaveSummoners calls DR.SetSummoners when present)
+-- guards Wappi/UI/Driver/Wizard.lua:467 (local value -> nil: SaveSummoners writes Char().summoners when SetSummoners absent)
 test("mutation b13 phone Wizard SaveSummoners persists via DR.SetSummoners or Char().summoners fallback", function()
 	local w = T.newWorld()
 	local d = T.driver(w)
@@ -32,11 +32,11 @@ test("mutation b13 phone Wizard SaveSummoners persists via DR.SetSummoners or Ch
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Wizard.lua:779 (cmp ==->~=: onBack from step 3 returns to step 1 for solo and step 2 for friends)
--- guards Wuber/UI/Driver/Wizard.lua:788 (cmp ==->~=: Next on step 1 skips step 2 for solo)
--- guards Wuber/UI/Driver/Wizard.lua:792 (local value -> nil: Done sets Char().wizard = true)
--- guards Wuber/UI/Driver/Wizard.lua:794 (cmp ==->~=: Done clears caster when choice is solo)
--- guards Wuber/UI/Driver/Wizard.lua:800 (drop statement: Done switches to console screen)
+-- guards Wappi/UI/Driver/Wizard.lua:779 (cmp ==->~=: onBack from step 3 returns to step 1 for solo and step 2 for friends)
+-- guards Wappi/UI/Driver/Wizard.lua:788 (cmp ==->~=: Next on step 1 skips step 2 for solo)
+-- guards Wappi/UI/Driver/Wizard.lua:792 (local value -> nil: Done sets Char().wizard = true)
+-- guards Wappi/UI/Driver/Wizard.lua:794 (cmp ==->~=: Done clears caster when choice is solo)
+-- guards Wappi/UI/Driver/Wizard.lua:800 (drop statement: Done switches to console screen)
 -- (3.0.0: the three steps are one page; "Who summons?" is a page of its own, with "Choose who summons" on)
 test("mutation b13 phone Wizard: back from either page opens the console, Start and Done save and open the console", function()
 	local w = T.newWorld()
@@ -97,7 +97,7 @@ test("mutation b13 phone Wizard: back from either page opens the console, Start 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Wizard.lua:440 (cmp ==->~=: step 3 lists Warlock crew members and excludes non-Warlock helpers)
+-- guards Wappi/UI/Driver/Wizard.lua:440 (cmp ==->~=: step 3 lists Warlock crew members and excludes non-Warlock helpers)
 test("mutation b13 phone Wizard step 3 summoner list includes Warlock crew and excludes non-Warlocks", function()
 	local w = T.newWorld()
 	local d = T.driver(w)

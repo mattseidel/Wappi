@@ -25,7 +25,7 @@ local function openThenFight(plain)
 	T.settle(w)
 	T.goOnline(d)
 	T.openConfirm(r, DRIVER)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	ok(b and H.visible(b), "control: the secure Request button is over its pill before the fight")
 	local said = {}
 	local UI = r.W.UI

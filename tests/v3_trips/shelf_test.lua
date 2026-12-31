@@ -19,7 +19,7 @@ local function rider(n)
 	W.CheckMilestones(true)
 	return w, r, W, W.Mod("UI.Rider.Shelf")
 end
-local function words(fs) return fs.wuberText or fs:GetText() or "" end
+local function words(fs) return fs.wappiText or fs:GetText() or "" end
 local function done(w)
 	eq(#w.errors, 0, "no Lua errors: " .. tostring(w.errors[1]))
 	T.clean(w)
@@ -80,14 +80,14 @@ test("v3 shelf: a medal earned while it is open is in colour at once, on the sam
 	local function row(id) for i, one in ipairs(rows) do if one.item.id == id then return one, i end end end
 	local mine, at = row("rides10")
 	eq(mine.earned, false)
-	eq(mine.name.wuberColor, "quiet")
+	eq(mine.name.wappiColor, "quiet")
 	local count = words(sheet.sub)
 	W.db.milestones.rides10 = 1
 	W.Fire("MILESTONE", "rides10")
 	eq(row("rides10"), mine)
 	eq(select(2, row("rides10")), at, "where it was")
 	eq(mine.earned, true)
-	eq(mine.name.wuberColor, "white")
+	eq(mine.name.wappiColor, "white")
 	ok(words(sheet.sub) ~= count, "and counted: " .. words(sheet.sub))
 	W.UI.SelectTab("Ride")
 	w:advance(1)

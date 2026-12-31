@@ -39,7 +39,7 @@ local function runWith(strata, level, label)
 		local card = UI.settings.find and UI.settings.find.bug
 		ok(card and H.visible(card), "the Report a bug card shows")
 		ok(r:scrollIntoView(card), "the player scrolls to it")
-		eq(r:clickOn(card):GetName() ~= "WorldMapFrame", true, "the click on the card reaches Wuber's card, not the map")
+		eq(r:clickOn(card):GetName() ~= "WorldMapFrame", true, "the click on the card reaches Wappi's card, not the map")
 		w:advance(1)
 		ok(UI.Bug.Shown(), "the report is open")
 		local f = UI.Bug.frame

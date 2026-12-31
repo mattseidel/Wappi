@@ -1,5 +1,5 @@
--- Tests of the 2.6.5 moment 12, "Beamed up" (Wuber/FX/Nameplates.lua P.BeamOn on the rider's nameplate in the driver's crew windows,
--- Wuber/FX/Effects.lua BOOKS.beam): the maintainer's pick 12-c, once a ride, never in combat, gold for a VIG or founder rider. (3.0.0) The
+-- Tests of the 2.6.5 moment 12, "Beamed up" (Wappi/FX/Nameplates.lua P.BeamOn on the rider's nameplate in the driver's crew windows,
+-- Wappi/FX/Effects.lua BOOKS.beam): the maintainer's pick 12-c, once a ride, never in combat, gold for a VIG or founder rider. (3.0.0) The
 -- rider's own screen has no beam any more: their summon keeps its toast and its portal. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -38,7 +38,7 @@ test("fx.beam_up: one sheet (the pick, 12-c), 32 tall frames at 18 fps, on disk 
 	ok(info.still and info.still > 8 and info.still < 24, "a bright middle frame is the still")
 	local sheet = FX.SheetInfo(info.sheet)
 	eq(sheet.file, "ad_beam_c", "the maintainer's pick")
-	local wd, ht, kind = tgaSize("Wuber/Media/fx/" .. sheet.file .. ".tga")
+	local wd, ht, kind = tgaSize("Wappi/Media/fx/" .. sheet.file .. ".tga")
 	eq(wd, 1024, "1024 wide")
 	eq(ht, 1024, "1024 high")
 	eq(kind, 10, "run-length packed like the rest of Media")
@@ -48,7 +48,7 @@ test("fx.beam_up: one sheet (the pick, 12-c), 32 tall frames at 18 fps, on disk 
 	ok(math.abs((rr - l) * 1024 - sheet.cell) < 0.01 and math.abs((b - t) * 1024 - sheet.cellH) < 0.01, "a frame is one tall cell")
 	ok(math.abs(t * 1024 - sheet.cellH) < 0.01, "frame 11 starts the second row")
 	for _, letter in ipairs({ "a", "b", "d" }) do
-		eq(tgaSize("Wuber/Media/fx/ad_beam_" .. letter .. ".tga"), nil, "only the pick ships (" .. letter .. ")")
+		eq(tgaSize("Wappi/Media/fx/ad_beam_" .. letter .. ".tga"), nil, "only the pick ships (" .. letter .. ")")
 	end
 	T.clean(w)
 end)

@@ -17,7 +17,7 @@ test("r34 e2: a blocked list of 90 names reaches the whole crew over time, one B
 	w:advance(120)
 	local seen, n = {}, 0
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.from == "Ana Lift" then
+		if e.prefix == "WAPPIT" and e.from == "Ana Lift" then
 			local k = e.text:match("^BLK~%d+~([^~]*)")
 			if k and k:find("^spammer") and not seen[k] then seen[k] = true n = n + 1 end
 		end

@@ -10,11 +10,11 @@ local function ws(w, from)
 end
 
 -- AUD-31: a bounty pinned before the channel is joined is not counted as sent.
-test("r32 g AUD-31: a bounty pinned before WuberNet is joined is still told to drivers once on", function()
+test("r32 g AUD-31: a bounty pinned before WappiNet is joined is still told to drivers once on", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	w:advance(1)
-	eq(r.W.OnNetwork(), false, "precondition: not on WuberNet yet at login + 1 s")
+	eq(r.W.OnNetwork(), false, "precondition: not on WappiNet yet at login + 1 s")
 	eq(r.W.Bounty.Pin("gadget", 6000), true, "pinned")
 	w:advance(120)
 	eq(r.W.OnNetwork(), true, "on the network after 2 min")

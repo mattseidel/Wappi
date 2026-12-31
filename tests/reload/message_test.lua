@@ -1,4 +1,4 @@
--- The /reload proof: "Restart the game to finish updating Wuber." comes whenever the game did not load a part of the update, and only
+-- The /reload proof: "Restart the game to finish updating Wappi." comes whenever the game did not load a part of the update, and only
 -- then (UI/Commands.lua W.MissingParts; docs/RELOAD-PROOF.md).
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
@@ -41,7 +41,7 @@ test("reload message: a new code file that nobody added to the list of parts wou
 end)
 
 -- a picture the running game does not know is not drawn after a /reload: W.MissingParts asks the game for the newest one's file number
-local PICTURE = "media/ms_wuberhour_ride.tga"
+local PICTURE = "media/ms_wappihour_ride.tga"
 test("reload message: from 2.9.0, the message comes when only pictures are new", function()
 	told({ from = "2.9.0", extra = Old.missing("2.9.0"), what = "only pictures are missing" })
 end)
@@ -84,9 +84,9 @@ end)
 test("reload message: control, the game of 2.9.0 has all code and lacks a picture that this tree draws", function()
 	local _, n = Ride.restartMessage({ from = "2.9.0", extra = Old.missing("2.9.0") })
 	eq(#n.notLoaded, 0, "every code file was loaded")
-	ok(not n.knownFiles.Wuber[PICTURE], "the picture is new since 2.9.0")
+	ok(not n.knownFiles.Wappi[PICTURE], "the picture is new since 2.9.0")
 	local tex = n.env.UIParent:CreateTexture()
-	eq(tex:SetTexture("Interface\\AddOns\\Wuber\\Media\\ms_wuberhour_ride"), false, "the game says it could not draw it")
-	ok(n.unseen and n.unseen["media/ms_wuberhour_ride"], "and the fake game wrote it down")
-	ok(tex:SetTexture("Interface\\AddOns\\Wuber\\Media\\icon") ~= false, "an old picture is drawn")
+	eq(tex:SetTexture("Interface\\AddOns\\Wappi\\Media\\ms_wappihour_ride"), false, "the game says it could not draw it")
+	ok(n.unseen and n.unseen["media/ms_wappihour_ride"], "and the fake game wrote it down")
+	ok(tex:SetTexture("Interface\\AddOns\\Wappi\\Media\\icon") ~= false, "an old picture is drawn")
 end)

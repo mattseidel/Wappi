@@ -1,4 +1,4 @@
--- Tests of the developer-only flight recorder addon (WuberRec, never shipped) in the fake game: its
+-- Tests of the developer-only flight recorder addon (WappiRec, never shipped) in the fake game: its
 -- switch, its limits, its privacy rules, its error rules, every snapshot, and the sample session
 -- (tests/fixtures/rec/sim-*.lua) made from a simulated ten-minute ride. Loaded by tests/run.lua with its
 -- helper table T. Every test here also proves the recorder changed no frame but its own and sent nothing.
@@ -11,18 +11,18 @@ if not ADDON.have() then
 	test("rec: recorder: skipped (" .. ADDON.why() .. ")", function() end)
 	return
 end
-H.ADDONS.WuberRec = REC_DIR
+H.ADDONS.WappiRec = REC_DIR
 
 local ROOT = T.dir .. "/.."
 local IMP = assert(loadfile(ROOT .. "/tools/rec/import.lua"))("--lib")
 local SES = IMP.SES
 local OUT = T.dir .. "/out/rec"
 local SIM_WTF = OUT .. "/WTF"
-local SIM_FILE = SIM_WTF .. "/Account/SIM/SavedVariables/WuberRec.lua"
+local SIM_FILE = SIM_WTF .. "/Account/SIM/SavedVariables/WappiRec.lua"
 local FIXTURES = T.dir .. "/fixtures/rec"
 
 -- the author's four characters keep their names; other players are someone else
-local ROCKS, ANITA, FARRA = "Wuber Rocks", "Anita Lift", "Farra Way"
+local ROCKS, ANITA, FARRA = "Wappi Rocks", "Anita Lift", "Farra Way"
 local OTHER = T.BOB
 
 ---------------------------------------------------------------------------
@@ -37,7 +37,7 @@ local function mkdir(path)
 	end
 end
 
--- If the external recorder copy's Data.lua predates this tree's Wuber/ (e.g. missing UnitFullName),
+-- If the external recorder copy's Data.lua predates this tree's Wappi/ (e.g. missing UnitFullName),
 -- stage a copy in tests/out/rec/addon-<process> with Data.lua generated from this tree so sim-*.lua tests this tree.
 -- One folder per process: the shards run side by side and must not write the same files (Event 1 merge, from the other side's E1-17).
 do
@@ -48,7 +48,7 @@ do
 		pcall(os.remove, tmp)
 		local stage = OUT .. "/addon-" .. tmp:gsub("[^%w]", "") .. "-" .. os.time()
 		mkdir(stage)
-		for _, f in ipairs({ "WuberRec.toc", "Rec.lua", "Snaps.lua" }) do
+		for _, f in ipairs({ "WappiRec.toc", "Rec.lua", "Snaps.lua" }) do
 			local body = assert(T.readFile(REC_DIR .. "/" .. f))
 			local fh = assert(io.open(stage .. "/" .. f, "wb"))
 			fh:write(body)
@@ -58,19 +58,19 @@ do
 		fh:write(fresh)
 		fh:close()
 		REC_DIR = stage
-		H.ADDONS.WuberRec = stage
+		H.ADDONS.WappiRec = stage
 	end
 end
 
 local function recClient(w, name, opts)
 	opts = opts or {}
 	return w:addClient(name or ROCKS, { spot = opts.spot or "Orgrimmar", class = opts.class or "MAGE", money = opts.money or 100000,
-		addons = opts.alone and { "WuberRec" } or { "Wuber", "WuberRec" }, allowMissing = opts.alone or not T.HAVE_UI,
+		addons = opts.alone and { "WappiRec" } or { "Wappi", "WappiRec" }, allowMissing = opts.alone or not T.HAVE_UI,
 		saved = opts.saved, secrets = opts.secrets })
 end
 
-local function Rec(c) return c.ns.WuberRec end
-local function DB(c) return c.env.WuberRecDB end
+local function Rec(c) return c.ns.WappiRec end
+local function DB(c) return c.env.WappiRecDB end
 local function sess(c)
 	local db = DB(c)
 	return db and db.sessions[#db.sessions]
@@ -97,7 +97,7 @@ end
 local function said(c, part)
 	local n = 0
 	for _, l in ipairs(c.chatLines) do
-		if l:find("Wuber Rec", 1, true) and (not part or l:find(part, 1, true)) then n = n + 1 end
+		if l:find("Wappi Rec", 1, true) and (not part or l:find(part, 1, true)) then n = n + 1 end
 	end
 	return n
 end
@@ -243,9 +243,9 @@ local function recClean(w, opts)
 	eq(#w.blocked, 0, "blocked actions (" .. list(w.blocked, "\n") .. ")")
 	for _, c in ipairs(w.clients) do
 		for _, s in ipairs(c.cvarSets) do
-			ok(not tostring(s.by):find("WuberRec", 1, true), "the recorder set the cvar " .. tostring(s.name))
+			ok(not tostring(s.by):find("WappiRec", 1, true), "the recorder set the cvar " .. tostring(s.name))
 		end
-		local R = c.ns and c.ns.WuberRec
+		local R = c.ns and c.ns.WappiRec
 		if R and not opts.recError then
 			eq(R.IsDead(), false, c.player.name .. ": the recorder stopped after an error: " .. tostring(DB(c) and DB(c).lastError and DB(c).lastError.text))
 		end
@@ -267,7 +267,7 @@ end
 -- The switch
 ---------------------------------------------------------------------------
 
-rtest("recorder alone: it loads without Wuber, is off by default, then records and stops", function(W)
+rtest("recorder alone: it loads without Wappi, is off by default, then records and stops", function(W)
 	local w = T.newWorld()
 	local c = recClient(w, ROCKS, { alone = true })
 	w:advance(5)
@@ -284,8 +284,8 @@ rtest("recorder alone: it loads without Wuber, is off by default, then records a
 	local s = sess(c)
 	eq(s.char, ROCKS, "the character")
 	ok(#snapsOf(c, "client") == 1 and #snapsOf(c, "screen") == 1, "client and screen snapshots")
-	local wu = snapsOf(c, "wuber")[1]
-	ok(wu and wu.d.loaded == false, "the wuber snapshot says Wuber is not loaded")
+	local wu = snapsOf(c, "wappi")[1]
+	ok(wu and wu.d.loaded == false, "the wappi snapshot says Wappi is not loaded")
 	c:slash("/rec off")
 	ok(not R.on, "off")
 	eq(s.stop, "off")
@@ -293,14 +293,14 @@ rtest("recorder alone: it loads without Wuber, is off by default, then records a
 	recClean(w)
 end)
 
-rtest("off by default with Wuber: no session, no rows, no event registered while Wuber's traffic flows", function()
+rtest("off by default with Wappi: no session, no rows, no event registered while Wappi's traffic flows", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
 	local c = recClient(w, ROCKS)
 	w:advance(15)
 	T.goOnline(d)
 	w:advance(30)
-	ok(#w.addonLog > 0, "Wuber's messages flowed")
+	ok(#w.addonLog > 0, "Wappi's messages flowed")
 	eq(DB(c).on, false)
 	eq(#DB(c).sessions, 0, "no session")
 	eq(Rec(c).sess, nil, "no session in memory")
@@ -390,15 +390,15 @@ rtest("a /reload inside the hour carries on in a new session that starts with th
 	local names = {}
 	for i = 1, 4 do names[i] = ev[i] and ev[i].e end
 	eq(table.concat(names, ","), "ADDON_LOADED,ADDON_LOADED,PLAYER_LOGIN,PLAYER_ENTERING_WORLD", "the first rows")
-	eq(ev[1].a[1], "Wuber")
-	eq(ev[2].a[1], "WuberRec")
+	eq(ev[1].a[1], "Wappi")
+	eq(ev[2].a[1], "WappiRec")
 	-- a /reload is not a login: PLAYER_ENTERING_WORLD(false, true), as the real client sends it (lane B1)
 	eq(ev[4].a[1], false, "PLAYER_ENTERING_WORLD isInitialLogin after a /reload")
 	eq(ev[4].a[2], true, "PLAYER_ENTERING_WORLD isReloadingUi after a /reload")
 	for i = 1, 4 do
 		ok(ev[i].db == "table" and ev[i].wdb == "table" and type(ev[i].li) == "boolean", "row " .. i .. " has db, wdb, li")
 	end
-	ok(type(s.boot) == "table" and s.boot.wuber == "table", "what was there when the file loaded")
+	ok(type(s.boot) == "table" and s.boot.wappi == "table", "what was there when the file loaded")
 	local cl = snapsOf(c2, "client", s)
 	ok(#cl >= 1 and cl[1].d.same == nil and type(cl[1].d.api) == "table", "a whole client snapshot in the new session")
 	recClean(w)
@@ -411,7 +411,7 @@ rtest("a login after the hour does not start it (the switch read at load is too 
 	c:slash("/rec on")
 	w:advance(20)
 	local saved = w:logout(c)
-	eq(saved.WuberRec.on, true, "still on when the game closed")
+	eq(saved.WappiRec.on, true, "still on when the game closed")
 	w:advance(3700)
 	local c2 = recClient(w, ROCKS, { saved = saved })
 	w:advance(5)
@@ -435,7 +435,7 @@ local function spellings(name)
 	return out
 end
 
-rtest("other players' names become P-numbers in every event argument, snapshot and Wuber message", function()
+rtest("other players' names become P-numbers in every event argument, snapshot and Wappi message", function()
 	local w = T.newWorld()
 	local d = T.driver(w, OTHER)
 	local c = recClient(w, ROCKS)
@@ -448,7 +448,7 @@ rtest("other players' names become P-numbers in every event argument, snapshot a
 	c:fire("CHAT_MSG_WHISPER", "see you soon", OTHER, "", "", OTHER, "", 0, 0, "", 0, 77, "Player-1-0001")
 	c:fire("CHAT_MSG_SYSTEM", c.env.ERR_DECLINE_GROUP_S:format(OTHER))
 	c:fire("UNIT_SPELLCAST_SENT", "player", OTHER, "Cast-1", 698)
-	c:fire("CHAT_MSG_ADDON", "WUBER", "X~" .. OTHER .. "~" .. H.key(OTHER), "WHISPER", OTHER .. "-Realm", ROCKS)
+	c:fire("CHAT_MSG_ADDON", "WAPPI", "X~" .. OTHER .. "~" .. H.key(OTHER), "WHISPER", OTHER .. "-Realm", ROCKS)
 	c:slash("/rec snap")
 	w:advance(3)
 	local all = text(DB(c))
@@ -474,7 +474,7 @@ rtest("other players' names become P-numbers in every event argument, snapshot a
 	local x
 	for _, e in ipairs(eventsOf(c, "CHAT_MSG_ADDON")) do if tostring(e.a[2]):sub(1, 2) == "X~" then x = e end end
 	ok(x, "the test message is kept")
-	eq(x.a[2], "X~" .. p .. "~" .. p, "the name inside a Wuber message, before its sender was seen in that row")
+	eq(x.a[2], "X~" .. p .. "~" .. p, "the name inside a Wappi message, before its sender was seen in that row")
 	local grp = snapsOf(c, "group")
 	local named = false
 	for _, g in ipairs(grp) do
@@ -497,7 +497,7 @@ rtest("a first name alone (the bird card says 'Bob summons to...') becomes the P
 		{ name = "Orgrimmar, Durotar", type = "REACHABLE", cost = 50, x = 0.62, y = 0.27 } })
 	w:advance(4)
 	local card, second
-	for _, r in ipairs(snapsOf(c, "wuber")) do
+	for _, r in ipairs(snapsOf(c, "wappi")) do
 		if r.d.cards and r.d.cards.bird then card, second = r.d.cards.bird[1], r.d.cards.bird[2] end
 	end
 	ok(card, "the bird card's text was kept")
@@ -524,11 +524,11 @@ rtest("the author's four characters keep their names (a driver who is one of the
 	eq(sess(c).char, FARRA)
 	local senders = {}
 	for _, e in ipairs(eventsOf(c, "CHAT_MSG_ADDON")) do senders[tostring(e.a[4])] = true end
-	ok(senders[ANITA], "the sender of Wuber's messages: " .. list((function() local o = {} for k in pairs(senders) do o[#o + 1] = k end return o end)()))
+	ok(senders[ANITA], "the sender of Wappi's messages: " .. list((function() local o = {} for k in pairs(senders) do o[#o + 1] = k end return o end)()))
 	recClean(w)
 end)
 
-rtest("chat text is never stored (whisper, say, channel, party): only its length and whether it says wuber", function()
+rtest("chat text is never stored (whisper, say, channel, party): only its length and whether it says wappi", function()
 	local w = T.newWorld()
 	local c = recClient(w, ROCKS)
 	w:advance(10)
@@ -537,7 +537,7 @@ rtest("chat text is never stored (whisper, say, channel, party): only its length
 	c:fire("CHAT_MSG_WHISPER", "purple elephant marmalade", OTHER, "", "", ROCKS, "", 0, 0, "", 0, 1, "Player-1-0002")
 	c:fire("CHAT_MSG_WHISPER_INFORM", "teapot lighthouse", OTHER, "", "", ROCKS, "", 0, 0, "", 0, 2, "Player-1-0002")
 	c:fire("CHAT_MSG_SAY", "zebra crossing words", OTHER, "Orcish", "", "", "", 0, 0, "", 1, 3, "Player-1-0002")
-	c:fire("CHAT_MSG_CHANNEL", "[Wuber] quixotic banana summons", OTHER, "", "2. Trade - City", "", "", 2, 2, "Trade - City", 0, 4, "Player-1-0002")
+	c:fire("CHAT_MSG_CHANNEL", "[Wappi] quixotic banana summons", OTHER, "", "2. Trade - City", "", "", 2, 2, "Trade - City", 0, 4, "Player-1-0002")
 	c:fire("CHAT_MSG_PARTY", "xylophone tune", OTHER, "", "", "", "", 0, 0, "", 0, 5, "Player-1-0002")
 	c:fire("UI_ERROR_MESSAGE", 51, "Gravel aardvark is too far away")
 	w:advance(1)
@@ -549,14 +549,14 @@ rtest("chat text is never stored (whisper, say, channel, party): only its length
 	eq(wh.a[1].len, #"purple elephant marmalade", "length kept")
 	eq(wh.a[1].w, false)
 	local ch = eventsOf(c, "CHAT_MSG_CHANNEL")[1]
-	eq(ch.a[1].w, true, "says wuber")
+	eq(ch.a[1].w, true, "says wappi")
 	eq(ch.a[4], "2. Trade - City", "the channel name is kept")
 	eq(ch.a[12], "<->", "the GUID is not kept (the dropped marker)")
 	eq(eventsOf(c, "UI_ERROR_MESSAGE")[1].a[2].len, #"Gravel aardvark is too far away", "an unknown game line: its length")
 	recClean(w)
 end)
 
--- the WUBER / WUBERT messages of a scene, in order (with or without the recorder)
+-- the WAPPI / WAPPIT messages of a scene, in order (with or without the recorder)
 local function scene(withRec)
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -572,29 +572,29 @@ local function scene(withRec)
 	return w, c, d, log
 end
 
-rtest("Wuber's addon messages (real D beacons) are stored whole; other addons' messages are not stored", function()
+rtest("Wappi's addon messages (real D beacons) are stored whole; other addons' messages are not stored", function()
 	local w, c, d, log = scene(true)
 	local beacons = {}
 	for _, e in ipairs(eventsOf(c, "CHAT_MSG_ADDON")) do
-		ok(e.a[1] == "WUBER" or e.a[1] == "WUBERT", "only Wuber's prefixes: " .. tostring(e.a[1]))
+		ok(e.a[1] == "WAPPI" or e.a[1] == "WAPPIT", "only Wappi's prefixes: " .. tostring(e.a[1]))
 		if tostring(e.a[2]):sub(1, 2) == "D~" and e.a[4] == ANITA then beacons[#beacons + 1] = e.a[2] end
 	end
 	ok(#beacons >= 1, "D beacons kept")
 	local sent = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBER" and tostring(e.text):sub(1, 2) == "D~" then sent[e.text] = true end
+		if e.prefix == "WAPPI" and tostring(e.text):sub(1, 2) == "D~" then sent[e.text] = true end
 	end
 	for _, b in ipairs(beacons) do ok(sent[b], "kept whole, as sent: " .. b) end
 	ok((sess(c).skip.CHAT_MSG_ADDON or 0) >= 1, "another addon's message only counted")
 	ok(not text(DB(c)):find("secret payload", 1, true), "its text is not kept")
 	recClean(w)
-	-- the same scene without the recorder: Wuber said exactly the same
+	-- the same scene without the recorder: Wappi said exactly the same
 	local w2, _, _, log2 = scene(false)
-	eq(list(log2, "\n"), list(log, "\n"), "the recorder changed nothing Wuber sent")
+	eq(list(log2, "\n"), list(log, "\n"), "the recorder changed nothing Wappi sent")
 	recClean(w2)
 end)
 
-rtest("system lines: a game string Wuber knows is kept as its name and values (%s, %d, %1$s, %2$d), others as a length", function()
+rtest("system lines: a game string Wappi knows is kept as its name and values (%s, %d, %1$s, %2$d), others as a length", function()
 	local w = T.newWorld()
 	local c = recClient(w, ROCKS)
 	-- two game strings with numbers in them, as a client could word them (set before the first line is read)
@@ -680,28 +680,28 @@ rtest("the change-only sampler: an event's snapshot is remembered, so the ticker
 	c:slash("/rec on")
 	w:advance(12)
 	local R = Rec(c)
-	local function wuberRows()
+	local function wappiRows()
 		local out = {}
-		for _, r in ipairs(snapsOf(c, "wuber")) do out[#out + 1] = r end
+		for _, r in ipairs(snapsOf(c, "wappi")) do out[#out + 1] = r end
 		return out
 	end
 	local ticks = 0
-	for _, r in ipairs(wuberRows()) do if r.why == "tick" then ticks = ticks + 1 end end
+	for _, r in ipairs(wappiRows()) do if r.why == "tick" then ticks = ticks + 1 end end
 	eq(ticks, 0, "no tick row while nothing changed (the snapshots at /rec on were remembered)")
 	if T.HAVE_UI then
 		c.W.UI.Toggle(true)
 		w:advance(6)
-		local rows = wuberRows()
+		local rows = wappiRows()
 		local last = rows[#rows]
-		eq(last.why, "tick", "the ticker saw Wuber open")
+		eq(last.why, "tick", "the ticker saw Wappi open")
 		eq(last.d.open, true)
 		w:advance(5)
-		eq(#wuberRows(), #rows, "and nothing more while it stays open")
+		eq(#wappiRows(), #rows, "and nothing more while it stays open")
 	end
 	-- every row the ticker kept differs from the row before it
 	local prev
-	for _, r in ipairs(wuberRows()) do
-		local sig = R.SIG.wuber(r.d)
+	for _, r in ipairs(wappiRows()) do
+		local sig = R.SIG.wappi(r.d)
 		if r.why == "tick" then ok(sig ~= prev, "a tick row that changed nothing at " .. r.t) end
 		prev = sig
 	end
@@ -775,7 +775,7 @@ rtest("secret values become <secret> and never raise (API returns and event argu
 	c:fire("CHAT_MSG_WHISPER", SECRET, SECRET, "", "", SECRET, "", 0, 0, "", 0, SECRET, SECRET)
 	c:fire("PARTY_INVITE_REQUEST", SECRET, SECRET)
 	c:fire("CHAT_MSG_SYSTEM", SECRET)
-	c:fire("CHAT_MSG_ADDON", "WUBER", SECRET, "WHISPER", SECRET, SECRET)
+	c:fire("CHAT_MSG_ADDON", "WAPPI", SECRET, "WHISPER", SECRET, SECRET)
 	c:fire("CHAT_MSG_ADDON", SECRET, "x", "WHISPER", OTHER)
 	c:fire("UNIT_SPELLCAST_SENT", "player", SECRET, SECRET, SECRET)
 	c:fire("CONFIRM_SUMMON", SECRET, SECRET)
@@ -792,7 +792,7 @@ rtest("secret values become <secret> and never raise (API returns and event argu
 	eq(eventsOf(c, "CHAT_MSG_SYSTEM")[#eventsOf(c, "CHAT_MSG_SYSTEM")].a[1], "<secret>")
 	local wm
 	for _, e in ipairs(eventsOf(c, "CHAT_MSG_ADDON")) do if e.a[2] == "<secret>" then wm = e end end
-	ok(wm and wm.a[4] == "<secret>", "a Wuber message with secrets")
+	ok(wm and wm.a[4] == "<secret>", "a Wappi message with secrets")
 	eq(eventsOf(c, "CONFIRM_SUMMON")[1].a[1], "<secret>")
 	local m = snapsOf(c, "map")
 	ok(text(m[#m].d):find("<secret>", 1, true) or m[#m].d.map == nil, "the map snapshot with C_Map secret")
@@ -866,19 +866,19 @@ rtest("an error inside one snapshot is kept in its row and switches off only tha
 	recClean(w)
 end)
 
-rtest("ADDON_ACTION_BLOCKED / FORBIDDEN naming WuberRec turn it off; naming Wuber is only a row", function()
+rtest("ADDON_ACTION_BLOCKED / FORBIDDEN naming WappiRec turn it off; naming Wappi is only a row", function()
 	local w = T.newWorld()
 	local c = recClient(w, ROCKS)
 	w:advance(10)
 	c:slash("/rec on")
 	w:advance(1)
-	c:fire("ADDON_ACTION_BLOCKED", "Wuber", "Frame:Show()")
+	c:fire("ADDON_ACTION_BLOCKED", "Wappi", "Frame:Show()")
 	ok(Rec(c).on, "still on")
 	local b = eventsOf(c, "ADDON_ACTION_BLOCKED")
 	eq(#b, 1)
-	eq(b[1].a[1], "Wuber")
+	eq(b[1].a[1], "Wappi")
 	eq(b[1].a[2], "Frame:Show()")
-	c:fire("ADDON_ACTION_FORBIDDEN", "WuberRec", "UNKNOWN()")
+	c:fire("ADDON_ACTION_FORBIDDEN", "WappiRec", "UNKNOWN()")
 	ok(not Rec(c).on, "off")
 	ok(DB(c).lastError.text:find("blocked an action of this addon: UNKNOWN()", 1, true), DB(c).lastError.text)
 	local f = DB(c).sessions[1].events
@@ -886,14 +886,14 @@ rtest("ADDON_ACTION_BLOCKED / FORBIDDEN naming WuberRec turn it off; naming Wube
 	local c2 = recClient(w, ANITA, { class = "WARLOCK" })
 	w:advance(5)
 	c2:slash("/rec on")
-	c2:fire("ADDON_ACTION_BLOCKED", "WuberRec", "Frame:SetPoint()")
+	c2:fire("ADDON_ACTION_BLOCKED", "WappiRec", "Frame:SetPoint()")
 	ok(not Rec(c2).on, "BLOCKED too")
 	eq(DB(c2).sessions[1].stop, "error")
 	recClean(w, { recError = true })
 end)
 
 ---------------------------------------------------------------------------
--- The sample: a whole simulated session (the rider Wuber Rocks; the driver Anita Lift)
+-- The sample: a whole simulated session (the rider Wappi Rocks; the driver Anita Lift)
 ---------------------------------------------------------------------------
 
 local NODES = {
@@ -904,7 +904,7 @@ local NODES = {
 	{ name = "Sun Rock Retreat, Stonetalon Mountains", type = "DISTANT", cost = 0, x = 0.3712, y = 0.3920 },
 }
 
--- Plays the ten minutes. Returns the world, the last rider window and the driver; WuberRecDB is the rider's.
+-- Plays the ten minutes. Returns the world, the last rider window and the driver; WappiRecDB is the rider's.
 local function playStory()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -913,7 +913,7 @@ local function playStory()
 	r:slash("/rec on")
 	local tOn = w.time
 	w:advance(5)
-	if T.HAVE_UI then r.W.UI.Toggle(true) end -- open Wuber
+	if T.HAVE_UI then r.W.UI.Toggle(true) end -- open Wappi
 	w:advance(10)
 	if T.HAVE_UI then r.W.UI.Toggle(false) end
 	T.goOnline(d)                         -- the driver goes online in Orgrimmar
@@ -968,7 +968,7 @@ end
 local function dumpSim(db)
 	mkdir(SIM_WTF .. "/Account/SIM/SavedVariables")
 	local f = assert(io.open(SIM_FILE, "wb"))
-	f:write(IMP.savedText("WuberRecDB", db))
+	f:write(IMP.savedText("WappiRecDB", db))
 	f:close()
 end
 
@@ -1018,7 +1018,7 @@ rtest("sample: every snapshot row in R.SNAPS ran in the fake game without err", 
 		for _, r in ipairs(fx(s).snaps) do why[r.id .. ":" .. tostring(r.why)] = true end
 	end
 	for _, k in ipairs({ "taxi:TAXIMAP_OPENED", "taxi_closed:TAXIMAP_CLOSED", "summon:CONFIRM_SUMMON", "trade:PLAYER_TRADE_MONEY",
-		"screen:PLAYER_ENTERING_WORLD", "pos:tick", "wuber:tick" }) do
+		"screen:PLAYER_ENTERING_WORLD", "pos:tick", "wappi:tick" }) do
 		ok(why[k], k)
 	end
 	-- the once-a-session snapshots sit beside the ring (a long session cannot overwrite them); /rec snap renews them
@@ -1031,7 +1031,7 @@ rtest("sample: every snapshot row in R.SNAPS ran in the fake game without err", 
 	ok(why["map:ZONE_CHANGED_NEW_AREA"] or why["map:ZONE_CHANGED"] or why["map:PLAYER_ENTERING_WORLD"], "map by a zone event")
 end)
 
-rtest("sample: the flight map snapshot holds every node and the map frame; the wuber snapshot after it shows the bird card", function()
+rtest("sample: the flight map snapshot holds every node and the map frame; the wappi snapshot after it shows the bird card", function()
 	local st = getStory()
 	local s = st.db.sessions[1]
 	local taxi
@@ -1057,29 +1057,29 @@ rtest("sample: the flight map snapshot holds every node and the map frame; the w
 	eq(IMP.inline(tf.p), '{ "TOPLEFT", "UIParent", "TOPLEFT", 16, -118 }', "position")
 	eq(d.frames.FlightMapFrame, nil, "no FlightMapFrame in this client")
 	ok(d.bird and d.bird.card and d.bird.card.shown, "the taxi snapshot sees the bird card")
-	eq(d.bird.pick, true, "Wuber would pick a driver")
+	eq(d.bird.pick, true, "Wappi would pick a driver")
 	eq(d.bird.driver, ANITA)
 	local after
 	for _, r in ipairs(fx(s).snaps) do
-		if r.id == "wuber" and r.why == "TAXIMAP_OPENED" and r.t > taxi.t - 1 then after = after or r end
+		if r.id == "wappi" and r.why == "TAXIMAP_OPENED" and r.t > taxi.t - 1 then after = after or r end
 	end
-	ok(after, "a wuber snapshot after the map opened")
+	ok(after, "a wappi snapshot after the map opened")
 	ok(after.d.cards.bird and #after.d.cards.bird >= 1, "it says the bird card shows: " .. text(after.d.cards))
 	ok(after.d.cards.birdAt and after.d.cards.birdAt.shown, "and where")
 end)
 
-rtest("sample: tests/fixtures/rec/sim-*.lua are what a fresh run makes (WUBER_REC_WRITE=1 writes them)", function()
+rtest("sample: tests/fixtures/rec/sim-*.lua are what a fresh run makes (WAPPI_REC_WRITE=1 writes them)", function()
 	local st = getStory()
 	dumpSim(st.db)
-	local done = assert(IMP.importFile(SIM_FILE, { source = "sim", out = FIXTURES, write = os.getenv("WUBER_REC_WRITE") == "1" }))
+	local done = assert(IMP.importFile(SIM_FILE, { source = "sim", out = FIXTURES, write = os.getenv("WAPPI_REC_WRITE") == "1" }))
 	eq(#done, 2, "two fixtures")
 	local names = {}
 	for _, it in ipairs(done) do
 		names[#names + 1] = it.name
 		ok(it.text, it.name .. " made")
 		local disk = T.readFile(FIXTURES .. "/" .. it.name)
-		ok(disk, FIXTURES .. "/" .. it.name .. " is missing: run this test with WUBER_REC_WRITE=1")
-		ok(disk == it.text, it.name .. " is stale: run this test with WUBER_REC_WRITE=1 and review the difference")
+		ok(disk, FIXTURES .. "/" .. it.name .. " is missing: run this test with WAPPI_REC_WRITE=1")
+		ok(disk == it.text, it.name .. " is stale: run this test with WAPPI_REC_WRITE=1 and review the difference")
 		ok(not it.text:find("[ \t]\n"), "no trailing spaces")
 		eq(it.pn, 0, "the story has no other players")
 	end
@@ -1095,17 +1095,17 @@ rtest("sample: tests/fixtures/rec/sim-*.lua are what a fresh run makes (WUBER_RE
 	eq(IMP.serialize(back), T.readFile(FIXTURES .. "/" .. names[1]), "reads back equal")
 end)
 
-rtest("sample: staged WuberRec Data.lua matches tools/rec/gen-data.lua for this tree", function()
+rtest("sample: staged WappiRec Data.lua matches tools/rec/gen-data.lua for this tree", function()
 	local GEN = assert(loadfile(ROOT .. "/tools/rec/gen-data.lua"))("--lib")
 	local fresh = assert(GEN.generate(ROOT))
-	eq(T.readFile(H.ADDONS.WuberRec .. "/Data.lua"), fresh, "WuberRec Data.lua matches this tree's Wuber/")
+	eq(T.readFile(H.ADDONS.WappiRec .. "/Data.lua"), fresh, "WappiRec Data.lua matches this tree's Wappi/")
 end)
 
 ---------------------------------------------------------------------------
 -- The independent review's findings (21 Nov): each one has its test
 ---------------------------------------------------------------------------
 
-rtest("review M1: a /reload inside the hour never makes Wuber write a record for an unknown character", function()
+rtest("review M1: a /reload inside the hour never makes Wappi write a record for an unknown character", function()
 	local w = T.newWorld()
 	local c = recClient(w, ROCKS, { class = "MAGE" })
 	w:advance(5)
@@ -1113,19 +1113,19 @@ rtest("review M1: a /reload inside the hour never makes Wuber write a record for
 	w:advance(5)
 	local c2 = w:reload(c)
 	w:advance(10)
-	local wdb = c2.env.WuberDB
-	ok(type(wdb) == "table" and type(wdb.chars) == "table", "Wuber's saved data is there")
-	eq(wdb.chars["?"], nil, "no record for the character '?' (Wuber's functions are not asked before its login)")
+	local wdb = c2.env.WappiDB
+	ok(type(wdb) == "table" and type(wdb.chars) == "table", "Wappi's saved data is there")
+	eq(wdb.chars["?"], nil, "no record for the character '?' (Wappi's functions are not asked before its login)")
 	eq(sess(c2).why, "boot", "the reload carried on")
 	local early, late = 0, 0
-	for _, r in ipairs(snapsOf(c2, "wuber")) do
+	for _, r in ipairs(snapsOf(c2, "wappi")) do
 		if r.d.early then early = early + 1 else late = late + 1 end
 	end
-	ok(late >= 1, "the wuber snapshot was taken once Wuber was ready (" .. late .. " rows, " .. early .. " before)")
+	ok(late >= 1, "the wappi snapshot was taken once Wappi was ready (" .. late .. " rows, " .. early .. " before)")
 	recClean(w)
 end)
 
-rtest("review M2: a blocked action blamed on WuberRec stops it in combat too", function()
+rtest("review M2: a blocked action blamed on WappiRec stops it in combat too", function()
 	local w = T.newWorld()
 	local c = recClient(w)
 	w:advance(5)
@@ -1133,7 +1133,7 @@ rtest("review M2: a blocked action blamed on WuberRec stops it in combat too", f
 	w:advance(2)
 	w:enterCombat(c)
 	w:advance(1)
-	c:fire("ADDON_ACTION_BLOCKED", "WuberRec", "UNKNOWN()")
+	c:fire("ADDON_ACTION_BLOCKED", "WappiRec", "UNKNOWN()")
 	eq(Rec(c).IsDead(), true, "stopped at once, in combat")
 	eq(DB(c).on, false, "the switch is off")
 	ok(type(DB(c).lastError) == "table", "the error is written down")
@@ -1180,7 +1180,7 @@ rtest("review S2: another player's cast is a row but takes no snapshot", functio
 	recClean(w)
 end)
 
-rtest("review S4: a sender spelled with a realm tail is the same player, and is scrubbed from Wuber messages", function()
+rtest("review S4: a sender spelled with a realm tail is the same player, and is scrubbed from Wappi messages", function()
 	local w = T.newWorld()
 	local c = recClient(w)
 	w:advance(5)

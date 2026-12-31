@@ -6,14 +6,14 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function bellPayloads(w, from)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and (not from or e.from == from) and type(e.text) == "string" then
+		if e.prefix == "WAPPIT" and (not from or e.from == from) and type(e.text) == "string" then
 			out[#out + 1] = e.text
 		end
 	end
 	return out
 end
 
--- guards Wuber/Drive/Bell.lua:153 (delete queue = {} when canSend becomes false)
+-- guards Wappi/Drive/Bell.lua:153 (delete queue = {} when canSend becomes false)
 test("mutation b3 bell: queued alerts are dropped when sending becomes blocked", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -39,7 +39,7 @@ test("mutation b3 bell: queued alerts are dropped when sending becomes blocked",
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:205 (return nil instead of me() in leadName)
+-- guards Wappi/Drive/Bell.lua:205 (return nil instead of me() in leadName)
 test("mutation b3 bell: non-leader driver in a non-crew group falls back to own name as lead", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -53,13 +53,13 @@ test("mutation b3 bell: non-leader driver in a non-crew group falls back to own 
 	ok(a.W.Drive.Ring("Test lead fallback", true), "driver sends an alert")
 	w:advance(2)
 	eq(wub.W.db.drive.bell.lead, "Anita Lift", "alert character records the driver as lead when group leader is not crew")
-	ok(wub.env.WuberBell and wub.env.WuberBell.sub:GetText() == "Swap to Anita Lift", "banner shows driver name, not generic fallback")
+	ok(wub.env.WappiBell and wub.env.WappiBell.sub:GetText() == "Swap to Anita Lift", "banner shows driver name, not generic fallback")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:316 (order = nil in ringsForCast)
--- guards Wuber/Drive/Bell.lua:317 (~= to == in ringsForCast)
--- guards Wuber/Drive/Bell.lua:322 (== to ~= in ringsForCast)
+-- guards Wappi/Drive/Bell.lua:316 (order = nil in ringsForCast)
+-- guards Wappi/Drive/Bell.lua:317 (~= to == in ringsForCast)
+-- guards Wappi/Drive/Bell.lua:322 (== to ~= in ringsForCast)
 test("mutation b3 bell: second warlock in whoever-clicks crew does not ring for a cast", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -89,7 +89,7 @@ test("mutation b3 bell: second warlock in whoever-clicks crew does not ring for 
 	local beaRang = false
 	for i = logBefore + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBERT" and e.from == T.BEA and type(e.text) == "string" and e.text:find("Summon", 1, true) then
+		if e.prefix == "WAPPIT" and e.from == T.BEA and type(e.text) == "string" and e.text:find("Summon", 1, true) then
 			beaRang = true
 		end
 	end
@@ -97,7 +97,7 @@ test("mutation b3 bell: second warlock in whoever-clicks crew does not ring for 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:320 (CanCast == true flipped to ~= true in ringsForCast)
+-- guards Wappi/Drive/Bell.lua:320 (CanCast == true flipped to ~= true in ringsForCast)
 test("mutation b3 bell: warlock rings for cast even when an earlier crewmate cannot cast", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -127,7 +127,7 @@ test("mutation b3 bell: warlock rings for cast even when an earlier crewmate can
 	local beaRang = false
 	for i = logBefore + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBERT" and e.from == T.BEA and type(e.text) == "string" and e.text:find("Summon", 1, true) then
+		if e.prefix == "WAPPIT" and e.from == T.BEA and type(e.text) == "string" and e.text:find("Summon", 1, true) then
 			beaRang = true
 		end
 	end
@@ -135,7 +135,7 @@ test("mutation b3 bell: warlock rings for cast even when an earlier crewmate can
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:323 (first(can) == myKey() flipped to ~= in ringsForCast)
+-- guards Wappi/Drive/Bell.lua:323 (first(can) == myKey() flipped to ~= in ringsForCast)
 test("mutation b3 bell: first warlock in whoever-clicks crew rings for a cast", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANA, { spot = "Orgrimmar" })
@@ -164,7 +164,7 @@ test("mutation b3 bell: first warlock in whoever-clicks crew rings for a cast", 
 	local anaRang = false
 	for i = logBefore + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBERT" and e.from == T.ANA and type(e.text) == "string" and e.text:find("Summon", 1, true) then
+		if e.prefix == "WAPPIT" and e.from == T.ANA and type(e.text) == "string" and e.text:find("Summon", 1, true) then
 			anaRang = true
 		end
 	end
@@ -172,7 +172,7 @@ test("mutation b3 bell: first warlock in whoever-clicks crew rings for a cast", 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:497 (delete b.team = {} when team exceeds MAX_TEAM)
+-- guards Wappi/Drive/Bell.lua:497 (delete b.team = {} when team exceeds MAX_TEAM)
 test("mutation b3 bell: new crew hello exceeding max team resets team without duplicates", function()
 	local w = T.newWorld()
 	local ana = T.rider(w, T.ANA)
@@ -180,14 +180,14 @@ test("mutation b3 bell: new crew hello exceeding max team resets team without du
 	T.settle(w)
 	wub.W.db.drive.bell.team = { "ana smith", "bea jones", "cal brown", "dan miller", "eve long", "fay moss" }
 	wub.W.db.drive.bell.mine = { ["ana smith"] = true } -- (2.9.9: the window the player calls theirs)
-	ana.env.C_ChatInfo.SendAddonMessage("WUBERT", "BH~1~Fast Rides~ana smith,gus reed,hal cole,ivy park~Ana~2.4.0", "WHISPER", wub.player.name)
+	ana.env.C_ChatInfo.SendAddonMessage("WAPPIT", "BH~1~Fast Rides~ana smith,gus reed,hal cole,ivy park~Ana~2.4.0", "WHISPER", wub.player.name)
 	w:advance(1)
 	local team = wub.W.db.drive.bell.team
 	eq(#team, 4, "team was reset to the new hello's 4 keys instead of overflowing past MAX_TEAM")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:736 (return nil instead of true when clearing BellSet)
+-- guards Wappi/Drive/Bell.lua:736 (return nil instead of true when clearing BellSet)
 test("mutation b3 bell: clearing alert character with empty string returns true", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -198,7 +198,7 @@ test("mutation b3 bell: clearing alert character with empty string returns true"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Bell.lua:760 (delete sendHello() in BellTest)
+-- guards Wappi/Drive/Bell.lua:760 (delete sendHello() in BellTest)
 test("mutation b3 bell: BellTest re-sends hello so an alert character that forgot still hears it", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -214,6 +214,6 @@ test("mutation b3 bell: BellTest re-sends hello so an alert character that forgo
 	eq(kind, "sent", "BellTest reports sent")
 	w:advance(2)
 	ok(#wub.W.db.drive.bell.team > 0, "BellTest re-sent hello so alert character re-learned crew")
-	ok(wub.env.WuberBell and wub.env.WuberBell:IsShown(), "alert character shows the test alert banner")
+	ok(wub.env.WappiBell and wub.env.WappiBell:IsShown(), "alert character shows the test alert banner")
 	T.clean(w)
 end)

@@ -180,11 +180,11 @@ test("ui.rider.pay: the driver's trade shows the strip: who to pay and what to t
 	ride(r)
 	W.db.tipPct = 0
 	openTradeWith(w, r, MIA)
-	ok(has(r, "Wuber: Pay Mia. Type 50 in silver, then click Trade."), "the strip (" .. T.list(r:visibleTexts()):sub(1, 400) .. ")") -- Pay.lua:166, Net/Rides.lua:740
+	ok(has(r, "Wappi: Pay Mia. Type 50 in silver, then click Trade."), "the strip (" .. T.list(r:visibleTexts()):sub(1, 400) .. ")") -- Pay.lua:166, Net/Rides.lua:740
 	-- the tip changes under the open trade: the strip is redrawn
 	UI.SetTipPct(20)
 	w:advance(0.5)
-	ok(has(r, "Wuber: Pay Mia. Type 60 in silver, then click Trade."), "20% of 50s is 10s more: type 60") -- Pay.lua:49
+	ok(has(r, "Wappi: Pay Mia. Type 60 in silver, then click Trade."), "20% of 50s is 10s more: type 60") -- Pay.lua:49
 	ok(not has(r, "Type 50 in silver"), "the old amount is gone")
 	T.clean(w)
 end)
@@ -200,7 +200,7 @@ test("ui.rider.pay: a stranger's trade mid-ride gets a warning toast and no pay 
 		if t:find(" isn't your driver or crew. Don't pay this trade: pay Mia.", 1, true) then warned = true end -- Pay.lua:145
 	end
 	ok(warned, "the warning names who to pay (" .. table.concat(said, " | ") .. ")")
-	ok(not has(r, "Wuber: "), "no strip under a stranger's trade")
+	ok(not has(r, "Wappi: "), "no strip under a stranger's trade")
 	T.clean(w)
 end)
 
@@ -209,20 +209,20 @@ test("ui.rider.pay: no strip before the arrival, none for a paid ride, and it go
 	local w, r = setup()
 	ride(r, { state = "summoning" })
 	openTradeWith(w, r, MIA)
-	ok(not has(r, "Wuber: "), "summoning: nothing to pay yet") -- Pay.lua:115
+	ok(not has(r, "Wappi: "), "summoning: nothing to pay yet") -- Pay.lua:115
 	w:tradeCancel(w:player(MIA))
 	w:advance(1)
 	ride(r, { state = "arrived", paid = 5000 })
 	openTradeWith(w, r, MIA)
-	ok(not has(r, "Wuber: "), "already paid: no strip") -- Pay.lua:117
+	ok(not has(r, "Wappi: "), "already paid: no strip") -- Pay.lua:117
 	w:tradeCancel(w:player(MIA))
 	w:advance(1)
 	ride(r, { state = "paying" })
 	openTradeWith(w, r, MIA)
-	ok(has(r, "Wuber: Pay Mia."), "paying: the strip")
+	ok(has(r, "Wappi: Pay Mia."), "paying: the strip")
 	w:tradeCancel(w:player(MIA))
 	w:advance(1)
-	ok(not has(r, "Wuber: "), "the trade closed: the strip is gone") -- Pay.lua:251
+	ok(not has(r, "Wappi: "), "the trade closed: the strip is gone") -- Pay.lua:251
 	T.clean(w)
 end)
 

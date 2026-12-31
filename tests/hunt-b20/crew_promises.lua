@@ -8,7 +8,7 @@
 -- Every UI interaction uses hit-tested clicks (c:clickOn / c:click), never OnClick directly.
 
 return function(Hunt)
-	local CREW_ON = { "plain_helpers", "wuber_crew" }
+	local CREW_ON = { "plain_helpers", "wappi_crew" }
 
 	local function key(n) return (tostring(n or ""):lower():gsub("[%s%-]+", " ")) end
 	local function strip(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|H.-|h(.-)|h", "%1")) end
@@ -74,7 +74,7 @@ return function(Hunt)
 	end
 
 	local function tipText(b)
-		local tip = b and b.wuberTip
+		local tip = b and b.wappiTip
 		if not tip then return nil end
 		if type(tip.text) == "function" then
 			local ok, v = pcall(tip.text)
@@ -90,7 +90,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "crew20.pause_status_agrees",
 		area = "CrewRule",
-		text = "When your summoning service is paused — whether you clicked Pause or Wuber paused it automatically because your crew is incomplete, you are away, on a flight, or in an instance — the console status strip and minimap summary say Paused rather than Open.",
+		text = "When your summoning service is paused — whether you clicked Pause or Wappi paused it automatically because your crew is incomplete, you are away, on a flight, or in an instance — the console status strip and minimap summary say Paused rather than Open.",
 		source = "UI.Driver.Draw (PaintFuel comment: the automatic pause is a pause too; drawStatus); UI.Driver.Mini (DriveSummary); Drive.Service AutoPauseLine",
 		kind = "always",
 		when = function(sit) return (sit.crew_setup or "off") ~= "off" and (sit.role == "warlock" or sit.role == "friend") end,
@@ -122,7 +122,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "crew20.slash_status_agrees_with_pause",
 		area = "CrewRule",
-		text = "Typing /wuber drive status while your service is paused — manually or automatically for an incomplete crew, AFK, flight or an instance — reports that driving is paused rather than plain open.",
+		text = "Typing /wappi drive status while your service is paused — manually or automatically for an incomplete crew, AFK, flight or an instance — reports that driving is paused rather than plain open.",
 		source = "Drive.Commands C.status (Driving open: ... , paused.); Drive.Service AutoPauseLine",
 		kind = "scenario",
 		needs = {
@@ -135,7 +135,7 @@ return function(Hunt)
 			local d = dr(ctx)
 			if not (d and d.Selling and d.Selling()) then ctx:na("not open in sell mode") end
 			local before = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber drive status")
+			ctx.me:slash("/wappi drive status")
 			ctx:advance(0.5)
 			local headLine
 			for i = before + 1, #(ctx.me.chatLines or {}) do
@@ -148,7 +148,7 @@ return function(Hunt)
 			if not headLine then ctx:cannot("no Driving status line printed") end
 			if not headLine:lower():find("paused", 1, true) then
 				local why = (d.IsPaused() and "manual") or tostring(d.AutoPauseReason())
-				ctx:fail("While paused (" .. why .. "), /wuber drive status prints \"" .. headLine .. "\" without saying paused.")
+				ctx:fail("While paused (" .. why .. "), /wappi drive status prints \"" .. headLine .. "\" without saying paused.")
 			end
 		end,
 	}
@@ -187,7 +187,7 @@ return function(Hunt)
 			-- A rider whispers while paused: queued, not invited
 			local askName = "Nora Bell"
 			if not ctx.w:player(askName) then
-				local rc = ctx.w:addClient(askName, { spot = "Orgrimmar", class = "MAGE", money = 500000, saved = { Wuber = { autoAccept = false, coach = true } } })
+				local rc = ctx.w:addClient(askName, { spot = "Orgrimmar", class = "MAGE", money = 500000, saved = { Wappi = { autoAccept = false, coach = true } } })
 				rc.player.acceptsInvites = false
 				ctx:advance(1)
 				ctx.w:whisper(rc, ctx.name, "summon pls", "macro")
@@ -198,7 +198,7 @@ return function(Hunt)
 				ctx:fail("A rider whispers you while paused and their row state is \"" .. tostring(row and row.state) .. "\" instead of \"queued\".")
 			end
 			if invitesTo(ctx, askName) > 0 then
-				ctx:fail("You paused your service and Wuber still sent a party invite to a rider who whispered.")
+				ctx:fail("You paused your service and Wappi still sent a party invite to a rider who whispered.")
 			end
 
 			-- Click Resume: invite goes out automatically and beacon leaves "paused"
@@ -210,7 +210,7 @@ return function(Hunt)
 				ctx:fail("You click Resume and your beacon state is \"" .. tostring(b2 and b2.state) .. "\" instead of \"open\" or \"busy\".")
 			end
 			if invitesTo(ctx, askName) < 1 then
-				ctx:fail("You click Resume with a queued whisper rider waiting and Wuber does not invite them.")
+				ctx:fail("You click Resume with a queued whisper rider waiting and Wappi does not invite them.")
 			end
 		end,
 	}
@@ -236,10 +236,10 @@ return function(Hunt)
 			if okP ~= false or why ~= "helper" then
 				ctx:fail("A non-Warlock crew helper called SetPaused(true) and got (" .. tostring(okP) .. ", " .. tostring(why) .. ") instead of (false, \"helper\").")
 			end
-			ctx.me:slash("/wuber drive pause")
+			ctx.me:slash("/wappi drive pause")
 			ctx:advance(2)
 			if d.IsPaused() or cap.W.Drive.IsPaused() then
-				ctx:fail("A non-Warlock crew helper typed /wuber drive pause and paused the summoning service.")
+				ctx:fail("A non-Warlock crew helper typed /wappi drive pause and paused the summoning service.")
 			end
 		end,
 	}
@@ -252,7 +252,7 @@ return function(Hunt)
 		kind = "scenario",
 		needs = {
 			role = "warlock",
-			crew_setup = "wuber_crew",
+			crew_setup = "wappi_crew",
 			crew_flow = "none",
 			crew_event = "none",
 			ride = "none",
@@ -311,11 +311,11 @@ return function(Hunt)
 			end
 
 			-- Cast summon via the big button (docked or floating)
-			local b = ctx.me.env.WuberDriveButton
+			local b = ctx.me.env.WappiDriveButton
 			if not (b and ctx.H.visible(b)) then
 				pcall(ctx.W.UI.ShowDrive)
 				ctx:advance(1)
-				b = ctx.me.env.WuberDriveButton
+				b = ctx.me.env.WappiDriveButton
 			end
 			if not (b and ctx.H.visible(b)) then ctx:cannot("big summon button not visible") end
 			local cast = false
@@ -394,7 +394,7 @@ return function(Hunt)
 				end
 			end
 
-			local mini = ctx.me.env and ctx.me.env.WuberDriveMini
+			local mini = ctx.me.env and ctx.me.env.WappiDriveMini
 			if mini and mini.IsShown and mini:IsShown() and mini.close and ctx:visible(mini.close) then
 				if mini.close.act == "open" then
 					ctx:fail("You are closed with an incomplete crew and the floating mini console offers Open, not what brings the crew.")
@@ -406,7 +406,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "crew20.short_closed_click_refused",
 		area = "CrewRule",
-		text = "Clicking Open or typing /wuber drive open while fewer than two online crew members are in your group refuses to open and keeps you off the rider list.",
+		text = "Clicking Open or typing /wappi drive open while fewer than two online crew members are in your group refuses to open and keeps you off the rider list.",
 		source = "Drive.Service SetOpen (returns false, crew); UI.Driver.Console OPEN_WHY.crew",
 		kind = "scenario",
 		needs = {
@@ -427,10 +427,10 @@ return function(Hunt)
 			if d.IsOpen() then
 				ctx:fail("You clicked Open on the Drive console with only " .. tostring(d.CrewHere()) .. " online crew in your group and the shop opened.")
 			end
-			ctx.me:slash("/wuber drive open")
+			ctx.me:slash("/wappi drive open")
 			ctx:advance(1)
 			if d.IsOpen() then
-				ctx:fail("You typed /wuber drive open with only " .. tostring(d.CrewHere()) .. " online crew in your group and the shop opened.")
+				ctx:fail("You typed /wappi drive open with only " .. tostring(d.CrewHere()) .. " online crew in your group and the shop opened.")
 			end
 			if d.NetBeacon() ~= nil then
 				ctx:fail("Your shop refused to open for an incomplete crew, yet your network beacon is non-nil.")
@@ -441,7 +441,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "crew20.member_leaves_autopause_and_return",
 		area = "CrewRule",
-		text = "When a crew member leaves your group while you are open, Wuber pauses your service with 'Paused: crew not complete', unlists your beacon, greys out Advertise, and resumes automatically as soon as they rejoin.",
+		text = "When a crew member leaves your group while you are open, Wappi pauses your service with 'Paused: crew not complete', unlists your beacon, greys out Advertise, and resumes automatically as soon as they rejoin.",
 		source = "Drive.Service AutoPauseReason/AutoPauseLine; Drive.Net NetBeacon; UI.Driver.Draw PaintAdvert",
 		kind = "scenario",
 		needs = {
@@ -457,7 +457,7 @@ return function(Hunt)
 			local d = dr(ctx)
 			local mate = ctx.facts.leftMate
 			if not mate then ctx:cannot("no leftMate recorded") end
-			if not d.IsOpen() then ctx:fail("A crew member left your group and Wuber closed your shop instead of pausing it.") end
+			if not d.IsOpen() then ctx:fail("A crew member left your group and Wappi closed your shop instead of pausing it.") end
 			if d.AutoPauseReason() ~= "crew" or d.AutoPauseLine() ~= "Paused: crew not complete" then
 				ctx:fail("A crew member left while you were open and AutoPauseLine reads \"" .. tostring(d.AutoPauseLine()) .. "\" instead of \"Paused: crew not complete\".")
 			end
@@ -477,10 +477,10 @@ return function(Hunt)
 				ctx:fail("Clicking the greyed Advertise pill while paused for an incomplete crew still posted an advert.")
 			end
 			ctx.me.chatBox = nil
-			ctx.me:slash("/wuber drive ad")
+			ctx.me:slash("/wappi drive ad")
 			ctx:advance(0.5)
 			if ctx.me.chatBox ~= nil then
-				ctx:fail("Typing /wuber drive ad while paused for an incomplete crew put an advert into the chat box.")
+				ctx:fail("Typing /wappi drive ad while paused for an incomplete crew put an advert into the chat box.")
 			end
 
 			-- Mate rejoins: automatic resume without clicking Open
@@ -722,7 +722,7 @@ return function(Hunt)
 				ctx:fail("A rider whispered while your party was full (5/5) and their state is \"" .. tostring(row and row.state) .. "\" instead of \"queued\".")
 			end
 			if invitesTo(ctx, askName) > 0 then
-				ctx:fail("Your party was full (5/5) and Wuber still called InviteUnit for " .. askName .. ".")
+				ctx:fail("Your party was full (5/5) and Wappi still called InviteUnit for " .. askName .. ".")
 			end
 
 			local filler = ctx.facts.fillerRiders and ctx.facts.fillerRiders[1]
@@ -740,7 +740,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "crew20.group_full_app_rider_position_and_invite",
 		area = "CrewRule",
-		text = "A Wuber rider who books you while your party is full is accepted into the queue, told they are #1 in line, and invited automatically as soon as a seat opens.",
+		text = "A Wappi rider who books you while your party is full is accepted into the queue, told they are #1 in line, and invited automatically as soon as a seat opens.",
 		source = "Drive.Net onRequest / checkQueue; Net.Rides heardQueue",
 		kind = "scenario",
 		needs = {
@@ -758,13 +758,13 @@ return function(Hunt)
 			if not nora then ctx:cannot("no extraRider client") end
 			local r = nora.W.ride
 			if not r or r.state ~= "accepted" then
-				ctx:fail("A Wuber rider booked you while your party was full (5/5) and their ride state is \"" .. tostring(r and r.state) .. "\" instead of \"accepted\".")
+				ctx:fail("A Wappi rider booked you while your party was full (5/5) and their ride state is \"" .. tostring(r and r.state) .. "\" instead of \"accepted\".")
 			end
 			if r.position ~= 1 then
-				ctx:fail("A Wuber rider waiting first in line for a full party has queue position " .. tostring(r.position) .. " instead of 1.")
+				ctx:fail("A Wappi rider waiting first in line for a full party has queue position " .. tostring(r.position) .. " instead of 1.")
 			end
 			if invitesTo(ctx, nora.player.name) > 0 then
-				ctx:fail("Your party was full (5/5) and Wuber still tried to invite " .. nora.player.name .. " immediately.")
+				ctx:fail("Your party was full (5/5) and Wappi still tried to invite " .. nora.player.name .. " immediately.")
 			end
 
 			local filler = ctx.facts.fillerRiders and ctx.facts.fillerRiders[1]
@@ -773,7 +773,7 @@ return function(Hunt)
 			if fc then d.MarkPaid(fc) end
 			ctx.w:leave(filler)
 			if not waitFor(ctx, function() return nora.W.ride and nora.W.ride.state == "invited" end, 6) then
-				ctx:fail("A seat freed up in your group and the queued Wuber rider stayed in state \"" .. tostring(nora.W.ride and nora.W.ride.state) .. "\" instead of \"invited\".")
+				ctx:fail("A seat freed up in your group and the queued Wappi rider stayed in state \"" .. tostring(nora.W.ride and nora.W.ride.state) .. "\" instead of \"invited\".")
 			end
 		end,
 	}
@@ -781,7 +781,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "crew20.group_full_system_err_holds_invites",
 		area = "CrewRule",
-		text = "When the game reports ERR_GROUP_FULL, Wuber holds automatic invites for 15 seconds instead of retrying every second, then invites the waiting rider once the hold expires.",
+		text = "When the game reports ERR_GROUP_FULL, Wappi holds automatic invites for 15 seconds instead of retrying every second, then invites the waiting rider once the hold expires.",
 		source = "Drive.Queue CHAT_MSG_SYSTEM ERR_GROUP_FULL (DR.inviteHold = GetTime() + 15); docs/POLITE-SENDING.md",
 		kind = "scenario",
 		needs = {
@@ -798,17 +798,17 @@ return function(Hunt)
 			local errLine = ctx.me.env.ERR_GROUP_FULL or "Your party is full."
 			ctx.me:fire("CHAT_MSG_SYSTEM", errLine)
 			local askName = "Nora Bell"
-			local rc = ctx.w:addClient(askName, { spot = "Orgrimmar", class = "MAGE", money = 500000, saved = { Wuber = { autoAccept = false, coach = true } } })
+			local rc = ctx.w:addClient(askName, { spot = "Orgrimmar", class = "MAGE", money = 500000, saved = { Wappi = { autoAccept = false, coach = true } } })
 			rc.player.acceptsInvites = false
 			ctx:advance(1)
 			ctx.w:whisper(rc, ctx.name, "summon pls", "macro")
 			ctx:advance(9)
 			if invitesTo(ctx, askName) > 0 then
-				ctx:fail("Within 10 seconds of ERR_GROUP_FULL, Wuber sent " .. invitesTo(ctx, askName) .. " automatic invite(s) instead of holding for 15 seconds.")
+				ctx:fail("Within 10 seconds of ERR_GROUP_FULL, Wappi sent " .. invitesTo(ctx, askName) .. " automatic invite(s) instead of holding for 15 seconds.")
 			end
 			ctx:advance(8)
 			if invitesTo(ctx, askName) < 1 then
-				ctx:fail("More than 15 seconds after ERR_GROUP_FULL with room in the group, Wuber still has not invited the waiting rider.")
+				ctx:fail("More than 15 seconds after ERR_GROUP_FULL with room in the group, Wappi still has not invited the waiting rider.")
 			end
 			local row = d.customers[key(askName)]
 			if not row or row.state ~= "invited" then
@@ -840,7 +840,7 @@ return function(Hunt)
 				ctx:fail("With a 3-person crew and maxGroup=10, MaxGroup() returned " .. tostring(d.MaxGroup()) .. ".")
 			end
 			if invitesTo(ctx, askName) < 1 then
-				ctx:fail("With a 5-player party and MaxGroup=10, Wuber did not invite the 6th player (" .. askName .. ").")
+				ctx:fail("With a 5-player party and MaxGroup=10, Wappi did not invite the 6th player (" .. askName .. ").")
 			end
 			if d.raidHint ~= true then
 				ctx:fail("Inviting a 6th player into a 5-player party with MaxGroup=10 did not trigger the Convert to raid alert.")
@@ -855,7 +855,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "crew20.booked_paused_app_declined",
 		area = "CrewRule",
-		text = "While your service is paused — manually, for an incomplete crew, or automatically while away, on a flight, or in an instance — Wuber does not advertise you as open and accept a new app ride.",
+		text = "While your service is paused — manually, for an incomplete crew, or automatically while away, on a flight, or in an instance — Wappi does not advertise you as open and accept a new app ride.",
 		source = "Drive.Net NetBeacon / onRequest; Drive.Service AutoPauseReason (runtime pause while away, in an instance, on a flight, or crew short)",
 		kind = "scenario",
 		needs = {
@@ -872,7 +872,7 @@ return function(Hunt)
 			local r = nora.W.ride
 			local why = (d.IsPaused() and "manual") or tostring(d.AutoPauseReason())
 			if r and (r.state == "accepted" or r.state == "invited" or r.state == "ingroup") then
-				ctx:fail("While your service was paused (" .. why .. "), a Wuber rider was able to book you and got ride state \"" .. tostring(r.state) .. "\" (beacon state \"" .. tostring(d.NetBeacon() and d.NetBeacon().state) .. "\").")
+				ctx:fail("While your service was paused (" .. why .. "), a Wappi rider was able to book you and got ride state \"" .. tostring(r.state) .. "\" (beacon state \"" .. tostring(d.NetBeacon() and d.NetBeacon().state) .. "\").")
 			end
 		end,
 	}
@@ -898,13 +898,13 @@ return function(Hunt)
 			local askName = ctx.facts.bookerName or "Nora Bell"
 			local why = tostring(d.AutoPauseReason())
 			if invitesTo(ctx, askName) > 0 then
-				ctx:fail("While auto-paused (" .. why .. "), Wuber invited a public chat buyer (" .. askName .. ").")
+				ctx:fail("While auto-paused (" .. why .. "), Wappi invited a public chat buyer (" .. askName .. ").")
 			end
 			if #whispersFrom(ctx, ctx.name, askName, "reply") > 0 then
-				ctx:fail("While auto-paused (" .. why .. "), Wuber sent an automatic reply whisper to a public chat buyer.")
+				ctx:fail("While auto-paused (" .. why .. "), Wappi sent an automatic reply whisper to a public chat buyer.")
 			end
 			if d.customers[key(askName)] ~= nil then
-				ctx:fail("While auto-paused (" .. why .. "), Wuber listed a public chat buyer on your console (" .. tostring(d.customers[key(askName)].state) .. ").")
+				ctx:fail("While auto-paused (" .. why .. "), Wappi listed a public chat buyer on your console (" .. tostring(d.customers[key(askName)].state) .. ").")
 			end
 		end,
 	}
@@ -935,11 +935,11 @@ return function(Hunt)
 				ctx:fail("A rider whispered while paused (" .. tostring(ctx.sit.crew_flow) .. ") and their state is \"" .. tostring(row and row.state) .. "\" instead of \"queued\".")
 			end
 			if invitesTo(ctx, askName) > 0 then
-				ctx:fail("While paused (" .. tostring(ctx.sit.crew_flow) .. "), Wuber invited a rider who whispered.")
+				ctx:fail("While paused (" .. tostring(ctx.sit.crew_flow) .. "), Wappi invited a rider who whispered.")
 			end
 			local last = d.LastLine and d.LastLine()
 			if last and key(last.to) == key(askName) and last.kind == "next" then
-				ctx:fail("While paused (" .. tostring(ctx.sit.crew_flow) .. "), Wuber sent the automatic \"You're next\" whisper to a waiting rider.")
+				ctx:fail("While paused (" .. tostring(ctx.sit.crew_flow) .. "), Wappi sent the automatic \"You're next\" whisper to a waiting rider.")
 			end
 
 			-- Clear the pause cause
@@ -964,7 +964,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "crew20.queued_app_rider_when_crew_drops",
 		area = "CrewRule",
-		text = "If a Wuber rider is already accepted and waiting in your queue when a crew member leaves or disconnects, Wuber keeps a paused beacon for that rider (or declines the request) instead of broadcasting X offline while still keeping the rider stuck in accepted queue.",
+		text = "If a Wappi rider is already accepted and waiting in your queue when a crew member leaves or disconnects, Wappi keeps a paused beacon for that rider (or declines the request) instead of broadcasting X offline while still keeping the rider stuck in accepted queue.",
 		source = "Drive.Net NetBeacon (the crew is not complete: off the list; a ride already going on keeps a paused beacon, its rider keeps the driver); Net.Inbox X",
 		kind = "scenario",
 		needs = {
@@ -984,7 +984,7 @@ return function(Hunt)
 				ctx:cannot("rider was not accepted into the full-party queue")
 			end
 			-- Hold auto-invite briefly while filler riders leave and one crew member leaves,
-			-- leaving Nora as an accepted Wuber rider in state="queued" when the crew drops short.
+			-- leaving Nora as an accepted Wappi rider in state="queued" when the crew drops short.
 			d.SetOpt("autoInvite", false)
 			for _, fn in ipairs(ctx.facts.fillerRiders or {}) do
 				local fc = d.customers[key(fn)]
@@ -1002,7 +1002,7 @@ return function(Hunt)
 			local driverListed = nora.W.drivers[sk] ~= nil
 			-- Either the ride was declined cleanly (not active), OR the driver kept a paused beacon so the rider keeps the driver.
 			if nora.W.RideActive() and r.state == "accepted" and b == nil and not driverListed then
-				ctx:fail("A crew member left while " .. nora.player.name .. " had an accepted Wuber ride in your queue: your driver sent X (unlisted from her Wuber), yet her ride stays stuck on \"accepted\" (#" .. tostring(r.position or 1) .. " in queue) with no invite possible.")
+				ctx:fail("A crew member left while " .. nora.player.name .. " had an accepted Wappi ride in your queue: your driver sent X (unlisted from her Wappi), yet her ride stays stuck on \"accepted\" (#" .. tostring(r.position or 1) .. " in queue) with no invite possible.")
 			end
 		end,
 	}
@@ -1041,7 +1041,7 @@ return function(Hunt)
 					ctx:fail("A rider whispered while you were paused, you ran /reload, and their row is \"" .. tostring(row and row.state) .. "\" instead of \"queued\".")
 				end
 				if invitesTo(ctx, askName) > 0 then
-					ctx:fail("You ran /reload while paused and Wuber invited the queued rider before you resumed.")
+					ctx:fail("You ran /reload while paused and Wappi invited the queued rider before you resumed.")
 				end
 				d.SetPaused(false)
 				if not waitFor(ctx, function() return invitesTo(ctx, askName) >= 1 end, 5) then
@@ -1054,7 +1054,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "crew20.reload_keeps_crew_short_autopause",
 		area = "CrewRule",
-		text = "If you are open with a missing or disconnected crew member and /reload, Wuber immediately sees your crew is still incomplete: you stay paused for the crew, stay unlisted, and invite no restored rider until the crew member returns.",
+		text = "If you are open with a missing or disconnected crew member and /reload, Wappi immediately sees your crew is still incomplete: you stay paused for the crew, stay unlisted, and invite no restored rider until the crew member returns.",
 		source = "Drive.Service PLAYER_ENTERING_WORLD AutoPauseCheck / CrewShort; Drive.Core RestoreQueue",
 		kind = "scenario",
 		needs = {
@@ -1082,7 +1082,7 @@ return function(Hunt)
 					ctx:fail("A rider whispered while your crew was short, you ran /reload, and their row is \"" .. tostring(row and row.state) .. "\" instead of \"queued\".")
 				end
 				if invitesTo(ctx, askName) > 0 then
-					ctx:fail("You ran /reload with an incomplete crew and Wuber invited the queued rider before your crew was complete.")
+					ctx:fail("You ran /reload with an incomplete crew and Wappi invited the queued rider before your crew was complete.")
 				end
 				if ctx.sit.crew_flow == "member_left" then
 					ctx.w:join(ctx.me.player, ctx.w:player(ctx.facts.leftMate))
@@ -1184,7 +1184,7 @@ return function(Hunt)
 		kind = "scenario",
 		needs = {
 			role = "crew",
-			crew_setup = "wuber_crew",
+			crew_setup = "wappi_crew",
 			crew_flow = "paused_manual",
 			crew_event = "reload_mid",
 			combat = "no",
@@ -1232,7 +1232,7 @@ return function(Hunt)
 				ctx:fail("A rider whispered while your party was 5/5, you ran /reload, and their row is \"" .. tostring(row and row.state) .. "\" instead of \"queued\".")
 			end
 			if invitesTo(ctx, askName) > 0 then
-				ctx:fail("You ran /reload while your party was 5/5 and Wuber still sent an invite to the queued rider.")
+				ctx:fail("You ran /reload while your party was 5/5 and Wappi still sent an invite to the queued rider.")
 			end
 			local filler = ctx.facts.fillerRiders and ctx.facts.fillerRiders[1]
 			if not filler then ctx:cannot("no filler rider") end

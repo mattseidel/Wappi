@@ -8,7 +8,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function taxiWorld()
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks", { spot = "Orgrimmar" })
+	local r = T.rider(w, "Wappi Rocks", { spot = "Orgrimmar" })
 	w:advance(1)
 	w:openTaxiMap(r, H.realTaxi("Kalimdor", "Orgrimmar", { known = { "Crossroads" } }))
 	return w, r
@@ -74,7 +74,7 @@ end)
 -- PF-060 (census, 299 answers): SetGradientAlpha is nil on a texture; SetGradient is there
 test("conform b: a texture has no SetGradientAlpha, but SetGradient (PF-060)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	local t = r.env.CreateFrame("Frame"):CreateTexture()
 	eq(t.SetGradientAlpha, nil, "SetGradientAlpha")
 	eq(type(t.SetGradient), "function", "SetGradient")
@@ -84,7 +84,7 @@ end)
 -- guard: PF-060 WOW_PROJECT_ID is 18 and the edge getters of an unplaced frame give nothing
 test("conform b: WOW_PROJECT_ID 18; an unplaced frame's edge getters answer nothing (PF-060)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	eq(r.env.WOW_PROJECT_ID, 18)
 	local f = r.env.CreateFrame("Frame")
 	eq(select("#", f:GetLeft()), 0, "GetLeft gives no value")
@@ -95,7 +95,7 @@ end)
 -- PF-065 (TRADEBTN): TradeFrameTradeButton has no access constraints, is not forbidden and not protected
 test("conform b: TradeFrameTradeButton: no access constraints (PF-065)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	local b = r.env.TradeFrameTradeButton
 	ok(b, "the button exists")
 	eq(b:HasAccessConstraints(), false, "access constraints")
@@ -105,7 +105,7 @@ end)
 -- guard: PF-065 the button is not forbidden and not protected
 test("conform b: TradeFrameTradeButton is not forbidden and not protected (PF-065)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	local b = r.env.TradeFrameTradeButton
 	eq(b:IsForbidden(), false, "forbidden")
 	eq(b:IsProtected(), false, "protected")
@@ -116,7 +116,7 @@ end)
 -- Translation moves nothing GetLeft says, a hidden frame keeps playing its group, OnUpdate does not run on a hidden one
 test("conform b: animation facts: alpha stays at from, translation does not move, hidden plays, no OnUpdate hidden (PF-059)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	w:advance(1)
 	local e = r.env
 	local f = e.CreateFrame("Frame", nil, e.UIParent)
@@ -153,7 +153,7 @@ end)
 test("conform b: a plain world's trade ends with TRADE_CLOSED twice then PLAYER_MONEY (trade.close.double, trade.complete.order)", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	w:advance(2)
 	local got = {}
 	local real = r.fire

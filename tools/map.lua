@@ -17,7 +17,7 @@ local function readFile(path)
 end
 
 local function tocFiles(root)
-	local toc = assert(readFile(root .. "/Wuber/Wuber.toc"), "cannot read Wuber/Wuber.toc")
+	local toc = assert(readFile(root .. "/Wappi/Wappi.toc"), "cannot read Wappi/Wappi.toc")
 	local out = {}
 	for line in toc:gmatch("[^\r\n]+") do
 		if not line:match("^%s*#") and line:match("%.lua%s*$") then
@@ -69,7 +69,7 @@ end
 function M.modules(root)
 	local mods = {}
 	for i, file in ipairs(tocFiles(root)) do
-		local text = readFile(root .. "/Wuber/" .. file) or ""
+		local text = readFile(root .. "/Wappi/" .. file) or ""
 		local name, deps = parseModule(text)
 		local h = parseHeader(text)
 		local test = h.Test and h.Test:match("^(%S+)")
@@ -108,7 +108,7 @@ function M.build(root)
 		f.n, f.lines, total = f.n + 1, f.lines + m.lines, total + m.lines
 	end
 	for _, name in ipairs(forder) do
-		add(("| `Wuber/%s/` | %d | %d |"):format(name, folders[name].n, folders[name].lines))
+		add(("| `Wappi/%s/` | %d | %d |"):format(name, folders[name].n, folders[name].lines))
 	end
 	add(("| total | %d | %d |"):format(#mods, total))
 	add("")
@@ -124,13 +124,13 @@ function M.build(root)
 	add("### Modules in load order")
 	add("")
 	add("Per module: Uses = hard dependencies (declared in `W.Module`, must load earlier); Later = modules it calls")
-	add("at run time through `W.Mod` handles (they load after it). Events: `On X` = game event, `Listen X` = Wuber bus")
+	add("at run time through `W.Mod` handles (they load after it). Events: `On X` = game event, `Listen X` = Wappi bus")
 	add("event, `login` = `W.OnLogin`, `fires X` = `W.Fire`, `sets A.b` = fills a hook slot in another module.")
 	add("")
 	for i, m in ipairs(mods) do
 		local h = m.h
 		add(("#### %d. %s"):format(i, m.name))
-		add(("`Wuber/%s`, %d lines. %s"):format(m.file, m.lines, clean(h.Purpose)))
+		add(("`Wappi/%s`, %d lines. %s"):format(m.file, m.lines, clean(h.Purpose)))
 		add("")
 		add("- API: " .. clean(h.API))
 		add("- Uses: " .. (#m.deps > 0 and table.concat(m.deps, ", ") or "(none)") .. "; Later: " .. clean(h.Later, "(none)"))

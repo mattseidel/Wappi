@@ -64,7 +64,7 @@ test("gate scope: the light gates are files of their gate, and --light names the
 		for _, f in ipairs(g.light or {}) do ok(own[f], g.id .. ": light file " .. f .. " is one of its files") end
 	end
 	local lua = '"' .. luaExe() .. '" "' .. ROOT .. '/tools/gates.lua" --light '
-	ok(run(lua .. "Wuber/Theme/Forms.lua"):find("part: fakegame/google_b4_api_gate_test", 1, true), "a changed addon file runs the API ledger gate in the light gate")
+	ok(run(lua .. "Wappi/Theme/Forms.lua"):find("part: fakegame/google_b4_api_gate_test", 1, true), "a changed addon file runs the API ledger gate in the light gate")
 	eq(run(lua .. "docs/x.md"), "", "a document runs none")
 end)
 
@@ -110,10 +110,10 @@ test("gate scope: a docs-only change runs no gate; a watched input, a gate's own
 	eq(ids(G.affected({ "README.md", "docs/POLITE-SENDING.md", "release/notes.md" })), "", "docs only")
 	local api = G.affected({ "tests/fixtures/client/api/chat.lua" })
 	ok(api["api-ledger"] and api["guess-ratchet"] and not api["tour-probes"] and not api["lab-auto-coverage"], "an API ledger file: " .. ids(api))
-	local ui = G.affected({ "Wuber/UI/Rider/Home.lua" })
+	local ui = G.affected({ "Wappi/UI/Rider/Home.lua" })
 	for _, id in ipairs({ "api-ledger", "tour-probes", "b20-probes", "lab-auto-coverage", "evidence-ledger", "fakepins2" }) do ok(ui[id], "an addon file runs " .. id) end
 	ok(not ui["guess-ratchet"], "an addon file does not run the guess ratchet")
-	local lab = G.affected({ "lab/WuberLab/AutoLayout.lua" })
+	local lab = G.affected({ "lab/WappiLab/AutoLayout.lua" })
 	ok(lab["lab-auto-coverage"] and lab["tour-probes"] and not lab["api-ledger"], "a Lab file: " .. ids(lab))
 	local all = G.affected({ "tests/harness.lua" })
 	for _, g in ipairs(G.GATES) do
@@ -152,7 +152,7 @@ test("gate scope: tools/gates.lua --skip and quick-select --skip-prefix leave ou
 	local f = assert(io.open(map, "wb"))
 	f:write("b4 probe: Ride <Button> (home)\tUI/Window.lua\nb4 api gate: every called client API\tUI/Window.lua\nwindow opens\tUI/Window.lua\n")
 	f:close()
-	local said = run('"' .. luaExe() .. '" ' .. ROOT .. '/tools/quick-select.lua --map=' .. map .. ' --out=' .. outDir .. ' --jobs=1 "--skip-prefix=b4 probe" Wuber/UI/Window.lua')
+	local said = run('"' .. luaExe() .. '" ' .. ROOT .. '/tools/quick-select.lua --map=' .. map .. ' --out=' .. outDir .. ' --jobs=1 "--skip-prefix=b4 probe" Wappi/UI/Window.lua')
 	local names = slurp(outDir .. "/names-1.txt") or ""
 	ok(said:find("1 gate tests left to the hosted suite", 1, true), "quick-select says what it left out: " .. said)
 	ok(not names:find("b4 probe", 1, true) and names:find("b4 api gate", 1, true) and names:find("window opens", 1, true), "selected: " .. names)

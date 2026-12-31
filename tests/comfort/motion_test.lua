@@ -6,21 +6,21 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/Photo.lua") then
-	test("comfort.motion: Wuber Lab's Photo.lua not found (skipped)", function() end)
+	test("comfort.motion: Wappi Lab's Photo.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
--- who started it: the first Wuber line of the Lua stack, "Wuber/UI/Rider/Home.lua:576"
+-- who started it: the first Wappi line of the Lua stack, "Wappi/UI/Rider/Home.lua:576"
 local function who()
 	local tb = debug.traceback("", 3)
 	for line in tb:gmatch("[^\n]+") do
-		local f, n = line:match("(Wuber[/\\][%w_/\\%.]+):(%d+):")
+		local f, n = line:match("(Wappi[/\\][%w_/\\%.]+):(%d+):")
 		if f and not f:find("Theme[/\\]Anim") then return (f:gsub("\\", "/")) .. ":" .. n end
 	end
-	local f, n = tb:match("(Wuber[/\\][%w_/\\%.]+):(%d+):")
+	local f, n = tb:match("(Wappi[/\\][%w_/\\%.]+):(%d+):")
 	return f and ((f:gsub("\\", "/")) .. ":" .. n) or "?"
 end
 
@@ -65,8 +65,8 @@ local function install(c, found, origin)
 		if why then
 			local trail = {}
 			for line in debug.traceback("", 2):gmatch("[^\n]+") do
-				local f, n = line:match("(Wuber[/\\][%w_/\\%.]+):(%d+):")
-				if f and #trail < 4 then trail[#trail + 1] = (f:gsub("\\", "/")):gsub("^Wuber/", "") .. ":" .. n end
+				local f, n = line:match("(Wappi[/\\][%w_/\\%.]+):(%d+):")
+				if f and #trail < 4 then trail[#trail + 1] = (f:gsub("\\", "/")):gsub("^Wappi/", "") .. ":" .. n end
 			end
 			local key = (origin[g] or "(made before the tour)") .. " " .. why .. " <- " .. table.concat(trail, " <- ")
 			found[key] = (found[key] or 0) + 1
@@ -87,7 +87,7 @@ end
 -- the client with the monitor on from its first frame (so every group is named by the line that made it)
 local function client(w, name, class, found, motion)
 	local origin, unname = naming()
-	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(name, { spot = "Undercity", class = class, money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	local undo0 = install(c, found, origin)
 	local undo = function() undo0() unname() end
@@ -103,7 +103,7 @@ end
 
 local flagWanted
 local function tour(c, w)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	ok(L.TourStart(), "the tour started")
 	for _ = 1, 900 do
 		if not L.Touring() then break end
@@ -112,7 +112,7 @@ local function tour(c, w)
 	end
 end
 
-for _, side in ipairs({ { "Wuber Rocks", "MAGE", "a rider" }, { "Anita Lift", "WARLOCK", "a driver" } }) do
+for _, side in ipairs({ { "Wappi Rocks", "MAGE", "a rider" }, { "Anita Lift", "WARLOCK", "a driver" } }) do
 	test("comfort.motion: Reduce motion on, " .. side[3] .. "'s whole tour starts no moving, growing, turning or repeating animation", function()
 		local w = T.newWorld()
 		local found = {}
@@ -130,11 +130,11 @@ end
 test("comfort.motion: control: with Reduce motion OFF the monitor sees the animations that start (so the empty list above means something)", function()
 	local w = T.newWorld()
 	local found = {}
-	local c, undo = client(w, "Wuber Rocks", "MAGE", found, false)
+	local c, undo = client(w, "Wappi Rocks", "MAGE", found, false)
 	c.W.db.reduceMotion = true -- the monitor only counts while it is on: switch it on for the opening of the window
 	c.W.UI.Toggle(true)
 	w:advance(3)
-	-- every start of Wuber's own asks the switch now (the tip outline was the last that did not, and was what this
+	-- every start of Wappi's own asks the switch now (the tip outline was the last that did not, and was what this
 	-- control used to see), so the control starts a repeating animation of its own through the same game calls
 	local f = c.env.CreateFrame("Frame", nil, c.env.UIParent)
 	local g = f:CreateAnimationGroup()

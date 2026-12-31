@@ -9,8 +9,8 @@ local NONE = {} -- "no value" in an override
 local GOOD = {
 	open = true, listed = true, bstate = "open", seats = 3, price = 10000, maxGroup = 5, groupSize = 2,
 	manual = false, auto = nil, canInvite = true, parked = false, lastRide = false,
-	age = 600, live = "WuberRideH", speaking = "WuberRideH", joinedLive = true, joinedAny = true,
-	echoLive = true, echoAge = 100, echoOn = "WuberRideH", limit = false, combat = false, pending = false,
+	age = 600, live = "WappiRideH", speaking = "WappiRideH", joinedLive = true, joinedAny = true,
+	echoLive = true, echoAge = 100, echoOn = "WappiRideH", limit = false, combat = false, pending = false,
 	paused24 = false, pauseHours = 0, resting = false, restLeft = 0, doubt = false,
 	othersLive = 60, others = nil, rider = nil, most = nil,
 }
@@ -18,7 +18,7 @@ local GOOD = {
 -- { id, title, what the game says over GOOD, the check sheet open over the console, riders waiting (the mark, not the row) }
 local SCENES = {
 	{ "reach_ok", "Driver console: the Can riders see you? row, all green", { }, false },
-	{ "reach_full", "Driver console: the Can riders see you? row, Group full and not on the riders' channel (the 17 Dec case)", { seats = 0, bstate = "busy", groupSize = 5, joinedLive = false, echoLive = false, echoOn = "WuberNet", othersLive = NONE }, false },
+	{ "reach_full", "Driver console: the Can riders see you? row, Group full and not on the riders' channel (the 17 Dec case)", { seats = 0, bstate = "busy", groupSize = 5, joinedLive = false, echoLive = false, echoOn = "WappiNet", othersLive = NONE }, false },
 	{ "reach_away", "Driver console: the Can riders see you? row, paused: away", { bstate = "paused", auto = "away" }, false },
 	{ "reach_flight", "Driver console: the Can riders see you? row, paused: on a flight", { bstate = "paused", auto = "flight" }, false },
 	{ "reach_instance", "Driver console: the Can riders see you? row, paused: in an instance", { bstate = "paused", auto = "instance" }, false },
@@ -31,19 +31,19 @@ local SCENES = {
 	{ "reach_fight", "Driver console: the Can riders see you? row, joins after the fight", { combat = true, joinedLive = false, echoLive = false }, false },
 	{ "reach_pending", "Driver console: the Can riders see you? row, rejoining", { pending = true, joinedLive = false, echoLive = false, age = 20 }, false },
 	{ "reach_type", "Driver console: the Can riders see you? row, others here say another realm type", { saidType = "US PvE", myType = "US PvP" }, false },
-	{ "reach_noproof", "Driver console: the Can riders see you? row, own echo, no other Wuber heard", { othersLive = NONE, others = NONE }, false },
+	{ "reach_noproof", "Driver console: the Can riders see you? row, own echo, no other Wappi heard", { othersLive = NONE, others = NONE }, false },
 	{ "reach_joining", "Driver console: the Can riders see you? row, just opened, joining", { echoLive = false, echoOn = NONE, joinedLive = true, age = 20 }, false },
 	{ "reach_echo", "Driver console: the Can riders see you? row, my messages do not come back", { echoLive = false, doubt = true, echoOn = NONE, othersLive = NONE }, false },
 	{ "reach_mark_ok", "Driver console, three riders: the Can riders see you? mark in the header, all green", { }, false, true },
 	{ "reach_mark_check", "Driver console, three riders: the Can riders see you? mark in the header, checking", { othersLive = NONE, others = NONE }, false, true },
-	{ "reach_mark_full", "Driver console, three riders: the Can riders see you? mark in the header, Group full and not on the riders' channel (the 17 Dec case)", { seats = 0, bstate = "busy", groupSize = 5, joinedLive = false, echoLive = false, echoOn = "WuberNet", othersLive = NONE }, false, true },
+	{ "reach_mark_full", "Driver console, three riders: the Can riders see you? mark in the header, Group full and not on the riders' channel (the 17 Dec case)", { seats = 0, bstate = "busy", groupSize = 5, joinedLive = false, echoLive = false, echoOn = "WappiNet", othersLive = NONE }, false, true },
 	{ "reach_sheet_ok", "Driver console, the Can riders see you? sheet over it: all green", { rider = 120 }, true },
-	{ "reach_sheet_full", "Driver console, the Can riders see you? sheet over it: Group full and not on the riders' channel (the 17 Dec case)", { seats = 0, bstate = "busy", groupSize = 5, joinedLive = false, echoLive = false, echoOn = "WuberNet", othersLive = NONE }, true },
+	{ "reach_sheet_full", "Driver console, the Can riders see you? sheet over it: Group full and not on the riders' channel (the 17 Dec case)", { seats = 0, bstate = "busy", groupSize = 5, joinedLive = false, echoLive = false, echoOn = "WappiNet", othersLive = NONE }, true },
 	{ "reach_sheet_away", "Driver console, the Can riders see you? sheet over it: paused: away", { bstate = "paused", auto = "away" }, true },
 	{ "reach_sheet_crew", "Driver console, the Can riders see you? sheet over it: not listed: crew not complete", { listed = false, crew = true, seats = NONE }, true },
 	{ "reach_sheet_rest", "Driver console, the Can riders see you? sheet over it: the channel is resting", { resting = true, restLeft = 40, joinedLive = false, echoLive = false }, true },
 	{ "reach_sheet_type", "Driver console, the Can riders see you? sheet over it: others here say another realm type", { saidType = "US PvE", myType = "US PvP" }, true },
-	{ "reach_sheet_noproof", "Driver console, the Can riders see you? sheet over it: own echo, no other Wuber heard", { othersLive = NONE, others = NONE }, true },
+	{ "reach_sheet_noproof", "Driver console, the Can riders see you? sheet over it: own echo, no other Wappi heard", { othersLive = NONE, others = NONE }, true },
 	{ "reach_sheet_joining", "Driver console, the Can riders see you? sheet over it: just opened, joining", { echoLive = false, echoOn = NONE, joinedLive = true, age = 20 }, true },
 }
 

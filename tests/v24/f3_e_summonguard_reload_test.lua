@@ -101,7 +101,7 @@ test("v24 83 summon guard survives a reload: the waiting summon seen before the 
 	local lock2 = w:reload(lock)
 	w:advance(3)
 	local DR = lock2.W.Drive
-	local b = lock2.env.WuberDriveButton
+	local b = lock2.env.WappiDriveButton
 	eq(DR.Plan().title, TITLE, "after the reload the button still says Dan has a summon waiting")
 	ok(not casts(b), "and the secure button holds no /cast: " .. tostring(b and b:GetAttribute("macrotext")))
 	lock2:click(b)

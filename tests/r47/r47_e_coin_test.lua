@@ -24,6 +24,6 @@ test("r47 e: audit C25r-1: hovering a bounty coin on the World view shows its Wa
 	local w, W, Mod, wm = setup()
 	local c = wm.coins[1]
 	ok(c and c:IsShown(), "control: a coin is drawn for the heard wish")
-	ok(c.wuberTip and c.wuberTip.title == "Wanted: Undercity", "control: the coin has its tooltip text")
+	ok(c.wappiTip and c.wappiTip.title == "Wanted: Undercity", "control: the coin has its tooltip text")
 	ok(c:IsMouseEnabled(), "the coin never takes the mouse: hovering it shows no 'Wanted: Undercity' tooltip")
 end)

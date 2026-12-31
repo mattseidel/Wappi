@@ -1,4 +1,4 @@
--- The game knows only the sound files that were there when it started. Until the restart after an update every sound of Wuber's own files
+-- The game knows only the sound files that were there when it started. Until the restart after an update every sound of Wappi's own files
 -- has one of the game's to play instead.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

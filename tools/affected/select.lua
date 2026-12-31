@@ -4,7 +4,7 @@
 --       prints "affected: all: <why>" or "affected: <n> of <m> test files", and with --out writes "all" or one part a line
 --       (the names tests/run.lua --files= takes). --why adds a line for each cause. Exit 0; 2 = could not tell (run everything)
 --   lua5.1 tools/affected/select.lua --times=<listing> --out=<file>   the recorded times (tests/fixtures/test-times.txt) of the tests
---       in a listing (WUBER_LIST_PARTS=1 tests/run.lua), for tests/run.lua --times=
+--       in a listing (WAPPI_LIST_PARTS=1 tests/run.lua), for tests/run.lua --times=
 --   lua5.1 tools/affected/select.lua --join N <folder>          makes the map from N records of tools/affected/record.lua
 --
 -- The rule: a test file is left out only when nothing it used on the day of the map differs today, in this checkout as it is
@@ -18,7 +18,7 @@
 --   * a file it read, or a helper it names, or a folder it listed changed;
 --   * it measures memory, and anything at all changed in the addon (code that never runs takes room too; a test that measures only
 --     time or steps depends on the functions that ran, like any other).
--- And everything runs when: there is no map, or it is damaged; the test machinery or Wuber.toc changed; a file a
+-- And everything runs when: there is no map, or it is damaged; the test machinery or Wappi.toc changed; a file a
 -- test looked for is there now, or one it found is gone; or a file cannot be read or cut up. (A change to this tool, the workflows or the
 -- safety list means everything too: pick.sh asks git, so that a mended tool needs no new map.)
 local self = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
@@ -477,8 +477,8 @@ function M.decide(map, root, finer)
 			end
 		end
 	end
-	for _, folder in ipairs(listDir(root .. "/Wuber/Features")) do
-		for _, f in ipairs(listDir(root .. "/Wuber/Features/" .. folder .. "/tests")) do
+	for _, folder in ipairs(listDir(root .. "/Wappi/Features")) do
+		for _, f in ipairs(listDir(root .. "/Wappi/Features/" .. folder .. "/tests")) do
 			if f:find("_test%.lua$") then present["features/" .. folder .. "/" .. f:gsub("%.lua$", "")] = true end
 		end
 	end

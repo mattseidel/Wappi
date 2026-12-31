@@ -11,12 +11,12 @@ test("v292 pi Theme.Widgets: pill resets hover and pressed state on hide", funct
 	b:GetScript("OnMouseDown")(b)
 	ok(b.hover, "pill is hovered before hide")
 	ok(b.pressed, "pill is pressed before hide")
-	ok(b.wuberPressed, "pill has wuberPressed before hide")
+	ok(b.wappiPressed, "pill has wappiPressed before hide")
 
 	b:Hide()
 	eq(b.hover, nil, "hover cleared on hide")
 	eq(b.pressed, nil, "pressed cleared on hide")
-	eq(b.wuberPressed, nil, "wuberPressed cleared on hide")
+	eq(b.wappiPressed, nil, "wappiPressed cleared on hide")
 
 	T.clean(w)
 end)

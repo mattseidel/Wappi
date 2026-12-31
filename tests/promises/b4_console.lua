@@ -1,5 +1,5 @@
 -- Promises about the Driver Console (open and closed, rows and marks).
--- New promises for Wuber/UI/Driver/Console.lua, Rows.lua, and Draw.lua.
+-- New promises for Wappi/UI/Driver/Console.lua, Rows.lua, and Draw.lua.
 return function(Hunt)
 	local function canDrive(sit)
 		return (sit.saved == nil or sit.saved == "fresh") and sit.group ~= "raid"
@@ -80,9 +80,9 @@ return function(Hunt)
 
 	local function confirmClose(ctx)
 		local env = ctx.me and ctx.me.env
-		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then
-			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-			env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS") then
+			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+			env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 			local yes = dlg and (dlg.OnAlt or dlg.OnAccept)
 			if yes then yes() end
 			ctx:advance(1)
@@ -141,7 +141,7 @@ return function(Hunt)
 		id = "b4console.closed_dims_pause_and_advertise",
 		area = "DriverConsole",
 		text = "When you are closed, Pause and Advertise are dimmed and clicking Pause does nothing.",
-		source = "Wuber/UI/Driver/Draw.lua:286-288; Wuber/UI/Driver/Build.lua:430,455",
+		source = "Wappi/UI/Driver/Draw.lua:286-288; Wappi/UI/Driver/Build.lua:430,455",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = canDrive,
@@ -161,7 +161,7 @@ return function(Hunt)
 			ctx.me:clickOn(ui.pause)
 			ctx:advance(0.5)
 			if DR(ctx).IsPaused() or DR(ctx).IsOpen() then
-				ctx:fail("You are closed, click Pause, and Wuber changed your open or paused state.")
+				ctx:fail("You are closed, click Pause, and Wappi changed your open or paused state.")
 			end
 		end,
 	}
@@ -170,7 +170,7 @@ return function(Hunt)
 		id = "b4console.closed_empty_state",
 		area = "DriverConsole",
 		text = "When you are closed with no riders in your queue, the console says Closed once, on the big button.",
-		source = "Wuber/UI/Driver/Draw.lua:1094-1097",
+		source = "Wappi/UI/Driver/Draw.lua:1094-1097",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -193,7 +193,7 @@ return function(Hunt)
 		id = "b4console.paused_empty_state",
 		area = "DriverConsole",
 		text = "When you are paused with no riders in your queue, the console says Paused and what to do about it.",
-		source = "Wuber/UI/Driver/Draw.lua:554-556",
+		source = "Wappi/UI/Driver/Draw.lua:554-556",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -219,7 +219,7 @@ return function(Hunt)
 		id = "b4console.open_empty_shows_whisper_word",
 		area = "DriverConsole",
 		text = "When you are open with no riders in your queue, the console shows the waiting room.",
-		source = "Wuber/UI/Driver/State.lua:816-839",
+		source = "Wappi/UI/Driver/State.lua:816-839",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -242,7 +242,7 @@ return function(Hunt)
 		id = "b4console.fare_pill_opens_price_sheet",
 		area = "DriverConsole",
 		text = "Clicking your fare and destination on the status strip opens the price and place sheet.",
-		source = "Wuber/UI/Driver/Build.lua:104-108",
+		source = "Wappi/UI/Driver/Build.lua:104-108",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = canDrive,
@@ -266,7 +266,7 @@ return function(Hunt)
 		id = "b4console.today_strip_opens_earnings",
 		area = "DriverConsole",
 		text = "Clicking today's takings on the status strip opens your Earnings screen.",
-		source = "Wuber/UI/Driver/Build.lua:120-125",
+		source = "Wappi/UI/Driver/Build.lua:120-125",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = canDrive,
@@ -287,7 +287,7 @@ return function(Hunt)
 		id = "b4console.skip_pill_skips_and_shift_blocks",
 		area = "DriverConsole",
 		text = "When a rider is waiting on the big button, clicking Skip takes them off the list silently, and Shift-clicking Skip skips and blocks them.",
-		source = "Wuber/UI/Driver/Build.lua:380-384",
+		source = "Wappi/UI/Driver/Build.lua:380-384",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = function(sit) return canDrive(sit) and sit.opt_autoInvite ~= "off" end,
@@ -299,7 +299,7 @@ return function(Hunt)
 			if DR(ctx).IsPaused() then press(ctx, "^Resume$") end
 			if not DR(ctx).IsOpen() or DR(ctx).IsPaused() then ctx:na("not open and unpaused") end
 			if ctx.W.Advanced and not ctx.W.Advanced() then
-				ctx.me:slash("/wuber advanced")
+				ctx.me:slash("/wappi advanced")
 				ctx:advance(1)
 			end
 			D(ctx).RefreshNow()
@@ -346,7 +346,7 @@ return function(Hunt)
 		id = "b4console.row_note_and_gift_marks",
 		area = "DriverConsole",
 		text = "A rider with a saved note or a gifted ride shows a mark on their queue row and shows the note or gift date in the row's tooltip.",
-		source = "Wuber/UI/Driver/Rows.lua:150; Wuber/UI/Driver/Customers.lua:255-279",
+		source = "Wappi/UI/Driver/Rows.lua:150; Wappi/UI/Driver/Customers.lua:255-279",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -382,7 +382,7 @@ return function(Hunt)
 		id = "b4console.row_returning_rider_chip",
 		area = "DriverConsole",
 		text = "In Advanced mode, a returning rider who has paid you before shows how many rides they have taken with you on their queue row.",
-		source = "Wuber/UI/Driver/Rows.lua:612-633",
+		source = "Wappi/UI/Driver/Rows.lua:612-633",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -393,7 +393,7 @@ return function(Hunt)
 			if not DR(ctx).IsOpen() then press(ctx, "^Open$") end
 			if not DR(ctx).IsOpen() then ctx:na("not open") end
 			if ctx.W.Advanced and not ctx.W.Advanced() then
-				ctx.me:slash("/wuber advanced")
+				ctx.me:slash("/wappi advanced")
 				ctx:advance(1)
 			end
 			-- Record one prior paid ride so the next ride is their 2nd
@@ -420,10 +420,10 @@ return function(Hunt)
 	}
 
 	Hunt.promise{
-		id = "b4console.row_invite_to_wuber_toggles",
+		id = "b4console.row_invite_to_wappi_toggles",
 		area = "DriverConsole",
-		text = "In Advanced mode, a Get Wuber message that waits for your next big-button click shows on the rider's row, and tapping it there cancels it.",
-		source = "Wuber/UI/Driver/Rows.lua:651-675",
+		text = "In Advanced mode, a Get Wappi message that waits for your next big-button click shows on the rider's row, and tapping it there cancels it.",
+		source = "Wappi/UI/Driver/Rows.lua:651-675",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -434,17 +434,17 @@ return function(Hunt)
 			if not DR(ctx).IsOpen() then press(ctx, "^Open$") end
 			if not DR(ctx).IsOpen() then ctx:na("not open") end
 			if ctx.W.Advanced and not ctx.W.Advanced() then
-				ctx.me:slash("/wuber advanced")
+				ctx.me:slash("/wappi advanced")
 				ctx:advance(1)
 			end
 			strangerWhisper(ctx, "Zed Chat", "summon pls")
 			local r = rowFrameOf(ctx, "Zed Chat")
 			if not r then ctx:na("rider row not shown") end
-			if DR(ctx).GetAppState(r.c, true) ~= "ok" then ctx:na("Invite to Wuber not offered for this rider") end
+			if DR(ctx).GetAppState(r.c, true) ~= "ok" then ctx:na("Invite to Wappi not offered for this rider") end
 			ctx.W.UI.Act(ctx.W.Mod("UI.Driver.Rows"), "invite", r.c.key) -- (what Options does)
 			ctx:advance(0.5)
 			r = rowFrameOf(ctx, "Zed Chat")
-			if not (r and r.getapp and r.getapp:IsShown()) then ctx:fail("You ask for Invite to Wuber in Options and the rider's row does not show Next click sends.") end
+			if not (r and r.getapp and r.getapp:IsShown()) then ctx:fail("You ask for Invite to Wappi in Options and the rider's row does not show Next click sends.") end
 			ctx.me:scrollIntoView(r.getapp)
 			ctx:advance(0.2)
 			if not ctx.me:onScreen(r.getapp) or ctx.me:topAt(r.getapp) ~= r.getapp then
@@ -453,7 +453,7 @@ return function(Hunt)
 			ctx.me:clickOn(r.getapp)
 			ctx:advance(0.5)
 			if DR(ctx).GetAppState(r.c, true) == "queued" then
-				ctx:fail("You tap Next click sends to cancel Invite to Wuber and it stays queued.")
+				ctx:fail("You tap Next click sends to cancel Invite to Wappi and it stays queued.")
 			end
 		end,
 	}
@@ -462,7 +462,7 @@ return function(Hunt)
 		id = "b4console.row_hold_opens_menu",
 		area = "DriverConsole",
 		text = "Holding the mouse button on a rider's queue row opens the menu with all options for that rider.",
-		source = "Wuber/UI/Driver/Rows.lua:171,405-433",
+		source = "Wappi/UI/Driver/Rows.lua:171,405-433",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none" },
 		when = canDrive,
@@ -492,7 +492,7 @@ return function(Hunt)
 		id = "b4console.wide_console_shows_side_pane",
 		area = "DriverConsole",
 		text = "When the Drive console is unfolded, the side pane shows your Crew, Today's takings, and your best hours alongside the riders.",
-		source = "Wuber/UI/Driver/Console.lua:6-9,426-572",
+		source = "Wappi/UI/Driver/Console.lua:6-9,426-572",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = function(sit) return canDrive(sit) and sit.fold ~= "narrow" end,
@@ -524,7 +524,7 @@ return function(Hunt)
 		id = "b4console.business_blocked_count",
 		area = "DriverConsole",
 		text = "At the bottom of the Drive console, Your business shows Blocked with the number of blocked players when any are blocked.",
-		source = "Wuber/UI/Driver/Draw.lua:838-841",
+		source = "Wappi/UI/Driver/Draw.lua:838-841",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = canDrive,

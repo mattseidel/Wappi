@@ -24,7 +24,7 @@ test("crystal autopause 1: the crew leaves while open: the Drive screen says pau
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true,
 		crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } } } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = chars } } })
 	a.crewRule = true
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	w:addBot(CAL, { spot = SPOT, class = "MAGE" })
@@ -95,7 +95,7 @@ test("crystal autopause 3: all 4 auto-pause reasons use heading size in plan and
 	local sr, sg, sb, sa = slot.sub:GetTextColor()
 	eq(sa, wa or 1, "slot.sub alpha is full 1")
 	ok(math.abs(sr - wr) < 0.02 and math.abs(sg - wg) < 0.02 and math.abs(sb - wb) < 0.02, "slot.sub is full white")
-	eq(slot.title.wuberBase, 28, "control: slot.title starts at display (28)")
+	eq(slot.title.wappiBase, 28, "control: slot.title starts at display (28)")
 
 	for _, case in ipairs({
 		{ name = "away", set = function(on) afk = on; a:fire("PLAYER_FLAGS_CHANGED", "player") end },
@@ -107,13 +107,13 @@ test("crystal autopause 3: all 4 auto-pause reasons use heading size in plan and
 		eq(DR.AutoPauseReason(), case.name, case.name .. ": reason")
 		eq(plan.titleSize, "heading", case.name .. ": plan.titleSize is heading")
 		D.RefreshNow()
-		eq(slot.title.wuberBase, 17, case.name .. ": slot.title wuberBase is 17")
-		eq(slot.title.wuberPx, 17, case.name .. ": slot.title wuberPx is 17")
+		eq(slot.title.wappiBase, 17, case.name .. ": slot.title wappiBase is 17")
+		eq(slot.title.wappiPx, 17, case.name .. ": slot.title wappiPx is 17")
 		case.set(false)
 		eq(DR.Plan().titleSize, nil, case.name .. " ended: plan.titleSize is nil")
 		D.RefreshNow()
-		eq(slot.title.wuberBase, 28, case.name .. " ended: slot.title wuberBase back to 28")
-		ok(slot.title.wuberPx > 17, case.name .. " ended: slot.title wuberPx back above 17")
+		eq(slot.title.wappiBase, 28, case.name .. " ended: slot.title wappiBase back to 28")
+		ok(slot.title.wappiPx > 17, case.name .. " ended: slot.title wappiPx back above 17")
 	end
 	T.clean(w)
 end)

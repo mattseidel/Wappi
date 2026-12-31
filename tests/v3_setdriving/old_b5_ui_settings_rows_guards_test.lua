@@ -36,7 +36,7 @@ local function scrollToControl(w, st, ctl)
 	end
 end
 
--- guards Wuber/UI/Settings/Rows.lua:384 (r ~= nil -> r == nil: soundInBgOff ignores GetCVar "0")
+-- guards Wappi/UI/Settings/Rows.lua:384 (r ~= nil -> r == nil: soundInBgOff ignores GetCVar "0")
 test("mutation b5 settings rows: Alert character tooltip warns when Sound in Background is off", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -48,14 +48,14 @@ test("mutation b5 settings rows: Alert character tooltip warns when Sound in Bac
 	end
 	local st = openDriving(w, d)
 	local field = st.controls["drive.bell"]
-	ok(field and field.edit and field.edit.wuberTip, "drive.bell edit has wuberTip")
-	local tipText = field.edit.wuberTip.text(field.edit)
+	ok(field and field.edit and field.edit.wappiTip, "drive.bell edit has wappiTip")
+	local tipText = field.edit.wappiTip.text(field.edit)
 	ok(tipText:find("Sound in Background is off", 1, true) ~= nil, "tooltip mentions Sound in Background is off")
 	d.env.C_CVar, d.env.GetCVar = origCC, origGet
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:593 (and -> or: captain treated as crewWindow)
+-- guards Wappi/UI/Settings/Rows.lua:593 (and -> or: captain treated as crewWindow)
 test("mutation b5 settings rows: captain window can toggle Show ride passphrase", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -72,10 +72,10 @@ test("mutation b5 settings rows: captain window can toggle Show ride passphrase"
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:712 (fr == set -> fr ~= set: GLOBAL_MOUSE_DOWN on Set cancels capture)
--- guards Wuber/UI/Settings/Rows.lua:714 (drop statement: GLOBAL_MOUSE_DOWN elsewhere leaves capture active)
--- guards Wuber/UI/Settings/Rows.lua:728 (drop statement: st.capturing not cleared after binding a key)
--- guards Wuber/UI/Settings/Rows.lua:731 (key == "ESCAPE" -> key ~= "ESCAPE": Escape binds or blocks normal key)
+-- guards Wappi/UI/Settings/Rows.lua:712 (fr == set -> fr ~= set: GLOBAL_MOUSE_DOWN on Set cancels capture)
+-- guards Wappi/UI/Settings/Rows.lua:714 (drop statement: GLOBAL_MOUSE_DOWN elsewhere leaves capture active)
+-- guards Wappi/UI/Settings/Rows.lua:728 (drop statement: st.capturing not cleared after binding a key)
+-- guards Wappi/UI/Settings/Rows.lua:731 (key == "ESCAPE" -> key ~= "ESCAPE": Escape binds or blocks normal key)
 test("mutation b5 settings rows: key capture starts disabled, ignores Esc, cancels on outside click, and stops after one key", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -116,7 +116,7 @@ test("mutation b5 settings rows: key capture starts disabled, ignores Esc, cance
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:748 (SetKey == "function" -> ~= "function": Clear button fails to clear keybind)
+-- guards Wappi/UI/Settings/Rows.lua:748 (SetKey == "function" -> ~= "function": Clear button fails to clear keybind)
 test("mutation b5 settings rows: Clear button removes the big button keybind", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -149,9 +149,9 @@ test("mutation b5 settings rows: Clear button removes the big button keybind", f
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:1001 (always sets shown=true and keepClosed=true)
--- guards Wuber/UI/Settings/Rows.lua:1004 (waiting sets shown=true and keepClosed=false)
--- guards Wuber/UI/Settings/Rows.lua:1007 (wuber sets shown=false)
+-- guards Wappi/UI/Settings/Rows.lua:1001 (always sets shown=true and keepClosed=true)
+-- guards Wappi/UI/Settings/Rows.lua:1004 (waiting sets shown=true and keepClosed=false)
+-- guards Wappi/UI/Settings/Rows.lua:1007 (wappi sets shown=false)
 test("mutation b5 settings rows: Big button on screen segmented control updates shown and keepClosed", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -161,7 +161,7 @@ test("mutation b5 settings rows: Big button on screen segmented control updates 
 	ok(seg, "drive.onScreen segmented control")
 	scrollToControl(w, st, seg.buttons[3])
 	d:clickOn(seg.buttons[3])
-	eq(d.W.db.drive.button.shown, false, "Only in Wuber sets shown=false")
+	eq(d.W.db.drive.button.shown, false, "Only in Wappi sets shown=false")
 	d:clickOn(seg.buttons[1])
 	eq(d.W.db.drive.button.shown, true, "Always sets shown=true")
 	eq(d.W.db.drive.button.keepClosed, true, "Always sets keepClosed=true")

@@ -8,7 +8,7 @@ local MIA = "Mia Runner"
 -- (3.0.0) the comparison's tooltip: its first line is the one the page leaves out when the verdict says the same
 local function compareTip(c)
 	for _, f in ipairs(c.frames) do
-		local t = f.wuberTip
+		local t = f.wappiTip
 		local title = type(t) == "table" and (type(t.title) == "function" and t.title(f) or t.title)
 		if title and T.H.visible(f) and tostring(title):find("Fly or summon?", 1, true) then
 			return tostring(type(t.text) == "function" and t.text(f) or t.text)
@@ -65,13 +65,13 @@ test("AU24-33 r50: every stop of the Custom tip picker has a tooltip", function(
 	w:advance(3)
 	local s = r.W.UI.state.screens.found
 	ok(s.tipKeys[4]:IsShown(), "control: the Custom key shows (Advanced). Visible: " .. T.list(r:visibleTexts()):sub(1, 300))
-	ok(s.tipKeys[1].wuberTip, "control: the quick keys have tips")
+	ok(s.tipKeys[1].wappiTip, "control: the quick keys have tips")
 	s.tipKeys[4]:GetScript("OnClick")(s.tipKeys[4])
 	w:advance(1)
 	ok(s.pick:IsShown(), "the picker opens")
 	local bare = 0
 	for _, b in ipairs(s.tipStops) do
-		if b:IsShown() and not b.wuberTip then bare = bare + 1 end
+		if b:IsShown() and not b.wappiTip then bare = bare + 1 end
 	end
 	ok(bare == 0 and #s.tipStops >= 10, bare .. " of " .. #s.tipStops .. " picker stops show no tooltip")
 	T.clean(w)
@@ -89,7 +89,7 @@ test("AU24-33 r50: the 0 and 100 stops say what they do", function()
 	local s = r.W.UI.state.screens.found
 	r:clickOn(s.tipKeys[4]) -- (Custom: its stops are made when they are first asked for)
 	w:advance(1)
-	local function say(b, what) local v = b.wuberTip and b.wuberTip[what] if type(v) == "function" then v = v(b) end return v end
+	local function say(b, what) local v = b.wappiTip and b.wappiTip[what] if type(v) == "function" then v = v(b) end return v end
 	local first, last = say(s.tipStops[1], "title"), say(s.tipStops[#s.tipStops], "title")
 	ok(tostring(first):find("No tip", 1, true), "0 stop: " .. tostring(first))
 	ok(tostring(last):find("100%", 1, true), "100 stop: " .. tostring(last))
@@ -108,7 +108,7 @@ test("AU24-17 r50: the Cancel ride tip does not say nothing is owed on a ride th
 	w:advance(3)
 	local cancel = r.W.UI.state.screens.found.cancel
 	ok(cancel:IsShown(), "control: the player can still cancel before the summon. Visible: " .. T.list(r:visibleTexts()):sub(1, 300))
-	local tip = cancel.wuberTip
+	local tip = cancel.wappiTip
 	local words = type(tip.text) == "function" and tip.text(cancel) or tip.text
 	ok(not tostring(words):find("Nothing to pay", 1, true), "paid in full, yet the tip says: " .. tostring(words))
 	T.clean(w)
@@ -125,7 +125,7 @@ test("AU24-17 r50 guard: an unpaid ride's Cancel tip says nothing to pay", funct
 	r.W.UI.Toggle(true)
 	w:advance(3)
 	local cancel = r.W.UI.state.screens.found.cancel
-	local tip = cancel.wuberTip
+	local tip = cancel.wappiTip
 	local words = type(tip.text) == "function" and tip.text(cancel) or tip.text
 	ok(tostring(words):find("Nothing to pay", 1, true), "unpaid: " .. tostring(words))
 	T.clean(w)

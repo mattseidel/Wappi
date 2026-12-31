@@ -40,7 +40,7 @@ local function words(r)
 			local t = rg.GetText and rg:IsVisible() and rg:GetText()
 			if type(t) == "string" and t ~= "" then out[#out + 1] = t end
 		end
-		local tip = rawget(f, "wuberTip")
+		local tip = rawget(f, "wappiTip")
 		if type(tip) == "table" then
 			for _, name in ipairs({ "title", "text" }) do
 				local v = tip[name]

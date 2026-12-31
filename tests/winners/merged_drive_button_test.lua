@@ -16,7 +16,7 @@ test("breakit Drive.Button: the big button's tooltip shows the plan's own title 
 		local w = T.newWorld()
 		local d = T.driver(w, T.ANA)
 		T.settle(w)
-		local b = d.env.WuberDriveButton
+		local b = d.env.WappiDriveButton
 		ok(b, "the big button is built")
 		b.plan = { title = C[1], type = "click" }
 		local enter = b:GetScript("OnEnter")
@@ -46,8 +46,8 @@ test("breakit Drive.Button: a floating button overlapping the open phone is move
 	    T.settle(w)
 	    T.goOnline(d, { price = 5000 })
 	    w:advance(2)
-	    local b = d.env.WuberDriveButton
-	    local win = d.env.WuberFrame
+	    local b = d.env.WappiDriveButton
+	    local win = d.env.WappiFrame
 	    local U = d.env.UIParent
 	    ok(b and T.H.visible(b) and d.W.Drive.Button.Floating(), "drive button is floating")
 	    ok(win and U, "phone frame and parent exist")
@@ -91,7 +91,7 @@ test("breakit Drive.Button: a kept-closed button appears as soon as the drive sh
 	 T.settle(w)
 	 local W = d.W
 	 local DR = W.Drive
-	 local b = d.env.WuberDriveButton
+	 local b = d.env.WappiDriveButton
 	 T.goOnline(d, { price = 5000 })
 	 w:advance(1)
 	 DR.Button.Dock(nil)
@@ -125,9 +125,9 @@ test("breakit Drive.Button: dragging the big button saves its new place (2 cases
 	    T.settle(w)
 	    T.goOnline(d, { price = 5000 })
 	    w:advance(2)
-	    local b = d.env.WuberDriveButton
+	    local b = d.env.WappiDriveButton
 	    ok(b, "drive button exists")
-	    local wdb = d.env.WuberDB
+	    local wdb = d.env.WappiDB
 	    ok(type(wdb) == "table" and type(wdb.drive) == "table" and type(wdb.drive.button) == "table", "drive button settings exist")
 	    eq(d.W.Drive.PlacedPosition(), nil, "no saved button position initially")
 	    local start = b:GetScript("OnDragStart")
@@ -167,7 +167,7 @@ test("breakit Drive.Button: shift-dragging the big button (2 cases)", function()
 		b.StopMovingOrSizing = function(self) end
 		b:ClearAllPoints()
 		b:SetPoint("TOPLEFT", d.env.UIParent, "TOPLEFT", 111, -222)
-		local wdb = d.env.WuberDB
+		local wdb = d.env.WappiDB
 		ok(type(wdb) == "table" and type(wdb.drive) == "table", "the drive settings exist")
 		eq(d.W.Drive.PlacedPosition(), nil, "no button position is saved before the drag")
 		b:GetScript("OnDragStart")(b)
@@ -199,9 +199,9 @@ test("breakit Drive.Button: the big button tooltip is hidden when the pointer le
 	    T.settle(w)
 	    T.goOnline(d, { price = 5000 })
 	    w:advance(2)
-	    local b = d.env.WuberDriveButton
+	    local b = d.env.WappiDriveButton
 	    ok(b, 'the big button is built')
-	    -- (design 4) the big button's tip is Wuber's own card now: shown by the button's OnEnter, not by showing the
+	    -- (design 4) the big button's tip is Wappi's own card now: shown by the button's OnEnter, not by showing the
 	    -- game's tooltip by hand (which the button no longer touches); the fake game answers from the card
 	    local tip = d.env.GameTooltip
 	    ok(tip, 'the game tooltip exists')

@@ -1,6 +1,6 @@
 -- #81 (a bad hunt check, not an addon bug): the promise bell.crewmate_refused (tests/promises/driver2.lua) failed
--- with "Wuber accepts it" whenever an alert character was already saved from before (the acct3 fixture keeps one),
--- although Wuber refused the crew mate and kept the old one. The check must fail only when the crew mate itself is saved.
+-- with "Wappi accepts it" whenever an alert character was already saved from before (the acct3 fixture keeps one),
+-- although Wappi refused the crew mate and kept the old one. The check must fail only when the crew mate itself is saved.
 -- Runs the hunt's sweep on one situation and one promise (tools/hunt/sweep.lua --one) and reads its verdict line.
 local T = ...
 local test, ok = T.test, T.ok
@@ -27,15 +27,15 @@ test("bell.crewmate_refused passes when an alert character was saved from before
 	ok(verdict(out) == "pass", "the promise passes (it said: " .. tostring(verdict(out)) .. "): " .. out:sub(-700))
 end)
 
-test("bell.crewmate_refused still fails when Wuber really saves the crew mate (#81)", function()
+test("bell.crewmate_refused still fails when Wappi really saves the crew mate (#81)", function()
 	-- a scratch copy of the addon whose BellSet no longer refuses a crew mate (the old behaviour the promise guards)
 	local dir = root .. "/tests/out/scratch81"
 	-- copied OVER the scratch folder (nothing is deleted); a file the real addon no longer has may linger there,
 	-- which is fine. Bell.lua is copied fresh every run, so a patched one from an earlier run never survives.
 	local isWin = package.config:sub(1, 1) == "\\"
-	if isWin then sh(("xcopy /E /I /Y /Q \"%s\\Wuber\" \"%s\\Wuber\""):format(root:gsub("/", "\\"), dir:gsub("/", "\\")))
-	else sh(("mkdir -p '%s/Wuber' && cp -R '%s/Wuber/.' '%s/Wuber/'"):format(dir, root, dir)) end
-	local path = dir .. "/Wuber/Drive/Bell.lua"
+	if isWin then sh(("xcopy /E /I /Y /Q \"%s\\Wappi\" \"%s\\Wappi\""):format(root:gsub("/", "\\"), dir:gsub("/", "\\")))
+	else sh(("mkdir -p '%s/Wappi' && cp -R '%s/Wappi/.' '%s/Wappi/'"):format(dir, root, dir)) end
+	local path = dir .. "/Wappi/Drive/Bell.lua"
 	local f = io.open(path, "rb")
 	ok(f, "the scratch copy has Bell.lua")
 	local src = f:read("*a"); f:close()
@@ -43,7 +43,7 @@ test("bell.crewmate_refused still fails when Wuber really saves the crew mate (#
 	src, n = src:gsub("if key ~= myKey%(%) and isCrewKey%(key%) then", "if false then")
 	ok(n == 1, "the crew refusal line was found once in the scratch copy")
 	f = io.open(path, "wb"); f:write(src); f:close()
-	local out = sweep("role=friend,saved=acct3_rider", dir .. "/Wuber")
+	local out = sweep("role=friend,saved=acct3_rider", dir .. "/Wappi")
 	ok(verdict(out) == "fail", "the promise fails against the old behaviour (it said: " .. tostring(verdict(out)) .. "): " .. out:sub(-700))
-	ok(out:find("accepts it", 1, true), "it says Wuber accepts the crew mate")
+	ok(out:find("accepts it", 1, true), "it says Wappi accepts the crew mate")
 end)

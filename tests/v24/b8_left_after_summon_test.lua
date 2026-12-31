@@ -8,7 +8,7 @@
 --   3. Rider leaves at summoning within 30s, unaccepted: treated as 'left after the summon, unpaid'
 --      with Block and Dismiss buttons, not auto-blocked.
 --   4. Rider leaves at waiting AFTER 30s, unaccepted: NOT shown as 'left after the summon, unpaid'.
---   5. Rider with Wuber reports summonAccepted=true and leaves before arrival: treated as arrived,
+--   5. Rider with Wappi reports summonAccepted=true and leaves before arrival: treated as arrived,
 --      existing non-payer path runs (Mail offer queued, autoBlock runs if on), no double entry.
 --   6. Rider leaves after arrival (state == "arrived"): existing non-payer path unchanged, no double entry.
 --   7. No double entries when leaving/re-triggering or when summonAccepted arrives after left.
@@ -40,7 +40,7 @@ local function addBotRider(w, d, name)
 end
 
 local function castOnly(w, d, name)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	ok(b and H.visible(b), "big button shown")
 	d:clickOn(b)
 	w:advance(1)
@@ -156,13 +156,13 @@ test("b8-e: rider leaves at waiting AFTER 30s unaccepted -> no owing card", func
 	T.clean(w)
 end)
 
-test("b8-e: Wuber rider with summonAccepted=true leaves before arrival -> non-payer path runs, no double entry", function()
+test("b8-e: Wappi rider with summonAccepted=true leaves before arrival -> non-payer path runs, no double entry", function()
 	local w = T.newWorld({ incomingSummon = true })
 	local d = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK" })
 	w:addBot("Bob Helper", { spot = SPOT })
 	w:addBot("Bo Second", { spot = SPOT })
 	w:group({ ANITA, "Bob Helper", "Bo Second" })
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	T.settle(w)
 	d.W.Drive.SetOpen(true)
 	d.W.Driver.Toggle(true)
@@ -175,25 +175,25 @@ test("b8-e: Wuber rider with summonAccepted=true leaves before arrival -> non-pa
 	if r.W.ride and r.W.ride.state == "invited" then r:clickText("Accept invite") end
 	w:advance(1)
 
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	d:clickOn(b)
 	w:advance(2)
 	w:clickPortal("Bob Helper")
 	w:clickPortal("Bo Second")
 	w:advance(2)
 
-	local c = d.W.Drive.Find("Wuber Rocks")
+	local c = d.W.Drive.Find("Wappi Rocks")
 	ok(c and (c.state == "waiting" or c.state == "summoning"), "rider is waiting/summoning")
 	-- Rider accepts summon (sets summonAccepted = true on W.ride), then leaves group immediately before arrival
 	r.W.AcceptSummon()
 	ok(r.W.ride and r.W.ride.summonAccepted == true, "W.ride.summonAccepted is true")
 	w:advance(0.5)
-	w:uninvite(d, "Wuber Rocks")
+	w:uninvite(d, "Wappi Rocks")
 	w:advance(12)
 
 	ok(d.W.Drive.BlockEntry(c.key) ~= nil, "autoBlock ran via existing non-payer path")
-	eq(hasMailOffer(d, "Wuber Rocks"), true, "Mail offer queued when rider accepted")
-	eq(owingRow(d, "Wuber Rocks"), nil, "no double entry in manual owing card")
+	eq(hasMailOffer(d, "Wappi Rocks"), true, "Mail offer queued when rider accepted")
+	eq(owingRow(d, "Wappi Rocks"), nil, "no double entry in manual owing card")
 	T.clean(w)
 end)
 

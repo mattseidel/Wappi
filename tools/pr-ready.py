@@ -6,7 +6,7 @@ From a branch in your own git worktree it runs, in order, and stops at the first
   2. the tests: the whole suite in 16 shards (tools/suite-par.sh), or with --quick only the tests for the
      changed files (tools/tests-for.lua --run; it falls back to the whole suite when that says so), and the
      Python test files (test_*.py) the branch changed
-  3. the layout check (tools/layout-check.lua) when a file under Wuber/UI/ changed (--quick: only the shots
+  3. the layout check (tools/layout-check.lua) when a file under Wappi/UI/ changed (--quick: only the shots
      the changed files draw)
   4. the scrub check of the commit being pushed (every file and file name, read from git, nothing unpacked)
      and of the pull request text, with the public list and, with --private-list <file>, that list too. The
@@ -23,7 +23,7 @@ Usage (from your worktree):
   --dry-run prints every command and the pull request text, and runs nothing.
 Exit codes: 0 done (or dry run), 1 a check failed, 2 bad use (wrong branch, uncommitted or untracked files,
 nothing to send, a missing tool, gh not logged in), 3 the push or the pull request failed.
-Works on Windows and Linux. Needs git, Lua 5.1 (--lua, else WUBER_LUA, LUA, or lua5.1 on the PATH; never
+Works on Windows and Linux. Needs git, Lua 5.1 (--lua, else WAPPI_LUA, LUA, or lua5.1 on the PATH; never
 LuaJIT), bash for the suite (--bash, else PR_READY_BASH; on Windows Git's own bash, never WSL's), python and gh.
 Each step's output: tests/out/pr-ready/<step>.log (not committed); python tools/log-digest.py reads them.
 """
@@ -142,7 +142,7 @@ def find_bash(explicit=None, osname=None, which=shutil.which, exec_path=None):
 
 
 def find_lua(explicit=None):
-    return explicit or os.environ.get("WUBER_LUA") or os.environ.get("LUA") or "lua5.1"
+    return explicit or os.environ.get("WAPPI_LUA") or os.environ.get("LUA") or "lua5.1"
 
 
 def last_lines(text, n=12):
@@ -274,7 +274,7 @@ def parse_args(argv):
     p.add_argument("--private-list", help="also scrub with this private pattern list (a file outside the repo)")
     p.add_argument("--base", help="what the branch is compared with (default origin/main, or the long branch it grew from)")
     p.add_argument("--shards", type=int, default=16, help="suite shards (default 16)")
-    p.add_argument("--lua", help="Lua 5.1 interpreter (default WUBER_LUA, LUA, lua5.1)")
+    p.add_argument("--lua", help="Lua 5.1 interpreter (default WAPPI_LUA, LUA, lua5.1)")
     p.add_argument("--bash", help="bash for the suite (default PR_READY_BASH; on Windows Git's bash)")
     p.add_argument("--python", default=sys.executable, help="python for changed test_*.py files (default this one)")
     p.add_argument("--draft", action="store_true", help="open the pull request as a draft")
@@ -376,8 +376,8 @@ def main(argv=None, runner=None, out=sys.stdout):
     exists = lambda f: os.path.exists(os.path.join(repo, f))
     present = [f for f in files if exists(f)]
     gone = [f for f in files if not exists(f)]
-    ui = [f for f in files if f.startswith("Wuber/UI/")]
-    say("changed: %d files%s%s" % (len(files), (", %d under Wuber/UI/" % len(ui)) if ui else "",
+    ui = [f for f in files if f.startswith("Wappi/UI/")]
+    say("changed: %d files%s%s" % (len(files), (", %d under Wappi/UI/" % len(ui)) if ui else "",
                                     (", %d deleted" % len(gone)) if gone else ""))
 
     lua = find_lua(a.lua)
@@ -403,14 +403,14 @@ def main(argv=None, runner=None, out=sys.stdout):
     # 2 tests
     full = not a.quick
     if a.quick:
-        if any(f.startswith(("Wuber/", "tests/")) for f in gone):
-            say("tests: a Wuber/ or tests/ file was deleted; running the whole suite")
+        if any(f.startswith(("Wappi/", "tests/")) for f in gone):
+            say("tests: a Wappi/ or tests/ file was deleted; running the whole suite")
             full = True
         else:
             cmd = [lua, "tools/tests-for.lua", "--run"] + present
             say("[tests] %s tools/tests-for.lua --run <%d changed files>" % (lua, len(present)))
             s = time.time()
-            code, text = r.run(cmd, env={"WUBER_LUA": lua}, log=log("tests"))
+            code, text = r.run(cmd, env={"WAPPI_LUA": lua}, log=log("tests"))
             if code == 3:
                 say("tests-for.lua: this change needs the whole suite; running it")
                 full = True
@@ -426,7 +426,7 @@ def main(argv=None, runner=None, out=sys.stdout):
         if not bash:
             say("pr-ready: STOP: no bash for tools/suite-par.sh (--bash or PR_READY_BASH)")
             return 2
-        res = step("tests", [bash, "tools/suite-par.sh", ".", str(a.shards)], env={"WUBER_LUA": lua})
+        res = step("tests", [bash, "tools/suite-par.sh", ".", str(a.shards)], env={"WAPPI_LUA": lua})
         if res is None:
             return 1
         results["tests"] = "whole suite, %d shards: %s" % (a.shards, res)
@@ -441,7 +441,7 @@ def main(argv=None, runner=None, out=sys.stdout):
         ui_present = [f for f in ui if exists(f)]
         quick_ui = a.quick and len(ui_present) == len(ui)
         try:
-            layout_timeout = max(1, int(os.environ.get("WUBER_LAYOUT_TIMEOUT", "1800")))
+            layout_timeout = max(1, int(os.environ.get("WAPPI_LAYOUT_TIMEOUT", "1800")))
         except ValueError:
             layout_timeout = 1800
         res = step("layout", [lua, "tools/layout-check.lua"] + (["--files"] + ui_present if quick_ui else []), timeout=layout_timeout)
@@ -449,7 +449,7 @@ def main(argv=None, runner=None, out=sys.stdout):
             return 1
         results["layout"] = res
     else:
-        skipped["layout"] = "no file under Wuber/UI/ changed"
+        skipped["layout"] = "no file under Wappi/UI/ changed"
     # 4 scrub: the commit's files and names + the pull request text; rules and public list from the base
     lists_text = "public" + (" + private" if a.private_list else "")
     say("[scrub] commit %s and the pull request text, %s list" % (sha[:10], lists_text))

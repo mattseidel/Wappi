@@ -1,4 +1,4 @@
--- (3.0.0) A gift and the trade window. The driver's Wuber opens a trade by itself 3 s after the landing, so the click on Gift often comes
+-- (3.0.0) A gift and the trade window. The driver's Wappi opens a trade by itself 3 s after the landing, so the click on Gift often comes
 -- with one open: the gift stands at once, without Undo, and this window closes the trade, so nobody pays for a present. Where a trade
 -- stays open and gold comes all the same, the ride shows as paid and the driver is told. Also in a crew, where another window holds the
 -- trade; and a trade with somebody else is left alone.
@@ -29,8 +29,8 @@ local function give(s, c)
 	d.UI.Toast = real
 	return done, toast, button and button.label
 end
-local function scene(wuber, o)
-	local s = G.scene({ wuber = wuber, guild = false, set = false, opts = o and o.opts })
+local function scene(wappi, o)
+	local s = G.scene({ wappi = wappi, guild = false, set = false, opts = o and o.opts })
 	s.dan = s.w:player(DAN)
 	s.line = listen(s.d)
 	-- (3.0.0: a fare is told once, by its toast; the chat has a line only where no toast could come)
@@ -42,12 +42,12 @@ local function scene(wuber, o)
 	end
 	return s
 end
--- Dan has landed, and the trade that Wuber opens is there, with his gold in it
-local function landed(wuber, copper)
-	local s = scene(wuber)
+-- Dan has landed, and the trade that Wappi opens is there, with his gold in it
+local function landed(wappi, copper)
+	local s = scene(wappi)
 	s.c = G.ride(s)
 	for _ = 1, 8 do if s.dan.trade then break end s.w:advance(1) end
-	ok(s.dan.trade, "control: Wuber opened the trade by itself")
+	ok(s.dan.trade, "control: Wappi opened the trade by itself")
 	eq(s.d.W.Drive.trade.key, G.key(DAN))
 	s.w:tradeMoney(s.dan, copper or FARE)
 	s.w:advance(0.3)
@@ -58,11 +58,11 @@ end
 local function stuck(c) c.env.CloseTrade = function() end end -- stub: a refused CloseTrade
 local function both(s, c) s.w:tradeAccept(c or s.d) s.w:tradeAccept(s.dan) end
 
-for _, wuber in ipairs({ true, false }) do
-	local who = wuber and "with Wuber" or "without Wuber"
+for _, wappi in ipairs({ true, false }) do
+	local who = wappi and "with Wappi" or "without Wappi"
 	for _, accepted in ipairs({ "nobody", "the rider", "the driver" }) do
 		test("v3 gift, trade open: the gift stands at once and the trade is closed: rider " .. who .. ", accepted by " .. accepted, function()
-			local s = landed(wuber)
+			local s = landed(wappi)
 			if accepted == "the rider" then s.w:tradeAccept(s.dan) elseif accepted == "the driver" then s.w:tradeAccept(s.d) end
 			local done, toast, undo = give(s)
 			eq(done, true, "given")
@@ -86,7 +86,7 @@ for _, wuber in ipairs({ true, false }) do
 
 	test("v3 gift, trade open: it can't be closed and the gold comes: paid, and the driver is told: rider " .. who, function()
 		for _, copper in ipairs({ FARE, 10000 }) do
-			local s = landed(wuber, copper)
+			local s = landed(wappi, copper)
 			stuck(s.d)
 			if s.r then stuck(s.r) end
 			eq(give(s), true)
@@ -136,8 +136,8 @@ test("v3 gift, trade open: in a fight it waits: closed after it", function()
 end)
 
 test("v3 gift, trade: the rider opens one in the second after the click: told at once, and it is closed", function()
-	for _, wuber in ipairs({ true, false }) do
-		local s = scene(wuber, { opts = { autoTrade = false } })
+	for _, wappi in ipairs({ true, false }) do
+		local s = scene(wappi, { opts = { autoTrade = false } })
 		local c = G.ride(s)
 		local _, _, undo = give(s)
 		eq(undo, "Undo", "control: no trade yet, so there is Undo")
@@ -205,15 +205,15 @@ end)
 -- The crew: Dan booked with Ana, Bea casts, so Bea's window has the trade; Ana gives the ride away
 ---------------------------------------------------------------------------
 
-local function crew(wuber)
+local function crew(wappi)
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = FARE } } } }
+		return { Wappi = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = FARE } } } }
 	end
 	local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA), version = G.VER })
 	local b = w:addClient(BEA, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(BEA, LOCK), version = G.VER })
 	local r
-	if wuber then
+	if wappi then
 		r = w:addClient(DAN, { spot = G.FAR, class = "MAGE", money = 1000000, version = G.VER })
 		r.W.Char().frontDoor = true
 	else
@@ -244,11 +244,11 @@ local function crew(wuber)
 	return s
 end
 
-for _, wuber in ipairs({ true, false }) do
-	local who = wuber and "with Wuber" or "without Wuber"
+for _, wappi in ipairs({ true, false }) do
+	local who = wappi and "with Wappi" or "without Wappi"
 	test("v3 gift, crew trade: the gift reaches the window that has the trade, and it closes it: rider " .. who, function()
-		local s = crew(wuber)
-		if s.r then stuck(s.r) end -- (their own Wuber would close it too)
+		local s = crew(wappi)
+		if s.r then stuck(s.r) end -- (their own Wappi would close it too)
 		eq(give(s), true)
 		s.w:advance(3)
 		ok(s.dan.trade, "control: Bea's window has not heard yet")
@@ -261,7 +261,7 @@ for _, wuber in ipairs({ true, false }) do
 	end)
 
 	test("v3 gift, crew trade: they pay while the gift is held: paid in both windows, no gift, and the one who gave it is told: rider " .. who, function()
-		local s = crew(wuber)
+		local s = crew(wappi)
 		eq(give(s), true)
 		s.w:advance(1)
 		both(s, s.b)
@@ -279,7 +279,7 @@ for _, wuber in ipairs({ true, false }) do
 	end)
 
 	test("v3 gift, crew trade: it can't be closed and they pay after the gift: paid, and both windows say so: rider " .. who, function()
-		local s = crew(wuber)
+		local s = crew(wappi)
 		stuck(s.b)
 		if s.r then stuck(s.r) end
 		eq(give(s), true)

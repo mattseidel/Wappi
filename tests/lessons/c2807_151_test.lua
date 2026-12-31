@@ -11,7 +11,7 @@ end
 -- the tooltip text of the first frame of c whose tooltip title is title (and whose text contains must, when given)
 local function tipOf(c, title, must)
 	for _, f in ipairs(c.frames) do
-		local tip = rawget(f, "wuberTip") or f.wuberTip
+		local tip = rawget(f, "wappiTip") or f.wappiTip
 		if type(tip) == "table" and val(tip.title, f) == title then
 			local t = val(tip.text, f)
 			if type(t) == "string" and (not must or t:find(must, 1, true)) then return t, f end
@@ -78,19 +78,19 @@ test("c2807 #151 2 the driver console's tip names the Options button, not '...'"
 	T.clean(w)
 end)
 
-test("c2807 #151 3 the Get Wuber message says when it is sent: on the next big-button click", function()
+test("c2807 #151 3 the Get Wappi message says when it is sent: on the next big-button click", function()
 	local w, a = driverWorld("messages")
-	ok(has(a, "Get Wuber"), "control: the Get Wuber message is in the list")
-	local tip = tipOf(a, "Get Wuber")
+	ok(has(a, "Get Wappi"), "control: the Get Wappi message is in the list")
+	local tip = tipOf(a, "Get Wappi")
 	ok(tip:find("on your next big-button click after you pick it in a rider's Options", 1, true) ~= nil, "the new words in tooltip: " .. tip)
-	ok(not tip:find("when you tap Invite to Wuber on their row", 1, true), "the old words are gone")
+	ok(not tip:find("when you tap Invite to Wappi on their row", 1, true), "the old words are gone")
 	T.clean(w)
 end)
 
 test("c2807 #151 4 Reset and Save tips say the crew part is for the crew leader", function()
 	local w, a = driverWorld("messages")
 	a.W.UI.drive.screens.messages.edit("greet")
-	eq(tipOf(a, "Reset to default"), "Puts back Wuber's own wording for this message (your crew gets it too if you lead the crew).", "Reset tip")
+	eq(tipOf(a, "Reset to default"), "Puts back Wappi's own wording for this message (your crew gets it too if you lead the crew).", "Reset tip")
 	eq(tipOf(a, "Save"), "Uses this message from now on. If you lead the crew, every window of your crew uses it too.", "Save tip")
 	T.clean(w)
 end)
@@ -104,7 +104,7 @@ local function miniWorld(raid)
 	local DR, D = a.W.Drive, a.W.Driver
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	DR.IsPaused = function() return false end
 	DR.IsOpen = function() return true end
@@ -120,14 +120,14 @@ end
 test("c2807 #151 5 the mini console's Pause tip in raid mode says nobody is summoned", function()
 	local w, a, m = miniWorld(true)
 	ok(m and m.pause, "control: the mini console has its Pause pill")
-	local tip = m.pause.wuberTip
+	local tip = m.pause.wappiTip
 	eq(val(tip.text, m.pause), "Pause: no new summons. Resume: summon raiders again.", "raid mode Pause tip")
 	T.clean(w)
 end)
 
 test("c2807 #151 5 the mini console's Pause tip is unchanged outside raid mode", function()
 	local w, a, m = miniWorld(false)
-	local tip = m.pause.wuberTip
+	local tip = m.pause.wappiTip
 	eq(val(tip.text, m.pause), "Pause: no new invites, riders in your group are still summoned. Resume: invite again.", "normal Pause tip")
 	T.clean(w)
 end)
@@ -140,7 +140,7 @@ test("c2807 #151 6 the block reason box says what Block and tell them does", fun
 	T.goOnline(d)
 	r.W.RequestRide("anita lift")
 	w:advance(1)
-	local row = d.env.WuberDriveMini.rows[1]
+	local row = d.env.WappiDriveMini.rows[1]
 	ok(row and H.visible(row), "control: a rider row shows")
 	d:clickOn(row.more) w:advance(1)
 	d:click((d:button("Block...")))
@@ -157,7 +157,7 @@ test("c2807 #151 7 the guide's own words name where Replay is, and it is there: 
 	w:advance(3)
 	local guide = r.W.UI.state.coach
 	ok(guide and guide:IsShown(), "the guide shows")
-	eq(val(guide.skip.wuberTip.text, guide.skip), "Hide these tips. Settings > Help > Replay shows them again.", "Skip tips")
+	eq(val(guide.skip.wappiTip.text, guide.skip), "Hide these tips. Settings > Help > Replay shows them again.", "Skip tips")
 	r.W.UI.EndCoach()
 	r.W.UI.OpenHelp("settings")
 	w:advance(1)
@@ -184,7 +184,7 @@ test("c2807 #151 8 the hidden-drivers row says right-click works, for everybody"
 	w:advance(0.5)
 	local row = r.W.UI.settings.controls.hidden:GetParent()
 	local _, tip = line()
-	ok(row:IsVisible() and row.wuberTip.text == tip and tip:find("right-click a driver in the list", 1, true) and not tip:find("Advanced", 1, true), "and the row's tooltip, once it stands: " .. tostring(row.wuberTip.text))
+	ok(row:IsVisible() and row.wappiTip.text == tip and tip:find("right-click a driver in the list", 1, true) and not tip:find("Advanced", 1, true), "and the row's tooltip, once it stands: " .. tostring(row.wappiTip.text))
 	T.clean(w)
 end)
 
@@ -193,47 +193,47 @@ local function pauseWorld(raid)
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
 	T.goOnline(d)
-	if raid then d:slash("/wuber drive raid") end
+	if raid then d:slash("/wappi drive raid") end
 	return w, d
 end
 
-test("c2807 #151 9 /wuber drive pause in raid mode says nobody is summoned", function()
+test("c2807 #151 9 /wappi drive pause in raid mode says nobody is summoned", function()
 	local w, d = pauseWorld(true)
 	eq(d.W.Drive.Mode(), "raid", "control: raid mode")
-	d:slash("/wuber drive pause")
+	d:slash("/wappi drive pause")
 	ok(d:said("Paused: nobody is summoned until you resume."), "raid pause line")
 	ok(not d:said("Paused: nobody new is invited"), "not the selling line")
 	T.clean(w)
 end)
 
-test("c2807 #151 9 /wuber drive pause outside raid mode keeps today's line", function()
+test("c2807 #151 9 /wappi drive pause outside raid mode keeps today's line", function()
 	local w, d = pauseWorld(false)
-	d:slash("/wuber drive pause")
+	d:slash("/wappi drive pause")
 	ok(d:said("Paused: nobody new is invited. Riders already with you carry on."), "normal pause line")
 	T.clean(w)
 end)
 
-test("c2807 #151 11 /wuber drive add for a player who cannot be added says so plainly", function()
+test("c2807 #151 11 /wappi drive add for a player who cannot be added says so plainly", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
 	T.goOnline(d, { price = 500 })
 	w:addBot("Dan Miller", { spot = "Ratchet" })
-	d:slash("/wuber drive block Dan Miller")
-	d:slash("/wuber drive add Dan Miller")
+	d:slash("/wappi drive block Dan Miller")
+	d:slash("/wappi drive add Dan Miller")
 	ok(d:said("Dan Miller can't be added to the list right now."), "the new words")
 	ok(not d:said("in your crew, or blocked"), "the old words are gone")
 	T.clean(w)
 end)
 
-test("c2807 #151 10 /wuber drive ad none says timed adverts are off and Advertise still posts to the first channel", function()
+test("c2807 #151 10 /wappi drive ad none says timed adverts are off and Advertise still posts to the first channel", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
 	T.goOnline(d, { price = 500 })
 	d.env.JoinChannelByName("Trade")
 	w:advance(1)
-	d:slash("/wuber drive ad none")
+	d:slash("/wappi drive ad none")
 	eq(d.W.Drive.opts().adChannels, "", "control: no channel is saved")
 	eq(#d.W.Drive.AdTargets(), 0, "no timed target")
 	ok(not d.W.Drive.AdvertDue(), "the timed reminder is off")
@@ -245,11 +245,11 @@ test("c2807 #151 10 /wuber drive ad none says timed adverts are off and Advertis
 	T.clean(w)
 end)
 
-test("c2807 #151 10 /wuber drive ad with channels set keeps today's line", function()
+test("c2807 #151 10 /wappi drive ad with channels set keeps today's line", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
-	d:slash("/wuber drive ad trade")
+	d:slash("/wappi drive ad trade")
 	ok(d:said("Adverts go to: trade, in turn."), "today's line")
 	T.clean(w)
 end)

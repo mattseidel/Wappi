@@ -1,4 +1,4 @@
--- Wuber 2.4 fix round 3, group A: sends held during the game's chat lock (LRN-02, PST-04) and the quiet
+-- Wappi 2.4 fix round 3, group A: sends held during the game's chat lock (LRN-02, PST-04) and the quiet
 -- time after a loading screen (LRN-03). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok

@@ -1,9 +1,9 @@
--- Guard tests for Wuber/Net/Transport.lua lines unprotected in commit 1d24ac7.
+-- Guard tests for Wappi/Net/Transport.lua lines unprotected in commit 1d24ac7.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, BOB, CAL = T.TESTCHAR, "Bob Helper", "Cal Stone"
 
--- guards Wuber/Net/Transport.lua:100 (deleted W.net.failed = W.net.failed + 1)
+-- guards Wappi/Net/Transport.lua:100 (deleted W.net.failed = W.net.failed + 1)
 test("mutation transport: missing SendAddonMessage increments W.net.failed", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -17,7 +17,7 @@ test("mutation transport: missing SendAddonMessage increments W.net.failed", fun
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:114 (and to or in if res[1] and n >= 2)
+-- guards Wappi/Net/Transport.lua:114 (and to or in if res[1] and n >= 2)
 test("mutation transport: community send with no return value records ok (nil), not ok (true)", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -30,7 +30,7 @@ test("mutation transport: community send with no return value records ok (nil), 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:115 (negated if not res[1] in community transmit)
+-- guards Wappi/Net/Transport.lua:115 (negated if not res[1] in community transmit)
 test("mutation transport: erroring community send counts as failure, not sent", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -44,7 +44,7 @@ test("mutation transport: erroring community send counts as failure, not sent", 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:118 (deleted holdUntil = now() + 2 on CHAT_LOCKED)
+-- guards Wappi/Net/Transport.lua:118 (deleted holdUntil = now() + 2 on CHAT_LOCKED)
 test("mutation transport: chat-locked community send holds the queue for 2 seconds", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -66,7 +66,7 @@ test("mutation transport: chat-locked community send holds the queue for 2 secon
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:121 (or to and in item.tries = (item.tries or 0) + 1)
+-- guards Wappi/Net/Transport.lua:121 (or to and in item.tries = (item.tries or 0) + 1)
 test("mutation transport: throttled community send increments tries without error", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -85,7 +85,7 @@ test("mutation transport: throttled community send increments tries without erro
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:122 (< to >= in if item.tries < 10)
+-- guards Wappi/Net/Transport.lua:122 (< to >= in if item.tries < 10)
 test("mutation transport: throttled community send retries instead of dropping on first try", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -105,7 +105,7 @@ test("mutation transport: throttled community send retries instead of dropping o
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:129 (negated if comm.firstResult == nil)
+-- guards Wappi/Net/Transport.lua:129 (negated if comm.firstResult == nil)
 test("mutation transport: first successful community send records comm.firstResult", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -119,7 +119,7 @@ test("mutation transport: first successful community send records comm.firstResu
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:492 (and to or in deliver pendingTest clear)
+-- guards Wappi/Net/Transport.lua:492 (and to or in deliver pendingTest clear)
 test("mutation transport: queued test whisper proves offline answers so later whispers are suppressed", function()
 	local w = T.newWorld({ whisperCheck = { delay = 0.2 } })
 	local r = T.rider(w, TESTCHAR)
@@ -146,7 +146,7 @@ test("mutation transport: queued test whisper proves offline answers so later wh
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:500 (or to and in ask.noteTest expiry check)
+-- guards Wappi/Net/Transport.lua:500 (or to and in ask.noteTest expiry check)
 test("mutation transport: expired test whisper does not trigger ask.gaveUp when delayed past TEST_KEEP", function()
 	local w = T.newWorld({ whisperCheck = { delay = 0.2 } })
 	local r = T.rider(w, TESTCHAR)
@@ -175,7 +175,7 @@ test("mutation transport: expired test whisper does not trigger ask.gaveUp when 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:529 (> to <= in onAnswer fresh cache eviction)
+-- guards Wappi/Net/Transport.lua:529 (> to <= in onAnswer fresh cache eviction)
 test("mutation transport: fresh whisper check for one player is not evicted by another player's answer", function()
 	local w = T.newWorld({ whisperCheck = { delay = 0.2 } })
 	local r = T.rider(w, TESTCHAR)
@@ -202,7 +202,7 @@ test("mutation transport: fresh whisper check for one player is not evicted by a
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:599 (== to ~= in RequestCanLocalWhisperTarget error release)
+-- guards Wappi/Net/Transport.lua:599 (== to ~= in RequestCanLocalWhisperTarget error release)
 test("mutation transport: failed RequestCanLocalWhisperTarget releases held item and sends once", function()
 	local w = T.newWorld({ whisperCheck = { delay = 0.2 } })
 	local r = T.rider(w, TESTCHAR)
@@ -218,13 +218,13 @@ test("mutation transport: failed RequestCanLocalWhisperTarget releases held item
 	local sent = 0
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBER" and e.chatType == "WHISPER" and e.from == TESTCHAR then sent = sent + 1 end
+		if e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.from == TESTCHAR then sent = sent + 1 end
 	end
 	eq(sent, 1, "sent once, not duplicated by WAIT timer")
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:641 (~= to == in W.Invite fallback check)
+-- guards Wappi/Net/Transport.lua:641 (~= to == in W.Invite fallback check)
 test("mutation transport: W.Invite prefers C_PartyInfo.InviteUnit and falls back to InviteUnit", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -242,7 +242,7 @@ test("mutation transport: W.Invite prefers C_PartyInfo.InviteUnit and falls back
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:642 (~= to == in W.Invite function guard)
+-- guards Wappi/Net/Transport.lua:642 (~= to == in W.Invite function guard)
 test("mutation transport: W.Invite calls InviteUnit when present and returns false when missing", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -258,7 +258,7 @@ test("mutation transport: W.Invite calls InviteUnit when present and returns fal
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:643 (return nil instead of pcall result in W.Invite)
+-- guards Wappi/Net/Transport.lua:643 (return nil instead of pcall result in W.Invite)
 test("mutation transport: W.Invite returns true on successful invite, not nil", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)

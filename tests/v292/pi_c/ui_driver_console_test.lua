@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- 20261219-110054-H-Wuber-UI-Driver-Console-lua.lua
+-- 20261219-110054-H-Wappi-UI-Driver-Console-lua.lua
 test("v292 pi UI.Driver.Console: switching Drive sub-screens while hidden does not leave old screen stuck", function()
 	local w = T.newWorld()
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK" })

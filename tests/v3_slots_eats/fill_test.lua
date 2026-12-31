@@ -1,4 +1,4 @@
--- Version 3, slots-eats: a Mage opens the trade with the buyer of an accepted order, and Wuber puts the ordered stacks in (Eats/Handover.lua).
+-- Version 3, slots-eats: a Mage opens the trade with the buyer of an accepted order, and Wappi puts the ordered stacks in (Eats/Handover.lua).
 -- Only for that buyer, only conjured food and water out of the Mage's bags, never more than was ordered, once for each window; what did not go in
 -- has a button. The fake game's cursor, bag slots and trade slots answer as the real ones: a stack leaves the cursor at once and stands in the
 -- window a moment later, and a call can be refused (client.refuses). Loaded by tests/run.lua.
@@ -61,7 +61,7 @@ test("v3 slots eats fill: the trade with the order's buyer gets the ordered stac
 	eq(count(X.words(m), TICK), 2, "both rows ticked: " .. X.words(m))
 	none(S, m, "all is in")
 	eq(m.handCalls.PickupContainerItem, 3, "three stacks, three times taken")
-	eq(calls(b), 0, "the buyer's Wuber moves nothing")
+	eq(calls(b), 0, "the buyer's Wappi moves nothing")
 	local t = m.player.trade
 	eq(t.money[m.player.name] + t.money[b.player.name], 0, "no gold typed")
 	eq(t.accepted[m.player.name], 0, "Trade is not pressed")

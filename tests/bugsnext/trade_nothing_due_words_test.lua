@@ -1,6 +1,6 @@
--- A trade with nothing due (Wuber/Drive/Plan.lua tradeStep). W.Money(0) is "free", so a trade from someone who owes
+-- A trade with nothing due (Wappi/Drive/Plan.lua tradeStep). W.Money(0) is "free", so a trade from someone who owes
 -- nothing made the big button say "waiting for free" (or "free is due - accept by hand ..."): a free claim, which
--- the author forbids anywhere in Wuber. Found by the bug hunt (universal.no_banned_words, a crew member who left the
+-- the author forbids anywhere in Wappi. Found by the bug hunt (universal.no_banned_words, a crew member who left the
 -- crew while a peer opened a trade, 2.4.8). The amount is said only when something is due.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

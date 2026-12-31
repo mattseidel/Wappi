@@ -1,4 +1,4 @@
-"""Shared Blender (bpy 5.x) helpers for Wuber's effect renders: a clean scene, Cycles on the
+"""Shared Blender (bpy 5.x) helpers for Wappi's effect renders: a clean scene, Cycles on the
 CPU, a studio light rig in the author's violet-and-gold look, materials, and mesh builders.
 
 Imported by crown_blend.py, badges_blend.py and coin_blend.py (run as plain Python with the

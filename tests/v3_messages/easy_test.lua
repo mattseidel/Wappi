@@ -145,10 +145,10 @@ test("v3 easy messages: Simple shows four lines, each word for word as it goes o
 	eq(v.title:GetText(), "Messages") eq(#v.easy.lines, 4)
 	for i, kind in ipairs({ "greet", "pay", "thanks" }) do
 		eq(v.easy.lines[i].id, kind) ok(H.visible(v.easy.lines[i]))
-		eq(v.easy.lines[i].line.wuberText, sent(DR, W, kind), kind)
+		eq(v.easy.lines[i].line.wappiText, sent(DR, W, kind), kind)
 	end
-	eq(v.easy.lines[1].line.wuberText, "Hop in, Dan!")
-	eq(v.easy.lines[4].id, "advert") eq(v.easy.lines[4].line.wuberText, DR.AdvertText())
+	eq(v.easy.lines[1].line.wappiText, "Hop in, Dan!")
+	eq(v.easy.lines[4].id, "advert") eq(v.easy.lines[4].line.wappiText, DR.AdvertText())
 	ok(not H.visible(v.cards), "not Advanced's list") eq(#v.easy.rows, 0)
 	a:scrollIntoView(v.easy.more) a:clickOn(v.easy.more) w:advance(1)
 	ok(not v.easy.more:IsShown()) eq(#v.easy.rows, #DR.TEMPLATE_ORDER - 4, "every other message, once")
@@ -176,9 +176,9 @@ test("v3 easy messages: the box is the line itself, no code in it, and it is wha
 		ok(not v.editor.reset:IsShown(), "nothing to go back from")
 		k.type("x") w:advance(0.1)
 		ok(v.editor.reset:IsShown())
-		eq(k.seen(), v.editor.prev.wuberText, "typed: still the line as it goes out")
+		eq(k.seen(), v.editor.prev.wappiText, "typed: still the line as it goes out")
 		k.back() a:clickOn(v.editor.save) w:advance(1)
-		eq(DR.db.templates[kind], nil, "typed and taken away again: the usual words stay Wuber's")
+		eq(DR.db.templates[kind], nil, "typed and taken away again: the usual words stay Wappi's")
 	end
 	done(w)
 end)
@@ -262,7 +262,7 @@ test("v3 easy messages: an empty box means the usual words, and so does one with
 		k.all() k.back() k.paste(words)
 		a:clickOn(v.editor.save) w:advance(1)
 		eq(DR.db.templates.thanks, nil, "'" .. words .. "'")
-		has(sent(DR, W, "thanks"), "Thank you, Dan!") eq(line(v, "thanks").line.wuberText, sent(DR, W, "thanks"))
+		has(sent(DR, W, "thanks"), "Thank you, Dan!") eq(line(v, "thanks").line.wappiText, sent(DR, W, "thanks"))
 		done(w)
 	end
 end)
@@ -330,7 +330,7 @@ test("v3 easy messages: the advert starts from words that may be saved, follows 
 	local k = pick(w, a, v, "advert")
 	has(k.seen(), "Summons to Undercity, 1g. ") has(v.editor.field:Text(), "Summons to {dest}, {price}. ")
 	a:clickOn(v.editor.save) w:advance(1)
-	eq(DR.db.templates.advert, nil, "not touched: Wuber's line")
+	eq(DR.db.templates.advert, nil, "not touched: Wappi's line")
 	k = pick(w, a, v, "advert")
 	k.type(" Fast!") w:advance(0.1)
 	eq(v.editor.why:IsShown(), false, "one more word is not refused: " .. tostring(v.editor.why:GetText()))
@@ -409,7 +409,7 @@ test("v3 easy messages: in every language the box is the line, one other letter 
 	for _, lang in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
 		local w, a, W, DR, v = open({ lang = lang })
 		for _, kind in ipairs({ "greet", "pay", "thanks" }) do
-			local shown = line(v, kind).line.wuberText
+			local shown = line(v, kind).line.wappiText
 			eq(shown, sent(DR, W, kind), lang .. ", " .. kind .. ": the list")
 			local k = pick(w, a, v, kind)
 			-- (Portuguese "com" is refused in any text, so there the box starts in English: tests/v3_messages/box_words_test.lua)

@@ -2,7 +2,7 @@
 -- the page it opens. And 2.9 and version 3 find each other both ways. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 local NEWEST = Old.versions[#Old.versions]
 local ANA, BEA, CAL, DAN = "Ana Smith", "Bea Jones", "Cal Brown", "Dan Clicker"
 local SPOT = "Undercity"
@@ -24,9 +24,9 @@ local function setup(o)
 		for k, v in pairs(base) do if more[k] == nil then more[k] = v end end
 		return more
 	end
-	local a = w:addClient(ANA, opts(o.a or {}, { spot = SPOT, class = o.class or "WARLOCK", saved = { Wuber = { coach = true, advanced = o.crew and true or nil, chars = { [key(ANA)] = chr } } } }))
+	local a = w:addClient(ANA, opts(o.a or {}, { spot = SPOT, class = o.class or "WARLOCK", saved = { Wappi = { coach = true, advanced = o.crew and true or nil, chars = { [key(ANA)] = chr } } } }))
 	a.crewRule = true
-	local d = w:addClient(DAN, opts(o.d or {}, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = { coach = true } } }))
+	local d = w:addClient(DAN, opts(o.d or {}, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = { coach = true } } }))
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	T.settle(w, 30)
 	if o.crew then w:group({ ANA, BEA }) end
@@ -84,8 +84,8 @@ test("v3 find clickers, page: a lonely Warlock on the Drive tab has the button u
 	ok(visible(p.frame), "the page is there")
 	ok(#a:findText("Asking for 2 clickers", false, true) > 0, table.concat(a:visibleTexts(), " / "))
 	ok(#a:findText("Undercity", false, true) > 0, "where")
-	ok(#a:findText("Nobody yet. Wuber keeps asking.", false, true) > 0, "an empty list says so")
-	-- back: the setup says that Wuber is asking, and Stop ends it
+	ok(#a:findText("Nobody yet. Wappi keeps asking.", false, true) > 0, "an empty list says so")
+	-- back: the setup says that Wappi is asking, and Stop ends it
 	press(w, a, p.back)
 	eq(wizard(a).can.label:GetText(), "Asking for 2 clickers")
 	eq(a.W.Clickers.Asking(), true, "going back does not end it")

@@ -13,7 +13,7 @@ local function pick(g)
 end
 local function page(id, title, button, o)
 	return { id = id, title = title, data = o or {}, after = pick, shows = { "You Drive, You Decide", button,
-		"Click what you want Wuber to do.",
+		"Click what you want Wappi to do.",
 		"Someone in chat yells for a summon.", "Whisper them", "Let them yell",
 		"Someone whispers you for a ride.", "Invite them", "I'll do it",
 		"They offer less than your price, plus a smile.", "Skip them", "Tell them my price",

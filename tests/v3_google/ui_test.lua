@@ -3,12 +3,12 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
 
-test("google ui: the two keys stand in a section named Wuber of the game's key list, with no empty line", function()
+test("google ui: the two keys stand in a section named Wappi of the game's key list, with no empty line", function()
 	local w = T.newWorld()
 	local c = w:addClient(T.ANITA, { spot = "Orgrimmar", class = "WARLOCK" })
 	eq(#c.gameBindings, 2, "control: two keys")
 	for _, b in ipairs(c.gameBindings) do
-		eq(b.category and c.env[b.category], "Wuber", b.name .. ": the name of its section")
+		eq(b.category and c.env[b.category], "Wappi", b.name .. ": the name of its section")
 		eq(b.header, nil, b.name .. ": a header inside a section is an empty line")
 	end
 	T.clean(w)
@@ -63,7 +63,7 @@ test("google ui: a frame an addon may not ask lies under the pointer: a missed c
 	w:advance(5)
 	r.W.UI.Show("confirm", r.W.Key(T.ANITA))
 	w:advance(2)
-	ok(r.env.WuberRequestButton and r.env.WuberRequestButton:IsShown(), "control: Request is there")
+	ok(r.env.WappiRequestButton and r.env.WappiRequestButton:IsShown(), "control: Request is there")
 	local no = function() error("forbidden object") end
 	local theirs = r.env.CreateFrame("Frame", nil, r.env.UIParent)
 	theirs.GetParent, theirs.GetName, theirs.GetObjectType = no, no, no
@@ -71,11 +71,11 @@ test("google ui: a frame an addon may not ask lies under the pointer: a missed c
 	local good, err = pcall(r.W.UI.RequestMissed)
 	ok(good, "no error: " .. tostring(err))
 	ok(r.W.UI.state.requestMiss ~= nil, "and what was found is kept")
-	ok(r.env.WuberRequestButton:IsShown(), "Request is there")
+	ok(r.env.WappiRequestButton:IsShown(), "Request is there")
 	T.clean(w)
 end)
 
-test("google ui: a flight map another addon laid above everything: Wuber's window opens over it and comes down again after it", function()
+test("google ui: a flight map another addon laid above everything: Wappi's window opens over it and comes down again after it", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.BOB, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -83,7 +83,7 @@ test("google ui: a flight map another addon laid above everything: Wuber's windo
 	taxi:Show()
 	r.W.UI.Toggle(true)
 	w:advance(1)
-	local win = r.env.WuberFrame
+	local win = r.env.WappiFrame
 	eq(win:GetFrameStrata(), "HIGH", "control: over the game's own flight map it stays where it always is")
 	taxi:SetFrameStrata("FULLSCREEN_DIALOG")
 	r.W.UI.Toggle(false)
@@ -103,11 +103,11 @@ test("google ui: on a square minimap the icon stands on the edge, not on the map
 			env.GetMinimapShape = function() return shape end
 		end })
 		w:advance(3)
-		local mm, b = c.env.Minimap, c.env.WuberMinimapButton
+		local mm, b = c.env.Minimap, c.env.WappiMinimapButton
 		local half = mm:GetWidth() / 2
 		for _, deg in ipairs({ 215, 45, 90, 180, 300 }) do
 			c.W.db.minimapAngle = deg
-			b.wuberAt = nil
+			b.wappiAt = nil
 			c.W.Fire("DRIVE")
 			w:advance(1)
 			local mx, my = mm:GetCenter()
@@ -123,7 +123,7 @@ test("google ui: on a square minimap the icon stands on the edge, not on the map
 	end
 end)
 
-test("google ui: the Wuber Eats mark is no button of its own on the minimap for an addon that gathers those", function()
+test("google ui: the Wappi Eats mark is no button of its own on the minimap for an addon that gathers those", function()
 	local w = T.newWorld()
 	local m = E.mage(w, T.ANA)
 	local b = T.rider(w, T.BEA, { class = "WARRIOR" })
@@ -133,7 +133,7 @@ test("google ui: the Wuber Eats mark is no button of its own on the minimap for 
 	m.W.Eats.SignUp()
 	m.W.Eats.SetDelivering(true)
 	w:advance(8)
-	local mark = b.env.WuberEatsMinimapMark
+	local mark = b.env.WappiEatsMinimapMark
 	ok(mark and H.visible(mark), "control: the mark shows")
 	for _, kid in ipairs({ b.env.Minimap:GetChildren() }) do
 		ok(kid ~= mark, "the mark is found among the minimap's buttons")

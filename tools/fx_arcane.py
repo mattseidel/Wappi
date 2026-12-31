@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The arcane effect pack, part 2: three Blender-rendered effects for Wuber, encoded as 32-bit TGA sheets
-in Wuber/Media/fx (art only: nothing in the addon loads them yet). Round 2 renders every final frame at
+"""The arcane effect pack, part 2: three Blender-rendered effects for Wappi, encoded as 32-bit TGA sheets
+in Wappi/Media/fx (art only: nothing in the addon loads them yet). Round 2 renders every final frame at
 384 px or more (552 px for the summon circle), uses a tighter glow and a light unsharp pass on the light
 effects. Part 1 (rift, wisps, title emblems, tether, hourglass, portal key) is make_fx.py --arcane.
 
@@ -11,7 +11,7 @@ effects. Part 1 (rift, wisps, title emblems, tether, hourglass, portal key) is m
 
 The older sheets are never touched by these flags. Frames are rendered by tools/fx/*_arcane_blend.py
 through tools/fx/run_blender.py (Cycles on the GPU, below-normal priority, hidden). The render
-cache lives in WUBER_FX_WORK (default: <temp>/fxr_arcane), never in the project.
+cache lives in WAPPI_FX_WORK (default: <temp>/fxr_arcane), never in the project.
 
 Sheets (cell sizes include the 2 px transparent gutter; frames row-major):
     summon.tga        1024x512  10x5 cells of 96: frames 0-23 build-up, 24-39 the 16-frame idle loop, ADD
@@ -33,7 +33,7 @@ import make_fx as M  # noqa: E402
 import run_blender  # noqa: E402
 
 OUT = M.OUT
-WORK = os.environ.get("WUBER_FX_WORK") or os.path.join(tempfile.gettempdir(), "fxr_arcane")
+WORK = os.environ.get("WAPPI_FX_WORK") or os.path.join(tempfile.gettempdir(), "fxr_arcane")
 GUTTER = M.GUTTER
 NIGHT = np.array(M.NIGHT)
 

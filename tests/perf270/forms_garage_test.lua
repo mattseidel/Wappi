@@ -1,4 +1,4 @@
--- Proof tests for the 2.7.0 savings in Wuber/Theme/Forms.lua taken from the garage's search: the scroll fades write
+-- Proof tests for the 2.7.0 savings in Wappi/Theme/Forms.lua taken from the garage's search: the scroll fades write
 -- their height and shown state only when they change; a list re-anchors its content only when the offset changes, and
 -- a refit updates the fades once. Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -51,7 +51,7 @@ test("perf270: a scroll fade writes its height and shown state only when they ch
 	fd.Update = function(...) updates = updates + 1 return real(...) end
 	w:advance(2)
 	ok(updates >= 5, "the fade still looks 5 times a second, got " .. updates)
-	if os.getenv("WUBER_COUNTS") then print("fade writes in " .. updates .. " updates: " .. sum(tally)) end
+	if os.getenv("WAPPI_COUNTS") then print("fade writes in " .. updates .. " updates: " .. sum(tally)) end
 	eq(sum(tally), 0, "nothing moved: no writes")
 
 	-- scrolled to the middle and then to the end: each fade is written when it changes, once
@@ -96,7 +96,7 @@ test("perf270: a list re-anchors its content only when the offset changes, and a
 	local real = fd.Update
 	fd.Update = function(...) updates = updates + 1 return real(...) end
 	s:SetContentHeight(600)
-	if os.getenv("WUBER_COUNTS") then print("refit: anchor writes " .. sum(tally) .. ", fade updates " .. updates) end
+	if os.getenv("WAPPI_COUNTS") then print("refit: anchor writes " .. sum(tally) .. ", fade updates " .. updates) end
 	eq(sum(tally), 0, "same offset: the content stays anchored")
 	eq(updates, 1, "one fade update a refit")
 	anchoredAt(0, "after a refit")

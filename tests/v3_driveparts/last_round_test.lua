@@ -102,7 +102,7 @@ test("v3 drive last: the small console keeps no row for a ride that is over", fu
 	w:advance(3)
 	local list = { rider({ name = "Dan Rider", key = "dan rider" }), rider({ name = "Eve Night", key = "eve night", state = "done", paid = 5000 }), rider({ name = "Cal Brown", key = "cal brown", state = "arrived" }) }
 	DR.Sorted = function() return list end
-	local m = a.env.WuberDriveMini
+	local m = a.env.WappiDriveMini
 	ok(m, "control: the small console")
 	m.dirty = true
 	W.Driver.UpdateMini()

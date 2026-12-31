@@ -58,7 +58,7 @@ local function leaversTip()
 	local seg = d.W.UI.settings.controls["drive.leavers"]
 	local out = {}
 	for i = 1, 3 do
-		local text = seg.buttons[i].wuberTip.text
+		local text = seg.buttons[i].wappiTip.text
 		if type(text) == "function" then text = text(seg.buttons[i]) end
 		if type(text) == "table" then text = table.concat(text, " ") end
 		out[i] = text

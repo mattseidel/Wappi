@@ -16,7 +16,7 @@ local function openConsole(w, a, raid)
 	return a.W.Driver.ui.console
 end
 
--- guards Wuber/UI/Driver/Build.lua:348 (and to or in v.slot tooltip)
+-- guards Wappi/UI/Driver/Build.lua:348 (and to or in v.slot tooltip)
 test("mutation b3 driver build: big button tooltip handles missing plan say and includes it when present", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -31,7 +31,7 @@ test("mutation b3 driver build: big button tooltip handles missing plan say and 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Build.lua:415 (and to or in v.open raid tooltip title)
+-- guards Wappi/UI/Driver/Build.lua:415 (and to or in v.open raid tooltip title)
 test("mutation b3 driver build: closed raid Start button tooltip title says Start", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -41,7 +41,7 @@ test("mutation b3 driver build: closed raid Start button tooltip title says Star
 	w:advance(1)
 	local st = (T.H and T.H.state) or T.state
 	st[v.open].scripts.OnEnter(v.open)
-	local tip = a.env.WuberTip
+	local tip = a.env.WappiTip
 	ok(tip and tip:IsShown(), "tooltip card is shown")
 	eq(tip.title:GetText(), "Start", "tooltip title says Start when raid summons are stopped")
 	T.clean(w)

@@ -22,7 +22,7 @@ test("r30 k: no Not here (0) pill over the Raid summons are stopped message (nar
 	end
 	local R = D.ui.console.raid
 	ok(R and R.empty and R.empty:IsShown(), "the stopped message is up")
-	eq(R.empty.text.wuberText, "Raid summons are stopped", "message text kept")
+	eq(R.empty.text.wappiText, "Raid summons are stopped", "message text kept")
 	local nh = R.cueItems and R.cueItems.nh
 	local shown = R.cue and R.cue:IsShown()
 	ok(not shown, "no pill: " .. tostring(R.cue and R.cue.text) .. " nh=" .. tostring(nh))

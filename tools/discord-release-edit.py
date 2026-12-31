@@ -10,7 +10,7 @@
 It reads the webhook with its own URL (to learn its id and channel), reads the channel's last 50 messages with the bot token, finds the
 one sent by that webhook whose text starts with "**<release name> is out**", builds the post again with tools/discord-release-message.py
 and edits that message through the webhook. It never sends a new message, never deletes one, never pings anyone (allowed_mentions is
-empty) and only touches the Wuber server. It prints only the message id and the HTTP status (and, with --dry-run, the new text, which is
+empty) and only touches the Wappi server. It prints only the message id and the HTTP status (and, with --dry-run, the new text, which is
 public anyway); never the webhook URL or the token. Exit 0: edited, already up to date, or dry run; 1: no such post or Discord said no;
 2: bad usage or a missing secret.
 """
@@ -23,9 +23,9 @@ import time
 import urllib.error
 import urllib.request
 
-GUILD = "1578569449244594228"          # the Wuber Discord; the only server this tool may touch
+GUILD = "1578569449244594228"          # the Wappi Discord; the only server this tool may touch
 API = "https://discord.com/api/v10"
-USER_AGENT = "DiscordBot (https://github.com/WuberAddon/wuber, 1.0)"
+USER_AGENT = "DiscordBot (https://github.com/mattseidel/Wappi, 1.0)"
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -116,7 +116,7 @@ def run(rel, webhook, bot, dry_run=False, out=print):
         out("Reading the webhook: HTTP %d; nothing changed." % status)
         return 1
     if str(hook.get("guild_id")) != GUILD:
-        raise Refused("the webhook is not on the Wuber server; nothing changed")
+        raise Refused("the webhook is not on the Wappi server; nothing changed")
     status, messages = bot.request("GET", "/channels/%s/messages?limit=50" % hook["channel_id"])
     if status != 200:
         out("Reading the channel: HTTP %d; nothing changed." % status)

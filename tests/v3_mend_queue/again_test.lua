@@ -1,5 +1,5 @@
 -- Who left the group before their summon, or declined the invite, and whispers for a summon again is invited again, once in half an hour
--- (Wuber/Drive/Queue.lua: DR.Request, slip). A second time, a request in a public chat, and somebody the driver took out wait for a click.
+-- (Wappi/Drive/Queue.lua: DR.Request, slip). A second time, a request in a public chat, and somebody the driver took out wait for a click.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local S = dofile(T.dir .. "/v3_mend_queue/setup.lua")(T)

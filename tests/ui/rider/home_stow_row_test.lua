@@ -8,7 +8,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 -- spot), else the day's one spot is in Feralas
 local function home(n, here, tall)
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = { coach = false } } })
 	w:advance(15)
 	local W = r.W
 	if tall then W.db.winHeight = "tall" if W.UI.ApplyHeight then W.UI.ApplyHeight() end end

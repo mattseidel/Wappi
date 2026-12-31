@@ -4,7 +4,7 @@
 -- (DR.LeadOpen, DR.OpenedBy). A member who only clicks opens and closes nothing and takes nobody off the driver's list.
 -- When they close and the driver stays open, riders see nobody: the driver's window says so (DR.LeadClosed).
 -- (3.0.0) Between two windows of 3.0.0 in one crew the newest click counts instead (tests/crew/one_sign_300_test.lua): these are the
--- rules beside an older Wuber (o.older: Bea's window is one) and beside another captain. Loaded by tests/run.lua.
+-- rules beside an older Wappi (o.older: Bea's window is one) and beside another captain. Loaded by tests/run.lua.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -21,7 +21,7 @@ local function crew(o)
 	local class = o.class or "WARLOCK"
 	local role = o.role or (class == "WARLOCK" and "lock" or "helper")
 	local w = H.NewWorld({})
-	local function saved(name, ch) ch.wizard = true return { Wuber = { chars = { [key(name)] = ch } } } end
+	local function saved(name, ch) ch.wizard = true return { Wappi = { chars = { [key(name)] = ch } } } end
 	local a = w:addClient(ANA, { spot = SPOT, class = o.runner and "MAGE" or "WARLOCK", shards = 10, locale = o.locale, languageOn = o.locale and true or nil, saved = saved(ANA, {
 		crew = { { name = BEA, role = role, app = true }, { name = CAL, role = "helper", app = true }, { name = DEE, role = "helper", app = false } }, captain = "",
 		runner = o.runner, summoners = o.runner and { BEA } or nil, price = PRICE }) })
@@ -36,7 +36,7 @@ local function crew(o)
 	if o.lead == ANA then all[1], all[2] = ANA, BEA elseif o.lead == CAL then all[1], all[3] = CAL, BEA end
 	w:group(all)
 	local s = { w = w, a = a, b = b, c = c, A = a.W.Drive, B = b.W.Drive, C = c.W.Drive, said = {} }
-	if o.older then -- (a Wuber before 3.0.0 says 17 fields and reads no more)
+	if o.older then -- (a Wappi before 3.0.0 says 17 fields and reads no more)
 		local send = s.B.Send
 		s.B.Send = function(kind, ...)
 			if kind ~= "CFG" then return send(kind, ...) end
@@ -67,10 +67,10 @@ end
 
 local function press(c)
 	c.W.Drive.Button.Refresh()
-	return c:clickOn(c.env.WuberDriveButton)
+	return c:clickOn(c.env.WappiDriveButton)
 end
 
--- A rider with Wuber asks `who`, is invited, is summoned by `caster` with one press and pays them `fare`.
+-- A rider with Wappi asks `who`, is invited, is summoned by `caster` with one press and pays them `fare`.
 local function ride(s, who, caster, fare)
 	local w, name = s.w, "Eve Moss"
 	local r = w:addClient(name, { spot = "Orgrimmar", class = "ROGUE", money = 90000000 })
@@ -310,7 +310,7 @@ test("open sign 296: the Close button's tip says who opened", function()
 	s.a.W.UI.Show("drive")
 	s.wait(2)
 	local button = D.ui.console.open
-	local tip = { text = function() return button.wuberTip.text(button) end } -- (version 3's tips are told which button they are for)
+	local tip = { text = function() return button.wappiTip.text(button) end } -- (version 3's tips are told which button they are for)
 	s.B.SetOpen(true)
 	s.wait()
 	ok(tip.text():find("Bea Jones pressed Open, so you are open too.", 1, true), "named: " .. tostring(tip.text()))
@@ -493,7 +493,7 @@ test("open sign 296: the words fit the Drive tab in every language, and the stat
 			local v, L = s.a.W.Driver.ui.console, s.a.W.L
 			eq(v.status.word:GetText(), L["Paused"], locale .. ": the status word")
 			eq(v.slot.title:GetText(), L[UNSEEN], locale .. ": the title")
-			for _, f in ipairs({ v.slot, s.a.env.WuberDriveButton }) do
+			for _, f in ipairs({ v.slot, s.a.env.WappiDriveButton }) do
 				for _, part in ipairs({ "title", "sub" }) do
 					ok(not f[part]:IsTruncated(), locale .. ": " .. part .. " is whole: " .. tostring(f[part]:GetText()))
 				end
@@ -511,11 +511,11 @@ test("open sign 296: a group that ends while the driver's screen loads ends the 
 	s.wait()
 	s.A.SetOpen(false)
 	s.wait()
-	local p, saved = s.a, s.a.env.WuberDB
+	local p, saved = s.a, s.a.env.WappiDB
 	s.w:closeClient(p, false)
 	for _, n in ipairs({ CAL, DEE, ANA }) do s.w:leave(n) end
 	s.wait()
-	s.a = s.w:addClient(ANA, { saved = { Wuber = saved }, class = "WARLOCK", reload = true, keepChannels = true, realm = p.realm })
+	s.a = s.w:addClient(ANA, { saved = { Wappi = saved }, class = "WARLOCK", reload = true, keepChannels = true, realm = p.realm })
 	s.A = s.a.W.Drive
 	s.wait(15)
 	s.w:group({ BEA, ANA, CAL, DEE })

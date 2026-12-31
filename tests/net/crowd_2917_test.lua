@@ -1,4 +1,4 @@
--- Many riders who open Wuber in the same few seconds (2.9.17, Net.ChannelSlots coldPublic, coldHold): the drivers' few
+-- Many riders who open Wappi in the same few seconds (2.9.17, Net.ChannelSlots coldPublic, coldHold): the drivers' few
 -- whispers do not reach them all, so one driver answers on the name for everybody, soon, and says it again for who comes later;
 -- a rider who hears others ask waits for that answer. One rider alone is answered by whisper within a few seconds, as before.
 -- Loaded by tests/run.lua with its helper table T.
@@ -28,7 +28,7 @@ local function said(w, who, kind, from)
 	local n = 0
 	for i = from + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.chatType == "CHANNEL" and e.from:find("^" .. who) and tostring(e.text):sub(1, 1) == kind and not tostring(e.channel):lower():find("^wuberstop") then n = n + 1 end
+		if e.chatType == "CHANNEL" and e.from:find("^" .. who) and tostring(e.text):sub(1, 1) == kind and not tostring(e.channel):lower():find("^wappistop") then n = n + 1 end
 	end
 	return n
 end
@@ -228,7 +228,7 @@ local function turns(list)
 end
 
 test("crowd 2918: the limits of the public answer: its gap, twice that on a loud name, four a minute from one driver, and no round of everybody when loud", function()
-	local seed = tonumber(os.getenv("WUBER_LIMITS_SEED")) or 1
+	local seed = tonumber(os.getenv("WAPPI_LIMITS_SEED")) or 1
 	-- (the second rider comes after the answer to the first)
 	local quiet = turns(answers(seed, 12, false, { 0, 2 }, 6))
 	ok(quiet[2] ~= nil, "quiet: both riders are answered")
@@ -375,7 +375,7 @@ test("crowd 2917: a question that never went, or came back, is no try: it goes a
 	ok(tries[3] - tries[2] > tries[2] - tries[1], "each later than the one before")
 	room = true
 	local from, went = #w.addonLog, nil
-	-- (2.9.20: 13 s until then, and what went so soon was the question on WuberNet, which only 2.6.4 drivers heard. It is not asked
+	-- (2.9.20: 13 s until then, and what went so soon was the question on WappiNet, which only 2.6.4 drivers heard. It is not asked
 	-- any more; the one on the rider's own name goes after its own wait, which has doubled to 24 s here, as before)
 	for i = 1, 260 do
 		w:advance(0.1)

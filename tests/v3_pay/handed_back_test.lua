@@ -1,4 +1,4 @@
--- (3.0.0) A fare that was paid before the summon and handed back in a trade: the rider's Wuber counts it off again, as the crew's windows do.
+-- (3.0.0) A fare that was paid before the summon and handed back in a trade: the rider's Wappi counts it off again, as the crew's windows do.
 -- Only what a completed trade with the crew showed as given to the rider, whatever else comes into the purse meanwhile.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...

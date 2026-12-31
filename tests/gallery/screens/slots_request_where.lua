@@ -1,4 +1,4 @@
--- Rider: "Where to?", the first page of the plain Wuber: three places, somewhere else, and Summon me.
+-- Rider: "Where to?", the first page of the plain Wappi: three places, somewhere else, and Summon me.
 -- The states are made up in tests/v3_slots_request/states.lua, which the tests of these pages read too.
 local tests = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/"):gsub("gallery/screens/[^/]*$", "")
 local World = assert(loadfile(tests .. "v3_slots_request/states.lua"))()

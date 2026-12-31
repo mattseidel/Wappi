@@ -2,7 +2,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wuber TestCharacter"
+local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wappi TestCharacter"
 local SPOT = "Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
@@ -23,7 +23,7 @@ local function rideScene(opts)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000 })
 	w:group(names)
@@ -51,7 +51,7 @@ local function rideScene(opts)
 	ok(ride, "the rider requested")
 	w:advance(9)
 	local c = cs[1].W.Drive.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide, "Ana took the Wuber ride")
+	ok(c and c.wappiRide, "Ana took the Wappi ride")
 	return w, cs[1], cs[2], cs[3], r, sent, c
 end
 
@@ -77,7 +77,7 @@ test("drive.kitchen: contract (registered, deps, header, public names); version 
 	eq(DR.RiderVersionOk("2.2.10"), false)
 	eq(DR.RiderVersionOk(nil), false)
 	eq(DR.RiderVersionOk("junk"), false)
-	eq(DR.KitchenSend({}, "c"), nil, "not a Wuber ride: nothing")
+	eq(DR.KitchenSend({}, "c"), nil, "not a Wappi ride: nothing")
 	T.clean(w)
 end)
 
@@ -87,7 +87,7 @@ test("drive.kitchen: the phases in order from the facts; only the network driver
 	ana.W.Drive.CastWatch = function() end -- stub: (the facts are said by hand: a CAST with no real cast would be taken back)
 	eq(phases(sent[ana]), "q", "in the group: q")
 	local q = sent[ana][1]
-	eq(q[1], c.wuberRide, "ride id") eq(q[2], c.wuberBuyer, "the buyer") eq(q[4], 0, "tapped") eq(q[5], 2, "need")
+	eq(q[1], c.wappiRide, "ride id") eq(q[2], c.wappiBuyer, "the buyer") eq(q[4], 0, "tapped") eq(q[5], 2, "need")
 	eq(q[6], "", "no caster yet") eq(q[7], 0, "no danger")
 	ana.W.Drive.Do("GR", TESTCHAR)
 	w:advance(2)
@@ -145,7 +145,7 @@ test("drive.kitchen: an old rider (no R field 6, or under 2.3.0) and a whisper r
 	ana.W.Drive.Do("CAST", TESTCHAR)
 	w:advance(2)
 	eq(#sent[ana], 0, "no version: no G")
-	c.wuberVer = "2.2.3"
+	c.wappiVer = "2.2.3"
 	ana.W.Drive.Do("END", TESTCHAR, 0)
 	w:advance(2)
 	eq(#sent[ana], 0, "2.2.3: no G")

@@ -1,4 +1,4 @@
--- tests/lib/probe_learn.lua: how the fake game (tests/harness.lua) learns a WuberProbe fixture (tools/rec/probe-import.lua).
+-- tests/lib/probe_learn.lua: how the fake game (tests/harness.lua) learns a WappiProbe fixture (tools/rec/probe-import.lua).
 --   local L = dofile(T.dir .. "/lib/probe_learn.lua")
 --   local fx = L.load("tests/fixtures/probe/<file>.lua")
 --   L.apply(H, fx)  -- file ids, text widths, key rules, secrets (and nothing else is touched)
@@ -107,8 +107,8 @@ function L.keyRules(fx)
 end
 
 ---------------------------------------------------------------------------
--- labels (job 2893): Wuber's real label strings, each in its own font, size and box, measured by the probe at 2-3 effective scales.
---   fx.labels = { hash = "<hash of Wuber's words when the probe was made>", scales = { 0.71, 1, 1.5 }, caps = { GetStringWidth = true, ... },
+-- labels (job 2893): Wappi's real label strings, each in its own font, size and box, measured by the probe at 2-3 effective scales.
+--   fx.labels = { hash = "<hash of Wappi's words when the probe was made>", scales = { 0.71, 1, 1.5 }, caps = { GetStringWidth = true, ... },
 --                 rows = { { text, font = "<lower-case file name>", size, box = <box width in the string's units>, maxLines, wrap = true|false,
 --                            raw = <the font's raw advance width>, w = {per scale}, uw = {per scale}, trunc = {per scale: true|false|nil},
 --                            lines = {per scale} } } }

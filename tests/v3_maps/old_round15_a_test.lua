@@ -38,7 +38,7 @@ local function tipOf(c, f)
 	return table.concat(out, "\n")
 end
 
--- a rider (Wuber) with Bob driving (Net-only), the app open on Home; lists set before the window opens
+-- a rider (Wappi) with Bob driving (Net-only), the app open on Home; lists set before the window opens
 local function riderWorld(riders, drivers, spot)
 	local w = T.newWorld({ realm = T.H.FOUNDER_REALM })
 	local d = T.driver(w, BOB, { netOnly = true })
@@ -80,7 +80,7 @@ test("r15 a: the founder's look wins - a founder on the lists gets the crown and
 	-- (design 2) the crown after the name is gone: the Founder badge and the tooltip say it
 	ok(not (card.crown and card.crown:IsShown()), "no crown after the name")
 	ok(card.tag and card.tag:IsShown() and card.tag:GetText() == "Founder", "the Founder badge")
-	ok(tipOf(r, card):find("A Wuber founder. Wuber was made by this driver's team.", 1, true), "the crown's words are in the tooltip")
+	ok(tipOf(r, card):find("A Wappi founder. Wappi was made by this driver's team.", 1, true), "the crown's words are in the tooltip")
 	ok(not tipOf(r, card):find("Pioneer", 1, true), "no Pioneer line")
 	local t = pinTip(r, "anita lift", true)
 	ok(#t > 0 and not t:find("Pioneer", 1, true), "map pin: no Pioneer line: " .. t)

@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function openDriving(opts)
 	local w = T.newWorld(opts)
 	local c = w:addClient("Rider One", { spot = "Orgrimmar", class = "WARLOCK", faction = "Horde", allowMissing = true, locale = opts and opts.locale,
-		saved = { Wuber = { coach = true, advanced = true } } })
+		saved = { Wappi = { coach = true, advanced = true } } })
 	w:advance(1)
 	if opts and opts.wide then
 		c.wide = true

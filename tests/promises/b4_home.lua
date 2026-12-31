@@ -1,4 +1,4 @@
--- New promises for Rider Home (Wuber/UI/Rider/Home.lua, Wuber/UI/Rider/Cards.lua).
+-- New promises for Rider Home (Wappi/UI/Rider/Home.lua, Wappi/UI/Rider/Cards.lua).
 -- Prefix: b4home. Written from docs/PLAYER-GUIDE.md, tooltips/help text, and inferred UI contracts.
 return function(Hunt)
 	local function is(sit, dial, want)
@@ -107,9 +107,9 @@ return function(Hunt)
 			ctx:advance(0.8)
 			ctx:note("press Escape over what is open")
 			if not UI.IsShown() then
-				ctx.me:slash("/wuber")
+				ctx.me:slash("/wappi")
 				ctx:advance(2.5)
-				ctx:note("/wuber again")
+				ctx:note("/wappi again")
 			end
 		end
 	end
@@ -118,9 +118,9 @@ return function(Hunt)
 		conditions(ctx)
 		local UI = ctx.W.UI
 		if not UI.IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/wappi")
 			ctx:advance(0.3)
-			ctx:note("/wuber")
+			ctx:note("/wappi")
 		end
 		ctx:advance(2.5)
 		clearOverlays(ctx)
@@ -163,7 +163,7 @@ return function(Hunt)
 
 	local function setAdvanced(ctx, want)
 		if ctx.W.Advanced() ~= want then
-			ctx.me:slash("/wuber advanced")
+			ctx.me:slash("/wappi advanced")
 			ctx:advance(0.6)
 			ctx:note("toggle advanced mode " .. (want and "on" or "off"))
 		end
@@ -191,10 +191,10 @@ return function(Hunt)
 	local function wdb(ctx)
 		local s = ctx.saved
 		if type(s) ~= "table" then s = {} ctx.saved = s end
-		if type(s.Wuber) == "table" then return s.Wuber end
+		if type(s.Wappi) == "table" then return s.Wappi end
 		if s.chars ~= nil or s.rides ~= nil or s.fx ~= nil then return s end
-		s.Wuber = {}
-		return s.Wuber
+		s.Wappi = {}
+		return s.Wappi
 	end
 
 	local function riderish(sit) return is(sit, "ride", "none") and is(sit, "combat", "no") end
@@ -231,7 +231,7 @@ return function(Hunt)
 		id = "b4home.search_clear_restores_all",
 		area = "Home",
 		text = "Typing in Where to? shows a clear button, and clicking it clears the search and brings back every online driver.",
-		source = "Wuber/UI/Rider/Cards.lua:681 (Clear the search and show every driver.)",
+		source = "Wappi/UI/Rider/Cards.lua:681 (Clear the search and show every driver.)",
 		kind = "scenario",
 		when = function(sit) return riderish(sit) and is(sit, "net", { one = true, many = true }) end,
 		check = function(ctx)
@@ -259,7 +259,7 @@ return function(Hunt)
 		id = "b4home.paused_driver_toast",
 		area = "Home",
 		text = "Clicking a paused driver's row on Home does not open the booking screen and tells you they have paused for now.",
-		source = "Wuber/UI/Rider/Cards.lua:272,291 (Paused for now. / has paused for now)",
+		source = "Wappi/UI/Rider/Cards.lua:272,291 (Paused for now. / has paused for now)",
 		kind = "scenario",
 		when = function(sit) return riderish(sit) and is(sit, "net", { none = true, one = true, many = true }) and is(sit, "role", "rider") end,
 		check = function(ctx)
@@ -280,10 +280,10 @@ return function(Hunt)
 			ctx:advance(0.8)
 			ctx:note("click the paused driver " .. name)
 			if kit(ctx).screen == "confirm" then
-				ctx:fail(("You click a paused driver (%s) and Wuber opens the booking screen."):format(name), joined(ctx))
+				ctx:fail(("You click a paused driver (%s) and Wappi opens the booking screen."):format(name), joined(ctx))
 			end
 			if not has(ctx, "paused for now") then
-				ctx:fail(("You click a paused driver (%s) and Wuber does not tell you they have paused for now."):format(name), joined(ctx))
+				ctx:fail(("You click a paused driver (%s) and Wappi does not tell you they have paused for now."):format(name), joined(ctx))
 			end
 		end,
 	}
@@ -293,7 +293,7 @@ return function(Hunt)
 		id = "b4home.ping_cooldown_blocks_repeat",
 		area = "Home",
 		text = "Clicking Ping drivers when nobody is online asks drivers to check in and puts Ping drivers on a 20-second cooldown showing seconds left.",
-		source = "Wuber/UI/Rider/Home.lua:648,655,661 (Asked every driver to check in / Ping again in <N> s)",
+		source = "Wappi/UI/Rider/Home.lua:648,655,661 (Asked every driver to check in / Ping again in <N> s)",
 		kind = "scenario",
 		needs = { net = "none", role = "rider" },
 		when = function(sit) return riderish(sit) end,
@@ -307,7 +307,7 @@ return function(Hunt)
 			ctx:advance(0.6)
 			ctx:note("click Ping drivers")
 			if not (has(ctx, "Asked every driver to check in") or has(ctx, "Drivers were just asked")) then
-				ctx:fail("You click Ping drivers and Wuber does not say it asked drivers to check in.", joined(ctx))
+				ctx:fail("You click Ping drivers and Wappi does not say it asked drivers to check in.", joined(ctx))
 			end
 			if not hasPat(ctx, "Ping again in %d+ s") then
 				ctx:fail("You click Ping drivers and the button does not show the cooldown in seconds.", joined(ctx))
@@ -323,8 +323,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4home.why_opens_help",
 		area = "Home",
-		text = "Clicking Why? when no drivers are online opens the Help page explaining how Wuber finds drivers.",
-		source = "Wuber/UI/Rider/Home.lua:686 (Why can't I see anyone?: How Wuber finds drivers, and what helps when the list is short.)",
+		text = "Clicking Why? when no drivers are online opens the Help page explaining how Wappi finds drivers.",
+		source = "Wappi/UI/Rider/Home.lua:686 (Why can't I see anyone?: How Wappi finds drivers, and what helps when the list is short.)",
 		kind = "scenario",
 		needs = { net = "none", role = "rider" },
 		when = function(sit) return riderish(sit) end,
@@ -347,7 +347,7 @@ return function(Hunt)
 		id = "b4home.own_chip_opens_drive",
 		area = "Home",
 		text = "When you are open as a driver and other drivers are online, Home shows your own status chip above the list and clicking it opens the Drive tab.",
-		source = "Wuber/UI/Rider/Home.lua:482 (Click to open the Drive tab.)",
+		source = "Wappi/UI/Rider/Home.lua:482 (Click to open the Drive tab.)",
 		kind = "scenario",
 		needs = { role = "warlock", net = "one" },
 		when = function(sit) return riderish(sit) end,
@@ -362,7 +362,7 @@ return function(Hunt)
 			ctx:advance(0.8)
 			ctx:note("click own driver chip")
 			if kit(ctx).tab ~= "Drive" then
-				ctx:fail("You click your own driver chip on Home and Wuber does not open the Drive tab.", joined(ctx))
+				ctx:fail("You click your own driver chip on Home and Wappi does not open the Drive tab.", joined(ctx))
 			end
 		end,
 	}
@@ -372,7 +372,7 @@ return function(Hunt)
 		id = "b4home.usual_already_there_hidden",
 		area = "Home",
 		text = "When you are already standing in your usual destination, Home does not offer Your usual or Ride again to that city.",
-		source = "docs/PLAYER-GUIDE.md:38; Wuber/UI/Rider/Home.lua:1597 (Your usual: you are already there.)",
+		source = "docs/PLAYER-GUIDE.md:38; Wappi/UI/Rider/Home.lua:1597 (Your usual: you are already there.)",
 		kind = "scenario",
 		needs = { saved = "fresh", net = "one", role = "rider" },
 		when = function(sit) return riderish(sit) end,
@@ -461,7 +461,7 @@ return function(Hunt)
 			ctx:advance(0.8)
 			ctx:note("click Ride again main button")
 			if kit(ctx).screen ~= "confirm" then
-				ctx:fail("You click the Ride again main button and Wuber does not open the booking screen.", joined(ctx))
+				ctx:fail("You click the Ride again main button and Wappi does not open the booking screen.", joined(ctx))
 			end
 		end,
 	}
@@ -471,7 +471,7 @@ return function(Hunt)
 		id = "b4home.right_click_menu_advanced_only",
 		area = "Home",
 		text = "Right-clicking a driver's row opens the Favourite / Block driver menu, in Simple mode too.",
-		source = "docs/PLAYER-GUIDE.md:34,75; Wuber/UI/Rider/Cards.lua:292 (Right-click to favourite or block.)",
+		source = "docs/PLAYER-GUIDE.md:34,75; Wappi/UI/Rider/Cards.lua:292 (Right-click to favourite or block.)",
 		kind = "scenario",
 		when = function(sit) return riderish(sit) and is(sit, "net", { one = true, many = true }) and is(sit, "role", "rider") end,
 		check = function(ctx)
@@ -505,7 +505,7 @@ return function(Hunt)
 		id = "b4home.raid_card_request_and_cancel",
 		area = "Home",
 		text = "When your raid runs raid summons, Home shows the raid card and Summon me; clicking it puts you on the summon list and offers Cancel request, which removes you.",
-		source = "docs/PLAYER-GUIDE.md:36; Wuber/UI/Rider/Home.lua:245,944",
+		source = "docs/PLAYER-GUIDE.md:36; Wappi/UI/Rider/Home.lua:245,944",
 		kind = "scenario",
 		needs = { group = "raid", role = "rider" },
 		when = function(sit) return riderish(sit) end,
@@ -558,7 +558,7 @@ return function(Hunt)
 		id = "b4home.bounty_custom_amount_pins",
 		area = "Home",
 		text = "In Advanced mode, searching a town nobody summons to lets you choose Custom, type an amount like 60s, and pin a bounty for 60s.",
-		source = "Wuber/UI/Rider/Home.lua:389 (Type an amount like 1g 20s or 3g, then press Enter.)",
+		source = "Wappi/UI/Rider/Home.lua:389 (Type an amount like 1g 20s or 3g, then press Enter.)",
 		kind = "scenario",
 		when = function(sit) return riderish(sit) and is(sit, "net", { none = true, one = true, many = true }) and is(sit, "role", "rider") end,
 		check = function(ctx)
@@ -619,7 +619,7 @@ return function(Hunt)
 		id = "b4home.pvp_shield_shown_and_tooltip",
 		area = "Home",
 		text = "When a driver's summon spot has PvP danger reported, their row on Home shows a shield whose tooltip warns Danger at the landing spot.",
-		source = "Wuber/UI/Rider/Cards.lua:464-491 (Danger at the landing spot / You may land in a fight.)",
+		source = "Wappi/UI/Rider/Cards.lua:464-491 (Danger at the landing spot / You may land in a fight.)",
 		kind = "scenario",
 		when = function(sit) return riderish(sit) and is(sit, "net", { one = true, many = true }) and is(sit, "role", "rider") end,
 		check = function(ctx)

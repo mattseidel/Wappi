@@ -13,17 +13,17 @@ spec = importlib.util.spec_from_file_location("release_warm", os.path.join(HERE,
 RW = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(RW)
 
-TOC = "## Interface: 16001\n## Title: Wuber\n## Version: %s\n\nCore\\Base.lua\n"
+TOC = "## Interface: 16001\n## Title: Wappi\n## Version: %s\n\nCore\\Base.lua\n"
 
 
 class Repo:
-    """A made-up checkout in a temporary folder: Wuber/Wuber.toc and release/changes/."""
+    """A made-up checkout in a temporary folder: Wappi/Wappi.toc and release/changes/."""
 
     def __init__(self, version="2.4.9"):
         self.root = tempfile.mkdtemp(prefix="release-warm-test-")
-        os.makedirs(os.path.join(self.root, "Wuber"))
+        os.makedirs(os.path.join(self.root, "Wappi"))
         os.makedirs(os.path.join(self.root, "release", "changes"))
-        RW.write(os.path.join(self.root, "Wuber", "Wuber.toc"), TOC % version)
+        RW.write(os.path.join(self.root, "Wappi", "Wappi.toc"), TOC % version)
 
     def change(self, name, text):
         RW.write(os.path.join(self.root, "release", "changes", name), text)
@@ -100,13 +100,13 @@ class Build(unittest.TestCase):
         code, out = r.run("--no-map")
         self.assertEqual(code, 0, out)
         cl = r.read("release", "DRAFT-CHANGELOG-2.4.10.md")
-        self.assertIn("since Wuber 2.4.9", cl)
+        self.assertIn("since Wappi 2.4.9", cl)
         self.assertIn("A %s is not enough" % RW.RELOAD, cl)
         self.assertLess(cl.index("## For drivers"), cl.index("## For riders"))
         self.assertLess(cl.index("- Ten. (#10)"), cl.index("- Nine. (#9)"))
         pt = r.read("release", "DRAFT-PLAYER-TEXT-2.4.10.md")
         self.assertIn("* Nine for players.", pt)
-        self.assertTrue(pt.rstrip().endswith("(https://www.curseforge.com/wow/addons/wuber)"), "the player text ends with the CurseForge link")
+        self.assertTrue(pt.rstrip().endswith("(github.com/mattseidel/Wappi/releases)"), "the player text ends with the CurseForge link")
         self.assertNotIn("Ten", pt)
         self.assertIn("Full game restart needed", pt)
         self.assertIn("map: skipped", out)
@@ -128,7 +128,7 @@ class Build(unittest.TestCase):
         self.assertEqual(code, 0, out)
         cl = RW.read(os.path.join(out_dir, "DRAFT-CHANGELOG-2.5.0.md"))
         self.assertIn("No changes yet", cl)
-        self.assertIn("since Wuber 2.4.9", cl)
+        self.assertIn("since Wappi 2.4.9", cl)
         self.assertFalse(os.path.exists(os.path.join(r.root, "release", "DRAFT-CHANGELOG-2.5.0.md")))
         self.assertEqual(r.run("--version", "2.5")[0], 2)
         self.assertEqual(r.run("--nonsense")[0], 2)

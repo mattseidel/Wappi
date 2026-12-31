@@ -40,8 +40,8 @@ def notes(ver):
 
 
 def release(ver, body=None, **extra):
-    rel = {"name": "Wuber " + ver, "tagName": "v" + ver, "body": notes(ver) if body is None else body,
-           "url": "https://github.com/WuberAddon/wuber/releases/tag/v" + ver, "isDraft": False, "isPrerelease": False}
+    rel = {"name": "Wappi " + ver, "tagName": "v" + ver, "body": notes(ver) if body is None else body,
+           "url": "https://github.com/mattseidel/Wappi/releases/tag/v" + ver, "isDraft": False, "isPrerelease": False}
     rel.update(extra)
     return rel
 
@@ -98,7 +98,7 @@ def rewound():
     data = copy.deepcopy(FIXTURE)
     ann = bot_post(data, "announcements", "current version")
     for c in U.walk_texts(ann["components"]):
-        c["content"] = c["content"].replace("**Wuber 2.5.3**", "**Wuber 2.5.2**")
+        c["content"] = c["content"].replace("**Wappi 2.5.3**", "**Wappi 2.5.2**")
     road = bot_post(data, "roadmap", "Out now")
     first = next(U.walk_texts(road["components"]))
     head, _ = first["content"].split("## Out now", 1)
@@ -119,12 +119,12 @@ class Version(unittest.TestCase):
         fake = FakeDiscord(data)
         run(fake, release("2.5.3"))
         after = bot_post(fake.data, "announcements", "current version")
-        self.assertEqual(texts(after), [t.replace("**Wuber 2.5.2**", "**Wuber 2.5.3**") for t in texts(before)])
-        self.assertIn("The current version is **Wuber 2.5.3**.", texts(after)[0])
+        self.assertEqual(texts(after), [t.replace("**Wappi 2.5.2**", "**Wappi 2.5.3**") for t in texts(before)])
+        self.assertIn("The current version is **Wappi 2.5.3**.", texts(after)[0])
 
     def test_plain_and_bold_forms(self):
-        self.assertEqual(U.set_version("The current version is Wuber 2.5.2.", "2.5.3"), "The current version is Wuber 2.5.3.")
-        self.assertEqual(U.set_version("x The current version is **Wuber 2.4.9** y", "2.5.3"), "x The current version is **Wuber 2.5.3** y")
+        self.assertEqual(U.set_version("The current version is Wappi 2.5.2.", "2.5.3"), "The current version is Wappi 2.5.3.")
+        self.assertEqual(U.set_version("x The current version is **Wappi 2.4.9** y", "2.5.3"), "x The current version is **Wappi 2.5.3** y")
 
     def test_never_goes_backwards(self):
         fake = FakeDiscord(FIXTURE)
@@ -152,7 +152,7 @@ class Roadmap(unittest.TestCase):
             "- Block a rider who left before the summon",
             "- Second account on another layer",
             "- Clickers tab icon"]))
-        self.assertTrue(first.startswith("# <:wuber_portal:"), "the roadmap title line is kept")
+        self.assertTrue(first.startswith("# <:wappi_portal:"), "the roadmap title line is kept")
 
     def test_planned_and_footer_untouched_without_an_exact_match(self):
         fake = FakeDiscord(self.data)
@@ -186,7 +186,7 @@ class Roadmap(unittest.TestCase):
         self.assertEqual(got, "# Roadmap\n## Out now: 1.0.1\nSummary.\n- New thing\n\n## Planned\n- a")
 
     def test_long_release_is_capped(self):
-        body = "# Wuber 9.9.9\n\nA big one.\n\n### New\n\n" + "".join(
+        body = "# Wappi 9.9.9\n\nA big one.\n\n### New\n\n" + "".join(
             "* **Point %d with a long lead-in to fill the roadmap post right up to the brim and past it %s:** text.\n" % (i, "x" * 400)
             for i in range(30))
         fake = FakeDiscord(self.data)
@@ -211,7 +211,7 @@ class PublicText(unittest.TestCase):
                     for name, _, _, diffs in plans:
                         for before, after in diffs:
                             if name != "roadmap":   # only the version number changes there
-                                self.assertEqual(after, re.sub(r"Wuber \d+\.\d+\.\d+", "Wuber " + ver, before))
+                                self.assertEqual(after, re.sub(r"Wappi \d+\.\d+\.\d+", "Wappi " + ver, before))
                                 continue
                             new = set(after.split("\n")) - set(before.split("\n"))
                             for line in new:
@@ -293,12 +293,12 @@ class Safety(unittest.TestCase):
         # a webhook post and a post by someone else that state the version, and the bot's welcome post (it has a picture)
         ann = next(c for c in data["channels"] if U.base_name(c["name"]) == "announcements")
         ann["messages"].append({"id": "1", "channel_id": ann["id"], "author": {"id": "42"}, "flags": 32768,
-                                "components": [{"type": 10, "id": 1, "content": "The current version is Wuber 2.5.1"}]})
+                                "components": [{"type": 10, "id": 1, "content": "The current version is Wappi 2.5.1"}]})
         for m in ann["messages"]:
             if m.get("webhook_id"):
-                m["components"] = [{"type": 10, "id": 1, "content": "The current version is Wuber 2.5.1"}]
+                m["components"] = [{"type": 10, "id": 1, "content": "The current version is Wappi 2.5.1"}]
         welcome = bot_post(data, "welcome", "Where to, guv")
-        next(U.walk_texts(welcome["components"]))["content"] += "\nThe current version is Wuber 2.5.1."
+        next(U.walk_texts(welcome["components"]))["content"] += "\nThe current version is Wappi 2.5.1."
         fake = FakeDiscord(data)
         _, out = run(fake, release("2.5.3"))
         patched = {w[1].rsplit("/", 1)[1] for w in fake.writes()}

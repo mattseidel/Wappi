@@ -1,16 +1,16 @@
 -- The layout checker's regression cases (tools/layout-check.lua --regress): this week's real layout
--- bugs, each run on its OLD code (the Wuber folder at the commit before its fix, from git) must fail with its
+-- bugs, each run on its OLD code (the Wappi folder at the commit before its fix, from git) must fail with its
 -- known problem, and today's code (this checkout) must not show it. Needs git and tar on the PATH.
 --   lua tools/layout-check.lua --regress [--screen <case id>] [--verbose] [--jobs N]
 --   lua tools/layout-check.lua --regress --clean     deletes the cache of old trees, runs nothing
--- Each old Wuber folder is unpacked once into %TEMP%/wuber-layout-old/<commit> and stays there for the next run
+-- Each old Wappi folder is unpacked once into %TEMP%/wappi-layout-old/<commit> and stays there for the next run
 -- (a few MB each; --clean removes them). Each run is a whole layout-check, at most 4 at once (--jobs).
 -- Exit 0: every case behaves; 1: a case does not; 2: could not run (a run that did not end with its
 -- "layout-check: result" line, or ended "result 2", is never read as a verdict).
 local R = {}
 
 -- (revisions say ~1, not ^: cmd.exe eats a caret)
--- id, the commit whose Wuber has the bug, the shots to run, what the checker must report there (Lua patterns on
+-- id, the commit whose Wappi has the bug, the shots to run, what the checker must report there (Lua patterns on
 -- a result line: "<shot> | x<scale> | <window> | <frame> | <kind>: <problem>"), and where the bug came from
 R.CASES = {
 	{ id = "paused_bar", rev = "a35c66b", screen = "login_paused", expect = "login_paused/folded .* Button%.lua:%d+%(Tokens%.lua%) sub .*cut: laid out before its font",
@@ -52,7 +52,7 @@ end
 
 local function tmpdir()
 	local t = os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
-	return (t:gsub("\\", "/")) .. "/wuber-layout-old"
+	return (t:gsub("\\", "/")) .. "/wappi-layout-old"
 end
 
 local function rmdir(dir)
@@ -68,22 +68,22 @@ local function exists(path)
 	return false
 end
 
--- the old Wuber folder for a commit (cached by its hash): <tmp>/<sha>/Wuber. Unpacked into <sha>.tmp and renamed
+-- the old Wappi folder for a commit (cached by its hash): <tmp>/<sha>/Wappi. Unpacked into <sha>.tmp and renamed
 -- once whole, so a run stopped halfway never leaves a cache entry that looks done.
 local function oldTree(root, rev)
 	local sha = sh(("git -C %s rev-parse %s"):format(q(root), rev)):match("^(%x+)")
 	if not sha then return nil, "git rev-parse " .. rev .. " failed" end
 	local dir = tmpdir() .. "/" .. sha:sub(1, 12)
-	if exists(dir .. "/Wuber/Wuber.toc") then return dir .. "/Wuber" end
+	if exists(dir .. "/Wappi/Wappi.toc") then return dir .. "/Wappi" end
 	local part = dir .. ".tmp"
 	rmdir(part)
 	rmdir(dir)
 	mkdir(part)
-	local out = sh(("git -C %s archive --format=tar %s Wuber | tar -x -C %s"):format(q(root), sha, q(part)))
-	if not exists(part .. "/Wuber/Wuber.toc") then return nil, "could not unpack " .. rev .. ": " .. out end
+	local out = sh(("git -C %s archive --format=tar %s Wappi | tar -x -C %s"):format(q(root), sha, q(part)))
+	if not exists(part .. "/Wappi/Wappi.toc") then return nil, "could not unpack " .. rev .. ": " .. out end
 	local ok, err = os.rename(part, dir)
 	if not ok then return nil, "could not rename " .. part .. ": " .. tostring(err) end
-	return dir .. "/Wuber"
+	return dir .. "/Wappi"
 end
 
 -- a layout-check run's verdict: its last line "layout-check: result <n>"; nil when it never got there
@@ -113,7 +113,7 @@ function R.main(o)
 		local dir, err = oldTree(o.root, c.rev)
 		if not dir then io.stderr:write("layout-check --regress: " .. c.id .. ": " .. tostring(err) .. "\n") return 2 end
 		local base = ("%s %s --config %s --screen %s --lab %s --jobs 1"):format(q(o.lua), q(o.script), R.CONFIG, c.screen, q(o.lab))
-		runs[#runs + 1] = { case = c, cmd = base .. " --all --wuber " .. q(dir) .. " 2>&1" }
+		runs[#runs + 1] = { case = c, cmd = base .. " --all --wappi " .. q(dir) .. " 2>&1" }
 		if not today[c.screen] then
 			today[c.screen] = { cmd = base .. " 2>&1", screen = c.screen }
 			todayList[#todayList + 1] = today[c.screen]

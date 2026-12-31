@@ -13,7 +13,7 @@ function X.install(L, W)
 	if not dan then return added end
 	local function list(w)
 		local G = getfenv(w.Mod) -- (the fake game runs each client in its own environment)
-		return type(G) == "table" and G.WuberNames or nil
+		return type(G) == "table" and G.WappiNames or nil
 	end
 	local function shut(w)
 		local f = list(w)

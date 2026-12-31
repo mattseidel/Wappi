@@ -3,8 +3,8 @@
 --   the rule     what counts and what does not; nobody with eight moves or fewer in half an hour, in whatever order
 --   what it does not offered, not to be asked, last in every list; my ride and my favourites as they say; others are told the driver's own word
 --   real drivers with their own windows: riding through zones, a border, summoned from place to place, a place by mistake, crews
---   an evening   200 drivers who move as drivers do, none of them paused by it (WUBER_PLACE_SEEDS=n for more evenings,
---                WUBER_PLACE_SAY=1 prints how near the busiest came)
+--   an evening   200 drivers who move as drivers do, none of them paused by it (WAPPI_PLACE_SEEDS=n for more evenings,
+--                WAPPI_PLACE_SAY=1 prints how near the busiest came)
 -- The land is the game's own (tests/lib/real_land.lua). Loaded by tests/run.lua with its helper table T; lua tests/run.lua "299 one place"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -455,7 +455,7 @@ test("299 one place: a table that says the driver is gone makes it a told row wi
 	T.clean(w)
 end)
 
-test("299 one place: Wuber Eats is not in it", function()
+test("299 one place: Wappi Eats is not in it", function()
 	local E = dofile(T.dir .. "/eats/lib.lua")(T)
 	local w = T.newWorld({ seed = 15 })
 	local m = E.mage(w, ANA)
@@ -505,7 +505,7 @@ local function watch(w, r, seconds, seen)
 	end
 end
 
-test("299 one place, real driver: riding through eight zones and back with Wuber open", function()
+test("299 one place, real driver: riding through eight zones and back with Wappi open", function()
 	local w, a, r = pair(21)
 	local way = { at(1411, 0.5, 0.5, "Durotar"), at(1413, 0.5, 0.3, "The Barrens"), at(1440, 0.6, 0.6, "Ashenvale"), at(1448, 0.5, 0.5, "Felwood"),
 		at(1452, 0.6, 0.4, "Winterspring", "Everlook"), at(1448, 0.5, 0.5, "Felwood"), at(1440, 0.6, 0.6, "Ashenvale"), at(1413, 0.5, 0.3, "The Barrens"),
@@ -556,7 +556,7 @@ end)
 local function crewSaved(me, all, captain)
 	local crew = {}
 	for _, n in ipairs(all) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
-	return { Wuber = { chars = { [key(me)] = { wizard = true, captain = (me == captain) and "" or captain, runner = (me == captain), crew = crew } } } }
+	return { Wappi = { chars = { [key(me)] = { wizard = true, captain = (me == captain) and "" or captain, runner = (me == captain), crew = crew } } } }
 end
 local function crewWorld(seed)
 	local w = T.newWorld({ seed = seed })
@@ -634,8 +634,8 @@ end)
 -- An evening of 200 drivers
 ---------------------------------------------------------------------------
 
-local SAY = os.getenv("WUBER_PLACE_SAY") == "1"
-local SEEDS = tonumber(os.getenv("WUBER_PLACE_SEEDS") or "") or 2
+local SAY = os.getenv("WAPPI_PLACE_SAY") == "1"
+local SEEDS = tonumber(os.getenv("WAPPI_PLACE_SEEDS") or "") or 2
 local HOURS = 4
 
 -- how near these moves come: { returns left without the place that leaves the fewest, pairs of places among them }
@@ -748,7 +748,7 @@ test("299 one place, an evening: none of 200 drivers who move as drivers do is s
 		eq(n, 200, "drivers")
 		table.sort(events, function(x, y) if x[1] ~= y[1] then return x[1] < y[1] end return x[5] < y[5] end)
 		for _, e in ipairs(events) do
-			local rec = Mod.noteStand(e[2], e[3], 1000 + e[1]) -- (nil: open at a place that is not on Wuber's list so far)
+			local rec = Mod.noteStand(e[2], e[3], 1000 + e[1]) -- (nil: open at a place that is not on Wappi's list so far)
 			local b = worst[e[4]] or { 0, 0, {} }
 			worst[e[4]] = b
 			if rec and SAY and rec[1] then

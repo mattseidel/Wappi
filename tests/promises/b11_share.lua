@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Share (Wuber/UI/Share.lua).
+-- Bug hunt wave 4 promises for UI.Share (Wappi/UI/Share.lua).
 -- Prefix: b11share.
 return function(Hunt)
 	local function inCombat(ctx) return ctx.me.player.combat and true or false end
@@ -14,7 +14,7 @@ return function(Hunt)
 		id = "b11share.register_rejects_invalid_and_accepts_valid_pill",
 		area = "Share",
 		text = "UI.Share.Register rejects invalid inputs and returns true for a valid pill and text function.",
-		source = "Wuber/UI/Share.lua:75-91",
+		source = "Wappi/UI/Share.lua:75-91",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -37,14 +37,14 @@ return function(Hunt)
 		id = "b11share.state_solo_when_not_in_group",
 		area = "Share",
 		text = "UI.Share.State returns 'solo' when the player is not in a group.",
-		source = "Wuber/UI/Share.lua:105-116",
+		source = "Wappi/UI/Share.lua:105-116",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
 			local S = ctx.W.UI.Share
 			local p = makePill(ctx)
-			S.Register(p, function() return "My Wuber recap" end)
+			S.Register(p, function() return "My Wappi recap" end)
 			ctx.me.env.IsInGroup = function() return false end
 			if S.State(p) ~= "solo" then
 				ctx:fail("Share.State did not return 'solo' when out of group.", tostring(S.State(p)))
@@ -56,7 +56,7 @@ return function(Hunt)
 		id = "b11share.state_none_for_nil_gold_or_url",
 		area = "Share",
 		text = "UI.Share.State returns 'none' when textFn returns nil, mentions 'gold', or contains a URL.",
-		source = "Wuber/UI/Share.lua:94-110",
+		source = "Wappi/UI/Share.lua:94-110",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -82,7 +82,7 @@ return function(Hunt)
 		id = "b11share.state_combat_shows_after_combat_label",
 		area = "Share",
 		text = "In combat, UI.Share.State returns 'combat' and Share.Sync sets the pill label to 'Share after combat'.",
-		source = "Wuber/UI/Share.lua:108,119-141",
+		source = "Wappi/UI/Share.lua:108,119-141",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -107,7 +107,7 @@ return function(Hunt)
 		id = "b11share.macro_prefixes_party_raid_and_guild",
 		area = "Share",
 		text = "UI.Share.Macro returns '/p ' in party, '/ra ' in raid, and '/g ' when guild=true and in guild.",
-		source = "Wuber/UI/Share.lua:153-167",
+		source = "Wappi/UI/Share.lua:153-167",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -115,17 +115,17 @@ return function(Hunt)
 			if inCombat(ctx) then ctx:na("in combat") end
 			local S = ctx.W.UI.Share
 			local p = makePill(ctx)
-			S.Register(p, function() return "My Wuber trip" end)
+			S.Register(p, function() return "My Wappi trip" end)
 			ctx.me.env.IsInGroup = function() return true end
 			ctx.me.env.IsInRaid = function() return false end
 			local mParty = S.Macro(p)
-			if mParty ~= "/p My Wuber trip" then
-				ctx:fail("Expected '/p My Wuber trip'.", tostring(mParty))
+			if mParty ~= "/p My Wappi trip" then
+				ctx:fail("Expected '/p My Wappi trip'.", tostring(mParty))
 			end
 			ctx.me.env.IsInRaid = function() return true end
 			local mRaid = S.Macro(p)
-			if mRaid ~= "/ra My Wuber trip" then
-				ctx:fail("Expected '/ra My Wuber trip'.", tostring(mRaid))
+			if mRaid ~= "/ra My Wappi trip" then
+				ctx:fail("Expected '/ra My Wappi trip'.", tostring(mRaid))
 			end
 			local pg = makePill(ctx)
 			S.Register(pg, function() return "Guild trip" end, { guild = true })
@@ -141,7 +141,7 @@ return function(Hunt)
 		id = "b11share.macro_nil_in_combat",
 		area = "Share",
 		text = "UI.Share.Macro returns nil while in combat.",
-		source = "Wuber/UI/Share.lua:155",
+		source = "Wappi/UI/Share.lua:155",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -149,7 +149,7 @@ return function(Hunt)
 			local S = ctx.W.UI.Share
 			ctx.me.env.IsInGroup = function() return true end
 			local p = makePill(ctx)
-			S.Register(p, function() return "My Wuber trip" end)
+			S.Register(p, function() return "My Wappi trip" end)
 			ctx.me.player.combat = true
 			if S.Macro(p) ~= nil then
 				ctx:fail("Share.Macro returned a macro string in combat.", "")
@@ -161,7 +161,7 @@ return function(Hunt)
 		id = "b11share.target_returns_visible_ok_pill_only_out_of_combat",
 		area = "Share",
 		text = "UI.Share.Target returns the visible 'ok' pill out of combat and nil in combat.",
-		source = "Wuber/UI/Share.lua:144-150",
+		source = "Wappi/UI/Share.lua:144-150",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -170,7 +170,7 @@ return function(Hunt)
 			local S = ctx.W.UI.Share
 			ctx.me.env.IsInGroup = function() return true end
 			local p = makePill(ctx)
-			S.Register(p, function() return "My Wuber trip" end)
+			S.Register(p, function() return "My Wappi trip" end)
 			S.Sync()
 			if S.Target() ~= p then
 				ctx:fail("Share.Target did not return the visible ready pill.", tostring(S.Target()))
@@ -186,7 +186,7 @@ return function(Hunt)
 		id = "b11share.target_skips_dock_hold_pill",
 		area = "Share",
 		text = "UI.Share.Target skips a pill that has dockHold set.",
-		source = "Wuber/UI/Share.lua:147",
+		source = "Wappi/UI/Share.lua:147",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -208,7 +208,7 @@ return function(Hunt)
 		id = "b11share.shared_calls_callback_and_toasts",
 		area = "Share",
 		text = "UI.Share.Shared invokes opts.onShared with the shared line and shows a toast.",
-		source = "Wuber/UI/Share.lua:170-180",
+		source = "Wappi/UI/Share.lua:170-180",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -232,7 +232,7 @@ return function(Hunt)
 		id = "b11share.sync_hides_pill_when_solo",
 		area = "Share",
 		text = "UI.Share.Sync hides the registered pill when the player is solo.",
-		source = "Wuber/UI/Share.lua:119-125",
+		source = "Wappi/UI/Share.lua:119-125",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,

@@ -3,7 +3,7 @@
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
 
-local CONFIRM_TEXT = "Set your Wuber earnings back to 0? Your settings, badges, titles and trip count stay."
+local CONFIRM_TEXT = "Set your Wappi earnings back to 0? Your settings, badges, titles and trip count stay."
 
 local function copy(v, seen)
 	if type(v) ~= "table" then return v end
@@ -104,7 +104,7 @@ local function seedDriver(savedExtras)
 			stats = { rides = 12, copper = 240000, tips = 35000 },
 			log = {
 				v = 1,
-				wuberHour = true,
+				wappiHour = true,
 				rides = {
 					twoDaysAgo .. ",10000,Dan,Booty Bay,t,5000",
 					yesterday .. ",15000,Eve,Gadgetzan,t,10000",
@@ -140,7 +140,7 @@ local function seedDriver(savedExtras)
 	}
 	if type(savedExtras) == "function" then savedExtras(saved, nowT) end
 	local w = H.NewWorld({})
-	local c = w:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Wuber = saved } })
+	local c = w:addClient("Ana Smith", { spot = "Undercity", class = "WARLOCK", saved = { Wappi = saved } })
 	c.W.VERSION = "2.9.2"
 	c.W.Drive.session = { rides = 3, copper = 75000, tips = 15000 }
 	c.W.Drive.CutTick()
@@ -206,7 +206,7 @@ test("reset earnings: Settings Driving row, search, Cancel no-op, Reset executes
 		end
 	end
 
-	-- Cancel leaves WuberDB byte-for-byte untouched
+	-- Cancel leaves WappiDB byte-for-byte untouched
 	local function allButLog() local s = copy(W.db) s.log = nil return serialize(s) end -- (a click writes a row in the bug report's log)
 	local beforeRaw = allButLog()
 	local netCount = spyNet(w, c)
@@ -218,7 +218,7 @@ test("reset earnings: Settings Driving row, search, Cancel no-op, Reset executes
 	ok(st.resetEarningsYes ~= nil and st.resetEarningsCancel ~= nil, "confirm has Reset and Cancel buttons")
 	c:clickOn(st.resetEarningsCancel)
 	eq(st.resetEarningsConfirm:IsShown(), false, "Cancel closes confirm step")
-	eq(allButLog(), beforeRaw, "Cancel changes nothing in WuberDB")
+	eq(allButLog(), beforeRaw, "Cancel changes nothing in WappiDB")
 	eq(netCount(), 0, "Cancel sends nothing")
 
 	-- Build Earnings screen to verify UI refresh after Reset

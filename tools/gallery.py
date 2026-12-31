@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The gallery: draws Wuber's screens outside the game, from made-up data, checks their layout, and makes one page to browse them.
+"""The gallery: draws Wappi's screens outside the game, from made-up data, checks their layout, and makes one page to browse them.
 
   python tools/gallery.py trips            the screens whose name starts with "trips": pictures in both widths, in English and the
                                            nine languages, and the layout check on each (one screen: seconds)
   python tools/gallery.py trips --quick    English only
   python tools/gallery.py trips.           only the declared screen "trips" (tests/gallery/screens/trips.lua); trips.empty = one state
   python tools/gallery.py                  every screen (minutes)
-  python tools/gallery.py --files Wuber/UI/Rider/Trips.lua      the screens those files draw
+  python tools/gallery.py --files Wappi/UI/Rider/Trips.lua      the screens those files draw
   python tools/gallery.py --list           every screen's name
   python tools/gallery.py --parts          the shared parts themselves on a few pages (tests/gallery/parts.lua), no screen; --parts sheet,rows
 
@@ -18,7 +18,7 @@ More: --out <folder> (default tests/out/gallery/<what you asked for>), --zoom 1.
 picture), --jobs N (default 2), --no-pictures (the check only), --no-check (the pictures only), --open (opens the page),
 --over night,snow   what stands behind the window (tests/gallery/backdrops.py): a night scene and a snowy day, both by default, because glass
                     can only be judged over the darkest and the lightest world; dusk and black are plain
---on 2560x1440@1    on another monitor (@ the window's own size in Wuber's settings): the lines are one pixel thick on 1080, two on 2160
+--on 2560x1440@1    on another monitor (@ the window's own size in Wappi's settings): the lines are one pixel thick on 1080, two on 2160
 
 The pictures come from the layout check itself (tools/layout-check.lua --pictures): the screen that is judged is the screen that is drawn,
 in the same moment. Words a screen must show are also judged in the picture itself: covered, or nearly the colour of what is behind them
@@ -48,7 +48,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CHECK = os.path.join(HERE, "layout-check.lua")
 # (the program's full path: a bare name is found by the shell, not by every way of starting a program)
-LUA = shutil.which(os.environ.get("WUBER_LUA") or "lua5.1") or (not os.environ.get("WUBER_LUA") and shutil.which("lua")) or None
+LUA = shutil.which(os.environ.get("WAPPI_LUA") or "lua5.1") or (not os.environ.get("WAPPI_LUA") and shutil.which("lua")) or None
 WINDOW = "1920x1080@1"
 KEEP = ("PICTURE", "PROBLEM")
 PICTURES = "gallery-pictures"
@@ -287,7 +287,7 @@ def main(argv=None):
             pass
     o = options(argv)
     if LUA is None:
-        print("gallery: no lua5.1 found (put it on the PATH, or name it in WUBER_LUA)")
+        print("gallery: no lua5.1 found (put it on the PATH, or name it in WAPPI_LUA)")
         return 2
     if o.list:
         return subprocess.run([LUA, "tools/layout-check.lua", "--list"], cwd=ROOT).returncode
@@ -304,7 +304,7 @@ def main(argv=None):
     if held is None:
         print("gallery: another run is drawing into %s: wait for it, or name another folder with --out" % out)
         return 2
-    lists = tempfile.mkdtemp(prefix="wuber-gallery-")
+    lists = tempfile.mkdtemp(prefix="wappi-gallery-")
     try:
         return draw_all(o, out, lists, start)
     finally:

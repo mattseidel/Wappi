@@ -1,4 +1,4 @@
--- (3.0.1) The lowest fare is 1g for everybody: a driver who asks less is not offered to a rider, but in WUBER HOUR.
+-- (3.0.1) The lowest fare is 1g for everybody: a driver who asks less is not offered to a rider, but in WAPPI HOUR.
 -- Net.Beacons Mod.tooLow, W.IsHidden. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -71,12 +71,12 @@ test("301 lowest fare: with only a cheap driver there the place is empty, a favo
 	T.clean(w)
 end)
 
-test("301 lowest fare: WUBER HOUR's fare is offered in the hour and not after it", function()
+test("301 lowest fare: WAPPI HOUR's fare is offered in the hour and not after it", function()
 	local w, r, W = rider()
 	local low, on = W.Key(LOW), true
-	W.WuberHourHeard = function() return on end
-	hear(w, r, LOW, W.WUBER_HOUR_PRICE, { hour = "1" })
-	eq(W.drivers[low] and W.drivers[low].wuberHour, true, "setup")
+	W.WappiHourHeard = function() return on end
+	hear(w, r, LOW, W.WAPPI_HOUR_PRICE, { hour = "1" })
+	eq(W.drivers[low] and W.drivers[low].wappiHour, true, "setup")
 	eq(offered(W, low), YES, "in the hour")
 	on = false
 	w:advance(12)
@@ -103,11 +103,11 @@ end)
 test("301 lowest fare: the one rule, row by row", function()
 	local w, _, W = rider()
 	local low, on = W.Mod("Net.Beacons").tooLow, false
-	W.WuberHourHeard = function() return on end
+	W.WappiHourHeard = function() return on end
 	eq(low({ price = 9999 }), true)
 	eq(low({ price = 10000 }), false)
 	eq(low({}), false, "no fare known")
-	eq(low({ price = 6700, wuberHour = true }), false)
+	eq(low({ price = 6700, wappiHour = true }), false)
 	eq(low({ price = 6700, told = true }), true, "told of, outside the hour")
 	on = true
 	eq(low({ price = 6700, told = true }), false, "told of, in the hour")

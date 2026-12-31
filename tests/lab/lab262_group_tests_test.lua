@@ -1,8 +1,8 @@
--- Tests for 2.6.2 step 01d Group facts in lab/WuberLab/GameFacts6.lua:
+-- Tests for 2.6.2 step 01d Group facts in lab/WappiLab/GameFacts6.lua:
 --   1. Panel rows ("Leave test", "Crew invite test", "Group summon facts") before "Show the answers"
 --      and LEAVE, INVITE, CREWINVITE, GROUP123, GROUPCAST, DUNGEONCAST in G.IDS as "moment"
 --   2. Nothing is made at load (no frames, events, or timers)
---   3. "Leave test": reads WuberDB.blockedBuild[build].leave (both ways), calls DeclineGroup from code (INVITE),
+--   3. "Leave test": reads WappiDB.blockedBuild[build].leave (both ways), calls DeclineGroup from code (INVITE),
 --      never calls LeaveParty inside the click, calls C_PartyInfo.LeaveParty (else LeaveParty) from 5 s timer,
 --      checks IsInGroup before and 2 s after, logs blocked actions
 --   4. "Crew invite test": reads name from Lab bar EditBox (never chat), sends exactly one invite from the click
@@ -14,14 +14,14 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-local BAR_DIR = H.root .. "/lab/WuberLabBar"
-H.ADDONS.WuberLab = LAB_DIR
-H.ADDONS.WuberLabBar = BAR_DIR
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+local BAR_DIR = H.root .. "/lab/WappiLabBar"
+H.ADDONS.WappiLab = LAB_DIR
+H.ADDONS.WappiLabBar = BAR_DIR
 
 local function setup(extraAddons)
 	H.KNOWN_EVENTS.SCREENSHOT_FAILED = true
-	local addons = { "Wuber", "WuberLab" }
+	local addons = { "Wappi", "WappiLab" }
 	if extraAddons then
 		for _, a in ipairs(extraAddons) do addons[#addons + 1] = a end
 	end
@@ -32,7 +32,7 @@ local function setup(extraAddons)
 end
 
 local function facts(c, id)
-	local f = c.env.WuberLabDB and c.env.WuberLabDB.facts or {}
+	local f = c.env.WappiLabDB and c.env.WappiLabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -58,11 +58,11 @@ end
 
 test("lab 262 group: panel rows before Show the answers, ids in G.IDS, nothing at load", function()
 	local w = newWorld({})
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, addons = { "Wuber", "WuberLab" } })
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, addons = { "Wappi", "WappiLab" } })
 	-- Before settle: check nothing in Group facts was created at load
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	ok(type(G) == "table", "GameFacts loaded")
-	ok(c.env.WuberLabCrewInvitePrompt == nil, "no CrewInvitePrompt at load")
+	ok(c.env.WappiLabCrewInvitePrompt == nil, "no CrewInvitePrompt at load")
 	ok(type(G.GroupFacts) == "table", "G.GroupFacts state table exists")
 	eq(G.GroupFacts.wired, false, "events not wired at load")
 
@@ -88,7 +88,7 @@ end)
 
 test("lab 262 group: Leave test declines pending invite, leaves ONLY from 5s timer, checks blockedBuild", function()
 	local w, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	ok(type(G.LeaveTestPress) == "function", "G.LeaveTestPress exists")
 
 	local declineCalls = 0
@@ -108,13 +108,13 @@ test("lab 262 group: Leave test declines pending invite, leaves ONLY from 5s tim
 	c.env.GetBuildInfo = function() return "1.60.1", "71037" end
 
 	-- Case 1: blockedBuild.leave is true
-	c.env.WuberDB = c.env.WuberDB or {}
-	c.env.WuberDB.blockedBuild = { ["71037"] = { leave = true } }
+	c.env.WappiDB = c.env.WappiDB or {}
+	c.env.WappiDB.blockedBuild = { ["71037"] = { leave = true } }
 
 	local rec1 = G.LeaveTestPress()
 	eq(declineCalls, 1, "DeclineGroup called once on press")
 	eq(leaveCalls, 0, "LeaveParty NEVER called inside click")
-	eq(rec1.blockedLeave, true, "reads WuberDB.blockedBuild[build].leave = true")
+	eq(rec1.blockedLeave, true, "reads WappiDB.blockedBuild[build].leave = true")
 
 	local inv = facts(c, "INVITE")
 	ok(#inv >= 1, "INVITE fact recorded")
@@ -140,7 +140,7 @@ test("lab 262 group: Leave test declines pending invite, leaves ONLY from 5s tim
 
 	-- Case 2: blockedBuild.leave is false/nil, fallback to global LeaveParty when C_PartyInfo.LeaveParty missing
 	inGroup = true
-	c.env.WuberDB.blockedBuild = { ["71037"] = {} }
+	c.env.WappiDB.blockedBuild = { ["71037"] = {} }
 	c.env.C_PartyInfo.LeaveParty = nil
 	local globalLeaveCalls = 0
 	c.env.LeaveParty = function()
@@ -149,7 +149,7 @@ test("lab 262 group: Leave test declines pending invite, leaves ONLY from 5s tim
 	end
 
 	local rec2 = G.LeaveTestPress()
-	eq(rec2.blockedLeave, false, "reads WuberDB.blockedBuild[build].leave = false")
+	eq(rec2.blockedLeave, false, "reads WappiDB.blockedBuild[build].leave = false")
 	eq(globalLeaveCalls, 0, "global LeaveParty not called in click")
 	settle(w, 8)
 	eq(globalLeaveCalls, 1, "global LeaveParty called from timer")
@@ -161,8 +161,8 @@ test("lab 262 group: Leave test declines pending invite, leaves ONLY from 5s tim
 end)
 
 test("lab 262 group: Crew invite test reads Lab bar box, sends 1 invite from click, asks Yes/No", function()
-	local w, c, done = setup({ "WuberLabBar" })
-	local G = c.ns.WuberLab.GameFacts
+	local w, c, done = setup({ "WappiLabBar" })
+	local G = c.ns.WappiLab.GameFacts
 	ok(type(G.CrewInvitePress) == "function", "G.CrewInvitePress exists")
 
 	local invited = {}
@@ -176,8 +176,8 @@ test("lab 262 group: Crew invite test reads Lab bar box, sends 1 invite from cli
 	eq(#invited, 0, "empty box sends no invite")
 
 	-- Find the Lab bar's EditBox child and type second account name
-	local bar = c.env.WuberLabBarFrame
-	ok(bar ~= nil, "WuberLabBarFrame exists")
+	local bar = c.env.WappiLabBarFrame
+	ok(bar ~= nil, "WappiLabBarFrame exists")
 	local editBox
 	for _, child in ipairs({ bar:GetChildren() }) do
 		if child.GetObjectType and child:GetObjectType() == "EditBox" then
@@ -201,10 +201,10 @@ test("lab 262 group: Crew invite test reads Lab bar box, sends 1 invite from cli
 	eq(#invited, 1, "never sends invite from a timer")
 
 	-- Yes / No prompt created and clicked with c:clickOn
-	local prompt = c.env.WuberLabCrewInvitePrompt
-	local yesBtn = c.env.WuberLabCrewInviteYes
-	local noBtn = c.env.WuberLabCrewInviteNo
-	ok(prompt ~= nil, "WuberLabCrewInvitePrompt created")
+	local prompt = c.env.WappiLabCrewInvitePrompt
+	local yesBtn = c.env.WappiLabCrewInviteYes
+	local noBtn = c.env.WappiLabCrewInviteNo
+	ok(prompt ~= nil, "WappiLabCrewInvitePrompt created")
 	eq(prompt:GetFrameStrata(), "DIALOG", "prompt strata DIALOG")
 	ok(yesBtn ~= nil and noBtn ~= nil, "Yes and No buttons created")
 
@@ -237,7 +237,7 @@ end)
 
 test("lab 262 group: Group summon facts records GROUP123, GROUPCAST, DUNGEONCAST, never casts or stores names", function()
 	local w, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	ok(type(G.GroupSummonPress) == "function", "G.GroupSummonPress exists")
 	local sent0, wh0, mac0, inv0 = c.sent or 0, #(w.whispers or {}), #(w.macros or {}), #(w.invites or {})
 
@@ -319,7 +319,7 @@ end)
 
 test("lab 262 group: missing, erroring, and secret values handled safely", function()
 	local w, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 
 	c.env.DeclineGroup = false
 	c.env.IsInGroup = function() return H.SECRET end
@@ -340,7 +340,7 @@ test("lab 262 group: missing, erroring, and secret values handled safely", funct
 	G.CrewInvitePress("TestTarget")
 	local ci = facts(c, "CREWINVITE")
 	ok(type(ci[#ci].a.result) == "string" and ci[#ci].a.result:find("error:", 1, true))
-	c:clickOn(c.env.WuberLabCrewInviteNo)
+	c:clickOn(c.env.WappiLabCrewInviteNo)
 
 	G.GroupSummonPress()
 	c:fire("CHAT_MSG_PARTY", H.SECRET, H.SECRET)
@@ -355,13 +355,13 @@ end)
 
 test("lab 262 group: synchronous ADDON_ACTION_BLOCKED/FORBIDDEN and LeaveParty non-attribution", function()
 	local w, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	c.env.IsInGroup = function() return true end
 	c.env.GetBuildInfo = function() return "1.60.1", "71037" end
 
 	-- 1. Synchronous ADDON_ACTION_BLOCKED + UI_ERROR_MESSAGE inside DeclineGroup()
 	c.env.DeclineGroup = function()
-		c:fire("ADDON_ACTION_BLOCKED", "WuberLab", "DeclineGroup()")
+		c:fire("ADDON_ACTION_BLOCKED", "WappiLab", "DeclineGroup()")
 		c:fire("UI_ERROR_MESSAGE", 1, "Decline blocked")
 	end
 	c.env.C_PartyInfo = { LeaveParty = function() end }
@@ -375,7 +375,7 @@ test("lab 262 group: synchronous ADDON_ACTION_BLOCKED/FORBIDDEN and LeaveParty n
 	-- 2. ADDON_ACTION_FORBIDDEN inside LeaveParty() must record in LEAVE, NOT in INVITE
 	c.env.DeclineGroup = function() end
 	c.env.C_PartyInfo.LeaveParty = function()
-		c:fire("ADDON_ACTION_FORBIDDEN", "WuberLab", "LeaveParty()")
+		c:fire("ADDON_ACTION_FORBIDDEN", "WappiLab", "LeaveParty()")
 	end
 	G.LeaveTestPress()
 	settle(w, 8)
@@ -387,7 +387,7 @@ test("lab 262 group: synchronous ADDON_ACTION_BLOCKED/FORBIDDEN and LeaveParty n
 
 	-- 3. Synchronous ADDON_ACTION_BLOCKED + UI_ERROR_MESSAGE inside InviteUnit()
 	c.env.C_PartyInfo.InviteUnit = function()
-		c:fire("ADDON_ACTION_BLOCKED", "WuberLab", "InviteUnit()")
+		c:fire("ADDON_ACTION_BLOCKED", "WappiLab", "InviteUnit()")
 		c:fire("UI_ERROR_MESSAGE", 2, "Invite blocked")
 	end
 	G.CrewInvitePress("TestTarget")
@@ -395,7 +395,7 @@ test("lab 262 group: synchronous ADDON_ACTION_BLOCKED/FORBIDDEN and LeaveParty n
 	eq(#ci[#ci].a.blocked, 1, "CREWINVITE records synchronous ADDON_ACTION_BLOCKED from InviteUnit")
 	ok(ci[#ci].line:find("blocked=1", 1, true), "CREWINVITE text reflects blocked=1")
 	eq(#ci[#ci].a.errors, 1, "CREWINVITE records synchronous UI_ERROR_MESSAGE from InviteUnit")
-	c:clickOn(c.env.WuberLabCrewInviteNo)
+	c:clickOn(c.env.WappiLabCrewInviteNo)
 	ci = facts(c, "CREWINVITE")
 	eq(ci[#ci].a.arrived, "no")
 	eq(#ci[#ci].a.blocked, 1, "CREWINVITE preserves blocked count after No click")

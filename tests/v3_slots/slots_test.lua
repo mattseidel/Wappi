@@ -30,7 +30,7 @@ test("slots: off with a reason; the drawn button says it in words and asks nobod
 	eq(on, false, "off")
 	eq(why, "gone", "and why")
 	X.settle(S)
-	ok(not H.visible(S.env.WuberRequestButton), "no invisible button over one that is off")
+	ok(not H.visible(S.env.WappiRequestButton), "no invisible button over one that is off")
 	local sent, said = X.click(S, b)
 	X.asked(S, sent, 0, "a click on it")
 	eq(said, "That driver has gone offline", "says why")
@@ -49,12 +49,12 @@ test("slots: refuses what can't be a slot: a driver without her price, a row of 
 	eq(S.UI.Slot("nonsense", b, {}), false, "no such slot")
 	eq(S.UI.Slot("request", nil, S.offer), false, "no button")
 	local row = S.env.CreateFrame("Frame", nil, S.env.UIParent)
-	row.wuberListed = true
+	row.wappiListed = true
 	local listed = X.button(S, 600, 300, row)
 	eq(S.UI.Slot("request", listed, S.offer), false, "never in a list")
 	eq(#S.errors, 7, "each one is a mistake of a page and is written down")
 	X.settle(S)
-	ok(not H.visible(S.env.WuberRequestButton), "nothing is laid")
+	ok(not H.visible(S.env.WappiRequestButton), "nothing is laid")
 	X.asked(S, (X.click(S, listed)), 0, "a click on the row's button")
 end)
 
@@ -64,7 +64,7 @@ test("slots: only a button on the screen has the slot; one that is hidden lets g
 	local none = S.env.CreateFrame("Button", nil, S.env.UIParent) -- (no place on the screen yet)
 	S.UI.Slot("request", a, S.offer)
 	X.settle(S)
-	local over = S.env.WuberRequestButton
+	local over = S.env.WappiRequestButton
 	eq(over.pill, a, "laid on the first page's button")
 	eq(S.UI.SlotButtons().request, a, "which has the slot")
 	a:Hide()
@@ -92,7 +92,7 @@ test("slots: a button that turns up again on another slot belongs to that one on
 	S.UI.Slot("request", b, S.offer)
 	S.UI.Slot("cancel", b, {})
 	X.settle(S)
-	ok(not H.visible(S.env.WuberRequestButton), "Request is off it")
+	ok(not H.visible(S.env.WappiRequestButton), "Request is off it")
 	local sent = X.click(S, b)
 	X.asked(S, sent, 0, "a click on it")
 	eq(S.UI.Slot("request", b, nil), false, "off for the slot it had")
@@ -442,7 +442,7 @@ test("slots: a button that gets its place a moment after its slot was said gets 
 	S.w:advance(0.25)
 	b:SetPoint("BOTTOMLEFT", S.env.UIParent, "BOTTOMLEFT", 300, 300)
 	S.w:advance(0.4)
-	ok(H.visible(S.env.WuberRequestButton), "laid")
+	ok(H.visible(S.env.WappiRequestButton), "laid")
 	local sent = X.click(S, b)
 	X.asked(S, sent, 1, "the first click")
 	eq(#sent.whispers, 1, "with its whisper")

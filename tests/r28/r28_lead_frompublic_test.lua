@@ -7,10 +7,10 @@ local ANA, BEA = "Ana Smith", "Bea Jones"
 test("r28 AUD-46 + AUD-47: with two stations, 'WTB summon from UC to org' in public chat is queued at Orgrimmar", function()
 	local w = T.newWorld()
 	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, summoners = { ANA, BEA },
+		saved = { Wappi = { chars = { [key(ANA)] = { wizard = true, captain = "", runner = true, summoners = { ANA, BEA },
 			crew = { { name = BEA, role = "lock", app = true } } } } } } })
 	w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(BEA)] = { wizard = true, captain = ANA, crew = { { name = ANA, role = "lock", app = true } } } } } } })
+		saved = { Wappi = { chars = { [key(BEA)] = { wizard = true, captain = ANA, crew = { { name = ANA, role = "lock", app = true } } } } } } })
 	w:group({ ANA, BEA })
 	w:advance(10)
 	local DR = ana.W.Drive

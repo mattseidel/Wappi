@@ -1,8 +1,8 @@
--- What a screen can wear in the gallery: the colour themes and living themes (W.Theme.THEMES) and, once Wuber has them, the looks.
+-- What a screen can wear in the gallery: the colour themes and living themes (W.Theme.THEMES) and, once Wappi has them, the looks.
 --   local Wear = dofile("tests/gallery/wear.lua")
---   Wear.themes(W) -> ids, in the order players see them      Wear.looks(W) -> ids ({} while Wuber has no look table)
+--   Wear.themes(W) -> ids, in the order players see them      Wear.looks(W) -> ids ({} while Wappi has no look table)
 --   Wear.put(W, { theme = id, look = id }) -> true when something changed; an unknown id is an error that names the known ones
--- The look table is Wuber's own, like the theme table: W.Theme.LOOKS (id -> its values), LOOK_ORDER and SetLook(id). Nothing
+-- The look table is Wappi's own, like the theme table: W.Theme.LOOKS (id -> its values), LOOK_ORDER and SetLook(id). Nothing
 -- about how a look draws is written here: the gallery only puts each one on.
 local Wear = {}
 
@@ -30,14 +30,14 @@ end
 
 local function known(id, list, what)
 	for _, x in ipairs(list) do if x == id then return end end
-	error(("no %s called %s (%s)"):format(what, tostring(id), #list > 0 and table.concat(list, ", ") or "Wuber has none yet"), 0)
+	error(("no %s called %s (%s)"):format(what, tostring(id), #list > 0 and table.concat(list, ", ") or "Wappi has none yet"), 0)
 end
 
 function Wear.put(W, wear)
 	local T, did = W.Theme, false
 	if wear and wear.look then
 		known(wear.look, Wear.looks(W), "look")
-		if type(T.SetLook) ~= "function" then error("Wuber has looks but no W.Theme.SetLook", 0) end
+		if type(T.SetLook) ~= "function" then error("Wappi has looks but no W.Theme.SetLook", 0) end
 		T.SetLook(wear.look)
 		did = true
 	end

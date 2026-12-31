@@ -461,7 +461,7 @@ test("minute 2921: K.OWN_ROOM table questions in 70 s go when plain questions ha
 	end
 end)
 
-test("minute 2921: a driver heard on WuberNet is not preferred in the first K.FAR_ASK s, and is after them", function()
+test("minute 2921: a driver heard on WappiNet is not preferred in the first K.FAR_ASK s, and is after them", function()
 	for _, ago in ipairs({ 5, 100 }) do
 		local w, r, names = heardWorld(59, 12)
 		local TT, slots = r.W.Mod("Net.RingTurn").TT, r.W.Mod("Net.ChannelSlots")

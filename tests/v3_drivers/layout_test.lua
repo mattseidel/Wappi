@@ -15,7 +15,7 @@ local KINDS = { -- (the first two are what most lists are made of)
 	{ state = "busy", queue = 12 },
 	{ team = 1 },
 	{ state = "busy", queue = 12, team = 1 },
-	{ wuberHour = true },
+	{ wappiHour = true },
 	{ rank = 5400, danger = 2, state = "busy", queue = 3 },
 	{ team = 1, note = "Whisper me when you are ready" },
 	{ state = "paused", creator = true, rank = 60 },
@@ -43,7 +43,7 @@ local function check(W, row, wide, at)
 	local inks = {}
 	for _, name in ipairs(TEXTS) do
 		local fs = row[name]
-		if fs and fs:IsShown() and (fs.wuberText or fs:GetText() or "") ~= "" then inks[#inks + 1] = { name, ink(W, fs) } end
+		if fs and fs:IsShown() and (fs.wappiText or fs:GetText() or "") ~= "" then inks[#inks + 1] = { name, ink(W, fs) } end
 	end
 	local high, low = -1e9, 1e9
 	for i, a in ipairs(inks) do

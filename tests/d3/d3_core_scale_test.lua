@@ -53,7 +53,7 @@ test("d3 core: a label is drawn at a scale size whatever it asks for, and measur
 		local fs = Th.Text(r.env.UIParent, ask, nil, nil, "medium")
 		fs:SetText("Summon to Undercity")
 		ok(ON[sizeOf(fs)], tostring(ask) .. " is drawn on the scale, got " .. tostring(sizeOf(fs)))
-		eq(fs.wuberPx, sizeOf(fs), tostring(ask) .. ": remembered as drawn")
+		eq(fs.wappiPx, sizeOf(fs), tostring(ask) .. ": remembered as drawn")
 		eq(Th.MeasureText("Summon to Undercity", ask, "medium"), Th.MeasureText("Summon to Undercity", sizeOf(fs), "medium"), tostring(ask) .. ": measured as drawn")
 	end
 	eq(Th.Spacing(13), Th.Spacing("body"), "line spacing follows the drawn size")

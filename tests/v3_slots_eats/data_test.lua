@@ -44,15 +44,15 @@ test("v3 slots eats data: the made-up Mages, orders and bags have the engine's f
 			for _, words in ipairs(s.shows) do
 				local key = type(words) == "table" and words[1] or words
 				local name = key == "Miarosalind" or key == "Ann"
-				ok(name or rawget(m.W.L, key) ~= nil or T.readFile(T.H.ADDONS.Wuber .. "/Locales/deDE.lua"):find(('L["%s"]'):format(key:gsub("\194\183", "\\194\\183")), 1, true)
-					or T.readFile(T.H.ADDONS.Wuber .. "/Locales/deDE.lua"):find(('L["%s"]'):format(key), 1, true), s.id .. ": no such words in Wuber: " .. key)
+				ok(name or rawget(m.W.L, key) ~= nil or T.readFile(T.H.ADDONS.Wappi .. "/Locales/deDE.lua"):find(('L["%s"]'):format(key:gsub("\194\183", "\\194\\183")), 1, true)
+					or T.readFile(T.H.ADDONS.Wappi .. "/Locales/deDE.lua"):find(('L["%s"]'):format(key), 1, true), s.id .. ": no such words in Wappi: " .. key)
 			end
 			local o = s.data.mine
 			if o then ok(b.W.Eats.StatusText(o), s.id .. ": the engine has a sentence for the state " .. o.state) end
 		end
 	end
 	for _, s in ipairs(Made.unseen) do
-		ok(T.readFile(T.H.ADDONS.Wuber .. "/Locales/deDE.lua"):find(('L["%s"]'):format(s.words), 1, true), s.id .. ": no such words in Wuber: " .. s.words)
+		ok(T.readFile(T.H.ADDONS.Wappi .. "/Locales/deDE.lua"):find(('L["%s"]'):format(s.words), 1, true), s.id .. ": no such words in Wappi: " .. s.words)
 	end
 	ok(n >= 60, "control: all states read: " .. n)
 	T.clean(w)
@@ -62,7 +62,7 @@ end)
 -- What the data half promises
 ---------------------------------------------------------------------------
 local function promise(file, name, fn)
-	local src = T.readFile(T.H.ADDONS.Wuber .. "/UI/Eats/" .. file .. ".lua") or ""
+	local src = T.readFile(T.H.ADDONS.Wappi .. "/UI/Eats/" .. file .. ".lua") or ""
 	if src:find("function Mod.Data", 1, true) then return test(name, fn) end
 	T.pending(name, "UI/Eats/" .. file .. ".lua has no Mod.Data yet: the data half of slots-eats (its first commit when the turn comes)", fn)
 end

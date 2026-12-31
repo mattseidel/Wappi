@@ -32,7 +32,7 @@ local function run(o)
 	TL.SNAP, TL.SIZE_SNAP = "round", "round"
 	H.textMetrics = TL
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { screenW = 1920 / 1080 * unitH, screenH = unitH, physW = 1920, physH = 1080, saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { screenW = 1920 / 1080 * unitH, screenH = unitH, physW = 1920, physH = 1080, saved = { Wappi = { coach = true } } })
 	w:advance(15)
 	local W, UI = c.W, c.W.UI
 	if o.gf then gfOn(W) W.db.groupFinder = true end

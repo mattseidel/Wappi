@@ -10,14 +10,14 @@ import sys, os, json, subprocess, re
 if len(sys.argv) < 5 or sys.argv[1] in ('-h', '--help'):
     print(__doc__); sys.exit(0)
 wt, spec, mid, filt = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
-lua = sys.argv[sys.argv.index('--lua') + 1] if '--lua' in sys.argv else os.environ.get('WUBER_LUA', 'lua5.1')
+lua = sys.argv[sys.argv.index('--lua') + 1] if '--lua' in sys.argv else os.environ.get('WAPPI_LUA', 'lua5.1')
 c = next(x for x in json.load(open(spec, encoding='utf-8')) if x['id'] == mid)
 path = os.path.join(wt, c['file'])
 raw = open(path, 'rb').read()
 L = raw.decode('utf-8').split('\n')
 if L[c['line'] - 1].rstrip('\r') != c['old'].rstrip('\r'):
     print('REFUSED %d: %s:%d is not the old line any more' % (mid, c['file'], c['line'])); sys.exit(1)
-env = dict(os.environ, WUBER_LAB_DIR=os.path.join(wt, 'lab', 'WuberLab'))
+env = dict(os.environ, WAPPI_LAB_DIR=os.path.join(wt, 'lab', 'WappiLab'))
 def run():
     r = subprocess.run([lua, 'tests/run.lua', filt], cwd=wt, env=env, capture_output=True, timeout=900)
     out = r.stdout.decode('utf-8', 'replace')

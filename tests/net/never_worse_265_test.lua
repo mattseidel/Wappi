@@ -1,6 +1,6 @@
--- 2.6.5, the never-worse grid (13 Dec 2026): what was left once the cold rider joined WuberNet again.
+-- 2.6.5, the never-worse grid (13 Dec 2026): what was left once the cold rider joined WappiNet again.
 -- B: a new or reloaded rider with one or two free channel slots never joined (the plan kept two spare for everybody).
--- C: a cold rider's first driver took 20-40 s on a live WuberNet (riders never send there): the cold ask. A rider who lists
+-- C: a cold rider's first driver took 20-40 s on a live WappiNet (riders never send there): the cold ask. A rider who lists
 --    nobody sends ONE channel Q with a request id; a few drivers chosen by a hash answer it by whisper (D, then a table
 --    tagged with the id), within a budget.
 -- 10: a list of channels none of which is known as the game's no longer waits the whole minute.
@@ -84,7 +84,7 @@ end)
 ---------------------------------------------------------------------------
 -- C: the cold ask
 ---------------------------------------------------------------------------
-test("never worse 265 C: a new rider on a live WuberNet with six open drivers lists one within 10 s of opening (2.6.4: 3 s)", function()
+test("never worse 265 C: a new rider on a live WappiNet with six open drivers lists one within 10 s of opening (2.6.4: 3 s)", function()
 	local w = slotsWorld(7)
 	local ds = addDrivers(w, 6)
 	w:advance(90)

@@ -1,4 +1,4 @@
--- Long sessions: the shared flight-price exchange (Net.Flights, kind F by whisper) keeps per-peer tables. Each Wuber user
+-- Long sessions: the shared flight-price exchange (Net.Flights, kind F by whisper) keeps per-peer tables. Each Wappi user
 -- who whispers us an F adds rows to W.FlyNet; none of them are ever forgotten, so a busy day of different players
 -- (a driver in a capital city, a rider in a crowded hub) grows them for as long as the game stays open.
 local T = ...

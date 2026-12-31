@@ -48,7 +48,7 @@ test("Core.Places: W.DestHere skips position calls in a capital city and still a
 	env.GetSubZoneText, env.GetRealZoneText, env.GetZoneText, env.C_Map = origSub, origRealZone, origZone, origMap
 end)
 
--- (2.9.5) A driver at Light's Hope Chapel on a client that is not English: the area and zone names are no names Wuber
+-- (2.9.5) A driver at Light's Hope Chapel on a client that is not English: the area and zone names are no names Wappi
 -- knows, so only the position can say where they stand. The old map pin was 520 yards off on this client's map.
 local HORDE_MASTER, ALLIANCE_MASTER = 68, 67
 -- (3.0.0: the chapel's own French name is known too, so what the position alone says is asked with no subzone text)
@@ -95,7 +95,7 @@ end)
 
 test("Core.Places: a French driver at Light's Hope Chapel who chose it gets no 'go there' warning", function()
 	local w = T.newWorld()
-	local d = T.driver(w, "Anita-Wuber", { spot = "Ratchet" })
+	local d = T.driver(w, "Anita-Wappi", { spot = "Ratchet" })
 	T.settle(w)
 	d.W.Char().dest = "Light's Hope Chapel"
 	eq(d.W.Drive.ChosenMismatch(), "Light's Hope Chapel", "standing in Ratchet: the warning shows")

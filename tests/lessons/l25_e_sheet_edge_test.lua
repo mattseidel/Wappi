@@ -16,7 +16,7 @@ local function scene(gap)
 		local f = env.CreateFrame("Frame", nil, parent or env.UIParent)
 		f:SetPoint("BOTTOMLEFT", parent or env.UIParent, "BOTTOMLEFT", l, b)
 		f:SetSize(wd, ht)
-		S[f].lcTag = "Wuber"
+		S[f].lcTag = "Wappi"
 		if solid then
 			local t = f:CreateTexture(nil, "BACKGROUND")
 			t:SetAllPoints(f)
@@ -66,7 +66,7 @@ local function listing(out)
 	return table.concat(s, "\n  ")
 end
 
--- guard: the rule lives in tests/layout/engine.lua and topmost.lua (test code, not Wuber/); failed before because E.sheetEdge and E.sheets did not exist
+-- guard: the rule lives in tests/layout/engine.lua and topmost.lua (test code, not Wappi/); failed before because E.sheetEdge and E.sheets did not exist
 test("lessons e: sheet-edge names the strip the base left under the header (a 48 px gap, E1-07) and the page frame its edge cuts", function()
 	local c, chrome = scene(48)
 	local out = E.check(c, { chrome = chrome })
@@ -80,7 +80,7 @@ test("lessons e: sheet-edge names the strip the base left under the header (a 48
 	ok(cutHit, "the card in the strip, cut by the dim's top edge, is named\n  " .. listing(out))
 end)
 
--- guard: the rule lives in tests/layout/engine.lua and topmost.lua (test code, not Wuber/); failed before because E.sheetEdge and E.sheets did not exist
+-- guard: the rule lives in tests/layout/engine.lua and topmost.lua (test code, not Wappi/); failed before because E.sheetEdge and E.sheets did not exist
 test("lessons e: sheet-edge is quiet when the dim reaches the header's bottom edge and the page is whole under it", function()
 	local c, chrome = scene(0)
 	local out = E.check(c, { chrome = chrome })
@@ -96,7 +96,7 @@ local function withButton(dimAlpha)
 	btn:SetPoint("BOTTOMLEFT", win, "BOTTOMLEFT", 20, 120)
 	btn:SetSize(120, 30)
 	btn:EnableMouse(true)
-	S[btn].lcTag = "Wuber"
+	S[btn].lcTag = "Wappi"
 	local sheetFrame
 	for _, f in ipairs(c.widgets) do if S[f] and rawget(f, "dim") then sheetFrame = f end end
 	sheetFrame.card:EnableMouse(true)
@@ -106,7 +106,7 @@ local function withButton(dimAlpha)
 	local Top = dofile(root .. "/tests/layout/topmost.lua")
 	return Top.hits(H, E, c)
 end
--- guard: the rule lives in tests/layout/engine.lua and topmost.lua (test code, not Wuber/); failed before because E.sheetEdge and E.sheets did not exist
+-- guard: the rule lives in tests/layout/engine.lua and topmost.lua (test code, not Wappi/); failed before because E.sheetEdge and E.sheets did not exist
 test("lessons e: a button fully under a modal sheet's dim is not 'covered'; with no dim up it is", function()
 	local hits = withButton(0.5)
 	eq(#hits, 0, "under the dim: " .. #hits .. " covered")

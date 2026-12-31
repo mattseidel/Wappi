@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Wuber 2.6.5 "after dark" moments: converts ChatGPT's round-2 effect sheets into the addon's TGA flipbooks.
+"""Wappi 2.6.5 "after dark" moments: converts ChatGPT's round-2 effect sheets into the addon's TGA flipbooks.
 
 The source sheets come in two pages (<slug>-p1.png frames 1-16, <slug>-p2.png frames 17-32), each 1024 x 1024 with
 4 x 4 cells of 256 px, straight WHITE colour with the light in alpha, drawn additively ("ADD") and tinted in the game
-(SetVertexColor). The chosen variation of each moment (PICKS) becomes one sheet Wuber/Media/fx/ad_<moment>_<letter>.tga:
+(SetVertexColor). The chosen variation of each moment (PICKS) becomes one sheet Wappi/Media/fx/ad_<moment>_<letter>.tga:
 1024 x 512, 32 frames in an 8 x 4 grid at --cell px a frame read across then down (the rest of the sheet clear), white
 colour, alpha resized with Lanczos, packed losslessly (tools/art/tga_rle.py) like every other texture.
 
@@ -28,7 +28,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-OUT = os.path.join(ROOT, "Wuber", "Media", "fx")
+OUT = os.path.join(ROOT, "Wappi", "Media", "fx")
 SHEET_W, SHEET_H = 1024, 512
 COLS = 8        # the game sheet
 GRID = 4        # a source page
@@ -48,7 +48,7 @@ PICKS = {
     "plate": "a",
 }
 
-# source file prefix -> the moment's short name in the addon (Wuber/FX/Effects.lua AFTER_DARK)
+# source file prefix -> the moment's short name in the addon (Wappi/FX/Effects.lua AFTER_DARK)
 MOMENTS = [
     ("01-summon-starts", "summon"),
     ("02-booking-accepted", "booking"),

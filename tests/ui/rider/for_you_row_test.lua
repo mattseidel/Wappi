@@ -86,7 +86,7 @@ test("ui.rider.for_you_row: removes quest/handin/home/nobody-yet clutter and sho
 	eq(txt:find("nobody yet", 1, true), nil, "no nobody yet text")
 	eq(txt:find("Polestar", 1, true), nil, "never names Polestar")
 
-	-- Driver over 10g -> hidden (3.0.0: a number an older Wuber saved is read no more)
+	-- Driver over 10g -> hidden (3.0.0: a number an older Wappi saved is read no more)
 	W.db.bookMaxGold = 20
 	fake = {
 		{ kind = "next", place = "Booty Bay", driver = { key = "vex", name = "Vex", service = "Vex", price = 110000, state = "open" } },
@@ -145,14 +145,14 @@ test("ui.rider.for_you_row: x hides until next server day, persists across reloa
 	eq(#visibleChips(home, W), 0, "hidden after clicking x")
 
 	local saved = W.db
-	local r2 = T.rider(w, "Rida", { prepare = function(env) env.WuberDB = saved end })
+	local r2 = T.rider(w, "Rida", { prepare = function(env) env.WappiDB = saved end })
 	r2.env.GetServerTime = function() return serverNow end
 	T.settle(w)
 	r2.W.ForYou = makeSuggestions
 	local home2 = openAdvHome(w, r2)
 	eq(#visibleChips(home2, r2.W), 0, "dismissed button stays hidden after reload on same server day")
 
-	local rAlt = T.rider(w, "Altchar", { prepare = function(env) env.WuberDB = saved end })
+	local rAlt = T.rider(w, "Altchar", { prepare = function(env) env.WappiDB = saved end })
 	rAlt.env.GetServerTime = function() return serverNow end
 	T.settle(w)
 	rAlt.W.ForYou = makeSuggestions
@@ -291,7 +291,7 @@ test("ui.rider.for_you_row: hovering the button opens its tooltip with place tit
 	local enter1 = chips[1]:GetScript("OnEnter")
 	ok(type(enter1) == "function", "button has OnEnter")
 	enter1(chips[1])
-	local card = r.env.WuberTip
+	local card = r.env.WappiTip
 	ok(card and card:IsShown() and W.Theme.TipOwner() == chips[1], "button tooltip opens")
 	eq(card and card.title and card.title:GetText(), "Orgrimmar", "tooltip title is place label")
 	eq(card and card.lines and card.lines[1] and card.lines[1]:GetText(),

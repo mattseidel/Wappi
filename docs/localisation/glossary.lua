@@ -1,6 +1,6 @@
--- Wuber's shared words in each language (tools/i18n/i18n.lua check warns where a translation of a text holding
+-- Wappi's shared words in each language (tools/i18n/i18n.lua check warns where a translation of a text holding
 -- the English term does not use the word; docs/localisation/GLOSSARY.md explains each). source: "client" = the
--- game's own word for it (the translator must use it), "wuber" = Wuber's own word (a suggestion: keep one word
+-- game's own word for it (the translator must use it), "wappi" = Wappi's own word (a suggestion: keep one word
 -- for it everywhere). Keys are the English term in lower case, matched as a whole word.
 return {
 	["warlock"] = { source = "client", deDE = "Hexenmeister", esES = "brujo", esMX = "brujo", frFR = "démoniste", koKR = "흑마법사", ptBR = "bruxo", ruRU = "чернокнижник", zhCN = "术士", zhTW = "術士" },
@@ -13,15 +13,15 @@ return {
 	["party"] = { source = "client", deDE = "Gruppe", esES = "grupo", esMX = "grupo", frFR = "groupe", koKR = "파티", ptBR = "grupo", ruRU = "группа", zhCN = "小队", zhTW = "隊伍" },
 	["whisper"] = { source = "client", deDE = "flüster", esES = "susurr", esMX = "susurr", frFR = "chuchot", koKR = "귓속말", ptBR = "sussurr", ruRU = "шепот", zhCN = "密语", zhTW = "密語" },
 	["portal"] = { source = "client", deDE = "Portal", esES = "portal", esMX = "portal", frFR = "portail", koKR = "차원문", ptBR = "portal", ruRU = "портал", zhCN = "传送门", zhTW = "傳送門" },
-	["summon"] = { source = "wuber", deDE = "beschwör", esES = "invoca", esMX = "invoca", frFR = "invoca", koKR = "소환", ptBR = "evoca", ruRU = "призыв", zhCN = "召唤", zhTW = "召喚" },
-	["driver"] = { source = "wuber", deDE = "Fahrer", esES = "conductor", esMX = "conductor", frFR = "chauffeur", koKR = "기사", ptBR = "motorista", ruRU = "водител", zhCN = "司机", zhTW = "司機" },
-	["rider"] = { source = "wuber", deDE = "Fahrgast", esES = "pasajero", esMX = "pasajero", frFR = "passager", koKR = "승객", ptBR = "passageiro", ruRU = "пассажир", zhCN = "乘客", zhTW = "乘客" },
-	["crew"] = { source = "wuber", deDE = "Crew", esES = "equipo", esMX = "equipo", frFR = "équipe", koKR = "크루", ptBR = "equipe", ruRU = "команд", zhCN = "车队", zhTW = "車隊" },
-	["fare"] = { source = "wuber", deDE = "Fahrpreis", esES = "tarifa", esMX = "tarifa", frFR = "tarif", koKR = "요금", ptBR = "tarifa", ruRU = "тариф", zhCN = "车费", zhTW = "車資" },
-	["tip"] = { source = "wuber", deDE = "Trinkgeld", esES = "propina", esMX = "propina", frFR = "pourboire", koKR = "팁", ptBR = "gorjeta", ruRU = "чаев", zhCN = "小费", zhTW = "小費" },
-	["ride"] = { source = "wuber", deDE = "Fahrt", esES = "viaje", esMX = "viaje", frFR = "course", koKR = "탑승", ptBR = "corrida", ruRU = "поездк", zhCN = "行程", zhTW = "行程" },
-	["bounty"] = { source = "wuber", deDE = "Kopfgeld", esES = "recompensa", esMX = "recompensa", frFR = "prime", koKR = "현상금", ptBR = "recompensa", ruRU = "награда", zhCN = "悬赏", zhTW = "懸賞" },
-	["station"] = { source = "wuber", deDE = "Station", esES = "parada", esMX = "parada", frFR = "station", koKR = "정류장", ptBR = "ponto", ruRU = "станци", zhCN = "站点", zhTW = "站點" },
+	["summon"] = { source = "wappi", deDE = "beschwör", esES = "invoca", esMX = "invoca", frFR = "invoca", koKR = "소환", ptBR = "evoca", ruRU = "призыв", zhCN = "召唤", zhTW = "召喚" },
+	["driver"] = { source = "wappi", deDE = "Fahrer", esES = "conductor", esMX = "conductor", frFR = "chauffeur", koKR = "기사", ptBR = "motorista", ruRU = "водител", zhCN = "司机", zhTW = "司機" },
+	["rider"] = { source = "wappi", deDE = "Fahrgast", esES = "pasajero", esMX = "pasajero", frFR = "passager", koKR = "승객", ptBR = "passageiro", ruRU = "пассажир", zhCN = "乘客", zhTW = "乘客" },
+	["crew"] = { source = "wappi", deDE = "Crew", esES = "equipo", esMX = "equipo", frFR = "équipe", koKR = "크루", ptBR = "equipe", ruRU = "команд", zhCN = "车队", zhTW = "車隊" },
+	["fare"] = { source = "wappi", deDE = "Fahrpreis", esES = "tarifa", esMX = "tarifa", frFR = "tarif", koKR = "요금", ptBR = "tarifa", ruRU = "тариф", zhCN = "车费", zhTW = "車資" },
+	["tip"] = { source = "wappi", deDE = "Trinkgeld", esES = "propina", esMX = "propina", frFR = "pourboire", koKR = "팁", ptBR = "gorjeta", ruRU = "чаев", zhCN = "小费", zhTW = "小費" },
+	["ride"] = { source = "wappi", deDE = "Fahrt", esES = "viaje", esMX = "viaje", frFR = "course", koKR = "탑승", ptBR = "corrida", ruRU = "поездк", zhCN = "行程", zhTW = "行程" },
+	["bounty"] = { source = "wappi", deDE = "Kopfgeld", esES = "recompensa", esMX = "recompensa", frFR = "prime", koKR = "현상금", ptBR = "recompensa", ruRU = "награда", zhCN = "悬赏", zhTW = "懸賞" },
+	["station"] = { source = "wappi", deDE = "Station", esES = "parada", esMX = "parada", frFR = "station", koKR = "정류장", ptBR = "ponto", ruRU = "станци", zhCN = "站点", zhTW = "站點" },
 	-- From Polestar's data/i18n/glossary/<locale>.json (GPL-3.0, The Polestar authors): the game client's words.
 	["flight path"] = { source = "client", deDE = "Flugroute", esES = "Ruta de vuelo", esMX = "Ruta de vuelo", frFR = "Trajet aérien", koKR = "비행 경로", ptBR = "Rota de voo", ruRU = "Маршрут полета", zhCN = "飞行路线", zhTW = "飛行路線" },
 	["innkeeper"] = { source = "client", deDE = "Gastwirt", esES = "Tabernero", esMX = "Tabernero", frFR = "Aubergiste", koKR = "여관주인", ptBR = "Estalajadeiro", ruRU = "Хозяин таверны", zhCN = "旅店老板", zhTW = "旅店老闆" },

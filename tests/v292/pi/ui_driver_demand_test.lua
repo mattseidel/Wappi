@@ -6,7 +6,7 @@ local NOBODY = "No driver heard there right now"
 test("pitrickle drawWhere keeps full rider count when asks add to a bounty place", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Undercity", simple = false,
-		saved = { Wuber = { chars = { [ANITA:lower()] = { captain = "", wizard = true, crew = {} } } } } })
+		saved = { Wappi = { chars = { [ANITA:lower()] = { captain = "", wizard = true, crew = {} } } } } })
 	for _, r in ipairs({ R1, R2 }) do w:addBot(r, { spot = "Orgrimmar", class = "WARRIOR" }) end
 	T.settle(w)
 	d.wide = false

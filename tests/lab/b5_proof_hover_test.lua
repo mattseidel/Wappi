@@ -1,31 +1,31 @@
--- Tests for lab/WuberLab/ProofHover.lua:
+-- Tests for lab/WappiLab/ProofHover.lua:
 --   1. Runs a_proof_hover_raised and a_proof_hover_owncolour in the fake game through L.AutoStart.
 --   2. Verifies both pass, nothing is sent, no Lua errors, and state is put back.
---   3. Proves each check catches the regression when the fix in Wuber/ is undone (mutants killed).
+--   3. Proves each check catches the regression when the fix in Wappi/ is undone (mutants killed).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 local PROOF_HOVER = LAB_DIR .. "/ProofHover.lua"
 if not H.exists(PROOF_HOVER) then
 	test("b5 proof hover: ProofHover.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local SCREENS = { "a_proof_hover_raised", "a_proof_hover_owncolour" }
 
 local function runAuto(rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
-	local L, W = c.ns.WuberLab, c.W
+	local L, W = c.ns.WappiLab, c.W
 	local chunk = assert(loadfile(PROOF_HOVER))
 	setfenv(chunk, c.env)
-	chunk("WuberLab", L)
+	chunk("WappiLab", L)
 
 	c.env.IsInGuild = function() return true end
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -90,7 +90,7 @@ test("b5 proof hover: a_proof_hover_raised says look when OnLeave sets card fill
 	local find = 'T.Tip(st.controls["drive.bell"].edit, W.L["Alert character"], bellTip)' -- (a line of the page's build)
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find("UI/Settings/Pages.lua", 1, true) then return text end
+		if addon ~= "Wappi" or not f:gsub("\\", "/"):find("UI/Settings/Pages.lua", 1, true) then return text end
 		local s, e = text:find(find, 1, true)
 		if not s then error("target line not found in Pages.lua") end
 		hit = true
@@ -134,7 +134,7 @@ test("b5 proof hover: a_proof_hover_owncolour says look when a hover paints the 
 	local find = "b.label:SetTextColor(T.RGB(st.text))"
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find("Theme/Widgets.lua", 1, true) then return text end
+		if addon ~= "Wappi" or not f:gsub("\\", "/"):find("Theme/Widgets.lua", 1, true) then return text end
 		local s, e = text:find(find, 1, true)
 		if not s then error("target line not found in Widgets.lua") end
 		hit = true

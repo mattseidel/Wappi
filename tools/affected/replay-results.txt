@@ -13,7 +13,7 @@ red runs replayed: 104, of 103 pull requests; failing tests in them: 343
       2 LEFT OUT
 everything would have run in 23 of the runs; where it did, the rules were asked too, and counted above
 only because everything runs: run 49481056132, pull request 958: r52 c: with no route map, the marker sits in the map art (InsetBg), not the outer frame (r52/c_pins_wizard_test)
-LEFT OUT: run 50543358654, pull request 1178: autocheck 237: AUD-200 passes on the current Wuber (the picked card's glow look, methods not functions) (r55/autocheck_237_test)
+LEFT OUT: run 50543358654, pull request 1178: autocheck 237: AUD-200 passes on the current Wappi (the picked card's glow look, methods not functions) (r55/autocheck_237_test)
     (its test file is green on that very commit when it runs by itself: the other tests of its shard made it red)
 LEFT OUT: run 50543358654, pull request 1178: ui.driver.messages: (#748) Blocked list caps drawn rows at 100 with search cue, shows Scroll for N more, and passes layout across EN, deDE, ruRU, zhCN (ui/driver/messages_test)
     (its test file is green on that very commit when it runs by itself: the other tests of its shard made it red)

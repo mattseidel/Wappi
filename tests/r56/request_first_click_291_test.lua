@@ -4,7 +4,7 @@
 --      pill now, out of combat, and looks again every 0.1 s until the pill holds still.
 --      (3.0.0, decided by the maintainers) A click in the slide books nobody any more: nobody can have read the driver and the price yet,
 --      and the second half of a double-click on a row of the driver list lands there. It says so, and the next click books.
---   b. another frame on top of the Request button (another addon's frame): /wuber status names that exact frame, from the
+--   b. another frame on top of the Request button (another addon's frame): /wappi status names that exact frame, from the
 --      game's GetMouseFoci, and a missed click keeps its name.
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
@@ -45,7 +45,7 @@ test("2.9.1 request first click: the overlay is on the Request button during Con
 	reopen(w, r)
 	local ui = r.W.UI.state
 	ok((tonumber(ui.animUntil) or 0) > r.env.GetTime(), "the card is still sliding up (animUntil ahead)")
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local pill = P.request(r)
 	ok(b and b:IsShown(), "the Request overlay is shown during the slide")
 	eq(r:topAt(pill), b, "the frame on top at the Request button is its secure overlay, mid-slide")
@@ -75,7 +75,7 @@ test("2.9.1 request first click: the overlay follows the pill to where the slide
 	local w, r = setup()
 	reopen(w, r)
 	w:advance(1)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local pill = P.request(r)
 	eq(r:topAt(pill), b, "after the slide the overlay lies over the pill")
 	eq(r.W.UI.RequestButtonState(), "ready")
@@ -93,7 +93,7 @@ local function blocker(r, name)
 	return f, pill
 end
 
-test("2.9.1 request first click: /wuber status names the frame on top of the Request button", function()
+test("2.9.1 request first click: /wappi status names the frame on top of the Request button", function()
 	local w, r = setup()
 	local f, pill = blocker(r, "SomeAddonCoverFrame")
 	r:hoverOn(pill)
@@ -153,7 +153,7 @@ test("3.0.0 request first click: a drag whose end never came is over with the ne
 	r:fire("GLOBAL_MOUSE_UP", "LeftButton")
 	w:advance(0.1)
 	ok(not ui.moving, "the click ended the drag")
-	eq(r:topAt(pill), r.env.WuberRequestButton, "the Request overlay is back on the button")
+	eq(r:topAt(pill), r.env.WappiRequestButton, "the Request overlay is back on the button")
 	r:clickOn(pill)
 	w:advance(1)
 	eq(#T.msgs(w, "R", T.TESTCHAR), 1, "one request went, and only one")
@@ -193,7 +193,7 @@ test("2.9.1 request first click: synthetic RequestMissed records covering frame 
 	local w, r = setup()
 	local ui = r.W.UI.state
 	local pill = P.request(r)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local other = r.env.CreateFrame("Frame", "OtherAddonBlocker", r.env.UIParent)
 	local origFoci = r.env.GetMouseFoci
 	r:moveMouse(5, 5)

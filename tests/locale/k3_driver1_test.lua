@@ -16,11 +16,11 @@ local DAY = 86400
 -- the keys of this file's screens, every one answered with the mark
 local KEYS = {
 	"Greeting", "when you start their summon", "Thanks", "Send the greeting by itself",
-	"Typing your own adverts in Trade? Put Wuber in them: other Wuber players' addons hear it and add you, so riders find you.",
+	"Typing your own adverts in Trade? Put Wappi in them: other Wappi players' addons hear it and add you, so riders find you.",
 	"Your crew", "Invite friends or your own characters to your group.", "Summons and clicks", "Clicks the portal",
 	"Today", "7 days", "30 days", "Mon", "Tue", "Sun",
 	"Don't serve again until ", "Don't serve again until %s", "%s's ride is a gift", "Gift ride",
-	"Already uses Wuber", "No need to tell them about it",
+	"Already uses Wappi", "No need to tell them about it",
 	"Rides", "Best hour", "Nice",
 	"gold received: Tips", "hours open: Open", "gratuity: %s tips", "caster toggle: Summons",
 }
@@ -48,10 +48,10 @@ local function seen(c) return table.concat(c:visibleTexts(), " | ") end
 -- at ADDON_LOADED
 local function lateGerman(w)
 	local c = w:addClient("Lockale", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, shards = 20, locale = "deDE", languageOff = "deDE",
-		allowMissing = not T.HAVE_UI, saved = { Wuber = { languageTest = true } },
+		allowMissing = not T.HAVE_UI, saved = { Wappi = { languageTest = true } },
 		prepare = function(env) env.GetLocale = function() return "deDE" end end,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
 			return nil
 		end })
 	T.settle(w)

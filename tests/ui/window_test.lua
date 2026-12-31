@@ -424,7 +424,7 @@ test("ui.tall.settings: default Normal, Tall capped by screen/scale, small-scree
 	w:advance(0.1)
 	eq(W.db.winHeight, "tall", "clicking Tall saves W.db.winHeight = 'tall'")
 	eq(K.WinH(), 820, "clicking Tall out of combat raises WinH to 820")
-	eq(UI.state.win:GetHeight(), 820, "WuberFrame height is 820")
+	eq(UI.state.win:GetHeight(), 820, "WappiFrame height is 820")
 
 	-- Scale change re-checks Tall height without shrinking scale unnecessarily
 	W.db.scale = 1.4
@@ -519,17 +519,17 @@ end)
 
 test("ui.tall.settings: saved Tall choice restores on login", function()
 	local w = T.newWorld({ screenW = 1920, screenH = 1080 })
-	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { winHeight = "tall", coach = true } } })
+	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wappi = { winHeight = "tall", coach = true } } })
 	w:advance(15)
 	local W = a.W
 	local K = W.Mod("UI.Kit")
 	eq(W.db.winHeight, "tall", "saved W.db.winHeight loaded")
 	eq(K.WinH(), 820, "saved Tall height applied at login")
-	eq(W.UI.state.win:GetHeight(), 820, "WuberFrame height is 820 at login")
+	eq(W.UI.state.win:GetHeight(), 820, "WappiFrame height is 820 at login")
 	T.clean(w)
 end)
 
-test("ui.window: the minimap button and /wuber while the window is closing open it again", function()
+test("ui.window: the minimap button and /wappi while the window is closing open it again", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
 	w:advance(15)
@@ -537,7 +537,7 @@ test("ui.window: the minimap button and /wuber while the window is closing open 
 	local ui = UI.state
 	for _, way in ipairs({ "minimap", "slash" }) do
 		local function again()
-			if way == "minimap" then r:clickOn(ui.minimap) else r:slash("/wuber") end
+			if way == "minimap" then r:clickOn(ui.minimap) else r:slash("/wappi") end
 		end
 		if not UI.IsShown() then UI.Toggle(true) end
 		w:advance(2)
@@ -566,11 +566,11 @@ test("ui.window: login keeps secure frames and minimap active while deferring wi
 	local W = r.W
 	local UI, ui = W.UI, W.UI.state
 	-- 1. Secure frames and minimap exist at login; window interior is deferred
-	for _, name in ipairs({ "WuberRequestButton", "WuberCancelButton", "WuberGoButton", "WuberAdvertButton", "WuberEatsAdvertButton", "WuberShareButton", "WuberHeardButton" }) do
+	for _, name in ipairs({ "WappiRequestButton", "WappiCancelButton", "WappiGoButton", "WappiAdvertButton", "WappiEatsAdvertButton", "WappiShareButton", "WappiHeardButton" }) do
 		ok(type(r.env[name]) == "table", "secure frame built at PLAYER_LOGIN: " .. name)
 	end
 	ok(ui.minimap ~= nil, "minimap icon built at PLAYER_LOGIN")
-	ok(ui.win ~= nil and r.env.WuberFrame == ui.win, "WuberFrame shell exists at PLAYER_LOGIN")
+	ok(ui.win ~= nil and r.env.WappiFrame == ui.win, "WappiFrame shell exists at PLAYER_LOGIN")
 	eq(ui.win:IsShown(), false, "window starts hidden")
 	ok(not ui.winBuilt, "window interior deferred at PLAYER_LOGIN")
 	eq(#ui.tabs, 0, "no tabs constructed at PLAYER_LOGIN")
@@ -586,7 +586,7 @@ test("ui.window: login keeps secure frames and minimap active while deferring wi
 	eq(lpStats.layers, 0, "FX.Particles has 0 layers at login")
 	eq(lpStats.pooled, 0, "FX.Particles has 0 pooled textures at login")
 	eq(lpStats.driverRunning, false, "FX.Particles driver stopped at login")
-	-- 3. UI.* and WuberAPI.* calls before first open are nil-safe and do not build the window
+	-- 3. UI.* and WappiAPI.* calls before first open are nil-safe and do not build the window
 	eq(UI.IsShown(), false, "UI.IsShown false before open")
 	UI.Toggle(false)
 	UI.Refresh(true)
@@ -600,9 +600,9 @@ test("ui.window: login keeps secure frames and minimap active while deferring wi
 	UI.SyncClose()
 	eq(UI.GetTab("Ride"), nil, "UI.GetTab nil before open")
 	eq(UI.TabsHidden(), false, "UI.TabsHidden nil-safe before open")
-	ok(type(r.env.WuberAPI.Drivers()) == "table", "WuberAPI.Drivers works before open")
-	ok(type(r.env.WuberAPI.IsOnNetwork()) == "boolean", "WuberAPI.IsOnNetwork works before open")
-	eq(r.env.WuberAPI.Driving(), nil, "WuberAPI.Driving works before open")
+	ok(type(r.env.WappiAPI.Drivers()) == "table", "WappiAPI.Drivers works before open")
+	ok(type(r.env.WappiAPI.IsOnNetwork()) == "boolean", "WappiAPI.IsOnNetwork works before open")
+	eq(r.env.WappiAPI.Driving(), nil, "WappiAPI.Driving works before open")
 	W.db.advanced = false
 	W.Eats.SetOn(false) -- (3.0.0: Eats switched off is the only tab that can be missing)
 	eq(UI.Show("eats"), false, "Show() of a tab that is not there returns false without building interior")
@@ -617,7 +617,7 @@ test("ui.window: login keeps secure frames and minimap active while deferring wi
 	T.clean(w)
 end)
 
-test("ui.window: first open via minimap click, /wuber slash, or OpenSettings builds the window interior cleanly", function()
+test("ui.window: first open via minimap click, /wappi slash, or OpenSettings builds the window interior cleanly", function()
 	for _, way in ipairs({ "minimap", "slash", "settings" }) do
 		local w = T.newWorld({ screenW = 1920, screenH = 1080 })
 		local r = T.rider(w, T.TESTCHAR)
@@ -629,10 +629,10 @@ test("ui.window: first open via minimap click, /wuber slash, or OpenSettings bui
 		eq(UI.IsShown(), false, way .. ": not shown at login")
 		eq(#w.errors, 0, way .. ": no Lua error at login")
 		if way == "minimap" then r:clickOn(ui.minimap)
-		elseif way == "slash" then r:slash("/wuber")
+		elseif way == "slash" then r:slash("/wappi")
 		else ok(UI.OpenSettings("window"), "settings: OpenSettings opens before first open") end
 		w:advance(2)
-		ok(ui.winBuilt and ui.win ~= nil and r.env.WuberFrame == ui.win, way .. ": first open builds window interior")
+		ok(ui.winBuilt and ui.win ~= nil and r.env.WappiFrame == ui.win, way .. ": first open builds window interior")
 		ok(UI.IsShown(), way .. ": window is shown")
 		ok(UI.GetTab("Ride") ~= nil, way .. ": Ride tab exists")
 		eq(#w.errors, 0, way .. ": no Lua error on first open (" .. tostring(w.errors[1]) .. ")")

@@ -1,5 +1,5 @@
-"""The gold marks (a special rank) that tools/make_media.py --gold-marks writes: Wuber/Media/portal_gold.tga (the map pin's
-portal mark on a gold disc), Wuber/Media/fx/milestone_gold.tga (the milestone pop in gold) and Wuber/Media/fx/marks_gold.tga
+"""The gold marks (a special rank) that tools/make_media.py --gold-marks writes: Wappi/Media/portal_gold.tga (the map pin's
+portal mark on a gold disc), Wappi/Media/fx/milestone_gold.tga (the milestone pop in gold) and Wappi/Media/fx/marks_gold.tga
 (the six driver badges, the milestone tile and the five rank medals in gold). Each is the usual mark again, the same
 shape in the same place, with gold where its colour was; the usual marks themselves are untouched.
   python tools/test_make_media_gold_marks.py   (needs Pillow and numpy)"""
@@ -9,7 +9,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-MEDIA = os.path.join(ROOT, "Wuber", "Media")
+MEDIA = os.path.join(ROOT, "Wappi", "Media")
 
 try:
     spec = importlib.util.spec_from_file_location("make_media", os.path.join(HERE, "make_media.py"))

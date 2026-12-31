@@ -30,7 +30,7 @@ local function findOnlyPill(wm)
 	local sc = wm and wm.ScrollContainer
 	if not sc then return nil end
 	for _, ch in ipairs({ sc:GetChildren() }) do
-		if ch.text and ch.text.GetText and ch.text:GetText() == "Wuber only" then
+		if ch.text and ch.text.GetText and ch.text:GetText() == "Wappi only" then
 			return ch
 		end
 	end
@@ -58,8 +58,8 @@ local function mapWithBob(opts)
 	return w, r, d
 end
 
--- guards Wuber/UI/Map/Map.lua:86 (owner == onlyPill -> not (owner == onlyPill): TipHide skipped on onlyPill)
--- guards Wuber/UI/Map/Map.lua:90 (owner == pins[i] -> owner ~= pins[i]: TipHide skipped on pin)
+-- guards Wappi/UI/Map/Map.lua:86 (owner == onlyPill -> not (owner == onlyPill): TipHide skipped on onlyPill)
+-- guards Wappi/UI/Map/Map.lua:90 (owner == pins[i] -> owner ~= pins[i]: TipHide skipped on pin)
 test("mutation b5 map: hiding map hides active tooltip on onlyPill and pins", function()
 	local w, r = mapWithBob()
 	local wm = r.env.WorldMapFrame
@@ -75,7 +75,7 @@ test("mutation b5 map: hiding map hides active tooltip on onlyPill and pins", fu
 	r.W.Theme.TipHide = function(f) hid[#hid + 1] = f end
 
 	local pill = findOnlyPill(wm)
-	ok(pill, "Wuber only pill exists")
+	ok(pill, "Wappi only pill exists")
 	owner = pill
 	r.W.Map.SetShown(false)
 	eq(hid[#hid], pill, "SetShown(false) hides tip owned by onlyPill")
@@ -92,8 +92,8 @@ test("mutation b5 map: hiding map hides active tooltip on onlyPill and pins", fu
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:101 (api -> not api: ArtTopLevel ignored on stitched map)
--- guards Wuber/UI/Map/Map.lua:104 (top + 10 > level -> <=: PinLevel not raised above ArtTopLevel)
+-- guards Wappi/UI/Map/Map.lua:101 (api -> not api: ArtTopLevel ignored on stitched map)
+-- guards Wappi/UI/Map/Map.lua:104 (top + 10 > level -> <=: PinLevel not raised above ArtTopLevel)
 test("mutation b5 map: PinLevel rises above OpenMap ArtTopLevel on stitched map", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
@@ -114,7 +114,7 @@ test("mutation b5 map: PinLevel rises above OpenMap ArtTopLevel on stitched map"
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:202 (type(info) == "table" -> or: nil GetMapInfo crashes MapName)
+-- guards Wappi/UI/Map/Map.lua:202 (type(info) == "table" -> or: nil GetMapInfo crashes MapName)
 test("mutation b5 map: PlaceUnderCursor handles missing cursor position and missing GetMapInfo", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Barrens" })
@@ -139,7 +139,7 @@ test("mutation b5 map: PlaceUnderCursor handles missing cursor position and miss
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:252 (stitched -> not stitched: stitched MapAt branch skipped)
+-- guards Wappi/UI/Map/Map.lua:252 (stitched -> not stitched: stitched MapAt branch skipped)
 test("mutation b5 map: PlaceUnderCursor wide resolves zone via OpenMapAPI when stitched", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Barrens", openMap = { stitched = true } })
@@ -163,11 +163,11 @@ test("mutation b5 map: PlaceUnderCursor wide resolves zone via OpenMapAPI when s
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:450 (drop statement: veil frame not created when mapOnly is on)
--- guards Wuber/UI/Map/Map.lua:473 (drop statement: onlyPill text not white when mapOnly is on)
--- guards Wuber/UI/Map/Map.lua:475 (drop statement: onlyPill text not muted when mapOnly is off)
--- guards Wuber/UI/Map/Map.lua:572 (drop statement: clicking Wuber only pill does nothing)
-test("mutation b5 map: clicking Wuber only pill toggles mapOnly, veil, and pill text colour", function()
+-- guards Wappi/UI/Map/Map.lua:450 (drop statement: veil frame not created when mapOnly is on)
+-- guards Wappi/UI/Map/Map.lua:473 (drop statement: onlyPill text not white when mapOnly is on)
+-- guards Wappi/UI/Map/Map.lua:475 (drop statement: onlyPill text not muted when mapOnly is off)
+-- guards Wappi/UI/Map/Map.lua:572 (drop statement: clicking Wappi only pill does nothing)
+test("mutation b5 map: clicking Wappi only pill toggles mapOnly, veil, and pill text colour", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -178,12 +178,12 @@ test("mutation b5 map: clicking Wuber only pill toggles mapOnly, veil, and pill 
 	r.W.Map.Refresh()
 
 	local pill = findOnlyPill(wm)
-	ok(pill, "Wuber only pill exists")
+	ok(pill, "Wappi only pill exists")
 	eq(r.W.db.mapOnly, nil, "mapOnly starts off")
 
 	r:clickOn(pill)
 	w:advance(0.2)
-	eq(r.W.db.mapOnly, true, "clicking Wuber only turns mapOnly on")
+	eq(r.W.db.mapOnly, true, "clicking Wappi only turns mapOnly on")
 	eq(pill.style, "violet", "active pill is filled in the theme's colour")
 
 	-- Verify veil child was created on Canvas
@@ -195,14 +195,14 @@ test("mutation b5 map: clicking Wuber only pill toggles mapOnly, veil, and pill 
 
 	r:clickOn(pill)
 	w:advance(0.2)
-	eq(r.W.db.mapOnly, nil, "clicking Wuber only again turns mapOnly off")
+	eq(r.W.db.mapOnly, nil, "clicking Wappi only again turns mapOnly off")
 	eq(pill.style, "dark", "inactive pill is quiet again")
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:224 (name = nil: pin tooltip loses driver name)
--- guards Wuber/UI/Map/Pins.lua:256 (drop statement: Bring helpers line omitted in pin tooltip)
--- guards Wuber/UI/Map/Pins.lua:260 (and -> or: queue=0 wrongly shows 0 riders waiting)
+-- guards Wappi/UI/Map/Pins.lua:224 (name = nil: pin tooltip loses driver name)
+-- guards Wappi/UI/Map/Pins.lua:256 (drop statement: Bring helpers line omitted in pin tooltip)
+-- guards Wappi/UI/Map/Pins.lua:260 (and -> or: queue=0 wrongly shows 0 riders waiting)
 test("mutation b5 map: pin tooltip shows the clickers to bring, and the queue instead when there is one", function()
 	local w, r = mapWithBob()
 	local bob = r.W.drivers["bob stone"]
@@ -247,8 +247,8 @@ test("mutation b5 map: pin tooltip shows the clickers to bring, and the queue in
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:583 (d.state == "paused" -> ~=: paused pin opens confirm, open pin ignored)
--- guards Wuber/UI/Map/Pins.lua:585 (drop statement: clicking pin skips click sound)
+-- guards Wappi/UI/Map/Pins.lua:583 (d.state == "paused" -> ~=: paused pin opens confirm, open pin ignored)
+-- guards Wappi/UI/Map/Pins.lua:585 (drop statement: clicking pin skips click sound)
 test("mutation b5 map: clicking open pin plays sound and opens confirm; paused pin does not", function()
 	local w, r = mapWithBob()
 	local wm = r.env.WorldMapFrame
@@ -283,8 +283,8 @@ test("mutation b5 map: clicking open pin plays sound and opens confirm; paused p
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Pins.lua:622 (type(f) == "table" -> ~=: creator crown falls back to plain star)
--- guards Wuber/UI/Map/Pins.lua:626 (drop statement: creator crown not cached on pin.crowns)
+-- guards Wappi/UI/Map/Pins.lua:622 (type(f) == "table" -> ~=: creator crown falls back to plain star)
+-- guards Wappi/UI/Map/Pins.lua:626 (drop statement: creator crown not cached on pin.crowns)
 test("mutation b5 map: creator pin uses W.FX.Crown and caches it on pin.crowns", function()
 	local w, r = mapWithBob()
 	local crownCalls = 0
@@ -310,9 +310,9 @@ test("mutation b5 map: creator pin uses W.FX.Crown and caches it on pin.crowns",
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Route.lua:195 (type(W.FindPlace) == "function" -> ~=: FindPlace fallback skipped)
--- guards Wuber/UI/Map/Route.lua:242 (return nil: ViewRect fallback missing when ScrollContainer edges nil)
--- guards Wuber/UI/Map/Route.lua:275 (drop statement: mapRoute not created)
+-- guards Wappi/UI/Map/Route.lua:195 (type(W.FindPlace) == "function" -> ~=: FindPlace fallback skipped)
+-- guards Wappi/UI/Map/Route.lua:242 (return nil: ViewRect fallback missing when ScrollContainer edges nil)
+-- guards Wappi/UI/Map/Route.lua:275 (drop statement: mapRoute not created)
 test("mutation b5 map: route draws using FindPlace fallback, driver coords, and ViewRect fallback", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Barrens", mapID = 1413, x = 0.2, y = 0.2 })

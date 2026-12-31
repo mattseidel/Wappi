@@ -1,7 +1,7 @@
 -- Every mouse input of the fake game answers by the real client's hit rule (Client:frameAt: frames that take the mouse,
 -- clipped out where an ancestor clips, ranked by strata / level / clipping ancestor), not only Client:clickOn.
 -- The inputs: Client:moveMouse / hoverOn (OnEnter, OnLeave, GetMouseFoci, IsMouseOver), Client:wheel / wheelOn /
--- scrollIntoView (OnMouseWheel), Client:drag (OnDragStart), and the audit of a direct Client:click (WUBER_CLICK_AUDIT).
+-- scrollIntoView (OnMouseWheel), Client:drag (OnDragStart), and the audit of a direct Client:click (WAPPI_CLICK_AUDIT).
 -- Caveats (tests/README.md, What tests cannot prove): IsMouseOver is plain geometry here, as in the game (no hit order, no clipping);
 -- a frame that only enables the wheel (no EnableMouse) is taken to receive the wheel, which no real sample has measured.
 local T = ...
@@ -200,7 +200,7 @@ end)
 
 -- the audit of a direct Client:click ----------------------------------------------------------------------------------
 
-test("fakegame mouse: with WUBER_CLICK_AUDIT set, a direct click on a covered, clipped-out or off-screen frame is logged (and fails), a click on the top frame is not", function()
+test("fakegame mouse: with WAPPI_CLICK_AUDIT set, a direct click on a covered, clipped-out or off-screen frame is logged (and fails), a click on the top frame is not", function()
 	local w, c, env = bare()
 	local H = T.H
 	local path = "tests/out/click-audit-" .. os.time() .. ".txt" -- tests/out is git-ignored (.gitignore line 2)
@@ -227,7 +227,7 @@ test("fakegame mouse: with WUBER_CLICK_AUDIT set, a direct click on a covered, c
 	for line in text:gmatch("[^\n]+") do lines[#lines + 1] = line end
 	eq(#lines, 2, "two lines: " .. text)
 	local test1, who1, top1 = lines[1]:match("^([^\t]*)\t([^\t]*)\t([^\t]*)$")
-	ok(test1 and test1:find("with WUBER_CLICK_AUDIT set", 1, true), "the test's name leads the line: " .. lines[1])
+	ok(test1 and test1:find("with WAPPI_CLICK_AUDIT set", 1, true), "the test's name leads the line: " .. lines[1])
 	ok(who1 and who1:find("Button", 1, true), "the frame: " .. tostring(who1))
 	ok(top1 and top1:find("Button", 1, true), "what is on top: " .. tostring(top1))
 	ok(lines[2]:match("\tnothing$"), "a clipped-out frame: nothing takes the mouse at its centre: " .. lines[2])

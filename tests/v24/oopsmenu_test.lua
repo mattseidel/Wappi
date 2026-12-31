@@ -1,4 +1,4 @@
--- Wuber 2.4, p3: row menu item for the oops button. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, p3: row menu item for the oops button. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -69,7 +69,7 @@ test("v24 oopsmenu: Oops, wrong invite shows above Take off the list for auto-in
 	w:addBot(EVE, { spot = "Ratchet", acceptsInvites = false })
 	w:advance(1)
 
-	-- clear whisper -> Wuber auto-invites Dan
+	-- clear whisper -> Wappi auto-invites Dan
 	w:botWhisper(DAN, a, "summon pls")
 	w:advance(3)
 	local dan = DR.customers[key(DAN)]

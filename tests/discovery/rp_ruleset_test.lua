@@ -1,4 +1,4 @@
--- Drivers of another ruleset never reach a rider: WuberDB is account-wide, so a Roleplay character must skip the
+-- Drivers of another ruleset never reach a rider: WappiDB is account-wide, so a Roleplay character must skip the
 -- drivers its PvP alt heard (whispers do not cross rulesets), and Roleplay realm names must read as such.
 local T = ...
 local ringsOff = dofile(T.dir .. "/lib/rings_off.lua")(T)
@@ -11,11 +11,11 @@ local function rider(w, name, opts)
 	opts = opts or {}
 	return w:addClient(name, {
 		spot = "Orgrimmar", class = "MAGE", faction = "Horde", allowMissing = true,
-		realm = opts.realm, saved = opts.db and { Wuber = opts.db } or nil,
+		realm = opts.realm, saved = opts.db and { Wappi = opts.db } or nil,
 	})
 end
 
--- WuberDB is account-wide: a driver heard by this account's PvP alt sits in seenDrivers tagged "EU-PvP"
+-- WappiDB is account-wide: a driver heard by this account's PvP alt sits in seenDrivers tagged "EU-PvP"
 local function heardOnPvp(c)
 	c.W.db.seenDrivers["pvp lock"] = { name = "Pvp Lock", addr = "Pvp Lock", at = c.env.time() - 3600, ruleset = "EU-PvP" }
 end

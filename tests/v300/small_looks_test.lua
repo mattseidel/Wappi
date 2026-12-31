@@ -20,7 +20,7 @@ test("v300 small looks: Reduce motion: what would glide is there at once, also w
 	T.clean(w)
 end)
 
-test("v300 small looks: Wuber's lines in the game's own options stay light in a light theme", function()
+test("v300 small looks: Wappi's lines in the game's own options stay light in a light theme", function()
 	local w = T.newWorld()
 	local c = T.rider(w, "Pat Rider", { prepare = function(env, client) T.H.fakeOptionsList(env, client, "new") end })
 	w:advance(5)

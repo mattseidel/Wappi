@@ -12,9 +12,9 @@ end
 test("r28 AUD-44: a crew member's Crew screen keeps the Warlock captain as a Warlock when she is away", function()
 	local w = T.newWorld()
 	-- Pia (Priest) is in Ana's crew; the CRW she saved lists the captain as a Warlock
-	local pia = w:addClient(PIA, { spot = "Undercity", class = "PRIEST", saved = { Wuber = { chars = { [key(PIA)] = {
+	local pia = w:addClient(PIA, { spot = "Undercity", class = "PRIEST", saved = { Wappi = { chars = { [key(PIA)] = {
 		captain = ANA, wizard = true, crew = { { name = ANA, role = "lock", app = true } } } } } } })
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(ANA)] = {
 		captain = "", wizard = true, crew = { { name = PIA, role = "helper", app = true } } } } } } })
 	w:group({ ANA, PIA })
 	T.settle(w)

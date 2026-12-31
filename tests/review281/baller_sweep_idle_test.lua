@@ -1,4 +1,4 @@
--- Review of 2.8.1, note 1: the BALLER shades sweep (Wuber/FX/Nameplates.lua, P.BallerSweep) runs every 2 s and on
+-- Review of 2.8.1, note 1: the BALLER shades sweep (Wappi/FX/Nameplates.lua, P.BallerSweep) runs every 2 s and on
 -- several events. With nobody marked BALLER it must not walk the 40 nameplates (no unit or nameplate calls at all);
 -- with someone marked it still places the shades on their plate.
 local T = ...

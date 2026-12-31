@@ -10,7 +10,7 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 local ANA, DAN = "Ana Smith", "Dan Miller"
-local CLOSE_ASK = "WUBER_CLOSE_RIDERS" -- State.lua:293
+local CLOSE_ASK = "WAPPI_CLOSE_RIDERS" -- State.lua:293
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
@@ -48,7 +48,7 @@ end)
 test("ui.driver.state: the plain-words helpers: crew shards, fixes, stations, advert reasons, plurals", function()
 	local W, w, r, Mod = T.contract("UI.Driver.State", "tests/v3_slots_console/, tests/ui/driver/state_test.lua", {})
 	local D = W.Driver
-	-- the crew header's count: Warlocks with Wuber and a known count only (round 13, I10)
+	-- the crew header's count: Warlocks with Wappi and a known count only (round 13, I10)
 	eq(D.CrewShards(nil), nil) eq(D.CrewShards({}), nil, "none known: nil, not 0")
 	eq(D.CrewShards({
 		{ role = "lock", app = true, shards = 5 }, { role = "lock", app = false, shards = 9 },

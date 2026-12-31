@@ -1,4 +1,4 @@
--- 3.0.0, the rider's screens: landed with Wuber open on another tab, the ride's own toast, a trade with nothing to pay, a group whose
+-- 3.0.0, the rider's screens: landed with Wappi open on another tab, the ride's own toast, a trade with nothing to pay, a group whose
 -- names are still to come, and the card beside the flight map when the driver on it changes.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -35,7 +35,7 @@ end
 
 local WHERE = { Trips = function(UI) UI.SelectTab("Trips") end, Drive = function(UI) UI.SelectTab("Drive") end, Settings = function(UI) UI.Show("settings") end }
 for _, name in ipairs({ "Trips", "Drive", "Settings" }) do
-	test("v300 landed and the fare is due, with Wuber open on " .. name .. ": a line says so, and its click leads to the ride", function()
+	test("v300 landed and the fare is due, with Wappi open on " .. name .. ": a line says so, and its click leads to the ride", function()
 		local w, _, r, said = landed(WHERE[name])
 		local UI = r.W.UI
 		ok(heard(said, "You've arrived in"), "said: " .. table.concat(said, " | "))
@@ -47,7 +47,7 @@ for _, name in ipairs({ "Trips", "Drive", "Settings" }) do
 	end)
 end
 for _, name in ipairs({ "shut", "on the ride" }) do
-	test("v300 landed and the fare is due, with Wuber " .. name .. ": the pay page shows, and no line beside it", function()
+	test("v300 landed and the fare is due, with Wappi " .. name .. ": the pay page shows, and no line beside it", function()
 		local w, _, r, said = landed(name == "shut" and function(UI) UI.Toggle(false) end or nil)
 		ok(not heard(said, "You've arrived in"), "said: " .. table.concat(said, " | "))
 		eq(r.W.UI.IsShown(), true, "open") eq(r.W.UI.state.tab, "Ride", "on the ride")
@@ -117,7 +117,7 @@ for _, what in ipairs({ "price", "same", "gone", "paused", "place" }) do
 		w:advance(0.5)
 		local c = W.Mod("UI.Bird").Card()
 		ok(c and H.visible(c), "control: the card")
-		eq(c.fare.wuberText, "2g", "control")
+		eq(c.fare.wappiText, "2g", "control")
 		if what == "price" then mia.price = 30000 elseif what == "gone" then W.drivers["mia runner"] = nil elseif what == "paused" then mia.state = "paused"
 		elseif what == "place" then mia.dest = "Ratchet" end
 		W.Fire("DRIVERS")
@@ -125,8 +125,8 @@ for _, what in ipairs({ "price", "same", "gone", "paused", "place" }) do
 		local stays = what == "price" or what == "same"
 		eq(H.visible(c) == true, stays, "the card")
 		if stays then
-			eq(c.fare.wuberText, what == "price" and "3g" or "2g", "its fare")
-			ok(c.wuberShown.tip:find(what == "price" and "for 3g" or "for 2g", 1, true), "and its tooltip")
+			eq(c.fare.wappiText, what == "price" and "3g" or "2g", "its fare")
+			ok(c.wappiShown.tip:find(what == "price" and "for 3g" or "for 2g", 1, true), "and its tooltip")
 		end
 		T.clean(w)
 	end)

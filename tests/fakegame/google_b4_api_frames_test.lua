@@ -12,7 +12,7 @@ test("b4 api frames: inventory and fake-game conformance", function()
 		ok(not seen[r.name], "duplicate name: " .. tostring(r.name))
 		seen[r.name] = true
 		ok(type(r.calls) == "number" and r.calls >= 1, r.name .. " calls >= 1")
-		ok(type(r.first) == "string" and r.first:find("^Wuber/.+:%d+$") ~= nil, r.name .. " first path:line")
+		ok(type(r.first) == "string" and r.first:find("^Wappi/.+:%d+$") ~= nil, r.name .. " first path:line")
 		ok(type(r.fake) == "string" and r.fake ~= "", r.name .. " fake description")
 		ok(VALID_EV[r.evidence], r.name .. " valid evidence: " .. tostring(r.evidence))
 		ok(type(r.source) == "string" and r.source ~= "", r.name .. " source")

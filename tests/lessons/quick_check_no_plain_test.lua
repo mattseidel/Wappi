@@ -14,7 +14,7 @@ local function exists(p)
 	return false
 end
 local function findBash()
-	for _, name in ipairs({ "WUBER_BASH", "BASH" }) do
+	for _, name in ipairs({ "WAPPI_BASH", "BASH" }) do
 		local v = os.getenv(name)
 		if v and v ~= "" then return v end
 	end
@@ -33,7 +33,7 @@ local TMP = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/")
 local seq = 0
 local function sh(cmd)
 	seq = seq + 1
-	local path = TMP .. "/wuber-qc-noplain-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
+	local path = TMP .. "/wappi-qc-noplain-" .. os.time() .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq .. ".sh"
 	local f = assert(io.open(path, "wb"))
 	f:write(cmd, "\n")
 	f:close()
@@ -80,7 +80,7 @@ local function makeRepo()
 	seq = seq + 1
 	local d = outDir() .. "/qc-noplain-" .. os.time() .. "-" .. math.floor(os.clock() * 1000000) .. "-" .. tostring({}):gsub("%W", "") .. "-" .. seq
 	created[#created + 1] = d
-	sh('mkdir -p "' .. d .. '/tools" "' .. d .. '/tests/out" "' .. d .. '/Wuber" "' .. d .. '/qc-cache"')
+	sh('mkdir -p "' .. d .. '/tools" "' .. d .. '/tests/out" "' .. d .. '/Wappi" "' .. d .. '/qc-cache"')
 	sh('cp "' .. root() .. '/tools/quick-check.sh" "' .. d .. '/tools/quick-check.sh"')
 	put(d .. "/tests/run.lua", "local NOT_AUTO = { tools = true }\n")
 	put(d .. "/tests/surface-guard.lua", "-- the guard is here, so the surface group may run\n")
@@ -89,27 +89,27 @@ local function makeRepo()
 	put(d .. "/tools/arch-guard.lua", "")
 	put(d .. "/.gitignore", "tests/out/\nqc-cache/\n")
 	-- the fake Lua: tests-for.lua names the twelve parts; run.lua --files=a,b passes one test a part (FAKE_FAIL=<part> fails
-	-- that part's guarded run) and logs "S=<WUBER_SURFACE> <parts>"; a run.lua filter call logs "S=.. filter"
+	-- that part's guarded run) and logs "S=<WAPPI_SURFACE> <parts>"; a run.lua filter call logs "S=.. filter"
 	put(d .. "/fakelua.sh", [[#!/bin/bash
 args="$*"
 case "$args" in
   *"tools/tests-for.lua"*) echo "tests: --files=]] .. table.concat(PARTS, ",") .. [["; exit 0 ;;
   *"tests/run.lua --files="*)
     files="${args#*--files=}"; files="${files%% *}"
-    echo "S=${WUBER_SURFACE:-0} $files" >> tests/out/calls.txt
+    echo "S=${WAPPI_SURFACE:-0} $files" >> tests/out/calls.txt
     n=$(printf '%s\n' "$files" | tr ',' '\n' | grep -c .)
-    if [ "${WUBER_SURFACE:-0}" = 1 ] && [ -n "$FAKE_FAIL" ] && printf ',%s,' "$files" | grep -q ",$FAKE_FAIL,"; then
+    if [ "${WAPPI_SURFACE:-0}" = 1 ] && [ -n "$FAKE_FAIL" ] && printf ',%s,' "$files" | grep -q ",$FAKE_FAIL,"; then
       echo "$((n - 1)) passed, 1 failed, 0 pending, 0 skipped"; exit 1
     fi
     echo "$n passed, 0 failed, 0 pending, 0 skipped"; exit 0 ;;
-  *"tests/run.lua"*) echo "S=${WUBER_SURFACE:-0} filter" >> tests/out/calls.txt; echo "1 passed, 0 failed, 0 pending, 0 skipped"; exit 0 ;;
+  *"tests/run.lua"*) echo "S=${WAPPI_SURFACE:-0} filter" >> tests/out/calls.txt; echo "1 passed, 0 failed, 0 pending, 0 skipped"; exit 0 ;;
   *) exit 0 ;;
 esac
 ]])
-	put(d .. "/Wuber/Foo.lua", "local x = 1\n")
+	put(d .. "/Wappi/Foo.lua", "local x = 1\n")
 	sh('chmod +x "' .. d .. '/fakelua.sh" "' .. d .. '/tools/quick-check.sh"')
 	sh('cd "' .. d .. '" && { git init -q 2>/dev/null; true; } && git config user.name "Test" && git config user.email "test@example.com" && git add -A && git commit -q --allow-empty -m "base"')
-	put(d .. "/Wuber/Foo.lua", "local x = " .. os.time() .. seq .. "\n")
+	put(d .. "/Wappi/Foo.lua", "local x = " .. os.time() .. seq .. "\n")
 	sh('cd "' .. d .. '" && git add -A && git commit -q -m "change Foo"')
 	return d
 end
@@ -117,7 +117,7 @@ end
 -- run quick-check in the repo; returns its output and the calls the fake Lua logged
 local function run(d, env, flags)
 	-- (a guarded run of this very test must not hand its own switch on: the plain runs would all count as guarded ones)
-	local out = sh('cd "' .. d .. '" && : > tests/out/calls.txt && env -u WUBER_SURFACE ' .. env .. ' QC_JOBS=2 QC_CACHE="' .. d .. '/qc-cache" WUBER_LUA="' .. d
+	local out = sh('cd "' .. d .. '" && : > tests/out/calls.txt && env -u WAPPI_SURFACE ' .. env .. ' QC_JOBS=2 QC_CACHE="' .. d .. '/qc-cache" WAPPI_LUA="' .. d
 		.. '/fakelua.sh" bash tools/quick-check.sh . --since HEAD~1 --no-ratchet ' .. flags .. '; echo "exit=$?"')
 	local calls = { plain = {}, surf = {}, plainCalls = 0, surfCalls = 0, filters = 0 }
 	local h = io.open(d .. "/tests/out/calls.txt", "rb")

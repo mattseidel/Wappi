@@ -1,4 +1,4 @@
--- A small World of Warcraft: Forever (1.60.1) for Wuber's tests.
+-- A small World of Warcraft: Forever (1.60.1) for Wappi's tests.
 --
 -- One World holds the players, the chat channels, groups, summons, trades and the clock.
 -- Each game window is a Client: the addons' files are loaded into an environment of its own,
@@ -7,13 +7,13 @@
 -- The rules the real client enforces are enforced here, and breaking one is recorded in
 -- world.violations (the tests assert it stays empty):
 --   * chat lines (SendChatMessage) are blocked for addons; a whisper goes out only from a
---     secure macro button clicked by the player. ONE exception (Wuber 2.4, the author's rule of
---     21 Nov 2026): the auto-reply whisper from Wuber/Drive/AutoReply.lua, inside the limits of
+--     secure macro button clicked by the player. ONE exception (Wappi 2.4, the author's rule of
+--     21 Nov 2026): the auto-reply whisper from Wappi/Drive/AutoReply.lua, inside the limits of
 --     H.replyRule (a whisper only, a full two-part name, nobody in the group, never in combat or an
 --     instance, once per player per hour; a Reply button click may send again after a
 --     newer public line from that player and at least H.REPLY_AGAIN seconds). A SECOND and last exception (the decisions
---     round, the author's yes of 21 Nov 2026 22:28): a line Wuber sends by itself from
---     Wuber/Drive/AutoLines.lua, inside the limits of H.linesRule (a whisper only, only to a rider
+--     round, the author's yes of 21 Nov 2026 22:28): a line Wappi sends by itself from
+--     Wappi/Drive/AutoLines.lua, inside the limits of H.linesRule (a whisper only, only to a rider
 --     on the sender's own list who asked by the app or a whisper and is in the sender's group,
 --     never in combat, a raid or an instance, paced). Anything else is a violation as before;
 --   * protected frames (secure buttons, and every frame holding one) can't be changed in combat;
@@ -37,7 +37,7 @@ H.FOUNDER_REALM = "CAMWOW EU5 Realm 5 PvE" -- the founders' ruleset (EU Normal),
 local here = (arg and arg[0] or "tests/run.lua"):gsub("\\", "/"):match("^(.*)/[^/]*$") or "."
 H.root = here .. "/.."
 
--- (the /reload proof, tests/lib/oldwuber.lua) files that live in memory: path -> text. A released Wuber is read from its
+-- (the /reload proof, tests/lib/oldwappi.lua) files that live in memory: path -> text. A released Wappi is read from its
 -- pack into here, so an old version plays without being written to disk. Nothing else fills it.
 -- H.memBase[folder in memory] = a real folder: a changed copy of that folder (a file not in memory is read from there).
 H.memFiles, H.memBase = {}, {}
@@ -75,16 +75,16 @@ H.exists = exists
 
 -- Paths are relative to the repo (the suite runs from any checkout).
 -- "RitualRides" (loadRR = "1.4.1") is a small stand-in written for these tests, in tests/fixtures/addons/OldDriver:
--- an old driver addon still installed next to Wuber. The real old addon is not needed and not in the repository.
+-- an old driver addon still installed next to Wappi. The real old addon is not needed and not in the repository.
 H.ADDONS = {
-	Wuber = H.root .. "/Wuber",
+	Wappi = H.root .. "/Wappi",
 	RitualRides = here .. "/fixtures/addons/OldDriver",
-	Wuber1 = here .. "/round1/Wuber", -- round one as installed (17 Nov 20:49): a real old peer
+	Wappi1 = here .. "/round1/Wappi", -- round one as installed (17 Nov 20:49): a real old peer
 }
 
 -- (3.0.0) The Pioneer Drivers of a release come from outside: no other test may turn on who is on it, so every window here gets
 -- an empty list. The real file is read by tests/v3_pioneer/list_test.lua.
-H.PIONEER_LIST = H.ADDONS.Wuber .. "/Core/PioneerList.lua"
+H.PIONEER_LIST = H.ADDONS.Wappi .. "/Core/PioneerList.lua"
 H.memFiles[H.PIONEER_LIST] = 'local _, W = ...\nW.Module("Core.PioneerList", {})\nW.PIONEER_LEFT = 1000\nW.PIONEER_LIST = {}\n'
 
 -- Ritual Rides 1.5.0 (RitualRides = { retired = true }): the repo's own copy
@@ -112,7 +112,7 @@ local OPT = { specialMetas = {}, dependsGen = 0, texts = {} }
 -- (speed) The text of an addon file in this checkout is read once a process: every window loads the same 450 files. Only in these four
 -- folders, which nothing writes to while tests run (the shards of one run share them); a changed copy, an old version or a file in memory
 -- is read every time. The file is still opened each time: one that is gone, or has another length, is read again.
-OPT.repoDirs = { H.ADDONS.Wuber .. "/", H.root .. "/lab/WuberLab/", H.ADDONS.RitualRides .. "/", H.ADDONS.Wuber1 .. "/" }
+OPT.repoDirs = { H.ADDONS.Wappi .. "/", H.root .. "/lab/WappiLab/", H.ADDONS.RitualRides .. "/", H.ADDONS.Wappi1 .. "/" }
 function OPT.fileText(path)
 	local ours = false
 	if H.memFiles[path] == nil and not select(2, basePath(path)) then
@@ -225,7 +225,7 @@ do
 end
 H.SECRET = SECRET
 
--- (Wuber Eats, design section 1; every id UNVERIFIED in the real game) the conjured water and food the fake knows, by item id
+-- (Wappi Eats, design section 1; every id UNVERIFIED in the real game) the conjured water and food the fake knows, by item id
 H.CONJURED = {
 	[5350] = "Conjured Water", [2288] = "Conjured Fresh Water", [2136] = "Conjured Purified Water", [3772] = "Conjured Spring Water",
 	[8077] = "Conjured Mineral Water", [8078] = "Conjured Sparkling Water", [8079] = "Conjured Crystal Water",
@@ -236,7 +236,7 @@ local CONJURED_MIN_LEVEL = {
 	[5350] = 1, [2288] = 5, [2136] = 15, [3772] = 25, [8077] = 35, [8078] = 45, [8079] = 55,
 	[5349] = 1, [1113] = 5, [1114] = 15, [1487] = 25, [8075] = 35, [8076] = 45, [22895] = 55,
 }
--- (2.7.7, the Wuber Eats offer card) the use spell of food and drink the fake knows (C_Item.GetItemSpell): every conjured
+-- (2.7.7, the Wappi Eats offer card) the use spell of food and drink the fake knows (C_Item.GetItemSpell): every conjured
 -- id, and bread (4540) and water (159) from a vendor. "Food" / "Drink" with the spell id (UNVERIFIED ids, the game's own names).
 H.ITEM_SPELL = { [4540] = { "Food", 433 }, [159] = { "Drink", 430 } }
 for id, name in pairs(H.CONJURED) do
@@ -247,7 +247,7 @@ H.SECRET_METHODS = {}
 
 -- Evidence ledger (job 2882, tests/fixtures/client/rules.lua, tools/evidence-report.lua): a fake-game rule that rests on a claim about the
 -- real client calls H.rule with its id on its code path. Only a counter: it adds the hit to the test now running (H.testName), nothing else.
--- WUBER_RULE_LOG=<file> makes tests/run.lua append "<id><TAB><test><TAB><count>" lines at its end (H.ruleDump); the report reads them.
+-- WAPPI_RULE_LOG=<file> makes tests/run.lua append "<id><TAB><test><TAB><count>" lines at its end (H.ruleDump); the report reads them.
 H.ruleHits = {}
 do
 local ruleHits = H.ruleHits
@@ -353,7 +353,7 @@ function H.noteUse(kind, name, owner, level)
 	if kind == "method" then noteUncertain(owner or "?", name) end
 end
 
--- What was proven in game: every name Ritual Rides 1.3.0 and the Wuber Test addon use, and
+-- What was proven in game: every name Ritual Rides 1.3.0 and the Wappi Test addon use, and
 -- the "Client facts" section of SPEC.md.
 H.proven = {}
 do
@@ -373,13 +373,13 @@ do
 		local t = read(rr .. file)
 		if t then scan(t) end
 	end
-	local t = read(H.root .. "/ref/WuberTest.lua")
+	local t = read(H.root .. "/ref/WappiTest.lua")
 	if t then scan(t) end
 	-- OpenMap's own API file: what OpenMapAPI offers (OpenMapAPI.X counts as proven)
 	local om = read(H.root .. "/ref/OpenMap-API.lua")
 	if om then for name in om:gmatch("function API%.([%w_]+)") do H.proven["OpenMapAPI." .. name] = true end end
 	H.proven["OpenMapAPI.major"], H.proven["OpenMapAPI.version"] = true, true
-	for i = 1, 10 do H.proven["ChatFrame" .. i] = true end -- WuberTest walks _G["ChatFrame" .. i]
+	for i = 1, 10 do H.proven["ChatFrame" .. i] = true end -- WappiTest walks _G["ChatFrame" .. i]
 	local spec = read(H.root .. "/SPEC.md")
 	if spec then
 		local facts = spec:match("## Client facts(.-)\n## ")
@@ -405,12 +405,14 @@ H.made = {}
 -- a fresh loadfile would (the functions it makes take the environment it runs in). Kept by path and
 -- text, so a file a test rewrites is compiled again. The text is read as loadfile reads it (text mode).
 H.chunks = {}
+H.fork = dofile((debug.getinfo(1, "S").source:match("^@(.*[/\\])") or "tests/") .. "lib/fork_fixture.lua")
 function H.compiled(path)
 	local src = OPT.fileText(path)
+	local fixed = H.fork(path, src)
 	local hit = src and H.chunks[path]
 	if hit and hit.src == src then return hit.fn end
 	local chunk, err
-	if H.memFiles[path] ~= nil or select(2, basePath(path)) then chunk, err = loadstring(src or "", "@" .. path) else chunk, err = loadfile(path) end
+	if fixed ~= src or H.memFiles[path] ~= nil or select(2, basePath(path)) then chunk, err = loadstring(fixed or "", "@" .. path) else chunk, err = loadfile(path) end
 	if chunk and src then H.chunks[path] = { src = src, fn = chunk } end
 	return chunk, err
 end
@@ -547,7 +549,7 @@ local function meta(name)
 			end
 			return nil
 		end,
-		-- the taint guard: a field written onto a game frame by Wuber's code (a hook by assignment); the write itself goes on as before
+		-- the taint guard: a field written onto a game frame by Wappi's code (a hook by assignment); the write itself goes on as before
 		__newindex = function(t, k, v)
 			local s = S[t]
 			if H.taint and s and s.isGameSnap then H.taint.field(t, k) end
@@ -674,7 +676,7 @@ end
 -- then hidden, and on a hidden texture, IS taken, so the BRIEF21 guess that a texture the game had
 -- drawn kept its alpha while not drawn (its window shut, or shown again in the same frame) is only an
 -- opt-in: H.ALPHA_HOLD = "drawn" adds it to the animation rule; "off" takes every change (the fake
--- before BRIEF21). env WUBER_ALPHA_HOLD sets it for a run; a test may set H.ALPHA_HOLD and put it
+-- before BRIEF21). env WAPPI_ALPHA_HOLD sets it for a run; a test may set H.ALPHA_HOLD and put it
 -- back (the drawn bookkeeping below runs whatever the setting). Here: world.drawn
 -- counts the frames drawn (World:frame); s.visAt is the count when a region last became visible
 -- (s.bornAt: made visible; both cleared when it is hidden). s.drawnOnce ("the game has drawn it at
@@ -774,7 +776,7 @@ H.underAlphaAnim = underAlphaAnim
 -- the hold, shared by Layered:SetVertexColor and Region:SetAlpha on a texture (the probe showed
 -- the game drops both under an Alpha animation): true when the game would not take an alpha change from old
 -- to a. A held call is counted in world.alphaKept by the addon line that made it, and written to
--- WUBER_ALPHA_REPORT (once per line per run, with two callers and which call it was). The caller is three
+-- WAPPI_ALPHA_REPORT (once per line per run, with two callers and which call it was). The caller is three
 -- levels up from here (this, the widget method, the addon line).
 local function alphaHeld(obj, s, old, a, how)
 	local mode = H.ALPHA_HOLD
@@ -786,7 +788,7 @@ local function alphaHeld(obj, s, old, a, how)
 		w.alphaKept = w.alphaKept or {}
 		local who = H.caller(3) or "?"
 		w.alphaKept[who] = (w.alphaKept[who] or 0) + 1
-		-- WUBER_ALPHA_REPORT=<file>: each addon line (with two callers) whose alpha change the game would
+		-- WAPPI_ALPHA_REPORT=<file>: each addon line (with two callers) whose alpha change the game would
 		-- not draw, once per run; the chain is only built then
 		local path = H.ALPHA_REPORT
 		if path then
@@ -803,11 +805,11 @@ local function alphaHeld(obj, s, old, a, how)
 	return true
 end
 H.alphaHeld = alphaHeld
-H.ALPHA_HOLD = os.getenv("WUBER_ALPHA_HOLD") or "anim"
-H.ALPHA_REPORT = os.getenv("WUBER_ALPHA_REPORT")
--- WUBER_LOG_WORDS=<file>: every event and reason word that reaches the addon's log (Core.Log), once each, with the test file that brought it
+H.ALPHA_HOLD = os.getenv("WAPPI_ALPHA_HOLD") or "anim"
+H.ALPHA_REPORT = os.getenv("WAPPI_ALPHA_REPORT")
+-- WAPPI_LOG_WORDS=<file>: every event and reason word that reaches the addon's log (Core.Log), once each, with the test file that brought it
 -- (tests/v3_shell/log_words.txt is made from it: lua5.1 tests/v3_shell/log_words.lua take <file>)
-H.LOG_WORDS = os.getenv("WUBER_LOG_WORDS")
+H.LOG_WORDS = os.getenv("WAPPI_LOG_WORDS")
 H.logWords = {}
 function H.noteLogWords(W)
 	local real = type(W) == "table" and W.Log
@@ -962,8 +964,8 @@ local function raiseFrame(obj, own)
 end
 H.raiseFrame = raiseFrame
 -- Every click in a toplevel window raises it, whether something lies over it or not: off, a world turns it on ({ clickRaises = true }), and
--- WUBER_CLICK_RAISES=1 does for a whole run.
-H.CLICK_RAISES = os.getenv("WUBER_CLICK_RAISES") == "1"
+-- WAPPI_CLICK_RAISES=1 does for a whole run.
+H.CLICK_RAISES = os.getenv("WAPPI_CLICK_RAISES") == "1"
 
 -- combat lockdown: a protected frame can't be changed by an addon
 local function blocked(self, method)
@@ -1016,11 +1018,11 @@ local function setShown(self, on, method)
 	end
 end
 
--- (design 4) Wuber's tips are drawn on its own card, the frame "WuberTip" (Theme.Widgets: T.TipShow), not on the
+-- (design 4) Wappi's tips are drawn on its own card, the frame "WappiTip" (Theme.Widgets: T.TipShow), not on the
 -- game's tooltip. Hundreds of tests ask "what does this control's tip say" by reading the game tooltip's state
 -- (S[GameTooltip].tipLines, .tipMeta, .owner, .shown, GameTooltipTextLeftN). So that they keep asking the same
 -- question, the fake game copies what the CARD really shows into that state each time the card is shown or
--- hidden: its visible texts in order (title, then lines), their colours, its owner. S[GameTooltip].wuberMirror
+-- hidden: its visible texts in order (title, then lines), their colours, its owner. S[GameTooltip].wappiMirror
 -- is the card while the copy is what the state holds (the layout engine and the renderer then draw the card
 -- itself, not a made-up game tooltip). Nothing here calls the game tooltip's own methods or scripts.
 function H.mirrorTip(card, on)
@@ -1030,8 +1032,8 @@ function H.mirrorTip(card, on)
 	local g = gt and S[gt]
 	if not g then return end
 	if not on then
-		if g.wuberMirror == card then
-			g.wuberMirror = nil
+		if g.wappiMirror == card then
+			g.wappiMirror = nil
 			g.shown = false
 		end
 		return
@@ -1050,11 +1052,11 @@ function H.mirrorTip(card, on)
 	g.tipLines, g.tipMeta, g.tipUnit = lines, meta, nil
 	g.owner = card.owner
 	g.tipAnchor = { card.anchor or "ANCHOR_RIGHT", 0, 0 }
-	g.wuberMirror = card
+	g.wappiMirror = card
 	g.shown = true
 	if H.syncTip then H.syncTip(gt) end
 end
-local function tipCard(self) return S[self] and S[self].name == "WuberTip" end
+local function tipCard(self) return S[self] and S[self].name == "WappiTip" end
 function Region:Show()
 	setShown(self, true, "Show")
 	if tipCard(self) then H.mirrorTip(self, true) end
@@ -1062,7 +1064,7 @@ end
 function Region:Hide()
 	-- a test (or the tour) that dismisses "the tooltip" by hiding the game's while it holds the card's copy means
 	-- the tip that shows: the card goes too
-	local card = S[self] and S[self].wuberMirror
+	local card = S[self] and S[self].wappiMirror
 	setShown(self, false, "Hide")
 	if tipCard(self) then H.mirrorTip(self, false) end
 	if card and S[card] and S[card].shown then card:Hide() end
@@ -1647,7 +1649,7 @@ function H.checkFile(client, path, kind, exts)
 	local p = path:gsub("/", "\\")
 	local addon, rest = p:match("^[Ii]nterface\\[Aa]dd[Oo]ns\\([^\\]+)\\(.+)$")
 	if addon then
-		-- (design 3) a client loaded from its own install (the old Wuber 1.0 peer) is judged against what that install shipped
+		-- (design 3) a client loaded from its own install (the old Wappi 1.0 peer) is judged against what that install shipped
 		local dir = client.addonDirs and client.addonDirs[addon] or H.ADDONS[addon]
 		if not dir then return true end -- another addon's media: not ours to check
 		local file = dir .. "/" .. rest:gsub("\\", "/")
@@ -1726,7 +1728,7 @@ function Texture:GetTextureFilePath()
 	if type(p) == "string" and p:gsub("/", "\\"):lower():find("^interface\\addons\\") then H.rule("tex.file-id") end
 	return p
 end
--- (real client, 27 Dec 2026, WuberArtCheck: "set true, then -8440" for a picture that is there, with and without .tga; "set true, then nil" for
+-- (real client, 27 Dec 2026, WappiArtCheck: "set true, then -8440" for a picture that is there, with and without .tga; "set true, then nil" for
 -- one that is not. So the real SetTexture says true for both; the fake one above still says false for a missing file: build nothing on that.)
 -- It only asks: nothing is written to client.unseen or w.missingFiles.
 function Texture:GetTextureFileID()
@@ -1761,7 +1763,7 @@ function Texture:SetTexCoord(...)
 	end
 	local s = st(self)
 	-- (3.0.0) the table that is there is filled again: a new one a call was the fake game's own waste, and the memory tests counted it as
-	-- Wuber's (the client keeps the numbers in the texture itself). Who keeps the numbers for later takes a copy.
+	-- Wappi's (the client keeps the numbers in the texture itself). Who keeps the numbers for later takes a copy.
 	local t = s.texCoord
 	if t and #t == n then
 		for i = 1, n do t[i] = (select(i, ...)) end
@@ -1990,7 +1992,7 @@ local function textWidth(self)
 	end
 	if H.textMetrics then
 		-- the game answers with Arial Narrow's widths until it has the font loaded for a new string
-		-- (Wuber's own comment in Theme/Tokens.lua, seen in game): H.textMetrics.LOADING seconds
+		-- (Wappi's own comment in Theme/Tokens.lua, seen in game): H.textMetrics.LOADING seconds
 		local w = s.client and s.client.world
 		local seen = s.fontAt
 		if H.textMetrics.LOADING and seen and w and w.time < seen + H.textMetrics.LOADING then
@@ -2023,7 +2025,7 @@ function FontString:GetNumLines() if not H.textMetrics then H.rule("font.no-wrap
 -- (round 13, I18) truncation as the game draws it: a font string with a width (SetWidth, or anchored
 -- left and right) whose text is wider than that width is cut with "..." when it may not wrap; when
 -- it wraps, it is cut when its words need more lines than SetMaxLines allows. Widths: the addon's
--- own Inter measure (fs.wuberPx, W.Theme.MeasureText, as drawn) when it has one, else the
+-- own Inter measure (fs.wappiPx, W.Theme.MeasureText, as drawn) when it has one, else the
 -- harness's rough one. H.truncation(fs) -> nil, or { need = px, room = px, lines = n, max = n }.
 -- The game draws small addon-font text a little wider than its advance widths (letters land on whole
 -- screen pixels): a reviewer's shots cut '17:00–20:00' at '20:' and 'Orgrimmar' at 'Orgrim' in room our
@@ -2071,10 +2073,10 @@ local function measureFS(self, text, asGame)
 	local s = S[self]
 	local c = s.client
 	local th = c and type(c.W) == "table" and c.W.Theme
-	local px = rawget(self, "wuberPx")
+	local px = rawget(self, "wappiPx")
 	local v
 	if type(th) == "table" and type(th.MeasureText) == "function" and px and th.poppins ~= false then
-		local weight = rawget(self, "wuberWeight")
+		local weight = rawget(self, "wappiWeight")
 		local tp = H.TEXT_PIXELS
 		if type(tp) == "table" and tonumber(tp.px) then
 			local k = tonumber(tp.px) * effScale(self)
@@ -2342,10 +2344,10 @@ for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "PLAYER_LOGOUT", "PLAYER_EN
 	"SPELLS_CHANGED", "CLUB_MEMBER_ROLE_UPDATED", "CLUB_INVITATION_ADDED_FOR_SELF", "CLUB_INVITATION_REMOVED_FOR_SELF",
 	-- boss fight start and end (FAKE-GAME-HINTS LRN-G03; ThicPortals Events.lua 141-144)
 	"ENCOUNTER_START", "ENCOUNTER_END",
-	-- (fga f) documented for this client and asked for by Wuber or likely to be: a mouse press anywhere, the trade window re-read,
+	-- (fga f) documented for this client and asked for by Wappi or likely to be: a mouse press anywhere, the trade window re-read,
 	-- an invite taken back, a summon changing
 	"GLOBAL_MOUSE_DOWN", "GLOBAL_MOUSE_UP", "TRADE_UPDATE", "TRADE_UPDATE_WARNINGS", "PARTY_INVITE_CANCEL", "INCOMING_SUMMON_CHANGED",
-	-- (Wuber Eats) an item's name arrives after GetItemInfo first answered nil (U1 of the Eats design)
+	-- (Wappi Eats) an item's name arrives after GetItemInfo first answered nil (U1 of the Eats design)
 	"GET_ITEM_INFO_RECEIVED", "BAG_UPDATE_COOLDOWN", "QUEST_LOG_UPDATE",
 	-- (2.6.3 04f) player map pin set, moved or cleared
 	"USER_WAYPOINT_UPDATED", "PLAYER_UPDATE_RESTING" }) do
@@ -3090,7 +3092,7 @@ function Tooltip:SetOwner(owner, anchor, x, y)
 	st(self).tipLines = {}
 	st(self).tipMeta = {}
 	st(self).tipUnit = nil
-	st(self).wuberMirror = nil -- the game's own tooltip from here on, not a copy of Wuber's tip card
+	st(self).wappiMirror = nil -- the game's own tooltip from here on, not a copy of Wappi's tip card
 	syncTip(self)
 end
 function Tooltip:GetOwner() return st(self).owner end
@@ -3316,7 +3318,7 @@ function AnimGroup:GetLooping() return st(self).looping end
 function AnimGroup:GetLoopState() return st(self).playing and "FORWARD" or "NONE" end
 function AnimGroup:SetToFinalAlpha(v) st(self).toFinal = v and true or false end
 function AnimGroup:IsSetToFinalAlpha() return st(self).toFinal == true end
-local orders = {} -- (asked at every frame of every animation: one table, so that the fake game's own garbage is not counted as Wuber's)
+local orders = {} -- (asked at every frame of every animation: one table, so that the fake game's own garbage is not counted as Wappi's)
 local function groupDuration(g)
 	for k in pairs(orders) do orders[k] = nil end
 	for _, a in ipairs(S[g].anims) do
@@ -3900,13 +3902,13 @@ function H.NewWorld(opts)
 		whispers = {}, macros = {}, invites = {}, violations = {}, blocked = {}, errors = {}, missingFiles = {},
 		addonLog = {}, summons = {}, casts = 0, trades = 0, ritualName = "Ritual of Summoning",
 	}, World)
-	-- (2.6.5) tools/speed-feel.lua and other scenes measure the channel work with WUBER_SIM_CHANNEL=walk (Net.Channels' name
-	-- walk alone), =slots (the walk and the slot plan) or =dead (the slot plan, every Wuber name dead all evening), Forever's
-	-- channel limit 20; unset: as every test (WuberNet alone)
-	local sim = os.getenv and os.getenv("WUBER_SIM_CHANNEL")
+	-- (2.6.5) tools/speed-feel.lua and other scenes measure the channel work with WAPPI_SIM_CHANNEL=walk (Net.Channels' name
+	-- walk alone), =slots (the walk and the slot plan) or =dead (the slot plan, every Wappi name dead all evening), Forever's
+	-- channel limit 20; unset: as every test (WappiNet alone)
+	local sim = os.getenv and os.getenv("WAPPI_SIM_CHANNEL")
 	if sim == "walk" or sim == "slots" or sim == "dead" then
 		w.channelCycle, w.channelSlots, w.channelLimit = true, sim ~= "walk", 20
-		w.wuberNamesDead = sim == "dead"
+		w.wappiNamesDead = sim == "dead"
 	end
 	return w
 end
@@ -4249,7 +4251,7 @@ function World:kickFromChannel(name, client, opts)
 end
 
 function World:channelDisabledFor(client, name)
-	if self.wuberNamesDead and type(name) == "string" and name:lower():match("^wuber") then return true end
+	if self.wappiNamesDead and type(name) == "string" and name:lower():match("^wappi") then return true end
 	local d = self.disabledChannels and type(name) == "string" and self.disabledChannels[name:lower()]
 	if not d then return false end
 	if type(d) == "function" then return d(client) == true end
@@ -4481,7 +4483,7 @@ function World:sendAddon(client, prefix, text, chatType, target)
 	if text:find("<secret>", 1, true) then
 		self.violations[#self.violations + 1] = p.name .. ": a secret value went into an addon message: " .. text
 	end
-	if client.roundOne and prefix == "WUBER" then
+	if client.roundOne and prefix == "WAPPI" then
 		-- a round-one client: no P, and D / R without the round-two fields at the end
 		local k = text:match("^([^~]*)")
 		if k == "P" then
@@ -4556,7 +4558,7 @@ function World:sendAddon(client, prefix, text, chatType, target)
 			return H.SEND_RESULT.NotInGuild
 		end
 	end
-	local kind = prefix == "WUBER" and text:match("^([^~]*)") or nil
+	local kind = prefix == "WAPPI" and text:match("^([^~]*)") or nil
 	if client.chatLock then
 		-- the game's chat lock (a raid or boss fight): every addon send is refused with 11
 		-- (FAKE-GAME-HINTS LRN-G03; Polestar stub_party.lua 213 lists 11 as "locked"). Off by default.
@@ -4694,12 +4696,12 @@ function World:whisperDelay()
 end
 
 -- A message from someone without the addon (a bot, an attacker): delivered as the game would.
--- chatType "CHANNEL" reaches every member of channelName (default WuberNet); "WHISPER" reaches toClient.
+-- chatType "CHANNEL" reaches every member of channelName (default WappiNet); "WHISPER" reaches toClient.
 function World:inject(fromName, text, chatType, toClient, prefix, channelName)
-	prefix = prefix or "WUBER"
+	prefix = prefix or "WAPPI"
 	local from = fromName
 	if chatType == "CHANNEL" then
-		local cname = channelName or "WuberNet"
+		local cname = channelName or "WappiNet"
 		for _, c in ipairs(self:channelMembers(cname)) do
 			if c.alive and c.prefixes[prefix] then
 				local idx = 0
@@ -4718,11 +4720,11 @@ function World:inject(fromName, text, chatType, toClient, prefix, channelName)
 	end
 end
 
--- messages of Wuber's protocol sent so far (optionally of one kind / from one player)
+-- messages of Wappi's protocol sent so far (optionally of one kind / from one player)
 function World:messages(kind, from, chatType)
 	local out = {}
 	for _, e in ipairs(self.addonLog) do
-		if e.prefix == "WUBER" and e.result == 0 and not e.dropped and (not from or e.from == from) and (not chatType or e.chatType == chatType) then
+		if e.prefix == "WAPPI" and e.result == 0 and not e.dropped and (not from or e.from == from) and (not chatType or e.chatType == chatType) then
 			local k = e.text:match("^([^~]*)")
 			if not kind or k == kind then out[#out + 1] = e end
 		end
@@ -4788,13 +4790,13 @@ function World:whispersTo(name, how)
 end
 
 -- The ONE chat line addon code may send by itself (CLAUDE.md, "Secure and hardware-click rules"; the author,
--- 21 Nov 2026): Wuber's auto-reply whisper. The game lets an addon whisper without a click (proved in game);
--- Wuber's own rule is narrower, and the fake client holds it to that rule: a WHISPER, sent from the one call
+-- 21 Nov 2026): Wappi's auto-reply whisper. The game lets an addon whisper without a click (proved in game);
+-- Wappi's own rule is narrower, and the fake client holds it to that rule: a WHISPER, sent from the one call
 -- site H.REPLY_SITE, to a full two-part name, never to the sender or anyone in the sender's group, never in
 -- combat or in an instance (2.9.15: a raid group outside one is a party with more seats), and at most once per player per H.REPLY_EVERY seconds.
 -- Returns nil when the line may go, else why not (the caller records a violation). src: the calling file
 -- (a test may pass it; else the nearest addon file on the stack).
-H.REPLY_SITE = "Wuber/Drive/AutoReply.lua"
+H.REPLY_SITE = "Wappi/Drive/AutoReply.lua"
 H.REPLY_EVERY = 3600
 H.REPLY_AGAIN = 10
 function H.replyRule(w, client, kind, target, src)
@@ -4861,13 +4863,13 @@ function H.chatSite(from)
 end
 
 -- The SECOND and last chat line addon code may send by itself (the decisions round; the author's yes of
--- 21 Nov 2026 22:28): a line Wuber sends by itself to the driver's OWN RIDER (the greeting, the pay reminder),
+-- 21 Nov 2026 22:28): a line Wappi sends by itself to the driver's OWN RIDER (the greeting, the pay reminder),
 -- from the one call site H.LINES_SITE. The fake client holds it to its rule, and the module cannot switch this
 -- off: a WHISPER, never in combat, a raid or an instance, only to a player who at that moment
 --   * is on the sender's list (the sender's DR.customers) as a rider in the group (H.LINE_STATES), never a lead row,
 --   * asked this driver by the app or by a whisper (H.LINE_SOURCES; a whisper the fake game itself saw),
 --   * is in the sender's group (the fake game's own fact: the driver invited or accepted them),
---   * is no Wuber driver, no crew member and not blocked,
+--   * is no Wappi driver, no crew member and not blocked,
 -- and paced: nothing within H.LINES.gap seconds of the sender's last self-sent whisper, at most H.LINES.minute
 -- in a minute, no second one to the same player within H.LINES.person seconds, and never the same words to the
 -- same player within H.LINES.same seconds. Returns nil when the line may go, else why not: the caller records a
@@ -4875,7 +4877,7 @@ end
 -- ONE line more, "You're next" (the author asked for it by name): its target need not be in the group, but then must
 -- be on the sender's list as a QUEUED rider who asked by a whisper the fake game saw, and the words must be the
 -- sender's own "You're next" message for that rider (the greeting or the pay reminder to a queued player raises).
-H.THANK_SITE = "Wuber/Net/Rides.lua"
+H.THANK_SITE = "Wappi/Net/Rides.lua"
 function H.thankRule(w, client, kind, target, src, text)
 	local p = client.player
 	if type(kind) ~= "string" or kind:upper() ~= "WHISPER" then return "only a whisper may be sent by addon code" end
@@ -4890,10 +4892,10 @@ function H.thankRule(w, client, kind, target, src, text)
 	return nil
 end
 
-H.LINES_SITE = "Wuber/Drive/AutoLines.lua"
+H.LINES_SITE = "Wappi/Drive/AutoLines.lua"
 H.LINES = { same = 600, person = 20, gap = 2, minute = 8 }
 H.LINE_STATES = { joined = true, summoning = true, waiting = true, arrived = true }
-H.LINE_SOURCES = { wuber = true, whisper = true }
+H.LINE_SOURCES = { wappi = true, whisper = true }
 function H.linesRule(w, client, kind, target, src, text)
 	local p = client.player
 	if type(kind) ~= "string" or kind:upper() ~= "WHISPER" then return "only a whisper may be sent by addon code" end
@@ -4935,7 +4937,7 @@ function H.linesRule(w, client, kind, target, src, text)
 		if not asked then return "to a player who never whispered the sender" end
 	end
 	local k = c.key or key(c.name)
-	if type(Wn.drivers) == "table" and Wn.drivers[k] then return "to another Wuber driver" end
+	if type(Wn.drivers) == "table" and Wn.drivers[k] then return "to another Wappi driver" end
 	if type(DR.IsCrewKey) == "function" and DR.IsCrewKey(k) then return "to a crew member" end
 	if type(DR.db) == "table" and type(DR.db.blocklist) == "table" and DR.db.blocklist[k] then return "to a blocked player" end
 	local minute = 0
@@ -4997,7 +4999,7 @@ function World:layerOf(name, client)
 	return (self.botLayers or {})[name] or 1
 end
 
--- A public line from anyone (a bot, or a player without Wuber): kind "CHANNEL" (cname, default
+-- A public line from anyone (a bot, or a player without Wappi): kind "CHANNEL" (cname, default
 -- "Trade"), "SAY" or "YELL"; faction default "Horde".
 function World:chatFrom(fromName, text, kind, cname, faction)
 	kind = kind or "CHANNEL"
@@ -5085,7 +5087,7 @@ end
 
 -- The game's system lines of a group and a trade (fact chat.system.lines: the texts the real client
 -- printed, 17-21 Nov 2026), set in every client under the game's global names. ERR_SET_LOOT_GROUP's
--- name is not checked against the game (the text is the recorded one; Wuber does not read it).
+-- name is not checked against the game (the text is the recorded one; Wappi does not read it).
 H.SYSTEM_LINES = {
 	JOINED_PARTY = "%s joins the party.",
 	LEFT_PARTY = "%s leaves the party.",
@@ -5324,7 +5326,7 @@ function World:leave(name, how)
 	end
 	p.group = nil
 	if p.client and p.client.alive then
-		-- (REC 22 Nov, WuberRec 1.1.0) GROUP_LEFT carries (1, "<->") and CHANNEL_UI_UPDATE fires at the same instant
+		-- (REC 22 Nov, WappiRec 1.1.0) GROUP_LEFT carries (1, "<->") and CHANNEL_UI_UPDATE fires at the same instant
 		p.client:fire("GROUP_LEFT", 1, "<->")
 		p.client:fire("CHANNEL_UI_UPDATE")
 		p.client:fire("GROUP_ROSTER_UPDATE")
@@ -5465,7 +5467,7 @@ function World:summon(caster, targetName, opts)
 	local t = self:player(targetName)
 	assert(t, "no such player " .. tostring(targetName))
 	self.summons[#self.summons + 1] = { by = c.name, to = t.name, at = self.time }
-	-- (d4 x4) The driver's own Wuber saw its cast (UNIT_SPELLCAST_START records it with DR.Do("CAST")): the
+	-- (d4 x4) The driver's own Wappi saw its cast (UNIT_SPELLCAST_START records it with DR.Do("CAST")): the
 	-- customer's tries is at least 1 and the row says "summoning". A summon landing on a waiting rider with no
 	-- cast counted is what the list now reads as "arrived another way" (walked up) and drops after 4 s.
 	-- Only when the caster is a live driver client whose list has the target waiting and uncounted, and no
@@ -5733,7 +5735,7 @@ function World:castBy(p, spell, client)
 	end, client, "ritual")
 end
 
--- A Warlock without a Wuber window (a bot) targets `targetName` and casts the ritual. The
+-- A Warlock without a Wappi window (a bot) targets `targetName` and casts the ritual. The
 -- group's windows see it as UNIT_SPELLCAST_* of that member's party/raid unit.
 function World:botCast(lockName, targetName)
 	local p = self:player(lockName)
@@ -5760,7 +5762,7 @@ local function ritualFor(self, p)
 	return best
 end
 
--- `who`: a client, or the name of a player without one (a helper without Wuber). Any class
+-- `who`: a client, or the name of a player without one (a helper without Wappi). Any class
 -- may click; the clicker must be in the caster's group. The clicker's own window hears of its channel
 -- (UNIT_SPELLCAST_CHANNEL_START) only when the world says so (helperEvents = true): the real game was seen to send nothing.
 function World:clickPortal(who)
@@ -5818,7 +5820,7 @@ function World:cancelRitual(casterName)
 end
 
 -- (fga d) `client` casts a Hearthstone or a teleport: UnitCastingInfo answers its 11 values for `seconds`, then SUCCEEDED.
--- localizedName is the client-language spell name (Wuber must see the id, not the English name).
+-- localizedName is the client-language spell name (Wappi must see the id, not the English name).
 function World:castTravel(client, spellID, seconds, localizedName)
 	local guid = "Cast-T" .. (self.casts + 1)
 	self.casts = self.casts + 1
@@ -5871,7 +5873,7 @@ end
 
 function World:openTrade(a, b)
 	a, b = a.player or a, b.player or b
-	if a.trade and a.trade == b.trade then return true end -- (these two trade already: Wuber opened it a second after they landed)
+	if a.trade and a.trade == b.trade then return true end -- (these two trade already: Wappi opened it a second after they landed)
 	if a.trade or b.trade or a.zone ~= b.zone then return false end
 	local function gone(p) return p.online == false and not (p.client and p.client.alive) end
 	if gone(a) or gone(b) then return false end -- (nobody trades with a player who has left the game)
@@ -5880,7 +5882,7 @@ function World:openTrade(a, b)
 	-- (fact chat.system.lines) the side that asks reads this line; recorded 0.17-0.36 s before its
 	-- TRADE_SHOW, which still comes at once here
 	systemLine(a.client, SYSL.ERR_INITIATE_TRADE_S:format(b.name))
-	-- (REC 22 Nov, WuberRec 1.1.0) the window opens with PLAYER_TRADE_MONEY, TRADE_SHOW, three more
+	-- (REC 22 Nov, WappiRec 1.1.0) the window opens with PLAYER_TRADE_MONEY, TRADE_SHOW, three more
 	-- PLAYER_TRADE_MONEY, then 0.11 s later TRADE_TARGET_ITEM_CHANGED (1, n) for slots 1-7, twice (14)
 	for _, p in ipairs({ a, b }) do
 		local c = p.client
@@ -5901,7 +5903,7 @@ end
 
 local function other(t, p) return t.a == p and t.b or t.a end
 
--- (Wuber Eats E4) p drags an item into trade slot (1-6): t.items[p.name][slot] = { id, count } (id nil empties the slot).
+-- (Wappi Eats E4) p drags an item into trade slot (1-6): t.items[p.name][slot] = { id, count } (id nil empties the slot).
 -- p sees TRADE_PLAYER_ITEM_CHANGED (slot), the other side TRADE_TARGET_ITEM_CHANGED (slot). GetTradePlayerItemInfo /
 -- GetTradeTargetItemInfo / GetTradePlayerItemLink read them (names from H.CONJURED). A completed trade moves them between
 -- the two bags (moveTradeItems); a cancelled one moves nothing.
@@ -6247,13 +6249,13 @@ local function spellSet(list)
 	return s
 end
 
--- (Wuber Eats) the player's fake spell list (array or set of spell ids). Fires SPELLS_CHANGED.
+-- (Wappi Eats) the player's fake spell list (array or set of spell ids). Fires SPELLS_CHANGED.
 function Client:setSpells(list)
 	self.player.spells = spellSet(list)
 	self:fire("SPELLS_CHANGED")
 end
 
--- (Wuber Eats) the player's fake bag: n of item id (0 or nil empties it). BAG_UPDATE then BAG_UPDATE_DELAYED, as the game
+-- (Wappi Eats) the player's fake bag: n of item id (0 or nil empties it). BAG_UPDATE then BAG_UPDATE_DELAYED, as the game
 -- sends after a bag change.
 function Client:setBag(id, n)
 	local p = self.player
@@ -6377,7 +6379,7 @@ function Client:setPolestar(cfg)
 	return p
 end
 
--- (Wuber Eats, U12) one call of the Eats login probe made to fail on this client: name is "GetItemInfo", "GetItemCount",
+-- (Wappi Eats, U12) one call of the Eats login probe made to fail on this client: name is "GetItemInfo", "GetItemCount",
 -- "C_Map.GetBestMapForUnit", "C_Map.GetPlayerMapPosition", "C_ChatInfo.SendAddonMessage", "GetTradePlayerItemInfo",
 -- "CheckInteractDistance" or "UnitClass"; how is "missing" (the function is not there), "nil" (it answers nothing),
 -- "error" (it raises) or "secret" (it answers secret values). how nil puts the real function back. The item calls change
@@ -6442,7 +6444,7 @@ function Client:callerAddon()
 			if src:find(dir, 1, true) then return name end
 		end
 	end
-	return "Wuber"
+	return "Wappi"
 end
 
 -- The player's target changes (a /target line, a click on a unit): the client gets PLAYER_TARGET_CHANGED (no payload;
@@ -6539,7 +6541,7 @@ function Client:runClick(f, button, down)
 	runScript(f, "PostClick", button, down)
 end
 
--- The audit of a direct click (job 2766): when the environment variable WUBER_CLICK_AUDIT names a file (H.clickAuditFile does the same
+-- The audit of a direct click (job 2766): when the environment variable WAPPI_CLICK_AUDIT names a file (H.clickAuditFile does the same
 -- for a test of the audit), a Client:click on a frame that is not what Client:topAt hits at its centre (covered, clipped out, off
 -- screen) appends "<test name>	<frame>	<what is on top>" to it. The audit line is written before the strict check below stops the click.
 local function debugPath(f)
@@ -6551,7 +6553,7 @@ local function debugPath(f)
 	return table.concat(parts, "<")
 end
 function Client:auditClick(f)
-	local path = H.clickAuditFile or os.getenv("WUBER_CLICK_AUDIT")
+	local path = H.clickAuditFile or os.getenv("WAPPI_CLICK_AUDIT")
 	if not path or path == "" then return end
 	local r = rect(f)
 	local top = r and self:topAt(f)
@@ -7031,18 +7033,18 @@ function Client:enter()
 	return true
 end
 
--- (2.9.19) every time this player is told from now on that a newer Wuber is out, as { text, kind }: "chat" is the line in the own
+-- (2.9.19) every time this player is told from now on that a newer Wappi is out, as { text, kind }: "chat" is the line in the own
 -- chat window, "toast" a pop-up (there is none any more, so a test that counts or reads the kind catches one that comes back)
 function Client:toldOfNewer()
 	local list, W = {}, self.W
 	local print, toast = W.Print, W.UI.Toast
 	W.Print = function(...) -- stub: the real one, written down
 		local text = table.concat({ ... }, " ")
-		if text:find("is out. Get it on CurseForge", 1, true) then list[#list + 1] = { text = text, kind = "chat" } end
+		if text:find("is out. Get it on GitHub", 1, true) then list[#list + 1] = { text = text, kind = "chat" } end
 		return print(...)
 	end
 	W.UI.Toast = function(text, kind, ...) -- stub: the real one, written down
-		if tostring(text):find("is out. Get it on CurseForge", 1, true) then list[#list + 1] = { text = text, kind = "toast" } end
+		if tostring(text):find("is out. Get it on GitHub", 1, true) then list[#list + 1] = { text = text, kind = "toast" } end
 		return toast(text, kind, ...)
 	end
 	return list
@@ -7150,7 +7152,7 @@ end
 function World:addClient(name, opts)
 	opts = opts or {}
 	-- (the /reload proof) H.clientDefaults: options every window gets that does not bring its own (tests/lib/reload_clicks.lua puts a
-	-- whole existing suite into a half-loaded Wuber with it, and takes it off again)
+	-- whole existing suite into a half-loaded Wappi with it, and takes it off again)
 	for k, v in pairs(H.clientDefaults or {}) do if opts[k] == nil then opts[k] = v end end
 	local p = self:player(name) or self:addBot(name, { spot = opts.spot, money = opts.money, class = opts.class or "WARLOCK", shards = opts.shards or 10,
 		faction = opts.faction })
@@ -7163,8 +7165,8 @@ function World:addClient(name, opts)
 	if opts.spells then p.spells = spellSet(opts.spells) end
 	p.shards = opts.shards or p.shards or 10
 	-- (REC login.channels.*) the game's own channels: five at /1 to /5 (the chat-cache.txt of all 11 characters on this
-	-- PC: channel ids 1, 2, 22, 42, 46; the fake keeps its first four names and calls the fifth "Custom5"), so Wuber's
-	-- channel takes /6 as in the game. A /reload (opts.keepChannels) keeps the list as it was, Wuber's channel too; a
+	-- PC: channel ids 1, 2, 22, 42, 46; the fake keeps its first four names and calls the fifth "Custom5"), so Wappi's
+	-- channel takes /6 as in the game. A /reload (opts.keepChannels) keeps the list as it was, Wappi's channel too; a
 	-- fresh login starts with none and gets these loginDelay s after PLAYER_ENTERING_WORLD ("atOnce": at once).
 	local gameChannels = {}
 	for i = 1, opts.channels or 5 do
@@ -7183,7 +7185,7 @@ function World:addClient(name, opts)
 	end
 	p.group = opts.group or p.group
 	-- loadRR = "1.4.1" (Ritual Rides as it was) or "tombstone" (1.5.0, retired): adds RitualRides
-	local addonList = opts.addons and { unpack(opts.addons) } or { "Wuber" }
+	local addonList = opts.addons and { unpack(opts.addons) } or { "Wappi" }
 	local addonDirs = opts.addonDirs
 	if opts.loadRR then
 		local has = false
@@ -7207,7 +7209,7 @@ function World:addClient(name, opts)
 		world = self, player = p, frames = {}, widgets = {}, animGroups = {}, updaters = {}, updaterSet = {}, playing = {}, secrets = {}, prefixes = {}, popups = {},
 		chatLines = {}, chatShown = {}, chatFilters = {}, sounds = {}, soundChannels = {}, noSound = {}, alive = true, missing = {},
 		bucket = { tokens = self.throttleBurst, at = self.time }, addons = addonList, loadRR = opts.loadRR, spot = opts.spot,
-		allAddons = opts.addons or { "Wuber" },
+		allAddons = opts.addons or { "Wappi" },
 		saved = opts.saved or {}, mods = {}, texturePaths = {}, plates = {}, wantPlates = {}, tipPostCalls = {}, cvarSets = {},
 		roundOne = opts.roundOne, addonDirs = addonDirs, mooLoaded = opts.mooLoaded, fired = {}, flashes = 0,
 		-- whisper fallback: a trial account (every addon message refused), its internal realm,
@@ -7215,7 +7217,7 @@ function World:addClient(name, opts)
 		addonFails = opts.addonFails, realm = opts.realm, channelCopy = opts.channelCopy, layer = opts.layer,
 		-- opts.rewrite(addon, file, text) -> text: the source the client loads instead (old code from a fixture)
 		rewrite = opts.rewrite,
-		-- (the /reload proof) opts.knownFiles = { Wuber = { ["ui/window.lua"] = true, ... } }: the files the running game knows, those
+		-- (the /reload proof) opts.knownFiles = { Wappi = { ["ui/window.lua"] = true, ... } }: the files the running game knows, those
 		-- that were there when it was started. A /reload loads no other (docs/FIELD-NOTES-WOW-FOREVER.md 1.4). nil: it knows them all.
 		knownFiles = opts.knownFiles, notLoaded = {},
 	}, Client)
@@ -7260,7 +7262,7 @@ function World:addClient(name, opts)
 		function o:SetFontObject(other) local f = fontObj(other) if f then o.path, o.size, o.flags = f.path, f.size, f.flags end end
 		function o:GetFont() return o.path, o.size, o.flags end
 		env[fname] = o
-		H.fonts[o] = true -- (a named font object is the game's own kind of named thing, as a named frame is: the stray-global tests allow one named Wuber...)
+		H.fonts[o] = true -- (a named font object is the game's own kind of named thing, as a named frame is: the stray-global tests allow one named Wappi...)
 		return o
 	end
 	local UIParent = H.createFrame(client, "Frame", "UIParent")
@@ -7340,7 +7342,7 @@ function World:addClient(name, opts)
 	H.fakes8.frames(client)
 	rawset(sc, "GetCanvas", function(self) return canvas end)
 	rawset(wm, "GetMapID", function(self) return client.mapID end)
-	-- (tests/lib/maptaint.lua, rule c) Wuber's own code may not show or move the map with the game's Lua
+	-- (tests/lib/maptaint.lua, rule c) Wappi's own code may not show or move the map with the game's Lua
 	local wmShow = wm.Show
 	rawset(wm, "Show", function(self) H.mapTaint.opener(client, "WorldMapFrame:Show()") return wmShow(self) end)
 	rawset(wm, "SetMapID", function(self, id)
@@ -7578,7 +7580,7 @@ function World:addClient(name, opts)
 	env.geterrorhandler = function() return function(e) w.errors[#w.errors + 1] = p.name .. " errorhandler: " .. tostring(e) end end
 	env.seterrorhandler = function() end
 	env.securecall = function(fn, ...) if type(fn) == "string" then fn = env[fn] end if H.into then fn = H.into(fn) end return fn(...) end
-	env.issecurevariable = function() return false, "Wuber" end
+	env.issecurevariable = function() return false, "Wappi" end
 	env.hooksecurefunc = function(a, b, c)
 		local t, name, fn = a, b, c
 		if type(a) == "string" then t, name, fn = api, a, b end
@@ -7618,9 +7620,9 @@ function World:addClient(name, opts)
 			return n == "OpenMap" and env.OpenMapAPI ~= nil, true
 		end,
 		GetAddOnMetadata = function(n, field)
-			if field == "Version" then return n == "Wuber" and "1.0.0" or "1.4.0" end
+			if field == "Version" then return n == "Wappi" and "1.0.0" or "1.4.0" end
 			-- a test install's one toc line (tools/test-build.py); client.testBuild = true marks this window
-			if field == "X-Wuber-Test-Build" and n == "Wuber" and client.testBuild == true then return "1" end
+			if field == "X-Wappi-Test-Build" and n == "Wappi" and client.testBuild == true then return "1" end
 		end,
 		LoadAddOn = function(n) return false, "MISSING" end,
 		-- switching an addon off takes effect at the next reload (as in the game)
@@ -7724,7 +7726,7 @@ function World:addClient(name, opts)
 	-- (UnitGUID and UnitIsPlayer: one definition each, in tests/lib/fakes8.lua, which knows NPCs and the secret-GUID mode)
 	env.UnitIsConnected = function(unit) local u = client:unit(unit) return u ~= nil and u.online end
 	env.UnitIsDeadOrGhost = function(unit) local u = client:unit(unit) return u ~= nil and u.dead == true end -- (player.dead)
-	-- (2.7.7, the Wuber Eats offer card) health and mana: a test sets c.player.health / healthMax and mana / manaMax (full when
+	-- (2.7.7, the Wappi Eats offer card) health and mana: a test sets c.player.health / healthMax and mana / manaMax (full when
 	-- unset); mana (power type 0) only for the classes that have it, any other power type 0
 	local MANA_CLASS = { MAGE = true, PRIEST = true, WARLOCK = true, DRUID = true, SHAMAN = true, PALADIN = true, HUNTER = true }
 	local function hasMana(u) return MANA_CLASS[u.class or "MAGE"] == true end
@@ -7901,14 +7903,14 @@ function World:addClient(name, opts)
 
 	-- (client:secret("GetItemCount"): the count is secret, as other addons guard for on this client: FAKE-GAME-HINTS part 2,
 	-- SummonCircle Core/Game.lua:1-3, 21-24)
-	-- (Wuber Eats) any other id counts from the player's fake bag (p.bag[id], set by Client:setBag)
+	-- (Wappi Eats) any other id counts from the player's fake bag (p.bag[id], set by Client:setBag)
 	env.C_Item = { GetItemCount = function(id)
 		if client.secrets.GetItemCount then return SECRET end
 		if id == 6265 then return p.shards end
 		return type(p.bag) == "table" and p.bag[id] or 0
 	end }
 	env.GetItemCount = env.C_Item.GetItemCount
-	-- (Wuber Eats, U1) GetItemInfo knows the conjured food and water (H.CONJURED): the first ask answers nil, as for an item
+	-- (Wappi Eats, U1) GetItemInfo knows the conjured food and water (H.CONJURED): the first ask answers nil, as for an item
 	-- the client has not cached, and GET_ITEM_INFO_RECEIVED (id, true) follows 0.2 s later; from then on the name. Any other
 	-- id answers nil and no event.
 	client.itemCached, client.itemAsked = {}, {}
@@ -7950,7 +7952,7 @@ function World:addClient(name, opts)
 	-- the two namespaced reads of the same clock (1.60.1: enable is a number on C_Container, a boolean on C_Item)
 	local itemCooldown = env.GetItemCooldown
 	env.C_Container = { GetItemCooldown = function(id) return itemCooldown(id) end }
-	-- (2.7.7, the Wuber Eats offer card) the bags as slots: the backpack (bag 0) holds the stacks of the fake bag (H.bagSlots; 16 slots,
+	-- (2.7.7, the Wappi Eats offer card) the bags as slots: the backpack (bag 0) holds the stacks of the fake bag (H.bagSlots; 16 slots,
 	-- more when it needs them), the other bags none; C_Item.GetItemSpell names an item's use spell (H.ITEM_SPELL)
 	env.C_Container.GetContainerNumSlots = function(bag) return (tonumber(bag) or -1) == 0 and math.max(16, #H.bagSlots(p)) or 0 end
 	local function bagSlot(bag, slot)
@@ -8183,8 +8185,8 @@ function World:addClient(name, opts)
 	end
 	env.SendChatMessage = function(text, kind, lang, target)
 		-- (PF-058 LINE: a whisper sent from a button's own click goes out) a hardware event (a click) is not restricted
-		-- (Wuber's own lines keep Wuber's own rules below; only another addon's click, like the Lab's, is let through)
-		-- the caller must be a file of another addon (lab/ or a fake addon dir of H.ADDONS), never Wuber/, tests/ or the harness
+		-- (Wappi's own lines keep Wappi's own rules below; only another addon's click, like the Lab's, is let through)
+		-- the caller must be a file of another addon (lab/ or a fake addon dir of H.ADDONS), never Wappi/, tests/ or the harness
 		local viaClick = false
 		if w.hardware == client then
 			local other = false
@@ -8192,16 +8194,16 @@ function World:addClient(name, opts)
 				local info = debug.getinfo(level, "S")
 				if not info then break end
 				local src = info.source or ""
-				if src:find(H.ADDONS.Wuber, 1, true) then other = false break end
+				if src:find(H.ADDONS.Wappi, 1, true) then other = false break end
 				if src:find(H.root .. "/lab/", 1, true) then other = true end
 				for name, dir in pairs(H.ADDONS) do
-					if name ~= "Wuber" and src:find(dir, 1, true) then other = true end
+					if name ~= "Wappi" and src:find(dir, 1, true) then other = true end
 				end
 			end
 			viaClick = other
 		end
 		if w.restricted and not viaClick then
-			-- the one exception: Wuber's auto-reply whisper, inside its limits (H.replyRule); how = "reply"
+			-- the one exception: Wappi's auto-reply whisper, inside its limits (H.replyRule); how = "reply"
 			local why = H.replyRule(w, client, kind, target)
 			if not why then
 				w.replies = w.replies or {}
@@ -8210,7 +8212,7 @@ function World:addClient(name, opts)
 				w:whisper(client, target, tostring(text), "reply")
 				return
 			end
-			-- the second exception: a line Wuber sends by itself to the driver's own rider, inside its limits
+			-- the second exception: a line Wappi sends by itself to the driver's own rider, inside its limits
 			-- (H.linesRule); how = "auto". Outside them: a violation, and the call raises.
 			local site = H.chatSite(1)
 			if site:sub(-#H.THANK_SITE) == H.THANK_SITE then
@@ -8335,7 +8337,7 @@ function World:addClient(name, opts)
 				end
 				return out
 			end,
-			-- the roster (Wuber reads it for whisper seeds): memberIds, and each
+			-- the roster (Wappi reads it for whisper seeds): memberIds, and each
 			-- member's name, role, presence (Enum.ClubMemberPresence) and classID. w.clubRosterRealm
 			-- spells names "Name-Realm" as on another node.
 			GetClubMembers = function(id)
@@ -8449,7 +8451,7 @@ function World:addClient(name, opts)
 		client.popups[which] = { which = which, data = data }
 		-- (2.9.9) "Alert character: Ana Smith. This is my alert window": the player who set the pair up says Yes at once, unless
 		-- the test answers itself (client.answersAlert = false, tests/v2961/alert_character_test.lua)
-		local asked = which == "WUBER_ALERT_WINDOW" and client.answersAlert ~= false and env.StaticPopupDialogs[which]
+		local asked = which == "WAPPI_ALERT_WINDOW" and client.answersAlert ~= false and env.StaticPopupDialogs[which]
 		if asked then
 			local shown = client.popups[which]
 			client.popups[which] = nil
@@ -8503,7 +8505,7 @@ function World:addClient(name, opts)
 			client:fire("ADDON_ACTION_FORBIDDEN", client:callerAddon(), "UNKNOWN()") -- (REC trade.forbidden.func, 7 of 7)
 		end,
 	}
-	-- (Wuber Eats E4) the items World:tradeItem put in the window. 1.60.1 TradeFrame.lua: your own slot gives name, texture,
+	-- (Wappi Eats E4) the items World:tradeItem put in the window. 1.60.1 TradeFrame.lua: your own slot gives name, texture,
 	-- numItems, quality, enchantment, canLoseTransmog, isBound, itemID; the other side's name, texture, numItems, quality,
 	-- isUsable, enchantment, itemID
 	local function tradeSlot(of, slot)
@@ -8885,7 +8887,7 @@ function World:addClient(name, opts)
 			if client.globalWrites[k] == nil then client.globalWrites[k] = who end
 			rawset(t, k, v)
 			-- every W.Fire(name, ...) is recorded in client.fired, from the first one at login on
-			if k == "Wuber" and type(v) == "table" and getmetatable(v) == nil then
+			if k == "Wappi" and type(v) == "table" and getmetatable(v) == nil then
 				setmetatable(v, { __newindex = function(W, kk, vv)
 					if kk == "Fire" and type(vv) == "function" then
 						local fire = H.into and H.into(vv) or vv
@@ -8925,7 +8927,7 @@ function World:addClient(name, opts)
 	for k, v in pairs(api) do if isWidget(v) then api[k] = v end end
 	client.before = {}
 	for k in pairs(api) do client.before[k] = true end
-	-- lockEngine: a stand-in for Ritual Rides 1.4.1's global, so Wuber 2.0's engine stays locked
+	-- lockEngine: a stand-in for Ritual Rides 1.4.1's global, so Wappi 2.0's engine stays locked
 	-- off and Net's own driver mode can be tested on its own
 	if opts.lockEngine then rawset(env, "RitualRides", { VERSION = "1.4.1" }) client.lockEngine = true end
 	H.fakeOptionsList(env, client, "new") -- this build has the Settings API only; a test's prepare may change it ("old", "none")
@@ -8954,22 +8956,22 @@ function World:addClient(name, opts)
 		local files, dir = H.tocFiles(addon, client.addonDirs and client.addonDirs[addon])
 		if not files then error("no TOC for " .. addon) end
 		local ns = {}
-		-- (localisation, Core/Locale.lua's language gate) opts.languageOn: this Wuber shows the client's language from
+		-- (localisation, Core/Locale.lua's language gate) opts.languageOn: this Wappi shows the client's language from
 		-- the first file on, as a language switched on for players does (W.Locale.ON); the game never sets it
-		if addon == "Wuber" and opts.languageOn then ns.languageOnForTests = true end
+		if addon == "Wappi" and opts.languageOn then ns.languageOnForTests = true end
 		-- opts.languageOff = "deDE": that language is taken off the gate the way it is taken off for players, by
 		-- deleting its line from Locale.ON in Core/Locale.lua (a comment takes its place: the line numbers stay)
-		local languageOff = addon == "Wuber" and type(opts.languageOff) == "string" and opts.languageOff or nil
+		local languageOff = addon == "Wappi" and type(opts.languageOff) == "string" and opts.languageOff or nil
 		client.ns[addon] = ns
-		local savedName = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local savedName = addon == "Wappi" and "WappiDB" or (addon .. "DB")
 		-- (the /reload proof) opts.savedAfterFiles: the game's own order (docs/FIELD-NOTES-WOW-FOREVER.md 11.5): the addon's files
 		-- run first, then the saved global arrives, then ADDON_LOADED. Off: the global is there before the first file, as older tests expect.
 		local savedLate = opts.savedAfterFiles and client.saved[addon] ~= nil
 		if client.saved[addon] ~= nil and not savedLate then rawset(env, savedName, client.saved[addon]) end
-		-- (2.4, Simple and Advanced) Wuber starts every player in Simple. The tests written before that
-		-- are about everything Wuber can show, so a window starts in Advanced unless the test asks for
+		-- (2.4, Simple and Advanced) Wappi starts every player in Simple. The tests written before that
+		-- are about everything Wappi can show, so a window starts in Advanced unless the test asks for
 		-- the game's real start with opts.simple = true (or brings its own saved `advanced`).
-		if addon == "Wuber" and not opts.simple and not savedLate then
+		if addon == "Wappi" and not opts.simple and not savedLate then
 			local db = rawget(env, savedName)
 			if db == nil then db = {} rawset(env, savedName, db) end
 			if type(db) == "table" and db.advanced == nil then db.advanced = true end
@@ -8990,6 +8992,7 @@ function World:addClient(name, opts)
 						local fh = assert(openFile(path, "rb"))
 						local text = fh:read("*a")
 						fh:close()
+						text = H.fork(path, text)
 						text = client.rewrite and client.rewrite(addon, file, text) or text
 						if gateFile then
 							local n
@@ -9043,7 +9046,7 @@ function World:addClient(name, opts)
 			end
 		end
 	end
-	client.W = client.ns.Wuber
+	client.W = client.ns.Wappi
 	client.RR = client.ns.RitualRides
 	if H.LOG_WORDS then H.noteLogWords(client.W) end
 	-- Tests start with an empty starter list (W.SEEDS) unless opts.seeds is set;
@@ -9073,7 +9076,7 @@ function World:addClient(name, opts)
 			end
 		end
 	end
-	-- (2.9.10) Wuber's own cards no longer come up by themselves (W.NO_POPUPS). The older tests prove the cards themselves (they can
+	-- (2.9.10) Wappi's own cards no longer come up by themselves (W.NO_POPUPS). The older tests prove the cards themselves (they can
 	-- still be switched on or asked for), so they keep the behaviour from before; opts.noPopups: as in the game.
 	-- (2.9.10 also has no What's new card: for the older tests it carries the words of 2.9.9, the last version with one.)
 	if client.W and client.W.NO_POPUPS and opts.noPopups ~= true then
@@ -9087,7 +9090,7 @@ function World:addClient(name, opts)
 			notes[own] = copy
 		end
 	end
-	-- opts.version: this window runs another Wuber version from login on (W.VERSION is read at
+	-- opts.version: this window runs another Wappi version from login on (W.VERSION is read at
 	-- run time; a test that needs it before PLAYER_LOGIN, e.g. the update notice's saved field, sets it here)
 	if opts.version and client.W then client.W.VERSION = opts.version end
 	-- Round 8: old tests run FOLDED ("idle = folded"), so their transcripts keep 2.2.3's behaviour. The harness
@@ -9117,13 +9120,13 @@ function World:addClient(name, opts)
 	-- client.crewRule = true at run time (tests/driverpause/crew_ready_test.lua). Only the check is wrapped (through
 	-- the table, as every caller asks it); nothing is saved.
 	client.crewRule = opts.crewRule == true
-	-- (2.6.5) The channel name walk (Net.Channels, on in the game): older tests keep the one name WuberNet and its waits, so
+	-- (2.6.5) The channel name walk (Net.Channels, on in the game): older tests keep the one name WappiNet and its waits, so
 	-- their transcripts stay as they were; a test opts in with opts.channelCycle at creation or w.channelCycle = true.
 	if client.W then
 		local cyc = opts.channelCycle
 		if cyc == nil then cyc = self.channelCycle end
 		client.W.CHANNEL_CYCLE_ON = cyc == true
-		-- (2.6.5) the slot plan on top of the walk (Net.ChannelSlots, on in the game: LIVE past WuberNet, standbys, drivers
+		-- (2.6.5) the slot plan on top of the walk (Net.ChannelSlots, on in the game: LIVE past WappiNet, standbys, drivers
 		-- only): opts.channelSlots or w.channelSlots = true; the walk's own tests keep the one current name.
 		local slots = opts.channelSlots
 		if slots == nil then slots = self.channelSlots end
@@ -9358,7 +9361,7 @@ end
 H.AT_SERVER = { ["addon whisper"] = true, ["addon channel"] = true, ["addon group"] = true, ["addon guild"] = true, invite = true, ["accept group"] = true }
 -- A /reload: the same character, fresh addons, saved variables kept.
 -- swap (the /reload proof): the player replaced the addon's folder while the game ran. swap.addonDirs = where the files are
--- now, swap.rewrite = changed sources, swap.tocOrder = { Wuber = files }; the game still knows only the files it knew before
+-- now, swap.rewrite = changed sources, swap.tocOrder = { Wappi = files }; the game still knows only the files it knew before
 -- (client.knownFiles, or swap.knownFiles for a window that had none).
 -- swap.savedAfterFiles, swap.throughDisk(v): how the saved variables come back; swap.simple: no test default is put into them.
 function World:reload(client, swap)
@@ -9367,7 +9370,7 @@ function World:reload(client, swap)
 	if client.alive then client:fire("PLAYER_LOGOUT") end
 	local saved = {}
 	for _, addon in ipairs(client.allAddons or client.addons) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+		local sv = addon == "Wappi" and "WappiDB" or (addon .. "DB")
 		local v = rawget(client.env, sv)
 		if v == nil then v = client.saved[addon] end -- an addon switched off keeps its saved data on disk
 		if swap.throughDisk then v = swap.throughDisk(v) end -- (what the game's saved file keeps of it)
@@ -9397,7 +9400,7 @@ function World:logout(client)
 	self.savedOf = self.savedOf or {}
 	local saved = {}
 	for _, addon in ipairs(client.allAddons or client.addons) do
-		saved[addon] = rawget(client.env, addon == "Wuber" and "WuberDB" or (addon .. "DB"))
+		saved[addon] = rawget(client.env, addon == "Wappi" and "WappiDB" or (addon .. "DB"))
 	end
 	self.savedOf[p.name] = saved
 	self:closeClient(client, true)
@@ -9413,7 +9416,7 @@ end
 
 -- The key bound with SetOverrideBindingClick is pressed: the button is clicked by it.
 -- The player sets a key in the game's own Key Bindings list for a binding of Bindings.xml ("name" as in the file,
--- e.g. "CLICK WuberDriveButton:LeftButton"); nil clears the key. False when the file has no such binding.
+-- e.g. "CLICK WappiDriveButton:LeftButton"); nil clears the key. False when the file has no such binding.
 function Client:setGameKey(k, name)
 	for _, b in ipairs(self.gameBindings or {}) do
 		if b.name == name then self.gameKeys[k] = name return true end
@@ -9500,7 +9503,7 @@ function World:openTaxi(client, nodes, frame)
 	-- the game shows its map frame before addons hear the event (its OnShow runs, event or not)
 	if frame then frame:Show() end
 	-- (REC 22 Nov: 18 flight-map closes on the real client, no TAXIMAP_OPENED at all) w.noTaxiOpened = true
-	-- opens the map without it (default off: Wuber still depends on the event)
+	-- opens the map without it (default off: Wappi still depends on the event)
 	if not self.noTaxiOpened then H.rule("event.taximap-opened") client:fire("TAXIMAP_OPENED", 1) end
 end
 
@@ -9609,11 +9612,11 @@ do
 end
 
 -- The taint guard (tests/fakegame/taint-allow.lua; the idea from another addon's fake client, lesson 16 of the Polestar notes, no code taken).
--- The fake game fails a test when Wuber's code (a) writes into one of the game's own tables, (b) replaces a game global, (c) writes a field
+-- The fake game fails a test when Wappi's code (a) writes into one of the game's own tables, (b) replaces a game global, (c) writes a field
 -- of a game frame (a hook by direct assignment instead of hooksecurefunc) or (d) creates or moves a frame under a game window, unless
 -- the case is in the allow file with a reason. (a), (b) and (c) are found by comparing with a copy made before the addons loaded, at
 -- clean(w) and at the end of every test; (d) at the moment it happens, with the addon line. A client that replays old code (client.rewrite)
--- is not judged. WUBER_TAINT_LOG=<file> appends every case seen (discovery).
+-- is not judged. WAPPI_TAINT_LOG=<file> appends every case seen (discovery).
 do
 	local src = debug.getinfo(1, "S").source:gsub("^@", ""):gsub("\\", "/")
 	local allowPath = (src:match("^(.*)/[^/]*$") or ".") .. "/fakegame/taint-allow.lua"
@@ -9631,7 +9634,7 @@ do
 	end
 	TG.allow = TG.load()
 	local function copy(t) local o = {} for k, v in pairs(t) do o[k] = v end return o end
-	-- Wuber's file and line now running (the first code that is neither C nor the harness); nil for a test or another addon
+	-- Wappi's file and line now running (the first code that is neither C nor the harness); nil for a test or another addon
 	local function addonCaller()
 		for level = 3, 60 do
 			local info = debug.getinfo(level, "Sl")
@@ -9641,7 +9644,7 @@ do
 				for name, dir in pairs(H.ADDONS) do
 					local at = srcf:find(dir:gsub("\\", "/"), 1, true)
 					if at then
-						if not name:find("^Wuber") then return nil end
+						if not name:find("^Wappi") then return nil end
 						return name .. "/" .. srcf:sub(at + #dir + 1) .. ":" .. tostring(info.currentline)
 					end
 				end
@@ -9652,7 +9655,7 @@ do
 	local function judged(client) return client and client.world and client.taintSnap and not client.rewrite end
 	local function report(client, key, msg)
 		client.taintSeen = client.taintSeen or {}
-		local log = os.getenv("WUBER_TAINT_LOG")
+		local log = os.getenv("WAPPI_TAINT_LOG")
 		if log and log ~= "" and not client.taintSeen[key] then
 			local f = io.open(log, "a")
 			if f then f:write(key, "\n") f:close() end
@@ -9711,7 +9714,7 @@ do
 		if not judged(client) then return end
 		local snap, allow = client.taintSnap, TG.allow
 		for k, who in pairs(client.globalWrites or {}) do
-			if client.before[k] and who ~= "harness" and who:find("^Wuber") and not allow.globals[k] then
+			if client.before[k] and who ~= "harness" and who:find("^Wappi") and not allow.globals[k] then
 				report(client, "global | " .. k, "addon code replaced the game's global " .. tostring(k) .. " (" .. who .. ")")
 			end
 		end
@@ -9793,7 +9796,7 @@ function H.loadProbeFixture(dir)
 end
 H.loadProbeFixture(here .. "/fixtures/probe")
 
-if os.getenv("WUBER_SURFACE") == "1" then -- (surface guard hook 3/3) opt-in
+if os.getenv("WAPPI_SURFACE") == "1" then -- (surface guard hook 3/3) opt-in
 	-- (#455) next to this file, as lib/srctext.lua above: tools/coverage-map.lua loads the harness with arg[0] in tools/
 	local self = (debug.getinfo(1, "S").source or ""):gsub("^@", ""):gsub("\\", "/")
 	local dir = self:match("^(.*)/[^/]*$") or here

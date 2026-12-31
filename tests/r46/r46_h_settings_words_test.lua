@@ -19,7 +19,7 @@ end
 local function tipOf(r, w, ctl)
 	local f, t = ctl, nil
 	while f and not t do
-		t = f.wuberTip
+		t = f.wappiTip
 		f = (not t) and f.GetParent and f:GetParent() or nil
 	end
 	ok(t, "the control has a tooltip")
@@ -31,11 +31,11 @@ test("r46 h: Share notes is in Settings and the typed command turns it off and o
 	ok(c["drive.shareNotes"] ~= nil, "row in Settings")
 	r.W.UI.OpenSettings("driving") -- (a page nobody sees is brought up to date when it is shown)
 	w:advance(1)
-	r:slash("/wuber drive sharenotes off")
+	r:slash("/wappi drive sharenotes off")
 	eq(r.W.Drive.opts().shareNotes, false, "off, saved")
 	eq(c["drive.shareNotes"].on, false, "switch synced off")
 	ok(r:said("Sharing notes with your own accounts: off%."), "and it says so")
-	r:slash("/wuber drive sharenotes on")
+	r:slash("/wappi drive sharenotes on")
 	eq(r.W.Drive.opts().shareNotes, true, "on again")
 	eq(c["drive.shareNotes"].on, true, "switch synced on")
 	T.clean(w)

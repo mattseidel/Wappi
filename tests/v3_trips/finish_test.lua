@@ -58,7 +58,7 @@ test("v3 trips finish: three habits beside each other, each with its name in one
 		for _, f in ipairs(tr.habits) do
 			if f:IsVisible() then
 				n = n + 1
-				ok(oneLine(W, f.label), f.label.wuberText .. " " .. W.Theme.FitWidth(f.label, f.label.wuberText) .. " in " .. f:GetWidth() .. (wide and " wide" or "") .. " " .. f.label:GetStringWidth())
+				ok(oneLine(W, f.label), f.label.wappiText .. " " .. W.Theme.FitWidth(f.label, f.label.wappiText) .. " in " .. f:GetWidth() .. (wide and " wide" or "") .. " " .. f.label:GetStringWidth())
 			end
 		end
 		eq(n, 3, "control: all of them")
@@ -67,7 +67,7 @@ test("v3 trips finish: three habits beside each other, each with its name in one
 			W.db.scale = scale
 			W.Fire("SETTINGS", "scale")
 			w:advance(2)
-			for _, f in ipairs(tr.habits) do ok(oneLine(W, f.label), f.label.wuberText .. " at " .. scale .. (wide and " wide" or "")) end
+			for _, f in ipairs(tr.habits) do ok(oneLine(W, f.label), f.label.wappiText .. " at " .. scale .. (wide and " wide" or "")) end
 		end
 		done(w)
 	end
@@ -122,7 +122,7 @@ test("v3 recap finish: the month's card says it in one line in both widths", fun
 	for _, wide in ipairs({ false, true }) do
 		local w, W, tr = rider(12, { wide = wide, day = 3 })
 		ok(tr.wrapCard and tr.wrapCard:IsVisible(), "control: the card")
-		ok(oneLine(W, tr.wrapCard.title), "one line: " .. tr.wrapCard.title.wuberText)
+		ok(oneLine(W, tr.wrapCard.title), "one line: " .. tr.wrapCard.title.wappiText)
 		done(w)
 	end
 end) end)

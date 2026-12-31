@@ -18,7 +18,7 @@ test("r32 m2: back from Customers, the secure Advertise button is over its pill 
 	-- the first advert went out with Go; let the 15 minute wait pass so Advertise is allowed
 	w:advance(16 * 60)
 	w:advance(1.5)
-	local btn = d.env.WuberAdvertButton
+	local btn = d.env.WappiAdvertButton
 	ok(btn and H.visible(btn), "the Advertise button is over its pill before leaving the console")
 	d.W.Driver.ShowScreen("customers")
 	w:advance(1)

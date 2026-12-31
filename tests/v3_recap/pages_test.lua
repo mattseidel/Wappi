@@ -34,9 +34,9 @@ local function done(w)
 	eq(#w.errors, 0, "no Lua errors: " .. tostring(w.errors[1]))
 	T.clean(w)
 end
-local function words(fs) return fs:IsVisible() and (fs.wuberText or fs:GetText()) or nil end
+local function words(fs) return fs:IsVisible() and (fs.wappiText or fs:GetText()) or nil end
 
-test("v3 recap page: every slide has one large number and Wuber's name; the portal stands still until the last", function()
+test("v3 recap page: every slide has one large number and Wappi's name; the portal stands still until the last", function()
 	local w, _, W, Mod = october()
 	ok(Mod.Open(2026, 10))
 	w:advance(1)
@@ -49,8 +49,8 @@ test("v3 recap page: every slide has one large number and Wuber's name; the port
 		local shown = 0
 		for _, fs in ipairs(st.slide.number.sizes) do if fs:IsVisible() then shown = shown + 1 end end
 		eq(shown, 1, "one of its two sizes")
-		ok(st.brand.crest:IsVisible() and st.brand.word:IsVisible(), "Wuber's crest and name")
-		eq(words(st.brand.site), "wuber.io")
+		ok(st.brand.crest:IsVisible() and st.brand.word:IsVisible(), "Wappi's crest and name")
+		eq(words(st.brand.site), "github.com/mattseidel/Wappi")
 		if not e.summary then
 			eq(st.slide.emblem:GetTop(), top or st.slide.emblem:GetTop(), "slide " .. i .. ": the portal's place")
 			eq(st.slide.emblem:GetWidth(), ring or st.slide.emblem:GetWidth(), "slide " .. i .. ": its size")
@@ -166,10 +166,10 @@ test("v3 recap week: a rider's and a driver's full week fits on the card without
 	local c = Mod.Card()
 	eq(c.column.scroll.max, 0, "nothing below the edge, at the game's largest scale")
 	ok(c:GetBottom() >= 0 and c:GetTop() <= 768, "whole on the screen")
-	eq(words(c.heading), "Your week on Wuber")
+	eq(words(c.heading), "Your week on Wappi")
 	eq(words(c.top.value), "23")
 	eq(words(c.top.label), "Summons done")
-	eq(words(c.brand.site), "wuber.io")
+	eq(words(c.brand.site), "github.com/mattseidel/Wappi")
 	local shown = 0
 	for _, m in ipairs(c.medals) do if m:IsVisible() then shown = shown + 1 end end
 	eq(shown, 3, "three medals")

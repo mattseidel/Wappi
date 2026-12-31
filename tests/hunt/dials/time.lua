@@ -1,5 +1,5 @@
 -- Hunt dial file (tests/hunt/README.md): the date. Owner: WORLD.
--- What Wuber keys on the date, found by reading the code: the rider's Wrapped card (due in the first 10 days of a
+-- What Wappi keys on the date, found by reading the code: the rider's Wrapped card (due in the first 10 days of a
 -- month for the month before, Core/Wrapped.lua, UI/Rider/Wrapped.lua: date("*t")), the driver's earnings by hour,
 -- weekday and day (Drive/Log.lua, UI/Driver/Earnings.lua), the gifted stamp per customer (Drive/Book.lua), shared flight prices older than 90 days
 -- (Core/Flights.lua), the phone's own clock, and every "at" stamp in the saved data.

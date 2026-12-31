@@ -1,6 +1,6 @@
 -- Two Warlocks in one crew: a Warlock who is told CLICK THE PORTAL instead of taking the next rider reads why, in one short reason
--- after the click itself; /wuber debug says the same with the number of crew clickers counted here. In the crew of a driver with an
--- older Wuber who has the next rider off, only /wuber debug tells: the button reads as before (3.0.0: nobody can change it here).
+-- after the click itself; /wappi debug says the same with the number of crew clickers counted here. In the crew of a driver with an
+-- older Wappi who has the next rider off, only /wappi debug tells: the button reads as before (3.0.0: nobody can change it here).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local Old = dofile(T.dir .. "/lib/old_ways.lua")
@@ -14,7 +14,7 @@ local CLICK = "right-click the portal (Ana is casting)"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Ana drives, Bea is the second Warlock, Bob and Cam stand there. opts: off (Ana has an older Wuber with it off), crew (the clickers
+-- Ana drives, Bea is the second Warlock, Bob and Cam stand there. opts: off (Ana has an older Wappi with it off), crew (the clickers
 -- who are in the crew; default both), summoners (Ana's saved list), caster, shards (Bea's), version (Ana's window says so), before(w, ana, bea)
 local function portalUp(opts)
 	local w = H.NewWorld({ locale = opts.locale })
@@ -24,13 +24,13 @@ local function portalUp(opts)
 	local function saved(me)
 		local crew = { { name = me == ANA and BEA or ANA, role = "lock", app = true } }
 		for _, n in ipairs(crewed) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true,
+		return { Wappi = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true,
 			summoners = me == ANA and opts.summoners or nil, caster = me == ANA and opts.caster or nil } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(ANA),
 		prepare = opts.prepareAna })
 	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", shards = opts.shards or 10, saved = saved(BEA) })
-	if opts.version then ana.W.WireVersion = function() return opts.version end end -- stub: an older Wuber's version on the wire
+	if opts.version then ana.W.WireVersion = function() return opts.version end end -- stub: an older Wappi's version on the wire
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = FAR, class = "ROGUE" }) end
 	w:group({ ANA, BEA, BOB, CAM, DAN, EVE })
@@ -42,7 +42,7 @@ local function portalUp(opts)
 	w:advance(6)
 	if opts.before then opts.before(w, ana, bea) end
 	ana.W.Drive.Button.Refresh()
-	ana:clickOn(ana.env.WuberDriveButton)
+	ana:clickOn(ana.env.WappiDriveButton)
 	w:advance(2)
 	return w, ana, bea
 end
@@ -52,7 +52,7 @@ local function reads(c, why, note)
 	eq(p.title, "CLICK THE PORTAL", note)
 	eq(p.sub, CLICK .. (why and (" · " .. why) or ""), note)
 	c.W.Drive.Button.Refresh()
-	eq(c.env.WuberDriveButton.sub.wuberText, p.sub, "the button shows it")
+	eq(c.env.WappiDriveButton.sub.wappiText, p.sub, "the button shows it")
 end
 
 local function debugSays(c, count, why)
@@ -72,10 +72,10 @@ test("why click: only one clicker is in the crew, the other is only in the group
 	T.clean(w)
 end)
 
-test("why click: the crew leader has an older Wuber and it off there: the button claims nothing; switched on by the leader: the next rider", function()
+test("why click: the crew leader has an older Wappi and it off there: the button claims nothing; switched on by the leader: the next rider", function()
 	local w, ana, bea = portalUp({ off = true })
 	reads(bea, nil)
-	debugSays(bea, 2, "the crew leader has an older Wuber that takes one rider after the other")
+	debugSays(bea, 2, "the crew leader has an older Wappi that takes one rider after the other")
 	Old.switch(ana, true)
 	w:advance(2)
 	eq(bea.W.Drive.Plan().title, "Summon Eve")
@@ -83,16 +83,16 @@ test("why click: the crew leader has an older Wuber and it off there: the button
 	T.clean(w)
 end)
 
-test("why click: the crew leader's Wuber is older than the setting (only when its version was heard)", function()
+test("why click: the crew leader's Wappi is older than the setting (only when its version was heard)", function()
 	local w, _, bea = portalUp({ off = true, version = "2.7.4" })
 	reads(bea, nil)
-	debugSays(bea, 2, "the crew leader's Wuber is older than 2.7.5")
+	debugSays(bea, 2, "the crew leader's Wappi is older than 2.7.5")
 	bea.W.Drive.peers[key(ANA)].version = "?"
-	debugSays(bea, 2, "the crew leader has an older Wuber that takes one rider after the other")
+	debugSays(bea, 2, "the crew leader has an older Wappi that takes one rider after the other")
 	T.clean(w)
 end)
 
-test("why click: nothing heard of the crew leader's settings yet: nothing is claimed on the button, /wuber debug says so", function()
+test("why click: nothing heard of the crew leader's settings yet: nothing is claimed on the button, /wappi debug says so", function()
 	local w, _, bea = portalUp({ off = true })
 	bea.W.Drive.ClearTakeNext()
 	reads(bea, nil)
@@ -132,14 +132,14 @@ test("why click: the one the driver can change first: too few clickers before an
 	T.clean(w)
 end)
 
-test("why click: off with the crew leader and too few clickers: the line is as it was, word for word; /wuber debug has the count", function()
+test("why click: off with the crew leader and too few clickers: the line is as it was, word for word; /wappi debug has the count", function()
 	local w, _, bea = portalUp({ off = true, crew = { BOB } })
 	reads(bea, nil)
-	debugSays(bea, 1, "the crew leader has an older Wuber that takes one rider after the other")
+	debugSays(bea, 1, "the crew leader has an older Wappi that takes one rider after the other")
 	T.clean(w)
 end)
 
-test("why click: a saved switch of an older Wuber on this window changes nothing: on or off, the button claims nothing", function()
+test("why click: a saved switch of an older Wappi on this window changes nothing: on or off, the button claims nothing", function()
 	for _, v in ipairs({ true, false }) do
 		local w, _, bea = portalUp({ off = true, before = function(_, _, b) b.W.Drive.opts().takeNextRider = v end })
 		reads(bea, nil)
@@ -147,7 +147,7 @@ test("why click: a saved switch of an older Wuber on this window changes nothing
 	end
 end)
 
-test("why click: a whisper that is due keeps its place in the line: the reason is left to /wuber debug", function()
+test("why click: a whisper that is due keeps its place in the line: the reason is left to /wappi debug", function()
 	local w, _, bea = portalUp({ crew = { BOB } })
 	local DR = bea.W.Drive
 	DR.Pending = function() return { { c = DR.customers[key(EVE)], kind = "price" } } end -- stub: a price whisper due right now
@@ -166,7 +166,7 @@ test("why click: stream mode hides the crew leader's name", function()
 	T.clean(w)
 end)
 
-test("why click: /wuber debug on a Warlock alone: no reason, no error", function()
+test("why click: /wappi debug on a Warlock alone: no reason, no error", function()
 	local w = H.NewWorld({})
 	local c = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 3 })
 	w:advance(2)
@@ -201,7 +201,7 @@ for _, loc in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "
 		local d = T.driver(w, T.ANITA, { spot = SPOT, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 })
 		w:advance(15)
 		local W, DR = d.W, d.W.Drive
-		local b, Th = d.env.WuberDriveButton, W.Theme
+		local b, Th = d.env.WappiDriveButton, W.Theme
 		local LONG = "Bartholomewz"
 		local click = W.Lf("right-click the portal (%s is casting)", LONG)
 		local bad, seen = {}, {}
@@ -215,7 +215,7 @@ for _, loc in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "
 				DR.Plan = function() return { marks = {}, color = "alert", title = W.L["CLICK THE PORTAL"], sub = sub, subMin = "caption" } end -- stub: the words alone, one reason at a time
 				DR.Button.Refresh()
 				DR.Plan = real
-				local px = b.sub.wuberPx or b.sub.wuberBase
+				local px = b.sub.wappiPx or b.sub.wappiBase
 				if px < Th.SIZE.caption or loc == "enUS" and px < Th.SIZE.body then bad[#bad + 1] = where .. " " .. id .. ": shrunk to " .. px .. ": " .. sub end
 				if b.sub:IsTruncated() then bad[#bad + 1] = where .. " " .. id .. ": cut: " .. sub end
 			end
@@ -224,7 +224,7 @@ for _, loc in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "
 		T.openDrive(d)
 		look("docked")
 		DR.Button.Refresh()
-		eq(b.sub.wuberMin, Th.SIZE.body, "the next words: the line's own size again")
+		eq(b.sub.wappiMin, Th.SIZE.body, "the next words: the line's own size again")
 		eq(#bad, 0, "\n" .. table.concat(bad, "\n"))
 		local n = 0
 		for _ in pairs(seen) do n = n + 1 end

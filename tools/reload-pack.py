@@ -1,16 +1,16 @@
-"""Writes the released versions the /reload proof starts from (tests/reload/, tests/lib/oldwuber.lua).
+"""Writes the released versions the /reload proof starts from (tests/reload/, tests/lib/oldwappi.lua).
 
-A player who updates while the game runs and types /reload goes from a RELEASED Wuber to this tree's. The proof plays the
-first half of the ride with the released code itself, so the packs hold it: tests/fixtures/reload/wuber-<version>.pack.
+A player who updates while the game runs and types /reload goes from a RELEASED Wappi to this tree's. The proof plays the
+first half of the ride with the released code itself, so the packs hold it: tests/fixtures/reload/wappi-<version>.pack.
 
   python tools/reload-pack.py --add 2.9.5      write (or write again) the pack of a released tag (v2.9.5)
   python tools/reload-pack.py --check          every pack is exactly what its tag gives, and a new pack is needed or not
   python tools/reload-pack.py --report         what this tree adds to each packed version: code, pictures, changed pictures
 
 A pack is one text file (no archive, so git can compare two versions and a reader can search them):
-  wuber-pack 1
+  wappi-pack 1
   version <x.y.z>
-  text <lines> <path>     then that many lines: Wuber.toc, Bindings.xml and each code file, in .toc order.
+  text <lines> <path>     then that many lines: Wappi.toc, Bindings.xml and each code file, in .toc order.
                           Comments are blanked (same line numbers, the same byte code: --check compiles both).
   empty <path>            a language file: the proof plays in English, where they only register themselves
   file <blob> <path>      any other file of the addon (pictures, sounds, fonts): its name is what the game knew
@@ -29,11 +29,11 @@ def git(*args, text=True):
 
 
 def blobs(ref):
-    """path under Wuber/ -> blob id"""
+    """path under Wappi/ -> blob id"""
     out = {}
-    for line in git("ls-tree", "-r", ref, "Wuber").splitlines():
+    for line in git("ls-tree", "-r", ref, "Wappi").splitlines():
         meta, path = line.split("\t", 1)
-        out[path[len("Wuber/"):]] = meta.split()[2]
+        out[path[len("Wappi/"):]] = meta.split()[2]
     return out
 
 
@@ -93,8 +93,8 @@ def tidy(src):
 def build(version):
     ref = "v" + version
     tree = blobs(ref)
-    toc = git("show", ref + ":Wuber/Wuber.toc")
-    out = ["wuber-pack 1", "version " + version]
+    toc = git("show", ref + ":Wappi/Wappi.toc")
+    out = ["wappi-pack 1", "version " + version]
 
     def put(path, text):
         if not text.endswith("\n"):
@@ -103,17 +103,17 @@ def build(version):
         out.append("text %d %s" % (len(lines), path))
         out.extend(lines)
 
-    put("Wuber.toc", toc)
+    put("Wappi.toc", toc)
     if "Bindings.xml" in tree:
-        put("Bindings.xml", git("show", ref + ":Wuber/Bindings.xml"))
+        put("Bindings.xml", git("show", ref + ":Wappi/Bindings.xml"))
     listed = toc_files(toc)
     for path in listed:
         if path.startswith("Locales/"):
             out.append("empty " + path)
         else:
-            put(path, tidy(blank_comments(git("show", ref + ":Wuber/" + path))))
+            put(path, tidy(blank_comments(git("show", ref + ":Wappi/" + path))))
     for path in sorted(tree):
-        if path not in listed and path not in ("Wuber.toc", "Bindings.xml"):
+        if path not in listed and path not in ("Wappi.toc", "Bindings.xml"):
             out.append("file %s %s" % (tree[path][:12], path))
     return "\n".join(out) + "\n"
 
@@ -122,12 +122,12 @@ def same_code(version, pack):
     """the packed code compiles to the same byte code as the tag's (names and line numbers included)"""
     files = read_pack(pack)["text"]
     bad = []
-    lua = os.environ.get("WUBER_LUA") or shutil.which("lua5.1") or shutil.which("lua5.1.exe") or "lua5.1"
+    lua = os.environ.get("WAPPI_LUA") or shutil.which("lua5.1") or shutil.which("lua5.1.exe") or "lua5.1"
     with tempfile.TemporaryDirectory() as tmp:
         names = [p for p in files if p.endswith(".lua")]
         for i, p in enumerate(names):
             with open(os.path.join(tmp, "a%d" % i), "wb") as f:
-                f.write(git("show", "v%s:Wuber/%s" % (version, p), text=False))
+                f.write(git("show", "v%s:Wappi/%s" % (version, p), text=False))
             with open(os.path.join(tmp, "b%d" % i), "wb") as f:
                 f.write(files[p].encode("utf-8"))
         with open(os.path.join(tmp, "cmp.lua"), "w") as f:
@@ -142,13 +142,13 @@ def same_code(version, pack):
 
 
 def pack_path(version):
-    return os.path.join(PACKS, "wuber-%s.pack" % version)
+    return os.path.join(PACKS, "wappi-%s.pack" % version)
 
 
 def packs():
     out = []
     for name in sorted(os.listdir(PACKS)):
-        m = re.fullmatch(r"wuber-(\d+\.\d+\.\d+)\.pack", name)
+        m = re.fullmatch(r"wappi-(\d+\.\d+\.\d+)\.pack", name)
         if m:
             out.append(m.group(1))
     return out
@@ -176,12 +176,12 @@ def read_pack(path):
 
 def report():
     here = blobs("HEAD")
-    code_now = toc_files(git("show", "HEAD:Wuber/Wuber.toc"))
+    code_now = toc_files(git("show", "HEAD:Wappi/Wappi.toc"))
     for v in packs():
         d = read_pack(pack_path(v))
-        old_code = set(toc_files(d["text"]["Wuber.toc"]))
+        old_code = set(toc_files(d["text"]["Wappi.toc"]))
         new_code = [p for p in code_now if p not in old_code]
-        other = {p: b for p, b in here.items() if p not in code_now and p not in ("Wuber.toc", "Bindings.xml")}
+        other = {p: b for p, b in here.items() if p not in code_now and p not in ("Wappi.toc", "Bindings.xml")}
         new = sorted(p for p in other if p not in d["file"])
         changed = sorted(p for p, b in other.items() if p in d["file"] and not b.startswith(d["file"][p]))
         print("from %s: %d new code files, %d new pictures and other files, %d changed ones" % (v, len(new_code), len(new), len(changed)))
@@ -196,10 +196,10 @@ def check(new_later=False):
     if not have:
         print("reload-pack: no packs in tests/fixtures/reload")
         return 1
-    with open(os.path.join(ROOT, "tests", "lib", "oldwuber.lua"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "tests", "lib", "oldwappi.lua"), encoding="utf-8") as f:
         used = re.findall(r'"([\d.]+)"', re.search(r"^Old\.versions = \{(.*)\}", f.read(), re.M).group(1))
     if sorted(used) != have:
-        print("reload-pack: packs are %s, Old.versions in tests/lib/oldwuber.lua says %s" % (", ".join(have), ", ".join(used)))
+        print("reload-pack: packs are %s, Old.versions in tests/lib/oldwappi.lua says %s" % (", ".join(have), ", ".join(used)))
         bad += 1
     for v in have:
         try:
@@ -211,7 +211,7 @@ def check(new_later=False):
         with open(pack_path(v), encoding="utf-8", newline="") as f:
             got = f.read()
         if got != want:
-            print("reload-pack: tests/fixtures/reload/wuber-%s.pack is not what v%s gives" % (v, v))
+            print("reload-pack: tests/fixtures/reload/wappi-%s.pack is not what v%s gives" % (v, v))
             bad += 1
         differ = same_code(v, pack_path(v))
         for p in differ:
@@ -219,11 +219,11 @@ def check(new_later=False):
             bad += 1
         if got == want and not differ:
             print("reload-pack: %s is exactly v%s" % (v, v))
-    lists = {tuple(toc_files(read_pack(pack_path(v))["text"]["Wuber.toc"])) for v in have}
+    lists = {tuple(toc_files(read_pack(pack_path(v))["text"]["Wappi.toc"])) for v in have}
     for tag in git("tag", "--list", "v*").split():
         m = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", tag)
         if m and tuple(map(int, m.groups())) >= FIRST:
-            if tuple(toc_files(git("show", tag + ":Wuber/Wuber.toc"))) not in lists:
+            if tuple(toc_files(git("show", tag + ":Wappi/Wappi.toc"))) not in lists:
                 print("reload-pack: %s has a file list no pack covers: python tools/reload-pack.py --add %s" % (tag, tag[1:]))
                 bad += 0 if new_later else 1
     return 1 if bad else 0
@@ -244,7 +244,7 @@ def main():
         os.makedirs(PACKS, exist_ok=True)
         with open(pack_path(a.add), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
-        print("wrote tests/fixtures/reload/wuber-%s.pack (%d KB)" % (a.add, len(text) // 1024))
+        print("wrote tests/fixtures/reload/wappi-%s.pack (%d KB)" % (a.add, len(text) // 1024))
         return 0
     if a.report:
         report()

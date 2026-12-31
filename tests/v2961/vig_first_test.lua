@@ -1,9 +1,9 @@
 -- 3.0.0: a VIG mark is a look. From 2.9.8 to 2.9.33 a proven VIG was asked, named and picked first, also when they asked more; now the
--- mark moves nobody, up or down, in any list, booking, fare or pick of Wuber's own: whoever holds it goes by the price like everybody.
+-- mark moves nobody, up or down, in any list, booking, fare or pick of Wappi's own: whoever holds it goes by the price like everybody.
 -- What counts as before: open before busy before paused, heard first-hand before told, who let this player down goes back, the rider's
--- favourites, WUBER HOUR. The fare said before the click is the fare of the driver who is asked, and nobody dearer is asked after them.
+-- favourites, WAPPI HOUR. The fare said before the click is the fare of the driver who is asked, and nobody dearer is asked after them.
 -- The lists as they were: tests/ride/vig_first_test.lua. (3.0.0: the lowest fare is 1g, so every fare here is twice as high as in 2.9.8; a
--- fare under it, as WUBER HOUR's outside the hour, stands last: tests/net/quiet_price_test.lua.) Loaded by tests/run.lua with its helper table T;
+-- fare under it, as WAPPI HOUR's outside the hour, stands last: tests/net/quiet_price_test.lua.) Loaded by tests/run.lua with its helper table T;
 -- lua tests/run.lua "298 vig first"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -153,7 +153,7 @@ for _, home in ipairs({ false, true }) do
 		local button = home and s.home.where.go or s.confirm.request
 		local text = home and button.sub:GetText() or button.label:GetText()
 		ok(text:find("1g", 1, true) and not text:find("80s", 1, true), "the button says the lowest fare: " .. text)
-		eq(r:topAt(button), r.env.WuberRequestButton, "setup: the secure button takes the click")
+		eq(r:topAt(button), r.env.WappiRequestButton, "setup: the secure button takes the click")
 		all(true) -- (a second VIG and somebody else, both dearer than the button said, just before the click)
 		r:clickOn(button)
 		w:advance(1)
@@ -224,8 +224,8 @@ test("298 vig first: with riders waiting or ahead, no seat, or free: a VIG goes 
 		eq(best.name, "Plain Aa", what .. ": on a screen's view")
 		eq(W.UI.Drivers()[4].name, VIG, what .. ": last in the driver list")
 		eq(W.UI.Drivers(nil, "price")[4].name, VIG, what .. ": and in the list by the price")
-		-- (3.0.0: "best" is whom Wuber picks by itself, no longer the list)
-		eq(W.UI.Drivers(nil, "best")[1].name, "Plain Aa", what .. ": Wuber itself picks who is asked first")
+		-- (3.0.0: "best" is whom Wappi picks by itself, no longer the list)
+		eq(W.UI.Drivers(nil, "best")[1].name, "Plain Aa", what .. ": Wappi itself picks who is asked first")
 		eq(W.DriverList.Sorted("ready")[4].name, VIG, what .. ": and in Ready now")
 		vig(w, r, VIG, 18000, { f = { [9] = "" } })
 		eq(names(W.DriverList.OpenFor(SPOT)), "Plain Aa,Plain Bb,Plain Cc," .. VIG, what .. ": free again: still by the price")
@@ -314,14 +314,14 @@ test("298 vig first: a VIG above 10 gold is not asked and not named", function()
 	T.clean(w)
 end)
 
-test("298 vig first: WUBER HOUR: the hour's drivers come first, a VIG goes by the price", function()
+test("298 vig first: WAPPI HOUR: the hour's drivers come first, a VIG goes by the price", function()
 	local w, r = rider(9)
 	local clock = { 16, 30 }
 	r.env.GetGameTime = function() return clock[1], clock[2] end
 	say(w, r, "Hour Hh", 6700, { f = HOUR })
 	say(w, r, "Plain Aa", 10000)
 	vig(w, r, VIG, 18000)
-	eq(row(r, "Hour Hh").wuberHour, true, "setup: the hour's mark counts")
+	eq(row(r, "Hour Hh").wappiHour, true, "setup: the hour's mark counts")
 	eq(plan(r), "Hour Hh,Plain Aa," .. VIG, "the hour's driver, then by the price")
 	eq(tile(r), 6700, "the tile says the hour's fare")
 	eq(named(r), "Hour Hh", "the fare to name")
@@ -333,7 +333,7 @@ test("298 vig first: WUBER HOUR: the hour's drivers come first, a VIG goes by th
 end)
 
 ---------------------------------------------------------------------------
--- Wherever Wuber picks one driver by itself
+-- Wherever Wappi picks one driver by itself
 ---------------------------------------------------------------------------
 
 test("298 vig first: the news of a watched place names the cheapest", function()
@@ -368,7 +368,7 @@ test("298 vig first: the small card at a flight master and the minimap button ta
 	local lines
 	local real = W.Theme.TipShow
 	W.Theme.TipShow = function(_, _, l) lines = l end
-	local b = r.env.WuberMinimapButton
+	local b = r.env.WappiMinimapButton
 	b:GetScript("OnEnter")(b)
 	W.Theme.TipShow = real
 	local text = {}

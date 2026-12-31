@@ -19,7 +19,7 @@ local LABELS = { ["Driving: most used"] = true, ["Alerts"] = true, ["Your badge"
 	["Sound"] = true, ["Effects"] = true, ["This window"] = true }
 test("d1 f: Settings section labels are not gold or violet", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	w:advance(2)
 	local W = c.W
 	W.UI.Toggle(true)

@@ -1,8 +1,8 @@
 # CI overflow: the heavy checks on borrowed runners
 
-WuberAddon's own runners run 40 jobs at once; the wuber-garage organisation's run 60. A run of a pull request into main
+WappiAddon's own runners run 40 jobs at once; the wappi-garage organisation's run 60. A run of a pull request into main
 or into a long branch (`tools/long-branches.txt`), or of a push to main, is split across both at the same time, whether or not either pool is busy: of its 33 heavy jobs, 13
-run at home (suite 7 of 18, layout 4 of 9, languages 2 of 5) and 20 in the repository wuber-garage/wuber-overflow (suite 11,
+run at home (suite 7 of 18, layout 4 of 9, languages 2 of 5) and 20 in the repository wappi-garage/wappi-overflow (suite 11,
 layout 5, layout-extra, languages 3). Both pools fill together and one run finishes sooner. quick, quick-changed, route,
 overflow-wait and all-checks always run at home.
 
@@ -35,7 +35,7 @@ checks-heavy.yml (until it is on main), a stale dispatcher heartbeat, and while 
 
 ## The switch
 
-Repository variable `CI_OVERFLOW` on WuberAddon/wuber (Settings > Secrets and variables > Actions > Variables):
+Repository variable `CI_OVERFLOW` on mattseidel/Wappi (Settings > Secrets and variables > Actions > Variables):
 
 - `off` (or no variable): everything runs on our own runners. The one switch back.
 - `on` or `always`: split.
@@ -46,6 +46,6 @@ it was more than 2 minutes old as a run started, that run stays home. Optional: 
 
 ## The garage gives way
 
-The garage's scoring loop reads a small file written every minute by a watcher on the maintainer's PC: while Wuber work is
+The garage's scoring loop reads a small file written every minute by a watcher on the maintainer's PC: while Wappi work is
 waiting or borrowing the organisation's runners, the garage starts no new scoring run (running ones finish) and looks again every minute. The
-watcher also cancels an overflow run whose Wuber run already ended. Neither can change a check's result.
+watcher also cancels an overflow run whose Wappi run already ended. Neither can change a check's result.

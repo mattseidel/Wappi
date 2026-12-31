@@ -5,8 +5,8 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 
--- guards Wuber/UI/Settings/Pages.lua:73 (if cond negated: mayTravel returns false when not wasShown or wide)
--- guards Wuber/UI/Settings/Pages.lua:77 (return true->false: mayTravel returns true when folded and shown)
+-- guards Wappi/UI/Settings/Pages.lua:73 (if cond negated: mayTravel returns false when not wasShown or wide)
+-- guards Wappi/UI/Settings/Pages.lua:77 (return true->false: mayTravel returns true when folded and shown)
 test("mutation b13 driver settings pages: mayTravel is true only when folded and already shown", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -22,8 +22,8 @@ test("mutation b13 driver settings pages: mayTravel is true only when folded and
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Pages.lua:170 (drop statement: options page shows combat warning and does not open settings)
--- guards Wuber/UI/Settings/Pages.lua:175 (drop statement: options page sets overOptions when clicked out of combat)
+-- guards Wappi/UI/Settings/Pages.lua:170 (drop statement: options page shows combat warning and does not open settings)
+-- guards Wappi/UI/Settings/Pages.lua:175 (drop statement: options page sets overOptions when clicked out of combat)
 test("mutation b13 driver settings pages: options page button warns in combat and opens settings out of combat", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -47,8 +47,8 @@ test("mutation b13 driver settings pages: options page button warns in combat an
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Pages.lua:259 (local n: creditsText formats pioneer drivers and riders)
--- guards Wuber/UI/Settings/Pages.lua:263 (return -> nil: creditsText returns formatted credits)
+-- guards Wappi/UI/Settings/Pages.lua:259 (local n: creditsText formats pioneer drivers and riders)
+-- guards Wappi/UI/Settings/Pages.lua:263 (return -> nil: creditsText returns formatted credits)
 test("mutation b13 driver settings pages: creditsText formats pioneer names and returns nil when empty", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -66,7 +66,7 @@ test("mutation b13 driver settings pages: creditsText formats pioneer names and 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Pages.lua:280 (if cond negated: sectionRanges includes only shown sections)
+-- guards Wappi/UI/Settings/Pages.lua:280 (if cond negated: sectionRanges includes only shown sections)
 test("mutation b13 driver settings pages: sectionRanges returns shown sections in order", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)

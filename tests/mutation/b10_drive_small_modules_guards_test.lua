@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/Cut.lua, Danger.lua, Rank.lua, Kitchen.lua,
+-- Mutation run guards for Wappi/Drive/Cut.lua, Danger.lua, Rank.lua, Kitchen.lua,
 -- Careful.lua, AutoLines.lua, and Places.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -23,9 +23,9 @@ local function setupCrew(spot1, spot2)
 	local w = T.newWorld()
 	local names = { "Ana Smith", "Bea Jones" }
 	local c1 = w:addClient("Ana Smith", { spot = spot1 or "Orgrimmar", class = "WARLOCK", faction = "Horde",
-		saved = { Wuber = crewSaved("Ana Smith", names, "Ana Smith") } })
+		saved = { Wappi = crewSaved("Ana Smith", names, "Ana Smith") } })
 	local c2 = w:addClient("Bea Jones", { spot = spot2 or spot1 or "Orgrimmar", class = "WARLOCK", faction = "Horde",
-		saved = { Wuber = crewSaved("Bea Jones", names, "Ana Smith") } })
+		saved = { Wappi = crewSaved("Bea Jones", names, "Ana Smith") } })
 	w:group(names)
 	w:advance(1)
 	c1.W.Drive.SetOpen(true)
@@ -35,8 +35,8 @@ end
 
 -- Drive.Rank
 
--- guards Wuber/Drive/Rank.lua:74 (cmp <->>=: RankCount clamps negative rank to 0)
--- guards Wuber/Drive/Rank.lua:87 (toNext calculation in RankInfo)
+-- guards Wappi/Drive/Rank.lua:74 (cmp <->>=: RankCount clamps negative rank to 0)
+-- guards Wappi/Drive/Rank.lua:87 (toNext calculation in RankInfo)
 test("mutation b10 drive: RankCount clamps negative values and RankInfo computes toNext", function()
 	local w, c, W, DR = setupDriver()
 	W.Char().rank = { n = -5, seen = {} }
@@ -50,13 +50,13 @@ test("mutation b10 drive: RankCount clamps negative values and RankInfo computes
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Rank.lua:105 (cmp ~=->==: heard rejects mismatched customer key)
--- guards Wuber/Drive/Rank.lua:108 (cmp ==->~=: heard rejects walked rider)
--- guards Wuber/Drive/Rank.lua:109 (if cond negated: heard rejects crew member)
--- guards Wuber/Drive/Rank.lua:110 (if cond negated: heard rejects never-rider)
--- guards Wuber/Drive/Rank.lua:114 (cmp ==->~=: heard counts rider at most once per day)
--- guards Wuber/Drive/Rank.lua:120 (swap or->and: heard prunes stale days from r.seen)
--- guards Wuber/Drive/Rank.lua:125 (swap and->or: DRIVE_RANK rungChanged only true when rung rises)
+-- guards Wappi/Drive/Rank.lua:105 (cmp ~=->==: heard rejects mismatched customer key)
+-- guards Wappi/Drive/Rank.lua:108 (cmp ==->~=: heard rejects walked rider)
+-- guards Wappi/Drive/Rank.lua:109 (if cond negated: heard rejects crew member)
+-- guards Wappi/Drive/Rank.lua:110 (if cond negated: heard rejects never-rider)
+-- guards Wappi/Drive/Rank.lua:114 (cmp ==->~=: heard counts rider at most once per day)
+-- guards Wappi/Drive/Rank.lua:120 (swap or->and: heard prunes stale days from r.seen)
+-- guards Wappi/Drive/Rank.lua:125 (swap and->or: DRIVE_RANK rungChanged only true when rung rises)
 test("mutation b10 drive: Rank Mod.heard enforces eligibility rules, daily cap, pruning, and rungChanged", function()
 	local w, c, W, DR = setupDriver()
 	local rankMod = W.Mod("Drive.Rank")
@@ -71,17 +71,17 @@ test("mutation b10 drive: Rank Mod.heard enforces eligibility rules, daily cap, 
 	W.Char().rank = { n = 0, seen = { [oldKey] = 1, bad = "junk" } }
 
 	-- Mismatched key on row
-	DR.customers[danKey] = { name = "Dan Miller", key = "other key", wuberRide = "r1", tries = 1 }
+	DR.customers[danKey] = { name = "Dan Miller", key = "other key", wappiRide = "r1", tries = 1 }
 	eq(rankMod.heard(nil, "Dan Miller", danKey, { "r1" }), false, "mismatched c.key rejected")
 
 	-- Walked rider
-	DR.customers[danKey] = { name = "Dan Miller", key = danKey, wuberRide = "r1", tries = 1, walked = true }
+	DR.customers[danKey] = { name = "Dan Miller", key = danKey, wappiRide = "r1", tries = 1, walked = true }
 	eq(rankMod.heard(nil, "Dan Miller", danKey, { "r1" }), false, "walked rider rejected")
 
 	-- Crew member
 	local origCrew = DR.IsCrewKey
 	DR.IsCrewKey = function(k) return k == danKey end
-	DR.customers[danKey] = { name = "Dan Miller", key = danKey, wuberRide = "r1", tries = 1 }
+	DR.customers[danKey] = { name = "Dan Miller", key = danKey, wappiRide = "r1", tries = 1 }
 	eq(rankMod.heard(nil, "Dan Miller", danKey, { "r1" }), false, "crew member rejected")
 	DR.IsCrewKey = origCrew
 
@@ -104,20 +104,20 @@ end)
 
 -- Drive.Careful
 
--- guards Wuber/Drive/Careful.lua:203 (wuber advert in whisper)
--- guards Wuber/Drive/Careful.lua:204 (cmp >-> <=: whisper over 80 chars)
--- guards Wuber/Drive/Careful.lua:214 (thanks about the past)
--- guards Wuber/Drive/Careful.lua:243 (an offer: summon u/you)
--- guards Wuber/Drive/Careful.lua:244 (an offer: ill summon)
--- guards Wuber/Drive/Careful.lua:274 (bare summon without asking word)
+-- guards Wappi/Drive/Careful.lua:203 (wappi advert in whisper)
+-- guards Wappi/Drive/Careful.lua:204 (cmp >-> <=: whisper over 80 chars)
+-- guards Wappi/Drive/Careful.lua:214 (thanks about the past)
+-- guards Wappi/Drive/Careful.lua:243 (an offer: summon u/you)
+-- guards Wappi/Drive/Careful.lua:244 (an offer: ill summon)
+-- guards Wappi/Drive/Careful.lua:274 (bare summon without asking word)
 test("mutation b10 drive: Careful whisper gate rejects adverts, long lines, past thanks, offers, and bare keywords", function()
 	local w, c, W, DR = setupDriver()
 	DR.SetOpen(true)
 	w:advance(1)
 
-	local v1, r1 = DR.Careful("[Wuber] summon please", "whisper", "Dan Miller")
-	eq(v1, "lead", "wuber tag in whisper is lead")
-	eq(r1, "wuber advert", "reason is wuber advert")
+	local v1, r1 = DR.Careful("[Wappi] summon please", "whisper", "Dan Miller")
+	eq(v1, "lead", "wappi tag in whisper is lead")
+	eq(r1, "wappi advert", "reason is wappi advert")
 
 	local longText = string.rep("summon me please ", 6)
 	local v2, r2 = DR.Careful(longText, "whisper", "Dan Miller")
@@ -147,12 +147,12 @@ test("mutation b10 drive: Careful whisper gate rejects adverts, long lines, past
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Careful.lua:346 (CanOops requires c.auto)
--- guards Wuber/Drive/Careful.lua:347 (CanOops rejects lead/paid/done)
--- guards Wuber/Drive/Careful.lua:348 (CanOops rejects already oopsed)
--- guards Wuber/Drive/Careful.lua:375 (Oops moves c.auto to c.wrongAuto)
--- guards Wuber/Drive/Careful.lua:389 (OopsLog respects limit <= 0)
--- guards Wuber/Drive/Careful.lua:398 (OopsLog stops at limit)
+-- guards Wappi/Drive/Careful.lua:346 (CanOops requires c.auto)
+-- guards Wappi/Drive/Careful.lua:347 (CanOops rejects lead/paid/done)
+-- guards Wappi/Drive/Careful.lua:348 (CanOops rejects already oopsed)
+-- guards Wappi/Drive/Careful.lua:375 (Oops moves c.auto to c.wrongAuto)
+-- guards Wappi/Drive/Careful.lua:389 (OopsLog respects limit <= 0)
+-- guards Wappi/Drive/Careful.lua:398 (OopsLog stops at limit)
 test("mutation b10 drive: Careful CanOops, Oops, and OopsLog guard wrong auto-invites", function()
 	local w, c, W, DR = setupDriver()
 	DR.SetOpen(true)
@@ -183,16 +183,16 @@ test("mutation b10 drive: Careful CanOops, Oops, and OopsLog guard wrong auto-in
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Careful.lua:428 (public wuber advert ignored)
--- guards Wuber/Drive/Careful.lua:435 (public elsewhere ignored)
-test("mutation b10 drive: Careful public gate ignores Wuber adverts and elsewhere requests", function()
+-- guards Wappi/Drive/Careful.lua:428 (public wappi advert ignored)
+-- guards Wappi/Drive/Careful.lua:435 (public elsewhere ignored)
+test("mutation b10 drive: Careful public gate ignores Wappi adverts and elsewhere requests", function()
 	local w, c, W, DR = setupDriver("Orgrimmar")
 	DR.SetOpen(true)
 	w:advance(1)
 
-	local v1, r1 = DR.Careful("[Wuber] wtb summon to Orgrimmar", "public", "Dan Miller")
-	eq(v1, "ignore", "public wuber advert ignored")
-	eq(r1, "wuber advert", "reason is wuber advert")
+	local v1, r1 = DR.Careful("[Wappi] wtb summon to Orgrimmar", "public", "Dan Miller")
+	eq(v1, "ignore", "public wappi advert ignored")
+	eq(r1, "wappi advert", "reason is wappi advert")
 
 	local v2, r2 = DR.Careful("wtb summon to Booty Bay", "public", "Dan Miller")
 	eq(v2, "ignore", "public elsewhere ignored")
@@ -203,13 +203,13 @@ end)
 
 -- Drive.AutoLines
 
--- guards Wuber/Drive/AutoLines.lua:109 (gap pacing)
--- guards Wuber/Drive/AutoLines.lua:111 (person pacing)
--- guards Wuber/Drive/AutoLines.lua:125 (whisper without auto-invite rejected)
--- guards Wuber/Drive/AutoLines.lua:128 (public chat offer rejected)
--- guards Wuber/Drive/AutoLines.lua:156 (LineTakes only greet when switched on)
--- guards Wuber/Drive/AutoLines.lua:201 (pay requires arrived state)
--- guards Wuber/Drive/AutoLines.lua:202 (pay rejects already reminded)
+-- guards Wappi/Drive/AutoLines.lua:109 (gap pacing)
+-- guards Wappi/Drive/AutoLines.lua:111 (person pacing)
+-- guards Wappi/Drive/AutoLines.lua:125 (whisper without auto-invite rejected)
+-- guards Wappi/Drive/AutoLines.lua:128 (public chat offer rejected)
+-- guards Wappi/Drive/AutoLines.lua:156 (LineTakes only greet when switched on)
+-- guards Wappi/Drive/AutoLines.lua:201 (pay requires arrived state)
+-- guards Wappi/Drive/AutoLines.lua:202 (pay rejects already reminded)
 test("mutation b10 drive: AutoLines enforces source, state, LineTakes, and pacing limits", function()
 	local w, ana, W, DR = setupDriver("Orgrimmar")
 	DR.SetOpen(true)
@@ -224,7 +224,7 @@ test("mutation b10 drive: AutoLines enforces source, state, LineTakes, and pacin
 	local dan = DR.customers[danKey] or { name = "Dan Miller", key = danKey, source = "whisper", auto = "whisper", state = "joined", at = W.Now() - 30, order = 1 }
 	dan.state = "joined"
 	dan.order = dan.order or 1
-	local eve = { name = "Eve Hall", key = eveKey, source = "wuber", state = "arrived", at = W.Now() - 30, arrivedAt = W.Now() - 30, order = 2 }
+	local eve = { name = "Eve Hall", key = eveKey, source = "wappi", state = "arrived", at = W.Now() - 30, arrivedAt = W.Now() - 30, order = 2 }
 	DR.customers[danKey] = dan
 	DR.customers[eveKey] = eve
 
@@ -276,9 +276,9 @@ test("mutation b10 drive: AutoLines enforces source, state, LineTakes, and pacin
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoLines.lua:204 (next rejects app riders)
--- guards Wuber/Drive/AutoLines.lua:210 (next rejects riders waiting under wait seconds)
--- guards Wuber/Drive/AutoLines.lua:211 (next rejects riders already told on this ride)
+-- guards Wappi/Drive/AutoLines.lua:204 (next rejects app riders)
+-- guards Wappi/Drive/AutoLines.lua:210 (next rejects riders waiting under wait seconds)
+-- guards Wappi/Drive/AutoLines.lua:211 (next rejects riders already told on this ride)
 test("mutation b10 drive: AutoLines next line checks app status, wait time, and once-per-ride", function()
 	local w, ana, W, DR = setupDriver("Orgrimmar")
 	w:addBot("Bob Helper", { spot = "Orgrimmar" })
@@ -290,7 +290,7 @@ test("mutation b10 drive: AutoLines next line checks app status, wait time, and 
 	DR.SetOpen(true)
 	w:advance(2)
 
-	local appRider = { name = "Dan Miller", key = W.Key("Dan Miller"), source = "wuber", wuberRide = "r1", state = "queued", at = W.Now() - 30, order = 1 }
+	local appRider = { name = "Dan Miller", key = W.Key("Dan Miller"), source = "wappi", wappiRide = "r1", state = "queued", at = W.Now() - 30, order = 1 }
 	local danKey = W.Key("Dan Miller")
 	DR.customers[danKey] = appRider
 	DR.SetOpt("autoInvite", true)
@@ -325,14 +325,14 @@ end)
 
 -- Drive.Cut
 
--- guards Wuber/Drive/Cut.lua:173 (cmp ==->~=: helper == caster ignored)
--- guards Wuber/Drive/Cut.lua:184 (swap or->and: DRIVE_PAID ignores non-positive copper)
--- guards Wuber/Drive/Cut.lua:199 (cmp ==->~=: equal split rule)
--- guards Wuber/Drive/Cut.lua:212 (cmp ==->~=: nClicks == 0 gives all to casters)
--- guards Wuber/Drive/Cut.lua:213 (cmp ==->~=: nCasts == 0 gives all to clickers)
--- guards Wuber/Drive/Cut.lua:227 (swap and->or: remainder copper goes to runner)
--- guards Wuber/Drive/Cut.lua:260 (cmp ==->~=: CutText returns nil when no shares)
--- guards Wuber/Drive/Cut.lua:264 (cmp >-> <=: CutText caps output at TEXT_MAX)
+-- guards Wappi/Drive/Cut.lua:173 (cmp ==->~=: helper == caster ignored)
+-- guards Wappi/Drive/Cut.lua:184 (swap or->and: DRIVE_PAID ignores non-positive copper)
+-- guards Wappi/Drive/Cut.lua:199 (cmp ==->~=: equal split rule)
+-- guards Wappi/Drive/Cut.lua:212 (cmp ==->~=: nClicks == 0 gives all to casters)
+-- guards Wappi/Drive/Cut.lua:213 (cmp ==->~=: nCasts == 0 gives all to clickers)
+-- guards Wappi/Drive/Cut.lua:227 (swap and->or: remainder copper goes to runner)
+-- guards Wappi/Drive/Cut.lua:260 (cmp ==->~=: CutText returns nil when no shares)
+-- guards Wappi/Drive/Cut.lua:264 (cmp >-> <=: CutText caps output at TEXT_MAX)
 test("mutation b10 drive: CutSplit rules, remainder, self-help ignore, non-positive paid, and CutText cap", function()
 	local w, ana, bea, W, DR = setupCrew("Orgrimmar", "Orgrimmar")
 	-- Pure CutSplit checks
@@ -376,12 +376,12 @@ end)
 
 -- Drive.Danger
 
--- guards Wuber/Drive/Danger.lua:189 (DangerWire nil at level 0)
--- guards Wuber/Drive/Danger.lua:190 (DangerWire formats level:secs: capped at 999)
--- guards Wuber/Drive/Danger.lua:203 (DangerHeard clears peer on empty field)
--- guards Wuber/Drive/Danger.lua:205 (DangerHeard clears danger.peers[key])
--- guards Wuber/Drive/Danger.lua:217 (samePlace rejects peer who left group)
--- guards Wuber/Drive/Danger.lua:225 (peerLevel expires peer after PEER_TTL)
+-- guards Wappi/Drive/Danger.lua:189 (DangerWire nil at level 0)
+-- guards Wappi/Drive/Danger.lua:190 (DangerWire formats level:secs: capped at 999)
+-- guards Wappi/Drive/Danger.lua:203 (DangerHeard clears peer on empty field)
+-- guards Wappi/Drive/Danger.lua:205 (DangerHeard clears danger.peers[key])
+-- guards Wappi/Drive/Danger.lua:217 (samePlace rejects peer who left group)
+-- guards Wappi/Drive/Danger.lua:225 (peerLevel expires peer after PEER_TTL)
 test("mutation b10 drive: DangerWire formatting and DangerHeard peer clear, leave, and TTL", function()
 	local w, ana, bea, W, DR = setupCrew("Orgrimmar", "Orgrimmar")
 	eq(DR.DangerWire(), nil, "DangerWire is nil at level 0")
@@ -417,11 +417,11 @@ end)
 
 -- Drive.Kitchen
 
--- guards Wuber/Drive/Kitchen.lua:62 (cmp ~=->==: RiderVersionOk compares version numbers)
--- guards Wuber/Drive/Kitchen.lua:104 (phase q/t clears caster)
--- guards Wuber/Drive/Kitchen.lua:112 (duplicate sig or MAX cap suppressed)
--- guards Wuber/Drive/Kitchen.lua:114 (urgent s/f sent immediately, others held within GAP)
--- guards Wuber/Drive/Kitchen.lua:119 (held state stored and sent after GAP)
+-- guards Wappi/Drive/Kitchen.lua:62 (cmp ~=->==: RiderVersionOk compares version numbers)
+-- guards Wappi/Drive/Kitchen.lua:104 (phase q/t clears caster)
+-- guards Wappi/Drive/Kitchen.lua:112 (duplicate sig or MAX cap suppressed)
+-- guards Wappi/Drive/Kitchen.lua:114 (urgent s/f sent immediately, others held within GAP)
+-- guards Wappi/Drive/Kitchen.lua:119 (held state stored and sent after GAP)
 test("mutation b10 drive: Kitchen RiderVersionOk, caster clearing, GAP holding, duplicate sig, and MAX cap", function()
 	local w, c, W, DR = setupDriver("Orgrimmar")
 	DR.SetOpen(true)
@@ -436,7 +436,7 @@ test("mutation b10 drive: Kitchen RiderVersionOk, caster clearing, GAP holding, 
 		sent[#sent + 1] = { ride = ride, phase = phase, caster = caster }
 	end
 
-	local cust = { name = "Dan Miller", wuberRide = "r99", wuberBuyer = "Dan Miller", wuberVer = "2.3.0", caster = W.myKey }
+	local cust = { name = "Dan Miller", wappiRide = "r99", wappiBuyer = "Dan Miller", wappiVer = "2.3.0", caster = W.myKey }
 	-- Phase q clears caster
 	eq(DR.KitchenSend(cust, "q"), true, "q sends immediately")
 	eq(#sent, 1, "one message sent")
@@ -466,11 +466,11 @@ end)
 
 -- Drive.Places
 
--- guards Wuber/Drive/Places.lua:661 (HasGameLink detects WoW item/spell links)
--- guards Wuber/Drive/Places.lua:665 (PublicWant rejects > 160 chars)
--- guards Wuber/Drive/Places.lua:666 (PublicWant rejects game links)
--- guards Wuber/Drive/Places.lua:667 (PublicWant rejects [Wuber] tag)
--- guards Wuber/Drive/Places.lua:688 (PublicWant rejects seller words)
+-- guards Wappi/Drive/Places.lua:661 (HasGameLink detects WoW item/spell links)
+-- guards Wappi/Drive/Places.lua:665 (PublicWant rejects > 160 chars)
+-- guards Wappi/Drive/Places.lua:666 (PublicWant rejects game links)
+-- guards Wappi/Drive/Places.lua:667 (PublicWant rejects [Wappi] tag)
+-- guards Wappi/Drive/Places.lua:688 (PublicWant rejects seller words)
 test("mutation b10 drive: Places HasGameLink and PublicWant guard filters", function()
 	local w, c, W, DR = setupDriver("Orgrimmar")
 	DR.SetOpen(true)
@@ -481,7 +481,7 @@ test("mutation b10 drive: Places HasGameLink and PublicWant guard filters", func
 
 	eq(DR.PublicWant("wtb summon to Orgrimmar " .. string.rep("x", 150)), nil, "rejects > 160 chars")
 	eq(DR.PublicWant("wtb summon |Hitem:1234:0:0:0|h[Sword]|h"), nil, "rejects game link")
-	eq(DR.PublicWant("[Wuber] summon to Orgrimmar"), nil, "rejects [Wuber] tag")
+	eq(DR.PublicWant("[Wappi] summon to Orgrimmar"), nil, "rejects [Wappi] tag")
 	eq(DR.PublicWant("WTS summon to Orgrimmar"), nil, "rejects WTS seller")
 	eq(DR.PublicWant("wtb summon to Orgrimmar"), "match", "accepts valid buyer for own station")
 

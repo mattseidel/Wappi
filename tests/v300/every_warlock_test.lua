@@ -13,9 +13,9 @@ local CLICK = "CLICK THE PORTAL"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local release = dofile(T.dir .. "/lib/release_dir.lua")(T)
 
--- o: lat (s a message, or the sight of another's cast, takes), riders, helpers (how many), next (false: the captain has an older Wuber with "Take the next rider" off),
+-- o: lat (s a message, or the sight of another's cast, takes), riders, helpers (how many), next (false: the captain has an older Wappi with "Take the next rider" off),
 -- saved (more of each Warlock's saved settings, by name), can (false by name: does not know the spell), shards (by name), old (true by
--- number: that window has Wuber 2.9.12)
+-- number: that window has Wappi 2.9.12)
 local function setup(o)
 	local w = H.NewWorld({ latency = o.lat })
 	w.helperEvents = false
@@ -34,8 +34,8 @@ local function setup(o)
 		local char = { crew = crew, captain = i == 1 and "" or ANA, wizard = true }
 		for k, v in pairs(o.saved and o.saved[me] or {}) do char[k] = v end
 		c[i] = w:addClient(me, { spot = SPOT, class = "WARLOCK", shards = o.shards and o.shards[me] or 10,
-			addonDirs = o.old and o.old[i] and { Wuber = assert(release("v2.9.12")) } or nil,
-			knowsRitual = not (o.can and o.can[me] == false), saved = { Wuber = { chars = { [key(me)] = char } } } })
+			addonDirs = o.old and o.old[i] and { Wappi = assert(release("v2.9.12")) } or nil,
+			knowsRitual = not (o.can and o.can[me] == false), saved = { Wappi = { chars = { [key(me)] = char } } } })
 		all[i] = me
 	end
 	for k = 1, o.helpers or 0 do w:addBot(HELPERS[k], { spot = SPOT, class = "MAGE" }) all[#all + 1] = HELPERS[k] end
@@ -59,7 +59,7 @@ local function casts(c)
 	local p = plan(c)
 	return p.macrotext and p.macrotext:find("/cast", 1, true) and p.title or nil
 end
-local function press(c) return c:clickOn(c.env.WuberDriveButton) end
+local function press(c) return c:clickOn(c.env.WappiDriveButton) end
 -- the portals up now: "Ana>Fay Bea>Gil"
 local function portals(w)
 	local out = {}
@@ -154,7 +154,7 @@ for _, lat in ipairs({ 0.1, 0.3 }) do
 end
 
 ---------------------------------------------------------------------------
--- Some windows still have Wuber 2.9.12
+-- Some windows still have Wappi 2.9.12
 ---------------------------------------------------------------------------
 
 -- An old window reads "nobody chose" as it always did ("-", whoever clicks), so its button offers the rider too; one that follows an old
@@ -210,7 +210,7 @@ test("every Warlock: a crew with 2.9.12: a main caster chosen in the old captain
 end)
 
 ---------------------------------------------------------------------------
--- Who cannot summon is left out by Wuber itself, and the button says why
+-- Who cannot summon is left out by Wappi itself, and the button says why
 ---------------------------------------------------------------------------
 
 test("every Warlock: no summoning spell, or no Soul Shards: that button says so, the others go on", function()

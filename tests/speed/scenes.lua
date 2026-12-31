@@ -17,7 +17,7 @@ function Scenes.world(H, opts)
 	local w = H.NewWorld({})
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = w:addClient(opts.name or "Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 1000000,
-		screenW = 1920, screenH = 1080, addons = { "Wuber" } })
+		screenW = 1920, screenH = 1080, addons = { "Wappi" } })
 	w:advance(15)
 	local W = c.W
 	W.db.coach = true

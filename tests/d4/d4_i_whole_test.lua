@@ -14,7 +14,7 @@ local function setup()
 	f:SetSize(120, 30)
 	f:SetPoint("CENTER")
 	f:Show()
-	f.wuberWorld = w
+	f.wappiWorld = w
 	return w, a, W, f
 end
 
@@ -23,7 +23,7 @@ local function label(W, f, text, width)
 	fs:SetPoint("LEFT", f, "LEFT", 4, 0)
 	fs:SetWidth(width or 100)
 	fs:SetText(text)
-	f.wuberWorld:advance(1) -- the hover is set a moment after the label is laid out
+	f.wappiWorld:advance(1) -- the hover is set a moment after the label is laid out
 	return fs
 end
 
@@ -75,7 +75,7 @@ test("d4 i whole: an owner with its own tip shows the whole text first, then its
 	f:GetScript("OnLeave")(f)
 	local fresh = a.env.CreateFrame("Button", nil, a.env.UIParent)
 	fresh:SetSize(120, 30) fresh:SetPoint("CENTER") fresh:EnableMouse(true)
-	fresh.wuberWorld = w
+	fresh.wappiWorld = w
 	W.Theme.Tip(fresh, "Own words", "Only these.")
 	label(W, fresh, "Short", 100)
 	fresh:GetScript("OnEnter")(fresh)
@@ -88,10 +88,10 @@ test("d4 i whole: a parent that takes no mouse gets a hover-only frame that neve
 	f:EnableMouse(false)
 	local fs = label(W, f, LONG)
 	local over
-	for _, c in ipairs({ f:GetChildren() }) do if c.wuberWholeMouse then over = c end end
+	for _, c in ipairs({ f:GetChildren() }) do if c.wappiWholeMouse then over = c end end
 	ok(over, "a thin frame lies over the label")
-	ok(over:GetScript("OnEnter") or over.wuberWholes, "it has the hover")
-	ok(not over:IsMouseEnabled() or over.wuberWholeMouse, "click disabled where the client allows it")
+	ok(over:GetScript("OnEnter") or over.wappiWholes, "it has the hover")
+	ok(not over:IsMouseEnabled() or over.wappiWholeMouse, "click disabled where the client allows it")
 	over:GetScript("OnEnter")(over)
 	eq(lines(a)[1], LONG, "hovering it shows the whole text")
 	T.clean(w)
@@ -106,7 +106,7 @@ test("d4 i whole: the click still reaches the control", function()
 	f:GetScript("OnEnter")(f)
 	f:GetScript("OnClick")(f)
 	eq(n, 1, "OnClick is the control's own")
-	eq(#f.wuberWholes, 1, "the hover rides on the control (HookScript), its click script is untouched")
+	eq(#f.wappiWholes, 1, "the hover rides on the control (HookScript), its click script is untouched")
 	T.clean(w)
 end)
 

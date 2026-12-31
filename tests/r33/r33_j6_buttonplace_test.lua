@@ -34,7 +34,7 @@ end
 test("AUD-103: dragging the big button while the phone is open keeps its place when the phone shuts", function()
 	local w, d, W = setup()
 	local env, DR = d.env, W.Drive
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	-- control: the phone shut, full size: a drag keeps its place
 	w:advance(2)
 	ok(math.abs(b:GetScale() - 2.2) < 0.01, "control: the button is at its chosen size 2.2 (" .. b:GetScale() .. ")")
@@ -64,7 +64,7 @@ test("AUD-103: dragging the big button while the phone is open keeps its place w
 end)
 
 
-test("AUD-104: after a fight with the window closed in it, a closed Wuber's big button does not flash up floating", function()
+test("AUD-104: after a fight with the window closed in it, a closed Wappi's big button does not flash up floating", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)
@@ -73,12 +73,12 @@ test("AUD-104: after a fight with the window closed in it, a closed Wuber's big 
 	W.db.coach = true
 	W.Char().wizard = true
 	W.UI.Toggle(true) w:advance(2) W.UI.SelectTab("Drive") w:advance(2)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	ok(DR.Button.Docked() and b:IsShown(), "control: docked in the Drive tab")
 	ok(not DR.IsOpen(), "control: driving is closed, no keep-on-screen")
 	w:enterCombat(d) w:advance(0.5)
 	W.UI.Toggle(false) w:advance(0.5)
-	ok(not d.env.WuberFrame:IsShown(), "the window is closed (in the fight)")
+	ok(not d.env.WappiFrame:IsShown(), "the window is closed (in the fight)")
 	w:leaveCombat(d)
 	w:advance(0.05)
 	ok(not (b:IsShown() and DR.Button.Floating()), "0.05 s after the fight the big button pops up floating on screen although driving is closed and nothing wants it")

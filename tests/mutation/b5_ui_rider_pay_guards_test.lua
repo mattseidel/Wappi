@@ -1,10 +1,10 @@
--- Mutation guard tests for Wuber/UI/Rider/Pay.lua.
+-- Mutation guard tests for Wappi/UI/Rider/Pay.lua.
 -- Each test guards one or more unprotected lines against player-visible promises.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
--- guards Wuber/UI/Rider/Pay.lua:48 (drop statement: SetTipPct does not refresh UI)
+-- guards Wappi/UI/Rider/Pay.lua:48 (drop statement: SetTipPct does not refresh UI)
 test("mutation b5 ui rider pay: SetTipPct refreshes the UI", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
@@ -24,8 +24,8 @@ test("mutation b5 ui rider pay: SetTipPct refreshes the UI", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Pay.lua:130 (swap and->or: TradePartnerOK accepts stranger when RideTrader is absent)
--- guards Wuber/UI/Rider/Pay.lua:132 (return -> nil: TradePartnerOK returns nil instead of false for stranger)
+-- guards Wappi/UI/Rider/Pay.lua:130 (swap and->or: TradePartnerOK accepts stranger when RideTrader is absent)
+-- guards Wappi/UI/Rider/Pay.lua:132 (return -> nil: TradePartnerOK returns nil instead of false for stranger)
 test("mutation b5 ui rider pay: TradePartnerOK fallback checks partner key and returns false for stranger", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
@@ -57,7 +57,7 @@ test("mutation b5 ui rider pay: TradePartnerOK fallback checks partner key and r
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Pay.lua, drawStrip: the line about flying stands in the strip, whole and under what to type, and comes and
+-- guards Wappi/UI/Rider/Pay.lua, drawStrip: the line about flying stands in the strip, whole and under what to type, and comes and
 -- goes with FlightLine
 test("mutation b5 ui rider pay: tradePay flight band lays out, shows, and hides with FlightLine", function()
 	local w = T.newWorld()
@@ -125,9 +125,9 @@ test("mutation b5 ui rider pay: tradePay flight band lays out, shows, and hides 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Pay.lua:217 (local value -> nil: combat queue registers duplicate AfterCombat callbacks)
--- guards Wuber/UI/Rider/Pay.lua:218 (swap or->and: trade overwrites queued arrived reason in combat)
--- guards Wuber/UI/Rider/Pay.lua:222 (drop statement: payWaiting not cleared after combat, blocking next combat defer)
+-- guards Wappi/UI/Rider/Pay.lua:217 (local value -> nil: combat queue registers duplicate AfterCombat callbacks)
+-- guards Wappi/UI/Rider/Pay.lua:218 (swap or->and: trade overwrites queued arrived reason in combat)
+-- guards Wappi/UI/Rider/Pay.lua:222 (drop statement: payWaiting not cleared after combat, blocking next combat defer)
 test("mutation b5 ui rider pay: combat-deferred OpenForPay deduplicates, prioritizes arrived, and resets payWaiting", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)

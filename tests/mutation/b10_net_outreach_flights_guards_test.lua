@@ -1,4 +1,4 @@
--- Guard tests for Wuber/Net/Outreach.lua and Wuber/Net/Flights.lua.
+-- Guard tests for Wappi/Net/Outreach.lua and Wappi/Net/Flights.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -14,7 +14,7 @@ end
 -- Net.Outreach
 ---------------------------------------------------------------------------
 
--- guards Wuber/Net/Outreach.lua:69 (swap and->or: AdvertText omits destination when dest is empty or Unknown)
+-- guards Wappi/Net/Outreach.lua:69 (swap and->or: AdvertText omits destination when dest is empty or Unknown)
 test("mutation b10 net: AdvertText omits destination phrase when dest is Unknown or empty", function()
 	local w, _, W = setupClient()
 	local known = W.AdvertText("Orgrimmar", 5000)
@@ -27,9 +27,9 @@ test("mutation b10 net: AdvertText omits destination phrase when dest is Unknown
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Outreach.lua:109 (swap and->or: AdvertChannel falls back to GetChannelName when GetChannelList fails)
--- guards Wuber/Net/Outreach.lua:118 (swap and->or: AdvertChannel requires city place.kind for Services channel)
--- guards Wuber/Net/Outreach.lua:122 (cmp ~=->==: AdvertChannel skips Services outside capital and picks Trade)
+-- guards Wappi/Net/Outreach.lua:109 (swap and->or: AdvertChannel falls back to GetChannelName when GetChannelList fails)
+-- guards Wappi/Net/Outreach.lua:118 (swap and->or: AdvertChannel requires city place.kind for Services channel)
+-- guards Wappi/Net/Outreach.lua:122 (cmp ~=->==: AdvertChannel skips Services outside capital and picks Trade)
 test("mutation b10 net: AdvertChannel picks Services only in a capital and falls back to GetChannelName", function()
 	local w, c, W = setupClient({ spot = "Crossroads", class = "WARLOCK", faction = "Horde" })
 	local origList, origName, origDestHere = c.env.GetChannelList, c.env.GetChannelName, W.DestHere
@@ -63,9 +63,9 @@ test("mutation b10 net: AdvertChannel picks Services only in a capital and falls
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Outreach.lua:161 (cmp >=->==: AdvertWords strips guild and service names of length >= 2)
--- guards Wuber/Net/Outreach.lua:175 (cmp ==->~=: AdvertOwnText strips repeated leading [Wuber] tags)
--- guards Wuber/Net/Outreach.lua:179 (cmp ==->~=: AdvertOwnText rejects empty text after stripping tag)
+-- guards Wappi/Net/Outreach.lua:161 (cmp >=->==: AdvertWords strips guild and service names of length >= 2)
+-- guards Wappi/Net/Outreach.lua:175 (cmp ==->~=: AdvertOwnText strips repeated leading [Wappi] tags)
+-- guards Wappi/Net/Outreach.lua:179 (cmp ==->~=: AdvertOwnText rejects empty text after stripping tag)
 test("mutation b10 net: AdvertWords strips guild/service names and AdvertOwnText strips tag and rejects empty", function()
 	local w, c, W = setupClient()
 	local origGuild = c.env.GetGuildInfo
@@ -75,20 +75,20 @@ test("mutation b10 net: AdvertWords strips guild/service names and AdvertOwnText
 	ok(stripped:find("50s", 1, true) == nil, "money amount stripped")
 	c.env.GetGuildInfo = origGuild
 
-	local emptyLine, emptyWhy = W.AdvertOwnText("[wuber] [WUBER]   ")
+	local emptyLine, emptyWhy = W.AdvertOwnText("[wappi] [WAPPI]   ")
 	eq(emptyLine, nil, "tag-only text returns nil")
 	eq(emptyWhy, "text", "tag-only text returns 'text' reason")
 
-	local cleanLine = W.AdvertOwnText("[wuber] Summons to Orgrimmar, 50s")
-	ok(type(cleanLine) == "string" and cleanLine:find("^%[Wuber%] Summons") ~= nil, "leading tag normalized once")
-	ok(cleanLine:lower():find("[wuber] [wuber]", 1, true) == nil, "no duplicate tag")
+	local cleanLine = W.AdvertOwnText("[wappi] Summons to Orgrimmar, 50s")
+	ok(type(cleanLine) == "string" and cleanLine:find("^%[Wappi%] Summons") ~= nil, "leading tag normalized once")
+	ok(cleanLine:lower():find("[wappi] [wappi]", 1, true) == nil, "no duplicate tag")
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Outreach.lua:214 (if cond negated: AdvertPlan blocks in combat)
--- guards Wuber/Net/Outreach.lua:216 (swap and->or: AdvertPlan blocks in test mode)
--- guards Wuber/Net/Outreach.lua:222 (if cond negated: AdvertPlan falls back when opts.channel is not joined)
--- guards Wuber/Net/Outreach.lua:239 (cmp ~=->==: AdvertPosted rejects non-table plan)
+-- guards Wappi/Net/Outreach.lua:214 (if cond negated: AdvertPlan blocks in combat)
+-- guards Wappi/Net/Outreach.lua:216 (swap and->or: AdvertPlan blocks in test mode)
+-- guards Wappi/Net/Outreach.lua:222 (if cond negated: AdvertPlan falls back when opts.channel is not joined)
+-- guards Wappi/Net/Outreach.lua:239 (cmp ~=->==: AdvertPosted rejects non-table plan)
 test("mutation b10 net: AdvertPlan enforces combat/test blocks and channel fallback; AdvertPosted validates plan", function()
 	local w, c, W = setupClient()
 	local origCombat, origBeacon, origChan = W.InCombat, W.DriverBeacon, W.AdvertChannel
@@ -119,36 +119,36 @@ test("mutation b10 net: AdvertPlan enforces combat/test blocks and channel fallb
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Outreach.lua:394 (swap or->and: HeardChatLine ignores our own Wuber channel)
--- guards Wuber/Net/Outreach.lua:398 (swap and->or: HeardChatLine ignores creator off founder ruleset)
--- guards Wuber/Net/Outreach.lua:408 (drop statement: HeardChatLine clears offlineUntil for heard driver)
-test("mutation b10 net: HeardChatLine ignores Wuber channel and clears offlineUntil on public advert", function()
+-- guards Wappi/Net/Outreach.lua:394 (swap or->and: HeardChatLine ignores our own Wappi channel)
+-- guards Wappi/Net/Outreach.lua:398 (swap and->or: HeardChatLine ignores creator off founder ruleset)
+-- guards Wappi/Net/Outreach.lua:408 (drop statement: HeardChatLine clears offlineUntil for heard driver)
+test("mutation b10 net: HeardChatLine ignores Wappi channel and clears offlineUntil on public advert", function()
 	local w, _, W = setupClient()
 	local netMod = W.Mod("Net.Base")
 	local fb = netMod.fb
 
-	local ignored = W.HeardChatLine("[Wuber] Selling summons to Orgrimmar, 50s", "Bea Jones", W.CHANNEL, "channel")
+	local ignored = W.HeardChatLine("[Wappi] Selling summons to Orgrimmar, 50s", "Bea Jones", W.CHANNEL, "channel")
 	eq(ignored, nil, "our own channel is ignored")
 
 	local origRuleset, origCreator = W.OnFounderRuleset, W.IsCreator
 	W.OnFounderRuleset = function() return false end
 	W.CREATOR["creator one"] = true
-	local creatorIgnored = W.HeardChatLine("[Wuber] Selling summons to Orgrimmar, 50s", "Creator One", "2. Trade - City", "trade")
+	local creatorIgnored = W.HeardChatLine("[Wappi] Selling summons to Orgrimmar, 50s", "Creator One", "2. Trade - City", "trade")
 	eq(creatorIgnored, nil, "creator ignored off founder ruleset")
 	W.CREATOR["creator one"] = nil
 	W.OnFounderRuleset, W.IsCreator = origRuleset, origCreator
 
 	local key = W.Key("Bea Jones")
 	fb.offlineUntil[key] = netMod.now() + 300
-	local heard = W.HeardChatLine("[Wuber] Selling summons to Orgrimmar, 50s", "Bea Jones", "2. Trade - City", "trade")
+	local heard = W.HeardChatLine("[Wappi] Selling summons to Orgrimmar, 50s", "Bea Jones", "2. Trade - City", "trade")
 	eq(heard, key, "public advert accepted")
 	eq(fb.offlineUntil[key], nil, "offlineUntil cleared when driver advertises")
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Outreach.lua:432 (cmp ==->~=: NetStatus singular vs plural whisper driver text)
--- guards Wuber/Net/Outreach.lua:446 (if cond negated: NetStatusLines notes cantSend listening-only)
--- guards Wuber/Net/Outreach.lua:449 (cmp >->==: NetStatusLines caps driver list at 6 with ellipsis)
+-- guards Wappi/Net/Outreach.lua:432 (cmp ==->~=: NetStatus singular vs plural whisper driver text)
+-- guards Wappi/Net/Outreach.lua:446 (if cond negated: NetStatusLines notes cantSend listening-only)
+-- guards Wappi/Net/Outreach.lua:449 (cmp >->==: NetStatusLines caps driver list at 6 with ellipsis)
 test("mutation b10 net: NetStatus singular/plural and NetStatusLines cantSend and 6-driver cap", function()
 	local w, _, W = setupClient()
 	local origChanIdx, origDrivers, origCant = W.ChannelIndex, W.DriversSorted, W.net.cantSend
@@ -178,9 +178,9 @@ end)
 -- Net.Flights
 ---------------------------------------------------------------------------
 
--- guards Wuber/Net/Flights.lua:164 (if cond negated: flyMaybe returns false when W.Faction() is neutral/unknown)
--- guards Wuber/Net/Flights.lua:178 (cmp >=->==: flyMaybe stops after NETK.FLY_PEER_MAX sends to peer)
--- guards Wuber/Net/Flights.lua:200 (drop statement: flyMaybe restores sentTo when enqueue fails)
+-- guards Wappi/Net/Flights.lua:164 (if cond negated: flyMaybe returns false when W.Faction() is neutral/unknown)
+-- guards Wappi/Net/Flights.lua:178 (cmp >=->==: flyMaybe stops after NETK.FLY_PEER_MAX sends to peer)
+-- guards Wappi/Net/Flights.lua:200 (drop statement: flyMaybe restores sentTo when enqueue fails)
 test("mutation b10 net: flyMaybe checks faction, peer cap, and rolls back sentTo when enqueue fails", function()
 	local w, _, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde" })
 	local CX = W.Mod("Net.Community").CX
@@ -227,8 +227,8 @@ test("mutation b10 net: flyMaybe checks faction, peer cap, and rolls back sentTo
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Flights.lua:215 (if cond negated: AskFlight returns false when FlightCost already knows a price)
--- guards Wuber/Net/Flights.lua:222 (swap or->and: AskFlight enforces per-route cooldown)
+-- guards Wappi/Net/Flights.lua:215 (if cond negated: AskFlight returns false when FlightCost already knows a price)
+-- guards Wappi/Net/Flights.lua:222 (swap or->and: AskFlight enforces per-route cooldown)
 test("mutation b10 net: AskFlight skips when FlightCost exists and enforces per-route cooldown", function()
 	local w, _, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde" })
 	local dKey = W.Key("Driver One")
@@ -250,10 +250,10 @@ test("mutation b10 net: AskFlight skips when FlightCost exists and enforces per-
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Flights.lua:235 (cmp <=->==: flyHeard enforces NETK.FLY_IN_CAP per peer per minute)
--- guards Wuber/Net/Flights.lua:240 (swap or->and: flyHeard rejects wrong-faction F message)
--- guards Wuber/Net/Flights.lua:264 (swap and->or: flyHeard rejects out-of-range copper and keeps valid secs)
--- guards Wuber/Net/Flights.lua:265 (swap and->or: flyHeard rejects out-of-range secs and keeps valid copper)
+-- guards Wappi/Net/Flights.lua:235 (cmp <=->==: flyHeard enforces NETK.FLY_IN_CAP per peer per minute)
+-- guards Wappi/Net/Flights.lua:240 (swap or->and: flyHeard rejects wrong-faction F message)
+-- guards Wappi/Net/Flights.lua:264 (swap and->or: flyHeard rejects out-of-range copper and keeps valid secs)
+-- guards Wappi/Net/Flights.lua:265 (swap and->or: flyHeard rejects out-of-range secs and keeps valid copper)
 test("mutation b10 net: flyHeard enforces faction, rate cap, and copper/secs bounds", function()
 	local w, _, W = setupClient({ spot = "Orgrimmar", class = "WARLOCK", faction = "Horde" })
 	local CX = W.Mod("Net.Community").CX

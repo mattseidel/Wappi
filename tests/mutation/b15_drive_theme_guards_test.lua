@@ -12,10 +12,10 @@ local function makeDriver()
 end
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/Chat.lua
+-- Wappi/Drive/Chat.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Chat.lua:375 (cmp >-> <=: SetTemplate allows whisper longer than DR.TEXT_MAX)
+-- guards Wappi/Drive/Chat.lua:375 (cmp >-> <=: SetTemplate allows whisper longer than DR.TEXT_MAX)
 test("mutation b15 chat SetTemplate refuses whisper exceeding TEXT_MAX", function()
 	local w, c, W, DR = makeDriver()
 	local long = string.rep("a", DR.TEXT_MAX + 10)
@@ -25,7 +25,7 @@ test("mutation b15 chat SetTemplate refuses whisper exceeding TEXT_MAX", functio
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Chat.lua:471 (cmp >=-> <: Pending queues pay reminder before 25s after arrival)
+-- guards Wappi/Drive/Chat.lua:471 (cmp >=-> <: Pending queues pay reminder before 25s after arrival)
 test("mutation b15 chat Pending waits 25s after arrival before pay reminder", function()
 	local w, c, W, DR = makeDriver()
 	local now = W.Now()
@@ -57,7 +57,7 @@ test("mutation b15 chat Pending waits 25s after arrival before pay reminder", fu
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Chat.lua:493 (cmp <-> >=: Pending reverses moved whispers order)
+-- guards Wappi/Drive/Chat.lua:493 (cmp <-> >=: Pending reverses moved whispers order)
 test("mutation b15 chat Pending orders moved whispers oldest first", function()
 	local w, c, W, DR = makeDriver()
 	DR.moved = {
@@ -75,7 +75,7 @@ test("mutation b15 chat Pending orders moved whispers oldest first", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Chat.lua:505 (cmp <-> >=: Pending reverses refusal whispers order)
+-- guards Wappi/Drive/Chat.lua:505 (cmp <-> >=: Pending reverses refusal whispers order)
 test("mutation b15 chat Pending orders refusal whispers oldest first", function()
 	local w, c, W, DR = makeDriver()
 	DR.refusals = {
@@ -93,7 +93,7 @@ test("mutation b15 chat Pending orders refusal whispers oldest first", function(
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Chat.lua:567 (cmp >=-> <: WatchEcho falls back to box before 3 misses)
+-- guards Wappi/Drive/Chat.lua:567 (cmp >=-> <: WatchEcho falls back to box before 3 misses)
 test("mutation b15 chat WatchEcho falls back to chat box after 3 missed echoes", function()
 	local w, c, W, DR = makeDriver()
 	DR.ResetChat()
@@ -111,7 +111,7 @@ test("mutation b15 chat WatchEcho falls back to chat box after 3 missed echoes",
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Chat.lua:594 (cmp <-> >=: late echo after 10s wrongly confirms macro whisper)
+-- guards Wappi/Drive/Chat.lua:594 (cmp <-> >=: late echo after 10s wrongly confirms macro whisper)
 test("mutation b15 chat whisper echo older than 10s does not confirm attempt", function()
 	local w, c, W, DR = makeDriver()
 	DR.ResetChat()
@@ -121,7 +121,7 @@ test("mutation b15 chat whisper echo older than 10s does not confirm attempt", f
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Chat.lua:602 (cmp ==-> ~=: unrelated whisper marks boxed reminder sent)
+-- guards Wappi/Drive/Chat.lua:602 (cmp ==-> ~=: unrelated whisper marks boxed reminder sent)
 test("mutation b15 chat boxed whisper only marked sent when exact text matches", function()
 	local w, c, W, DR = makeDriver()
 	local cust = { name = "Dan Miller", key = "dan miller", price = 5000, paid = 0 }
@@ -136,7 +136,7 @@ test("mutation b15 chat boxed whisper only marked sent when exact text matches",
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Chat.lua:628 (cmp >=-> <: OpenBox keeps re-opening past 2 attempts)
+-- guards Wappi/Drive/Chat.lua:628 (cmp >=-> <: OpenBox keeps re-opening past 2 attempts)
 test("mutation b15 chat OpenBox gives up and marks sent after 2 attempts", function()
 	local w, c, W, DR = makeDriver()
 	local cust = { name = "Dan Miller", key = "dan miller", price = 5000, paid = 0 }
@@ -148,10 +148,10 @@ test("mutation b15 chat OpenBox gives up and marks sent after 2 attempts", funct
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/Plan.lua
+-- Wappi/Drive/Plan.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Plan.lua:114 (cmp <-> >=: StrayIgnored stops kicking after 3 kicks)
+-- guards Wappi/Drive/Plan.lua:114 (cmp <-> >=: StrayIgnored stops kicking after 3 kicks)
 test("mutation b15 plan StrayIgnored stops offering kick after 3 kicks", function()
 	local w, c, W, DR = makeDriver()
 	local key = W.Key("Dan Miller")
@@ -169,7 +169,7 @@ test("mutation b15 plan StrayIgnored stops offering kick after 3 kicks", functio
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Plan.lua:139 (swap and->or: blocked trade still wires clickbutton)
+-- guards Wappi/Drive/Plan.lua:139 (swap and->or: blocked trade still wires clickbutton)
 test("mutation b15 plan tradeStep does not wire clickbutton when trade is blocked", function()
 	local w, c, W, DR = makeDriver()
 	DR.char().drive = true
@@ -186,10 +186,10 @@ test("mutation b15 plan tradeStep does not wire clickbutton when trade is blocke
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/Ready.lua
+-- Wappi/Drive/Ready.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Ready.lua:98 (cmp <-> >=: BlockedList reverses alphabetical order)
+-- guards Wappi/Drive/Ready.lua:98 (cmp <-> >=: BlockedList reverses alphabetical order)
 test("mutation b15 ready BlockedList sorts blocked players alphabetically", function()
 	local w, c, W, DR = makeDriver()
 	DR.Blacklist("Zoe Rider", "no pay", true)
@@ -201,7 +201,7 @@ test("mutation b15 ready BlockedList sorts blocked players alphabetically", func
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Ready.lua:126 (cmp <-> >=: Refuse ignores 600s throttle)
+-- guards Wappi/Drive/Ready.lua:126 (cmp <-> >=: Refuse ignores 600s throttle)
 test("mutation b15 ready Refuse throttles repeat refusal whispers for 600s", function()
 	local w, c, W, DR = makeDriver()
 	DR.opts().tellBlocked = true -- (block and tell them: the throttle is on the told refusal; Block quietly is the default)
@@ -219,7 +219,7 @@ test("mutation b15 ready Refuse throttles repeat refusal whispers for 600s", fun
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Ready.lua:139 (cmp <-> >=: BlockedAskToast ignores 60s throttle)
+-- guards Wappi/Drive/Ready.lua:139 (cmp <-> >=: BlockedAskToast ignores 60s throttle)
 test("mutation b15 ready BlockedAskToast throttles repeat toasts for 60s", function()
 	local w, c, W, DR = makeDriver()
 	DR.Blacklist("Dan Miller", DR.NONPAY_REASON, true)
@@ -231,7 +231,7 @@ test("mutation b15 ready BlockedAskToast throttles repeat toasts for 60s", funct
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Ready.lua:344 (cmp >=-> <: Tick uses wrong HI interval for 5+ crew windows)
+-- guards Wappi/Drive/Ready.lua:344 (cmp >=-> <: Tick uses wrong HI interval for 5+ crew windows)
 test("mutation b15 ready Tick uses 20s HI interval when crew has 5+ windows", function()
 	local w, c, W, DR = makeDriver()
 	DR.char().drive = true
@@ -263,10 +263,10 @@ test("mutation b15 ready Tick uses 20s HI interval when crew has 5+ windows", fu
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/Mail.lua
+-- Wappi/Drive/Mail.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Mail.lua:115 (cmp <-> >=: MailLine accepts zero copper)
+-- guards Wappi/Drive/Mail.lua:115 (cmp <-> >=: MailLine accepts zero copper)
 test("mutation b15 mail MailLine returns nil for zero copper", function()
 	local w, c, W, DR = makeDriver()
 	eq(DR.MailLine(0, "Anita Lift"), nil, "zero copper returns nil")
@@ -274,12 +274,12 @@ test("mutation b15 mail MailLine returns nil for zero copper", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:217 (drop statement: MailScan guesses between two riders with same first name)
+-- guards Wappi/Drive/Mail.lua:217 (drop statement: MailScan guesses between two riders with same first name)
 test("mutation b15 mail MailScan does not guess between two riders with same first name", function()
 	local w, c, W, DR = makeDriver()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
 	DR.MailOwes({ name = "Dan Smith", key = "dan smith" }, 5000)
-	w:mail(c, { sender = "Dan", money = 5000, subject = "Wuber" })
+	w:mail(c, { sender = "Dan", money = 5000, subject = "Wappi" })
 	w:openMailbox(c)
 	w:advance(1)
 	eq(DR.MailNote("Dan Miller"), nil, "ambiguous first name not attributed to Dan Miller")
@@ -287,11 +287,11 @@ test("mutation b15 mail MailScan does not guess between two riders with same fir
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Mail.lua:238 (cmp <=-> >: MailScan counts COD mail as payment)
+-- guards Wappi/Drive/Mail.lua:238 (cmp <=-> >: MailScan counts COD mail as payment)
 test("mutation b15 mail MailScan ignores COD mail", function()
 	local w, c, W, DR = makeDriver()
 	DR.MailOwes({ name = "Dan Miller", key = "dan miller" }, 5000)
-	w:mail(c, { sender = "Dan Miller", money = 5000, cod = 5000, subject = "Wuber" })
+	w:mail(c, { sender = "Dan Miller", money = 5000, cod = 5000, subject = "Wappi" })
 	w:openMailbox(c)
 	w:advance(1)
 	eq(DR.MailNote("Dan Miller"), nil, "COD mail ignored")
@@ -299,10 +299,10 @@ test("mutation b15 mail MailScan ignores COD mail", function()
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Theme/Anim.lua
+-- Wappi/Theme/Anim.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/Theme/Anim.lua:107 (if cond negated: scaleAnim scales frames containing text)
+-- guards Wappi/Theme/Anim.lua:107 (if cond negated: scaleAnim scales frames containing text)
 test("mutation b15 anim scaleAnim makes no scale animation on frames with text", function()
 	local w = T.newWorld()
 	local r = T.rider(w, "Dan Miller", { zone = "Undercity" })

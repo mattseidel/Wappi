@@ -1,5 +1,5 @@
--- Wuber 2.4 fix round, group I: the "Wuber" page in the game's Options > AddOns list (one line, one button that opens
--- Wuber's own settings). Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4 fix round, group I: the "Wappi" page in the game's Options > AddOns list (one line, one button that opens
+-- Wappi's own settings). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -10,23 +10,23 @@ local function login(api)
 	return w, c
 end
 
-test("v24 f3i: the new Settings API gets one Wuber category with a line and an Open button", function()
+test("v24 f3i: the new Settings API gets one Wappi category with a line and an Open button", function()
 	local w, c = login("new")
 	local cat = c.settingsCats and c.settingsCats[1]
 	ok(cat, "a category is registered in the game's Options > AddOns")
 	eq(#c.settingsCats, 1, "registered once")
-	eq(cat.name, "Wuber")
+	eq(cat.name, "Wappi")
 	local f = cat.frame
-	ok(f and f.wuberOptionsPage, "its frame is Wuber's own page")
+	ok(f and f.wappiOptionsPage, "its frame is Wappi's own page")
 	ok(not f:IsShown(), "the page is hidden until the game's list shows it")
 	local btn = f.openBtn
-	ok(btn and btn.wuberTip, "the button has a tooltip")
-	eq(btn.label:GetText(), "Open Wuber settings")
-	eq(f.line:GetText(), "Wuber's settings are in Wuber's own window.")
+	ok(btn and btn.wappiTip, "the button has a tooltip")
+	eq(btn.label:GetText(), "Open Wappi settings")
+	eq(f.line:GetText(), "Wappi's settings are in Wappi's own window.")
 	f:Show()
 	btn:Click()
 	w:advance(1)
-	ok(c.W.UI.SettingsShown(), "the click opens Wuber's own settings")
+	ok(c.W.UI.SettingsShown(), "the click opens Wappi's own settings")
 	eq(c.gameOptionsClosed or 0, 0, "the game's own window is never closed")
 end)
 
@@ -43,7 +43,7 @@ end)
 test("v24 f3i: the older InterfaceOptions API is used when that is all there is", function()
 	local w, c = login("old")
 	eq(#(c.optionPanels or {}), 1, "one panel added")
-	eq(c.optionPanels[1].name, "Wuber")
+	eq(c.optionPanels[1].name, "Wappi")
 end)
 
 test("v24 f3i: no options API at all does nothing and does not fail", function()

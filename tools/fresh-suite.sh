@@ -1,13 +1,13 @@
 #!/bin/bash
 # The final full run from a FRESH clone, so no leftover of any earlier run (tests/out, times, locks) can shape it.
 # Usage: tools/fresh-suite.sh [--dry] <repo> <commit-ish> [shards=16] [extra suite-par args, never --update-transcript]
-# Makes (first time: git clone) or reuses $WUBER_FRESH_ROOT/<repo folder name>; then git fetch, git checkout -f
+# Makes (first time: git clone) or reuses $WAPPI_FRESH_ROOT/<repo folder name>; then git fetch, git checkout -f
 # --detach <commit>, git clean -fdx (so tests/out is empty; nothing is ever rm -rf'd), and runs
 #   bash tools/suite-par.sh <clone> <shards> --compare-transcript [extra]
 # It prints first "fresh clone: <path> at <sha>, tests/out empty: yes". A fresh-clone final run only COMPARES the
 # transcript: --update-transcript is refused. --dry prints what it would do and touches nothing.
-# Env: WUBER_FRESH_ROOT (default $TMPDIR/wuber-fresh), and the two the suite may use (WUBER_LAB_DIR, default
-# the repo's lab/WuberLab; WUBER_REC_DIR is optional).
+# Env: WAPPI_FRESH_ROOT (default $TMPDIR/wappi-fresh), and the two the suite may use (WAPPI_LAB_DIR, default
+# the repo's lab/WappiLab; WAPPI_REC_DIR is optional).
 dry=0
 if [ "$1" = "--dry" ]; then dry=1; shift; fi
 repo="$1"; commit="$2"
@@ -24,9 +24,9 @@ for a in "$@"; do
     exit 2
   fi
 done
-root="${WUBER_FRESH_ROOT:-${TMPDIR:-/tmp}/wuber-fresh}"
+root="${WAPPI_FRESH_ROOT:-${TMPDIR:-/tmp}/wappi-fresh}"
 clone="$root/$(basename "$repo")"
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WuberLab}"
+export WAPPI_LAB_DIR="${WAPPI_LAB_DIR:-$(cd "$(dirname "$0")/.." && pwd)/lab/WappiLab}"
 here="$(cd "$(dirname "$0")" && pwd)"
 if [ "$dry" = 1 ]; then
   sha=$(git -C "$repo" rev-parse "$commit" 2>/dev/null) || { echo "fresh-suite: no such commit $commit in $repo"; exit 2; }

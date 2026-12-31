@@ -2,13 +2,13 @@
 -- /reload in any window at any moment, the question answered on the card or on the page. After one click on the setup, each second:
 -- who counts as linked has said so in their own window, and a question that waits is on the screen or a row on the page. At the end all
 -- are one crew and stay it, and in two rides whoever clicks first casts, and nobody else is offered that rider any more.
--- WUBER_EVENINGS=200 plays more of them (default 8), WUBER_EVENING=17 that one alone. Loaded by tests/run.lua with its helper table T.
+-- WAPPI_EVENINGS=200 plays more of them (default 8), WAPPI_EVENING=17 that one alone. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local NAMES = { "Ana Smith", "Bea Jones", "Cal Brown" }
 local A, OLD = NAMES[1], "Old Captain"
-local EVENINGS = tonumber(os.getenv("WUBER_EVENINGS") or "") or 8
-local ONE = tonumber(os.getenv("WUBER_EVENING") or "")
+local EVENINGS = tonumber(os.getenv("WAPPI_EVENINGS") or "") or 8
+local ONE = tonumber(os.getenv("WAPPI_EVENING") or "")
 
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local function captain(c) return c.W.Drive.char().captain end
@@ -18,7 +18,7 @@ local function texts(c)
 	return "|" .. table.concat(out, "|") .. "|"
 end
 local function card(c)
-	local f = rawget(c.env, "WuberCrewOffer")
+	local f = rawget(c.env, "WappiCrewOffer")
 	return f and f:IsVisible() and (f:GetAlpha() or 1) > 0.5 and f or nil
 end
 -- (own numbers: math.random gives others on the hosted machines)
@@ -49,9 +49,9 @@ local function evening(seed)
 	for i, n in ipairs(names) do
 		local ch, was = remembers(roll, names, i)
 		local db = { coach = true, chars = { [key(n)] = ch } }
-		if i > 1 and roll(4) == 1 then db.drive = { blocklist = { [key(A)] = { reason = "you left without paying last time (1g)", at = os.time(), name = A } } } was = was .. ", blocked by Wuber" end
+		if i > 1 and roll(4) == 1 then db.drive = { blocklist = { [key(A)] = { reason = "you left without paying last time (1g)", at = os.time(), name = A } } } was = was .. ", blocked by Wappi" end
 		local copy = roll(3) == 1 and "other" or nil
-		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wuber = db }, channelCopy = copy })
+		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wappi = db }, channelCopy = copy })
 		group[i] = n
 		tell("%s: %s%s", n, was, copy and ", the other server" or "")
 	end
@@ -164,7 +164,7 @@ local function evening(seed)
 		for i = 1, #names do if title(i) ~= want then fail(("ride %d: %s's button says '%s'"):format(ride, names[i], title(i))) end end
 		local up
 		for _ = 1, 8 do
-			local b = cs[first].env.WuberDriveButton
+			local b = cs[first].env.WappiDriveButton
 			if b and H.visible(b) then cs[first]:clickOn(b) end
 			w:advance(0.8)
 			up = w.rituals and w.rituals[names[first]]

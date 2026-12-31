@@ -45,7 +45,7 @@ test("r46 AUD-124: a queue row tooltip says Click: options. where a click opens 
 end)
 
 test("r46 HUNT-47: the PvP chip tip no longer mentions the zone being hostile or at war", function()
-	local f = io.open("Wuber/UI/Driver/Draw.lua", "rb")
+	local f = io.open("Wappi/UI/Driver/Draw.lua", "rb")
 	local s = f:read("*a"); f:close()
 	ok(not s:find("hostile or at war", 1, true), "old words gone")
 	ok(s:find("showed near your summon spot. Riders booking you see a warning.", 1, true) or s:find("showed near your summon spot.\"", 1, true), "sentence reads on")

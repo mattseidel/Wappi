@@ -5,11 +5,11 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local ANA, BEA, CAM, DAN = "Ana Smith", "Bea Jones", "Cam Helper", "Dan Miller"
 local K = key(DAN)
 
--- Ana and Bea, two Warlocks of one crew with Wuber. Dan had a ride with Ana, paid to her, and has asked again
+-- Ana and Bea, two Warlocks of one crew with Wappi. Dan had a ride with Ana, paid to her, and has asked again
 local function scene()
 	local w = H.NewWorld({})
 	w.helperEvents = false
-	local function saved(me, list, cap) return { Wuber = { chars = { [key(me)] = { crew = list, captain = cap, wizard = true } } } } end
+	local function saved(me, list, cap) return { Wappi = { chars = { [key(me)] = { crew = list, captain = cap, wizard = true } } } } end
 	local cam = { name = CAM, role = "helper", app = false }
 	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 9, saved = saved(ANA, { { name = BEA, role = "lock", app = true }, cam }, "") })
 	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", shards = 9, saved = saved(BEA, { { name = ANA, role = "lock", app = true }, cam }, ANA) })

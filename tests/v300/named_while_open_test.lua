@@ -262,7 +262,7 @@ test("named while open: a /reload straight after paying: the fare counts", funct
 	slowPurse(w, r)
 	pays(w, r, CAL, 5000)
 	w:advance(0.5)
-	eq(r.W.ride.paid, nil, "control: Wuber has not seen it go")
+	eq(r.W.ride.paid, nil, "control: Wappi has not seen it go")
 	r = w:reload(r)
 	w:advance(4)
 	eq(r.W.ride and r.W.ride.paid, 5000, "the fare is paid")

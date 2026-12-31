@@ -259,7 +259,7 @@ test("v3 parts drawn: a tooltip on plain words in a card lets a click through, a
 	end
 	local good, again = pcall(Th.TipArea, card, "Rides", "All since Monday.", words)
 	Frame.HookScript = hook
-	ok(good and again.wuberTip and not again:IsMouseEnabled(), "also when the script turns the mouse on: " .. tostring(again))
+	ok(good and again.wappiTip and not again:IsMouseEnabled(), "also when the script turns the mouse on: " .. tostring(again))
 
 	local sheet = Th.Sheet(page, nil, "Anna")
 	sheet.column:Add(box(page, env, 100, 50))

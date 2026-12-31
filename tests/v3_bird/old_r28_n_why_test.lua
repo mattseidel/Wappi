@@ -70,7 +70,7 @@ test("r28 REC-01: Skip the bird with no open driver, an unknown flight, a short 
 	W.FlightCost = function() return nil end
 	openMap(w, r)
 	ok(not birdUp(Mod), "unknown flight: no card")
-	eq(Mod.Why(), "Skip the bird: Wuber does not know the flight from here to Tarren Mill yet.", "unknown")
+	eq(Mod.Why(), "Skip the bird: Wappi does not know the flight from here to Tarren Mill yet.", "unknown")
 	w:closeTaxiMap(r)
 	W.FlightCost = function() return 2300, 1 end
 	W.FlightTime = function() return 80, "own" end

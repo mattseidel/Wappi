@@ -78,7 +78,7 @@ test("settings effect b11: autoLeave controls leaving the group after a paid rid
 	local function runAutoLeave(wantOn)
 		local ctx = Lib.newWorld()
 		local w, c, W = ctx.w, ctx.c, ctx.W
-		local d = w:addClient("Dan Driver", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber" }, allowMissing = true })
+		local d = w:addClient("Dan Driver", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wappi" }, allowMissing = true })
 		w:advance(2)
 		d.W.Drive.SetOpen(true)
 		w:advance(3)
@@ -155,7 +155,7 @@ test("settings effect b11: foldWide switches between wide unfolded and narrow la
 	eq(#w.errors, 0, "no Lua errors")
 end)
 
-test("settings effect b11: drive.locked prevents moving WuberDriveButton on drag", function()
+test("settings effect b11: drive.locked prevents moving WappiDriveButton on drag", function()
 	local ctx = Lib.newWorld()
 	local w, c, W = ctx.w, ctx.c, ctx.W
 	W.Drive.SetOpen(true)
@@ -164,8 +164,8 @@ test("settings effect b11: drive.locked prevents moving WuberDriveButton on drag
 	ok(clickSeg(c, st.controls["drive.onScreen"], "always"), "set drive.onScreen always")
 	w:advance(0.2)
 
-	local btn = c.env.WuberDriveButton
-	ok(btn and btn:IsShown(), "WuberDriveButton is shown")
+	local btn = c.env.WappiDriveButton
+	ok(btn and btn:IsShown(), "WappiDriveButton is shown")
 	local ctl = st.controls["drive.locked"]
 	ok(ctl and ctl.on == false, "drive.locked starts off")
 
@@ -177,12 +177,12 @@ test("settings effect b11: drive.locked prevents moving WuberDriveButton on drag
 	end
 
 	local onDrag = btn:GetScript("OnDragStart")
-	ok(type(onDrag) == "function", "WuberDriveButton has OnDragStart")
+	ok(type(onDrag) == "function", "WappiDriveButton has OnDragStart")
 	local origShift = c.env.IsShiftKeyDown
 	c.env.IsShiftKeyDown = function() return true end
 
 	onDrag(btn)
-	eq(calls, 1, "unlocked: shift-drag starts moving WuberDriveButton")
+	eq(calls, 1, "unlocked: shift-drag starts moving WappiDriveButton")
 
 	c:scrollIntoView(ctl)
 	c:clickOn(ctl)
@@ -190,12 +190,12 @@ test("settings effect b11: drive.locked prevents moving WuberDriveButton on drag
 	eq(ctl.on, true, "drive.locked toggled on")
 
 	onDrag(btn)
-	eq(calls, 1, "locked: shift-drag does not move WuberDriveButton")
+	eq(calls, 1, "locked: shift-drag does not move WappiDriveButton")
 
 	c:clickOn(ctl)
 	w:advance(0.4)
 	onDrag(btn)
-	eq(calls, 2, "unlocked again: shift-drag moves WuberDriveButton")
+	eq(calls, 2, "unlocked again: shift-drag moves WappiDriveButton")
 	c.env.IsShiftKeyDown = origShift
 	eq(#w.errors, 0, "no Lua errors")
 end)
@@ -203,7 +203,7 @@ end)
 test("settings effect b11: drive.showPass advertises passphrase support to riders", function()
 	local ctx = Lib.newWorld()
 	local w, c, W = ctx.w, ctx.c, ctx.W
-	local r = w:addClient("Rita Rider", { spot = "Ratchet", class = "MAGE", addons = { "Wuber" }, allowMissing = true })
+	local r = w:addClient("Rita Rider", { spot = "Ratchet", class = "MAGE", addons = { "Wappi" }, allowMissing = true })
 	w:advance(2)
 	W.Drive.SetOpen(true)
 	w:advance(2)
@@ -252,7 +252,7 @@ end)
 test("settings effect b11: drive.bell and drive.bellTest ring the alert character", function()
 	local ctx = Lib.newWorld()
 	local w, c, W = ctx.w, ctx.c, ctx.W
-	local b = w:addClient("Ben Bell", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" }, allowMissing = true })
+	local b = w:addClient("Ben Bell", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" }, allowMissing = true })
 	w:advance(2)
 	W.Drive.SetOpen(true)
 	w:advance(0.4)
@@ -265,7 +265,7 @@ test("settings effect b11: drive.bell and drive.bellTest ring the alert characte
 	c:scrollIntoView(bellTest)
 	c:clickOn(bellTest)
 	w:advance(0.4)
-	ok(not (b.env.WuberBell and b.env.WuberBell:IsShown()), "no bell set: Ben Bell banner not shown")
+	ok(not (b.env.WappiBell and b.env.WappiBell:IsShown()), "no bell set: Ben Bell banner not shown")
 
 	c:scrollIntoView(bellField.edit)
 	c:clickOn(bellField.edit)
@@ -277,6 +277,6 @@ test("settings effect b11: drive.bell and drive.bellTest ring the alert characte
 	c:scrollIntoView(bellTest)
 	c:clickOn(bellTest)
 	w:advance(4)
-	ok(b:said("Test from Anita") or (b.env.WuberBell and b.env.WuberBell:IsShown()), "bell set and Test clicked: Ben Bell received test alert")
+	ok(b:said("Test from Anita") or (b.env.WappiBell and b.env.WappiBell:IsShown()), "bell set and Test clicked: Ben Bell received test alert")
 	eq(#w.errors, 0, "no Lua errors")
 end)

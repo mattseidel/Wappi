@@ -61,7 +61,7 @@ X.same("a ride made a gift on the way, and one made a gift after landing", funct
 	eq(d.player.money, 1000000, "nobody paid")
 end, "R 2, S:gift 2, S:arrived 2")
 
--- (3.0.0) A guild ride is free only when it was booked through Wuber, and the rider joins with the driver's yes, so its messages leave a
+-- (3.0.0) A guild ride is free only when it was booked through Wappi, and the rider joins with the driver's yes, so its messages leave a
 -- moment later and in another order than main's. Above those rules are kept quiet and every message is compared; here they are at work,
 -- and the ride must end as main's does: one request, one yes, no trade, no gold, the same groups, casts and books.
 T.test("free rides: a guild ride on the house ends as with main: one yes, one summon, no trade, nobody pays, the same books", function()

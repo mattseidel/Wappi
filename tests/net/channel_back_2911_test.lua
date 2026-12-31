@@ -145,7 +145,7 @@ test("channel back 2911: a test message that waited in the outbox has its whole 
 	d.W.ChannelTestD = function(n) d.W.After(9, function() real(n) end) return true end
 	local lost = false
 	ownCopy(w, d, function(name)
-		if name:find("^wuberstop") then return nil end -- (3.0.0: a driver asks on her stops too, that is no message on her name)
+		if name:find("^wappistop") then return nil end -- (3.0.0: a driver asks on her stops too, that is no message on her name)
 		if not lost then lost = true return math.huge end
 		return 2.5
 	end)

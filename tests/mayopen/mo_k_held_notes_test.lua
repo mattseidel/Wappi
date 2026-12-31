@@ -10,7 +10,7 @@ local function withCard()
 	local w, c = L.settled()
 	c.W.Mod("UI.Tips").ShowNow()
 	w:advance(5)
-	local tip = rawget(c.env, "WuberTipCard")
+	local tip = rawget(c.env, "WappiTipCard")
 	ok(tip and L.up(tip), "the login tip card is open")
 	return w, c, tip
 end

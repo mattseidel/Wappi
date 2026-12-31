@@ -27,9 +27,9 @@ test("fga h: Settings.RegisterCanvasLayoutCategory returns the category and its 
 	T.clean(w)
 end)
 
-test("fga h: Wuber registers its page in the default Options list", function()
+test("fga h: Wappi registers its page in the default Options list", function()
 	local w, c = pair()
-	ok(c.settingsCats and c.settingsCats[1] and c.settingsCats[1].name == "Wuber", "the Wuber category is there with no test set-up")
+	ok(c.settingsCats and c.settingsCats[1] and c.settingsCats[1].name == "Wappi", "the Wappi category is there with no test set-up")
 	T.clean(w)
 end)
 
@@ -85,13 +85,13 @@ test("fga h: AcceptGroup from a timer with no click is allowed", function()
 	T.clean(w)
 end)
 
--- D23: measured 6 to 9 channels in all with Wuber's at slot 6 or 7, joined by JoinTemporaryChannel
--- guard: the fake's five game channels plus Wuber's already fit the measured range (rec: real_login tests hold the arrival timing)
-test("fga h: a default client has 6 to 9 channels and Wuber's is at slot 6 or 7", function()
+-- D23: measured 6 to 9 channels in all with Wappi's at slot 6 or 7, joined by JoinTemporaryChannel
+-- guard: the fake's five game channels plus Wappi's already fit the measured range (rec: real_login tests hold the arrival timing)
+test("fga h: a default client has 6 to 9 channels and Wappi's is at slot 6 or 7", function()
 	local w, c = pair()
 	w:advance(10)
 	local n = c.env.GetNumDisplayChannels()
-	ok(n >= 6 and n <= 9, "6 to 9 channels with Wuber's, got " .. n)
-	local idx = c.env.GetChannelName("WuberNet")
-	ok(idx == 6 or idx == 7, "WuberNet at slot 6 or 7, got " .. tostring(idx))
+	ok(n >= 6 and n <= 9, "6 to 9 channels with Wappi's, got " .. n)
+	local idx = c.env.GetChannelName("WappiNet")
+	ok(idx == 6 or idx == 7, "WappiNet at slot 6 or 7, got " .. tostring(idx))
 end)

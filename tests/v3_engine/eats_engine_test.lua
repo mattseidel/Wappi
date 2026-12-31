@@ -1,4 +1,4 @@
--- tests/v3_engine/eats_engine_test.lua: Wuber Eats' engine (Wuber/Eats, Net/ChannelSlots.lua) works without its screens. Which Mage can
+-- tests/v3_engine/eats_engine_test.lua: Wappi Eats' engine (Wappi/Eats, Net/ChannelSlots.lua) works without its screens. Which Mage can
 -- bring food or water, and whether a hungry player listens for Mages, stood in screen files (UI/Eats/Card.lua, Offer.lua): a screen
 -- rebuilt without them, and players with the window shut heard no Mage and nothing said so. And the engine tells the screens by the
 -- EATS event in place of calling two of them by name.
@@ -18,7 +18,7 @@ local function until_(w, limit, fn)
 	return false
 end
 
--- on the network the game runs: a Mage delivering, her window shut, and a Warrior who never opened Wuber. bare: the Warrior's Wuber
+-- on the network the game runs: a Mage delivering, her window shut, and a Warrior who never opened Wappi. bare: the Warrior's Wappi
 -- has the two screen files empty
 local function hungry(bare)
 	local w = T.newWorld({ seed = 4 })
@@ -36,7 +36,7 @@ local function hungry(bare)
 	local emptied = 0
 	local b = T.rider(w, BUYER, { class = "WARRIOR", prepare = bare and function(_, cl)
 		cl.rewrite = function(addon, file, text)
-			local name = addon == "Wuber" and GONE[(file:gsub("/", "\\"))]
+			local name = addon == "Wappi" and GONE[(file:gsub("/", "\\"))]
 			if not name then return text end
 			emptied = emptied + 1
 			return "local _, W = ...\nW.Module(\"" .. name .. "\", {})\n" -- (only its name: other files ask for it)
@@ -152,7 +152,7 @@ test("v3 engine: a login check that fails puts the Eats card away, by the event"
 end)
 
 test("v3 engine: no engine file calls an Eats screen by name", function()
-	local files, root = T.H.tocFiles("Wuber")
+	local files, root = T.H.tocFiles("Wappi")
 	local n = 0
 	for _, file in ipairs(files) do
 		file = file:gsub("\\", "/")

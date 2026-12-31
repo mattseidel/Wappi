@@ -1,4 +1,4 @@
--- The shared pieces of a rider's pages as plain data and named acts (Wuber/UI/Rider/Booking.lua, Mod.Data and Mod.Acts): fly or
+-- The shared pieces of a rider's pages as plain data and named acts (Wappi/UI/Rider/Booking.lua, Mod.Data and Mod.Acts): fly or
 -- summon, "time is gold", the route, the rider's level, the bell of a place, "Leave group". The window is never built.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -82,7 +82,7 @@ test("v3 riderparts: time is gold as data: the two ways and the time saved, noth
 	plain(d, "gold")
 	eq(#d.rows, 3, "own way, by summon, saves")
 	eq(d.rows[3].style, "head", "what it saves is the big line")
-	-- (3.0.0) "My time is worth" is gone: no line and no link about it, and what an older Wuber saved changes no word
+	-- (3.0.0) "My time is worth" is gone: no line and no link about it, and what an older Wappi saved changes no word
 	eq(d.rate, nil) eq(Mod.RateLine, nil) eq(Mod.Acts and Mod.Acts.worth, nil)
 	local said = {}
 	for i, row in ipairs(d.rows) do said[i] = row.text ok(not row.text:lower():find("worth", 1, true) and not row.text:find("rate", 1, true), row.text) end

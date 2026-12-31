@@ -2,7 +2,7 @@
 -- in the middle of everybody's screen on 24 and 25 December, and it could not be moved.
 -- An ordinary player: no mark, no ride, not driving, settings as they come. They log in around Christmas and on the other days
 -- people play jokes on, once by the server's date (the PC's is an ordinary day) and once by the PC's alone (no server time).
--- What Wuber shows on the screen by itself after login, after a loading screen, in and after a fight and a minute later must be
+-- What Wappi shows on the screen by itself after login, after a loading screen, in and after a fight and a minute later must be
 -- what it shows on an ordinary day, and nothing of it may stand in the middle.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "ordinary days"
 local T = ...
@@ -76,7 +76,7 @@ for _, by in ipairs({ "server", "pc" }) do
 		local usual = moments(ORDINARY, by)
 		for _, day in ipairs(DAYS) do
 			local now, tag = moments(day, by)
-			for i, m in ipairs(now) do eq(m[2], usual[i][2], tag .. ", " .. m[1] .. ": what Wuber shows") end
+			for i, m in ipairs(now) do eq(m[2], usual[i][2], tag .. ", " .. m[1] .. ": what Wappi shows") end
 		end
 	end)
 end
@@ -84,7 +84,7 @@ end
 test("ordinary days: the look itself sees a frame that hangs in the middle", function()
 	local w, c, theGames = login(ORDINARY, "server")
 	w:advance(20)
-	eq(shown(c, theGames, "as it is"), "", "an ordinary player has nothing of Wuber's open by itself")
+	eq(shown(c, theGames, "as it is"), "", "an ordinary player has nothing of Wappi's open by itself")
 	local f = c.env.CreateFrame("Frame", nil, c.env.UIParent)
 	f:SetSize(46, 46) f:SetScale(0.8) f:SetPoint("BOTTOM", c.env.UIParent, "CENTER", 0, 34)
 	eq((pcall(shown, c, theGames, "with one more")), false, "found")

@@ -12,10 +12,10 @@ local SPOT = "Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
-local function wubertMsgs(w, kind, from)
+local function wappitMsgs(w, kind, from)
 	local out = {}
 	for _, e in ipairs(w.addonLog or {}) do
-		if e.prefix == "WUBERT" and e.result == 0 and not e.dropped and (not from or e.from == from) then
+		if e.prefix == "WAPPIT" and e.result == 0 and not e.dropped and (not from or e.from == from) then
 			local k = e.text:match("^([^~]*)")
 			if not kind or k == kind then out[#out + 1] = e end
 		end
@@ -47,9 +47,9 @@ local function setupCrew()
 	local charsA = { [key(ANA)] = { captain = "", wizard = true, crew = crewA } }
 	local charsB = { [key(BEA)] = { captain = ANA, wizard = true, crew = {} } }
 	local charsC = { [key(CAL)] = { captain = ANA, wizard = true, crew = {} } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = charsA } } })
-	local b = w:addClient(BEA, { spot = SPOT, class = "MAGE", saved = { Wuber = { chars = charsB } } })
-	local c = w:addClient(CAL, { spot = SPOT, class = "PRIEST", saved = { Wuber = { chars = charsC } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = charsA } } })
+	local b = w:addClient(BEA, { spot = SPOT, class = "MAGE", saved = { Wappi = { chars = charsB } } })
+	local c = w:addClient(CAL, { spot = SPOT, class = "PRIEST", saved = { Wappi = { chars = charsC } } })
 	local r1 = w:addBot(R1, { spot = "Orgrimmar", class = "WARRIOR" })
 	local r2 = w:addBot(R2, { spot = "Orgrimmar", class = "ROGUE" })
 	T.settle(w)
@@ -111,7 +111,7 @@ test("05b stay: (3.0.0) no prompt in combat, nor after it", function()
 	w:advance(0.2)
 	local toast = findStayToast(b)
 	ok(toast == nil, "(3.0.0) nor out of combat")
-	eq(#wubertMsgs(w, "STAY", BEA), 0, "nothing is sent")
+	eq(#wappitMsgs(w, "STAY", BEA), 0, "nothing is sent")
 	ok(b.W.InGroup() and DRb.char().captain == ANA, "in the group and the crew")
 	T.clean(w)
 end)
@@ -140,12 +140,12 @@ test("05b stay: driver At once, When full, Off, and LastRide settings", function
 	hasKick2 = false
 	for _, m in ipairs(DRa.Plan().marks or {}) do if m.kind == "kick" and m.c and m.c.key == key(BEA) then hasKick2 = true end end
 	ok(hasKick2, "At once: Bea is queued for /uninvite once her stay is over and her seat is needed")
-	local btn = a.env.WuberDriveButton
-	ok(btn ~= nil, "WuberDriveButton exists")
+	local btn = a.env.WappiDriveButton
+	ok(btn ~= nil, "WappiDriveButton exists")
 	DRa.Button.Refresh() -- (its words first: a click does only what they say)
 	a:clickOn(btn)
 	w:advance(1)
-	ok(not DRa.IsCrewKey(key(BEA)), "At once: clicking WuberDriveButton removes Bea from crew")
+	ok(not DRa.IsCrewKey(key(BEA)), "At once: clicking WappiDriveButton removes Bea from crew")
 	T.clean(w)
 
 	-- 2. When full (kickAfter = true, kickNow = false)
@@ -166,9 +166,9 @@ test("05b stay: driver At once, When full, Off, and LastRide settings", function
 	local kickFull2 = false
 	for _, m in ipairs(pFull2.marks or {}) do if m.kind == "kick" and m.c and m.c.key == key(BEA) then kickFull2 = true end end
 	ok(kickFull2, "When full: Bea is queued for /uninvite once stay expires and group is full")
-	a2:clickOn(a2.env.WuberDriveButton)
+	a2:clickOn(a2.env.WappiDriveButton)
 	w2:advance(1)
-	ok(not DRa2.IsCrewKey(key(BEA)), "When full: clicking WuberDriveButton removes Bea from crew")
+	ok(not DRa2.IsCrewKey(key(BEA)), "When full: clicking WappiDriveButton removes Bea from crew")
 	T.clean(w2)
 
 	-- 3. Off (kickAfter = false)
@@ -219,7 +219,7 @@ test("05b stay: mixed versions and whisper STAY resolution", function()
 	eq(#expired, 0, "older clicker without STAY is never auto-kicked")
 
 	-- Whisper STAY resolves sender from CHAT_MSG_ADDON sender
-	DRa.OnTeamAddon("WUBERT", "STAY~1~90", "WHISPER", CAL)
+	DRa.OnTeamAddon("WAPPIT", "STAY~1~90", "WHISPER", CAL)
 	ok(DRa.IsStaying(key(CAL)), "whisper STAY resolved from sender marks Cal as staying")
 	T.clean(w)
 end)
@@ -300,7 +300,7 @@ end)
 test("05b stay: 120s Stay timer is cancelled when leaving for a new crew", function()
 	local ZED = "Zed Driver"
 	local w, a, b = setupCrew()
-	local z = w:addClient(ZED, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ZED)] = { captain = "", wizard = true, crew = {} } } } } })
+	local z = w:addClient(ZED, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = { [key(ZED)] = { captain = "", wizard = true, crew = {} } } } } })
 	T.settle(w)
 	local DRb = b.W.Drive
 	b.W.Fire("DRIVE_RITUAL", R1, "h", { key = key(R1), rider = R1, caster = key(ANA), helper = key(BEA), tapped = 1 })

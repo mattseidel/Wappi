@@ -82,7 +82,7 @@ return function(Hunt)
 				local uninvite = type(plan.macrotext) == "string" and plan.macrotext:lower():find("/uninvite", 1, true) ~= nil
 				local remove = type(plan.title) == "string" and plan.title:find("Remove", 1, true) ~= nil
 				if not (uninvite and remove) then
-					ctx:fail("You took " .. rName .. " off the list while they are still in your group, and Wuber gives you no way to remove them from the group (the button says: " .. tostring(plan.title) .. ").", allText(ctx))
+					ctx:fail("You took " .. rName .. " off the list while they are still in your group, and Wappi gives you no way to remove them from the group (the button says: " .. tostring(plan.title) .. ").", allText(ctx))
 				end
 			else
 				local titled = type(plan.title) == "string" and plan.title:find("is in the group", 1, true) ~= nil

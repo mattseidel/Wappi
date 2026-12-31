@@ -13,7 +13,7 @@ local STACK = { "title", "line", "more" }
 
 local function setup(pin)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { screenW = 1920, screenH = 1080, saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { screenW = 1920, screenH = 1080, saved = { Wappi = { coach = true } } })
 	w:advance(15)
 	local W, UI = c.W, c.W.UI
 	UI.Toggle(true)

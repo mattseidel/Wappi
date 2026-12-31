@@ -8,7 +8,7 @@
 --   a /reload mid-ride brings joined riders back; an old or future snapshot is dropped
 --   the old Ritual Rides settings seed reaches a new character only while fresh (90 days)
 -- Why it matters to a player: broken saved data must never break the driver screen or invite a whole raid;
---   a helper without Wuber must never steer the crew; a /reload mid-ride must not forget who is owed a summon;
+--   a helper without Wappi must never steer the crew; a /reload mid-ride must not forget who is owed a summon;
 --   and public Trade buyers are never invited without the player saying yes to the warning.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -179,7 +179,7 @@ end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
 test("drive.core: broken saved driver data is repaired at login; good values stay", function()
-	local w, a, DR = setup({ saved = { Wuber = { drive = {
+	local w, a, DR = setup({ saved = { Wappi = { drive = {
 		opts = { maxGroup = 99, adEvery = 1, whisperMode = "direct", keywords = "", autoInvite = "yes", lowShards = 4,
 			target = 200000, watchChannels = 5 },
 		log = "junk", stats = { rides = "x", copper = 5 }, bell = { name = 7, team = "x" },
@@ -281,12 +281,12 @@ test("drive.core: an old Ritual Rides still driving locks the engine off; a Warl
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("drive.core: crew by full name only; a helper without Wuber is crew but never trusted over the wire", function()
+test("drive.core: crew by full name only; a helper without Wappi is crew but never trusted over the wire", function()
 	local w, a, DR = setup({ bots = { BEA, CAL } })
 	local me = a.W.myKey
 	ok(DR.AddPlainHelper(BEA), "Bea added as a plain helper")
-	ok(DR.SetCrewMember(CAL, "lock", true), "Cal added with Wuber")
-	eq(DR.CrewEntry(key(BEA)).app, false, "Bea has no Wuber")
+	ok(DR.SetCrewMember(CAL, "lock", true), "Cal added with Wappi")
+	eq(DR.CrewEntry(key(BEA)).app, false, "Bea has no Wappi")
 	eq(DR.CrewEntry(key(BEA)).role, "helper")
 	ok(DR.IsCrewKey(key(BEA)) and DR.IsCrewKey(key(CAL)), "both are crew")
 	eq(DR.TrustKey(key(BEA)), false, "Bea's word never counts over the wire") -- Core.lua:523-527
@@ -299,7 +299,7 @@ test("drive.core: crew by full name only; a helper without Wuber is crew but nev
 	eq(DR.SummonerHasApp(me), true) eq(DR.SummonerHasApp(key(BEA)), false) eq(DR.SummonerHasApp(key(CAL)), true)
 	eq(DR.SummonerHasApp(nil), false) eq(DR.SummonerHasApp("zed moss"), false, "not crew, never heard")
 	DR.peers["zed moss"] = { name = "Zed Moss", at = a.env.GetTime() }
-	eq(DR.SummonerHasApp("zed moss"), true, "heard on the wire: runs Wuber") -- Core.lua:571
+	eq(DR.SummonerHasApp("zed moss"), true, "heard on the wire: runs Wappi") -- Core.lua:571
 	DR.peers["zed moss"] = nil
 	-- no name, no helper
 	eq(DR.AddPlainHelper(""), nil)
@@ -348,7 +348,7 @@ end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
 test("drive.core: the crew as the UI shows it: me first, who was heard, who went silent, shards only for summoners", function()
-	local saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true,
+	local saved = { Wappi = { chars = { [key(ANA)] = { captain = "", wizard = true,
 		crew = { { name = BEA, role = "lock", app = true }, { name = CAL, role = "helper", app = false } } } } } }
 	local w, a, DR = setup({ saved = saved, bots = { BEA, CAL }, shards = 10 })
 	local now = a.env.GetTime()
@@ -529,11 +529,11 @@ test("drive.core: the public warning is left where the game put it without an op
 	local DR = W.Drive
 	eq(DR.RestorePublicWarning(nil), false) eq(DR.RestorePublicWarning({}), false, "nothing of ours to put back")
 	eq(DR.PlacePublicWarning(nil), false)
-	local phone = r.env.WuberFrame
+	local phone = r.env.WappiFrame
 	ok(not (phone and phone:IsShown()), "the phone is closed")
 	local pop = r.env.CreateFrame("Frame", nil, r.env.UIParent)
 	eq(DR.PlacePublicWarning(pop), false, "no phone: not moved") -- Core.lua:256-260
-	eq(pop.wuberPublicOrig, nil, "nothing changed on the game's popup")
+	eq(pop.wappiPublicOrig, nil, "nothing changed on the game's popup")
 	T.clean(w)
 end)
 -- NEEDS FAKE-GAME (check first): a fake FontString with GetFont / SetFont / GetStringHeight on the game's popup,
@@ -546,9 +546,9 @@ end)
 -- 	pop.text = pop:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 -- 	pop:SetScale(1) pop:SetAlpha(0.6)
 -- 	eq(DR.PlacePublicWarning(pop), true)
--- 	eq(pop:GetAlpha(), 1) ok(pop.wuberBack and pop.wuberBack:IsShown())
+-- 	eq(pop:GetAlpha(), 1) ok(pop.wappiBack and pop.wappiBack:IsShown())
 -- 	eq(DR.RestorePublicWarning(pop), true)
--- 	eq(pop:GetAlpha(), 0.6) eq(pop:GetScale(), 1) ok(not pop.wuberBack:IsShown())
+-- 	eq(pop:GetAlpha(), 0.6) eq(pop:GetScale(), 1) ok(not pop.wappiBack:IsShown())
 -- 	T.clean(w)
 -- end)
 
@@ -596,9 +596,9 @@ end)
 -- guard: coverage, fable-2411 draft adopted in r52
 test("drive.core: the old addon's kept settings reach a character that never imported, only within 90 days", function()
 	local function seeded(at, char)
-		local s = { Wuber = { drive = { imported = { at = H.EPOCH, from = "1.4.1", retiredMerge = H.EPOCH,
+		local s = { Wappi = { drive = { imported = { at = H.EPOCH, from = "1.4.1", retiredMerge = H.EPOCH,
 			charSeed = { price = 77777, service = "Giga Rides", team = {}, at = at } } } } }
-		if char then s.Wuber.chars = { [key(char.name)] = char.data } end
+		if char then s.Wappi.chars = { [key(char.name)] = char.data } end
 		return s
 	end
 	local w = H.NewWorld({})
@@ -628,7 +628,7 @@ test("drive.core: the old addon's team: first names are left out with a note; no
 	local ch = DR.char()
 	eq(#ch.crew, 1, "Ana only: me and the first names are left out") -- Core.lua:1009-1011, 1051
 	eq(ch.crew[1] and ch.crew[1].name, ANA)
-	eq(ch.caster, "-", "the old \"anyone\" caster is Wuber's \"-\"") -- Core.lua:1040
+	eq(ch.caster, "-", "the old \"anyone\" caster is Wappi's \"-\"") -- Core.lua:1040
 	eq(ch.captain, ANA, "no caster: the first of us by name (ana < bea) leads") -- Core.lua:1079-1083
 	eq(ch.wizard, true)
 	local note = false
@@ -648,8 +648,8 @@ test("drive.core: the place said, and the crew's alert character", function()
 	DR.char().dest = ""
 	local here = DR.Dest()
 	ok(type(here) == "string" and here ~= "", "no set place: where I stand (or \"our spot\"): " .. tostring(here)) -- Core.lua:852-858
-	DR.db.bell.name = "Wuber Rocks"
-	eq(DR.IsBellKey("wuber rocks"), true) eq(DR.IsBellKey("wuber"), false) eq(DR.IsBellKey(nil), false)
+	DR.db.bell.name = "Wappi Rocks"
+	eq(DR.IsBellKey("wappi rocks"), true) eq(DR.IsBellKey("wappi"), false) eq(DR.IsBellKey(nil), false)
 	DR.db.bell.name = ""
 	eq(DR.IsBellKey(""), false, "no alert character set")
 	T.clean(w)

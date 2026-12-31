@@ -1,4 +1,4 @@
--- Version 3, summons first: on every page a rider sees, all that is about getting a summon stands above Wuber Eats and Explore (Stowaways,
+-- Version 3, summons first: on every page a rider sees, all that is about getting a summon stands above Wappi Eats and Explore (Stowaways,
 -- the flight map), which end the page. Read from what is drawn, by its words, not from the order in the code. And the bell of a searched
 -- place, which is offered only while nobody there is open. Loaded by tests/run.lua.
 local T = ...
@@ -13,7 +13,7 @@ local WHO = { { "Mia", "Undercity", "open" }, { "Bob", "Ratchet", "busy" }, { "N
 local function open(wide)
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "PRIEST", screenW = 1920, screenH = 1080,
-		saved = { Wuber = { coach = true, sizeAsked = true, advanced = true, suggestions = false, openMapHint = true, tipsOn = true } } })
+		saved = { Wappi = { coach = true, sizeAsked = true, advanced = true, suggestions = false, openMapHint = true, tipsOn = true } } })
 	r.wide = wide
 	T.settle(w)
 	w:advance(20)
@@ -41,7 +41,7 @@ local function open(wide)
 	W.Drive.RaidHere = function() return o.raid end
 	W.DriverBeacon = function() return o.own and { place = "Undercity", dest = "Undercity", price = 10000, state = "open", crew = 3, team = 3, queue = 0 } or nil end
 	W.Bounty.Mine = function() return o.bounty and { place = "Everlook", copper = 5000, at = r.env.time() - 240, sends = 1 } or nil end
-	W.RestartWords = function() return o.restart and W.L["Restart the game to finish updating Wuber."] or nil end
+	W.RestartWords = function() return o.restart and W.L["Restart the game to finish updating Wappi."] or nil end
 	UI.Toggle(true)
 	w:advance(2)
 	function S.row(name) return UI.state.cards[name:lower()] end -- (a driver's row in the list)
@@ -87,7 +87,7 @@ local function words(f, out)
 end
 -- what a text belongs to: "Eats", "Explore", or nil: the rest, which is the summon's
 local function kind(text)
-	if text:find("Wuber Eats", 1, true) or text:find("Mages? ") or text:find("Ida", 1, true) then return "Eats" end
+	if text:find("Wappi Eats", 1, true) or text:find("Mages? ") or text:find("Ida", 1, true) then return "Eats" end
 	if text:find("Stowaway", 1, true) or text:find("STOWAWAYS", 1, true) or text:find("FLIGHT MAP", 1, true) or text:find("[Ff]light paths?") then return "Explore" end
 end
 -- the page's parts, each with its first words, kind and place: every frame that stands on the page itself, and its own lines
@@ -130,7 +130,7 @@ local function summonsFirst(name, page, wanted, least)
 	return list
 end
 
-local BOTH = { Eats = 0, Explore = 1 } -- (24 Dec: Wuber Eats has its own tab; here it has a row for an order on its way, and nothing else)
+local BOTH = { Eats = 0, Explore = 1 } -- (24 Dec: Wappi Eats has its own tab; here it has a row for an order on its way, and nothing else)
 local RAID = { runner = "Rae Holt", place = "Molten Core" }
 local QUEUED = { runner = "Rae Holt", place = "Molten Core", queued = true, position = 2, pos = 2 }
 -- every state of the list page: its name, the state, and how many parts of a summon it has at least
@@ -157,7 +157,7 @@ local LIST = {
 }
 
 for _, wide in ipairs({ false, true }) do
-	test("v3 summons first: Ride home's list, " .. (wide and "wide" or "narrow") .. ": every state ends with Explore, and no Wuber Eats without an order", function()
+	test("v3 summons first: Ride home's list, " .. (wide and "wide" or "narrow") .. ": every state ends with Explore, and no Wappi Eats without an order", function()
 		local S = open(wide)
 		for _, simple in ipairs({ false, true }) do
 			for _, it in ipairs(LIST) do
@@ -195,7 +195,7 @@ test("v3 summons first: Where to? has the places, the gold button and See all dr
 	done(S)
 end)
 
-test("v3 summons first: a ride's own pages, a driver's, a place's and Trips have neither Wuber Eats nor Explore", function()
+test("v3 summons first: a ride's own pages, a driver's, a place's and Trips have neither Wappi Eats nor Explore", function()
 	local R = dofile(T.dir .. "/v3_slots_riding/setup.lua")(T)
 	local S = open()
 	local UI, w = S.W.UI, S.w
@@ -236,17 +236,17 @@ test("v3 summons first: an order on its way keeps its line where it was, also ov
 	local eats, rows = at({ n = 3, order = true })
 	ok(eats < rows, "a few drivers: over them")
 	local s = S.home
-	ok(s.content.wuberEatsCard.live:IsVisible() and s.content.wuberEatsCard:GetBottom() >= S.row("Mia"):GetTop(), "and so it is drawn")
+	ok(s.content.wappiEatsCard.live:IsVisible() and s.content.wappiEatsCard:GetBottom() >= S.row("Mia"):GetTop(), "and so it is drawn")
 	local _, foryou, last
 	for name, o in pairs({ ["many drivers"] = { n = 10, order = true }, ["a search"] = { n = 3, find = "Undercity", order = true }, nobody = { order = true } }) do
 		eats, _, foryou, last = at(o)
-		eq(eats, foryou + 1, name .. ": after what Wuber proposes")
+		eq(eats, foryou + 1, name .. ": after what Wappi proposes")
 		ok(eats < last - 1, name .. ": not at the bottom")
 	end
 	s = S.state({ n = 4, simple = true, view = "where", order = true })
-	ok(s.content.wuberEatsCard:IsVisible() and s.content.wuberEatsCard:GetBottom() >= s.where.allBtn:GetTop(), "Where to?: over See all drivers")
+	ok(s.content.wappiEatsCard:IsVisible() and s.content.wappiEatsCard:GetBottom() >= s.where.allBtn:GetTop(), "Where to?: over See all drivers")
 	s = S.state({ n = 4, simple = true, view = "where" })
-	ok(not s.content.wuberEatsCard:IsVisible(), "no order: no line")
+	ok(not s.content.wappiEatsCard:IsVisible(), "no order: no line")
 	summonsFirst("the order is over", S.state({ n = 3 }).content, BOTH, 1)
 	done(S)
 end)

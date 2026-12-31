@@ -1,10 +1,10 @@
 -- Version 3 says nothing about clickers by itself (the kind H of 2.5 to 2.9): only a click on "Find clickers" or "I can click" sends one
 -- (28 Dec; tests/v3_find_clickers/). And an H from somebody else is taken quietly: no error, no answer, nothing saved, nothing passed on,
--- nothing on a page that is open. The old players run the packed release (tests/lib/oldwuber.lua).
+-- nothing on a page that is open. The old players run the packed release (tests/lib/oldwappi.lua).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 local ANA, BEA, CAL, DAN, OTTO = "Ana Smith", "Bea Jones", "Cal Brown", "Dan Clicker", "Otto Smith"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
@@ -13,7 +13,7 @@ local function short(w, name, opts)
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	opts = opts or {}
 	opts.spot, opts.class = "Undercity", "WARLOCK"
-	opts.saved = { Wuber = { advanced = true, coach = true, chars = { [key(name)] = { captain = "", wizard = true, crew = crew } } } }
+	opts.saved = { Wappi = { advanced = true, coach = true, chars = { [key(name)] = { captain = "", wizard = true, crew = crew } } } }
 	return w:addClient(name, opts)
 end
 local function done(w)
@@ -56,8 +56,8 @@ test("v3 eats tab, no H: a driver without clickers who uses every page of the Dr
 end)
 
 test("v3 eats tab, no H: only the network part of Find clickers sends the kind", function()
-	for _, file in ipairs(H.tocFiles("Wuber")) do
-		local f = assert(io.open(H.ADDONS.Wuber .. "/" .. file:gsub("\\", "/"), "rb"))
+	for _, file in ipairs(H.tocFiles("Wappi")) do
+		local f = assert(io.open(H.ADDONS.Wappi .. "/" .. file:gsub("\\", "/"), "rb"))
 		local text = f:read("*a")
 		f:close()
 		if file:gsub("\\", "/") ~= "Net/Clickers.lua" then ok(not text:find('Send%w*%([^\n]-"H"%s*,'), file .. " sends no H") end

@@ -116,7 +116,7 @@ class V3Art(unittest.TestCase):
             self.assertTrue(re.search(r"\t%s = \{ %d, %d," % (ladder, sizes[0], A.pow2(sizes[0])), self.table), ladder)
 
     def test_the_addon_has_this_very_table(self):
-        with open(os.path.join(HERE, "..", "..", "Wuber", "Theme", "Tokens.lua"), encoding="utf-8") as f:
+        with open(os.path.join(HERE, "..", "..", "Wappi", "Theme", "Tokens.lua"), encoding="utf-8") as f:
             self.assertIn("\nT.ART = " + self.table, f.read(), "paste what --lua writes, whole")
 
 

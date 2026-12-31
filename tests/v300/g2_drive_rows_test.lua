@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local KEY = P.key(P.RIDER)
 
--- a driver, and a rider without Wuber in the group
+-- a driver, and a rider without Wappi in the group
 local function joined(o)
 	local w = T.newWorld(o)
 	local d = P.driver(w, P.DRIVER)
@@ -49,7 +49,7 @@ test("v300 rows: 'no summon here' is not believed once the game shows that they 
 		local w, d, DR = joined({ incomingSummon = true })
 		sent(w, d)
 		local c = P.row(d, P.RIDER)
-		c.wuberRide = "AbCdEf"
+		c.wappiRide = "AbCdEf"
 		if taken then took(w) else w:player(P.RIDER).pendingSummon = nil end
 		c.summonAccepted = nil
 		eq(d.W.Mod("Drive.Queue").unheard(nil, nil, KEY, { "AbCdEf" }), not taken)
@@ -60,7 +60,7 @@ end)
 
 test("v300 rows: BALLER is said once a ride", function()
 	local w, d = joined()
-	P.row(d, P.RIDER).wuberRide = "AbCdEf"
+	P.row(d, P.RIDER).wappiRide = "AbCdEf"
 	local n = 0
 	d.W.Listen("DRIVE_BALLER", function() n = n + 1 end)
 	local heard = d.W.Mod("Drive.Queue").heardBaller

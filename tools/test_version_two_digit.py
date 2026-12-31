@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""Two-digit (and pre-release) version handling across Wuber's release, upload, Discord and site tools.
+"""Two-digit (and pre-release) version handling across Wappi's release, upload, Discord and site tools.
 
     python -m pytest tools/test_version_two_digit.py
     python tools/test_version_two_digit.py
@@ -72,7 +72,7 @@ class MakeReleaseZipVersions(unittest.TestCase):
                 os.makedirs(rel)
                 for v in (older, newer):
                     with open(os.path.join(rel, "CHANGELOG-%s.md" % v), "w", encoding="utf-8") as f:
-                        f.write("# Wuber %s\n" % v)
+                        f.write("# Wappi %s\n" % v)
                 picked = MRZ.find_changelog([d], None)
                 self.assertEqual(os.path.basename(picked), "CHANGELOG-%s.md" % newer)
 
@@ -82,7 +82,7 @@ class MakeReleaseZipVersions(unittest.TestCase):
             os.makedirs(rel)
             for v in ORDERED:
                 with open(os.path.join(rel, "CHANGELOG-%s.md" % v), "w", encoding="utf-8") as f:
-                    f.write("# Wuber %s\n" % v)
+                    f.write("# Wappi %s\n" % v)
             picked = MRZ.find_changelog([d], None)
             self.assertEqual(os.path.basename(picked), "CHANGELOG-3.0.0.md")
             exact = MRZ.find_changelog([d], "2.9.10")
@@ -101,8 +101,8 @@ class MakeReleaseZipVersions(unittest.TestCase):
         toc = "## Interface: 16001\n## Version: 2.9.9-dev\nCore\\Base.lua\n"
         base = 'W.VERSION = "2.9.9-dev"\n'
         for v in ("2.9.10", "2.10.0", "3.0.0"):
-            self.assertIn("## Version: %s\n" % v, MRZ.stamp_text("Wuber/Wuber.toc", toc, v))
-            self.assertIn('W.VERSION = "%s"\n' % v, MRZ.stamp_text("Wuber/Core/Base.lua", base, v))
+            self.assertIn("## Version: %s\n" % v, MRZ.stamp_text("Wappi/Wappi.toc", toc, v))
+            self.assertIn('W.VERSION = "%s"\n' % v, MRZ.stamp_text("Wappi/Core/Base.lua", base, v))
 
 
 class UploadHostsVersions(unittest.TestCase):
@@ -122,15 +122,15 @@ class UploadHostsVersions(unittest.TestCase):
     def test_check_zip_and_release_json_two_digit(self):
         for v in ("2.9.10", "2.10.0", "3.0.0"):
             with self.subTest(v=v), tempfile.TemporaryDirectory() as d:
-                zp = os.path.join(d, "Wuber-%s.zip" % v)
+                zp = os.path.join(d, "Wappi-%s.zip" % v)
                 with zipfile.ZipFile(zp, "w") as z:
-                    z.writestr("Wuber/Wuber.toc", "## Interface: 16001\n## Version: %s\nCore\\Base.lua\n" % v)
-                    z.writestr("Wuber/Core/Base.lua", 'W.VERSION = "%s"\n' % v)
-                    z.writestr("Wuber/LICENSE", "GPL\n")
+                    z.writestr("Wappi/Wappi.toc", "## Interface: 16001\n## Version: %s\nCore\\Base.lua\n" % v)
+                    z.writestr("Wappi/Core/Base.lua", 'W.VERSION = "%s"\n' % v)
+                    z.writestr("Wappi/LICENSE", "GPL\n")
                 toc = UH.check_zip(zp, v)
                 rj = UH.release_json(toc, os.path.basename(zp))
                 self.assertEqual(rj["releases"][0]["version"], v)
-                self.assertEqual(rj["releases"][0]["filename"], "Wuber-%s.zip" % v)
+                self.assertEqual(rj["releases"][0]["filename"], "Wappi-%s.zip" % v)
 
 
 class DiscordInfoUpdateVersions(unittest.TestCase):
@@ -143,15 +143,15 @@ class DiscordInfoUpdateVersions(unittest.TestCase):
     def test_set_version_upgrades_and_never_downgrades(self):
         for newer, older in PAIRS:
             with self.subTest(newer=newer, older=older):
-                cur = "The current version is **Wuber %s**." % older
-                self.assertEqual(DIU.set_version(cur, newer), "The current version is **Wuber %s**." % newer)
-                top = "The current version is **Wuber %s**." % newer
+                cur = "The current version is **Wappi %s**." % older
+                self.assertEqual(DIU.set_version(cur, newer), "The current version is **Wappi %s**." % newer)
+                top = "The current version is **Wappi %s**." % newer
                 self.assertEqual(DIU.set_version(top, older), top)
 
     def test_set_version_preserves_trailing_period_after_prerelease(self):
         self.assertEqual(
-            DIU.set_version("The current version is Wuber 2.9.10-rc1.", "2.9.10"),
-            "The current version is Wuber 2.9.10.",
+            DIU.set_version("The current version is Wappi 2.9.10-rc1.", "2.9.10"),
+            "The current version is Wappi 2.9.10.",
         )
 
     def test_version_of_accepts_two_digit_tags(self):
@@ -172,20 +172,20 @@ class DiscordInfoUpdateVersions(unittest.TestCase):
 class DiscordReleaseToolsVersions(unittest.TestCase):
     def test_release_message_and_internal_check(self):
         for v in ("2.9.10", "2.10.0", "3.0.0"):
-            msg = DRM.build("Wuber " + v, "https://example.invalid/" + v, "# Wuber %s\n\nSummary.\n\n### New\n* **Feature:** Works." % v)
-            self.assertIn("**Wuber %s is out**" % v, msg)
+            msg = DRM.build("Wappi " + v, "https://example.invalid/" + v, "# Wappi %s\n\nSummary.\n\n### New\n* **Feature:** Works." % v)
+            self.assertIn("**Wappi %s is out**" % v, msg)
             self.assertTrue(DRM.is_internal("fixed after v" + v))
         self.assertTrue(DRM.is_internal("tested on v2.9.10-rc1"))
 
     def test_release_edit_find_post_distinguishes_versions(self):
         msgs = [
-            {"id": "1", "webhook_id": "99", "content": "**Wuber 2.9.9 is out**"},
-            {"id": "2", "webhook_id": "99", "content": "**Wuber 2.9.10-rc1 is out**"},
-            {"id": "3", "webhook_id": "99", "content": "**Wuber 2.9.10 is out**"},
+            {"id": "1", "webhook_id": "99", "content": "**Wappi 2.9.9 is out**"},
+            {"id": "2", "webhook_id": "99", "content": "**Wappi 2.9.10-rc1 is out**"},
+            {"id": "3", "webhook_id": "99", "content": "**Wappi 2.9.10 is out**"},
         ]
-        self.assertEqual(DRE.find_post(msgs, "99", "Wuber 2.9.9")["id"], "1")
-        self.assertEqual(DRE.find_post(msgs, "99", "Wuber 2.9.10-rc1")["id"], "2")
-        self.assertEqual(DRE.find_post(msgs, "99", "Wuber 2.9.10")["id"], "3")
+        self.assertEqual(DRE.find_post(msgs, "99", "Wappi 2.9.9")["id"], "1")
+        self.assertEqual(DRE.find_post(msgs, "99", "Wappi 2.9.10-rc1")["id"], "2")
+        self.assertEqual(DRE.find_post(msgs, "99", "Wappi 2.9.10")["id"], "3")
 
 
 class BuildSiteVersions(unittest.TestCase):
@@ -240,13 +240,13 @@ class ReleaseBodyAndBranchVersions(unittest.TestCase):
             docs = os.path.join(d, "docs")
             os.makedirs(docs)
             with open(os.path.join(docs, "release-notes-2.9.10.md"), "w", encoding="utf-8") as f:
-                f.write("Paste\n---\n# Wuber 2.9.10\n\nOk.\n")
+                f.write("Paste\n---\n# Wappi 2.9.10\n\nOk.\n")
             with mock.patch.object(RB, "ROOT", d):
                 buf = io.StringIO()
                 buf.reconfigure = lambda **kw: None
                 with mock.patch.object(sys, "stdout", buf):
                     self.assertEqual(RB.main(["2.9.10"]), 0)
-                self.assertIn("# Wuber 2.9.10", buf.getvalue())
+                self.assertIn("# Wappi 2.9.10", buf.getvalue())
 
     def test_release_branch_regex_accepts_two_digit_versions(self):
         for v in ("2.9.10", "2.10.0", "2.99.99", "3.0.0"):
@@ -283,14 +283,14 @@ class ReleaseShPlanVersions(unittest.TestCase):
 
 class ZipSmokeVersions(unittest.TestCase):
     def test_zip_smoke_lua_accepts_two_digit_and_prerelease_versions(self):
-        lua = os.environ.get("WUBER_LUA") or shutil.which("lua5.1")
+        lua = os.environ.get("WAPPI_LUA") or shutil.which("lua5.1")
         if not lua or not (os.path.isfile(lua) or shutil.which(lua)):
             self.skipTest("lua5.1 not available")
         for v in ("2.9.10", "2.10.0", "3.0.0", "2.9.10-rc1"):
             with self.subTest(v=v), tempfile.TemporaryDirectory() as d:
-                w = os.path.join(d, "Wuber")
+                w = os.path.join(d, "Wappi")
                 os.makedirs(os.path.join(w, "Core"))
-                with open(os.path.join(w, "Wuber.toc"), "w", encoding="utf-8") as f:
+                with open(os.path.join(w, "Wappi.toc"), "w", encoding="utf-8") as f:
                     f.write("## Interface: 16001\n## Version: %s\nCore\\Base.lua\n" % v)
                 with open(os.path.join(w, "Core", "Base.lua"), "w", encoding="utf-8") as f:
                     f.write('W.VERSION = "%s"\n' % v)

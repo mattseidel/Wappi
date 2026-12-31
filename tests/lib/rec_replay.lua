@@ -1,19 +1,19 @@
 -- tests/lib/rec_replay.lua: the flight recorder's REPLAY engine (tests/rec/replay_test.lua).
 --
--- A recorded session (tools/rec/session.lua's fixture table, fx) is fed to Wuber in the fake game
--- (tests/harness.lua), and what Wuber shows is compared with what it showed when it was recorded.
+-- A recorded session (tools/rec/session.lua's fixture table, fx) is fed to Wappi in the fake game
+-- (tests/harness.lua), and what Wappi shows is compared with what it showed when it was recorded.
 --
 --   local RP = dofile(T.dir .. "/lib/rec_replay.lua")
---   local rep = RP.replay(T, fx, opts)     -- opts: saved (WuberDB to start with), lead (seconds from
+--   local rep = RP.replay(T, fx, opts)     -- opts: saved (WappiDB to start with), lead (seconds from
 --                                          -- login to the session's start), extra = "deliver", name
 --   rep.ok, rep.total, rep.matched, rep.mismatches, rep.unknownEvents, rep.cannot, rep.names, RP.lines(rep)
 --   rep.kind ("on", "login", "reload", "boot"), rep.channels (RP.channelPlan), rep.settings (RP.applySettings),
---   rep.delivered[event] (how many times each event reached Wuber once the replay began)
+--   rep.delivered[event] (how many times each event reached Wappi once the replay began)
 --
 -- How it plays:
 --   * ONE client for fx.char (class, faction from the fixture; the screen from the first "screen"
 --     snapshot: UIParent size, scale, physical size; the place from the first "map" snapshot), with
---     addons { "Wuber" } only (the recorder is not loaded) and empty saved variables unless opts.saved.
+--     addons { "Wappi" } only (the recorder is not loaded) and empty saved variables unless opts.saved.
 --   * Time: the client logs in at w.time 1000; a session started by /rec on begins opts.lead seconds
 --     later (fx.sinceLoad when the recorder writes it; else 0, noted in rep.cannot); a boot session
 --     (fx.why == "boot") begins at the login itself, and its recorded ADDON_LOADED / PLAYER_LOGIN /
@@ -37,25 +37,25 @@
 --     fresh-login one as a login (no channels, then the game's channels and the zone event
 --     loginDelay s later, the delay the recording shows); a /rec on session sinceLoad s after a
 --     login (with the channels at once when the recording had them sooner than the fake would).
---   * Wuber's settings: the switches of the "settings" snapshot (booleans and short lower-case
---     choices of WuberDB that Wuber already has, of the same type) are put into W.db once Wuber's
+--   * Wappi's settings: the switches of the "settings" snapshot (booleans and short lower-case
+--     choices of WappiDB that Wappi already has, of the same type) are put into W.db once Wappi's
 --     own login has run (RP.applySettings; numbers, tables and long strings are left alone).
---   * The player's own clicks are not in the recording: when a "wuber" snapshot shows the phone
+--   * The player's own clicks are not in the recording: when a "wappi" snapshot shows the phone
 --     opened or closed, another tab, Settings or Help, or a ride begun (RP.INPUTS), the replay does
---     that through Wuber (UI.Toggle, UI.SelectTab, UI.OpenSettings, UI.OpenHelp, W.RequestRide) just
---     after the snapshot before it (listed in rep.inputs). Everything else is Wuber's own doing.
---     Wuber makes its ride ids itself: the recorded id (the "wuber" snapshots' ride.id; else an id
+--     that through Wappi (UI.Toggle, UI.SelectTab, UI.OpenSettings, UI.OpenHelp, W.RequestRide) just
+--     after the snapshot before it (listed in rep.inputs). Everything else is Wappi's own doing.
+--     Wappi makes its ride ids itself: the recorded id (the "wappi" snapshots' ride.id; else an id
 --     of the same length) in the answers becomes the replay's (rep.ids).
 --   * A recording made in the fake game ("sim") gives the fake's clock (its id or epoch is
 --     H.EPOCH + w.time), so it replays at the very same times. RP.replayChain(T, list) replays
 --     sessions of one character in a row: a boot session right after another starts with that
---     replay's saved variables, ride ids and clock (a real /reload keeps WuberDB; the recording
+--     replay's saved variables, ride ids and clock (a real /reload keeps WappiDB; the recording
 --     does not carry it).
 --   * The recorder's own rows (REC_MARK) are listed in rep.marks, not fired.
---   * Every "wuber" snapshot is an expectation: RP.FIELDS are read from the fake client at the same
+--   * Every "wappi" snapshot is an expectation: RP.FIELDS are read from the fake client at the same
 --     time and compared; a mismatch has id "replay:<field>".
 -- Names: other players are P1, P2... in a recording. Each becomes a bot of that ONE-WORD name
--- ("P3"): W.Key folds it to "p3", the same key the P-number inside Wuber's own messages folds to
+-- ("P3"): W.Key folds it to "p3", the same key the P-number inside Wappi's own messages folds to
 -- (the recorder writes "P3" for every spelling of the name it replaced), so sender, group member and
 -- message text name the same player. The author's characters keep their names.
 
@@ -120,7 +120,7 @@ function RP.recorder()
 		local chunk = loadfile(RP.recDir() .. "/" .. f)
 		if chunk then
 			setfenv(chunk, env)
-			pcall(chunk, "WuberRec", R)
+			pcall(chunk, "WappiRec", R)
 		end
 	end
 	R.POLICY = R.POLICY or {}
@@ -136,22 +136,22 @@ function RP.recorder()
 end
 
 -- Records a story in the fake game with the recorder loaded. story(w, add) makes the world's
--- players; add(name, opts) adds a client with { "Wuber", "WuberRec" } (opts as w:addClient's). The
+-- players; add(name, opts) adds a client with { "Wappi", "WappiRec" } (opts as w:addClient's). The
 -- story returns the recording client as it is at the end (a /reload or a login makes a new one).
 -- Returns the sessions it saved (converted, oldest first) and the world.
 function RP.record(T, story, source)
 	local H = T.H
-	H.ADDONS.WuberRec = RP.recDir()
+	H.ADDONS.WappiRec = RP.recDir()
 	local SES = dofile(T.dir .. "/../tools/rec/session.lua")
 	local w = T.newWorld()
 	local function add(name, opts)
 		opts = copy(opts or {})
-		opts.addons = opts.addons or { "Wuber", "WuberRec" }
+		opts.addons = opts.addons or { "Wappi", "WappiRec" }
 		if opts.allowMissing == nil then opts.allowMissing = not T.HAVE_UI end
 		return w:addClient(name, opts)
 	end
 	local c = story(w, add)
-	local db = c and rawget(c.env, "WuberRecDB")
+	local db = c and rawget(c.env, "WappiRecDB")
 	local out = {}
 	for _, s in ipairs(type(db) == "table" and db.sessions or {}) do out[#out + 1] = SES.convert(s, source or "sim") end
 	return out, w, c
@@ -198,7 +198,7 @@ local function gsPatterns(cx)
 end
 
 local function chatShape(v)
-	if type(v) == "string" and v ~= "" then return { len = #v, w = v:lower():find("wuber", 1, true) ~= nil } end
+	if type(v) == "string" and v ~= "" then return { len = #v, w = v:lower():find("wappi", 1, true) ~= nil } end
 	return nil
 end
 
@@ -281,12 +281,12 @@ RP.FILL = {
 	CLUB_INVITATION_ADDED_FOR_SELF = { [1] = function() return {} end },
 }
 
--- Chat text kept as { len, w }: a filler of that length, with "wuber" in it or not (plain letters,
--- so it matches none of the words Wuber looks for in chat).
+-- Chat text kept as { len, w }: a filler of that length, with "wappi" in it or not (plain letters,
+-- so it matches none of the words Wappi looks for in chat).
 local function filler(len, w)
 	len = math.max(0, math.floor(tonumber(len) or 0))
 	if w then
-		local s = "wuber" .. ("o"):rep(math.max(0, len - 5))
+		local s = "wappi" .. ("o"):rep(math.max(0, len - 5))
 		return s:sub(1, math.max(len, 5))
 	end
 	return ("o"):rep(len)
@@ -634,16 +634,16 @@ local function invited(cx, row, args)
 	end
 end
 
--- Wuber's addon message, as the fake delivers one (World:inject): a channel message carries this
+-- Wappi's addon message, as the fake delivers one (World:inject): a channel message carries this
 -- client's own number for that channel
--- Ride ids are made by Wuber itself: once the replay's own ride has an id, the recorded one in the
+-- Ride ids are made by Wappi itself: once the replay's own ride has an id, the recorded one in the
 -- messages that answer it becomes the replay's (rep.ids), in every later message too.
 local function mapIds(cx, text)
 	if type(text) ~= "string" then return text end
 	local W = cx.c.W
 	local mine = type(W.ride) == "table" and type(W.ride.id) == "string" and W.ride.id or nil
 	local id = text:match("^[%w]+~[%w]+~([%w]+)")
-	-- the recorded ride ids (the "wuber" snapshots say them); a recording without them: an id of the same length
+	-- the recorded ride ids (the "wappi" snapshots say them); a recording without them: an id of the same length
 	local known = next(cx.rideIds) == nil or cx.rideIds[id or ""]
 	if mine and id and known and #id == #mine and id ~= mine and not cx.ids[id] and not cx.idsUsed[mine] and (cx.asked or cx.opts.ids) then
 		cx.ids[id] = mine
@@ -716,7 +716,7 @@ RP.STATE = {
 }
 
 ---------------------------------------------------------------------------
--- The expectations: what a "wuber" snapshot read, and the same read from the fake client
+-- The expectations: what a "wappi" snapshot read, and the same read from the fake client
 ---------------------------------------------------------------------------
 
 local function yes(v) return v == true end
@@ -768,7 +768,7 @@ RP.FIELDS = {
 	{ "coach", function(d) return yes(d.coach) end, function(cx) return cx.UI.state and cx.UI.state.coaching and true or false end },
 	{ "frames", recordedFrames, shownFrames },
 	{ "tip", function(d) return d.cards ~= nil and d.cards.tip ~= nil end, function(cx)
-		local f = rawget(cx.c.env, "WuberTipCard")
+		local f = rawget(cx.c.env, "WappiTipCard")
 		return type(f) == "table" and f:IsVisible() == true
 	end },
 	{ "bird", function(d) return d.cards ~= nil and d.cards.bird ~= nil end, function(cx)
@@ -786,7 +786,7 @@ RP.FIELDS = {
 	end },
 }
 
--- The player's own clicks (not in the recording): one row per field, done through Wuber's UI.
+-- The player's own clicks (not in the recording): one row per field, done through Wappi's UI.
 -- A row with transition = true acts only on a change seen inside the session (never on its first
 -- snapshot: a ride there came from the saved data, not from a click).
 RP.INPUTS = {
@@ -825,7 +825,7 @@ function Cx:cannot(what, why)
 	self.rep.cannot[#self.rep.cannot + 1] = { what = what, why = why, t = self.now }
 end
 
--- an event that reaches Wuber once the replay has begun (rep.delivered[event]: how many times)
+-- an event that reaches Wappi once the replay has begun (rep.delivered[event]: how many times)
 function Cx:pass(client, event, ...)
 	local d = self.rep.delivered
 	d[event] = (d[event] or 0) + 1
@@ -901,7 +901,7 @@ function Cx:deliver(row)
 	self.replaying = false
 	row.done = true
 	self.rep.fired = self.rep.fired + 1
-	if self.bootLogin == row then RP.applySettings(self) end -- (Wuber's own login has run)
+	if self.bootLogin == row then RP.applySettings(self) end -- (Wappi's own login has run)
 	if self.bootLast == row and self.H.KNOWN_EVENTS.VARIABLES_LOADED then
 		self.replaying = true
 		c:fire("VARIABLES_LOADED")
@@ -977,8 +977,8 @@ function RP.bootKind(fx)
 	return "boot"
 end
 
--- The channels Wuber joins itself (not the game's own)
-RP.OWN_CHANNELS = { wubernet = true }
+-- The channels Wappi joins itself (not the game's own)
+RP.OWN_CHANNELS = { wappinet = true }
 
 -- The chat channels from the recorder's "channels" snapshots (GetChannelList as it was):
 -- { first = { t, n } (the first snapshot), full = { t, n } (the first with a list in it and n > 0),
@@ -1006,8 +1006,8 @@ function RP.channelPlan(fx)
 	return plan
 end
 
--- Wuber's switches as the session began (the "settings" snapshot's db scalars) into W.db, once
--- Wuber's own login has run: a boolean, or a short lower-case choice, of a field Wuber already has
+-- Wappi's switches as the session began (the "settings" snapshot's db scalars) into W.db, once
+-- Wappi's own login has run: a boolean, or a short lower-case choice, of a field Wappi already has
 -- with a value of the same type. Numbers (times, counts, places), tables and long strings are not
 -- touched. rep.settings = { set = fields changed, same = fields already as recorded, skipped = n }.
 function RP.applySettings(cx)
@@ -1015,7 +1015,7 @@ function RP.applySettings(cx)
 	if rep.settings then return end
 	local s = firstSnap(cx.fx, "settings", function(d) return type(d.db) == "table" end)
 	if not s then
-		cx:cannot("settings", "no settings snapshot: Wuber starts from its own defaults")
+		cx:cannot("settings", "no settings snapshot: Wappi starts from its own defaults")
 		rep.settings = { set = {}, same = 0, skipped = 0 }
 		return
 	end
@@ -1054,7 +1054,7 @@ function RP.replay(T, fx, opts)
 	local cx = setmetatable({ T = T, H = H, R = R, fx = fx, opts = opts, rep = rep, cannotSeen = {}, recent = {}, byEvent = {},
 		unknown = {}, now = 0, ids = {}, idsUsed = {}, rideIds = {} }, Cx)
 	for _, s in ipairs(fx.snaps or {}) do
-		if s.id == "wuber" and type(s.d) == "table" and type(s.d.ride) == "table" and type(s.d.ride.id) == "string" then cx.rideIds[s.d.ride.id] = true end
+		if s.id == "wappi" and type(s.d) == "table" and type(s.d.ride) == "table" and type(s.d.ride.id) == "string" then cx.rideIds[s.d.ride.id] = true end
 	end
 	for from, to in pairs(opts.ids or {}) do
 		cx.ids[from], cx.idsUsed[to], rep.ids[from] = to, true, to
@@ -1078,8 +1078,8 @@ function RP.replay(T, fx, opts)
 	if not clock and fx.source == "sim" and RP.epochOf(fx) then clock = RP.epochOf(fx) - H.EPOCH end
 	if clock and fx.why == "boot" and clock > w.time then w.time, w.lastFrame = clock, clock end
 	local me = fx.char or T.TESTCHAR
-	local copts = { addons = { "Wuber" }, class = fx.class or "MAGE", faction = fx.faction, allowMissing = not T.HAVE_UI,
-		saved = opts.saved and { Wuber = copy(opts.saved) } or nil, money = opts.money }
+	local copts = { addons = { "Wappi" }, class = fx.class or "MAGE", faction = fx.faction, allowMissing = not T.HAVE_UI,
+		saved = opts.saved and { Wappi = copy(opts.saved) } or nil, money = opts.money }
 	local scr = firstSnap(fx, "screen", function(d) return num(d.sw) ~= nil end)
 	if scr then
 		copts.screenW, copts.screenH, copts.physW, copts.physH = scr.d.sw, scr.d.sh, num(scr.d.pw), num(scr.d.ph)
@@ -1125,7 +1125,7 @@ function RP.replay(T, fx, opts)
 	-- the client starts the way the session did (RP.bootKind, RP.channelPlan)
 	local lead
 	if kind == "reload" then
-		-- a /reload: PLAYER_ENTERING_WORLD(false, true), no zone event, the channels it had, Wuber's too
+		-- a /reload: PLAYER_ENTERING_WORLD(false, true), no zone event, the channels it had, Wappi's too
 		copts.reload, copts.keepChannels = true, true
 		if plan.first and plan.first.n > 0 and plan.all then
 			me0.channels = {}
@@ -1186,13 +1186,13 @@ function RP.replay(T, fx, opts)
 	else
 		c = w:addClient(me, copts)
 		cx.c, cx.p = c, c.player
-		RP.applySettings(cx) -- (Wuber's login has run)
+		RP.applySettings(cx) -- (Wappi's login has run)
 		if lead > 0 then w:advance(lead) end
 		cx.base = w.time
 	end
 	cx.c, cx.p = c, c.player
 	if boot and not opts.saved then
-		cx:cannot("saved variables", "a boot session starts from saved data the recording does not carry: empty WuberDB (RP.replayChain carries it from the session before)")
+		cx:cannot("saved variables", "a boot session starts from saved data the recording does not carry: empty WappiDB (RP.replayChain carries it from the session before)")
 	end
 	cx.UI = c.W and c.W.UI or {}
 	cx.D = c.W and c.W.Driver or nil
@@ -1212,20 +1212,20 @@ function RP.replay(T, fx, opts)
 		local found
 		for i, row in ipairs(fx.events) do
 			if math.abs(row.t - s.t) < 0.0005 then
-				if row.e == s.why or (s.why == "REC_ON" and row.e == "ADDON_LOADED" and row.a[1] == "WuberRec") then found = i end
+				if row.e == s.why or (s.why == "REC_ON" and row.e == "ADDON_LOADED" and row.a[1] == "WappiRec") then found = i end
 			end
 		end
 		return found
 	end
 	local prev
 	for i, s in ipairs(fx.snaps) do
-		if s.id == "wuber" then
+		if s.id == "wappi" then
 			local at = prev and math.max(prev.t, s.t - 1) + 0.001 or s.t
 			if at > s.t then at = s.t end
 			local a = anchor(s)
 			-- (a snapshot a timer took (later than its event, or the ticker's) comes before the rows
 			-- of that same instant: in the fake, timers due at a time run before what is done then)
-			-- A snapshot an event took at once: its inputs come right after that event, so what Wuber
+			-- A snapshot an event took at once: its inputs come right after that event, so what Wappi
 			-- does by itself on the event (the phone opening at an arrival) is not taken for a click;
 			-- a click earlier than that would have shown in a ticker's snapshot.
 			if a then
@@ -1282,7 +1282,7 @@ function RP.replayChain(T, list, opts)
 		o.name = (opts.names and opts.names[i]) or o.name
 		local linked, gap = RP.chained(prevFx, fx)
 		if linked and prevRep and prevRep.client then
-			o.saved = copy(rawget(prevRep.client.env, "WuberDB"))
+			o.saved = copy(rawget(prevRep.client.env, "WappiDB"))
 			o.ids = copy(prevRep.ids)
 			if fx.source ~= "sim" then o.clock = prevRep.world.time + math.max(0, gap) end
 		end

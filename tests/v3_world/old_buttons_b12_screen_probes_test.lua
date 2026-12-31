@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 6. Wuber/UI/Rider/WorldMap.lua
+-- 6. Wappi/UI/Rider/WorldMap.lua
 ---------------------------------------------------------------------------
 
 local function showWorldMap(ctx)

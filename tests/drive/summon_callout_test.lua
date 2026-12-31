@@ -17,7 +17,7 @@ local function crewSaved(me, names, captain)
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button")
 	return c:clickOn(b)
 end
@@ -25,9 +25,9 @@ end
 local function setupSellParty()
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names, ANA) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names, ANA) } })
-	local cal = w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(ANA, names, ANA) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(BEA, names, ANA) } })
+	local cal = w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(CAL, names, ANA) } })
 	w:group(names)
 	w:advance(1)
 	ana.W.Drive.SetOpen(true)
@@ -38,9 +38,9 @@ end
 local function setupSellRaid()
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names, ANA) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names, ANA) } })
-	local cal = w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(ANA, names, ANA) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(BEA, names, ANA) } })
+	local cal = w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(CAL, names, ANA) } })
 	local members = { ANA, BEA, CAL }
 	for i = 1, 3 do
 		local n = "Guard G" .. i
@@ -523,7 +523,7 @@ end)
 test("drive.callout: WritesEnglish switches non-English locale callout to English (normal & streamHide)", function()
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", locale = "deDE", saved = { Wuber = crewSaved(ANA, names, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", locale = "deDE", saved = { Wappi = crewSaved(ANA, names, ANA) } })
 	w:addBot(BEA, { spot = SPOT, class = "WARLOCK" })
 	w:addBot(CAL, { spot = SPOT, class = "WARLOCK" })
 	w:group(names)

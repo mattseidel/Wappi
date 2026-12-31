@@ -1,5 +1,5 @@
 -- (3.0.0) The two floors: what a player may SET (W.MIN_PRICE, 1g) and what is still HEARD (W.MIN_PRICE_HEARD, 50s), and that a
--- rider always pays the price they saw: whole rides between this tree's Wuber and main's (tests/oldnew/), WUBER HOUR both ways,
+-- rider always pays the price they saw: whole rides between this tree's Wappi and main's (tests/oldnew/), WAPPI HOUR both ways,
 -- and rides agreed at 50s before the update (the released code of tests/fixtures/reload/, tests/lib/reload_ride.lua).
 -- Loaded by tests/run.lua with its table T.
 local T = ...
@@ -7,7 +7,7 @@ local test, ok, eq = T.test, T.ok, T.eq
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local Ride = dofile(T.dir .. "/lib/reload_ride.lua")(T)
-local LOWEST = "Wuber's lowest fare is %s: your price is %s"
+local LOWEST = "Wappi's lowest fare is %s: your price is %s"
 
 local function told(c)
 	local n = 0
@@ -19,7 +19,7 @@ local function saved(w, char, name)
 	name = name or T.ANITA
 	local ch = { wizard = true }
 	for k, v in pairs(char) do ch[k] = v end
-	local c = T.driver(w, name, { spot = "Ratchet", shards = 20, saved = { Wuber = { chars = { [P.key(name)] = ch } } } })
+	local c = T.driver(w, name, { spot = "Ratchet", shards = 20, saved = { Wappi = { chars = { [P.key(name)] = ch } } } })
 	c.priceNews = {}
 	c.W.Listen("DRIVE_ALERT", function(text) c.priceNews[#c.priceNews + 1] = text end)
 	return c
@@ -51,7 +51,7 @@ test("price floor: 1g is the least that can be set, 50s the least that is heard"
 	T.clean(w)
 end)
 
-test("price floor: an older Wuber's 50s driver and 50s offer are heard as they are, less is not", function()
+test("price floor: an older Wappi's 50s driver and 50s offer are heard as they are, less is not", function()
 	local w = T.newWorld()
 	local d, r = T.driver(w), T.rider(w)
 	T.settle(w)
@@ -79,18 +79,18 @@ test("price floor: an older Wuber's 50s driver and 50s offer are heard as they a
 	T.clean(w)
 end)
 
-test("price floor: another addon's fare is held to 1g, WUBER HOUR's is not", function()
+test("price floor: another addon's fare is held to 1g, WAPPI HOUR's is not", function()
 	local w = T.newWorld()
 	local d = T.driver(w)
 	T.settle(w)
 	local fare, hour = 5000, nil
 	d.W.provider = { name = "Other", beacon = function() return { dest = "Ratchet", mapID = 1413, x = 0.6, y = 0.3, price = fare, service = "Other",
-		state = "open", team = 3, seats = 4, wuberHour = hour } end }
+		state = "open", team = 3, seats = 4, wappiHour = hour } end }
 	eq(d.W.DriverBeacon().price, 10000, "50s goes out as 1g")
 	fare = 25000
 	eq(d.W.DriverBeacon().price, 25000, "2g 50s as it is")
 	fare, hour = 6700, true
-	eq(d.W.DriverBeacon().price, 6700, "67s in WUBER HOUR")
+	eq(d.W.DriverBeacon().price, 6700, "67s in WAPPI HOUR")
 	d.W.provider = nil
 	T.clean(w)
 end)
@@ -162,7 +162,7 @@ local function paidRide(w, d, r, fare)
 	eq(had - r.player.money, fare, "the rider paid what they saw")
 	eq(d.player.money - purse, fare, "the driver has it")
 	eq(d.W.Drive.Stats().copper, fare, "and counts it")
-	eq(#X.sent(w, d.player.name, "WUBER", "N"), 0, "no refusal")
+	eq(#X.sent(w, d.player.name, "WAPPI", "N"), 0, "no refusal")
 	w:advance(10)
 	T.clean(w)
 end
@@ -179,7 +179,7 @@ test("price floor: a version 3 rider books a 2.9 driver at 50s and pays 50s", fu
 test("price floor: a 2.9 rider books a version 3 driver at 1g and pays 1g", function() between("new", "old", 10000, 10000) end)
 test("price floor: a version 3 driver saved at 50s drives a 2.9 rider for 1g, the fare both see", function() between("new", "old", 5000, 10000) end)
 
-local SRV = 1797783540 -- (16:19 on a realm's day, tests/wuberhour/)
+local SRV = 1797783540 -- (16:19 on a realm's day, tests/wappihour/)
 local function hour(driverSide, riderSide)
 	X.withOld(function()
 		local w = X.world({ [P.DRIVER] = driverSide, [P.RIDER] = riderSide }, { version = { old = "own", new = "3.0.0-rc1" } })
@@ -188,9 +188,9 @@ local function hour(driverSide, riderSide)
 			c.env.GetGameTime = function() return 16, 30 end
 			c.env.GetServerTime = function() return SRV + 660 end
 		end
-		d.W.Char().wuberHourAuto = true
+		d.W.Char().wappiHourAuto = true
 		T.settle(w)
-		eq(d.W.Drive.WuberHourActive(), true, "WUBER HOUR is on")
+		eq(d.W.Drive.WappiHourActive(), true, "WAPPI HOUR is on")
 		P.open(w, d)
 		eq(P.knows(w, r, P.DRIVER).price, 6700, "the list says 67s")
 		P.request(w, r, P.DRIVER)
@@ -203,10 +203,10 @@ local function hour(driverSide, riderSide)
 		T.clean(w)
 	end)
 end
-test("price floor: WUBER HOUR stays 67s, version 3 drives and 2.9 rides", function() hour("new", "old") end)
-test("price floor: WUBER HOUR stays 67s, 2.9 drives and version 3 rides", function() hour("old", "new") end)
+test("price floor: WAPPI HOUR stays 67s, version 3 drives and 2.9 rides", function() hour("new", "old") end)
+test("price floor: WAPPI HOUR stays 67s, 2.9 drives and version 3 rides", function() hour("old", "new") end)
 
--- what the driver's record of a rider says was agreed: a WUBER HOUR fare, and a lower offer from chat taken before the update
+-- what the driver's record of a rider says was agreed: a WAPPI HOUR fare, and a lower offer from chat taken before the update
 test("price floor: a fare the driver agreed to under 1g stays as agreed on their own record", function()
 	local w = T.newWorld()
 	local d = T.driver(w)
@@ -221,7 +221,7 @@ test("price floor: a fare the driver agreed to under 1g stays as agreed on their
 end)
 
 -- agreed at 50s, then one of them or both update in the middle of the ride: it ends at 50s
--- ("asking": the driver's Wuber had the rider's chat line and has them on its list, and the request itself comes after the /reload.
+-- ("asking": the driver's Wappi had the rider's chat line and has them on its list, and the request itself comes after the /reload.
 -- "looking" is not here: the rider's button shows the new 1g then.)
 for _, o in ipairs({ { who = "driver", at = "asking" }, { who = "driver", at = "queued" }, { who = "driver", at = "group" }, { who = "driver", at = "landed" }, { who = "driver", at = "trade" },
 	{ who = "rider", at = "group" }, { who = "rider", at = "landed" }, { who = "both", at = "group" }, { who = "both", at = "landed" } }) do

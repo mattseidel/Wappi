@@ -1,10 +1,10 @@
--- tests/promises/universal.lua: the universal promises of Wuber (the bug hunt). Owner: UNIVERSAL.
+-- tests/promises/universal.lua: the universal promises of Wappi (the bug hunt). Owner: UNIVERSAL.
 -- Each is one plain sentence and a check. "always" checks only look and run after every build and every step of a long
 -- session (kept cheap: about 30 ms; the expensive ones, layout and the saved-data round trip, run on the first call and then
 -- every Nth: U.EVERY, set with the environment variable HUNT_EVERY, default 5; HUNT_EVERY=1 checks every step, a sweep
 -- that wants speed can set 20). "scenario" checks act (click, wait, reload) and get a fresh build.
 --
--- RULE for sends (promise universal.no_unclicked_send), learned from the docs (the CurseForge page, CHANGELOGs, Help texts, SPEC*):
+-- RULE for sends (promise universal.no_unclicked_send), learned from the docs (the GitHub page, CHANGELOGs, Help texts, SPEC*):
 --   Background, no click needed ("hidden addon messages between addons, never shown in anyone's chat"): the beacon D, the
 --   offline notice X, the discovery ping Q, driver-name gossip K, shared flight prices F, "booked elsewhere" B and any
 --   kind added by W.NetKind (G, V, W: bounty and the like). They only fill lists; no human sees them.
@@ -46,8 +46,8 @@ local function everyNth(ctx, key)
 	return n == 1 or n % U.EVERY == 0
 end
 
--- all Wuber's visible text, top to bottom, plus an open tooltip of a Wuber widget: { { text, obj } }
-local function wuberTexts(c)
+-- all Wappi's visible text, top to bottom, plus an open tooltip of a Wappi widget: { { text, obj } }
+local function wappiTexts(c)
 	local out = {}
 	for _, obj in ipairs(U.shown(c, { "FontString" })) do
 		local s = S[obj]
@@ -60,7 +60,7 @@ local function wuberTexts(c)
 	local gt = c.env.GameTooltip
 	if gt and S[gt].shown then
 		local owner = gt:GetOwner()
-		if owner and U.isWuber(owner) then
+		if owner and U.isWappi(owner) then
 			for i = 1, 8 do
 				local fs = c.env["GameTooltipTextLeft" .. i]
 				if fs and S[fs].text and S[fs].text:match("%S") then out[#out + 1] = { text = U.plain(S[fs].text), obj = fs, tip = true } end
@@ -69,7 +69,7 @@ local function wuberTexts(c)
 	end
 	return out
 end
-U.wuberTexts = wuberTexts
+U.wappiTexts = wappiTexts
 
 local function liveClients(w)
 	local out = {}
@@ -82,34 +82,34 @@ local function say(ctx, fmt, ...) ctx:fail(fmt:format(...)) end
 ---------------------------------------------------------------------------
 -- 1. No Lua error
 ---------------------------------------------------------------------------
-P{ id = "universal.no_lua_error", kind = "always", text = "Wuber never raises a Lua error, and never hides one.",
+P{ id = "universal.no_lua_error", kind = "always", text = "Wappi never raises a Lua error, and never hides one.",
 	source = "tests/run.lua clean()",
 	check = function(ctx)
 		local w = ctx.w
 		-- the hunt's own stop (tests/hunt/lib.lua: "the hunt stopped it: over N s" / "the run's time is up") can fire inside addon code and
-		-- be recorded as an error: it is the hunt's, never Wuber's. Counted apart, in a note.
+		-- be recorded as an error: it is the hunt's, never Wappi's. Counted apart, in a note.
 		local function huntStop(e) return tostring(e):find("the hunt stopped it:", 1, true) ~= nil end
 		local own, mine = 0, {}
 		for _, e in ipairs(w.errors) do if huntStop(e) then own = own + 1 else mine[#mine + 1] = e end end
 		if #mine > 0 then
-			say(ctx, "Wuber raised a Lua error (%d so far): %s", #mine, tostring(mine[1]):match("^[^\n]*"))
+			say(ctx, "Wappi raised a Lua error (%d so far): %s", #mine, tostring(mine[1]):match("^[^\n]*"))
 		end
 		for _, c in ipairs(liveClients(w)) do
 			if c.W.lastError ~= nil then
 				if huntStop(c.W.lastError) then own = own + 1
-				else say(ctx, "Wuber caught and hid a Lua error on %s: %s", c.player.name, tostring(c.W.lastError):match("^[^\n]*")) end
+				else say(ctx, "Wappi caught and hid a Lua error on %s: %s", c.player.name, tostring(c.W.lastError):match("^[^\n]*")) end
 			end
 		end
-		if own > 0 then ctx:note(("%d error(s) were the hunt's own time stop, not counted as Wuber errors"):format(own)) end
+		if own > 0 then ctx:note(("%d error(s) were the hunt's own time stop, not counted as Wappi errors"):format(own)) end
 		for path, kind in pairs(w.missingFiles) do
-			say(ctx, "Wuber uses a %s file that is not there: %s", kind, tostring(path))
+			say(ctx, "Wappi uses a %s file that is not there: %s", kind, tostring(path))
 		end
 	end }
 
 ---------------------------------------------------------------------------
 -- 1b. The rules the game enforces (violations, throttle, 255 bytes)
 ---------------------------------------------------------------------------
-P{ id = "universal.game_rules", kind = "always", text = "Wuber keeps the game's rules: no rule-breaking call, no message the game throttles or refuses, no addon message over 255 bytes.",
+P{ id = "universal.game_rules", kind = "always", text = "Wappi keeps the game's rules: no rule-breaking call, no message the game throttles or refuses, no addon message over 255 bytes.",
 	source = "tests/run.lua clean()",
 	check = function(ctx)
 		local w = ctx.w
@@ -117,23 +117,23 @@ P{ id = "universal.game_rules", kind = "always", text = "Wuber keeps the game's 
 		-- forbidden calls are the next promise
 		for _, v in ipairs(w.violations) do
 			if not tostring(v):find(H.FORBID_MARK, 1, true) then
-				say(ctx, "Wuber broke a game rule: %s", tostring(v):sub(1, 200))
+				say(ctx, "Wappi broke a game rule: %s", tostring(v):sub(1, 200))
 			end
 		end
 		for _, c in ipairs(liveClients(w)) do
 			if (c.throttled or 0) > 0 then
-				say(ctx, "The game throttled %d of the addon messages %s sent (Wuber sent too many too fast).", c.throttled, c.player.name)
+				say(ctx, "The game throttled %d of the addon messages %s sent (Wappi sent too many too fast).", c.throttled, c.player.name)
 			end
 		end
 		for _, e in ipairs(w.addonLog) do
-			if #e.text > 255 then say(ctx, "Wuber sent an addon message of %d bytes (the limit is 255).", #e.text) end
+			if #e.text > 255 then say(ctx, "Wappi sent an addon message of %d bytes (the limit is 255).", #e.text) end
 		end
 	end }
 
 ---------------------------------------------------------------------------
 -- 6. Forbidden calls
 ---------------------------------------------------------------------------
-P{ id = "universal.no_forbidden", kind = "always", text = "Wuber never calls anything this game client forbids (tools/forbidden.lua).",
+P{ id = "universal.no_forbidden", kind = "always", text = "Wappi never calls anything this game client forbids (tools/forbidden.lua).",
 	source = "CLAUDE.md hard rules; tests/run.lua runOne",
 	check = function(ctx)
 		local left = H.forbiddenLeft()
@@ -141,14 +141,14 @@ P{ id = "universal.no_forbidden", kind = "always", text = "Wuber never calls any
 		local mine = {}
 		for _, v in ipairs(ctx.w.violations) do if tostring(v):find(H.FORBID_MARK, 1, true) then mine[#mine + 1] = tostring(v) end end
 		if #mine > 0 then
-			say(ctx, "Wuber called something this game forbids: %s", mine[1]:gsub(H.FORBID_MARK:gsub("%p", "%%%0"), ""):sub(1, 200))
+			say(ctx, "Wappi called something this game forbids: %s", mine[1]:gsub(H.FORBID_MARK:gsub("%p", "%%%0"), ""):sub(1, 200))
 		end
 	end }
 
 ---------------------------------------------------------------------------
 -- 8a. Combat: nothing protected changes, the phone does not open by itself
 ---------------------------------------------------------------------------
-P{ id = "universal.no_blocked_action", kind = "always", text = "In combat Wuber never tries to show, hide, move or change a protected frame (the game would block it).",
+P{ id = "universal.no_blocked_action", kind = "always", text = "In combat Wappi never tries to show, hide, move or change a protected frame (the game would block it).",
 	source = "CLAUDE.md: secure frames are never changed in combat",
 	check = function(ctx)
 		local w = U.world(ctx)
@@ -169,13 +169,13 @@ P{ id = "universal.no_blocked_action", kind = "always", text = "In combat Wuber 
 		local b = w.huntU.blocked
 		if b and #b > 0 then
 			local x = b[1]
-			if x.addon:find("Wuber", 1, true) or x.addon == "nil" then
-				say(ctx, "The game blocked Wuber (%s) from %s: Wuber changed a protected thing it must not touch.", x.who, x.what)
+			if x.addon:find("Wappi", 1, true) or x.addon == "nil" then
+				say(ctx, "The game blocked Wappi (%s) from %s: Wappi changed a protected thing it must not touch.", x.who, x.what)
 			end
 		end
 		for _, v in ipairs(w.violations) do
 			if tostring(v):find("protected", 1, true) or tostring(v):find("combat", 1, true) then
-				say(ctx, "Wuber broke the combat rules: %s", tostring(v):sub(1, 200))
+				say(ctx, "Wappi broke the combat rules: %s", tostring(v):sub(1, 200))
 			end
 		end
 	end }
@@ -192,7 +192,7 @@ P{ id = "universal.phone_stays_shut_in_combat", kind = "scenario", text = "The p
 		for _, e in ipairs(ev) do pcall(me.fire, me, e) end
 		ctx:advance(30)
 		if ctx.W.UI.IsShown() then
-			say(ctx, "You are in combat with Wuber closed and the phone opens by itself.")
+			say(ctx, "You are in combat with Wappi closed and the phone opens by itself.")
 		end
 		w:leaveCombat(me)
 	end }
@@ -237,7 +237,7 @@ local function layoutCheck(ctx, force)
 		local ok, hits = pcall(E.check, c, { TL = U.TL })
 		if not ok then error("layout checker threw: " .. tostring(hits), 0) end -- a BROKEN check, never a bug
 		local shot = screen:gsub("%s*%(phone closed%)", "") .. "/" .. fold
-		-- overlaps that are meant: (1) the coach card / tip card lie over what they explain; (2) an effect or toast (Wuber/FX,
+		-- overlaps that are meant: (1) the coach card / tip card lie over what they explain; (2) an effect or toast (Wappi/FX,
 		-- Toasts) plays over the window for a moment: only an overlap that is still there 3 s after it was first seen counts.
 		-- A check never advances time, so "first seen" is the world's clock at an earlier check (a walk, or a scenario then the
 		-- always run). The card or effect ITSELF cut off or off screen (kinds cut, offscreen, spill, clipped) is always judged.
@@ -256,7 +256,7 @@ local function layoutCheck(ctx, force)
 						wheelViews = {}
 						for _, o in ipairs(c.widgets) do
 							local sc = S[o].scripts
-							if sc and sc.OnMouseWheel and U.isWuber(o) then wheelViews[E.nameOf(o)] = true end
+							if sc and sc.OnMouseWheel and U.isWappi(o) then wheelViews[E.nameOf(o)] = true end
 						end
 					end
 					if wheelViews[view] then skip = true end
@@ -291,12 +291,12 @@ local function layoutCheck(ctx, force)
 					if not names then
 						names = {}
 						for _, o in ipairs(c.widgets) do
-							if S[o] and S[o].shown and U.isWuber(o) then
+							if S[o] and S[o].shown and U.isWappi(o) then
 								local nm = E.nameOf(o)
 								local x, clamped = o, false
-								-- (only the Wuber window, WuberFrame: that is the gap the judge proved. Other clamped frames, the Drive console
+								-- (only the Wappi window, WappiFrame: that is the gap the judge proved. Other clamped frames, the Drive console
 								-- (Mini.lua:168) for one, are not excused: its real overflow, repro 667d2d, must still be reported.)
-								while x and S[x] do if S[x].clamped and S[x].name == "WuberFrame" then clamped = true break end x = S[x].parent end
+								while x and S[x] do if S[x].clamped and S[x].name == "WappiFrame" then clamped = true break end x = S[x].parent end
 								local e = names[nm]
 								if e == nil then names[nm] = clamped else names[nm] = e and clamped end
 							end
@@ -330,7 +330,7 @@ local function layoutCheck(ctx, force)
 				end
 				if toastAge and toastAge < 0.6 then h.skip = true end
 				-- a toast is transient: not judged over the big Drive button (or its mini) while it is shown
-				if h.kind == "windows" and toastAge ~= nil and (tostring(h.key):find("WuberDriveButton", 1, true) or tostring(h.key):find("WuberDriveMini", 1, true)) then h.skip = true end
+				if h.kind == "windows" and toastAge ~= nil and (tostring(h.key):find("WappiDriveButton", 1, true) or tostring(h.key):find("WappiDriveMini", 1, true)) then h.skip = true end
 			end
 		end
 		-- (3) the big button and its console list: a secure frame is never moved in combat (CLAUDE.md), so a window opened or
@@ -338,24 +338,24 @@ local function layoutCheck(ctx, force)
 		-- dial never leaves combat. universal.layout_after_combat judges the re-place. And right after the window moved the watch
 		-- has not re-placed them yet (about 0.5 s): not judged for 1 s.
 		local inCombat = c.player and c.player.combat == true
-		local wf = rawget(c.env, "WuberFrame")
+		local wf = rawget(c.env, "WappiFrame")
 		local movedAt = wf and S[wf] and S[wf].huntMovedAt
 		local justMoved = movedAt and ctx.w.time - movedAt < 1.0
 		for _, h in ipairs(hits) do
 			if not h.skip and h.kind == "windows" then
 				local k = tostring(h.key)
-				if k:find("WuberDriveButton", 1, true) or k:find("WuberDriveMini", 1, true) then
+				if k:find("WappiDriveButton", 1, true) or k:find("WappiDriveMini", 1, true) then
 					if inCombat or justMoved then h.skip = true end
 				end
 			end
 		end
 		-- (4) the phone over a nameplate badge is ordinary layering. The "? Frame" of the hit is a nameplate of the fake game (an unnamed,
-		-- untagged UIParent frame) that holds a badge Wuber made (Wuber/FX/Nameplates.lua, FX/Emblem.lua): the phone over a badge at
+		-- untagged UIParent frame) that holds a badge Wappi made (Wappi/FX/Nameplates.lua, FX/Emblem.lua): the phone over a badge at
 		-- somebody's nameplate is the world under the window. Only when every such frame holds nothing but those badge widgets. The
 		-- other order (a badge over the button's text) is still reported.
 		local badge
 		for _, h in ipairs(hits) do
-			if not h.skip and h.kind == "windows" and tostring(h.key) == "WuberFrame over ? Frame" then
+			if not h.skip and h.kind == "windows" and tostring(h.key) == "WappiFrame over ? Frame" then
 				if badge == nil then
 					badge = false
 					local any, other = false, false
@@ -379,7 +379,7 @@ local function layoutCheck(ctx, force)
 				if badge then h.skip = true end
 			end
 		end
-		-- (5) while Settings is open its panel is opaque and covers the whole page: what lies on the page (Wuber/UI/Rider, Wuber/UI/Driver) is
+		-- (5) while Settings is open its panel is opaque and covers the whole page: what lies on the page (Wappi/UI/Rider, Wappi/UI/Driver) is
 		-- hidden, not seen, so a hit with a page object on either side is not judged; hits among the panel and the header stay judged
 		if kitUI and kitUI.settingsOpen then
 			for _, h in ipairs(hits) do
@@ -413,15 +413,15 @@ local function layoutCheck(ctx, force)
 		end
 end
 
-P{ id = "universal.layout", kind = "always", text = "Nothing of Wuber is off the screen, cut off or on top of something else.",
+P{ id = "universal.layout", kind = "always", text = "Nothing of Wappi is off the screen, cut off or on top of something else.",
 	source = "tests/layout/engine.lua; allow-list tests/layout/allow.lua",
 	check = function(ctx) layoutCheck(ctx, false) end }
 
 -- The Drive button and its console never move in combat, so a window opened in combat lies over them until combat ends; then the
 -- watch re-places them (Drive/Button.lua:604, about 0.5 s). The always-check leaves those hits out while you are in combat; this
 -- one leaves combat the way the harness does, waits 2 s and judges the same layout: a real overlap shows here.
-P{ id = "universal.layout_after_combat", kind = "scenario", text = "When a fight ends, the Drive button and its console are moved clear of the phone and nothing of Wuber is off the screen, cut off or on top of something else.",
-	source = "Wuber/Drive/Button.lua:604 (re-placed at PLAYER_REGEN_ENABLED); CLAUDE.md (secure frames are never moved in combat)",
+P{ id = "universal.layout_after_combat", kind = "scenario", text = "When a fight ends, the Drive button and its console are moved clear of the phone and nothing of Wappi is off the screen, cut off or on top of something else.",
+	source = "Wappi/Drive/Button.lua:604 (re-placed at PLAYER_REGEN_ENABLED); CLAUDE.md (secure frames are never moved in combat)",
 	when = function(sit) return sit.combat == "before" or sit.combat == "after" end,
 	check = function(ctx)
 		local me = ctx.me
@@ -435,7 +435,7 @@ P{ id = "universal.layout_after_combat", kind = "scenario", text = "When a fight
 ---------------------------------------------------------------------------
 -- 3. Buttons: a tip, a label, and (scenario) something happens
 ---------------------------------------------------------------------------
-local function wuberButtons(c)
+local function wappiButtons(c)
 	local out = {}
 	-- while the Settings panel is open it is an opaque, mouse-enabled panel over the whole window: a control under it
 	-- (a Home map pin) cannot be pointed at, so only buttons inside the panel count (judge: HUNT-103 stays, the Bell banner is not under it)
@@ -447,12 +447,12 @@ local function wuberButtons(c)
 		local s = S[b]
 		local under = false
 		if panel and S[panel] then
-			-- only what lives in the main window (WuberFrame) and not in the panel is covered; the Bell banner and its "1 alert"
+			-- only what lives in the main window (WappiFrame) and not in the panel is covered; the Bell banner and its "1 alert"
 			-- box hang off UIParent, are not covered, and stay reported (HUNT-103)
 			local x, n, inWin = b, 0, false
 			while x and S[x] and n < 60 do
 				if x == panel then inWin = false break end
-				if S[x].name == "WuberFrame" then inWin = true end
+				if S[x].name == "WappiFrame" then inWin = true end
 				x, n = S[x].parent, n + 1
 			end
 			under = inWin
@@ -468,7 +468,7 @@ local function wuberButtons(c)
 	end
 	return out
 end
-U.wuberButtons = wuberButtons
+U.wappiButtons = wappiButtons
 
 -- hover a control the way the player does and see whether the game tooltip shows (T.Tip hooks OnEnter; a secure overlay
 -- forwards OnEnter to the pill under it, so the tip's owner may be that pill)
@@ -488,12 +488,12 @@ local function hoverShowsTip(c, b)
 end
 U.hoverShowsTip = hoverShowsTip
 
-P{ id = "universal.control_has_tip", kind = "always", text = "Every control Wuber shows has a tooltip.",
+P{ id = "universal.control_has_tip", kind = "always", text = "Every control Wappi shows has a tooltip.",
 	source = "CLAUDE.md: every control has a tooltip (T.Tip)",
 	check = function(ctx)
 		local c = ctx.me
 		if not (c and c.alive) then return end
-		for _, b in ipairs(wuberButtons(c)) do
+		for _, b in ipairs(wappiButtons(c)) do
 			if not U.tipOf(b) and not hoverShowsTip(c, b) then
 				say(ctx, "You point at %s on the %s screen and no tooltip shows (every control needs one).", U.nameOf(b), (U.screen(ctx)))
 			end
@@ -505,13 +505,13 @@ P{ id = "universal.button_has_label", kind = "always", text = "Every button you 
 	check = function(ctx)
 		local c = ctx.me
 		if not (c and c.alive) then return end
-		for _, b in ipairs(wuberButtons(c)) do
+		for _, b in ipairs(wappiButtons(c)) do
 			local s = S[b]
 			if type(s.text) == "string" and s.text ~= "" and not s.text:match("%S") then
 				say(ctx, "A button on the %s screen has a blank label.", (U.screen(ctx)))
 			end
 		end
-		for _, t in ipairs(wuberTexts(c)) do
+		for _, t in ipairs(wappiTexts(c)) do
 			if S[t.obj].otype == "FontString" and t.text:match("^%s*$") then say(ctx, "A label on the %s screen is empty.", (U.screen(ctx))) end
 		end
 	end }
@@ -538,20 +538,20 @@ U.deepSig = deepSig
 local function snapshot(ctx)
 	local c, w, W = ctx.me, ctx.w, ctx.W
 	local texts = {}
-	for _, t in ipairs(wuberTexts(c)) do texts[#texts + 1] = t.text end
+	for _, t in ipairs(wappiTexts(c)) do texts[#texts + 1] = t.text end
 	local shown = {}
 	for _, f in ipairs(c.frames) do
 		local s = S[f]
 		-- (a frame without a size is a clock, not something to see: it hides by itself when its work is done)
-		if s.shown and U.isWuber(f) and H.visible(f) and (tonumber(f:GetWidth()) or 0) > 0 and (tonumber(f:GetHeight()) or 0) > 0 then shown[#shown + 1] = tostring(f) end
+		if s.shown and U.isWappi(f) and H.visible(f) and (tonumber(f:GetWidth()) or 0) > 0 and (tonumber(f:GetHeight()) or 0) > 0 then shown[#shown + 1] = tostring(f) end
 	end
 	local gt = c.env.GameTooltip
 	local fx = {}
 	for _, rr in ipairs(c.widgets) do
 		local s = S[rr]
-		if s.otype == "Texture" and s.shown and U.isWuber(rr) and H.visible(rr) then fx[#fx + 1] = tostring(s.texture) .. tostring(s.color and s.color[1]) end
+		if s.otype == "Texture" and s.shown and U.isWappi(rr) and H.visible(rr) then fx[#fx + 1] = tostring(s.texture) .. tostring(s.color and s.color[1]) end
 	end
-	local saved = rawget(c.env, "WuberDB")
+	local saved = rawget(c.env, "WappiDB")
 	return {
 		texts = table.concat(texts, "\n"), shown = table.concat(shown, ","), tip = S[gt].shown and (gt:GetOwner() and tostring(gt:GetOwner())) or "",
 		sounds = #c.sounds, chat = #c.chatLines, addon = #w.addonLog, whispers = #w.whispers, chatPosts = #(w.chatPosts or {}), macros = #w.macros,
@@ -569,7 +569,7 @@ end
 -- a stable reference for a button: its label (or tip) and which of the same-labelled buttons it is
 local function buttonRefs(c)
 	local refs, count = {}, {}
-	for _, b in ipairs(wuberButtons(c)) do
+	for _, b in ipairs(wappiButtons(c)) do
 		local key = U.labelOf(b) .. "|" .. (U.tipOf(b) or "") .. "|" .. (b:GetName() or E.nameOf(b))
 		count[key] = (count[key] or 0) + 1
 		refs[#refs + 1] = { key = key, ord = count[key], obj = b }
@@ -584,7 +584,7 @@ local function findRef(c, key, ord)
 end
 U.findRef = findRef
 
--- buttons that must not be clicked blindly: they leave the game or are the harness's, not Wuber's story
+-- buttons that must not be clicked blindly: they leave the game or are the harness's, not Wappi's story
 local SKIP_KEY = { "Close", "Hide this tip", "Skip tips" }
 
 -- The ONE exception: "Clear" on the "Key for the big button" row while that row reads "None set" has nothing to clear
@@ -694,8 +694,8 @@ local function sessionAuthorised(ctx, w, e)
 	return false
 end
 
-P{ id = "universal.no_unclicked_send", kind = "always", text = "Wuber sends nothing that reaches another player (a whisper, a chat line, an invite, a ride request) unless you clicked; the exceptions are the whisper back to someone asking for a summon in public chat (2.4, with its own switch) and three lines to your own rider (the greeting, the pay reminder, \"You're next\"), each only when its own switch is on and that rider asked you for a ride.",
-	source = "CLAUDE.md secure rules; CurseForge page: background messages are hidden addon messages between addons; CHANGELOG-2.4.0 (the whisper back)",
+P{ id = "universal.no_unclicked_send", kind = "always", text = "Wappi sends nothing that reaches another player (a whisper, a chat line, an invite, a ride request) unless you clicked; the exceptions are the whisper back to someone asking for a summon in public chat (2.4, with its own switch) and three lines to your own rider (the greeting, the pay reminder, \"You're next\"), each only when its own switch is on and that rider asked you for a ride.",
+	source = "CLAUDE.md secure rules; GitHub page: background messages are hidden addon messages between addons; CHANGELOG-2.4.0 (the whisper back)",
 	check = function(ctx)
 		local w = U.world(ctx)
 		local wu = w.huntU
@@ -709,32 +709,32 @@ P{ id = "universal.no_unclicked_send", kind = "always", text = "Wuber sends noth
 			local building = e.stage == "pre" or e.stage == "world" or e.stage == "login" or e.stage == "apply"
 			if e.from == ctx.name and e.ok and not building then
 				if e.via == "addon" then
-					if e.prefix == "WUBER" and HUMAN[e.kind or ""] then
+					if e.prefix == "WAPPI" and HUMAN[e.kind or ""] then
 						local ok, why = sessionAuthorised(ctx, w, e)
 						if not ok then
-							say(ctx, "Wuber sent a %s message (%s) to %s and you had not clicked anything.", e.kind, e.kind == "R" and "a ride request" or "a ride message", tostring(e.target or e.chat))
+							say(ctx, "Wappi sent a %s message (%s) to %s and you had not clicked anything.", e.kind, e.kind == "R" and "a ride request" or "a ride message", tostring(e.target or e.chat))
 						end
-					elseif e.prefix == "WUBER" and not BACKGROUND[e.kind or ""] and e.kind ~= nil and e.kind ~= "" then
+					elseif e.prefix == "WAPPI" and not BACKGROUND[e.kind or ""] and e.kind ~= nil and e.kind ~= "" then
 						-- an unknown kind: background by the doc rule only if registered with W.NetKind; not judged here
 					end
 				elseif e.via == "whisper" then
 					if e.how == "addon" then
-						say(ctx, "Wuber whispered \"%s\" to %s by itself, not from a click.", tostring(e.text):sub(1, 60), tostring(e.to))
+						say(ctx, "Wappi whispered \"%s\" to %s by itself, not from a click.", tostring(e.text):sub(1, 60), tostring(e.to))
 					elseif e.how == "auto" then
 						-- (2.4 Messages: the greeting, the pay reminder and "You're next", Drive/AutoLines.lua; judged at send time in
 						-- universal_util.lua: that line's own switch is on and the receiver asked this driver for a ride)
 						if e.autoWhy then
-							say(ctx, "Wuber whispered \"%s\" to %s by itself and %s.", tostring(e.text):sub(1, 60), tostring(e.to), e.autoWhy)
+							say(ctx, "Wappi whispered \"%s\" to %s by itself and %s.", tostring(e.text):sub(1, 60), tostring(e.to), e.autoWhy)
 						end
 					elseif not e.hw and e.how ~= "user" and e.how ~= "macro" and e.how ~= "reply" then
 						-- (job 146: how = "reply" is the 2.4 whisper back, Drive/AutoReply.lua, the one allowed send without a click; the
 						-- harness gives that mark only inside H.replyRule's limits and raises on anything outside them)
 						-- (a secure macro: the harness runs one only on a click path, harness.lua whisper "macro" / SecureActionButton)
-						say(ctx, "Wuber whispered \"%s\" to %s and you had not clicked.", tostring(e.text):sub(1, 60), tostring(e.to))
+						say(ctx, "Wappi whispered \"%s\" to %s and you had not clicked.", tostring(e.text):sub(1, 60), tostring(e.to))
 					end
 				elseif e.via == "chat" then
 					if e.how ~= "user" and not e.hw then
-						say(ctx, "Wuber posted \"%s\" in chat and you had not clicked.", tostring(e.text):sub(1, 60))
+						say(ctx, "Wappi posted \"%s\" in chat and you had not clicked.", tostring(e.text):sub(1, 60))
 					end
 				end
 			end
@@ -770,7 +770,7 @@ local function savedProblems(root)
 		end
 		seen[v] = nil -- the same table under two parents is flagged only for a cycle's sake above: allow shared leaves
 	end
-	walk(root, "WuberDB", 0)
+	walk(root, "WappiDB", 0)
 	return out
 end
 U.savedProblems = savedProblems
@@ -809,31 +809,31 @@ local function sameTable(a, b, path, depth)
 	return nil
 end
 
-P{ id = "universal.saved_roundtrip", kind = "always", text = "What Wuber saves survives being written to disk and read back unchanged.",
+P{ id = "universal.saved_roundtrip", kind = "always", text = "What Wappi saves survives being written to disk and read back unchanged.",
 	source = "brief item 5",
 	check = function(ctx)
 		if not everyNth(ctx, "saved") then return end
-		local db = rawget(ctx.me.env, "WuberDB")
+		local db = rawget(ctx.me.env, "WappiDB")
 		if type(db) ~= "table" then return end
 		local bad = savedProblems(db)
-		if #bad > 0 then say(ctx, "Wuber's saved data cannot be saved as it is: %s.", bad[1]) end
+		if #bad > 0 then say(ctx, "Wappi's saved data cannot be saved as it is: %s.", bad[1]) end
 		local out = {}
 		serialise(db, out, 0)
 		local f = loadstring("return " .. table.concat(out))
-		if not f then say(ctx, "Wuber's saved data cannot be written out as text.") return end
+		if not f then say(ctx, "Wappi's saved data cannot be written out as text.") return end
 		setfenv(f, {})
 		local ok, back = pcall(f)
-		if not ok then say(ctx, "Wuber's saved data cannot be read back: %s", tostring(back)) return end
-		local d = sameTable(db, back, "WuberDB", 0)
-		if d then say(ctx, "After a save and load, Wuber's saved data differs: %s.", d) end
+		if not ok then say(ctx, "Wappi's saved data cannot be read back: %s", tostring(back)) return end
+		local d = sameTable(db, back, "WappiDB", 0)
+		if d then say(ctx, "After a save and load, Wappi's saved data differs: %s.", d) end
 	end }
 
 -- what the player sees, for the reload comparison. EXEMPT (each with its reason):
 --   * the clock text (hh:mm, "19:33"): the phone's status bar clock changes with game time, a /reload takes none but the settle does
 --   * "TIP n OF m", the tip card text and its buttons (Next tip, Skip tips, Hide this tip): the tip tour re-offers after a reload on purpose
---   * Wuber's signal bars and "Ping drivers" countdown numbers: they run live
+--   * Wappi's signal bars and "Ping drivers" countdown numbers: they run live
 --   * the splash caption "Summons, on demand" (Phone.lua:66): the splash plays only just after the phone opens
---   * for a window that is not a rider's (crew, driver) or one whose driver is an old Wuber: the drivers list refills with the next
+--   * for a window that is not a rider's (crew, driver) or one whose driver is an old Wappi: the drivers list refills with the next
 --     beacon (every 60 s +- 10: Net/Base.lua BEACON_EVERY), so the check waits 75 s there instead of 15 (a rider's Q is answered at once)
 local function normText(t)
 	if t:match("^%d%d:%d%d$") then return nil end
@@ -841,12 +841,12 @@ local function normText(t)
 	return (t:gsub("%d+ ?s ago", "N s ago"):gsub("%d+ ?min ago", "N min ago"))
 end
 
--- a text of the big button or its console (the frames WuberDriveButton and WuberDriveMini): in combat it shows out of combat's words only
+-- a text of the big button or its console (the frames WappiDriveButton and WappiDriveMini): in combat it shows out of combat's words only
 local function underBigButton(obj)
 	local o, hops = obj, 0
 	while o and hops < 40 do
 		local ok, name = pcall(function() return o:GetName() end)
-		if ok and (name == "WuberDriveButton" or name == "WuberDriveMini") then return true end
+		if ok and (name == "WappiDriveButton" or name == "WappiDriveMini") then return true end
 		o = S[o].parent
 		hops = hops + 1
 	end
@@ -856,7 +856,7 @@ end
 -- skipBig: leave out the big button's own texts (read in combat)
 local function sees(ctx, skipBig)
 	local out = {}
-	for _, t in ipairs(wuberTexts(ctx.me)) do
+	for _, t in ipairs(wappiTexts(ctx.me)) do
 		local n = normText(t.text)
 		if skipBig and underBigButton(t.obj) then n = nil end
 		-- (the bird card and toasts stay a few seconds by design, e.g. the bird card 6 s: gone after the 15 s the reload waits;
@@ -866,7 +866,7 @@ local function sees(ctx, skipBig)
 		-- (the splash caption "Summons, on demand" plays for the first moments after the phone opens (Phone.lua:66): over after the reload's wait)
 		if nm:find("^Phone%.lua:") and t.text == "Summons, on demand" then n = nil end
 		-- (every text of the tip card and the coach marks: the tip tour re-offers after a reload on purpose, as the header says for "TIP n OF m")
-		if nm:find("^Tips%.lua:") or nm:find("^Coach%.lua:") or nm:find("^WuberTipCard") then n = nil end
+		if nm:find("^Tips%.lua:") or nm:find("^Coach%.lua:") or nm:find("^WappiTipCard") then n = nil end
 		if n and not t.tip then out[#out + 1] = n end
 	end
 	table.sort(out)
@@ -956,7 +956,7 @@ local function reloadFindings(ctx)
 		-- when either read is in combat; every other text is still compared)
 		local inFight = ctx.me.player.combat == true
 		local beforeState = mainState(ctx)
-		local beforeSaved = deepSig(rawget(ctx.me.env, "WuberDB"), nil, 0)
+		local beforeSaved = deepSig(rawget(ctx.me.env, "WappiDB"), nil, 0)
 		local screen = (U.screen(ctx))
 		ctx:reload()
 		-- the network joins its channel about 10 s after login; a driver's, crew's or old peer's list refills with the next beacon (60 s +- 10)
@@ -998,12 +998,12 @@ local function reloadFindings(ctx)
 				end
 			end
 		end
-		local afterSaved = deepSig(rawget(ctx.me.env, "WuberDB"), nil, 0)
+		local afterSaved = deepSig(rawget(ctx.me.env, "WappiDB"), nil, 0)
 		-- (the saved table legitimately gains session stamps: not compared as a whole; the round-trip promise judges the table)
 		return found
 end
 
-local RELOAD_TEXT = "After a /reload Wuber shows you the same things as before: the same ride, the same drivers, the same settings."
+local RELOAD_TEXT = "After a /reload Wappi shows you the same things as before: the same ride, the same drivers, the same settings."
 P{ id = "universal.reload_same", kind = "scenario", text = RELOAD_TEXT,
 	source = "brief item 5",
 	check = function(ctx)
@@ -1024,7 +1024,7 @@ P{ id = "universal.reload_driver_queue", kind = "scenario", text = "When you are
 ---------------------------------------------------------------------------
 -- 7. Gold
 ---------------------------------------------------------------------------
--- every amount of gold Wuber shows is written the way W.Money writes it (no 100s, no 5g 0s), and while a ride is under
+-- every amount of gold Wappi shows is written the way W.Money writes it (no 100s, no 5g 0s), and while a ride is under
 -- way an amount shown on a ride screen is one the ride, the driver or the player's own purse holds.
 local function knownAmounts(ctx)
 	local W, c = ctx.W, ctx.me
@@ -1059,24 +1059,24 @@ local function knownAmounts(ctx)
 	return set
 end
 
-P{ id = "universal.gold_matches", kind = "always", text = "Every amount of gold Wuber shows is written properly and is an amount the ride, the driver or your purse really holds.",
+P{ id = "universal.gold_matches", kind = "always", text = "Every amount of gold Wappi shows is written properly and is an amount the ride, the driver or your purse really holds.",
 	source = "brief item 7",
 	check = function(ctx)
 		local c = ctx.me
 		if not (c and c.alive) then return end
 		local known
-		for _, t in ipairs(wuberTexts(c)) do
-			if t.text:sub(1, 17) ~= "Wuber bug report\n" then -- (3.0.0: the text a player copies for us: its "9s" are seconds, no fare is shown there)
+		for _, t in ipairs(wappiTexts(c)) do
+			if t.text:sub(1, 17) ~= "Wappi bug report\n" then -- (3.0.0: the text a player copies for us: its "9s" are seconds, no fare is shown there)
 				for _, m in ipairs(U.moneyIn(t.text)) do
 					if not m.canonical then
-						say(ctx, "Wuber shows the amount \"%s\" in \"%s\" and it is not written the usual way (%s).", m.text, t.text:sub(1, 60), (ctx.W.Money(m.copper)))
+						say(ctx, "Wappi shows the amount \"%s\" in \"%s\" and it is not written the usual way (%s).", m.text, t.text:sub(1, 60), (ctx.W.Money(m.copper)))
 					end
 					known = known or knownAmounts(ctx)
 					if not known[m.copper] and not t.text:find("%f[%a]about%f[%A]") and not t.text:find("%d+ ?[gsc]/") then
 						-- an amount that nothing holds: only worth a failure while a ride is shown or the line names the fare
 						local r = ctx.W.ride
 						if r and (t.text:lower():find("fare") or t.text:lower():find("pay") or t.text:lower():find("type")) then
-							say(ctx, "Wuber shows %s in \"%s\" but your ride costs %s.", m.text, t.text:sub(1, 70), ctx.W.Money(r.price))
+							say(ctx, "Wappi shows %s in \"%s\" but your ride costs %s.", m.text, t.text:sub(1, 70), ctx.W.Money(r.price))
 						end
 					end
 				end
@@ -1097,9 +1097,9 @@ local function guildTag(c)
 	if ok and type(g) == "string" and g ~= "" then return ("<" .. g .. ">"):gsub("%p", "%%%0") end
 	return "\1\1" -- (matches nothing)
 end
--- is this start of a text one of the player's own saved strings (a message template they wrote: "<Wuber> Your driver has arrived! ...")
+-- is this start of a text one of the player's own saved strings (a message template they wrote: "<Wappi> Your driver has arrived! ...")
 local function inSaved(c, start)
-	local db = rawget(c.env, "WuberDB")
+	local db = rawget(c.env, "WappiDB")
 	local found = false
 	local function walk(v, depth)
 		if found or depth > 6 then return end
@@ -1109,13 +1109,13 @@ local function inSaved(c, start)
 	walk(db, 0)
 	return found
 end
-P{ id = "universal.no_placeholder_text", kind = "always", text = "No text of Wuber's shows a blank placeholder: nil, table: 0x, %s, %d, NaN, undefined.",
+P{ id = "universal.no_placeholder_text", kind = "always", text = "No text of Wappi's shows a blank placeholder: nil, table: 0x, %s, %d, NaN, undefined.",
 	source = "brief item 8",
 	check = function(ctx)
 		local c = ctx.me
 		if not (c and c.alive) then return end
 		local typed = U.world(ctx).huntU.typed
-		for _, t in ipairs(wuberTexts(c)) do
+		for _, t in ipairs(wappiTexts(c)) do
 			local txt = t.text
 			local echo = t.edit
 			for _, ty in ipairs(typed) do if txt:find(ty, 1, true) then echo = true break end end -- what the player typed shows as typed
@@ -1123,70 +1123,70 @@ P{ id = "universal.no_placeholder_text", kind = "always", text = "No text of Wub
 				-- (the player's own guild in brackets is the {guild} word of a message template (Drive/Chat.lua guildName): not a placeholder)
 				-- (a tag in the player's own saved message template shows as they wrote it: not a placeholder)
 				if not echo and txt:gsub(guildTag(c), ""):find(p[2]) and not (p[1] == "<name>" and inSaved(c, txt:match("<[^<>]+>") or "\1")) then
-					say(ctx, "On the %s screen Wuber shows \"%s\" (it contains %s).", (U.screen(ctx)), txt:sub(1, 80), p[1])
+					say(ctx, "On the %s screen Wappi shows \"%s\" (it contains %s).", (U.screen(ctx)), txt:sub(1, 80), p[1])
 					break
 				end
 			end
 		end
 	end }
 
-P{ id = "universal.sane_numbers", kind = "always", text = "No number Wuber shows is NaN, infinite or negative where it cannot be.",
+P{ id = "universal.sane_numbers", kind = "always", text = "No number Wappi shows is NaN, infinite or negative where it cannot be.",
 	source = "brief item 8",
 	check = function(ctx)
 		local c = ctx.me
 		if not (c and c.alive) then return end
-		for _, t in ipairs(wuberTexts(c)) do
+		for _, t in ipairs(wappiTexts(c)) do
 			local bad = U.hasBadNumber(t.text)
 			local echo = t.edit
 			for _, ty in ipairs(U.world(ctx).huntU.typed) do if t.text:find(ty, 1, true) then echo = true break end end
 			if echo then bad = nil end
-			if bad then say(ctx, "On the %s screen Wuber shows \"%s\" (%s).", (U.screen(ctx)), t.text:sub(1, 80), bad) end
+			if bad then say(ctx, "On the %s screen Wappi shows \"%s\" (%s).", (U.screen(ctx)), t.text:sub(1, 80), bad) end
 			local txt = t.text
 			if not echo and (txt:find("^%-%d") or txt:find("%s%-%d+%s?[gscmh]") or txt:find("about %-") or txt:find("%-%d+%s?min") or txt:find("%-%d+%s?sec")) then
-				say(ctx, "On the %s screen Wuber shows a negative amount or time: \"%s\".", (U.screen(ctx)), txt:sub(1, 80))
+				say(ctx, "On the %s screen Wappi shows a negative amount or time: \"%s\".", (U.screen(ctx)), txt:sub(1, 80))
 			end
 			if txt:find("%d+%.%d%d%d%d+") then
-				say(ctx, "On the %s screen Wuber shows a number with a long tail of decimals: \"%s\".", (U.screen(ctx)), txt:sub(1, 80))
+				say(ctx, "On the %s screen Wappi shows a number with a long tail of decimals: \"%s\".", (U.screen(ctx)), txt:sub(1, 80))
 			end
 		end
 	end }
 
-P{ id = "universal.estimates_say_about", kind = "always", text = "Wuber labels an estimate with \"about\" and never with a tilde, \"approx\" or \"roughly\".",
+P{ id = "universal.estimates_say_about", kind = "always", text = "Wappi labels an estimate with \"about\" and never with a tilde, \"approx\" or \"roughly\".",
 	source = "CLAUDE.md: estimates are labelled about",
 	check = function(ctx)
 		local c = ctx.me
 		if not (c and c.alive) then return end
-		for _, t in ipairs(wuberTexts(c)) do
+		for _, t in ipairs(wappiTexts(c)) do
 			local l = t.text:lower()
 			if t.text:find("~%s?%d") or l:find("%f[%a]approx") or l:find("%f[%a]roughly%f[%A]") or l:find("%f[%a]circa%f[%A]") then
-				say(ctx, "On the %s screen Wuber writes an estimate without \"about\": \"%s\".", (U.screen(ctx)), t.text:sub(1, 80))
+				say(ctx, "On the %s screen Wappi writes an estimate without \"about\": \"%s\".", (U.screen(ctx)), t.text:sub(1, 80))
 			end
 		end
 	end }
 
 local BANNED = {
 	{ "the old summoning addon (\"ritual\")", "ritual" },
-	{ "the test addon (\"WuberLab\")", "wuberlab" }, { "the test addon (\"Wuber Lab\")", "wuber lab" },
+	{ "the test addon (\"WappiLab\")", "wappilab" }, { "the test addon (\"Wappi Lab\")", "wappi lab" },
 	{ "a free claim", "for free" }, { "a free claim", "free of charge" }, { "a free claim", "free ride" }, 	{ "a free claim", "free trip" }, { "a free claim", "free flight" }, { "a free claim", "at no cost" },
 	{ "a one-click payment claim", "one click" }, { "a one-click payment claim", "one-click" }, { "a one-click payment claim", "1-click" },
 	{ "a one-click payment claim", "click to pay" }, { "a one-click payment claim", "auto-pay" }, { "a one-click payment claim", "autopay" },
 	{ "a one-click payment claim", "pays for you" }, { "a one-click payment claim", "pay with one" },
 }
-P{ id = "universal.no_banned_words", kind = "always", text = "Wuber never says anything the author forbade: no free claims, no one-click payment, no old addon, no test addon.",
+P{ id = "universal.no_banned_words", kind = "always", text = "Wappi never says anything the author forbade: no free claims, no one-click payment, no old addon, no test addon.",
 	source = "CLAUDE.md hard rules",
 	check = function(ctx)
 		local c = ctx.me
 		if not (c and c.alive) then return end
-		for _, t in ipairs(wuberTexts(c)) do
+		for _, t in ipairs(wappiTexts(c)) do
 			local l = t.text:lower()
 			for _, b in ipairs(BANNED) do
 				if l:find(b[2], 1, true) then
-					say(ctx, "On the %s screen Wuber says \"%s\" (%s).", (U.screen(ctx)), t.text:sub(1, 90), b[1])
+					say(ctx, "On the %s screen Wappi says \"%s\" (%s).", (U.screen(ctx)), t.text:sub(1, 90), b[1])
 					break
 				end
 			end
 		end
-		for _, b in ipairs(wuberButtons(c)) do
+		for _, b in ipairs(wappiButtons(c)) do
 			local l = U.labelOf(b):lower()
 			if l:find("^pay%f[%A]") or l == "pay" then
 				say(ctx, "A button on the %s screen says \"%s\", as if one click pays: the trade needs your own steps.", (U.screen(ctx)), U.labelOf(b))
@@ -1194,8 +1194,8 @@ P{ id = "universal.no_banned_words", kind = "always", text = "Wuber never says a
 		end
 	end }
 
-P{ id = "universal.only_wuber_drivers", kind = "always", text = "The rider's list shows only Wuber drivers, never someone whose only trace is a line in public chat.",
-	source = "CODE-RULES.md: only [Wuber] drivers ever appear as drivers (heard sellers only in the separate Heard in chat block)",
+P{ id = "universal.only_wappi_drivers", kind = "always", text = "The rider's list shows only Wappi drivers, never someone whose only trace is a line in public chat.",
+	source = "CODE-RULES.md: only [Wappi] drivers ever appear as drivers (heard sellers only in the separate Heard in chat block)",
 	check = function(ctx)
 		local c, w = ctx.me, ctx.w
 		if not (c and c.alive) then return end
@@ -1207,10 +1207,10 @@ P{ id = "universal.only_wuber_drivers", kind = "always", text = "The rider's lis
 		for _, d in ipairs(list) do
 			local p = d.name and w:player(d.name)
 			if p and not p.client and posters[H.key(d.name)] then
-				say(ctx, "The rider's list shows %s as a driver but %s only spoke in public chat and never ran Wuber.", tostring(d.name), tostring(d.name))
+				say(ctx, "The rider's list shows %s as a driver but %s only spoke in public chat and never ran Wappi.", tostring(d.name), tostring(d.name))
 			end
 			if type(ctx.W.drivers) == "table" and d.key and ctx.W.drivers[d.key] == nil then
-				say(ctx, "The rider's list shows %s but Wuber's own driver table does not hold them.", tostring(d.name))
+				say(ctx, "The rider's list shows %s but Wappi's own driver table does not hold them.", tostring(d.name))
 			end
 		end
 	end }

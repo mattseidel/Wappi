@@ -1,4 +1,4 @@
--- (2.9.9) The places Wuber did not know (Dalaran and the other new dungeons, the three old ones, sixteen zones, Valanaar):
+-- (2.9.9) The places Wappi did not know (Dalaran and the other new dungeons, the three old ones, sixteen zones, Valanaar):
 -- a rider finds them by name and short name, a driver at one opens there, and a 2.9.6 copy sees what it has always seen.
 -- Entrances stand where the client's own maps have them; the harness knows only some of those maps, the rest are lent here.
 local T = ...
@@ -164,7 +164,7 @@ local function ride(o)
 	local dir, why = release(OLD)
 	if (o.driver == "old" or o.rider == "old") and not dir then print("SKIP 297 places, beside 2.9.6: " .. tostring(why)) return end
 	local w, d1 = T.newWorld(), at(o.place)
-	local function side(who) if o[who] == "old" then return { Wuber = dir } end end
+	local function side(who) if o[who] == "old" then return { Wappi = dir } end end
 	local d = T.driver(w, ANITA, { spot = spot(d1), addonDirs = side("driver"), version = o.driver ~= "old" and VER or nil })
 	local r = T.rider(w, RIDER, { spot = "Ratchet", addonDirs = side("rider"), version = o.rider ~= "old" and VER or nil })
 	T.settle(w)
@@ -192,7 +192,7 @@ local function ride(o)
 	w:advance(1)
 	r:clickText("Accept summon")
 	w:advance(4)
-	ok(({ arrived = true, paying = true })[T.rideState(r)], "the rider arrived") -- (or the trade is open already: Wuber opens it a second after they land)
+	ok(({ arrived = true, paying = true })[T.rideState(r)], "the rider arrived") -- (or the trade is open already: Wappi opens it a second after they land)
 	w:openTrade(d, r)
 	w:tradeMoney(r, d.W.Char().price or 5000)
 	w:tradeAccept(d)
@@ -222,7 +222,7 @@ local function crew(anaSpot, beaSpot, bea)
 	for _, me in ipairs({ ANITA, BEA }) do
 		local old = me == BEA and bea == "old"
 		c[me] = w:addClient(me, { spot = me == BEA and beaSpot or anaSpot, class = "WARLOCK", shards = 10, version = not old and VER or nil,
-			addonDirs = old and { Wuber = dir } or nil, saved = { Wuber = { chars = { [me:lower()] = { wizard = true, price = 50000,
+			addonDirs = old and { Wappi = dir } or nil, saved = { Wappi = { chars = { [me:lower()] = { wizard = true, price = 50000,
 				crew = { { name = me == ANITA and BEA or ANITA, role = "lock", app = true }, { name = CAL, role = "helper", app = false } }, captain = me == BEA and ANITA or "" } } } } })
 	end
 	w:group({ ANITA, BEA, CAL })

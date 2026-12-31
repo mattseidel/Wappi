@@ -155,11 +155,11 @@ test("Theme fit: in English words that fit keep every size (bound or wrapped), l
 		eq(p:GetHeight(), cs[3], cs[1] .. ": height")
 		-- the label: the same size and wrap a plain label of the same room gets (today's T.Fit)
 		local ref = Th.Text(hst, cs[3] >= 36 and "body" or "sub", "white", "CENTER", "medium")
-		if cs[3] >= 34 then ref.wuberLines = 2 end
+		if cs[3] >= 34 then ref.wappiLines = 2 end
 		ref:SetWidth(cs[2] - cs[3])
 		ref:SetText(cs[1])
-		eq(p.label.wuberPx, ref.wuberPx, cs[1] .. ": label size as today")
-		eq(p.label.wuberWrapped, ref.wuberWrapped, cs[1] .. ": wrap as today")
+		eq(p.label.wappiPx, ref.wappiPx, cs[1] .. ": label size as today")
+		eq(p.label.wappiWrapped, ref.wappiWrapped, cs[1] .. ": wrap as today")
 	end
 	-- (2.6.0) longer words on an English client: the pill grows from its given width, as in any language
 	local long = Th.Pill(hst, "Tipps überspringen", "dark", 90, 28)
@@ -252,7 +252,7 @@ do
 			Th.Reserve(control, words)
 			local full = control:GetWidth()
 			control:SetLabel(L["Share after combat"])
-			local fullPx = control.label.wuberPx
+			local fullPx = control.label.wappiPx
 			control:Hide()
 			-- the same pill, built in a fight
 			w:enterCombat(c)
@@ -270,7 +270,7 @@ do
 			p:SetLabel(L["Share after combat"])
 			eq(p:GetWidth(), full, "the next fight: the same width")
 			ok(p.label:IsTruncated() ~= true, "the next fight: '" .. L["Share after combat"] .. "' is whole")
-			eq(p.label.wuberPx, fullPx, "the next fight: the size it has out of one (not shrunk)")
+			eq(p.label.wappiPx, fullPx, "the next fight: the size it has out of one (not shrunk)")
 			w:leaveCombat(c)
 			T.clean(w)
 		end)

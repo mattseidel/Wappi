@@ -30,7 +30,7 @@ end
 
 local function rider(w, saved, opts)
 	opts = opts or {}
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } }, version = opts.version,
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wappi = { coach = true } }, version = opts.version,
 		screenW = opts.screenW, screenH = opts.screenH })
 	w:advance(2)
 	return c, c.W

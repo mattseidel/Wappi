@@ -1,4 +1,4 @@
--- 2.9.13: a rider without Wuber who pays the crew before their summon (the captain stands in the riders' town, the Warlock at the
+-- 2.9.13: a rider without Wappi who pays the crew before their summon (the captain stands in the riders' town, the Warlock at the
 -- stone) is summoned all the same: one fare, one ride. Leaving first, they are owed that summon once.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -9,7 +9,7 @@ local STONE, OTHER, TOWN = "Ratchet", "Undercity", "Orgrimmar"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function row(c, name) return c.W.Drive.customers[key(name)] end
-local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WuberDriveButton) end
+local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WappiDriveButton) end
 local function untilTrue(w, secs, what, fn)
 	for _ = 1, secs * 4 do if fn() then return end w:advance(0.25) end
 	ok(fn(), what)
@@ -19,11 +19,11 @@ end
 local function setup()
 	local w = H.NewWorld()
 	local bob, cam = { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false }
-	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true,
+	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Wappi = { chars = { [key(ANA)] = { captain = "", wizard = true,
 		price = 10000, summoners = { key(BEA), key(CAL) }, crew = { { name = BEA, role = "lock", app = true }, { name = CAL, role = "lock", app = true }, bob, cam } } } } } })
-	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(BEA)] = { captain = ANA,
+	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wappi = { chars = { [key(BEA)] = { captain = ANA,
 		wizard = true, price = 10000, crew = { { name = ANA, role = "helper", app = true }, { name = CAL, role = "lock", app = true }, bob, cam } } } } } })
-	w:addClient(CAL, { spot = OTHER, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(CAL)] = { captain = ANA,
+	w:addClient(CAL, { spot = OTHER, class = "WARLOCK", shards = 20, saved = { Wappi = { chars = { [key(CAL)] = { captain = ANA,
 		wizard = true, price = 10000, crew = { { name = ANA, role = "helper", app = true }, { name = BEA, role = "lock", app = true }, bob, cam } } } } } })
 	w:addBot(BOB, { spot = STONE, class = "WARRIOR" })
 	w:addBot(CAM, { spot = STONE, class = "WARRIOR" })
@@ -39,7 +39,7 @@ end
 local function join(w, ana)
 	w:botWhisper(DAN, ana, "summon to Ratchet pls")
 	untilTrue(w, 40, "Dan joins", function()
-		if not w:player(DAN).group and tostring(ana.env.WuberDriveButton.title:GetText()):find("nvite") then press(ana) end
+		if not w:player(DAN).group and tostring(ana.env.WappiDriveButton.title:GetText()):find("nvite") then press(ana) end
 		return w:player(DAN).group and row(ana, DAN) and row(ana, DAN).state == "joined"
 	end)
 	w:advance(3)
@@ -82,7 +82,7 @@ local function asked(w)
 	return n
 end
 
-test("paid before the summon: a rider without Wuber is summoned, one fare and one ride in both windows", function()
+test("paid before the summon: a rider without Wappi is summoned, one fare and one ride in both windows", function()
 	local w, ana, bea = setup()
 	join(w, ana)
 	pay(w, ana, 1)
@@ -142,7 +142,7 @@ test("half paid before the summon: the rest is owed after it", function()
 end)
 
 for _, how in ipairs({ "is declined", "runs out", "is cancelled at the portal" }) do
-	test("the first summon " .. how .. ", then the rider without Wuber pays: summoned again, one fare and one ride", function()
+	test("the first summon " .. how .. ", then the rider without Wappi pays: summoned again, one fare and one ride", function()
 		local w, ana, bea = setup()
 		join(w, ana)
 		local before = w.casts

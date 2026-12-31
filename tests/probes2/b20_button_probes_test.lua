@@ -1,7 +1,7 @@
 -- Topmost-frame click probes (c:frameAt / c:clickOn) for every button added or updated since v2.4.5:
 --   UI/Rider/ListBar.lua (Sort chip, Open now chip, busy-hidden Show button, recent-places chips)
---   UI/Rider/HeardRows.lua + UI/Secure.lua (Heard in chat Whisper button + WuberHeardButton overlay)
---   UI/Driver/Mini.lua (WuberDriveMini Main window pill + crew-short Open pill)
+--   UI/Rider/HeardRows.lua + UI/Secure.lua (Heard in chat Whisper button + WappiHeardButton overlay)
+--   UI/Driver/Mini.lua (WappiDriveMini Main window pill + crew-short Open pill)
 --   UI/Driver/Console.lua + UI/Driver/Draw.lua (crew-short Open & Advertise pills, owing card Block & Dismiss)
 --   UI/Settings/Find.lua (search result buttons for post-2.4.5 settings + settings_search_pay)
 local META = {
@@ -16,7 +16,7 @@ local META = {
 		{ id = "Ratchet <Button> @ListBar.lua", file = "ListBar.lua", screen = "home_list" },
 		{ id = "Orgrimmar (3) <Button> @ListBar.lua", file = "ListBar.lua", screen = "home_list_recent" },
 		{ id = "Whisper <Button> @HeardRows.lua", file = "HeardRows.lua", screen = "home_heard" },
-		{ id = "(no label) Secure.lua <Button> @Secure.lua", file = "Secure.lua", name = "WuberHeardButton", screen = "home_heard" },
+		{ id = "(no label) Secure.lua <Button> @Secure.lua", file = "Secure.lua", name = "WappiHeardButton", screen = "home_heard" },
 		{ id = "Main window <Button> @Mini.lua", file = "Mini.lua", screen = "float_open" },
 		{ id = "Skip <Button> @Mini.lua", file = "Mini.lua", screen = "float_open" }, -- (3.0.0) always on the bar, with their words; clicked in every state in tests/v3_mini/bar_test.lua
 		{ id = "Gift ride <Button> @Mini.lua", file = "Mini.lua", screen = "float_open" },
@@ -40,7 +40,7 @@ local META = {
 		{ id = "What riders see about you <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
 		{ id = "Lowest price I accept <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
 		{ id = "Guild rides on the house <Button> @Find.lua", file = "Find.lua", screen = "settings_search" }, -- (2.8.2) "price" is in its help line
-		{ id = "What Wuber sends <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
+		{ id = "What Wappi sends <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
 		{ id = "(long text) <Button> @Find.lua", file = "Find.lua", screen = "settings_search" },
 		-- (2.6.0) the Trips tab's Show my week button (UI.Weekly); its topmost click probe is tests/look260/weekly_recap_test.lua 7
 		{ id = "Show my week <Button> @Weekly.lua", file = "Weekly.lua", screen = "trips" },

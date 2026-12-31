@@ -50,15 +50,15 @@ function X.install(L, W)
 			if type(dr.Button) == "table" and type(dr.Button.Refresh) == "function" then dr.Button.Refresh() end
 			if type(d.RefreshNow) == "function" then d.RefreshNow() elseif type(d.Refresh) == "function" then d.Refresh(true) end
 			local slot = type(d.ui) == "table" and d.ui.console and d.ui.console.slot
-			if not (slot and slot.title and slot.title.wuberBase == 17 and slot.title.wuberPx and slot.title.wuberPx <= 17) then
-				return "slot title not at heading size (<=17 px): base=" .. tostring(slot and slot.title and slot.title.wuberBase)
-					.. " px=" .. tostring(slot and slot.title and slot.title.wuberPx)
+			if not (slot and slot.title and slot.title.wappiBase == 17 and slot.title.wappiPx and slot.title.wappiPx <= 17) then
+				return "slot title not at heading size (<=17 px): base=" .. tostring(slot and slot.title and slot.title.wappiBase)
+					.. " px=" .. tostring(slot and slot.title and slot.title.wappiPx)
 			end
 			local b = dr.button
-			if not (b and b.title and b.title.wuberBase == 17 and b.title.wuberPx and b.title.wuberPx <= 17 and b.title.wuberLines == nil) then
-				return "button title not 1 line at heading size (<=17 px): base=" .. tostring(b and b.title and b.title.wuberBase)
-					.. " px=" .. tostring(b and b.title and b.title.wuberPx)
-					.. " lines=" .. tostring(b and b.title and b.title.wuberLines)
+			if not (b and b.title and b.title.wappiBase == 17 and b.title.wappiPx and b.title.wappiPx <= 17 and b.title.wappiLines == nil) then
+				return "button title not 1 line at heading size (<=17 px): base=" .. tostring(b and b.title and b.title.wappiBase)
+					.. " px=" .. tostring(b and b.title and b.title.wappiPx)
+					.. " lines=" .. tostring(b and b.title and b.title.wappiLines)
 			end
 			return true
 		end,

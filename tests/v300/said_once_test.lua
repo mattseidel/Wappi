@@ -40,7 +40,7 @@ test("v300 said once: a driver is never paused for the setup, also not when it f
 	eq(DR.IsPaused(), false, "takes riders while it stands there")
 	D.SetupDone() w:advance(1)
 	eq(DR.IsPaused(), false, "control: over")
-	local c = d.env.WuberYouDecide
+	local c = d.env.WappiYouDecide
 	c.Open = function() return false, "room" end
 	eq(D.ShowSetup("again"), false) eq(D.SetupShown(), false)
 	eq(DR.IsPaused(), false, "nothing asks: takes riders")

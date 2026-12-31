@@ -1,4 +1,4 @@
--- 2.6.3 step 07: Book from chat — violet [Book] link on [Wuber] adverts from confirmed open drivers,
+-- 2.6.3 step 07: Book from chat — violet [Book] link on [Wappi] adverts from confirmed open drivers,
 -- click opens that driver's confirm page (or "Driver gone" if closed), refused with a toast in combat.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -22,7 +22,7 @@ local function hasText(r, needle)
 	return nil
 end
 
-test("book from chat: confirmed open driver [Wuber] advert gets violet [Book] link in channel, say, and yell", function()
+test("book from chat: confirmed open driver [Wappi] advert gets violet [Book] link in channel, say, and yell", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	local r = T.rider(w, T.TESTCHAR)
@@ -33,16 +33,16 @@ test("book from chat: confirmed open driver [Wuber] advert gets violet [Book] li
 	local key = r.W.Key(T.ANITA)
 	ok(r.W.drivers[key] ~= nil and r.W.drivers[key].state == "open", "driver is confirmed open")
 
-	local line = "[Wuber] Selling summons to Undercity, 50s."
-	local expectedLink = "|cffa974f5|Haddon:wuber:book:" .. key .. "|h[" .. r.W.L["Book"] .. "]|h|r"
+	local line = "[Wappi] Selling summons to Undercity, 50s."
+	local expectedLink = "|cffa974f5|Haddon:wappi:book:" .. key .. "|h[" .. r.W.L["Book"] .. "]|h|r"
 
 	-- CHAT_MSG_CHANNEL (Trade)
 	local hidden, out = runFilters(r, "CHAT_MSG_CHANNEL", line, T.ANITA, "", "2. Trade - City", "", "", 0, 2, "Trade", 99, "guid-1")
 	eq(hidden, false, "channel advert is not hidden")
 	eq(out, line .. " " .. expectedLink, "channel advert gets violet [Book] link")
 
-	-- Case-insensitive [wuber] tag in CHAT_MSG_SAY
-	local sayLine = "[wuber] Selling summons to Undercity, 50s."
+	-- Case-insensitive [wappi] tag in CHAT_MSG_SAY
+	local sayLine = "[wappi] Selling summons to Undercity, 50s."
 	local hiddenSay, outSay = runFilters(r, "CHAT_MSG_SAY", sayLine, T.ANITA)
 	eq(hiddenSay, false, "say advert is not hidden")
 	eq(outSay, sayLine .. " " .. expectedLink, "say advert gets violet [Book] link")
@@ -75,7 +75,7 @@ test("book from chat: confirmed open driver [Wuber] advert gets violet [Book] li
 	T.clean(w)
 end)
 
-test("book from chat: unconfirmed, heard seller, Wuber Eats, paused, hidden, self, our channel, and other events get no link", function()
+test("book from chat: unconfirmed, heard seller, Wappi Eats, paused, hidden, self, our channel, and other events get no link", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	local r = T.rider(w, T.TESTCHAR)
@@ -84,23 +84,23 @@ test("book from chat: unconfirmed, heard seller, Wuber Eats, paused, hidden, sel
 	w:advance(3)
 
 	local key = r.W.Key(T.ANITA)
-	local line = "[Wuber] Selling summons to Undercity, 50s."
+	local line = "[Wappi] Selling summons to Undercity, 50s."
 
 	-- Unconfirmed name (heard advert, no beacon)
-	local unconfLine = "[Wuber] Selling summons to Orgrimmar, 50s."
+	local unconfLine = "[Wappi] Selling summons to Orgrimmar, 50s."
 	r.W.HeardChatLine(unconfLine, "Stranger", "2. Trade - City", "Trade")
 	local _, outUnconf = runFilters(r, "CHAT_MSG_CHANNEL", unconfLine, "Stranger", "", "2. Trade - City", "", "", 0, 2, "Trade")
 	eq(outUnconf, unconfLine, "unconfirmed sender gets no link")
 
-	-- Heard seller (no [Wuber] tag)
+	-- Heard seller (no [Wappi] tag)
 	local sellerLine = "WTS summons to Undercity 50s"
 	local _, outSeller = runFilters(r, "CHAT_MSG_CHANNEL", sellerLine, T.ANITA, "", "2. Trade - City", "", "", 0, 2, "Trade")
-	eq(outSeller, sellerLine, "line without [Wuber] tag gets no link even from open driver")
+	eq(outSeller, sellerLine, "line without [Wappi] tag gets no link even from open driver")
 
-	-- [Wuber Eats] advert
-	local eatsLine = "[Wuber Eats] Conjured water in Orgrimmar!"
+	-- [Wappi Eats] advert
+	local eatsLine = "[Wappi Eats] Conjured water in Orgrimmar!"
 	local _, outEats = runFilters(r, "CHAT_MSG_CHANNEL", eatsLine, T.ANITA, "", "2. Trade - City", "", "", 0, 2, "Trade")
-	eq(outEats, eatsLine, "[Wuber Eats] line gets no link")
+	eq(outEats, eatsLine, "[Wappi Eats] line gets no link")
 
 	-- Our own advert (sender == self)
 	local _, outSelf = runFilters(r, "CHAT_MSG_CHANNEL", line, T.TESTCHAR, "", "2. Trade - City", "", "", 0, 2, "Trade")
@@ -113,9 +113,9 @@ test("book from chat: unconfirmed, heard seller, Wuber Eats, paused, hidden, sel
 	local _, outGuild = r.W.BookChatFilter(nil, "CHAT_MSG_GUILD", line, T.ANITA)
 	eq(outGuild, nil, "guild event: nothing given back, the game keeps its line")
 
-	-- Our own hidden Wuber channel
+	-- Our own hidden Wappi channel
 	local _, outOwnChan = r.W.BookChatFilter(nil, "CHAT_MSG_CHANNEL", line, T.ANITA, "", "4. " .. r.W.CHANNEL, "", "", 0, 4, r.W.CHANNEL)
-	eq(outOwnChan, nil, "our own Wuber channel: nothing given back, the game keeps its line")
+	eq(outOwnChan, nil, "our own Wappi channel: nothing given back, the game keeps its line")
 
 	-- Paused driver
 	r.W.drivers[key].state = "paused"
@@ -150,7 +150,7 @@ test("book from chat: secret values pass through untouched with no string calls 
 	eq(s1, nil, "... nor the sender")
 
 	-- Secret sender
-	local line = "[Wuber] Selling summons to Undercity, 50s."
+	local line = "[Wappi] Selling summons to Undercity, 50s."
 	local h2, t2, s2 = filterFn(nil, "CHAT_MSG_CHANNEL", line, H.SECRET, "", "2. Trade - City", "", "", 0, 2, "Trade")
 	eq(h2, false, "secret sender not hidden")
 	eq(t2, nil, "secret sender: nothing given back, the game keeps its line")
@@ -159,11 +159,11 @@ test("book from chat: secret values pass through untouched with no string calls 
 	-- Secret channel name/base with confirmed open driver
 	local h3, t3 = filterFn(nil, "CHAT_MSG_CHANNEL", line, T.ANITA, "", H.SECRET, "", "", 0, 2, H.SECRET)
 	eq(h3, false, "secret channel not hidden")
-	ok(type(t3) == "string" and t3:find("|Haddon:wuber:book:", 1, true) ~= nil, "secret channel name does not error")
+	ok(type(t3) == "string" and t3:find("|Haddon:wappi:book:", 1, true) ~= nil, "secret channel name does not error")
 
 	-- Secret link clicked
 	r.env.EventRegistry:TriggerEvent("SetItemRef", H.SECRET, H.SECRET, "LeftButton")
-	eq(r.W.UI.IsShown(), false, "secret link click does not open Wuber")
+	eq(r.W.UI.IsShown(), false, "secret link click does not open Wappi")
 
 	eq(#w.errors, 0, "no Lua errors on secret values")
 	T.clean(w)
@@ -179,19 +179,19 @@ test("book from chat: clicking [Book] opens confirm page from closed window, han
 
 	local key = r.W.Key(T.ANITA)
 	local dest = r.W.drivers[key].dest
-	local link = "addon:wuber:book:" .. key
+	local link = "addon:wappi:book:" .. key
 	local full = "|cffa974f5|H" .. link .. "|h[Book]|h|r"
 
 	-- Unrelated links do nothing
 	eq(r.W.UI.IsShown(), false, "window starts closed")
 	r.env.EventRegistry:TriggerEvent("SetItemRef", "item:6948", "|Hitem:6948|h[Hearthstone]|h", "LeftButton")
 	r.env.EventRegistry:TriggerEvent("SetItemRef", "addon:other:book:" .. key, "|Haddon:other:book:" .. key .. "|h[Book]|h", "LeftButton")
-	eq(r.W.UI.IsShown(), false, "unrelated links do not open Wuber")
+	eq(r.W.UI.IsShown(), false, "unrelated links do not open Wappi")
 
 	-- Direct edge cases on W.BookLinkClick
 	eq(r.W.BookLinkClick(nil), false, "nil link returns false")
-	eq(r.W.BookLinkClick("addon:wuber:book:"), false, "empty key returns false")
-	eq(r.W.BookLinkClick("addon:wuber:book:?"), false, "question-mark key returns false")
+	eq(r.W.BookLinkClick("addon:wappi:book:"), false, "empty key returns false")
+	eq(r.W.BookLinkClick("addon:wappi:book:?"), false, "question-mark key returns false")
 	eq(r.W.BookLinkClick("item:6948"), false, "non-book link returns false")
 
 	-- Click during combat: refused with toast, window stays closed
@@ -205,7 +205,7 @@ test("book from chat: clicking [Book] opens confirm page from closed window, han
 	w:leaveCombat(r)
 	r.env.EventRegistry:TriggerEvent("SetItemRef", link, full, "LeftButton")
 	w:advance(2.5)
-	eq(r.W.UI.IsShown(), true, "click opens Wuber from closed window")
+	eq(r.W.UI.IsShown(), true, "click opens Wappi from closed window")
 	eq(r.W.UI.state.screen, "confirm", "opens confirm screen")
 	eq(r.W.UI.state.confirmKey, key, "confirmKey matches driver")
 	ok(hasText(r, dest) ~= nil, "confirm page shows driver's destination")
@@ -220,7 +220,7 @@ test("book from chat: clicking [Book] opens confirm page from closed window, han
 
 	r.env.EventRegistry:TriggerEvent("SetItemRef", link, full, "LeftButton")
 	w:advance(0.5)
-	eq(r.W.UI.IsShown(), true, "click opens Wuber for gone driver")
+	eq(r.W.UI.IsShown(), true, "click opens Wappi for gone driver")
 	eq(r.W.UI.state.screen, "confirm", "opens confirm screen for gone driver")
 	ok(hasText(r, r.W.L["This driver went offline"]) ~= nil, "confirm page shows driver went offline")
 

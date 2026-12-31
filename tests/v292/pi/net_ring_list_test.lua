@@ -1,4 +1,4 @@
--- 20261219-074918-H-Wuber-Net-RingList-lua
+-- 20261219-074918-H-Wappi-Net-RingList-lua
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
 

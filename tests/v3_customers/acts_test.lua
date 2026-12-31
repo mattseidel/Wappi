@@ -246,15 +246,15 @@ test("v3 customers acts: a request that is not taken yet keeps its fare: neither
 	T.clean(p.w)
 end)
 
-test("v3 customers acts: opening the row menu or a row's tooltip remembers that a rider has Wuber; painting does not", function()
+test("v3 customers acts: opening the row menu or a row's tooltip remembers that a rider has Wappi; painting does not", function()
 	for _, view in ipairs({ "menu", "row" }) do
-		local dan = rider(DAN, { source = "wuber", wuberRide = "abcdef" })
+		local dan = rider(DAN, { source = "wappi", wappiRide = "abcdef" })
 		local p = driver({ queue = { dan } })
 		p.DR.SetNote(DAN, "regular")
 		p.Mod.Data({ view = view, key = "dan rider" })
-		eq(p.DR.BookEntry(DAN).wuber, nil, view .. ": painting writes nothing")
+		eq(p.DR.BookEntry(DAN).wappi, nil, view .. ": painting writes nothing")
 		eq(p.Mod.Acts.enter({ view = view, key = "dan rider" }), true)
-		ok(p.DR.BookEntry(DAN).wuber, view .. ": the book remembers")
+		ok(p.DR.BookEntry(DAN).wappi, view .. ": the book remembers")
 		eq(p.Mod.Kept[view], nil, "nothing for a page to remember")
 		-- the same rider in a later session, whispering by hand
 		eq(p.DR.GetAppState(rider(DAN), true), "app")
@@ -278,7 +278,7 @@ test("v3 customers acts: Gift ride takes this fare off, and the book has the dat
 	T.clean(p.w)
 end)
 
-test("v3 customers acts: Get Wuber waits for the big button, and a click on an old drawing never turns it round", function()
+test("v3 customers acts: Get Wappi waits for the big button, and a click on an old drawing never turns it round", function()
 	local dan = rider(DAN)
 	local p = driver({ queue = { dan } })
 	ride(p, DAN, 600)

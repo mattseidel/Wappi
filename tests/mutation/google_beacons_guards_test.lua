@@ -1,4 +1,4 @@
--- Guard tests for Wuber/Net/Beacons.lua lines from the mutation run.
+-- Guard tests for Wappi/Net/Beacons.lua lines from the mutation run.
 -- Each test guards one line that no other test noticed when it was broken.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -22,7 +22,7 @@ local function setupComm(c)
 	return CX, comm, sent
 end
 
--- guards Wuber/Net/Beacons.lua:48 (1d24ac7:48, > to <=)
+-- guards Wappi/Net/Beacons.lua:48 (1d24ac7:48, > to <=)
 test("mutation beacons: hidden drivers stay cached before DRIVER_TTL and expire after it", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -50,7 +50,7 @@ test("mutation beacons: hidden drivers stay cached before DRIVER_TTL and expire 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:99 (1d24ac7:91, negate the if)
+-- guards Wappi/Net/Beacons.lua:99 (1d24ac7:91, negate the if)
 test("mutation beacons: a listed driver who beacons with the opposite faction is removed and fires DRIVERS", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -70,7 +70,7 @@ test("mutation beacons: a listed driver who beacons with the opposite faction is
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:200 (1d24ac7:192, negate the if)
+-- guards Wappi/Net/Beacons.lua:200 (1d24ac7:192, negate the if)
 test("mutation beacons: a listed driver who becomes hidden is removed and fires DRIVERS on next beacon", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -92,7 +92,7 @@ test("mutation beacons: a listed driver who becomes hidden is removed and fires 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:259 (1d24ac7:249, < to >=)
+-- guards Wappi/Net/Beacons.lua:259 (1d24ac7:249, < to >=)
 test("mutation beacons: CX.ping skips within Q_GAP or PING_GAP and sends after both gaps", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -112,7 +112,7 @@ test("mutation beacons: CX.ping skips within Q_GAP or PING_GAP and sends after b
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:265 (1d24ac7:255, return false)
+-- guards Wappi/Net/Beacons.lua:265 (1d24ac7:255, return false)
 test("mutation beacons: CX.ping returns true when it sends a community Q", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -125,8 +125,8 @@ test("mutation beacons: CX.ping returns true when it sends a community Q", funct
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:513 (1d24ac7:503, or to and)
-test("mutation beacons: CX.isolated returns false within 60s of joining WuberNet", function()
+-- guards Wappi/Net/Beacons.lua:513 (1d24ac7:503, or to and)
+test("mutation beacons: CX.isolated returns false within 60s of joining WappiNet", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	T.settle(w)
@@ -139,7 +139,7 @@ test("mutation beacons: CX.isolated returns false within 60s of joining WuberNet
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:514 (1d24ac7:504, or to and)
+-- guards Wappi/Net/Beacons.lua:514 (1d24ac7:504, or to and)
 test("mutation beacons: CX.isolated returns true when joined >= 60s and no others heard for >= 180s", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -154,7 +154,7 @@ test("mutation beacons: CX.isolated returns true when joined >= 60s and no other
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:521 (1d24ac7:511, or to and)
+-- guards Wappi/Net/Beacons.lua:521 (1d24ac7:511, or to and)
 test("mutation beacons: CX.beacon sends when any of changed, force, offline, or isolated is true", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -185,7 +185,7 @@ test("mutation beacons: CX.beacon sends when any of changed, force, offline, or 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:524 (1d24ac7:514, return nil)
+-- guards Wappi/Net/Beacons.lua:524 (1d24ac7:514, return nil)
 test("mutation beacons: CX.beacon returns true when it sends D", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -199,7 +199,7 @@ test("mutation beacons: CX.beacon returns true when it sends D", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:532 (1d24ac7:522, negate the if)
+-- guards Wappi/Net/Beacons.lua:532 (1d24ac7:522, negate the if)
 test("mutation beacons: CX.found sends a beacon when driving", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -217,7 +217,7 @@ test("mutation beacons: CX.found sends a beacon when driving", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:801 (1d24ac7:791, or to and)
+-- guards Wappi/Net/Beacons.lua:801 (1d24ac7:791, or to and)
 test("mutation beacons: community Q is ignored when replyPending is true or not driving", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -241,7 +241,7 @@ test("mutation beacons: community Q is ignored when replyPending is true or not 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Beacons.lua:806 (1d24ac7:796, and to or)
+-- guards Wappi/Net/Beacons.lua:806 (1d24ac7:796, and to or)
 test("mutation beacons: community Q triggers a community D reply after the jitter delay", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })

@@ -6,13 +6,13 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function has(text, part) return type(text) == "string" and text:find(part, 1, true) ~= nil end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Rider/Wrapped.lua guards
+-- Wappi/UI/Rider/Wrapped.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Rider/Wrapped.lua:81 (cmp <=-> >: lastMonth wraps January to previous December)
--- guards Wuber/UI/Rider/Wrapped.lua:95 (cmp >-> <: Due returns nil after day 10)
--- guards Wuber/UI/Rider/Wrapped.lua:99 (cmp >=-> <: Due returns nil once MarkSeen recorded)
--- guards Wuber/UI/Rider/Wrapped.lua:101 (cmp <-> >: Due requires at least 3 rides)
+-- guards Wappi/UI/Rider/Wrapped.lua:81 (cmp <=-> >: lastMonth wraps January to previous December)
+-- guards Wappi/UI/Rider/Wrapped.lua:95 (cmp >-> <: Due returns nil after day 10)
+-- guards Wappi/UI/Rider/Wrapped.lua:99 (cmp >=-> <: Due returns nil once MarkSeen recorded)
+-- guards Wappi/UI/Rider/Wrapped.lua:101 (cmp <-> >: Due requires at least 3 rides)
 test("mutation b15 wrapped Due enforces day<=10, year wrap, 3+ rides, and MarkSeen", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -54,8 +54,8 @@ test("mutation b15 wrapped Due enforces day<=10, year wrap, 3+ rides, and MarkSe
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Wrapped.lua:129 (cmp >=-> <: ShareText includes saved time only when >= 60s)
--- guards Wuber/UI/Rider/Wrapped.lua:160 (cmp >-> <: Slides includes Behind the portal only when driver.rides > 0)
+-- guards Wappi/UI/Rider/Wrapped.lua:129 (cmp >=-> <: ShareText includes saved time only when >= 60s)
+-- guards Wappi/UI/Rider/Wrapped.lua:160 (cmp >-> <: Slides includes Behind the portal only when driver.rides > 0)
 test("mutation b15 wrapped ShareText time threshold and Slides driver slide gating", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -75,9 +75,9 @@ test("mutation b15 wrapped ShareText time threshold and Slides driver slide gati
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Wrapped.lua:343 (cmp <-> >: summary shareLine respects 60s SHARE_GAP)
--- guards Wuber/UI/Rider/Wrapped.lua:501 (cmp <-> >: Next advances within slide bounds)
--- guards Wuber/UI/Rider/Wrapped.lua:506 (cmp >-> <: Prev moves back within slide bounds)
+-- guards Wappi/UI/Rider/Wrapped.lua:343 (cmp <-> >: summary shareLine respects 60s SHARE_GAP)
+-- guards Wappi/UI/Rider/Wrapped.lua:501 (cmp <-> >: Next advances within slide bounds)
+-- guards Wappi/UI/Rider/Wrapped.lua:506 (cmp >-> <: Prev moves back within slide bounds)
 test("mutation b15 wrapped Next, Prev bounds and summary shareLine cooldown", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

@@ -31,7 +31,7 @@ test("r6 ui: coach - the tips cover paying and driving, stay beside the window, 
 	ok(anyFind(titles, "Got a Warlock? Earn gold here."), "driving: " .. list(titles))
 	-- (3.0.0) the card is beside the window, whole on the screen
 	local card = r.W.UI.state.coach
-	local cr, wr = H.rect(card), H.rect(r.env.WuberFrame)
+	local cr, wr = H.rect(card), H.rect(r.env.WappiFrame)
 	local sr = H.rect(r.env.UIParent)
 	ok(cr.l >= wr.l + wr.w - 0.5 or cr.l + cr.w <= wr.l + 0.5, "beside the window")
 	ok(cr.l >= sr.l and cr.l + cr.w <= sr.l + sr.w and cr.b >= sr.b and cr.b + cr.h <= sr.b + sr.h, "whole on the screen")
@@ -62,7 +62,7 @@ test("r6 ui: coach - the tips cover paying and driving, stay beside the window, 
 	r:clickText("Got it")
 	w:advance(1)
 	eq(r.W.db.coach, true, "done on Got it")
-	-- Help > How Wuber works > Replay (3.0.0: the login tips and their row in Settings are gone)
+	-- Help > How Wappi works > Replay (3.0.0: the login tips and their row in Settings are gone)
 	r.W.UI.OpenHelp()
 	w:advance(1)
 	ok(has(r, "Replay", true), "Help's row: " .. texts(r))

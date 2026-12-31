@@ -1,4 +1,4 @@
--- Round 8 (Wuber 2.3.0), agent E (Net): two-client scenarios over the real wire.
+-- Round 8 (Wappi 2.3.0), agent E (Net): two-client scenarios over the real wire.
 -- D field 18 (PvP), bounty -> driver demand -> serve -> the rider's toast, the passphrase on
 -- both sides, the live
 -- portal tracker over G. Loaded by tests/run.lua with its helper table T.
@@ -92,7 +92,7 @@ test("r8 E: bounty -> driver demand -> the driver opens there -> the rider's bou
 	local d = T.driver(w, ANITA, { spot = "Gadgetzan" })
 	local r = T.rider(w)
 	T.settle(w)
-	eq(r.W.Bounty.Pin("Gadgetzan", 15000), true, "Wuber pins a bounty")
+	eq(r.W.Bounty.Pin("Gadgetzan", 15000), true, "Wappi pins a bounty")
 	w:advance(2)
 	local dem = d.W.Bounty.Demand()
 	eq(#dem, 1, "Anita sees the demand")
@@ -123,7 +123,7 @@ test("r8 E: the passphrase is the same on both sides of a real ride", function()
 	w:advance(1)
 	local inc = d.W.incoming[1]
 	ok(inc and inc.id == ride.id, "the driver has the request")
-	local mine = r.W.Passphrase(r.W.ride.id, r.W.myKey or "wuber testcharacter")
+	local mine = r.W.Passphrase(r.W.ride.id, r.W.myKey or "wappi testcharacter")
 	local theirs = d.W.Passphrase(inc.id, inc.buyerKey)
 	ok(mine and mine:match("^%u%l+ %u%l+$"), "two words: " .. tostring(mine))
 	eq(theirs, mine, "the driver sees the same words")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Composite one or more Blender RGBA renders over Wuber's #0B0B16 night background
+"""Composite one or more Blender RGBA renders over Wappi's #0B0B16 night background
 for accurate visual review (both full-res preview and game cell size).
 
 Usage:

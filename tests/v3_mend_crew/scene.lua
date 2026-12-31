@@ -1,4 +1,4 @@
--- One Warlock with two clickers, every one of them with Wuber, as one crew. Used by the tests of this folder.
+-- One Warlock with two clickers, every one of them with Wappi, as one crew. Used by the tests of this folder.
 return function(T)
 	local S = { ANA = "Ana Smith", BEA = "Bea Jones", DAN = "Dan Miller", EVE = "Eve Moss", RIDER = "Rik Rider" }
 

@@ -65,7 +65,7 @@ local function setScreen(c, width)
 	c:fire("DISPLAY_SIZE_CHANGED")
 end
 
-local function win(c) return c.env.WuberFrame end
+local function win(c) return c.env.WappiFrame end
 
 -- the tooltip a frame shows on hover, as one line
 local function tipOf(c, f)
@@ -237,7 +237,7 @@ test("ui.fold 3: too small: never unfolds, the button is dimmed with its tip; a 
 	ok(b:IsVisible(), "the button stays visible")
 	eq(b:GetAlpha(), 0.7, "dimmed") -- (2.9.0) 0.7, not 0.4: its word keeps 4.5:1 (tests/theme/living_contrast_test.lua)
 	local tip = tipOf(r, b)
-	ok(tip:find("Not enough room to unfold. Make the game window wider or Wuber smaller (Settings > Look and size).", 1, true), "tip: " .. tip)
+	ok(tip:find("Not enough room to unfold. Make the game window wider or Wappi smaller (Settings > Look and size).", 1, true), "tip: " .. tip)
 	r:click(b) w:advance(1)
 	eq(win(r):GetWidth(), 360, "clicking does nothing")
 	eq(W.db.fold, nil, "nothing saved")
@@ -296,7 +296,7 @@ test("ui.fold 4: combat: no fold change; the wanted change is made after combat;
 	local after = 0
 	for _, t in ipairs(syncs) do if t >= endAt + 0.2 + 0.3 - 0.001 then after = after + 1 end end
 	ok(after >= 1, "UI.SyncSecure ran after the tween")
-	ok(r.env.WuberRequestButton:IsVisible(), "the Request overlay is back on its pill")
+	ok(r.env.WappiRequestButton:IsVisible(), "the Request overlay is back on its pill")
 	UI.SyncSecure = orig
 	T.clean(w) -- (violations: any secure frame changed in combat would be listed)
 end)
@@ -344,7 +344,7 @@ test("ui.fold 5: no Scale: the tweens change only width, the window's place and 
 	UI.Fold.Toggle()
 	watch(0.5)
 	eq(#scaled, 0, "SetScale during the tweens: " .. table.concat(scaled, ", "))
-	ok(#widths >= 4, "WuberFrame's width tweened (" .. #widths .. " steps)")
+	ok(#widths >= 4, "WappiFrame's width tweened (" .. #widths .. " steps)")
 	local mid = 0
 	for _, v in ipairs(widths) do if v > 360 and v < 720 then mid = mid + 1 end end
 	ok(mid >= 2, "in-between widths: " .. table.concat(widths, ", "))
@@ -370,7 +370,7 @@ test("ui.fold 6: near the right edge it slides left while it widens; folding put
 	-- Confirm, its Request overlay
 	driverAt(W, r)
 	UI.Show("confirm", "anita lift") w:advance(1)
-	local req = r.env.WuberRequestButton
+	local req = r.env.WappiRequestButton
 	ok(req:IsVisible(), "Request overlay on its pill")
 	local function rect(f) return ("%.1f,%.1f,%.1f,%.1f"):format(f:GetLeft(), f:GetBottom(), f:GetWidth(), f:GetHeight()) end
 	local before, x0, left = rect(req), req:GetLeft(), wf:GetLeft()
@@ -468,7 +468,7 @@ do
 		end
 	end)
 
-	test("ui.fold 14: Wuber's own place, never saved: back there as well", function()
+	test("ui.fold 14: Wappi's own place, never saved: back there as well", function()
 		local w, r, W, UI = scene(nil)
 		setScreen(r, 1000)
 		w:advance(1)
@@ -480,9 +480,9 @@ do
 			eq(W.db.pos, nil, "not saved")
 			settings(w, r, false)
 			same(r, x, y, "back")
-			eq(W.db.pos, nil, "still Wuber's own")
+			eq(W.db.pos, nil, "still Wappi's own")
 		end
-		-- another size picked while it is wide: Wuber's own place at that size
+		-- another size picked while it is wide: Wappi's own place at that size
 		settings(w, r, true)
 		UI.SetSize("small")
 		w:advance(1)
@@ -612,7 +612,7 @@ test("ui.fold 9: unfolding and folding twice makes no new frames the second time
 	T.clean(w)
 end)
 
-test("ui.fold 10: an unfold that doesn't move the window saves no position (WuberDB stays as it was)", function()
+test("ui.fold 10: an unfold that doesn't move the window saves no position (WappiDB stays as it was)", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w)

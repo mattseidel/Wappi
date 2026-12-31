@@ -1,4 +1,4 @@
--- Wuber Eats beside a ride. Gold that a rider gives to a window of the driver's crew counts for the ride, food or not: neither side can tell
+-- Wappi Eats beside a ride. Gold that a rider gives to a window of the driver's crew counts for the ride, food or not: neither side can tell
 -- the food's from the fare's, and a rider who reads that the ride is paid is never blamed. The Mage who said yes to the rider's own order is
 -- no stranger to warn about: the ride says what the food costs. Everybody else still is.
 local T = ...
@@ -81,7 +81,7 @@ local function crew(o)
 		eq(s.d.W.Drive.session.rides, 1, "one ride counts")
 		eq(s.d.W.Drive.session.copper, takings, "the driver's takings")
 		for _, c in ipairs(all) do
-			eq(c.W.Drive.BlockEntry(P.key(P.RIDER)), nil, c.player.name .. " blocks a rider whose Wuber says that they paid")
+			eq(c.W.Drive.BlockEntry(P.key(P.RIDER)), nil, c.player.name .. " blocks a rider whose Wappi says that they paid")
 			eq(c.W.Drive.leftUnpaid[P.key(P.RIDER)], nil, c.player.name .. " is shown them as one who left without paying")
 		end
 	end
@@ -114,7 +114,7 @@ for _, marks in ipairs({ false, "driver", "both" }) do
 		s.w:advance(0.5)
 		s.w:tradeItem(s.m, 1, WATER, 20)
 		s.w:advance(0.5)
-		if marks then eq(S.strip(s.r).copper, 10000, "the fare") else eq(S.strip(s.r).text, "Wuber: Type 50s", "the food") end
+		if marks then eq(S.strip(s.r).copper, 10000, "the fare") else eq(S.strip(s.r).text, "Wappi: Type 50s", "the food") end
 		eq(S.look(s.r).trade, marks and true or false, "the page speaks of the fare's trade")
 		eq(S.look(s.r).note, false, "no warning")
 		T.clean(s.w)
@@ -164,7 +164,7 @@ end
 
 test("v300 food: the fare given to the clicker in a trade without food is the fare, with an order open", function()
 	local s = crew({ fare = 20000, fee = 5000 })
-	s.m:probeFail("C_Container.PickupContainerItem", "missing") -- (no food in this trade: Wuber would put the ordered food in)
+	s.m:probeFail("C_Container.PickupContainerItem", "missing") -- (no food in this trade: Wappi would put the ordered food in)
 	trade(s.w, s.m, s.r, 20000, false)
 	eq(s.r.W.Eats.Order(s.id).state, "accepted", "control: the food is still to come")
 	s.over(20000)
@@ -238,7 +238,7 @@ for _, when in ipairs({ "waiting", "landed" }) do
 		eq(s.r.W.Eats.ByHandText(s.r.W.Eats.MyOrder()), "Type 50s", "control: the order says what to type")
 		local words = s.words()
 		for _, bad in ipairs(WARNS) do eq(words:find(bad, 1, true), nil, "warned against their own Mage: " .. words) end
-		eq(S.strip(s.r).text, "Wuber: Type 50s", "what stands under the trade")
+		eq(S.strip(s.r).text, "Wappi: Type 50s", "what stands under the trade")
 		local now = S.look(s.r)
 		eq(now.note, before.note, "no note on the ride's page")
 		ok(not now.trade, "the page does not take it for the fare's trade")
@@ -282,7 +282,7 @@ for _, who in ipairs({ "the rider calls the order off", "the Mage hands it back"
 		local s = beside("landed")
 		ok(s.w:openTrade(s.m, s.r), "control: the trade opens")
 		s.w:advance(1)
-		eq(S.strip(s.r).text, "Wuber: Type 50s", "control: the food's price under the trade")
+		eq(S.strip(s.r).text, "Wappi: Type 50s", "control: the food's price under the trade")
 		eq(S.wrong(s.r), nil, "control: no warning yet")
 		local c = who:find("rider", 1, true) and s.r or s.m
 		c.W.Eats.CancelOrder(s.id)
@@ -309,11 +309,11 @@ test("v300 food beside a ride: the Mage says yes with their trade open already: 
 	eq(s.m.W.Eats.AcceptOrder(s.id), true, "control: the Mage said yes")
 	s.w:advance(1.5)
 	eq(S.look(s.r).note, false, "the page warns no more")
-	eq((S.strip(s.r) or {}).text, "Wuber: Type 50s", "and the strip says what the food costs")
+	eq((S.strip(s.r) or {}).text, "Wappi: Type 50s", "and the strip says what the food costs")
 	T.clean(s.w)
 end)
 
-test("v300 food beside a ride: no ride: Wuber Eats alone says what to type", function()
+test("v300 food beside a ride: no ride: Wappi Eats alone says what to type", function()
 	local w = T.newWorld({ tradeOrder = "real" })
 	local m, r = E.mage(w, "Ana Smith"), P.rider(w)
 	T.settle(w)
@@ -349,7 +349,7 @@ test("v300 food beside a ride: the food is delivered and the Mage opens another 
 	T.clean(s.w)
 end)
 
-test("v300 food beside a ride: without Wuber Eats every stranger is warned about", function()
+test("v300 food beside a ride: without Wappi Eats every stranger is warned about", function()
 	local s = beside("landed", { order = false })
 	s.r.W.Eats = nil
 	ok(s.w:openTrade(s.m, s.r), "control: the trade opens")

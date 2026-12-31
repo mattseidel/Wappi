@@ -18,10 +18,10 @@ local function makeDriver()
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Window.lua
+-- Wappi/UI/Window.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Window.lua:136 (cmp >=-> <: MigrateScale does not re-migrate when scaleV >= 2)
+-- guards Wappi/UI/Window.lua:136 (cmp >=-> <: MigrateScale does not re-migrate when scaleV >= 2)
 test("mutation b16 window MigrateScale skips migration when scaleV is already 2", function()
 	local w, c, W, UI = makeRider()
 	W.db.scale = 1.0
@@ -31,7 +31,7 @@ test("mutation b16 window MigrateScale skips migration when scaleV is already 2"
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Window.lua:138 (cmp <-> >=: MigrateScale only migrates scale near 1.0)
+-- guards Wappi/UI/Window.lua:138 (cmp <-> >=: MigrateScale only migrates scale near 1.0)
 test("mutation b16 window MigrateScale migrates 1.0 to default but keeps custom scale", function()
 	local w, c, W, UI = makeRider()
 	W.db.scale = 1.0
@@ -47,7 +47,7 @@ test("mutation b16 window MigrateScale migrates 1.0 to default but keeps custom 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Window.lua:196 (negate if: PlaceWindow returns false in combat)
+-- guards Wappi/UI/Window.lua:196 (negate if: PlaceWindow returns false in combat)
 test("mutation b16 window PlaceWindow refuses to move window during combat", function()
 	local w, c, W, UI = makeRider()
 	UI.Toggle(true)
@@ -58,7 +58,7 @@ test("mutation b16 window PlaceWindow refuses to move window during combat", fun
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Window.lua:314 (cmp >-> <=: HeadRoom side returns 0 when narrow and >0 when wide)
+-- guards Wappi/UI/Window.lua:314 (cmp >-> <=: HeadRoom side returns 0 when narrow and >0 when wide)
 test("mutation b16 window HeadRoom side is zero when narrow and positive when wide", function()
 	local w, c, W, UI = makeRider()
 	UI.Toggle(true)
@@ -72,7 +72,7 @@ test("mutation b16 window HeadRoom side is zero when narrow and positive when wi
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Window.lua:540 (and/or swap: TabBottom returns TABBAR_H when visible and 0 when hidden)
+-- guards Wappi/UI/Window.lua:540 (and/or swap: TabBottom returns TABBAR_H when visible and 0 when hidden)
 test("mutation b16 window TabBottom returns tab bar height when shown and 0 when hidden", function()
 	local w, c, W, UI = makeRider()
 	UI.Toggle(true)
@@ -84,10 +84,10 @@ test("mutation b16 window TabBottom returns tab bar height when shown and 0 when
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Fold.lua
+-- Wappi/UI/Fold.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Fold.lua:182 (cmp >-> <=: Fits returns small when screen is too narrow)
+-- guards Wappi/UI/Fold.lua:182 (cmp >-> <=: Fits returns small when screen is too narrow)
 test("mutation b16 fold Fits returns false and small on narrow screen", function()
 	local w, c, W, UI = makeRider()
 	c.wide = true
@@ -101,7 +101,7 @@ test("mutation b16 fold Fits returns false and small on narrow screen", function
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Fold.lua:200 (negate if: Fits returns false and combat during combat)
+-- guards Wappi/UI/Fold.lua:200 (negate if: Fits returns false and combat during combat)
 test("mutation b16 fold Fits returns false and combat in combat", function()
 	local w, c, W, UI = makeRider()
 	c.wide = true
@@ -116,7 +116,7 @@ test("mutation b16 fold Fits returns false and combat in combat", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Fold.lua:269 (negate if: Register rejects unknown page name and non-table spec)
+-- guards Wappi/UI/Fold.lua:269 (negate if: Register rejects unknown page name and non-table spec)
 test("mutation b16 fold Register rejects unknown page or non-table spec", function()
 	local w, c, W, UI = makeRider()
 	eq(UI.Fold.Register("not_a_real_page", { build = function() end }), false, "unknown page rejected")
@@ -124,7 +124,7 @@ test("mutation b16 fold Register rejects unknown page or non-table spec", functi
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Fold.lua:580 (negate if: Toggle returns false when WindowWide is off)
+-- guards Wappi/UI/Fold.lua:580 (negate if: Toggle returns false when WindowWide is off)
 test("mutation b16 fold Toggle returns false when Always narrow is enabled", function()
 	local w, c, W, UI = makeRider()
 	c.wide = true
@@ -140,10 +140,10 @@ test("mutation b16 fold Toggle returns false when Always narrow is enabled", fun
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/FX/Effects.lua
+-- Wappi/FX/Effects.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/FX/Effects.lua:134 (cmp ==-> ~=: Mode returns off when db.fx is off)
+-- guards Wappi/FX/Effects.lua:134 (cmp ==-> ~=: Mode returns off when db.fx is off)
 test("mutation b16 effects Mode returns off when db.fx is off and light when light", function()
 	local w, c, W = makeRider()
 	W.db.fx = "off"
@@ -155,7 +155,7 @@ test("mutation b16 effects Mode returns off when db.fx is off and light when lig
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:600 (negate if: Badge returns nil for unknown badge id)
+-- guards Wappi/FX/Effects.lua:600 (negate if: Badge returns nil for unknown badge id)
 test("mutation b16 effects Badge returns nil for unknown id and frame for known id", function()
 	local w, c, W = makeRider()
 	eq(W.FX.Badge(c.env.UIParent, "unknown_badge", 20), nil, "unknown badge returns nil")
@@ -164,7 +164,7 @@ test("mutation b16 effects Badge returns nil for unknown id and frame for known 
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:685 (negate if: Goldify appends _gold only for portal effects when gold is true)
+-- guards Wappi/FX/Effects.lua:685 (negate if: Goldify appends _gold only for portal effects when gold is true)
 test("mutation b16 effects Goldify appends _gold only for portal effects when gold is true", function()
 	local w, c, W = makeRider()
 	eq(W.FX.Goldify("portal_open", true), "portal_open_gold", "portal_open goldifies")
@@ -174,7 +174,7 @@ test("mutation b16 effects Goldify appends _gold only for portal effects when go
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Effects.lua:692 (cmp ~=-> ==: Has returns false for non-string and true for known effects)
+-- guards Wappi/FX/Effects.lua:692 (cmp ~=-> ==: Has returns false for non-string and true for known effects)
 test("mutation b16 effects Has returns false for non-string and unknown, true for known", function()
 	local w, c, W = makeRider()
 	eq(W.FX.Has(123), false, "number returns false")
@@ -185,10 +185,10 @@ test("mutation b16 effects Has returns false for non-string and unknown, true fo
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Theme/Forms.lua
+-- Wappi/Theme/Forms.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/Theme/Forms.lua:171 (cmp ~=-> ==: Field onCommit fires only when text changed)
+-- guards Wappi/Theme/Forms.lua:171 (cmp ~=-> ==: Field onCommit fires only when text changed)
 test("mutation b16 forms Field onCommit fires only when text actually changed", function()
 	local w, c, W = makeRider()
 	local TH = W.Theme
@@ -209,7 +209,7 @@ test("mutation b16 forms Field onCommit fires only when text actually changed", 
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Forms.lua:210 (negate if: Field onChange ignores programmatic text changes)
+-- guards Wappi/Theme/Forms.lua:210 (negate if: Field onChange ignores programmatic text changes)
 test("mutation b16 forms Field onChange fires only on user input", function()
 	local w, c, W = makeRider()
 	local TH = W.Theme
@@ -224,7 +224,7 @@ test("mutation b16 forms Field onChange fires only on user input", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Forms.lua:426 (math.min/max clamp: ScrollTo clamps target to [0, max])
+-- guards Wappi/Theme/Forms.lua:426 (math.min/max clamp: ScrollTo clamps target to [0, max])
 test("mutation b16 forms Scroll ScrollTo clamps target between 0 and max", function()
 	local w, c, W = makeRider()
 	local TH = W.Theme
@@ -239,7 +239,7 @@ test("mutation b16 forms Scroll ScrollTo clamps target between 0 and max", funct
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Forms.lua:688 (negate if: Sheet Close is a no-op when already closed)
+-- guards Wappi/Theme/Forms.lua:688 (negate if: Sheet Close is a no-op when already closed)
 test("mutation b16 forms Sheet Close does not fire onClose when already closed", function()
 	local w, c, W = makeRider()
 	local TH = W.Theme
@@ -258,7 +258,7 @@ test("mutation b16 forms Sheet Close does not fire onClose when already closed",
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Forms.lua:793 (cmp >-> <=: ParaLines wraps long text into multiple lines)
+-- guards Wappi/Theme/Forms.lua:793 (cmp >-> <=: ParaLines wraps long text into multiple lines)
 test("mutation b16 forms ParaLines wraps long text and keeps short text on one line", function()
 	local w, c, W = makeRider()
 	local TH = W.Theme

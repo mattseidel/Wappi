@@ -1,5 +1,5 @@
 -- The minimap button must stay where a minimap-button collector addon put it after login.
--- A collector adopts the button a moment after login (re-parents it into a clipped strip); Wuber's own
+-- A collector adopts the button a moment after login (re-parents it into a clipped strip); Wappi's own
 -- settle step (0.6 s after the first refresh) and its 10 s refresh then re-anchored it to the minimap ring
 -- while it was still parented to the strip, so the icon was cut off and could not be clicked.
 local T = ...
@@ -26,10 +26,10 @@ end
 
 test("minimap login: a collector that adopts the button after login keeps it through the settle step and the 10 s refresh", function()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wappi" } })
 	w:advance(0.3)
 	local env = a.env
-	local b = env.WuberMinimapButton
+	local b = env.WappiMinimapButton
 	ok(b, "the button is built at login")
 	ok(b:GetParent() == env.Minimap, "at login the button sits on the minimap")
 	local cell = adopt(env, b)
@@ -45,10 +45,10 @@ end)
 
 test("minimap login: without a collector the button sits on the minimap ring after login and after the refresh", function()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wappi" } })
 	w:advance(15)
 	local env = a.env
-	local b = env.WuberMinimapButton
+	local b = env.WappiMinimapButton
 	local _, rel = b:GetPoint(1)
 	ok(b:GetParent() == env.Minimap and rel == env.Minimap, "parent and anchor are the minimap")
 	ok(b:IsVisible(), "the button is shown")

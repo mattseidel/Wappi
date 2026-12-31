@@ -1,7 +1,7 @@
--- (3.0.0) "Guild rides on the house", from the first word to long after the ride, on the driver's side. Only a ride booked through Wuber
+-- (3.0.0) "Guild rides on the house", from the first word to long after the ride, on the driver's side. Only a ride booked through Wappi
 -- is on the house: then a guild member is named no fare, asked for no trade and held nothing against, also when the game names them in
 -- the guild only after they left. Who whispers or asks in a chat is quoted, reminded and passed over like anybody; their row says that a
--- booking would be free, and Wuber blocks them never by itself for the fare.
+-- booking would be free, and Wappi blocks them never by itself for the fare.
 -- lua5.1 tests/run.lua --files=v3_guild_rides/driver_test
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
@@ -14,7 +14,7 @@ local DAN, EVE, HOME = G.DAN, G.EVE, G.HOME
 
 test("v3 guild rides: who asks for the price by whisper is told the price, guild member or not; a guild member who books then rides free", function()
 	for _, guild in ipairs({ G.OURS, G.OTHER }) do
-		local s = G.scene({ guild = guild, wuber = true })
+		local s = G.scene({ guild = guild, wappi = true })
 		s.w:whisper(s.r, G.LOCK, "how much for a summon?", "user")
 		s.w:advance(4)
 		local c = G.row(s)
@@ -22,7 +22,7 @@ test("v3 guild rides: who asks for the price by whisper is told the price, guild
 		eq(G.owed(s), "price", "the answer waits for the driver's click")
 		local text = s.DR.Text("price", c)
 		ok(text:find("3g 37s", 1, true), "the price: " .. text)
-		eq(s.DR.GuildHouseHint(c), guild == G.OURS and "Guildie: free with Wuber" or nil, "the row's hint")
+		eq(s.DR.GuildHouseHint(c), guild == G.OURS and "Guildie: free with Wappi" or nil, "the row's hint")
 		if guild == G.OURS then
 			eq(G.ride(s).guildHouse, true, "booked: free")
 			eq(s.w.tradeOpens or 0, 0, "no trade")
@@ -36,8 +36,8 @@ end)
 local function market(s) return s.d.player.channels[2] and s.d.player.channels[2].name or "Trade - City" end
 local OFFERS = {
 	{ "a whisper", function(s) s.w:botWhisper(DAN, s.d, "summon for 20s pls") end },
-	{ "a request that Wuber wrote", function(s) s.w:botWhisper(DAN, s.d, "WTB summon to Undercity for 20s") end },
-	{ "a request that Wuber wrote for a guild ride", function(s) s.w:botWhisper(DAN, s.d, "WTB summon to Undercity for 0g") end },
+	{ "a request that Wappi wrote", function(s) s.w:botWhisper(DAN, s.d, "WTB summon to Undercity for 20s") end },
+	{ "a request that Wappi wrote for a guild ride", function(s) s.w:botWhisper(DAN, s.d, "WTB summon to Undercity for 0g") end },
 	{ "trade chat", function(s) s.w:publicLine(DAN, "Horde", "WTB summon to Undercity 60s", "CHANNEL", market(s)) end },
 }
 local RULES = {
@@ -58,7 +58,7 @@ for _, how in ipairs(OFFERS) do
 				ok(not c or c.state == "lead", "not taken: " .. tostring(c and c.state))
 				eq(#(s.w.invites or {}), 0, "no invite")
 				if c and guild == G.OURS then
-					eq(s.DR.GuildHouseHint(c), "Guildie: free with Wuber")
+					eq(s.DR.GuildHouseHint(c), "Guildie: free with Wappi")
 					if how[1] ~= "trade chat" then eq(s.DR.HeldForPrice(c), G.FARE, "held for the fare") end -- (the whisper back told it)
 				end
 				T.clean(s.w)
@@ -82,7 +82,7 @@ end)
 ---------------------------------------------------------------------------
 
 test("v3 guild rides: the greeting asks for no trade and names no sum; the invite's whisper neither", function()
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	local c = G.join(s)
 	local greet, offer = s.DR.Text("greet", c), s.DR.Text("offer", c)
 	eq(greet, "On the house (guild): nothing to pay, no trade. Summon coming from Ana Smith - accept it when it pops")
@@ -91,7 +91,7 @@ test("v3 guild rides: the greeting asks for no trade and names no sum; the invit
 	ok(s.DR.SetTemplate("greet", "Hello {name}, off to {dest} we go"), "saved")
 	eq(s.DR.Text("greet", c), "Hello Dan, off to Undercity we go")
 	T.clean(s.w)
-	s = G.scene({ wuber = true, guild = G.OTHER })
+	s = G.scene({ wappi = true, guild = G.OTHER })
 	c = G.join(s)
 	greet = s.DR.Text("greet", c)
 	ok(greet:find("3g 37s", 1, true) and greet:find("trade", 1, true), "a stranger's greeting is as it was: " .. greet)
@@ -100,14 +100,14 @@ end)
 
 test("v3 guild rides: the greeting after a booking is free of sums, and the row's hint is there, in every language the game has", function()
 	for _, lang in ipairs({ "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }) do
-		local s = G.scene({ wuber = true, locale = lang })
+		local s = G.scene({ wappi = true, locale = lang })
 		local W, DR = s.d.W, s.DR
 		s.w:whisper(s.r, G.LOCK, "how much for a summon?", "user")
 		s.w:advance(4)
 		local price = DR.Text("price", G.row(s))
 		ok(price:find("3g 37s", 1, true), lang .. ": the usual quote before they book: " .. price)
-		local hint, plain = DR.GuildHouseHint(G.row(s)), "Guildie: free with Wuber"
-		ok(hint and hint ~= plain and hint:find("Wuber", 1, true), lang .. ": the hint is translated: " .. tostring(hint))
+		local hint, plain = DR.GuildHouseHint(G.row(s)), "Guildie: free with Wappi"
+		ok(hint and hint ~= plain and hint:find("Wappi", 1, true), lang .. ": the hint is translated: " .. tostring(hint))
 		local c = G.join(s)
 		local text = DR.Text("greet", c)
 		ok(#text <= DR.TEXT_MAX, lang .. ": fits a whisper: " .. #text)
@@ -125,7 +125,7 @@ end)
 ---------------------------------------------------------------------------
 
 test("v3 guild rides: the roster comes just after they left: nobody is blocked, and it is one free ride", function()
-	local s = G.scene({ wuber = true, roster = "late" })
+	local s = G.scene({ wappi = true, roster = "late" })
 	local c = G.ride(s)
 	eq(s.DR.Due(c), G.FARE, "control: the game has not said that they are in the guild")
 	G.leave(s, DAN, 0.5)
@@ -142,7 +142,7 @@ test("v3 guild rides: the roster comes just after they left: nobody is blocked, 
 end)
 
 test("v3 guild rides: the roster is there when the decision falls, without a word from the game: nobody is blocked", function()
-	local s = G.scene({ wuber = true, roster = "late" })
+	local s = G.scene({ wappi = true, roster = "late" })
 	G.ride(s)
 	local fire = s.d.fire
 	s.d.fire = function(self, event, ...) if event ~= "GUILD_ROSTER_UPDATE" then return fire(self, event, ...) end end -- stub: the event is lost
@@ -154,8 +154,8 @@ test("v3 guild rides: the roster is there when the decision falls, without a wor
 	T.clean(s.w)
 end)
 
-test("v3 guild rides: the roster comes after Wuber's decision: the row goes, with the mail record and the whisper; nobody was blocked meanwhile", function()
-	local s = G.scene({ wuber = true, roster = "late" })
+test("v3 guild rides: the roster comes after Wappi's decision: the row goes, with the mail record and the whisper; nobody was blocked meanwhile", function()
+	local s = G.scene({ wappi = true, roster = "late" })
 	G.ride(s)
 	G.leave(s, DAN, 10)
 	eq(G.blocked(s), nil, "the game can't say yet: not blocked")
@@ -176,7 +176,7 @@ test("v3 guild rides: the roster comes after Wuber's decision: the row goes, wit
 end)
 
 test("v3 guild rides: they left with the summon window open, the row for the driver goes when the roster comes", function()
-	local s = G.scene({ wuber = true, roster = "late" })
+	local s = G.scene({ wappi = true, roster = "late" })
 	G.join(s)
 	G.cast(s)
 	G.leave(s, DAN, 5)
@@ -187,7 +187,7 @@ test("v3 guild rides: they left with the summon window open, the row for the dri
 end)
 
 test("v3 guild rides: part of the fare paid, then they left, then the roster came: the rest is let go and the gold stays counted", function()
-	local s = G.scene({ wuber = true, roster = "late" })
+	local s = G.scene({ wappi = true, roster = "late" })
 	G.ride(s)
 	local p = s.w:player(DAN)
 	if not p.trade then ok(s.w:openTrade(s.d.player, p), "a trade") end
@@ -207,7 +207,7 @@ end)
 
 test("v3 guild rides: what the driver blocked by hand stays, and so does a stranger's block", function()
 	-- by the button of the row "left after the summon"
-	local s = G.scene({ wuber = true, roster = "late" })
+	local s = G.scene({ wappi = true, roster = "late" })
 	G.join(s)
 	G.cast(s)
 	G.leave(s, DAN, 5)
@@ -215,8 +215,8 @@ test("v3 guild rides: what the driver blocked by hand stays, and so does a stran
 	s.load()
 	ok(G.blocked(s), "blocked by hand: stays")
 	T.clean(s.w)
-	-- for another reason, after Wuber had done it
-	s = G.scene({ wuber = true, roster = "late" })
+	-- for another reason, after Wappi had done it
+	s = G.scene({ wappi = true, roster = "late" })
 	G.ride(s)
 	G.leave(s, DAN, 10)
 	s.DR.Blacklist(DAN, "rude")
@@ -224,7 +224,7 @@ test("v3 guild rides: what the driver blocked by hand stays, and so does a stran
 	eq(G.blocked(s) and G.blocked(s).reason, "rude", "the driver's own reason: stays")
 	T.clean(s.w)
 	-- a stranger
-	s = G.scene({ wuber = true, roster = "late", guild = G.OTHER })
+	s = G.scene({ wappi = true, roster = "late", guild = G.OTHER })
 	G.ride(s)
 	G.leave(s, DAN, 10)
 	eq(G.blocked(s), nil, "not before the game can say who is in the guild")
@@ -234,8 +234,8 @@ test("v3 guild rides: what the driver blocked by hand stays, and so does a stran
 	T.clean(s.w)
 end)
 
-test("v3 guild rides: blocks saved by an earlier Wuber are left alone: nothing in them says that the ride was free", function()
-	local s = G.scene({ wuber = true })
+test("v3 guild rides: blocks saved by an earlier Wappi are left alone: nothing in them says that the ride was free", function()
+	local s = G.scene({ wappi = true })
 	s.DR.db.blocklist[G.key(DAN)] = { reason = s.DR.NONPAY_REASON .. " (1g)", at = "20 Dec" }
 	s.DR.GuildHouseSweep()
 	s.d = s.w:reload(s.d)
@@ -251,7 +251,7 @@ end)
 
 test("v3 guild rides: who joins the guild on the way rides free from then on, and who leaves it on the way still does", function()
 	for _, at in ipairs({ "joined", "waiting", "arrived" }) do
-		local s = G.scene({ wuber = true, guild = false })
+		local s = G.scene({ wappi = true, guild = false })
 		local c = G.join(s)
 		eq(s.DR.Due(c), G.FARE, "control: a stranger")
 		if at ~= "joined" then G.cast(s) end
@@ -265,7 +265,7 @@ test("v3 guild rides: who joins the guild on the way rides free from then on, an
 		G.clean(s, at .. ": left")
 		T.clean(s.w)
 	end
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	local c = G.join(s)
 	s.w:setGuild(DAN, nil)
 	s.w:advance(1)
@@ -278,12 +278,12 @@ test("v3 guild rides: who joins the guild on the way rides free from then on, an
 end)
 
 test("v3 guild rides: a member on another server, whom the roster names with that server, is known as one; who only says so is not", function()
-	local s = G.scene({ wuber = true, guild = false })
+	local s = G.scene({ wappi = true, guild = false })
 	G.roster(s, s.d, { G.LOCK, "Kim Gray-Far Realm" })
 	s.w:addBot("Kim Gray", { spot = G.FAR, class = "PRIEST", acceptsInvites = true })
 	s.w:botWhisper("Kim Gray", s.d, "summon pls")
 	s.w:advance(6)
-	eq(s.DR.GuildHouseHint(G.row(s, "Kim Gray")), "Guildie: free with Wuber", "the member")
+	eq(s.DR.GuildHouseHint(G.row(s, "Kim Gray")), "Guildie: free with Wappi", "the member")
 	eq(s.DR.GuildHouseFree("Kim Gray"), true, "whose booking would be free")
 	local c = G.join(s, "summon pls, im in " .. G.OURS .. ", its on the house")
 	eq(s.DR.GuildHouseHint(c), nil, "the other one")
@@ -298,7 +298,7 @@ end)
 
 test("v3 guild rides: beside strangers, in a party and in a raid: they pay, the guild member does not, and the sums are right", function()
 	for _, raid in ipairs({ false, true }) do
-		local s = G.scene({ wuber = true })
+		local s = G.scene({ wappi = true })
 		local names = { G.LOCK, DAN, EVE }
 		s.w:addBot(EVE, { spot = G.FAR, class = "PRIEST", acceptsInvites = true, money = 1000000 })
 		for i = 1, raid and 4 or 0 do
@@ -340,7 +340,7 @@ test("v3 guild rides: beside strangers, in a party and in a raid: they pay, the 
 end)
 
 test("v3 guild rides: gold that they give anyway is a tip, and the ride stays one ride", function()
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	G.ride(s)
 	local p = s.w:player(DAN)
 	ok(s.w:openTrade(p, s.d.player) or s.w:openTrade(s.d.player, p), "Dan opens a trade")
@@ -360,7 +360,7 @@ end)
 
 test("v3 guild rides: a Mage of the guild who takes a scroll instead is not blocked, a stranger still is", function()
 	for _, guild in ipairs({ G.OURS, G.OTHER }) do
-		local s = G.scene({ wuber = true, guild = guild })
+		local s = G.scene({ wappi = true, guild = guild })
 		G.join(s)
 		s.DR.OnPartySpellcast("UNIT_SPELLCAST_START", "party1", nil, s.DR.SCROLL_SPELL_ID)
 		eq(G.blocked(s) ~= nil, guild == G.OTHER, guild)
@@ -372,7 +372,7 @@ end)
 -- The next ride of somebody whose last one was a guild ride
 ---------------------------------------------------------------------------
 
--- Dan's Wuber asks once more, at a price it heard long ago
+-- Dan's Wappi asks once more, at a price it heard long ago
 local function again(s, price)
 	s.w:move(DAN, G.FAR)
 	s.w:advance(2)
@@ -383,7 +383,7 @@ end
 
 test("v3 guild rides: after a guild ride, with the setting off again or the guild left, a price under the fare is refused as from anybody", function()
 	for _, how in ipairs({ "the setting is off", "Dan has left the guild" }) do for _, landed in ipairs({ true, false }) do
-		local s = G.scene({ wuber = true })
+		local s = G.scene({ wappi = true })
 		G.ride(s)
 		s.w:advance(20)
 		if not landed then s.DR.SetState(G.row(s), "done") end
@@ -402,7 +402,7 @@ end)
 
 test("v3 guild rides: after a guild ride the next one booked is free as well, also at an old price, and one asked for by whisper is not; after a ride given as a gift, too", function()
 	for _, first in ipairs({ "guild", "gift" }) do for _, way in ipairs({ "request", "whisper" }) do
-		local s = G.scene({ wuber = way == "request", set = first == "guild" and way == "request" })
+		local s = G.scene({ wappi = way == "request", set = first == "guild" and way == "request" })
 		G.join(s)
 		if first == "gift" or way == "whisper" then ok(s.DR.GiftRide(G.row(s)), "a gift") end
 		G.cast(s)
@@ -425,7 +425,7 @@ test("v3 guild rides: after a guild ride the next one booked is free as well, al
 		if way == "whisper" then
 			eq(s.DR.Due(c), G.FARE, first .. ": not booked, so the fare")
 			eq(c.guildHouse, nil)
-			eq(s.DR.GuildHouseHint(c), "Guildie: free with Wuber", first .. ": and the hint")
+			eq(s.DR.GuildHouseHint(c), "Guildie: free with Wappi", first .. ": and the hint")
 			T.clean(s.w)
 		else
 		eq(s.DR.Due(c), 0, first .. ", " .. way .. ": for nothing")
@@ -441,9 +441,9 @@ end)
 
 local ZERO = "WTB summon to Undercity for 0g"
 
-test("v3 guild rides: only the whisper \"for 0g\" arrives and the guild list is not loaded: Wuber loads it; the whisper alone books nothing, the booking takes them for nothing", function()
+test("v3 guild rides: only the whisper \"for 0g\" arrives and the guild list is not loaded: Wappi loads it; the whisper alone books nothing, the booking takes them for nothing", function()
 	for _, rule in ipairs(RULES) do
-		local s = G.scene({ wuber = true, roster = "late", opts = rule[2] })
+		local s = G.scene({ wappi = true, roster = "late", opts = rule[2] })
 		local asked = 0
 		s.d.env.C_GuildInfo = { GuildRoster = function() asked = asked + 1 end } -- stub: counted; s.load is the game's answer
 		s.w:advance(16)
@@ -457,7 +457,7 @@ test("v3 guild rides: only the whisper \"for 0g\" arrives and the guild list is 
 		s.w:advance(6)
 		c = G.row(s)
 		eq(c and c.state, "lead", rule[1] .. ": the list is here, a guild member: still for the driver to say")
-		eq(s.DR.GuildHouseHint(c), "Guildie: free with Wuber", "with the hint")
+		eq(s.DR.GuildHouseHint(c), "Guildie: free with Wappi", "with the hint")
 		eq(s.DR.HeldForPrice(c), G.FARE, "and the fare before any invite")
 		eq(s.DR.Due(G.join(s)), 0, "they book: for nothing")
 		G.cast(s)
@@ -510,7 +510,7 @@ test("v3 guild rides: the list never comes: the whisper \"for 0g\" stays on the 
 		s.load()
 		s.w:advance(2)
 		eq(s.DR.Due(c), G.FARE, "and once the game names them they pay all the same: not booked")
-		eq(s.DR.GuildHouseHint(c), "Guildie: free with Wuber")
+		eq(s.DR.GuildHouseHint(c), "Guildie: free with Wappi")
 		eq(#s.d.player.group.members, 2, "one rider, once")
 		T.clean(s.w)
 	end
@@ -561,13 +561,13 @@ test("v3 guild rides: the list shows them as offline still: the same as no list,
 	s.d:fire("GUILD_ROSTER_UPDATE", false)
 	s.w:advance(6)
 	eq(G.row(s) and G.row(s).state, "lead", "not booked: not taken by itself")
-	eq(s.DR.GuildHouseHint(G.row(s)), "Guildie: free with Wuber")
+	eq(s.DR.GuildHouseHint(G.row(s)), "Guildie: free with Wappi")
 	T.clean(s.w)
 end)
 
 test("v3 guild rides: whisper and request together while the list is not loaded: one row, one invite, one free ride", function()
 	for _, first in ipairs({ "whisper", "request" }) do
-		local s = G.scene({ wuber = true, roster = "late" })
+		local s = G.scene({ wappi = true, roster = "late" })
 		local text = s.r.W.RequestWhisper(G.key(G.LOCK))
 		eq(text, ZERO, "control: the rider's own whisper")
 		if first == "whisper" then s.w:whisper(s.r, G.LOCK, text, "user") s.w:advance(1) end
@@ -582,7 +582,7 @@ test("v3 guild rides: whisper and request together while the list is not loaded:
 		eq(n, 1, first .. " first: one row")
 		local c = G.row(s)
 		eq(c.state, "joined", first .. " first: in the group")
-		ok(c.wuberRide, "with the ride of their Wuber")
+		ok(c.wappiRide, "with the ride of their Wappi")
 		G.cast(s)
 		G.land(s)
 		G.free(s, first .. " first")
@@ -595,11 +595,11 @@ end)
 -- A guild member who did not book: what the row says, and a booking while they are on the list
 ---------------------------------------------------------------------------
 
-local HINT = "Guildie: free with Wuber"
+local HINT = "Guildie: free with Wappi"
 
--- Dan (with Wuber) whispers Ana and is brought to a state of the list
+-- Dan (with Wappi) whispers Ana and is brought to a state of the list
 local function whispered(o, at)
-	o.wuber = true
+	o.wappi = true
 	local s = G.scene(o)
 	s.w:whisper(s.r, G.LOCK, at == "lead" and "how much for a summon?" or "summon pls", "user")
 	s.w:advance(4)
@@ -617,7 +617,7 @@ local function closeTrade(s)
 end
 
 for _, at in ipairs({ "lead", "invited", "joined", "waiting", "arrived" }) do
-	test("v3 guild rides: a guild member who whispered (" .. at .. ") books in Wuber: the row is free at once and nothing more is asked", function()
+	test("v3 guild rides: a guild member who whispered (" .. at .. ") books in Wappi: the row is free at once and nothing more is asked", function()
 		local s = whispered({}, at)
 		local c = G.row(s)
 		eq(s.DR.Due(c), G.FARE, "control: the fare")
@@ -631,7 +631,7 @@ for _, at in ipairs({ "lead", "invited", "joined", "waiting", "arrived" }) do
 		eq(s.DR.Due(c), 0, "nothing due")
 		eq(c.guildHouse, true, "a guild ride")
 		eq(s.DR.GuildHouseHint(c), nil, "no hint any more")
-		eq(s.r.W.ride and s.r.W.ride.price, 0, "Dan's Wuber says so")
+		eq(s.r.W.ride and s.r.W.ride.price, 0, "Dan's Wappi says so")
 		s.w:advance(3)
 		if s.w:player(DAN).pendingInvite then s.r.env.AcceptGroup() s.w:advance(2) end
 		if at == "lead" or at == "invited" or at == "joined" then G.cast(s) end
@@ -653,7 +653,7 @@ for _, how in ipairs({ "paused", "last ride" }) do
 		for _, guild in ipairs({ G.OURS, G.OTHER }) do
 			local s = whispered({ guild = guild }, "joined")
 			if how == "paused" then s.DR.SetPaused(true) else s.DR.LastRide = function() return true end end -- stub: the last ride
-			ok(s.r.W.RequestRide(G.key(G.LOCK)), "Dan's Wuber has not heard it yet")
+			ok(s.r.W.RequestRide(G.key(G.LOCK)), "Dan's Wappi has not heard it yet")
 			s.w:advance(4)
 			local c = G.row(s)
 			eq(s.DR.Due(c), guild == G.OURS and 0 or G.FARE, how .. ", " .. guild)
@@ -720,7 +720,7 @@ test("v3 guild rides: the whole fare paid before the summon, then booked: nothin
 	T.clean(s.w)
 end)
 
-test("v3 guild rides: no whisper tells a guild member about Wuber, and the hint goes with the setting", function()
+test("v3 guild rides: no whisper tells a guild member about Wappi, and the hint goes with the setting", function()
 	local s = whispered({}, "arrived")
 	closeTrade(s)
 	s.w:advance(30)
@@ -750,7 +750,7 @@ test("v3 guild rides: the driver's /reload keeps the hint, and that nobody is bl
 end)
 
 test("v3 guild rides: a booking called off before the summon is none: the whisper after it pays the fare", function()
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	G.join(s)
 	s.r.W.CancelRide()
 	s.w:advance(3)

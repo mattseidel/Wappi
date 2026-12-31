@@ -15,6 +15,6 @@ local function has(p, s) ok(src(p):find(s, 1, true) ~= nil, p .. " has: " .. s) 
 
 test("words244 d: the Login tips and their Settings row are gone, its place has No pop-ups", function()
 	-- (3.0.0) nothing opens by itself any more
-	ok(not src("Wuber/UI/Settings/Rows.lua"):find("Login tips", 1, true), "no row Login tips")
-	has("Wuber/UI/Settings/Rows.lua", '"onlyWhenOpened", W.L["No pop-ups"], W.L["Only your rides, payments, invites, watched places and warnings still come up."]')
+	ok(not src("Wappi/UI/Settings/Rows.lua"):find("Login tips", 1, true), "no row Login tips")
+	has("Wappi/UI/Settings/Rows.lua", '"onlyWhenOpened", W.L["No pop-ups"], W.L["Only your rides, payments, invites, watched places and warnings still come up."]')
 end)

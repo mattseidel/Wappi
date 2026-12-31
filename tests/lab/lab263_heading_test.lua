@@ -1,4 +1,4 @@
--- Tests for 2.6.3 step 00b Heading check (MAPPIN, TOMTOM, SPFJOURNEY) in lab/WuberLab/GameFacts7.lua:
+-- Tests for 2.6.3 step 00b Heading check (MAPPIN, TOMTOM, SPFJOURNEY) in lab/WappiLab/GameFacts7.lua:
 --   1. Three ids (MAPPIN, TOMTOM, SPFJOURNEY) in G.IDS as "moment"; exactly one new button ("Heading check")
 --   2. Every line that read a spot carries place=, mymap=, tmap= and saved=
 --   3. MAPPIN: no pin -> NOT RUN; pin -> PROVEN with fields + mapType; secret x -> REFUSED;
@@ -14,8 +14,8 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-H.ADDONS.WuberLab = LAB_DIR
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+H.ADDONS.WappiLab = LAB_DIR
 
 local function setup(opts)
 	opts = opts or {}
@@ -26,14 +26,14 @@ local function setup(opts)
 		level = 60,
 		money = 100000,
 		faction = opts.faction or "Horde",
-		addons = { "Wuber", "WuberLab" },
+		addons = { "Wappi", "WappiLab" },
 	})
 	settle(w)
 	return w, c, function() clean(w) end
 end
 
 local function facts(c, id)
-	local f = c.env.WuberLabDB and c.env.WuberLabDB.facts or {}
+	local f = c.env.WappiLabDB and c.env.WappiLabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -52,8 +52,8 @@ local function findButtonIn(frame, label)
 end
 
 local function findPanelButton(c, label)
-	c.ns.WuberLab.GameFacts.Open()
-	local b = findButtonIn(c.env.WuberLabFactsPanel, label)
+	c.ns.WappiLab.GameFacts.Open()
+	local b = findButtonIn(c.env.WappiLabFactsPanel, label)
 	if b then c:scrollIntoView(b) end -- the list is longer than its window: the player turns the wheel before the click
 	return b
 end
@@ -79,7 +79,7 @@ end
 
 test("lab 263 heading: three ids in G.IDS as moment and exactly one Heading check button", function()
 	local _, c, done = setup()
-	local G = c.ns.WuberLab.GameFacts
+	local G = c.ns.WappiLab.GameFacts
 	local ids = {}
 	for _, row in ipairs(G.IDS) do ids[row[1]] = row[3] end
 	eq(ids.MAPPIN, "moment", "MAPPIN is moment")

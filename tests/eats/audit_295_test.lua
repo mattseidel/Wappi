@@ -1,4 +1,4 @@
--- Wuber Eats checked from end to end after 2.9.5. Each fix has a test that failed before it:
+-- Wappi Eats checked from end to end after 2.9.5. Each fix has a test that failed before it:
 --   1. A Mage inside a dungeon, raid or battleground stayed in every buyer's list (with "?" for the zone: the game gives
 --      no map there) and an order could be sent to a Mage who cannot come. A driver pauses there; now Delivering does too.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats audit 295"
@@ -90,7 +90,7 @@ test("eats audit 295: with 8 Mages delivering the list shows all 8", function()
 	local w, _, b = pair()
 	w.channelLimit = 40
 	for i = 1, 7 do
-		w:inject("Mage N" .. ("abcdefg"):sub(i, i), "E~1~e1~1~H~40~20~5000~1411~0", "CHANNEL", nil, "WUBER", b.W.CHANNEL)
+		w:inject("Mage N" .. ("abcdefg"):sub(i, i), "E~1~e1~1~H~40~20~5000~1411~0", "CHANNEL", nil, "WAPPI", b.W.CHANNEL)
 	end
 	w:advance(1)
 	eq(b.W.Eats.OpenCourierCount(), 8, "setup: Mages the buyer hears")

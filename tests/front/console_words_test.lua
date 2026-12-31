@@ -13,7 +13,7 @@ test("console words 2: Crew page drops first 'Your crew' sentence and shows 'my 
 	local chars = {
 		[key(ANA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "helper", app = true } }, price = 5000, dest = SPOT },
 	}
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { coach = true, chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { coach = true, chars = chars } } })
 	w:addBot(BEA, { spot = SPOT, class = "MAGE" })
 	T.settle(w)
 	T.openDrive(a)
@@ -26,7 +26,7 @@ test("console words 2: Crew page drops first 'Your crew' sentence and shows 'my 
 	eq(intro, "", "(3.0.0) no sentence of its own: each row says what is still missing")
 	ok(not s.intro:IsShown(), "and it takes no room")
 	ok(s.ownNote and s.ownNote:IsShown(), "'my window' caption is shown when switch is shown")
-	eq(s.ownNote.wuberText, "Share customer notes with this window and see the chat requests it hears. Only mark your own characters.", "caption matches tooltip")
+	eq(s.ownNote.wappiText, "Share customer notes with this window and see the chat requests it hears. Only mark your own characters.", "caption matches tooltip")
 
 	-- When BookShareOn is off, the caption (about the notes) is hidden; the switch stays: it also says whose settings count
 	a.W.Drive.BookShareOn = function() return false end
@@ -40,7 +40,7 @@ end)
 
 test("console words 3: big button uses dot separators and 'click' instead of 'tap'", function()
 	local w = T.newWorld()
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { coach = true } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { coach = true } } })
 	T.settle(w)
 	local W, DR = a.W, a.W.Drive
 
@@ -81,7 +81,7 @@ end)
 
 test("console words 5: busy-zone 'asking' count shows only while driver's own list is empty", function()
 	local w = T.newWorld()
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { coach = true } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { coach = true } } })
 	T.settle(w)
 	local W, DR, D = a.W, a.W.Drive, a.W.Driver
 	DR.Sorted = function() return {} end
@@ -107,7 +107,7 @@ end)
 test("console words 6: 'Note...' button comes from W.L locale table", function()
 	local w = T.newWorld()
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", locale = "deDE", languageOn = true,
-		saved = { Wuber = { coach = true, advanced = true } } })
+		saved = { Wappi = { coach = true, advanced = true } } })
 	T.settle(w)
 	local W, D = a.W, a.W.Driver
 	W.L["Note..."] = "DE:Notiz..."
@@ -171,14 +171,14 @@ test("console words 7: End ride lands on unpaid Done page without the red 'Drive
 
 	local doneScreen = r.W.UI.state and r.W.UI.state.screens and r.W.UI.state.screens.done
 	ok(doneScreen and doneScreen.unpaidText and doneScreen.unpaidText:IsShown(), "Done screen shows unpaidText")
-	local txt = doneScreen.unpaidText.wuberText or ""
+	local txt = doneScreen.unpaidText.wappiText or ""
 	ok(not txt:find("Drivers can block riders who don't pay.", 1, true),
 		"End ride path must NOT show 'Drivers can block riders who don't pay.': " .. txt)
 
 	-- Other unpaid path (e.g. endedBy = 'auto'): shows the line in quiet muted colour (NOT red)
 	r.W.ride.endedBy = "auto"
 	doneScreen.update()
-	local autoTxt = doneScreen.unpaidText.wuberText or ""
+	local autoTxt = doneScreen.unpaidText.wappiText or ""
 	ok(autoTxt:find("Drivers can block riders who don't pay.", 1, true), "auto unpaid path shows block warning")
 	local redCode = r.W.Theme.Code("red")
 	local mutedCode = r.W.Theme.Code("quiet")

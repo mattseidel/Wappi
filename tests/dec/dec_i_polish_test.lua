@@ -1,4 +1,4 @@
--- Decisions round, group I: the "off" grey passes the 4.5:1 bar, Wuber's own font on its two text fields (PST-03),
+-- Decisions round, group I: the "off" grey passes the 4.5:1 bar, Wappi's own font on its two text fields (PST-03),
 -- and every listed rider has a row on the Drive page (FAB-10). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -26,7 +26,7 @@ test("dec i: the off grey reaches 4.5:1 on a card and on the window, and the vio
 	eq(math.floor(C.accent[1] * 255 + 0.5), 0xA9, "accent unchanged")
 end)
 
-test("dec i: both Wuber text fields get a font object of their own (PST-03)", function()
+test("dec i: both Wappi text fields get a font object of their own (PST-03)", function()
 	local w = T.newWorld()
 	local a = T.rider(w, T.TESTCHAR)
 	local W = a.W
@@ -35,10 +35,10 @@ test("dec i: both Wuber text fields get a font object of their own (PST-03)", fu
 	local box = CreateFrame and nil
 	local eb = a.env.CreateFrame("EditBox", nil, a.env.UIParent)
 	ok(T_.OwnFont(eb), "T.OwnFont gives a box its own font object")
-	ok(eb.wuberOwnFont, "kept on the box")
+	ok(eb.wappiOwnFont, "kept on the box")
 	ok(not T_.OwnFont(eb), "the second call changes nothing")
 	-- its maker calls it: Theme/Forms.lua (the form field; from 3.0.0 the search box is one too)
-	for _, f in ipairs({ "Wuber/Theme/Forms.lua" }) do
+	for _, f in ipairs({ "Wappi/Theme/Forms.lua" }) do
 		local h = io.open(f, "r")
 		local src = h and h:read("*a") or ""
 		if h then h:close() end
@@ -47,7 +47,7 @@ test("dec i: both Wuber text fields get a font object of their own (PST-03)", fu
 	end
 	eq(seen, 1)
 	local search = W.Mod("UI.Rider.Cards").buildSearch(a.env.CreateFrame("Frame", nil, a.env.UIParent))
-	ok(search.edit.wuberOwnFont, "the search box has its own font object")
+	ok(search.edit.wappiOwnFont, "the search box has its own font object")
 end)
 
 local function rider(name)

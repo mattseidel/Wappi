@@ -1,4 +1,4 @@
--- Version 3, Net.FindLog: the record of each channel name, two lines a name in /wuber netreport.
+-- Version 3, Net.FindLog: the record of each channel name, two lines a name in /wappi netreport.
 -- A name can go silent for one player while the game still lists it and says nothing. The lines tell the two cases apart: our own
 -- messages came back after the last join (the name was lost later), or they never did (that join did not take). Numbers only: no
 -- player's name in a line or in what is saved. Loaded by tests/run.lua.
@@ -194,6 +194,6 @@ test("name record 300: the game's notices are counted, for our names only", func
 	eq(n.silence.kick, 2)
 	ok(n.silence.owner >= 1)
 	eq(n.silence.ban, 0)
-	for _, word in ipairs({ "Passer", "Someone", "Trade", "WuberRide" }) do ok(not text:find(word, 1, true), "no name: " .. word) end
+	for _, word in ipairs({ "Passer", "Someone", "Trade", "WappiRide" }) do ok(not text:find(word, 1, true), "no name: " .. word) end
 	done(w)
 end)

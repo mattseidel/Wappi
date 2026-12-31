@@ -1,4 +1,4 @@
--- Tests of 2.6.3 step 06b: the crossings and their docks in W.CROSSINGS (Wuber/Core/Places.lua). (3.0.0) The card "Skip the boat" /
+-- Tests of 2.6.3 step 06b: the crossings and their docks in W.CROSSINGS (Wappi/Core/Places.lua). (3.0.0) The card "Skip the boat" /
 -- "Skip the zeppelin" at a dock is gone: a driver across the water is on Ride home, and nothing comes up.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...

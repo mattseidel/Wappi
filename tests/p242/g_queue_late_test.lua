@@ -23,7 +23,7 @@ local function team()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 		cs[i].W.VERSION = "2.3.0"
 	end
 	local all = { ANA, BEA, CAL, RIDER, BOB }

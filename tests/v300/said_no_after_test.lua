@@ -7,14 +7,14 @@ local ANA, BEA, BOB, CAM = "Ana Smith", "Bea Jones", "Bob Helper", "Cam Helper"
 local STONE, TOWN, FARE = "Ratchet", "Orgrimmar", 10000
 local function key(name) return P.key(name) end
 
--- Ana leads in the riders' town, Bea summons at the stone with two clickers; the rider has Wuber and is in the group. Their windows
+-- Ana leads in the riders' town, Bea summons at the stone with two clickers; the rider has Wappi and is in the group. Their windows
 -- summon by the big button. Returns the world, Ana's window, Bea's, the rider's
 local function joined()
 	local w = T.newWorld()
 	local bob, cam = { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false }
-	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true,
+	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Wappi = { chars = { [key(ANA)] = { captain = "", wizard = true,
 		price = FARE, summoners = { key(BEA) }, crew = { { name = BEA, role = "lock", app = true }, bob, cam } } } } } })
-	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(BEA)] = { captain = ANA,
+	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wappi = { chars = { [key(BEA)] = { captain = ANA,
 		wizard = true, price = FARE, crew = { { name = ANA, role = "helper", app = true }, bob, cam } } } } } })
 	w:addBot(BOB, { spot = STONE, class = "WARRIOR" })
 	w:addBot(CAM, { spot = STONE, class = "WARRIOR" })
@@ -61,7 +61,7 @@ test("said no: a rider who has paid keeps the ride and the gold they gave for it
 	local row = P.row(ana, P.RIDER)
 	eq(row.prepaid, true, "control: paid before the summon")
 	box(w, ana, bea, r)
-	w:inject(P.RIDER, "C~1~" .. row.wuberRide .. "~n", "WHISPER", ana)
+	w:inject(P.RIDER, "C~1~" .. row.wappiRide .. "~n", "WHISPER", ana)
 	w:advance(1)
 	row = P.row(ana, P.RIDER)
 	ok(row and not row.refused, "still a rider")

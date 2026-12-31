@@ -7,19 +7,19 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 
--- a client whose game and Wuber are in the given language (nil: English)
+-- a client whose game and Wappi are in the given language (nil: English)
 local function client(w, name, class, loc, extra)
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI }
 	for k, v in pairs(extra or {}) do opts[k] = v end
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { Wuber = { languageTest = true } }
+		opts.saved = { Wappi = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Wappi shows")
 	return c
 end
 
@@ -44,7 +44,7 @@ local function confirmProbe(loc, place)
 	local s = K.ui.screens.confirm
 	-- (3.0.0: the headline is the title in the page's column, and the first block under it is the driver)
 	local hl, H = s.title, T.H
-	local px = hl.wuberPx or 22
+	local px = hl.wappiPx or 22
 	local lines = math.floor(hl:GetStringHeight() / W.Theme.DrawnSize(px) + 0.5)
 	local title, card = H.rect(hl), H.rect(s.card)
 	local out = { text = plain(hl:GetText()), wrapped = lines > 1, blockTop = card.b + card.h, bottom = title.b + title.h - hl:GetStringHeight(), whole = not hl:IsTruncated() }
@@ -185,10 +185,10 @@ local function summaryProbe(loc)
 	ok(fold and fold:IsShown(), "the fold button shows")
 	local head = sum.head
 	local text = plain(head:GetText())
-	local px = head.wuberPx or 17
-	local right = head.wuberWrapped and head:GetRight() or (head:GetLeft() + W.Theme.MeasureText(text, px, "bold") * 1.06)
+	local px = head.wappiPx or 17
+	local right = head.wappiWrapped and head:GetRight() or (head:GetLeft() + W.Theme.MeasureText(text, px, "bold") * 1.06)
 	-- (3.0.0) the heading stands in the list's own card, under the header row: measured on the screen
-	local out = { text = text, room = head:GetWidth(), right = right, cardRight = sum.card:GetRight(), wrapped = head.wuberWrapped or false,
+	local out = { text = text, room = head:GetWidth(), right = right, cardRight = sum.card:GetRight(), wrapped = head.wappiWrapped or false,
 		foldBottom = fold:GetBottom(), headTop = head:GetTop(), headBottom = head:GetTop() - W.Theme.TextHeight(head), rowTop = sum.rows[1]:GetTop() }
 	T.clean(w)
 	return out
@@ -272,8 +272,8 @@ local function helpProbe(loc)
 	local text = plain(title:GetText())
 	local room = title:GetRight() - title:GetLeft()
 	local need = W.Theme.ParaLines(text, "heading", "bold", room)
-	local lines = math.min(need, title.wuberMaxLines or 1)
-	local out = { text = text, need = need, max = title.wuberMaxLines, room = room,
+	local lines = math.min(need, title.wappiMaxLines or 1)
+	local out = { text = text, need = need, max = title.wappiMaxLines, room = room,
 		titleTop = help.panel:GetTop() - title:GetTop(),
 		titleBottom = (help.panel:GetTop() - title:GetTop()) + lines * W.Theme.DrawnSize("heading") + (lines - 1) * W.Theme.Spacing("heading"),
 		clipTop = math.floor(help.panel:GetTop() - help.clip:GetTop() + 0.5) }
@@ -283,7 +283,7 @@ end
 
 test("rounds l 7: the folded Help title takes the lines it needs and the cards start under it", function()
 	local en = helpProbe(nil)
-	eq(en.text, "How Wuber finds drivers", "English: the title")
+	eq(en.text, "How Wappi finds drivers", "English: the title")
 	eq(en.max, 2, "English: two lines at most, as before")
 	eq(en.clipTop, 52, "English: the cards start at 52, 4 under a title of two lines") -- (48 before 3.0.0: they touched)
 	for _, loc in ipairs({ "esES", "frFR" }) do

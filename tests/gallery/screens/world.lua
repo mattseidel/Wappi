@@ -19,7 +19,7 @@ local function wishes(g, list, mine)
 	g.W.Bounty.Mine = function() return mine and { place = mine } or nil end
 end
 local function usual(g)
-	g.W.db.fxNoNative = true -- (the crowns turned by Wuber itself: the gallery cannot draw the game's own turning of a sheet)
+	g.W.db.fxNoNative = true -- (the crowns turned by Wappi itself: the gallery cannot draw the game's own turning of a sheet)
 	driver(g, "Bob Stone", "Ratchet", "open", 15000)
 	driver(g, "Mia Runner", "Gadgetzan", "open", 12500, { queue = 2 })
 	driver(g, "Cal Cole", "Gadgetzan", "busy", 20000)

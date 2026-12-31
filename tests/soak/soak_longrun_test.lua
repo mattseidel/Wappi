@@ -1,38 +1,38 @@
 -- tests/soak/soak_longrun_test.lua: a long seeded soak of a driver's day and a rider's long wait in the fake game.
 --
--- OPT-IN, not part of the normal suite (without WUBER_SOAK only the soak's own quick check of its budget model runs):
---   WUBER_SOAK=1 lua5.1 tests/run.lua "soak:"                    8 game hours, seed 2481
---   WUBER_SOAK=1 WUBER_SOAK_HOURS=12 WUBER_SOAK_SEED=7 lua5.1 tests/run.lua "soak:"
---   WUBER_SOAK=1 WUBER_SOAK_HOURS=0.5 ...                         a short smoke of the same script
+-- OPT-IN, not part of the normal suite (without WAPPI_SOAK only the soak's own quick check of its budget model runs):
+--   WAPPI_SOAK=1 lua5.1 tests/run.lua "soak:"                    8 game hours, seed 2481
+--   WAPPI_SOAK=1 WAPPI_SOAK_HOURS=12 WAPPI_SOAK_SEED=7 lua5.1 tests/run.lua "soak:"
+--   WAPPI_SOAK=1 WAPPI_SOAK_HOURS=0.5 ...                         a short smoke of the same script
 --
 -- (a) "soak: driver day": a Warlock driver open all day in sell mode with the crew rule on (2.4.8: 3 in the group),
---     a crew of 2 helpers with Wuber who leave, come back, go AFK, change group and disconnect at random; riders ask
---     by whisper and in public chat, are invited, summoned, pay (or not) and cancel; a Wuber rider window books with
+--     a crew of 2 helpers with Wappi who leave, come back, go AFK, change group and disconnect at random; riders ask
+--     by whisper and in public chat, are invited, summoned, pay (or not) and cancel; a Wappi rider window books with
 --     the app and cancels; /reload and relog of every window with the saved variables carried over.
 -- (b) "soak: rider wait <fx>": a rider with the ride page open waiting for hours with the arcane effects on Full,
 --     Light and Off, the window opened and shut, reloads and relogs in between.
 -- Measured every game hour and asserted: no Lua error or rule violation; the addon's frames, widgets, animation
--- groups, playing groups, its pending timers and its OnUpdate scripts that still run while the Wuber window is shut
--- do not grow; WuberDB grows only in history rows; the tables reachable from W and the Lua heap after a full
+-- groups, playing groups, its pending timers and its OnUpdate scripts that still run while the Wappi window is shut
+-- do not grow; WappiDB grows only in history rows; the tables reachable from W and the Lua heap after a full
 -- collect are flat (hour 1 against the last hour); every window's addon sends keep to the documented budget
 -- (docs/POLITE-SENDING.md: NETK.BURST at once, NETK.RATE a second after that); no public chat line is posted without a
 -- click and the only whispers sent by addon code are the documented ones (the public reply and the own-rider lines).
--- WUBER_SOAK_PRINT=1 prints the hourly figures (and where the fake game's own records grew, apart from the addon's).
+-- WAPPI_SOAK_PRINT=1 prints the hourly figures (and where the fake game's own records grew, apart from the addon's).
 -- Run time on a desktop PC: about 8 minutes for the four tests at 8 game hours.
--- The windows are measured with the Wuber window shut, after it was drawn once. Animation groups made by A.Pulse
+-- The windows are measured with the Wappi window shut, after it was drawn once. Animation groups made by A.Pulse
 -- (Theme/Anim.lua) keep "playing" inside the shut window; that is old (pre-2.4.8) and flat, so the count is held,
 -- not zeroed.
 local T = ...
-local LONG = os.getenv("WUBER_SOAK") ~= nil
+local LONG = os.getenv("WAPPI_SOAK") ~= nil
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local S = H.state
 
-local HOURS = tonumber(os.getenv("WUBER_SOAK_HOURS") or "") or 8
-local SEED = tonumber(os.getenv("WUBER_SOAK_SEED") or "") or 2481
-local PRINT = os.getenv("WUBER_SOAK_PRINT") ~= nil
+local HOURS = tonumber(os.getenv("WAPPI_SOAK_HOURS") or "") or 8
+local SEED = tonumber(os.getenv("WAPPI_SOAK_SEED") or "") or 2481
+local PRINT = os.getenv("WAPPI_SOAK_PRINT") ~= nil
 local function say(...) if PRINT then print(...) end end
 
-local ANA, BEA, CAL, RIDER = "Ana Smith", "Bea Jones", "Cal Brown", "Wuber TestCharacter"
+local ANA, BEA, CAL, RIDER = "Ana Smith", "Bea Jones", "Cal Brown", "Wappi TestCharacter"
 local SPOT = "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
@@ -72,7 +72,7 @@ local function ser(v, seen)
 	return "{" .. table.concat(parts, ",") .. "}"
 end
 
--- byte size of every saved branch down to depth 3 (WuberDB.chars.<char>.<key>), and of the whole
+-- byte size of every saved branch down to depth 3 (WappiDB.chars.<char>.<key>), and of the whole
 local function dbSizes(db)
 	local out = { ["*"] = #ser(db) }
 	local function walk(v, path, depth)
@@ -83,17 +83,17 @@ local function dbSizes(db)
 			walk(x, p, depth + 1)
 		end
 	end
-	walk(db, "WuberDB", 1)
+	walk(db, "WappiDB", 1)
 	return out
 end
 
 -- tables and entries reachable from the addon's namespace (widgets are counted apart, not walked)
--- (functions written in Wuber/ are walked too: their upvalues hold each module's local tables; the fake's own
+-- (functions written in Wappi/ are walked too: their upvalues hold each module's local tables; the fake's own
 -- functions are not, so the walk stays inside the addon)
 local function addonFn(f)
 	local info = debug.getinfo(f, "S")
 	local src = info and info.source or ""
-	return src:find("[/\\@]Wuber[/\\]%u%w*[/\\]") ~= nil
+	return src:find("[/\\@]Wappi[/\\]%u%w*[/\\]") ~= nil
 end
 local function reach(root)
 	local seen, tables, entries, widgets = {}, 0, 0, 0
@@ -149,7 +149,7 @@ if LONG then
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
 			local src = info.source or ""
-			if src:find("[/\\@]Wuber[/\\]%u%w*[/\\]") then
+			if src:find("[/\\@]Wappi[/\\]%u%w*[/\\]") then
 				S[g].soakMadeAt = src:match("([^/\\]+)$") .. ":" .. tostring(info.currentline)
 				break
 			end
@@ -189,7 +189,7 @@ local function stats(w, c, earlier)
 		if t.client == c and not t.cancelled then timers = timers + 1 end
 	end
 	local tabs, ents = reach(c.W)
-	local db = rawget(c.env, "WuberDB")
+	local db = rawget(c.env, "WappiDB")
 	return { frames = #(c.frames or {}), widgets = #(c.widgets or {}), groups = #(c.animGroups or {}), playing = playing,
 		upd = upd, updNames = table.concat(updNames, ","), playNames = table.concat(playNames, ","), timers = timers, tables = tabs, entries = ents,
 		db = db and #ser(db) or 0, fx = c.W.FX and c.W.FX.Stats and c.W.FX.Stats().live or -1 }
@@ -223,12 +223,12 @@ end
 
 -- reads the fake's logs since the last call, then empties them (the soak would otherwise measure the fake's own
 -- memory): the documented budget (BURST at once, RATE a second) for every window's sends, in order of time
--- budgets: the prefix's own outbox. WUBER: docs/POLITE-SENDING.md "the shared send budget" (NETK.BURST, NETK.RATE);
--- WUBERT, the crew windows' party prefix: its own outbox in Wuber/Drive/Team.lua (8 at once, one a second), which
+-- budgets: the prefix's own outbox. WAPPI: docs/POLITE-SENDING.md "the shared send budget" (NETK.BURST, NETK.RATE);
+-- WAPPIT, the crew windows' party prefix: its own outbox in Wappi/Drive/Team.lua (8 at once, one a second), which
 -- the polite-sending page does not list.
 -- The crew outbox refills lazily (whole seconds since the last refill, counted even while it was full), so one
 -- more can follow a full burst within the second: 9 is its real burst, still under the game's 10 a prefix.
-local BUDGET = { WUBERT = { 9, 1 } }
+local BUDGET = { WAPPIT = { 9, 1 } }
 local function audit(A, w, burst, rate)
 	for _, e in ipairs(w.addonLog) do
 		if A.names[e.from] then
@@ -236,7 +236,7 @@ local function audit(A, w, burst, rate)
 				local bk = e.from .. "|" .. tostring(e.prefix)
 				local bu = BUDGET[e.prefix] or { burst, rate }
 				local b = A.bucket[bk]
-				-- a reload or relog starts a fresh outbox (Wuber cannot know what the last window sent; whether the game's
+				-- a reload or relog starts a fresh outbox (Wappi cannot know what the last window sent; whether the game's
 				-- own throttle starts again too is not measured): a fresh bucket, counted apart
 				if b and A.fresh[e.from] and b.at < A.fresh[e.from] and e.at >= A.fresh[e.from] then b = nil A.restarts = A.restarts + 1 end
 				if not b then b = { tokens = bu[1], at = e.at } A.bucket[bk] = b end
@@ -389,31 +389,31 @@ test("soak: the seeded numbers repeat and the send-budget model counts what it s
 		end
 		return w
 	end
-	-- WUBER: 4 at once, then 1 a second
+	-- WAPPI: 4 at once, then 1 a second
 	local A = newAudit(nil, { "Ana Smith" })
-	audit(A, log({ { "Ana Smith", "WUBER", 0 }, { "Ana Smith", "WUBER", 0 }, { "Ana Smith", "WUBER", 0 }, { "Ana Smith", "WUBER", 0 },
-		{ "Ana Smith", "WUBER", 1 }, { "Ana Smith", "WUBER", 1.5 } }), 4, 1)
+	audit(A, log({ { "Ana Smith", "WAPPI", 0 }, { "Ana Smith", "WAPPI", 0 }, { "Ana Smith", "WAPPI", 0 }, { "Ana Smith", "WAPPI", 0 },
+		{ "Ana Smith", "WAPPI", 1 }, { "Ana Smith", "WAPPI", 1.5 } }), 4, 1)
 	eq(#A.over, 1, "the 6th message, half a second after the 5th, is over the budget")
-	-- WUBERT: its own outbox, 9 within the second
+	-- WAPPIT: its own outbox, 9 within the second
 	A = newAudit(nil, { "Ana Smith" })
 	local nine = {}
-	for i = 1, 10 do nine[i] = { "Ana Smith", "WUBERT", 0 } end
+	for i = 1, 10 do nine[i] = { "Ana Smith", "WAPPIT", 0 } end
 	audit(A, log(nine), 4, 1)
 	eq(#A.over, 1, "9 crew messages at once are within the crew outbox, the 10th is not")
 	-- a reload starts a fresh outbox
 	A = newAudit(nil, { "Ana Smith" })
-	audit(A, log({ { "Ana Smith", "WUBER", 0 }, { "Ana Smith", "WUBER", 0 }, { "Ana Smith", "WUBER", 0 }, { "Ana Smith", "WUBER", 0 } }), 4, 1)
+	audit(A, log({ { "Ana Smith", "WAPPI", 0 }, { "Ana Smith", "WAPPI", 0 }, { "Ana Smith", "WAPPI", 0 }, { "Ana Smith", "WAPPI", 0 } }), 4, 1)
 	A.fresh["Ana Smith"] = 0.5
-	audit(A, log({ { "Ana Smith", "WUBER", 0.6 }, { "Ana Smith", "WUBER", 0.6 }, { "Ana Smith", "WUBER", 0.6 }, { "Ana Smith", "WUBER", 0.6 } }), 4, 1)
+	audit(A, log({ { "Ana Smith", "WAPPI", 0.6 }, { "Ana Smith", "WAPPI", 0.6 }, { "Ana Smith", "WAPPI", 0.6 }, { "Ana Smith", "WAPPI", 0.6 } }), 4, 1)
 	eq(#A.over, 0, "after a reload the new window's 4 are within its own budget")
 	eq(A.restarts, 1, "and the restart is counted")
 	-- other players' sends are not ours
 	A = newAudit(nil, { "Ana Smith" })
-	audit(A, log({ { "Bob Stone", "WUBER", 0 }, { "Bob Stone", "WUBER", 0 }, { "Bob Stone", "WUBER", 0 }, { "Bob Stone", "WUBER", 0 }, { "Bob Stone", "WUBER", 0 } }), 4, 1)
+	audit(A, log({ { "Bob Stone", "WAPPI", 0 }, { "Bob Stone", "WAPPI", 0 }, { "Bob Stone", "WAPPI", 0 }, { "Bob Stone", "WAPPI", 0 }, { "Bob Stone", "WAPPI", 0 } }), 4, 1)
 	eq(#A.over, 0, "only the soak's own windows are counted")
 end)
 
--- the long runs: only with WUBER_SOAK
+-- the long runs: only with WAPPI_SOAK
 if not LONG then return end
 
 ---------------------------------------------------------------------------
@@ -572,7 +572,7 @@ test("soak: driver day (" .. HOURS .. " h, seed " .. SEED .. ")", function()
 				r.state, r.at = "leaving", w.time
 				return
 			end
-			-- Wuber opens the trade for a landed rider (Drive.Trade, autoTrade); the rider may also open it
+			-- Wappi opens the trade for a landed rider (Drive.Trade, autoTrade); the rider may also open it
 			if not bot.trade and not me.trade and age > 20 then w:openTrade(bot, me) end
 			if bot.trade and bot.trade == me.trade then
 				w:typeTradeMoney(bot, 0, 50 + R.range(0, 50), 0)
@@ -690,7 +690,7 @@ test("soak: driver day (" .. HOURS .. " h, seed " .. SEED .. ")", function()
 			local ra, rr = running(win[ANA]), running(win[RIDER])
 			w:advance(120)
 			local h = minute / 60
-			hourly[h] = { ana = stats(w, win[ANA], ra), rider = stats(w, win[RIDER], rr), dbAna = dbSizes(rawget(win[ANA].env, "WuberDB")) }
+			hourly[h] = { ana = stats(w, win[ANA], ra), rider = stats(w, win[RIDER], rr), dbAna = dbSizes(rawget(win[ANA].env, "WappiDB")) }
 			mem[h] = memKB(w)
 			hourly[h].fake = fakeSizes(w)
 			if h > 1 then say(("SOAK driver h%d fake growth since h1: %s"):format(h, growth(hourly[1].fake, hourly[h].fake, 8))) end
@@ -845,7 +845,7 @@ for _, fx in ipairs({ "full", "light", "off" }) do
 		local cs = {}
 		for k, v in pairs(counts) do cs[#cs + 1] = k .. "=" .. v end
 		table.sort(cs)
-		print("SOAK wait " .. fx .. " counts " .. table.concat(cs, " ") .. " sends=" .. tostring(AU.sent[RIDER .. "|WUBER"]) .. " over=" .. #AU.over
+		print("SOAK wait " .. fx .. " counts " .. table.concat(cs, " ") .. " sends=" .. tostring(AU.sent[RIDER .. "|WAPPI"]) .. " over=" .. #AU.over
 			.. " posts=" .. #AU.posts .. " addonWhispers=" .. #AU.whispers)
 		noErrors(w, "end")
 		eq(#AU.over, 0, "the rider keeps to the documented send budget (" .. T.list(AU.over, "; ") .. ")")

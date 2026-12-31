@@ -15,7 +15,7 @@ local function raid(beaSpot)
 	local function driver(name, spot, mates, captain)
 		local crew = { clicks[1], clicks[2] }
 		for _, m in ipairs(mates) do crew[#crew + 1] = { name = m, role = "lock", app = true } end
-		return w:addClient(name, { spot = spot, class = "WARLOCK", shards = 25, saved = { Wuber = { chars = { [key(name)] = {
+		return w:addClient(name, { spot = spot, class = "WARLOCK", shards = 25, saved = { Wappi = { chars = { [key(name)] = {
 			crew = crew, captain = captain, wizard = true, price = 20000 } } } } })
 	end
 	local all = { ANA, CAL, BOB }
@@ -127,7 +127,7 @@ test("not removed: a waiting rider who cancels in the raid still leaves the list
 	end
 	w:advance(3)
 	eq(DR.customers["rae rider"] and DR.customers["rae rider"].state, "joined", "control: waits")
-	r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wuber before 2.9.31; tests/v2931/cancel_test.lua has the others)
+	r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wappi before 2.9.31; tests/v2931/cancel_test.lua has the others)
 	r.W.CancelRide()
 	w:advance(5)
 	ok(not DR.customers["rae rider"] and DR.ignored["rae rider"], "gone, as before")

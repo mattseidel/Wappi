@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local MAGE, BUYER, OTHER = T.ANA, T.BEA, T.CAL
 
--- a rider who has not opened Wuber yet; opts: driver, mage (they deliver, window shut), other (a second rider, window open and long quiet)
+-- a rider who has not opened Wappi yet; opts: driver, mage (they deliver, window shut), other (a second rider, window open and long quiet)
 local function world(seed, opts)
 	opts = opts or {}
 	local w, c = T.newWorld({ seed = seed }), {}
@@ -226,7 +226,7 @@ test("v3 eats ask: a Mage whose answer leaves six seconds after the ask (it wait
 	done(w)
 end)
 
-test("v3 eats ask: the player presses something of Wuber Eats: it asks at once", function()
+test("v3 eats ask: the player presses something of Wappi Eats: it asks at once", function()
 	local w, b = world(7)
 	b.W.UI.Show("home")
 	w:advance(2.5) -- (the channel is joined)

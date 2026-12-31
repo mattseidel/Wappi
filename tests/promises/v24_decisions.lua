@@ -2,7 +2,7 @@
 -- Sources: release/CHANGELOG-2.4.0.md "Answers of 21 November (the decisions round)", For players. Payment by mail (Drive/Mail.lua: read-only,
 -- "Mail seen: ...", a mail never marks a ride paid), the three lines that may go by themselves (Drive/AutoLines.lua: each its own switch,
 -- all off, never in combat, a raid or an instance, never to anyone who did not ask), Close asks first, waiting in a driver's line, the Undo
--- line, the "What Wuber sends" row, one rule for the cards that open by themselves.
+-- line, the "What Wappi sends" row, one rule for the cards that open by themselves.
 return function(Hunt)
 	local function key(n) return (tostring(n):lower():gsub("[%s%-]+", " ")) end
 	local function DRof(ctx) return ctx.W.Drive end
@@ -42,10 +42,10 @@ return function(Hunt)
 	local function linesSaved(ctx, kinds)
 		local s = ctx.saved
 		if type(s) ~= "table" then s = {} ctx.saved = s end
-		s.Wuber = s.Wuber or {}
-		s.Wuber.drive = s.Wuber.drive or {}
-		local l = s.Wuber.drive.lines or {}
-		s.Wuber.drive.lines = l
+		s.Wappi = s.Wappi or {}
+		s.Wappi.drive = s.Wappi.drive or {}
+		local l = s.Wappi.drive.lines or {}
+		s.Wappi.drive.lines = l
 		for _, k in ipairs(kinds) do l[k] = true end
 	end
 	local function myRider(ctx)
@@ -103,7 +103,7 @@ return function(Hunt)
 			if ctx.me.player.combat then ctx:na("in combat") end
 			local c = row(ctx, name)
 			if not c then ctx:na("the rider is not on my list") end
-			if c.source ~= "wuber" and c.source ~= "whisper" then ctx:na("the rider did not ask by the app or a whisper: " .. tostring(c.source)) end
+			if c.source ~= "wappi" and c.source ~= "whisper" then ctx:na("the rider did not ask by the app or a whisper: " .. tostring(c.source)) end
 			ctx:advance(5)
 			local greet = DR.Text("greet", c)
 			local n = sentTo(ctx, name, greet)
@@ -227,8 +227,8 @@ return function(Hunt)
 
 	promise{
 		id = "dec.lines_next_only_to_waiting",
-		text = "'You're next' goes by itself only to a rider without Wuber who whispered you and waits first in your line: once, not to the rider already in your group.",
-		source = "CHANGELOG 2.4.0 (a new line 'You're next' (to a rider without Wuber who is first in your line)); AutoLines.lua header",
+		text = "'You're next' goes by itself only to a rider without Wappi who whispered you and waits first in your line: once, not to the rider already in your group.",
+		source = "CHANGELOG 2.4.0 (a new line 'You're next' (to a rider without Wappi who is first in your line)); AutoLines.lua header",
 		needs = { role = "warlock", ride = "none", group = "solo" },
 		-- with whispers Off no line goes by itself (Drive/AutoLines.lua: "whispers are off")
 		when = function(sit) return notFirst(sit) and (sit.opt_whisperMode or "default") ~= "off" end,
@@ -250,7 +250,7 @@ return function(Hunt)
 			ctx:advance(30)
 			if #autos(ctx, "Kim Ford") > 0 then ctx:fail("The rider already in your group got a line by itself while another waits.", tostring(autos(ctx, "Kim Ford")[1].text)) end
 			local n = #autos(ctx, "Lou Grey")
-			if n ~= 1 then ctx:fail("The first rider in your line, without Wuber, got " .. n .. " 'You're next' lines by themselves instead of one.") end
+			if n ~= 1 then ctx:fail("The first rider in your line, without Wappi, got " .. n .. " 'You're next' lines by themselves instead of one.") end
 			ctx:advance(300)
 			if #autos(ctx, "Lou Grey") > 1 then ctx:fail("The rider waiting in your line was told 'You're next' more than once.") end
 		end,
@@ -301,7 +301,7 @@ return function(Hunt)
 
 	promise{
 		id = "dec.mail_never_pays",
-		text = "A rider who left owing sends you a mail with money: at your open mailbox Wuber notes 'Mail seen: <amount> from <name>, <day>.', but the ride is never marked paid and nothing is taken from the mail.",
+		text = "A rider who left owing sends you a mail with money: at your open mailbox Wappi notes 'Mail seen: <amount> from <name>, <day>.', but the ride is never marked paid and nothing is taken from the mail.",
 		source = "CHANGELOG 2.4.0 (Payment by mail: 'Mail seen: 5g from Dan, 21 Nov.'; a mail never marks a ride paid)",
 		needs = { role = "warlock", ride = "arrived" },
 		when = notFirst,
@@ -313,26 +313,26 @@ return function(Hunt)
 			local life0 = DR.Stats()
 			local paid0 = 0
 			for _, f in ipairs(ctx.me.fired) do if f.name == "DRIVE_PAID" then paid0 = paid0 + 1 end end
-			ctx.w:mail(ctx.me, { sender = name, money = rec.due, subject = "Wuber" })
+			ctx.w:mail(ctx.me, { sender = name, money = rec.due, subject = "Wappi" })
 			ctx:advance(2)
-			if DR.MailNote(name) then ctx:fail("Wuber noted a mail before you opened a mailbox.") end
+			if DR.MailNote(name) then ctx:fail("Wappi noted a mail before you opened a mailbox.") end
 			ctx.w:openMailbox(ctx.me)
 			ctx:advance(1)
 			local note = DR.MailNote(name)
 			if not (note and note:find("^Mail seen: ") and note:find("from " .. name:match("^%S+"), 1, true)) then
-				ctx:fail("You open your mailbox with money from a rider who left owing and Wuber does not note 'Mail seen: ... from " .. name:match("^%S+") .. "'.", tostring(note))
+				ctx:fail("You open your mailbox with money from a rider who left owing and Wappi does not note 'Mail seen: ... from " .. name:match("^%S+") .. "'.", tostring(note))
 			end
 			local paid1 = 0
 			for _, f in ipairs(ctx.me.fired) do if f.name == "DRIVE_PAID" then paid1 = paid1 + 1 end end
 			local life1 = DR.Stats()
-			if paid1 ~= paid0 or life1.copper ~= life0.copper then ctx:fail("A mail from a rider who owes made Wuber count the ride as paid.") end
+			if paid1 ~= paid0 or life1.copper ~= life0.copper then ctx:fail("A mail from a rider who owes made Wappi count the ride as paid.") end
 			if DR.MailRecord(name) == nil then ctx:fail("The mail took the rider off the owing list, as if it were a payment.") end
 			ctx.w:closeMailbox(ctx.me)
 			ctx:advance(1)
 			ctx.w:openMailbox(ctx.me)
 			ctx:advance(1)
 			if DR.MailNote(name) ~= note then ctx:fail("Opening the mailbox a second time changed the note.", tostring(DR.MailNote(name))) end
-			if #ctx.w.violations > 0 then ctx:fail("Wuber touched the mail (the game refused a call).", tostring(ctx.w.violations[1])) end
+			if #ctx.w.violations > 0 then ctx:fail("Wappi touched the mail (the game refused a call).", tostring(ctx.w.violations[1])) end
 		end,
 	}
 
@@ -347,7 +347,7 @@ return function(Hunt)
 			local DR, name = walkOut(ctx)
 			local rec = DR.MailRecord(name)
 			if not rec then ctx:na("the rider who left is not on the mail list") end
-			ctx.w:mail(ctx.me, { sender = name, money = rec.due, subject = "Wuber" })
+			ctx.w:mail(ctx.me, { sender = name, money = rec.due, subject = "Wappi" })
 			ctx.w:openMailbox(ctx.me)
 			ctx:advance(1)
 			local note = DR.MailNote(name)
@@ -363,7 +363,7 @@ return function(Hunt)
 
 	promise{
 		id = "dec.mail_whisper_needs_click",
-		text = "Wuber never whispers 'send ... by mail' to a rider who left owing by itself, even with every self-sent line switched on: only your click on the big button does.",
+		text = "Wappi never whispers 'send ... by mail' to a rider who left owing by itself, even with every self-sent line switched on: only your click on the big button does.",
 		source = "CHANGELOG 2.4.0 (the driver's big button can whisper the same on a click); Mail.lua; AutoLines.lua (three lines only)",
 		needs = { role = "warlock", ride = "arrived" },
 		when = notFirst,
@@ -374,7 +374,7 @@ return function(Hunt)
 			if not DR.MailRecord(name) then ctx:na("the rider who left is not on the mail list") end
 			ctx:advance(60)
 			local n = sentTo(ctx, name, "by mail")
-			if n > 0 then ctx:fail("A rider left owing and Wuber whispered him how to pay by mail without your click.") end
+			if n > 0 then ctx:fail("A rider left owing and Wappi whispered him how to pay by mail without your click.") end
 		end,
 	}
 
@@ -401,7 +401,7 @@ return function(Hunt)
 			end
 			W.Driver.SetOnline(false)
 			local env = ctx.me.env
-			if env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then ctx:fail("You stop with " .. n .. " rider(s) listed and Wuber asks 'Stop anyway?'.") end
+			if env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS") then ctx:fail("You stop with " .. n .. " rider(s) listed and Wappi asks 'Stop anyway?'.") end
 			if DR.IsOpen() then ctx:fail("You stop with " .. n .. " rider(s) listed and your shop stays open.") end
 			for k in pairs(mine) do if not DR.customers[k] then ctx:fail("You stop and a rider in your group is off your list.") end end
 			ctx:advance(1)
@@ -424,15 +424,15 @@ return function(Hunt)
 			if not (W.ride and W.ride.state == "accepted" and W.ride.position) then ctx:na("the driver told no place in line (" .. tostring(W.ride and W.ride.state) .. ")") end
 			ctx:advance(300)
 			if not (ctx.W.ride and ctx.W.ride.state == "accepted") then
-				ctx:fail("You wait in a driver's line, he is still online, and your Wuber gives up before five minutes (" .. tostring(ctx.W.ride and ctx.W.ride.state) .. ").")
+				ctx:fail("You wait in a driver's line, he is still online, and your Wappi gives up before five minutes (" .. tostring(ctx.W.ride and ctx.W.ride.state) .. ").")
 			end
 			ctx.w:closeClient(d)
 			ctx:advance(60)
 			if not (ctx.W.ride and ctx.W.ride.state == "accepted") then
-				ctx:fail("The driver went silent a minute ago and your Wuber already gave up waiting (under the 150 seconds).")
+				ctx:fail("The driver went silent a minute ago and your Wappi already gave up waiting (under the 150 seconds).")
 			end
 			local gone = waitFor(ctx, function() return ctx.W.ride == nil or ctx.W.ride.state ~= "accepted" end, 160, 5)
-			if not gone then ctx:fail("The driver has been silent for over three minutes and your Wuber still waits in his line.") end
+			if not gone then ctx:fail("The driver has been silent for over three minutes and your Wappi still waits in his line.") end
 		end,
 	}
 
@@ -472,9 +472,9 @@ return function(Hunt)
 	}
 
 	promise{
-		id = "dec.what_wuber_sends_row",
-		text = "Settings, Riding has a row 'What Wuber sends' that says in plain words the sending limits: how many hidden messages, the one whisper back to a public request, and that every other line waits for your click.",
-		source = "CHANGELOG 2.4.0 (Settings, Riding: a new row 'What Wuber sends'); words from the 20 approved rewrites (7defb438, job 2680 mend)",
+		id = "dec.what_wappi_sends_row",
+		text = "Settings, Riding has a row 'What Wappi sends' that says in plain words the sending limits: how many hidden messages, the one whisper back to a public request, and that every other line waits for your click.",
+		source = "CHANGELOG 2.4.0 (Settings, Riding: a new row 'What Wappi sends'); words from the 20 approved rewrites (7defb438, job 2680 mend)",
 		needs = { phone = "closed" },
 		when = notFirst,
 		check = function(ctx)
@@ -489,29 +489,29 @@ return function(Hunt)
 			local st = W.UI.settings
 			local r = st and st.sendingRow
 			if not r then ctx:na("this build has no sendingRow handle") end
-			if not ctx:visible(r) then ctx:fail("Settings, Riding has no visible row 'What Wuber sends'.") end
+			if not ctx:visible(r) then ctx:fail("Settings, Riding has no visible row 'What Wappi sends'.") end
 			local text = r.sub and r.sub:GetText() or ""
 			for _, w in ipairs({ "at most 12", "One whisper back", "waits for your click" }) do
-				if not text:find(w, 1, true) then ctx:fail("The 'What Wuber sends' row does not say '" .. w .. "'.", text) end
+				if not text:find(w, 1, true) then ctx:fail("The 'What Wappi sends' row does not say '" .. w .. "'.", text) end
 			end
 			-- the row shows the short line; the never-situations are in its tooltip (the 20 rewrites, W-13): read both
-			local tip = r.wuberTip and r.wuberTip.text or ""
+			local tip = r.wappiTip and r.wappiTip.text or ""
 			local both = text .. " " .. tip
 			for _, w in ipairs({ "in combat", "in a raid", "in an instance", "during a ride", "your own click" }) do
-				if not both:find(w, 1, true) then ctx:fail("The 'What Wuber sends' row and its tooltip do not say '" .. w .. "'.", both) end
+				if not both:find(w, 1, true) then ctx:fail("The 'What Wappi sends' row and its tooltip do not say '" .. w .. "'.", both) end
 			end
 		end,
 	}
 
 	promise{
 		id = "dec.guide_held_in_combat_says_why",
-		text = "A card that opens by itself (the first-open guide) does not open in combat, and /wuber why says so in words.",
-		source = "CHANGELOG 2.4.0 (Cards and tips that open by themselves share one rule ... /wuber why says which rule holds one back)",
+		text = "A card that opens by itself (the first-open guide) does not open in combat, and /wappi why says so in words.",
+		source = "CHANGELOG 2.4.0 (Cards and tips that open by themselves share one rule ... /wappi why says which rule holds one back)",
 		needs = { phone = "closed", coach = "not_done" },
 		when = function(sit) return sit.session ~= "first" end,
 		check = function(ctx)
 			local W = ctx.W
-			if not (W.UI and W.UI.Toggle and ctx.me.env.SlashCmdList and ctx.me.env.SlashCmdList.WUBER) then ctx:cannot("no slash command") end
+			if not (W.UI and W.UI.Toggle and ctx.me.env.SlashCmdList and ctx.me.env.SlashCmdList.WAPPI) then ctx:cannot("no slash command") end
 			ctx:advance(5)
 			ctx.w:enterCombat(ctx.me)
 			W.UI.Toggle(true)
@@ -519,13 +519,13 @@ return function(Hunt)
 			local out = {}
 			local orig = W.Print
 			W.Print = function(...) out[#out + 1] = table.concat({ ... }, " ") end
-			ctx.me.env.SlashCmdList.WUBER("why")
+			ctx.me.env.SlashCmdList.WAPPI("why")
 			W.Print = orig
 			local said = table.concat(out, " | ")
 			local ui = W.UI.state
 			if ui and ui.coaching then ctx:fail("The first-open guide started in combat.") end
 			if not said:lower():find("combat", 1, true) then
-				ctx:fail("A card that should wait for the fight is held back and /wuber why does not say combat.", said)
+				ctx:fail("A card that should wait for the fight is held back and /wappi why does not say combat.", said)
 			end
 		end,
 	}

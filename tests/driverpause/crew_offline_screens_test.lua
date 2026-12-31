@@ -1,7 +1,7 @@
 -- A crew member who disconnects stays in the group but cannot click the portal, so since the crew rule counts only the
 -- members who are online, Open is refused and an open driver pauses ("Paused: crew not complete"). The screens that
 -- list the crew must agree: the Ready checklist must not tick "Crew: all 2 in your group." beside the red Open line,
--- and the Crew page must say which member is offline (a crew member without Wuber showed no news at all), so the
+-- and the Crew page must say which member is offline (a crew member without Wappi showed no news at all), so the
 -- player can see what to fix.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -16,7 +16,7 @@ local function setup()
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { coach = true, chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { coach = true, chars = chars } } })
 	a.crewRule = true
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	T.settle(w)

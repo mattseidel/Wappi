@@ -27,12 +27,12 @@ end
 -- the same promise at two advance() step sizes (a state change run from an event and a timer)
 local function sweep(many, step)
 	local w, rider, zed = world(many)
-	zed:slash("/wuber drive pause")
+	zed:slash("/wappi drive pause")
 	local t = 0
 	while t < 12 and state(rider) == "open" do w:advance(step) t = t + step end
 	local paused = state(rider)
 	w:advance(8)
-	zed:slash("/wuber drive resume")
+	zed:slash("/wappi drive resume")
 	if many then
 		-- the Discovery round and K gossip to the other drivers (Net/Discovery.lua): one whisper each, a second apart on the wire
 		for _, n in ipairs(OTHERS) do zed.W.SendTo(n, "Q") end

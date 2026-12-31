@@ -1,4 +1,4 @@
--- Layout scenes for 2.8.2: the Wuber Helper's list is loaded, but not for this character (W.HelperStatus() "elsewhere"),
+-- Layout scenes for 2.8.2: the Wappi Helper's list is loaded, but not for this character (W.HelperStatus() "elsewhere"),
 -- so the phone's signal tip says which list it holds and what to do. Each runs the sweep's own Rider home (the real phone
 -- inside the window), stands in for W.HelperStatus and W.HelperElsewhere (shot stubs, put back before the next screen)
 -- and shows the signal bars' tip as if the mouse were over them. Installed by tests/layout/extra_screens.lua. The Lab's
@@ -9,13 +9,13 @@
 local X = {}
 
 local SCENES = {
-	{ "home_helper_elsewhere", "Rider home, signal tip: the Wuber Helper's list is for another realm type",
+	{ "home_helper_elsewhere", "Rider home, signal tip: the Wappi Helper's list is for another realm type",
 		{ held = { { rs = "EU-PvP", fac = "A" } }, rs = "EU-PvE", fac = "A" } },
-	{ "home_helper_elsewhere_unknown", "Rider home, signal tip: two Wuber Helper lists, this character's realm type not known",
+	{ "home_helper_elsewhere_unknown", "Rider home, signal tip: two Wappi Helper lists, this character's realm type not known",
 		{ held = { { rs = "EU-PvE", fac = "A" }, { rs = "EU-PvP", fac = "A" } }, rs = nil, fac = "A" } },
 	-- (2.9.0) the Helper's file is there but no character is ticked in it (W.HelperStatus "nolist"): "...no character is
 	-- ticked in it." + "Open the Helper from its icon by your clock, tick this character, then type /reload."
-	{ "home_helper_nolist", "Rider home, signal tip: the Wuber Helper is installed, but no character is ticked in it",
+	{ "home_helper_nolist", "Rider home, signal tip: the Wappi Helper is installed, but no character is ticked in it",
 		nil, "nolist" },
 }
 
@@ -38,9 +38,9 @@ function X.install(L, W)
 				if type(w.UI.UpdateStatusBar) == "function" then w.UI.UpdateStatusBar() end
 				local ph = type(w.UI.state) == "table" and w.UI.state.phone
 				local sig = type(ph) == "table" and ph.signal
-				if not (type(sig) == "table" and type(sig.wuberTip) == "table") then return "the phone's signal bars have no tip" end
+				if not (type(sig) == "table" and type(sig.wappiTip) == "table") then return "the phone's signal bars have no tip" end
 				if not (type(w.Theme) == "table" and type(w.Theme.RefreshTip) == "function") then return "no W.Theme.RefreshTip" end
-				sig.wuberTipShown = true
+				sig.wappiTipShown = true
 				w.Theme.RefreshTip(sig)
 				if type(w.Theme.TipOwner) == "function" and w.Theme.TipOwner() ~= sig then return "the signal tip did not show" end
 				t.tip = sig

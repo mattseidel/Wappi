@@ -1,6 +1,6 @@
 -- Real-click probes (via Client:clickOn) for Minimap, Bug, Driver Build,
 -- Driver Mini (uncovered toast/reopen paths), and Driver Demand (unfolded Wanted nearby card).
--- Note: Wuber/UI/Rider/SeaRoute.lua has no clickable controls of its own (lines and FontString only).
+-- Note: Wappi/UI/Rider/SeaRoute.lua has no clickable controls of its own (lines and FontString only).
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
 local Lib = assert(loadfile(T.dir .. "/buttons/lib.lua"))(T)
@@ -10,14 +10,14 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 2. Wuber/UI/Minimap.lua
+-- 2. Wappi/UI/Minimap.lua
 ---------------------------------------------------------------------------
 
 test("buttons b17 Minimap: left-click toggles window, right-click opens Drive, Shift-right-click pauses", function()
 	local ctx = Lib.newWorld()
 	local W, w, c = ctx.W, ctx.w, ctx.c
-	local b = c.env.WuberMinimapButton
-	ok(isVisible(b), "WuberMinimapButton is visible")
+	local b = c.env.WappiMinimapButton
+	ok(isVisible(b), "WappiMinimapButton is visible")
 
 	-- Ensure window starts closed
 	if W.UI.IsShown() then W.UI.Toggle(false) w:advance(0.4) end
@@ -26,17 +26,17 @@ test("buttons b17 Minimap: left-click toggles window, right-click opens Drive, S
 	-- Left-click opens window
 	c:clickOn(b, "LeftButton")
 	w:advance(0.4)
-	eq(W.UI.IsShown(), true, "left-click opened Wuber window")
+	eq(W.UI.IsShown(), true, "left-click opened Wappi window")
 
 	-- Left-click again closes window
 	c:clickOn(b, "LeftButton")
 	w:advance(0.4)
-	eq(W.UI.IsShown(), false, "second left-click closed Wuber window")
+	eq(W.UI.IsShown(), false, "second left-click closed Wappi window")
 
 	-- Right-click opens Drive tab
 	c:clickOn(b, "RightButton")
 	w:advance(0.4)
-	eq(W.UI.IsShown(), true, "right-click opened Wuber window")
+	eq(W.UI.IsShown(), true, "right-click opened Wappi window")
 	eq(W.UI.state.tab, "Drive", "right-click selected Drive tab")
 
 	-- Shift-right-click while open toggles pause
@@ -87,7 +87,7 @@ test("buttons b17 Driver Build: the Drive tab before a crew: its big button and 
 end)
 
 ---------------------------------------------------------------------------
--- 5. Wuber/UI/Driver/Mini.lua (uncovered toast click paths)
+-- 5. Wappi/UI/Driver/Mini.lua (uncovered toast click paths)
 ---------------------------------------------------------------------------
 
 test("buttons b17 Driver Mini: DRIVE_BLOCKED toast click unblocks rider", function()
@@ -103,7 +103,7 @@ test("buttons b17 Driver Mini: DRIVE_BLOCKED toast click unblocks rider", functi
 	w:advance(0.3)
 	local toastFrame
 	for _, ch in ipairs({ c.env.UIParent:GetChildren() }) do
-		if ch:IsVisible() and ch.GetName and tostring(ch:GetName() or ""):find("WuberToast", 1, true) then
+		if ch:IsVisible() and ch.GetName and tostring(ch:GetName() or ""):find("WappiToast", 1, true) then
 			toastFrame = ch
 			break
 		end
@@ -125,7 +125,7 @@ test("buttons b17 Driver Mini: DRIVE_BLOCKED toast click unblocks rider", functi
 end)
 
 ---------------------------------------------------------------------------
--- 6. Wuber/UI/Driver/Demand.lua (unfolded Wanted nearby card)
+-- 6. Wappi/UI/Driver/Demand.lua (unfolded Wanted nearby card)
 ---------------------------------------------------------------------------
 
 test("buttons b17 Driver Demand: unfolded Wanted nearby card Serve it opens price sheet", function()

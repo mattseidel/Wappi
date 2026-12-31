@@ -1,4 +1,4 @@
--- Wuber Eats E3, the buyer's screens on the Ride home card (Wuber/UI/Eats/Card.lua working state, Wuber/UI/Eats/Shop.lua):
+-- Wappi Eats E3, the buyer's screens on the Ride home card (Wappi/UI/Eats/Card.lua working state, Wappi/UI/Eats/Shop.lua):
 -- the card ("Thirsty? A Mage can bring it."), the Mage list, the order sheet (6 stacks at most, one trade; the cap is
 -- shown) and the order status, in English and the nine other languages, through the layout check's text model (as
 -- tests/eats/card_states_test.lua): every shown line wraps inside the card, none is cut, none runs out of the card.
@@ -27,10 +27,10 @@ local function sweepText(loc)
 end
 
 local function opts(loc)
-	local o = { class = "WARRIOR", saved = { Wuber = {} }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
+	local o = { class = "WARRIOR", saved = { Wappi = {} }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
 	if loc then
 		o.locale = loc
-		o.saved.Wuber.languageTest = true
+		o.saved.Wappi.languageTest = true
 		o.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	return o
@@ -54,7 +54,7 @@ local function checkAll(card, what)
 	for _, fs in ipairs(list) do
 		local okT, isT = pcall(fs.IsTruncated, fs)
 		local tr = H.truncation(fs)
-		local cut = (tr and tr.stale) or (okT and isT and not rawget(fs, "wuberEllipsis"))
+		local cut = (tr and tr.stale) or (okT and isT and not rawget(fs, "wappiEllipsis"))
 		ok(not cut, what .. ": cut: " .. E.text(fs) .. " [" .. (tr and tr.stale and "stale " or "") .. "lines "
 			.. tostring(fs.paraLines) .. ", height " .. tostring(fs:GetHeight()) .. ", game lines " .. tostring(fs:GetNumLines())
 			.. ", room " .. tostring(H.textRoom(fs)) .. ", truncated " .. tostring(isT) .. "]")

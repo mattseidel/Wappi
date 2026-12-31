@@ -1,31 +1,31 @@
--- (T243 round 2) the Lab's Auto checks KEYS-SETTINGS (lab/WuberLab/AutoKeys.lua) and BACK-REAL (AutoSteps7.lua) after the first run in the game:
+-- (T243 round 2) the Lab's Auto checks KEYS-SETTINGS (lab/WappiLab/AutoKeys.lua) and BACK-REAL (AutoSteps7.lua) after the first run in the game:
 --  1. the check read a secret boolean (IsEventRegistered) with ==: a Lua error in the game ("attempt to compare a secret boolean value");
 --     now every game value goes through plain()/issecretvalue, and a frame that hides its answer gives a skip, never a false look;
---  2. the Drive tab's cog opens the "driving" page (the Key for the big button row): a visible Wuber frame that takes keys there while no key
+--  2. the Drive tab's cog opens the "driving" page (the Key for the big button row): a visible Wappi frame that takes keys there while no key
 --     is being set is a look at once, with the frame named (the fake game does not turn keys on by itself: the broken copy does it, as the client does);
 --  3. Drive > Your crew's back arrow check ran into the Settings chain before it (which clicked the crew page's arrow away): it reaches the arrow.
--- Wuber Lab is never shipped.
+-- Wappi Lab is never shipped.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/AutoKeys.lua") then
 	test("lab keys drive: AutoKeys.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local SECRET = setmetatable({}, { __tostring = function() return "<secret>" end })
 
 local function world(rewrite)
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	c.env.IsInGuild = function() return true end
-	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Wuber", "WuberLab" })[i] end,
+	c.env.C_AddOns = { GetNumAddOns = function() return 2 end, GetAddOnInfo = function(i) return ({ "Wappi", "WappiLab" })[i] end,
 		IsAddOnLoaded = function() return true end }
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	c.env.GetCurrentKeyBoardFocus = function()
@@ -42,7 +42,7 @@ end
 
 local function autoRun(words, rewrite, before)
 	local w, c = world(rewrite)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	if before then before(c) end
 	local started, why = L.AutoStart({ words = words })
 	ok(started, "the Auto check started: " .. tostring(why))
@@ -64,11 +64,11 @@ local function rows(last, step)
 	return out
 end
 
--- the broken Wuber: the client turns keys on for a frame when an OnKeyDown script is set on it (the cap over the key row)
+-- the broken Wappi: the client turns keys on for a frame when an OnKeyDown script is set on it (the cap over the key row)
 local function keyCapBroken()
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find("UI/Settings/Pages.lua", 1, true) then return text end
+		if addon ~= "Wappi" or not f:gsub("\\", "/"):find("UI/Settings/Pages.lua", 1, true) then return text end
 		-- (after every line that sets the cover up, so a fixed Pages.lua is broken the same way: keys on, propagate off, no OnShow reset)
 		local find = 'T.Tip(setB, W.L["Set a key"]'
 		local s, e = text:find(find, 1, true)
@@ -101,7 +101,7 @@ test("lab keys drive: a frame that hides whether it listens (secret answer) give
 	clean(w)
 end)
 
-test("lab keys drive: a visible Wuber frame taking keys on the Drive cog's page is a look, with the frame named", function()
+test("lab keys drive: a visible Wappi frame taking keys on the Drive cog's page is a look, with the frame named", function()
 	local rewrite, hit = keyCapBroken()
 	local last, c, w = autoRun({ "a_keys_settings" }, rewrite)
 	ok(hit(), "the broken copy was made")
@@ -118,7 +118,7 @@ test("lab keys drive: a visible Wuber frame taking keys on the Drive cog's page 
 end)
 
 -- guard: the base's fake game has no client keyboard rule, so the Drive page shows no key-taking frame there; it is the Lab check's pass case
-test("lab keys drive: the current Wuber's Drive cog page holds no keys (pass from Ride and from Drive)", function()
+test("lab keys drive: the current Wappi's Drive cog page holds no keys (pass from Ride and from Drive)", function()
 	local last, c, w = autoRun({ "a_keys_settings" })
 	local r = rows(last, "KEYS-SETTINGS")
 	eq(#r, 2, "one row per origin: " .. table.concat(r, " | "))
@@ -128,7 +128,7 @@ end)
 
 test("lab keys drive: BACK-REAL reaches Drive > Your crew's back arrow right after the Settings from the Drive cog", function()
 	local w, c = world()
-	local L, W = c.ns.WuberLab, c.W
+	local L, W = c.ns.WappiLab, c.W
 	local function scr(id) for _, s in ipairs(L.AUTO_SCREENS) do if s.id == id then return s end end end
 	local drive, crew, last = scr("a_backreal_drive"), scr("a_backreal_crew"), scr("a_backreal_last")
 	ok(drive and crew and last, "the three screens are there")

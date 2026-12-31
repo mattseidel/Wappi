@@ -55,12 +55,12 @@ test("mayopen e: P11 a toast of the kind update waits for the map", function()
 	w:advance(1)
 	local UI = c.W.UI
 	L.playerMap(w, c, true)
-	local t = UI.Toast("Wuber 9.9.9 is out. Get it on CurseForge.", "update")
+	local t = UI.Toast("Wappi 9.9.9 is out. Get it on GitHub.", "update")
 	eq(t, nil, "held: nil, so the caller may try again later")
 	w:advance(1)
 	eq(UI.ToastShowing(), false, "no update toast over the map")
 	L.playerMap(w, c, false)
-	t = UI.Toast("Wuber 9.9.9 is out. Get it on CurseForge.", "update") -- asked again
+	t = UI.Toast("Wappi 9.9.9 is out. Get it on GitHub.", "update") -- asked again
 	ok(type(t) == "table", "it shows when the map is shut")
 	eq(UI.ToastShowing(), true, "and is up")
 	T.clean(w)

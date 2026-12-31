@@ -123,7 +123,7 @@ return function(T, A)
 		local out = { asks = {}, cancels = {}, whispers = {} }
 		for i = S.log0 + 1, #S.w.addonLog do
 			local e = S.w.addonLog[i]
-			if e.prefix == "WUBER" and e.from == S.r.player.name then
+			if e.prefix == "WAPPI" and e.from == S.r.player.name then
 				local f = T.fields(e)
 				if f[1] == "R" then out.asks[#out.asks + 1] = { to = e.target, place = f[4], price = tonumber(f[5]) } end
 				if f[1] == "C" then out.cancels[#out.cancels + 1] = { to = e.target, id = f[3] } end
@@ -180,7 +180,7 @@ return function(T, A)
 	-- A fight
 	---------------------------------------------------------------------------
 
-	-- as the game does it: Wuber gets one last moment to put its invisible buttons away
+	-- as the game does it: Wappi gets one last moment to put its invisible buttons away
 	function C.fight(S, c) S.w:enterCombat(c or S.r) end
 	-- the lockdown came first: whatever invisible button is up stays up, stuck where it is
 	function C.fightStuck(S, c)
@@ -808,7 +808,7 @@ return function(T, A)
 		local W, b = r.W, H.rect(button)
 		if way == "stuck" then C.fightStuck(S) elseif way == "drawn" then C.fight(S) end
 		w:advance(0.5)
-		local card = W.UI.Float("WuberTestCard", { near = "top", title = "Tip", width = 200, at = function(self)
+		local card = W.UI.Float("WappiTestCard", { near = "top", title = "Tip", width = 200, at = function(self)
 			return b.l + 40 - self.wide, b.b + b.h / 2 - self.tall / 2
 		end })
 		ok(card:Open(true), "control: the card opens")
@@ -816,7 +816,7 @@ return function(T, A)
 		local c, is = H.rect(card), H.rect(button)
 		ok(H.visible(card) and c.l + c.w > is.l + 30 and c.l + c.w < is.l + is.w / 3
 			and c.b < is.b + is.h / 2 and c.b + c.h > is.b + is.h / 2, "control: it lies over the edge")
-		local over = r.env.WuberCancelButton
+		local over = r.env.WappiCancelButton
 		if way == "stuck" then eq(r:topAt(button), over, "control: the invisible button is stuck")
 		else A.promise(not H.visible(over), "the invisible button is away while a card lies over its button") end
 		C.mark(S)
@@ -854,7 +854,7 @@ return function(T, A)
 		w:advance(1)
 		ok(not r.W.RideActive(), "control: the ride is cancelled")
 		local button = C.open(S, screen)
-		if screen.id ~= "home" then eq(r:topAt(button), r.env.WuberCancelButton, "control: the stuck Cancel lies over Request") end
+		if screen.id ~= "home" then eq(r:topAt(button), r.env.WappiCancelButton, "control: the stuck Cancel lies over Request") end
 		local words = screen.words(S)
 		C.mark(S)
 		r:clickOn(button)

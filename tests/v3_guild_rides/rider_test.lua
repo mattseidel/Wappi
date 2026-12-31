@@ -47,7 +47,7 @@ end
 
 test("v3 guild rides: Ride, the driver's page and the place's say \"On the house\", in Simple and in Advanced, and never the fare", function()
 	for _, adv in ipairs({ true, false }) do
-		local s = G.scene({ wuber = true })
+		local s = G.scene({ wappi = true })
 		local W, UI = s.r.W, s.r.W.UI
 		W.SetAdvanced(adv)
 		for _, p in ipairs({ { "home" }, { "confirm", G.key(LOCK) }, { "place", HOME } }) do
@@ -68,7 +68,7 @@ test("v3 guild rides: Ride, the driver's page and the place's say \"On the house
 end)
 
 test("v3 guild rides: a stranger reads the fare on the same pages", function()
-	local s = G.scene({ wuber = true, guild = G.OTHER })
+	local s = G.scene({ wappi = true, guild = G.OTHER })
 	local W = s.r.W
 	for _, view in ipairs({ { view = "driver", key = G.key(LOCK) }, { view = "place", place = HOME }, { view = "where" } }) do
 		local d = W.Mod("UI.Rider.Confirm").Data(view)
@@ -95,7 +95,7 @@ end
 
 test("v3 guild rides: with another driver there the place's page says what that one costs as well, and nobody is promised a free ride by them", function()
 	for _, price in ipairs({ 12000, 50000 }) do -- (cheaper than Ana's fare for others, and dearer)
-		local s = G.scene({ wuber = true })
+		local s = G.scene({ wappi = true })
 		local W, UI = s.r.W, s.r.W.UI
 		page(s, "place", HOME)
 		local d = W.Mod("UI.Rider.Confirm").Data({ view = "place", place = HOME })
@@ -121,8 +121,8 @@ test("v3 guild rides: with another driver there the place's page says what that 
 	end
 end)
 
-test("v3 guild rides: the whole ride in Wuber: the whisper, every page, the trade that never opens and the trip", function()
-	local s = G.scene({ wuber = true })
+test("v3 guild rides: the whole ride in Wappi: the whisper, every page, the trade that never opens and the trip", function()
+	local s = G.scene({ wappi = true })
 	local W, w = s.r.W, s.w
 	page(s, "confirm", G.key(LOCK))
 	eq((W.RequestWhisper(G.key(LOCK))), "WTB summon to Undercity for 0g", "the rider's own whisper")
@@ -159,7 +159,7 @@ end)
 
 test("v3 guild rides: an empty purse stops no guild member, on any of the pages, and still stops a stranger", function()
 	for _, guild in ipairs({ G.OURS, G.OTHER }) do
-		local s = G.scene({ wuber = true, guild = guild })
+		local s = G.scene({ wappi = true, guild = guild })
 		local W, free = s.r.W, guild == G.OURS
 		s.w:player(DAN).money = 0
 		s.r:fire("PLAYER_MONEY")
@@ -176,7 +176,7 @@ test("v3 guild rides: an empty purse stops no guild member, on any of the pages,
 end)
 
 test("v3 guild rides: a driver who takes a while: the page says \"On the house\" while it waits, too", function()
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	s.d.W.Drive.SetOpt("autoInvite", false)
 	s.d.W.AcceptRequest, s.d.W.SendGift = function() end, function() end -- stub: the driver's answer is on its way
 	page(s, "confirm", G.key(LOCK))
@@ -190,7 +190,7 @@ end)
 
 test("v3 guild rides: the fare went up while the rider looked: the button still counts, and the driver takes them", function()
 	for _, guild in ipairs({ G.OURS, G.OTHER }) do
-		local s = G.scene({ wuber = true, guild = guild })
+		local s = G.scene({ wappi = true, guild = guild })
 		local W, free = s.r.W, guild == G.OURS
 		local d = W.drivers[G.key(LOCK)]
 		eq(W.UI.StillTrue("request", { key = d.key, price = 20000, place = d.dest, house = free or nil }, true), free, "what the button said: 2g then")
@@ -240,7 +240,7 @@ end
 test("v3 guild rides: a driver before 3.0.0: every page, map, tooltip and the whisper name the ordinary fare, never \"On the house\"", function()
 	for _, ver in ipairs({ "2.9.14", "2.9.15", "2.9.99", "2.10.0" }) do
 		for _, adv in ipairs({ true, false }) do
-			local s = G.scene({ wuber = true, version = ver })
+			local s = G.scene({ wappi = true, version = ver })
 			s.r.W.SetAdvanced(adv)
 			ordinary(s, ver)
 			T.clean(s.w)
@@ -250,7 +250,7 @@ end)
 
 test("v3 guild rides: 3.0.0, a test build of it and everything later is promised, and a driver who says no version is not", function()
 	for ver, free in pairs({ ["3.0.0"] = true, ["3.0.0-rc2"] = true, ["3.0.1"] = true, ["3.1"] = true, ["10.0.0"] = true, ["?"] = false }) do
-		local s = G.scene({ wuber = true, version = ver })
+		local s = G.scene({ wappi = true, version = ver })
 		eq(s.r.W.GuildRideWith(s.r.W.drivers[G.key(LOCK)]), free, ver)
 		eq((s.r.W.RequestWhisper(G.key(LOCK))), "WTB summon to Undercity for " .. (free and "0g" or "3g 37s"), ver)
 		T.clean(s.w)
@@ -259,9 +259,9 @@ end)
 
 test("v3 guild rides: a test install of 3.0.0, which says \"3.0.0-dev\" to the others, is promised, and one of 2.9.15 is not", function()
 	for ver, free in pairs({ ["3.0.0"] = true, ["2.9.15"] = false }) do
-		local s = G.scene({ wuber = true, version = ver, testBuild = true })
+		local s = G.scene({ wappi = true, version = ver, testBuild = true })
 		local sent = T.msgs(s.w, "D", LOCK, "CHANNEL")
-		eq(#sent > 0 and T.fields(sent[#sent])[13], ver .. "-dev", "control: what Ana's Wuber says")
+		eq(#sent > 0 and T.fields(sent[#sent])[13], ver .. "-dev", "control: what Ana's Wappi says")
 		if free then
 			eq(s.r.W.GuildRideWith(s.r.W.drivers[G.key(LOCK)]), true, ver)
 			ok(page(s, "place", HOME):find(s.r.W.L["On the house"], 1, true), "the place's page")
@@ -276,7 +276,7 @@ test("v3 guild rides: a test install of 3.0.0, which says \"3.0.0-dev\" to the o
 end)
 
 test("v3 guild rides: two drivers of the guild at one place, one before 3.0.0: the place's page promises nothing, the newer one's own page does", function()
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	local W = s.r.W
 	local b = s.w:addClient(G.BEA, { spot = HOME, class = "WARLOCK", shards = 10, version = "2.9.15" })
 	b.W.Char().frontDoor = true
@@ -295,7 +295,7 @@ test("v3 guild rides: two drivers of the guild at one place, one before 3.0.0: t
 end)
 
 test("v3 guild rides: an empty purse asks no driver before 3.0.0 of the guild: a ride they could not pay for is not asked for", function()
-	local s = G.scene({ wuber = true, version = "2.9.15" })
+	local s = G.scene({ wappi = true, version = "2.9.15" })
 	s.w:player(DAN).money = 0
 	s.r:fire("PLAYER_MONEY")
 	s.w:advance(2)
@@ -368,7 +368,7 @@ local function answer(s, c, no)
 end
 -- Ana and Bea, both of Dan's guild and both with guild rides on the house (paid: Dan is in another guild): first, second = who is asked
 local function both(paid)
-	local s = G.scene({ wuber = true, guild = paid and G.OTHER or nil })
+	local s = G.scene({ wappi = true, guild = paid and G.OTHER or nil })
 	local b = another(s, G.BEA, { guild = G.OURS, house = true, price = G.FARE + 20000 })
 	local plan = s.r.W.Booking.Plan(HOME)
 	eq(#plan.drivers, 2, "control: both are heard")
@@ -491,7 +491,7 @@ local function firstOne(s) return s.r.W.Booking.Plan(HOME).drivers[1].key end
 test("v3 guild rides: a ride on the house is asked for before any that costs something; after a no or no answer the others are asked in their order", function()
 	for _, view in ipairs({ "place", "where" }) do for _, no in ipairs({ "no", "silence" }) do
 		local what = view .. ", " .. no
-		local s = G.scene({ wuber = true })
+		local s = G.scene({ wappi = true })
 		local W, b = s.r.W, marked(s)
 		eq(firstOne(s), G.key(LOCK), what .. ": Ana is first")
 		eq(W.DriverList.Sorted("list")[1].key, G.key(G.BEA), what .. ": the list on the screen keeps its order")
@@ -522,7 +522,7 @@ test("v3 guild rides: only a driver of the guild who is free now, gives the ride
 		["at another place"] = { row = { dest = "Ratchet" } },
 	}) do
 		o.scene = o.scene or {}
-		o.scene.wuber = true
+		o.scene.wappi = true
 		local s = G.scene(o.scene)
 		marked(s)
 		local row = s.r.W.drivers[G.key(LOCK)]
@@ -536,7 +536,7 @@ test("v3 guild rides: only a driver of the guild who is free now, gives the ride
 end)
 
 test("v3 guild rides: the button said \"Free, or up to 1g 20s\": who has no guild ride any more is not taken at more than that", function()
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	local W = s.r.W
 	marked(s)
 	press(s, "place", function() -- (the news has not come to Dan when they click)
@@ -592,7 +592,7 @@ for _, tag in ipairs({ "v2.9.14", "v2.9.15" }) do for _, old in ipairs({ "rider"
 	test("v3 guild rides: with " .. tag:sub(2) .. " as the " .. old .. " the ride is free from the driver's yes to the end", function()
 		local dir, why = release(tag)
 		if not dir then return ok(false, why) end
-		local s = G.scene({ wuber = true, dirs = old == "rider" and { Wuber = dir } or nil, driver = old == "driver" and { Wuber = dir } or nil })
+		local s = G.scene({ wappi = true, dirs = old == "rider" and { Wappi = dir } or nil, driver = old == "driver" and { Wappi = dir } or nil })
 		local W, w = s.r.W, s.w
 		eq((old == "rider" and s.r or s.d).W.VERSION:match("^[%d%.]+"), tag:sub(2), "control: the old one")
 		if old == "driver" then ordinary(s, tag) else eq(W.GuildRideWith(W.drivers[G.key(LOCK)]), true, "the rider's list says so") end
@@ -624,7 +624,7 @@ end end
 test("v3 guild rides: 2.9.15 drives and its game has not loaded the guild list: the rider was told the fare they are asked for", function()
 	local dir, why = release("v2.9.15")
 	if not dir then return ok(false, why) end
-	local s = G.scene({ wuber = true, driver = { Wuber = dir }, roster = "late" })
+	local s = G.scene({ wappi = true, driver = { Wappi = dir }, roster = "late" })
 	ordinary(s, "2.9.15")
 	local c = G.join(s)
 	eq(s.DR.Due(c), G.FARE, "control: it does not know them")

@@ -1,4 +1,4 @@
-"""Wuber driver badges and the gold coin: 3D enamel-and-gold tokens rendered in Cycles.
+"""Wappi driver badges and the gold coin: 3D enamel-and-gold tokens rendered in Cycles.
 
 Each badge is a gold-rimmed token with a coloured enamel face and a raised gold symbol on
 both sides (the back is the front turned 180 degrees about the vertical axis, so a half

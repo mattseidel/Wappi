@@ -4,7 +4,7 @@
     python tools/fx/run_blender.py SCRIPT OUTDIR [frames] [res] [samples] [only]
     ARCANE_FRAMES=0,12 python tools/fx/run_blender.py ...   (just those frames: a quick look)
 
-Blender is found from WUBER_BLENDER, then PATH, then the usual Windows install folder.
+Blender is found from WAPPI_BLENDER, then PATH, then the usual Windows install folder.
 """
 import glob
 import os
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def find_blender():
-    env = os.environ.get("WUBER_BLENDER")
+    env = os.environ.get("WAPPI_BLENDER")
     if env and os.path.exists(env):
         return env
     exe = shutil.which("blender")
@@ -40,7 +40,7 @@ def game_running():
 def run(script, outdir, *args, log=None):
     exe = find_blender()
     if not exe:
-        raise SystemExit("Blender not found: set WUBER_BLENDER")
+        raise SystemExit("Blender not found: set WAPPI_BLENDER")
     threads = "2" if game_running() else "4"
     cmd = [exe, "-b", "--factory-startup", "--python-exit-code", "1", "-noaudio", "-t", threads, "--python", os.path.join(HERE, script), "--", outdir]
     cmd += [str(a) for a in args]

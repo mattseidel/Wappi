@@ -5,13 +5,13 @@ local H, test, ok = T.H, T.test, T.ok
 
 test("v3 cards: the guide's ring hugs the heading's words, also after a driver came", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	T.settle(w)
 	c.W.UI.Toggle(true)
 	c.W.UI.ReplayCoach()
 	local card
 	for _ = 1, 80 do
-		card = rawget(c.env, "WuberGuideCard")
+		card = rawget(c.env, "WappiGuideCard")
 		if card and card.open and H.visible(card) then break end
 		w:advance(0.5)
 	end

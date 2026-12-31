@@ -29,7 +29,7 @@ test("d3 q2: the Shift complete sheet with three helpers shows three rows, no '+
 	local shown = 0
 	for _, l in ipairs(s.split.lines) do if l.name:IsShown() then shown = shown + 1 end end
 	eq(shown, 3, "three rows")
-	ok(not plain(s.split.rule.wuberText):find("more in Earnings", 1, true), "no '+N more': " .. plain(s.split.rule.wuberText))
+	ok(not plain(s.split.rule.wappiText):find("more in Earnings", 1, true), "no '+N more': " .. plain(s.split.rule.wappiText))
 	-- all three are in sight without scrolling, and the heading is clear of the tiles
 	local scroll = s.frame.column.scroll
 	ok(s.split.lines[3]:GetBottom() >= scroll:GetBottom() - 0.5, "the third row is in sight")

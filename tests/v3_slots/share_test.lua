@@ -1,4 +1,4 @@
--- tests/v3_slots/share_test.lua: the Share buttons (UI/Share.lua, and WuberShareButton in UI/Secure.lua): a click posts the line that was
+-- tests/v3_slots/share_test.lua: the Share buttons (UI/Share.lua, and WappiShareButton in UI/Secure.lua): a click posts the line that was
 -- drawn, from the button under the mouse, or nothing. Run through tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -10,7 +10,7 @@ local function scene()
 	S.w:addBot("Sly Fox", { spot = "Orgrimmar" })
 	S.w:group({ T.TESTCHAR, "Sly Fox" })
 	S.w:advance(1)
-	S.over = S.env.WuberShareButton
+	S.over = S.env.WappiShareButton
 	function S.share(x, y, line)
 		local p = X.button(S, x, y)
 		ok(S.UI.Share.Register(p, line, { label = "Share" }), "control: registered")

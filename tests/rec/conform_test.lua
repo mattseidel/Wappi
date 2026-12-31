@@ -13,7 +13,7 @@ if not RP.haveRecorder() then
 	return
 end
 
-local DEBUG = os.getenv("WUBER_REC_DEBUG")
+local DEBUG = os.getenv("WAPPI_REC_DEBUG")
 
 local function byId(list)
 	local out = {}
@@ -69,7 +69,7 @@ test("rec: conformance of a recording made in the fake game (every equal fact th
 	eq(ids["channels.login.count"].real, 0, "no channel at a fresh login")
 	eq(ids["channels.login.firstList"].real, 3, "the channels 3 s after the login")
 	eq(ids["channels.reload.kept"].real, true, "a reload keeps its channels")
-	eq(ids["channels.reload.count"].real, 5, "the game's five (5 s after the login Wuber has not joined its own yet)")
+	eq(ids["channels.reload.count"].real, 5, "the game's five (5 s after the login Wappi has not joined its own yet)")
 	eq(ids["settings.known"].real, true)
 	eq(ids["screen.ui.holds"].real, true)
 	eq(ids["screen.ui.size"].real, "1365 x 768", "UIParent's own size")

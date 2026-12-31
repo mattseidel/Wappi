@@ -1,4 +1,4 @@
--- 2.9.6, who of a crew may take a ride's fare: the driver tells the rider's Wuber the crew's Warlocks and the windows marked "My own
+-- 2.9.6, who of a crew may take a ride's fare: the driver tells the rider's Wappi the crew's Warlocks and the windows marked "My own
 -- window", so a trade opened by somebody who only clicks the portal is warned about. A rider who leaves owing while somebody who
 -- only clicks is about gets a row to decide on, never an automatic block; the captain sees it whoever of the crew summoned.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "296 crew fare"
@@ -27,7 +27,7 @@ local function scene(opts)
 			char.bookOwn = {}
 			for _, n in ipairs(opts.own or {}) do char.bookOwn[key(n)] = true end
 		end
-		c[me] = w:addClient(me, { spot = "Undercity", class = class[me], saved = { Wuber = { chars = { [key(me)] = char } } } })
+		c[me] = w:addClient(me, { spot = "Undercity", class = class[me], saved = { Wappi = { chars = { [key(me)] = char } } } })
 	end
 	local r = w:addClient(RIDER, { spot = "Orgrimmar", class = "MAGE", money = 90000000 })
 	if #names > 1 then w:group(names) end
@@ -79,7 +79,7 @@ test("296 crew fare: the rider is told the crew's Warlocks and the driver's own 
 	T.clean(w)
 end)
 
-test("296 crew fare: with clickers only the step reads as a driver's without a crew, as every older Wuber knows it", function()
+test("296 crew fare: with clickers only the step reads as a driver's without a crew, as every older Wappi knows it", function()
 	local w, ana, _, r = scene({ names = { ANA, BEA, CAL } })
 	land(w, ana, r)
 	for _, f in ipairs(stages(w)) do eq(#f, 4, "id and step, no more: " .. table.concat(f, "~")) end

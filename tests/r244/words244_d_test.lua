@@ -13,16 +13,16 @@ local function has(p, s) ok(src(p):find(s, 1, true) ~= nil, p .. " has: " .. s) 
 local function hasnt(p, s) ok(src(p):find(s, 1, true) == nil, p .. " still has: " .. s) end
 
 test("words244 d: tips come only when they are asked for, so no line says they are off or names Login tips (3.0.0)", function()
-	for _, p in ipairs({ "Wuber/UI/Tips.lua", "Wuber/UI/Commands.lua" }) do
+	for _, p in ipairs({ "Wappi/UI/Tips.lua", "Wappi/UI/Commands.lua" }) do
 		hasnt(p, "Tips are off")
 		hasnt(p, "Login tips")
 	end
-	hasnt("Wuber/UI/Tips.lua", "Riding > Tips, or type")
-	hasnt("Wuber/UI/Commands.lua", "Riding > Tips, or type")
+	hasnt("Wappi/UI/Tips.lua", "Riding > Tips, or type")
+	hasnt("Wappi/UI/Commands.lua", "Riding > Tips, or type")
 end)
 
 test("words244 d: auto-reply reasons read as sentences", function()
-	local p = "Wuber/Drive/AutoReply.lua"
+	local p = "Wappi/Drive/AutoReply.lua"
 	has(p, '"Inviting riders who whisper you or ask in the app is off"')
 	has(p, '"Listing people who ask for a summon in public chat is off"')
 	has(p, '"Whisper back to public requests is off"')
@@ -32,7 +32,7 @@ test("words244 d: auto-reply reasons read as sentences", function()
 end)
 
 test("words244 d: Crew is full says players, in every place that says it", function()
-	for _, p in ipairs({ "Wuber/UI/Driver/Wizard.lua", "Wuber/UI/Driver/Sheets.lua" }) do -- (the Crew page's button runs the setup's act)
+	for _, p in ipairs({ "Wappi/UI/Driver/Wizard.lua", "Wappi/UI/Driver/Sheets.lua" }) do -- (the Crew page's button runs the setup's act)
 		has(p, 'W.Lf("Crew is full (%d players)", ')
 		hasnt(p, '.. ")", "warn")')
 	end

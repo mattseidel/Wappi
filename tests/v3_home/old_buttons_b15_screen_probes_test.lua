@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 3. Wuber/UI/Rider/HomeMap.lua
+-- 3. Wappi/UI/Rider/HomeMap.lua
 ---------------------------------------------------------------------------
 
 local function openHome(ctx, wide) -- (3.0.0: the map of here stands beside the list, in the wide window only)

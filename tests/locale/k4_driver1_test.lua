@@ -7,14 +7,14 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- a Warlock whose game and Wuber are in German (the real German pack, the saved test switch on), or in English
+-- a Warlock whose game and Wappi are in German (the real German pack, the saved test switch on), or in English
 local function client(w, german)
 	if not german then
 		return w:addClient("Lockale", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, shards = 20, allowMissing = not T.HAVE_UI })
 	end
 	w:setLocale("deDE")
 	return w:addClient("Lockale", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, shards = 20, locale = "deDE",
-		allowMissing = not T.HAVE_UI, saved = { Wuber = { languageTest = true } },
+		allowMissing = not T.HAVE_UI, saved = { Wappi = { languageTest = true } },
 		prepare = function(env) env.GetLocale = function() return "deDE" end end })
 end
 

@@ -11,10 +11,10 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Rider/SeaRoute.lua
+-- Wappi/UI/Rider/SeaRoute.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Rider/SeaRoute.lua:31 (if cond negated: Split fails to separate legs at sea crossing on cont)
+-- guards Wappi/UI/Rider/SeaRoute.lua:31 (if cond negated: Split fails to separate legs at sea crossing on cont)
 test("mutation b6 maps: SeaRoute.Split splits mine cross and other at sea leg on cont", function()
 	local w, c = setupClient()
 	local SR = c.W.Mod("UI.Rider.SeaRoute")
@@ -31,7 +31,7 @@ test("mutation b6 maps: SeaRoute.Split splits mine cross and other at sea leg on
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/SeaRoute.lua:57 (cmp ~=->==: Arrow returns table when split.cross is nil)
+-- guards Wappi/UI/Rider/SeaRoute.lua:57 (cmp ~=->==: Arrow returns table when split.cross is nil)
 test("mutation b6 maps: SeaRoute.Arrow returns nil when there is no crossing", function()
 	local w, c = setupClient()
 	local SR = c.W.Mod("UI.Rider.SeaRoute")
@@ -40,7 +40,7 @@ test("mutation b6 maps: SeaRoute.Arrow returns nil when there is no crossing", f
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/SeaRoute.lua:67 (cmp <->>=: Arrow skips minimum GAP when edge is close to start)
+-- guards Wappi/UI/Rider/SeaRoute.lua:67 (cmp <->>=: Arrow skips minimum GAP when edge is close to start)
 test("mutation b6 maps: SeaRoute.Arrow enforces minimum GAP length", function()
 	local w, c = setupClient()
 	local SR = c.W.Mod("UI.Rider.SeaRoute")
@@ -56,10 +56,10 @@ test("mutation b6 maps: SeaRoute.Arrow enforces minimum GAP length", function()
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Rider/WorldMap.lua
+-- Wappi/UI/Rider/WorldMap.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Rider/WorldMap.lua:1486 (swap and->or: WorldMap.Wanted ignores saved mapView)
+-- guards Wappi/UI/Rider/WorldMap.lua:1486 (swap and->or: WorldMap.Wanted ignores saved mapView)
 test("mutation b6 maps: WorldMap.Wanted defaults to world and honours saved db.mapView", function()
 	local w, c = setupClient()
 	local WM = c.W.Mod("UI.Rider.WorldMap")
@@ -72,7 +72,7 @@ test("mutation b6 maps: WorldMap.Wanted defaults to world and honours saved db.m
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/WorldMap.lua:1538 (cmp ==->~=: WorldMap.Show ignores mode argument)
+-- guards Wappi/UI/Rider/WorldMap.lua:1538 (cmp ==->~=: WorldMap.Show ignores mode argument)
 test("mutation b6 maps: WorldMap.Show draws both continents and CutEdge gives opposing dirs", function()
 	local w, c = setupClient()
 	c.wide = true

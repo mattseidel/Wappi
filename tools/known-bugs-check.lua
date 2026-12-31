@@ -14,7 +14,7 @@
 --   <file> is the output of:  gh issue list --state closed --limit 500 --json number,title,labels,stateReason
 -- An issue counts when it has the label bug and was closed as COMPLETED. It is left out when it has a label duplicate, invalid, wontfix or
 -- resolution:*, or a released:<version> label for a release that is already out (a number below the version in
--- Wuber/Wuber.toc; the same number counts as out only when the TOC has no -dev suffix). What is left must be named,
+-- Wappi/Wappi.toc; the same number counts as out only when the TOC has no -dev suffix). What is left must be named,
 -- as #<number>, either in a line of docs/KNOWN-BUGS.md or in a Lua file under tests/, or listed in the gaps file
 -- (tests/fixtures/closed-issue-gaps.txt: "<number><TAB><reason>", the reason is required). A gap whose issue now has a
 -- test or a ledger line is reported as stale: delete that line.
@@ -267,7 +267,7 @@ if flag("--issues") then
 		end
 		p:close()
 	end
-	local toc = reader("Wuber/Wuber.toc") or ""
+	local toc = reader("Wappi/Wappi.toc") or ""
 	local problems, checked = checkIssues({
 		issuesText = issuesText,
 		ledgerText = reader("docs/KNOWN-BUGS.md"),

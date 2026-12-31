@@ -71,7 +71,7 @@ end)
 
 test("setshell data: Help's page has every sentence, the address and its two rows", function()
 	local w, c, _, Panel, UI = player()
-	c.env.WuberHelperData = {} -- (the row for ideas is there only where the Wuber Helper runs)
+	c.env.WappiHelperData = {} -- (the row for ideas is there only where the Wappi Helper runs)
 	local d = Panel.Data("help")
 	eq(#d.lines, #UI.HELP, "every sentence")
 	eq(d.title, UI.HELP_TITLE, "the title")

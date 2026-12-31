@@ -31,14 +31,14 @@ return {
 	end,
 	states = {
 		{ id = "row", title = "before the check", after = toEnd, shows = { "Check my game", "Check" } },
-		{ id = "passed", after = check, shows = { "All %d checks passed. Your game runs Wuber fully." } },
-		{ id = "failed", data = { list = BAD }, after = check, shows = { "%d passed, %d not working (Wuber works around them)" } },
+		{ id = "passed", after = check, shows = { "All %d checks passed. Your game runs Wappi fully." } },
+		{ id = "failed", data = { list = BAD }, after = check, shows = { "%d passed, %d not working (Wappi works around them)" } },
 		{ id = "driver", data = { driver = true }, after = check, shows = { "All %2$d game checks passed. %1$d driver line needs a look: see your Drive tab." } },
 	},
 	allow = {
 		-- (one long page that scrolls: what stands at an edge of the view is cut there, in one language or another)
 		{ kind = "clipped", state = "driver", words = { "Choose", "Not known", "Unknown", "Realm type" }, reason = "it crosses an edge of the page, which scrolls" },
-		{ kind = "clipped", state = "failed,passed", words = { "Colourblind colours", "Stronger contrast and clear colour pairs.", "Test living effects", "Show Wuber in English" }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "failed,passed", words = { "Colourblind colours", "Stronger contrast and clear colour pairs.", "Test living effects", "Show Wappi in English" }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "row", words = { "Daylight Deluxe", "Reset" }, reason = "it crosses an edge of the page, which scrolls" },
 	},
 }

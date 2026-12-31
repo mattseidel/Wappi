@@ -10,7 +10,7 @@ local function openDriving(w, d)
 	return d.W.UI.settings
 end
 
--- guards Wuber/UI/Settings/Rows.lua:857 (crew window Remove riders toggle shows opposite of captain setting)
+-- guards Wappi/UI/Settings/Rows.lua:857 (crew window Remove riders toggle shows opposite of captain setting)
 test("mutation b3 settings rows: crew window Remove riders toggle keeps captain state on click", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -32,7 +32,7 @@ test("mutation b3 settings rows: crew window Remove riders toggle keeps captain 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:874 (Block and tell them fails to enable autoBlock)
+-- guards Wappi/UI/Settings/Rows.lua:874 (Block and tell them fails to enable autoBlock)
 test("mutation b3 settings rows: leavers Block and tell them enables autoBlock and tellBlocked", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -49,7 +49,7 @@ test("mutation b3 settings rows: leavers Block and tell them enables autoBlock a
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:877 (Block quietly fails to enable autoBlock)
+-- guards Wappi/UI/Settings/Rows.lua:877 (Block quietly fails to enable autoBlock)
 test("mutation b3 settings rows: leavers Block quietly enables autoBlock and disables tellBlocked", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)

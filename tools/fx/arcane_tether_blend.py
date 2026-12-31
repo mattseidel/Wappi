@@ -1,8 +1,8 @@
-"""Wuber Arcane Tether (Item 4 / R2 4-Variant): 3D lightning-and-ribbon beams in Blender Cycles.
+"""Wappi Arcane Tether (Item 4 / R2 4-Variant): 3D lightning-and-ribbon beams in Blender Cycles.
 
 Renders 4 distinct additive (ADD) tether moods x 3 sub-pixel-aligned pieces (12 PNGs total):
 - Moods:
-    1. arcane : Wuber royal violet/orchid/teal braided silk ribbons + molten-gold helix + white-hot core
+    1. arcane : Wappi royal violet/orchid/teal braided silk ribbons + molten-gold helix + white-hot core
     2. gold   : Calm flowing liquid burnished-gold & warm champagne-ivory silk ribbons + soft stardust
     3. storm  : Violent jagged branching white-hot/electric-cyan & deep-violet plasma lightning bolts
     4. pulse  : Braided violet-teal carrier with a blazing travelling golden-white pulse orb & twin shock-rings
@@ -416,7 +416,7 @@ _STM_B3_Z = _make_smooth_periodic(112, 0.080, seed=622)
 
 
 def make_materials():
-    """Saturated, non-clipping Wuber ADD palette covering all 4 tether moods."""
+    """Saturated, non-clipping Wappi ADD palette covering all 4 tether moods."""
     return {
         # Shared incandescent cores
         "hot_white": A.emissive_material(
@@ -543,7 +543,7 @@ def make_materials():
 
 
 # ---------------------------------------------------------------------------
-# MOOD 1: ARCANE (Signature Wuber Violet/Orchid/Teal + Gold Filigree)
+# MOOD 1: ARCANE (Signature Wappi Violet/Orchid/Teal + Gold Filigree)
 # ---------------------------------------------------------------------------
 def _arcane_spine(xs):
     u = 2.0 * math.pi * (xs + PERIOD_L * 0.5) / PERIOD_L

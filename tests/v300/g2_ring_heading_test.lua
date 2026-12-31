@@ -8,7 +8,7 @@ test("v300 heading: a next stop whose place is missing for a moment comes back",
 		local w = T.newWorld()
 		local r = T.rider(w)
 		T.settle(w)
-		r.env.C_AddOns.IsAddOnLoaded = function(name) local y = name == "Wuber" or name == "ShortestPathForever" return y, y end
+		r.env.C_AddOns.IsAddOnLoaded = function(name) local y = name == "Wappi" or name == "ShortestPathForever" return y, y end
 		local gone, left = true, 0
 		r.env.ShortestPathForever = { API = { version = 2,
 			Journey = function()

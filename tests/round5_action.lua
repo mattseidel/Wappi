@@ -1,4 +1,4 @@
--- Wuber 2.1 (round five, SPEC4.md) tests: B (ACTION)'s part. Loaded by run.lua with the same
+-- Wappi 2.1 (round five, SPEC4.md) tests: B (ACTION)'s part. Loaded by run.lua with the same
 -- helpers as round four (T.H, T.test, T.eq, T.ok, T.newWorld, ...). Test names start "r5 action:".
 --
 -- Part 1: the button, the messages, the trade and the log on their own (A's 2.1 calls set by
@@ -32,8 +32,8 @@ end
 local function plan(c) return c.W.Drive.Plan() end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, c.player.name .. ": no WuberDriveButton")
+	local b = c.env.WappiDriveButton
+	ok(b, c.player.name .. ": no WappiDriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:click(b)
 end
@@ -138,7 +138,7 @@ test("r5 action: {payto} - riders are told to trade the summoner who casts them;
 	-- a rider who traded Cal instead of Bea: the thanks names Cal (who has the gold)
 	beas.cashier = "cal brown"
 	ok(DR.Text("thanks", beas):find("Cal got your 50s", 1, true), DR.Text("thanks", beas))
-	-- the runner marked it paid for Bea (no Wuber there): the thanks names Bea
+	-- the runner marked it paid for Bea (no Wappi there): the thanks names Bea
 	beas.cashier = "ana smith"
 	DR.SummonerHasApp = function(k) return k ~= "bea jones" end
 	ok(DR.Text("thanks", beas):find("Bea got your 50s", 1, true), DR.Text("thanks", beas))
@@ -278,10 +278,10 @@ test("r5 action: raid mode - a long raider's whisper waits for the next click; t
 	clean(w)
 end)
 
-test("r5 action: raid mode - the runner (any class) calls a summoner without Wuber in raid chat; that call is the claim", function()
+test("r5 action: raid mode - the runner (any class) calls a summoner without Wappi in raid chat; that call is the claim", function()
 	local DRUID = "Dru Oak"
 	local names = { DRUID, BEA, "Dan Miller", "Eve Long", "Fay Moon", "Gus Hill" }
-	local w, cs = raid(names, { [DRUID] = { class = "DRUID", saved = { Wuber = saved(DRUID, { DRUID, BEA }, { runner = true, summoners = { BEA } },
+	local w, cs = raid(names, { [DRUID] = { class = "DRUID", saved = { Wappi = saved(DRUID, { DRUID, BEA }, { runner = true, summoners = { BEA } },
 		nil, { [BEA] = false }) } } }, { botClass = { [BEA] = "WARLOCK" }, botSpot = { [BEA] = SPOT } })
 	local dru = cs[DRUID]
 	local DR = DRof(dru)
@@ -394,13 +394,13 @@ local function lastWhisper(w, to)
 	return l[#l] and l[#l].text or ""
 end
 
-test("r5 action: scenario 1 - Mage runner, Warlock summoner with Wuber, Priest helper: trade the Warlock, thanks name her, the Mage's Crew earnings", function()
+test("r5 action: scenario 1 - Mage runner, Warlock summoner with Wappi, Priest helper: trade the Warlock, thanks name her, the Mage's Crew earnings", function()
 	local w = T.newWorld()
 	local names = { MIA, BEA, PAT }
 	local roles = { [BEA] = "lock", [PAT] = "helper" }
-	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wuber = saved(MIA, names, { runner = true, summoners = { BEA } }, roles) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = member(BEA, MIA, names, roles) } })
-	local pat = w:addClient(PAT, { spot = SPOT, class = "PRIEST", saved = { Wuber = member(PAT, MIA, names, roles) } })
+	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wappi = saved(MIA, names, { runner = true, summoners = { BEA } }, roles) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = member(BEA, MIA, names, roles) } })
+	local pat = w:addClient(PAT, { spot = SPOT, class = "PRIEST", saved = { Wappi = member(PAT, MIA, names, roles) } })
 	w:group(names)
 	w:advance(2)
 	eq(DRof(mia).Role(), "driver", "a Mage runs the service")
@@ -449,10 +449,10 @@ test("r5 action: scenario 1 - Mage runner, Warlock summoner with Wuber, Priest h
 	clean(w)
 end)
 
-test("r5 action: scenario 2 - Mage runner, Warlock friend without Wuber: the call line, the cast seen from her party unit, Mark as paid, no auto-block", function()
+test("r5 action: scenario 2 - Mage runner, Warlock friend without Wappi: the call line, the cast seen from her party unit, Mark as paid, no auto-block", function()
 	local w = T.newWorld()
 	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE",
-		saved = { Wuber = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
+		saved = { Wappi = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
 	w:addBot(BEA, { spot = SPOT, class = "WARLOCK", shards = 10 })
 	w:addBot(PAT, { spot = SPOT, class = "PRIEST" })
 	w:group({ MIA, BEA, PAT })
@@ -497,7 +497,7 @@ test("r5 action: scenario 2 - Mage runner, Warlock friend without Wuber: the cal
 	press(mia)
 	w:advance(1)
 	-- Bea says Dan paid: the runner marks it
-	mia:slash("/wuber drive paid dan")
+	mia:slash("/wappi drive paid dan")
 	w:advance(1)
 	eq(state(mia, "Dan Miller"), "paid")
 	press(mia)
@@ -523,7 +523,7 @@ test("r5 action: scenario 2 - Mage runner, Warlock friend without Wuber: the cal
 	clean(w)
 end)
 
--- crew entries for a runner: Bea a Wuber summoner, the rest plain helpers (no Wuber)
+-- crew entries for a runner: Bea a Wappi summoner, the rest plain helpers (no Wappi)
 local function stationCrew(me, lockNames, helperNames, extra)
 	local crew = {}
 	for _, n in ipairs(lockNames) do if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end end
@@ -538,8 +538,8 @@ test("r5 action: scenario 4 - a raid with two stations: riders routed, each Warl
 	local UC1, UC2, OG1, OG2 = "Uma One", "Ubi Two", "Oda One", "Obi Two"
 	local helpers = { UC1, UC2, OG1, OG2 }
 	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK",
-		saved = { Wuber = stationCrew(ANA, { BEA }, helpers, { summoners = { ANA, BEA }, runner = true }) } })
-	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = member(BEA, ANA, { ANA }) } })
+		saved = { Wappi = stationCrew(ANA, { BEA }, helpers, { summoners = { ANA, BEA }, runner = true }) } })
+	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = member(BEA, ANA, { ANA }) } })
 	w:addBot(UC1, { spot = "Undercity" })
 	w:addBot(UC2, { spot = "Undercity" })
 	w:addBot(OG1, { spot = "Orgrimmar" })
@@ -598,13 +598,13 @@ test("r5 action: scenario 4 - a raid with two stations: riders routed, each Warl
 	clean(w)
 end)
 
-test("r5 action: scenario 6 - raid summons: a Druid with assist runs it, two Warlocks (one without Wuber); claims never clash; no trade, no invites, no beacon", function()
+test("r5 action: scenario 6 - raid summons: a Druid with assist runs it, two Warlocks (one without Wappi); claims never clash; no trade, no invites, no beacon", function()
 	local w = T.newWorld()
 	local DRU = "Dru Oak"
 	local names = { "Rex Lead", DRU, ANA, BEA }
 	local dru = w:addClient(DRU, { spot = SPOT, class = "DRUID",
-		saved = { Wuber = saved(DRU, { DRU, ANA, BEA }, { runner = true, summoners = { ANA, BEA } }, nil, { [BEA] = false }) } })
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = member(ANA, DRU, { DRU }) } })
+		saved = { Wappi = saved(DRU, { DRU, ANA, BEA }, { runner = true, summoners = { ANA, BEA } }, nil, { [BEA] = false }) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = member(ANA, DRU, { DRU }) } })
 	w:addBot("Rex Lead", { spot = SPOT, class = "WARRIOR" })
 	w:addBot(BEA, { spot = SPOT, class = "WARLOCK", shards = 10 })
 	w:addBot("Cid Click", { spot = SPOT })
@@ -629,7 +629,7 @@ test("r5 action: scenario 6 - raid summons: a Druid with assist runs it, two War
 	w:groupSay("Rc Raider", "can someone please summon me to the raid, I am stuck in Orgrimmar at the bank sorry")
 	w:advance(3)
 	eq(#D.RaidQueue(), 2, "two raiders asked (the long line is ignored)")
-	-- Ana takes the first raider, the runner calls Bea (no Wuber) for the second
+	-- Ana takes the first raider, the runner calls Bea (no Wappi) for the second
 	local pa, pd = plan(ana), plan(dru)
 	eq(pa.title, "Summon Ra")
 	ok(pa.macrotext:find("/target Ra Raider\n/cast Ritual of Summoning", 1, true), pa.macrotext)
@@ -672,7 +672,7 @@ test("r5 action: scenario 6 - raid summons: a Druid with assist runs it, two War
 		if x.from == ANA or x.from == DRU then ok(x.text:find("^Summon coming from"), "only raidsum: " .. x.text) end
 	end
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBER" and (e.from == DRU or e.from == ANA) then ok(not e.text:match("^D~"), "no beacon: " .. e.text) end
+		if e.prefix == "WAPPI" and (e.from == DRU or e.from == ANA) then ok(not e.text:match("^D~"), "no beacon: " .. e.text) end
 	end
 	ok(D.RaidCount() >= 1, "Summoned tonight counts")
 	-- the runner loses assist: paused
@@ -686,30 +686,30 @@ end)
 -- Commands, README, file budgets
 ---------------------------------------------------------------------------
 
-test("r5 action: /wuber drive raid, sell, summoners, stations, raidsum/raidclick switches", function()
+test("r5 action: /wappi drive raid, sell, summoners, stations, raidsum/raidclick switches", function()
 	local w = T.newWorld()
-	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wuber = saved(MIA, { MIA, BEA }, { runner = true }, { [BEA] = "lock" }, { [BEA] = false }) } })
+	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wappi = saved(MIA, { MIA, BEA }, { runner = true }, { [BEA] = "lock" }, { [BEA] = false }) } })
 	w:addBot(BEA, { spot = SPOT, class = "WARLOCK", shards = 10 })
 	w:group({ MIA, BEA })
 	w:advance(2)
 	local DR = DRof(mia)
-	mia:slash("/wuber drive summoners Bea Jones")
+	mia:slash("/wappi drive summoners Bea Jones")
 	ok(table.concat(mia.chatLines or {}, "\n"):find("Whoever clicks first summons.", 1, true), "every Warlock of the crew summons (3.0.0)")
 	DR.SetOpt("chooseCaster", true) -- (the pick is a choice)
-	mia:slash("/wuber drive summoners Bea Jones")
+	mia:slash("/wappi drive summoners Bea Jones")
 	eq(DR.Summoners()[1], "bea jones", "Bea summons")
 	local text = table.concat(mia.chatLines or {}, "\n")
-	ok(text:find("Summoners, in order: Bea Jones (no Wuber", 1, true), "said, with the no-Wuber note: " .. text)
-	mia:slash("/wuber drive raidclick off")
+	ok(text:find("Summoners, in order: Bea Jones (no Wappi", 1, true), "said, with the no-Wappi note: " .. text)
+	mia:slash("/wappi drive raidclick off")
 	eq(DR.opts().raidclick, false)
-	mia:slash("/wuber drive raidclick on")
+	mia:slash("/wappi drive raidclick on")
 	eq(DR.opts().raidclick, true)
-	mia:slash("/wuber drive stations")
-	mia:slash("/wuber drive help")
+	mia:slash("/wappi drive stations")
+	mia:slash("/wappi drive help")
 	ok(table.concat(mia.chatLines or {}, "\n"):find("summoners Bea Jones, Cal Brown", 1, true), "help lists the 2.1 commands")
-	mia:slash("/wuber drive sell")
+	mia:slash("/wappi drive sell")
 	eq(DR.Mode(), "sell")
-	mia:slash("/wuber drive summoners clear")
+	mia:slash("/wappi drive summoners clear")
 	eq(#DR.Summoners(), 0)
 	clean(w)
 end)
@@ -727,7 +727,7 @@ test("r5 action: B's files keep their top level under 170 locals", function()
 				for i = 1, mid do extra[i] = "local __x" .. i end
 				if loadstring(src .. "\n" .. table.concat(extra, " ")) then lo = mid else hi = mid - 1 end
 			end
-			ok(200 - lo <= 170, path:sub(#H.ADDONS.Wuber + 2) .. " top level holds " .. (200 - lo) .. " locals")
+			ok(200 - lo <= 170, path:sub(#H.ADDONS.Wappi + 2) .. " top level holds " .. (200 - lo) .. " locals")
 		end
 	end
 end)

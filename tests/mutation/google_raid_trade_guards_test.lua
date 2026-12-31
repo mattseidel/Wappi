@@ -1,4 +1,4 @@
--- Mutation guard tests for Wuber/Drive/Raid.lua and Wuber/Drive/Trade.lua.
+-- Mutation guard tests for Wappi/Drive/Raid.lua and Wappi/Drive/Trade.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -62,7 +62,7 @@ local function startRaid(w, dru, cal)
 	w:advance(2)
 end
 
--- guards Wuber/Drive/Raid.lua:83 (negate if type(roster) == "function" in CanRunRaid)
+-- guards Wappi/Drive/Raid.lua:83 (negate if type(roster) == "function" in CanRunRaid)
 test("mutation drive.raid: CanRunRaid falls back to GetRaidRosterInfo when officer unit APIs are absent", function()
 	local w, dru = makeRaid()
 	dru.env.UnitIsGroupAssistant = false
@@ -72,7 +72,7 @@ test("mutation drive.raid: CanRunRaid falls back to GetRaidRosterInfo when offic
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:167 (return nil instead of true in atSpot when player is on another map)
+-- guards Wappi/Drive/Raid.lua:167 (return nil instead of true in atSpot when player is on another map)
 test("mutation drive.raid: atSpot treats raider on summoner map as arrived when runner is on another map", function()
 	local w, dru, cal = makeRaid({ druSpot = "Orgrimmar" })
 	startRaid(w, dru, cal)
@@ -85,7 +85,7 @@ test("mutation drive.raid: atSpot treats raider on summoner map as arrived when 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:256 (and to or in tie-break stop-summon alert)
+-- guards Wappi/Drive/Raid.lua:256 (and to or in tie-break stop-summon alert)
 test("mutation drive.raid: tie-break winner casting on same raider is not told to stop summon", function()
 	local w = H.NewWorld({})
 	w:addBot(LEA, { spot = RAIDSPOT, class = "WARRIOR" })
@@ -126,7 +126,7 @@ test("mutation drive.raid: tie-break winner casting on same raider is not told t
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:279 (delete row.fails = row.fails + 1 on failed summon END)
+-- guards Wappi/Drive/Raid.lua:279 (delete row.fails = row.fails + 1 on failed summon END)
 test("mutation drive.raid: two failed summons trigger give-up drop after RAID_GIVE_UP", function()
 	local w, dru, cal = makeRaid()
 	startRaid(w, dru, cal)
@@ -143,7 +143,7 @@ test("mutation drive.raid: two failed summons trigger give-up drop after RAID_GI
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:296 (or to and in orderKey fallback to LeaderOf)
+-- guards Wappi/Drive/Raid.lua:296 (or to and in orderKey fallback to LeaderOf)
 test("mutation drive.raid: crew window falls back to raid leader as order keeper when captain leaves", function()
 	local w, dru, cal, _, lea = makeRaid({ leaClient = true })
 	startRaid(w, dru, cal)
@@ -153,7 +153,7 @@ test("mutation drive.raid: crew window falls back to raid leader as order keeper
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:307 (return nil instead of true in RaidApply when RA from non-orderKey)
+-- guards Wappi/Drive/Raid.lua:307 (return nil instead of true in RaidApply when RA from non-orderKey)
 test("mutation drive.raid: RaidApply returns true when handling RA from a non-order-keeper", function()
 	local w, dru, cal = makeRaid()
 	startRaid(w, dru, cal)
@@ -162,7 +162,7 @@ test("mutation drive.raid: RaidApply returns true when handling RA from a non-or
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:410 (return nil instead of free[1] in RaidNext for non-picked caller)
+-- guards Wappi/Drive/Raid.lua:410 (return nil instead of free[1] in RaidNext for non-picked caller)
 test("mutation drive.raid: RaidNext returns first free raider when caller is not in Summoners", function()
 	local w = H.NewWorld({})
 	w:addBot(LEA, { spot = RAIDSPOT, class = "WARRIOR" })
@@ -185,7 +185,7 @@ test("mutation drive.raid: RaidNext returns first free raider when caller is not
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:473 (delete DR.raidLostTold = true so lost-lead pause alerts once)
+-- guards Wappi/Drive/Raid.lua:473 (delete DR.raidLostTold = true so lost-lead pause alerts once)
 test("mutation drive.raid: runner losing lead or assist is told raid summons paused only once", function()
 	local w, dru, cal = makeRaid()
 	startRaid(w, dru, cal)
@@ -202,7 +202,7 @@ test("mutation drive.raid: runner losing lead or assist is told raid summons pau
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:523 (return nil instead of true in RaidPick untick)
+-- guards Wappi/Drive/Raid.lua:523 (return nil instead of true in RaidPick untick)
 test("mutation drive.raid: RaidPick returns true when unticking a summoner", function()
 	local w, dru, cal = makeRaid()
 	startRaid(w, dru, cal)
@@ -210,7 +210,7 @@ test("mutation drive.raid: RaidPick returns true when unticking a summoner", fun
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:600 (delete DR.raidRows[myKey()] = nil in RaidCancel)
+-- guards Wappi/Drive/Raid.lua:600 (delete DR.raidRows[myKey()] = nil in RaidCancel)
 test("mutation drive.raid: RaidCancel clears local mirrored row immediately before RN round-trip", function()
 	local w, dru, cal, ray = makeRaid({ withRay = true })
 	startRaid(w, dru, cal)
@@ -223,7 +223,7 @@ test("mutation drive.raid: RaidCancel clears local mirrored row immediately befo
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Raid.lua:603 (return nil instead of true in RaidCancel)
+-- guards Wappi/Drive/Raid.lua:603 (return nil instead of true in RaidCancel)
 test("mutation drive.raid: RaidCancel returns true", function()
 	local w, dru, cal, ray = makeRaid({ withRay = true })
 	startRaid(w, dru, cal)
@@ -234,7 +234,7 @@ test("mutation drive.raid: RaidCancel returns true", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Trade.lua:125 (delete DR.trade = nil on TRADE_SHOW in raid mode)
+-- guards Wappi/Drive/Trade.lua:125 (delete DR.trade = nil on TRADE_SHOW in raid mode)
 test("mutation drive.trade: TRADE_SHOW in raid mode clears any stale prior trade", function()
 	local w = H.NewWorld({})
 	local cal = w:addClient(CAL, { spot = RAIDSPOT, class = "WARLOCK" })

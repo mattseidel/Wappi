@@ -7,7 +7,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local function rider(opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = { Wuber = { coach = true } }
+	opts.saved = { Wappi = { coach = true } }
 	local c = T.rider(w, T.TESTCHAR, opts)
 	c.W.UI.Toggle(true)
 	w:advance(4)

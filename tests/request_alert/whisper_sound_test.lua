@@ -54,7 +54,7 @@ test("whisper sound: a question that waits for a click rings once, chatting on i
 	T.clean(w)
 end)
 
-test("whisper sound: a rider Wuber invites by itself rings too, then never again while they are on the list", function()
+test("whisper sound: a rider Wappi invites by itself rings too, then never again while they are on the list", function()
 	local w, a, DR = openDriver(true)
 	whisper(w, ASKER, "can i get a summon to orgrimmar")
 	ok(DR.Find(ASKER).state ~= "lead", "on the list, no click needed")
@@ -78,7 +78,7 @@ end)
 test("whisper sound: ordinary whispers, thanks, adverts and guild invites stay silent; a request after them rings", function()
 	local w, a, DR = openDriver()
 	for i, line in ipairs({ "hi", "nice transmog", "ty", "thanks for the summon!", "thank you for the summon", "nvm i got a ride",
-		"WTS summon to org 1g", "want an invite to our guild?", "[Wuber] summon to org 1g", "cancel my summon pls" }) do
+		"WTS summon to org 1g", "want an invite to our guild?", "[Wappi] summon to org 1g", "cancel my summon pls" }) do
 		local name = "Quiet " .. ("abcdefghij"):sub(i, i):upper() .. "one"
 		w:addBot(name, { spot = "Ratchet", acceptsInvites = false, faction = "Horde" })
 		whisper(w, name, line)
@@ -100,7 +100,7 @@ test("whisper sound: what counts as asking", function()
 		eq(DR.WhisperAsks(line), true, "asks: " .. line)
 	end
 	for _, line in ipairs({ "hi", "omw", "ty for summ", "cheers for the summon", "tyvm summon was quick", "already got a summon", "selling summons 1g",
-		"our guild is recruiting, inv?", "[Wuber] summon to org 1g" }) do
+		"our guild is recruiting, inv?", "[Wappi] summon to org 1g" }) do
 		eq(DR.WhisperAsks(line), false, "does not ask: " .. line)
 	end
 	T.clean(w)
@@ -143,7 +143,7 @@ test("whisper sound: a request through the app and its whisper make one sound, i
 			if first == "app" then app() line() else line() app() end
 			w:advance(5)
 			local c = DR.Find(ASKER)
-			ok(c and c.state == "invited" and c.wuberRide == "AAAAAA", "one rider, on the app's ride")
+			ok(c and c.state == "invited" and c.wappiRide == "AAAAAA", "one rider, on the app's ride")
 			local heard = count(a, "lead") + count(a, "request")
 			-- (somebody waiting and the app first: a request through the app is silent then, as before)
 			eq(heard, (busy and first == "app") and 0 or 1, ("one sound (%s first, %s)"):format(first, busy and "list in use" or "empty list"))

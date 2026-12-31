@@ -23,7 +23,7 @@ local function team(n, opts)
 	while #names > n do names[#names] = nil end
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	if n > 1 then w:group(names) end
 	w:advance(1)
@@ -260,7 +260,7 @@ test("drive.danger: the crew's level is the highest at the station (HI field 11)
 	-- Cal's early HI carries it at once
 	local hi
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.from == CAL and e.text:match("^HI~") then hi = e.text end
+		if e.prefix == "WAPPIT" and e.from == CAL and e.text:match("^HI~") then hi = e.text end
 	end
 	ok(hi and hi:find("~2:%d+:~1~" .. ANA .. "$"), "Cal's HI: field 11 the danger, 12 the summoning spell, 13 the captain (v300/hello_captain_test.lua): " .. tostring(hi))
 	eq((ana.W.Drive.DangerLevel()), 2, "Ana's crew level")

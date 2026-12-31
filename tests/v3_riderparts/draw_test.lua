@@ -1,4 +1,4 @@
--- The shared pieces of a rider's pages as they are drawn (Wuber/UI/Rider/Booking.lua, "-- [draw]"), with the real widths of the
+-- The shared pieces of a rider's pages as they are drawn (Wappi/UI/Rider/Booking.lua, "-- [draw]"), with the real widths of the
 -- fonts: each is as tall as its words, nothing cut, at every width a page may give it, in the longest languages.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -7,7 +7,7 @@ local inRealWords = dofile(T.dir .. "/v3_riderparts/realwords.lua")
 local function world(o, loc)
 	local w = T.newWorld()
 	if loc then w:setLocale(loc) end
-	local r = loc and w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", locale = loc, languageOn = true }) or T.rider(w, nil, o)
+	local r = loc and w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE", locale = loc, languageOn = true }) or T.rider(w, nil, o)
 	T.settle(w)
 	return w, r, r.W, r.W.Mod("UI.Rider.Booking")
 end

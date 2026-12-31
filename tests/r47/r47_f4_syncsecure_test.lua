@@ -11,7 +11,7 @@ test("r47 f4: opening Crew over the console leaves the invisible Advertise overl
 	T.openDrive(a)
 	W.UI.ShowDrive("console")
 	w:advance(2)
-	local adv = a.env.WuberAdvertButton
+	local adv = a.env.WappiAdvertButton
 	ok(adv, "the advert overlay exists")
 	ok(adv:IsShown(), "control: on the console the Advertise overlay lies over its pill")
 	W.UI.ShowDrive("crew")
@@ -31,7 +31,7 @@ test("r47 f4: closing a bottom sheet leaves the Advertise pill without its secur
 	T.openDrive(a)
 	W.UI.ShowDrive("console")
 	w:advance(2)
-	local adv = a.env.WuberAdvertButton
+	local adv = a.env.WappiAdvertButton
 	ok(adv and adv:IsShown(), "control: on the console the Advertise overlay lies over its pill")
 	w:advance(16 * 60) -- (the advert after Go online keeps the next one back for 15 minutes)
 	W.Driver.RefreshNow()

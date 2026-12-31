@@ -10,8 +10,8 @@
 --   --driver net|closed|drive|ride [closed]   the driver: the light network-only one of the calibrated scene; the whole
 --                            addon with the window shut; with the window open on Drive; with it open on Ride
 --   --seed N [1]   --minutes N [30]   --warm N [10, minutes not counted]
---   --addon-dir <folder>     the driver runs that Wuber folder [this checkout's]
---   --old VERSION=<folder>   (repeatable) a Wuber folder for the old clients of that version, instead of its tag
+--   --addon-dir <folder>     the driver runs that Wappi folder [this checkout's]
+--   --old VERSION=<folder>   (repeatable) a Wappi folder for the old clients of that version, instead of its tag
 --   --set KNOB=VALUE         (repeatable) a number knob of the scene
 --   --top N [25]             functions listed by --pass deep
 --   --step N [1000]          instructions between two samples of --pass deep (larger: faster, coarser)
@@ -81,7 +81,7 @@ for _, e in ipairs(RL.KNOBS.mix) do
 	if dir then
 		oldDirs[ver] = dir
 	elseif ver == RL.KNOBS.mix[1][1] then
-		io.stderr:write("flood-cost: " .. tostring(why) .. "; give --old " .. ver .. "=<its Wuber folder>\n")
+		io.stderr:write("flood-cost: " .. tostring(why) .. "; give --old " .. ver .. "=<its Wappi folder>\n")
 		os.exit(1)
 	else
 		io.stderr:write("flood-cost: " .. tostring(why) .. ": the clients of " .. ver .. " run the code of " .. RL.KNOBS.mix[1][1] .. "\n")
@@ -157,7 +157,7 @@ if F.fns then
 		print(string.format("| %s | %s | %.1f%% | %.1f%% | %.0f |", f.where, tostring(f.name or "?"), 100 * f.self / total, 100 * f.incl / total, f.ms))
 	end
 	local incl = {}
-	for _, f in ipairs(F.fns) do if f.where:sub(1, 6) == "Wuber/" then incl[#incl + 1] = f end end
+	for _, f in ipairs(F.fns) do if f.where:sub(1, 6) == "Wappi/" then incl[#incl + 1] = f end end
 	table.sort(incl, function(a, b) if a.incl ~= b.incl then return a.incl > b.incl end return a.where < b.where end)
 	print("")
 	print("| addon function, by what it and its callees cost | name | with what it calls | own share |")

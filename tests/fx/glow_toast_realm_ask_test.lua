@@ -39,7 +39,7 @@ test("glow toast: the guide is open: the driver's gold toast shows at once, and 
 	local w = T.newWorld({ realm = "" })
 	local c = asked(w)
 	local W, M = c.W, c.W.Mod("FX.Moments")
-	local card = rawget(c.env, "WuberGuideCard")
+	local card = rawget(c.env, "WappiGuideCard")
 	ok(card and card:IsShown(), "control: the guide shows")
 	eq(W.UI.MayOpen("milestone"), false, "control: the guide holds the screen")
 	local seen = toasts(W)

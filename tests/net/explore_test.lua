@@ -1,7 +1,7 @@
 -- Tests of Net.Explore. Loaded by tests/run.lua with its helper table T.
 -- Who can take a rider to a flight master they don't have yet, and the honest floor under the ride there.
 -- Drivers here are real second clients that go online, and the rider reads what their messages told it: no test
--- replaces one of Wuber's functions or types a driver into its list.
+-- replaces one of Wappi's functions or types a driver into its list.
 local T = ...
 local Old = dofile(T.dir .. "/lib/old_ways.lua")
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -164,7 +164,7 @@ test("net.explore: a paused or busy driver is nobody", function()
 	w:advance(30)
 	eq(offered(W, s.at), "1:" .. s.anaKey, "open again")
 	-- each takes a rider who whispers for a summon (the driver's own addon invites them): busy
-	Old.switch(s.ana, false) -- (an older Wuber with it off: one ride makes a driver busy)
+	Old.switch(s.ana, false) -- (an older Wappi with it off: one ride makes a driver busy)
 	Old.switch(s.bea, false)
 	w:botWhisper(T.BOB, s.ana, "WTB Summon")
 	w:botWhisper(T.CAL, s.bea, "WTB Summon")

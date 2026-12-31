@@ -5,10 +5,10 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function crewSaved(me, crewList, captain)
 	return { chars = { [key(me)] = { crew = crewList, captain = captain or "", wizard = true } } }
 end
-local function wubert(w, kind, to)
+local function wappit(w, kind, to)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.result == 0 and e.text:match("^([^~]*)") == kind and e.target and key(e.target) == key(to) then
+		if e.prefix == "WAPPIT" and e.result == 0 and e.text:match("^([^~]*)") == kind and e.target and key(e.target) == key(to) then
 			out[#out + 1] = e
 		end
 	end
@@ -20,9 +20,9 @@ test("r32 i2: the captain's 8th crew member reaches the other members' crew list
 	local list = { { name = GUS, role = "helper", app = true } }
 	for i = 2, 7 do list[#list + 1] = { name = "Helper" .. string.char(64 + i) .. " Brown", role = "helper", app = false } end
 	list[#list + 1] = { name = HAL, role = "helper", app = true }
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, list) } })
-	local gus = w:addClient(GUS, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = crewSaved(GUS, {}, ANA) } })
-	local hal = w:addClient(HAL, { spot = "Orgrimmar", class = "PRIEST", saved = { Wuber = crewSaved(HAL, {}, ANA) } })
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = crewSaved(ANA, list) } })
+	local gus = w:addClient(GUS, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = crewSaved(GUS, {}, ANA) } })
+	local hal = w:addClient(HAL, { spot = "Orgrimmar", class = "PRIEST", saved = { Wappi = crewSaved(HAL, {}, ANA) } })
 	w:group({ ANA, GUS, HAL })
 	w:advance(3)
 	eq(#ana.W.Drive.char().crew, 8, "control: the captain holds 8 crew members")
@@ -46,7 +46,7 @@ end)
 
 test("r32 i2: a player who says Yes out of the group is whispered the crew list once", function()
 	local w = H.NewWorld({})
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, {}) } })
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = crewSaved(ANA, {}) } })
 	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK" })
 	w:advance(5)
 	ok(ana.W.Drive.OfferCrew(BEA), "offer sent")
@@ -54,7 +54,7 @@ test("r32 i2: a player who says Yes out of the group is whispered the crew list 
 	bea.W.Drive.AnswerOffer(ANA, true)
 	w:advance(5)
 	ok(ana.W.Drive.CrewEntry(key(BEA)), "control: Bea joined Ana's crew")
-	eq(#wubert(w, "CRW", BEA), 1, "Bea is whispered the crew list exactly once")
+	eq(#wappit(w, "CRW", BEA), 1, "Bea is whispered the crew list exactly once")
 	T.clean(w)
 end)
 
@@ -62,7 +62,7 @@ test("r32 i2: a 9th player who says Yes to a full crew is not left thinking she 
 	local w = H.NewWorld({})
 	local list = {}
 	for i = 1, 8 do list[#list + 1] = { name = "Helper" .. string.char(64 + i) .. " Brown", role = "helper", app = false } end
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, list) } })
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = crewSaved(ANA, list) } })
 	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK" })
 	w:advance(5)
 	ana.W.Drive.OfferCrew(BEA)

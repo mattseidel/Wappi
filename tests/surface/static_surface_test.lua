@@ -44,9 +44,9 @@ test("static surface: comments, long strings and strings holding ReloadUI() are 
 	eq(p[1].line, 8, "on the right line after a long comment and a long string")
 end)
 
-test("static surface: the fixture WuberFxOld gives the B4 and B5 findings with no test executing it", function()
-	local text = slurp(FX .. "/WuberFxOld/Old.lua")
-	local found = scanText(text, "WuberFxOld/Old.lua")
+test("static surface: the fixture WappiFxOld gives the B4 and B5 findings with no test executing it", function()
+	local text = slurp(FX .. "/WappiFxOld/Old.lua")
+	local found = scanText(text, "WappiFxOld/Old.lua")
 	-- B4: the compare of the IsEventRegistered answer, on the line "if reg == true" of B4old; B4fixed (issecretvalue first) is clean
 	local b4 = pick(found, "B4", "IsEventRegistered")
 	eq(#b4, 1, "one B4 finding (B4old; B4fixed is clean)")
@@ -59,8 +59,8 @@ test("static surface: the fixture WuberFxOld gives the B4 and B5 findings with n
 	eq(table.concat(ctx, ","), "onclick,plain,timer", "ReloadUI found in a click handler, by name and in a timer")
 	eq(#pick(found, "P", "CastSpellByName"), 1, "a protected call (CastSpellByName)")
 	-- the other classes
-	eq(#pick(found, "U", "WuberNoSuchApi"), 2, "an undocumented global, twice; the call behind its own type() test is G")
-	eq(#pick(found, "G", "WuberNoSuchApi"), 1, "guarded")
+	eq(#pick(found, "U", "WappiNoSuchApi"), 2, "an undocumented global, twice; the call behind its own type() test is G")
+	eq(#pick(found, "G", "WappiNoSuchApi"), 1, "guarded")
 	eq(#pick(found, "U", "C_Map.NoSuchThing"), 1, "an undocumented C_ function")
 	eq(#pick(found, "H", "InviteUnit"), 2, "the hardware-click name is listed (information)")
 end)
@@ -86,7 +86,7 @@ test("static surface: the real old ReloadUI shapes are found: Sheets.lua:707 in 
 	local gf = pick(scanText(slurp(FX .. "/real/GameFacts2.old-bda59bb.lua"), "GameFacts2.old"), "P", "ReloadUI")
 	eq(#gf, 1, "gfn(\"ReloadUI\") in the old GameFacts2.lua")
 	eq(gf[1].line, 197)
-	-- the timer shape (WuberLabBar Bar.lua:247) is not in this repository: the fixture WuberFxOld.B5timer stands for it (checked above, ctx "timer")
+	-- the timer shape (WappiLabBar Bar.lua:247) is not in this repository: the fixture WappiFxOld.B5timer stands for it (checked above, ctx "timer")
 end)
 
 test("static surface: the secret-compare peephole tells always-secret, conditional and checked answers apart", function()
@@ -144,7 +144,7 @@ test("static surface: apisurface.lua carries the secret kinds the generator used
 end)
 
 -- guard: current main code stays clean; the allow list is exact (a finding with no entry fails, an entry matching nothing fails)
-test("static surface: the whole addon (Wuber + Lab by their TOCs) has no P and no B4 finding left outside tests/surface/allow.lua", function()
+test("static surface: the whole addon (Wappi + Lab by their TOCs) has no P and no B4 finding left outside tests/surface/allow.lua", function()
 	local t0 = os.clock()
 	local found, stat = SS.run({ root = H.root })
 	ok(found, "the pass ran: " .. tostring(stat))

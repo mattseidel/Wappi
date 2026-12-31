@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Wuber effects: renders every flipbook and sprite in Wuber/Media/fx as 32-bit uncompressed
+"""Wappi effects: renders every flipbook and sprite in Wappi/Media/fx as 32-bit uncompressed
 TGA, plus previews for people (tools/fx_preview.png, tools/fx_portal_open.gif,
 tools/fx_crown.gif).
 
@@ -52,7 +52,7 @@ from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-OUT = os.path.join(ROOT, "Wuber", "Media", "fx")
+OUT = os.path.join(ROOT, "Wappi", "Media", "fx")
 WORK = "/tmp/fxr"
 GUTTER = 2
 RNG = np.random.default_rng(20261117)
@@ -1020,7 +1020,7 @@ ARCANE_GENERATORS = [
 def find_blender_cmd():
     """Return command prefix to run a bpy script: either plain Python (if bpy is installed)
     or Blender CLI (`blender --background --factory-startup --python`). No drive paths hardcoded."""
-    env_bin = os.environ.get("WUBER_BLENDER")
+    env_bin = os.environ.get("WAPPI_BLENDER")
     if env_bin and os.path.isfile(env_bin):
         return [env_bin, "--background", "--factory-startup", "--python"], True
     try:
@@ -1328,10 +1328,10 @@ def arcane_gifs(sheets):
 def make_arcane(argv):
     """python3 tools/make_fx.py --arcane [--arcane-dir DIR] [--rerender]:
     renders and packs arcane pack part 1 (dimensional rift, wisp swarm, title emblems, arcane tether,
-    hourglass of stars, portal key) into 6 TGA sheets in Wuber/Media/fx/ plus preview GIFs, leaving
+    hourglass of stars, portal key) into 6 TGA sheets in Wappi/Media/fx/ plus preview GIFs, leaving
     every other FX sheet untouched. Part 2 is tools/fx_arcane.py (--arcane2)."""
     rerender = "--rerender" in argv
-    arcane_dir = os.environ.get("WUBER_ARCANE_DIR") or os.path.join(tempfile.gettempdir(), "fxr_arcane")
+    arcane_dir = os.environ.get("WAPPI_ARCANE_DIR") or os.path.join(tempfile.gettempdir(), "fxr_arcane")
     if "--arcane-dir" in argv:
         idx = argv.index("--arcane-dir")
         if idx + 1 < len(argv):

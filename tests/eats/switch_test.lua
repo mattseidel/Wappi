@@ -1,8 +1,8 @@
--- Wuber Eats E1, the two off switches (design "Answer 1" A). The code switch: Eats.ENABLED = false on the first code line
--- of Wuber/Eats/Switch.lua and Eats registers nothing (no event, no W.NetKind, no frame named Wuber...Eats..., no saved
+-- Wappi Eats E1, the two off switches (design "Answer 1" A). The code switch: Eats.ENABLED = false on the first code line
+-- of Wappi/Eats/Switch.lua and Eats registers nothing (no event, no W.NetKind, no frame named Wappi...Eats..., no saved
 -- key starting "eats", no login function, no internal listener): the client is the same as one without the Eats files.
--- The saved switch: WuberDB.eatsOff (Settings "Wuber Eats: on/off", /wuber eats off | on) takes effect at once, no
--- reload, and fires EATS "off" / "on" for the later Eats modules; the card says "Wuber Eats is off (Settings)".
+-- The saved switch: WappiDB.eatsOff (Settings "Wappi Eats: on/off", /wappi eats off | on) takes effect at once, no
+-- reload, and fires EATS "off" / "on" for the later Eats modules; the card says "Wappi Eats is off (Settings)".
 -- Loaded by tests/run.lua with its helper table T (tests/eats/ is found by the folder sweep); lua tests/run.lua "eats switch"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -17,7 +17,7 @@ local SPY = "do local _, W = ... ; local t = { on = {}, login = 0, listen = {}, 
 	"W.OnLogin = function(...) if not t.done then t.login = t.login + 1 end return login(...) end ; " ..
 	"W.Listen = function(n, ...) if not t.done then t.listen[#t.listen + 1] = n end return listen(n, ...) end ; " ..
 	"W.NetKind = function(k, ...) if not t.done then t.kinds[#t.kinds + 1] = k end return nk(k, ...) end ; " ..
-	"on(\"ADDON_LOADED\", function() t.done = true end) end\n" -- (every file has loaded; Wuber's frame has the event already)
+	"on(\"ADDON_LOADED\", function() t.done = true end) end\n" -- (every file has loaded; Wappi's frame has the event already)
 
 local function events(c)
 	local set = {}
@@ -34,7 +34,7 @@ local function eatsFrames(c)
 	local out = {}
 	for _, f in ipairs(c.widgets) do
 		local n = T.S[f] and T.S[f].name
-		if type(n) == "string" and n:find("^Wuber") and n:lower():find("eats", 1, true) then out[#out + 1] = n end
+		if type(n) == "string" and n:find("^Wappi") and n:lower():find("eats", 1, true) then out[#out + 1] = n end
 	end
 	return out
 end
@@ -45,10 +45,10 @@ local function load(how)
 	local seen = { switch = 0, files = 0 }
 	local c = E.mage(w, T.TESTCHAR, { rewrite = function(addon, file, text)
 		-- (2.7.0) Stowaways loads after Eats: the spy counts Eats files only, so it stops where Stowaways starts
-		if addon == "Wuber" and file:gsub("/", "\\") == "Stow\\Core.lua" then
+		if addon == "Wappi" and file:gsub("/", "\\") == "Stow\\Core.lua" then
 			return "do local _, W = ... ; if W.eatsSpy then W.eatsSpy.done = true end end\n" .. text
 		end
-		if addon ~= "Wuber" or not E.isEats(file) then return text end
+		if addon ~= "Wappi" or not E.isEats(file) then return text end
 		seen.files = seen.files + 1
 		if how == "none" then return "" end
 		local f = (file:gsub("/", "\\")) -- (as the TOC spells it)
@@ -64,9 +64,9 @@ local function load(how)
 	return w, c, seen
 end
 
-test("eats switch: the TOC lists every Eats file after every other Wuber file", function()
-	local files = H.tocFiles("Wuber")
-	ok(files, "Wuber.toc reads")
+test("eats switch: the TOC lists every Eats file after every other Wappi file", function()
+	local files = H.tocFiles("Wappi")
+	ok(files, "Wappi.toc reads")
 	local firstEats, lastOther
 	for i, f in ipairs(files or {}) do
 		-- (2.7.0) the Stowaways block is a feature of its own and loads after Eats, and so do the feature folders (docs/FEATURES.md)
@@ -90,8 +90,8 @@ test("eats switch: ENABLED = false registers nothing: no event, no net kind, no 
 	eq(spy.login, 0, "W.OnLogin from Eats")
 	eq(table.concat(spy.listen, " "), "", "W.Listen from Eats")
 	eq(table.concat(spy.kinds, " "), "", "W.NetKind from Eats (no E, no O)")
-	eq(table.concat(eatsFrames(c), " "), "", "frames named Wuber...Eats...")
-	c:slash("/wuber eats off") -- the word is not known with Eats built out: Settings opens, nothing is saved
+	eq(table.concat(eatsFrames(c), " "), "", "frames named Wappi...Eats...")
+	c:slash("/wappi eats off") -- the word is not known with Eats built out: Settings opens, nothing is saved
 	w:advance(6)
 	for _, k in ipairs(E.keys(c.W.db)) do
 		ok(not k:lower():find("^eats") and not k:lower():find("%.eats"), "saved key " .. k)
@@ -104,9 +104,9 @@ test("eats switch: ENABLED = false registers nothing: no event, no net kind, no 
 	T.clean(w2)
 end)
 
-test("eats switch: eatsOff saved: the card says off; /wuber eats on turns it on at once and fires EATS on; off fires off", function()
+test("eats switch: eatsOff saved: the card says off; /wappi eats on turns it on at once and fires EATS on; off fires off", function()
 	local w = T.newWorld()
-	local c = E.mage(w, T.TESTCHAR, { saved = { Wuber = { eatsOff = true } } })
+	local c = E.mage(w, T.TESTCHAR, { saved = { Wappi = { eatsOff = true } } })
 	T.settle(w)
 	local Eats = c.W.Eats
 	ok(type(Eats) == "table", "W.Eats is there")
@@ -114,14 +114,14 @@ test("eats switch: eatsOff saved: the card says off; /wuber eats on turns it on 
 	eq(Eats.IsOn(), false, "Eats is off")
 	local card = E.card(c)
 	ok(card and not H.visible(card), "the card is hidden when off")
-	c:slash("/wuber eats on")
+	c:slash("/wappi eats on")
 	eq(Eats.IsOn(), true, "on at once, no reload")
 	eq(c.W.db.eatsOff, nil, "nothing saved for on (the default)")
 	local n, last = E.fired(c, "EATS")
 	ok(n >= 1, "EATS fired")
 	eq(last, "on", "EATS on")
 	eq(Eats.CardState(), "on", "the card's state")
-	c:slash("/wuber eats off")
+	c:slash("/wappi eats off")
 	eq(Eats.IsOn(), false, "off at once")
 	eq(c.W.db.eatsOff, true, "saved off")
 	n, last = E.fired(c, "EATS")
@@ -129,12 +129,12 @@ test("eats switch: eatsOff saved: the card says off; /wuber eats on turns it on 
 	ok(card and not H.visible(card), "the card hides again when off")
 	-- a second off fires nothing new
 	local before = E.fired(c, "EATS")
-	c:slash("/wuber eats off")
+	c:slash("/wappi eats off")
 	eq((E.fired(c, "EATS")), before, "off again: no second EATS")
 	T.clean(w)
 end)
 
-test("eats switch: the Settings row Wuber Eats: on/off flips the saved switch and fires EATS", function()
+test("eats switch: the Settings row Wappi Eats: on/off flips the saved switch and fires EATS", function()
 	local w = T.newWorld()
 	local c = E.mage(w, T.TESTCHAR)
 	T.settle(w)

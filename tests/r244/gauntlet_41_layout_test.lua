@@ -2,7 +2,7 @@
 -- Runs the hunt's own repro file in a fresh Lua (it exits 0 once fixed, 1 while the bug exists).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local LUA = os.getenv("WUBER_LUA") or "lua5.1"
+local LUA = os.getenv("WAPPI_LUA") or "lua5.1"
 
 test("gauntlet #41: the cost text of a flight-map price tag is never drawn off the screen (confirm page, window in the corner)", function()
 	local p = io.popen("cd " .. T.dir .. "/.. && " .. LUA .. " tests/hunt/repro/universal.layout--net-many--phone-confirm--place-fm_known--pos-corner-d74f93.lua 2>&1")

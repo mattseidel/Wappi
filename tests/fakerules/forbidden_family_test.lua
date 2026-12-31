@@ -37,7 +37,7 @@ end)
 
 test("#234 forbidden list: the fake client raises ADDON_ACTION_FORBIDDEN on the whole C_CombatLogSecure and C_PingSecure families", function()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" } })
 	local seen = 0
 	local f = c.env.CreateFrame("Frame")
 	f:RegisterEvent("ADDON_ACTION_FORBIDDEN")
@@ -61,7 +61,7 @@ end)
 
 test("#234 forbidden list: GetForbiddenObjectTable and C_TooltipComparison.CompareItem raise", function()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" } })
 	for _, path in ipairs({ { "GetForbiddenObjectTable" }, { "C_TooltipComparison", "CompareItem" } }) do
 		local fn = walk(c.env, path)
 		ok(type(fn) == "function", table.concat(path, ".") .. " exists in the fake")
@@ -78,7 +78,7 @@ test("#234 forbidden list: ReloadUI is banned in the sources and blocked (record
 	ok(f, "ReloadUI is on tools/forbidden.lua")
 	eq(f and f.fake, false, "check.lua bans the name; the fake keeps its own blocked-and-recorded answer")
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" } })
 	c.env.ReloadUI()
 	w:advance(1)
 	eq(#(c.reloadForbidden or {}), 1, "the call is recorded")
@@ -96,7 +96,7 @@ end
 
 test("#234 protected methods: a violation on a protected frame in combat, none out of combat or on a plain frame", function()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" } })
 	local b = secureButton(c)
 	local plain = c.env.CreateFrame("Frame", "PlainProbe234", c.env.UIParent)
 	local calls = { function(f) f:SetFrameLevel(5) end, function(f) f:SetFrameStrata("HIGH") end, function(f) f:EnableKeyboard(false) end,
@@ -117,7 +117,7 @@ end)
 
 test("#234 protected methods: the cooldown family on a protected cooldown in combat is a violation", function()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" } })
 	-- a cooldown holding a secure button is protected as every frame that holds one is
 	local cd = c.env.CreateFrame("Cooldown", nil, c.env.UIParent)
 	c.env.CreateFrame("Button", "SecCd234", cd, "SecureActionButtonTemplate")

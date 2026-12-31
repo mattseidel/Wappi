@@ -8,7 +8,7 @@ local P, R = X.P, X.R
 local LEAD, CAP, SECOND = "Lea Dorn", T.CAL, T.BEA
 local AWAY = { "Raider Ra", "Raider Rb", "Raider Rc" }
 
--- a raid of ten: a Warlock with assist runs the summons, a second Warlock has Wuber too, three raiders are far away
+-- a raid of ten: a Warlock with assist runs the summons, a second Warlock has Wappi too, three raiders are far away
 local function scene(o)
 	o = o or {}
 	local w = T.newWorld()
@@ -135,7 +135,7 @@ test("slots-raid: the click casts on the raider the button names; the second War
 	local cast = {}
 	for _, c in ipairs({ s.d, s.second }) do
 		if c ~= s.d then T.openDrive(c) c.W.UI.ShowDrive("console") s.w:advance(1) end
-		local big = c.env.WuberDriveButton
+		local big = c.env.WappiDriveButton
 		local words
 		R.wait(s.w, 40, c.player.name .. ": a summon is due", function() words = P.plain(big.title:GetText() or "") return words:find("^Summon ") end)
 		c:clickOn(c.W.UI.DriveSlot())

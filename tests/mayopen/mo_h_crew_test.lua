@@ -5,7 +5,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local L = assert(loadfile(T.dir .. "/mayopen/lib.lua"))(T)
 
 local function offer(c) c.W.Fire("DRIVE_OFFER", "CaptainOne", "Orgrimmar") end
-local function card(c) return rawget(c.env, "WuberCrewOffer") end
+local function card(c) return rawget(c.env, "WappiCrewOffer") end
 
 -- guard: a free moment shows it at once (passes before the change)
 test("mayopen h: P7 guard: the crew offer shows at once when nothing holds it", function()

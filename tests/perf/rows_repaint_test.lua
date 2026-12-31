@@ -1,5 +1,5 @@
 -- From the garage's search (2.7.0): a queue row's layout leaves a region that is already in place alone, and reads each
--- size and shown state once per paint (Wuber/UI/Driver/Rows.lua, fitRow). What must not change: a row painted through
+-- size and shown state once per paint (Wappi/UI/Driver/Rows.lua, fitRow). What must not change: a row painted through
 -- many states lands every region exactly where a row painted once does. What must change: fewer game calls per repaint.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -27,12 +27,12 @@ end
 local MSG = "any summons to Loch Modan please, I can pay well"
 local STEPS = {
 	{ c = { name = "Dan Rider", state = "joined", source = "whisper", at = 955 } },
-	{ c = { name = "Dan Rider", state = "joined", source = "wuber", at = 955 }, rides = 3, getapp = "ok" }, -- chips
+	{ c = { name = "Dan Rider", state = "joined", source = "wappi", at = 955 }, rides = 3, getapp = "ok" }, -- chips
 	{ c = { name = "Zep Ashrender", state = "lead", source = "public", msg = MSG, at = 955 }, rides = 1, reply = "sent", replyBtn = "live", getapp = "queued" },
 	{ c = { name = "Zep Ashrender", state = "lead", source = "public", msg = MSG, at = 955, heardVia = "Somebody-Else" }, replyBtn = "grey" },
 	{ c = { name = "Mo", state = "arrived", source = "whisper", price = 5000, paid = 0, at = 955 }, flat = true }, -- the owes tag
 	{ c = { name = "Mo", state = "arrived", source = "whisper", price = 5000, paid = 0, at = 955 }, flat = true, rides = 2, getapp = "ok" },
-	{ c = { name = "Averyveryveryverylongridername", state = "waiting", source = "wuber", at = 955 }, rides = 4 },
+	{ c = { name = "Averyveryveryverylongridername", state = "waiting", source = "wappi", at = 955 }, rides = 4 },
 	{ raid = { name = "Ivy Moss", asked = 990, state = "queued", tries = 0 } },
 	{ c = { name = "Dan Rider", state = "joined", source = "whisper", at = 955 } }, -- the chips gone again
 }

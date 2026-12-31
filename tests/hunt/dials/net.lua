@@ -1,13 +1,13 @@
 -- The hunt's NET dial (owner RIDE): the network of OTHER drivers when the check starts.
 --   none     no driver at all (but me, when I drive)
---   one      (default) one open [Wuber] driver at Ratchet, 50s
+--   one      (default) one open [Wappi] driver at Ratchet, 50s
 --   many     8 open drivers at 8 places, prices from 20s to 5g (the order is seeded)
 --   layers   3 drivers, 2 of them on another copy of the channel (Forever's internal realms: World:splitChannel /
 --            channelCopy, on "Realm 6" of the same ruleset): their beacons never reach me; the first posts its tagged
---            [Wuber] advert in Trade (as its Advertise click does), so the whisper fallback can find it
+--            [Wappi] advert in Trade (as its Advertise click does), so the whisper fallback can find it
 --   late     one driver, and every addon message (everyone's) arrives 0.1 to 3 s late (one sender's stay in order;
 --            different senders' cross)
---   oldpeer  one driver on the installed round-one Wuber (tests/round1/Wuber, version 1.0.0)
+--   oldpeer  one driver on the installed round-one Wappi (tests/round1/Wappi, version 1.0.0)
 -- For a rider these are the drivers to ride with: ctx.peers.driver is the first (the one the ride dial books).
 -- For a Warlock, a runner or a crew member they are rivals (ctx.peers.rivals); the customer is the ride dial's.
 -- Facts: drivers = { { name, dest, price, copy, version } }, netDrivers (how many), lateMessages (true for late).
@@ -48,7 +48,7 @@ local function addDrivers(ctx, list)
 	for i, d in ipairs(list) do
 		local o = { spot = d.spot, class = "WARLOCK", shards = 10, money = 100000 }
 		if d.copy then o.channelCopy, o.realm = d.copy, OTHER_REALM end
-		if d.old then o.addonDirs = { Wuber = ctx.H.ADDONS.Wuber1 } end
+		if d.old then o.addonDirs = { Wappi = ctx.H.ADDONS.Wappi1 } end
 		ctx.w:addClient(names[i], o)
 		ctx.facts.drivers[i] = { name = names[i], dest = d.spot, price = d.price, copy = d.copy, version = d.old and "1.0.0" or nil,
 			advert = d.advert }
@@ -125,13 +125,13 @@ end
 
 Hunt.dial{
 	name = "net",
-	about = "the other drivers on the network: none, one, many, on other realm copies, slow messages, an old Wuber",
+	about = "the other drivers on the network: none, one, many, on other realm copies, slow messages, an old Wappi",
 	phase = 50,
 	default = "one",
 	values = {
 		{ id = "none", about = "no driver anywhere (but me, when I drive)",
 			world = function(ctx) ctx.facts.drivers, ctx.facts.netDrivers = {}, 0 end },
-		{ id = "one", about = "one open [Wuber] driver at Ratchet for 50s",
+		{ id = "one", about = "one open [Wappi] driver at Ratchet for 50s",
 			world = function(ctx) addDrivers(ctx, { { spot = "Ratchet", price = 5000 } }) end,
 			apply = openDrivers },
 		{ id = "many", about = "8 open drivers at 8 places, 20s to 5g",
@@ -145,7 +145,7 @@ Hunt.dial{
 				addDrivers(ctx, list)
 			end,
 			apply = openDrivers },
-		{ id = "layers", about = "3 drivers, 2 on another copy of the channel (another internal realm); one of those posts its [Wuber] advert",
+		{ id = "layers", about = "3 drivers, 2 on another copy of the channel (another internal realm); one of those posts its [Wappi] advert",
 			world = function(ctx)
 				addDrivers(ctx, { { spot = "Ratchet", price = 5000, copy = "B", advert = true }, { spot = "Crossroads", price = 4000 },
 					{ spot = "Undercity", price = 6000, copy = "B" } })
@@ -157,7 +157,7 @@ Hunt.dial{
 				addDrivers(ctx, { { spot = "Ratchet", price = 5000 } })
 			end,
 			apply = openDrivers },
-		{ id = "oldpeer", about = "one driver on the round-one Wuber (1.0.0)",
+		{ id = "oldpeer", about = "one driver on the round-one Wappi (1.0.0)",
 			world = function(ctx) addDrivers(ctx, { { spot = "Ratchet", price = 5000, old = true } }) end,
 			apply = openDrivers },
 	},

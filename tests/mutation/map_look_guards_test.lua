@@ -19,7 +19,7 @@ local function world(o)
 	return w, r, r.W.Mod("Net.Discovery")
 end
 
--- guards Wuber/Net/Discovery.lua, Mod.mapMay: "if spent then map.left = map.left - 1 end"
+-- guards Wappi/Net/Discovery.lua, Mod.mapMay: "if spent then map.left = map.left - 1 end"
 test("mutation net: the world map alone asks at most three drivers for their lists, an open window as many as before", function()
 	local w, r, D = world()
 	r.W.drivers = {}
@@ -39,7 +39,7 @@ test("mutation net: the world map alone asks at most three drivers for their lis
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua, mapNoTable: "if map.tries < NETK.MAP_TRIES then"
+-- guards Wappi/Net/Discovery.lua, mapNoTable: "if map.tries < NETK.MAP_TRIES then"
 test("mutation net: a map that stays open where nobody answers asks three times, then once in about two minutes", function()
 	local w, r, D = world()
 	r.W.drivers = {}
@@ -56,7 +56,7 @@ test("mutation net: a map that stays open where nobody answers asks three times,
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Discovery.lua, listOld: "fresh < NETK.MAP_FRESH"
+-- guards Wappi/Net/Discovery.lua, listOld: "fresh < NETK.MAP_FRESH"
 test("mutation net: the map looks when two drivers were heard in the last minute, and not when three were", function()
 	for _, n in ipairs({ 2, 3 }) do
 		local w, r, D = world({ driver = true })
@@ -66,7 +66,7 @@ test("mutation net: the map looks when two drivers were heard in the last minute
 		local _, row = next(r.W.drivers)
 		ok(row, "control: a driver was found")
 		w:advance(150)
-		ok(r.W.Mod("Net.ChannelSlots").role() == nil, "control: Wuber is not in use")
+		ok(r.W.Mod("Net.ChannelSlots").role() == nil, "control: Wappi is not in use")
 		local list = {}
 		for i = 1, n do
 			local d = {}
@@ -82,7 +82,7 @@ test("mutation net: the map looks when two drivers were heard in the last minute
 	end
 end)
 
--- guards Wuber/Net/Discovery.lua, mapStep: "t - map.lookAt >= (next(W.drivers) == nil and NETK.MAP_LISTEN or NETK.MAP_HEAR)"
+-- guards Wappi/Net/Discovery.lua, mapStep: "t - map.lookAt >= (next(W.drivers) == nil and NETK.MAP_LISTEN or NETK.MAP_HEAR)"
 test("mutation net: the map listens five seconds before it asks anybody", function()
 	local w, r, D = world()
 	r.W.drivers = {}

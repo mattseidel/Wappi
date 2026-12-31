@@ -47,7 +47,7 @@ local SWITCHES = {
 	{ "drive.watchPublic", true, { "opts", "watchPublic" } },
 	{ "drive.watchBounty", true, { "opts", "watchBounty" } },
 	{ "drive.skipLowOffers", true, { "opts", "skipLowOffers" } },
-	{ "drive.wuberHourAuto", false, { "char", "wuberHourAuto" } },
+	{ "drive.wappiHourAuto", false, { "char", "wappiHourAuto" } },
 	{ "drive.autoPause", true, { "opts", "autoPause" } },
 	{ "drive.awayGuard", true, { "opts", "awayGuard" } },
 	{ "starter", true, { "char", "starter" } },
@@ -88,7 +88,7 @@ test("setdriving data: no row of the Driving pages is lost, and each stands for 
 		local r = rows[s[1]]
 		ok(r and r.kind == "switch", s[1] .. " is a switch of the page")
 		eq(r and r.on, s[2], s[1])
-		-- (3.0.0) these say only what Wuber does by itself: their rows stand for who changed them
+		-- (3.0.0) these say only what Wappi does by itself: their rows stand for who changed them
 		eq(r and r.hidden and true or false, s[5] == nil and ({ ["drive.skipLowOffers"] = true, ["drive.remindPay"] = true, ["drive.needShards"] = true, ["drive.clickersOffline"] = true })[s[1]] or false, s[1] .. ": is its row there")
 		eq(Pages.Value(s[1]), s[2], s[1] .. " (Value)")
 	end
@@ -128,7 +128,7 @@ test("setdriving data: choices, numbers and typed words are saved as they were",
 	put("drive.whisperMode", "box") eq(o.whisperMode, "box")
 	o.whisperMode = "macro" eq(Pages.Value("drive.whisperMode"), "auto", "the old macro way is the button")
 	for _, k in ipairs({ "busyWhisper", "mailWhisper" }) do
-		for _, v in ipairs({ "wuber", "none", "all" }) do put("drive." .. k, v) eq(o[k], v) eq(Pages.Value("drive." .. k), v) end
+		for _, v in ipairs({ "wappi", "none", "all" }) do put("drive." .. k, v) eq(o[k], v) eq(Pages.Value("drive." .. k), v) end
 	end
 	put("drive.kickAfter", "now") eq(o.kickAfter, true) eq(o.kickNow, true)
 	put("drive.kickAfter", "full") eq(o.kickAfter, true) eq(o.kickNow, false)
@@ -148,7 +148,7 @@ test("setdriving data: choices, numbers and typed words are saved as they were",
 	put("drive.adChannels", "trade") ok(Pages.Value("drive.adChannels"):find("trade", 1, true))
 	put("drive.ritual", "Ritual") eq(o.ritual, "Ritual")
 	put("drive.regularsAfter", "5") put("drive.regularsOff", " 10 ") eq(W.Char().regulars.after, 5) eq(W.Char().regulars.off, 10)
-	put("drive.onScreen", "wuber") eq(W.db.drive.button.shown, false)
+	put("drive.onScreen", "wappi") eq(W.db.drive.button.shown, false)
 	put("drive.onScreen", "always") eq(W.db.drive.button.shown, true) eq(W.db.drive.button.keepClosed, true)
 	put("drive.onScreen", "waiting") eq(W.db.drive.button.keepClosed, false)
 	put("drive.scale", 1.5) eq(DR.Scale(), 1.5)
@@ -168,9 +168,9 @@ test("setdriving data: the lowest price is one box: empty skips lower offers, a 
 	local o = W.Drive.opts()
 	local function put(v) return UI.Act(Pages, "set", { id = "drive.lowestPrice", value = v }) end
 	local r = rowsOf(Pages)["drive.lowestPrice"]
-	ok(not r.locked, "it can be used as Wuber comes")
+	ok(not r.locked, "it can be used as Wappi comes")
 	eq(r.sub, "Empty: lower offers are skipped.", "and says what empty does")
-	eq(r.note, "Wuber's lowest fare is " .. W.Money(W.MIN_PRICE) .. ", except during WUBER HOUR.", "the lowest fare stands under the box")
+	eq(r.note, "Wappi's lowest fare is " .. W.Money(W.MIN_PRICE) .. ", except during WAPPI HOUR.", "the lowest fare stands under the box")
 	eq(o.skipLowOffers, true)
 	put("1g 50s") eq(W.Char().lowestPrice, 15000) eq(o.skipLowOffers, false, "a price is taken down to")
 	eq(rowsOf(Pages)["drive.skipLowOffers"].hidden, true, "no second row for it")

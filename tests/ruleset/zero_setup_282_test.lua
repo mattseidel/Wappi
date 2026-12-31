@@ -1,6 +1,6 @@
--- 2.8.2: nobody has to pick a realm type. The game names no realm on WoW Forever; Wuber knows a server's realm type from
--- the player's pick, its memory, the founders' servers, the Wuber Helper's servers table (WuberHelperData.servers), what
--- 3 or more other Wuber players on the same server id said (D field 32, Q field 9), or the Helper's one list; only when
+-- 2.8.2: nobody has to pick a realm type. The game names no realm on WoW Forever; Wappi knows a server's realm type from
+-- the player's pick, its memory, the founders' servers, the Wappi Helper's servers table (WappiHelperData.servers), what
+-- 3 or more other Wappi players on the same server id said (D field 32, Q field 9), or the Helper's one list; only when
 -- none knows it, a row on Ride home asks (3.0.0: never a card by itself). A guess is never sent on, never saved as
 -- this character's or this server's own type, and never beats the player's own pick.
 -- Loaded by tests/run.lua with its helper table T.
@@ -9,11 +9,11 @@ local test, eq, ok = T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 local Row = assert(loadfile(T.dir .. "/ruleset/realm_row.lua"))()(T)
 
--- A client on server id `server` whose game names no realm. opts.driver: a Warlock; opts.db: the account's WuberDB.
+-- A client on server id `server` whose game names no realm. opts.driver: a Warlock; opts.db: the account's WappiDB.
 local function add(w, name, server, opts)
 	opts = opts or {}
 	local c = w:addClient(name, { spot = opts.spot or "Orgrimmar", class = opts.driver and "WARLOCK" or "MAGE",
-		money = 100000, realm = "", saved = opts.db and { Wuber = opts.db } or nil, allowMissing = true })
+		money = 100000, realm = "", saved = opts.db and { Wappi = opts.db } or nil, allowMissing = true })
 	local old = c.env.UnitGUID
 	c.env.UnitGUID = function(unit)
 		if unit == "player" then return "Player-" .. server .. "-0A1B2C3D" end
@@ -102,7 +102,7 @@ test("zero setup 282: the player's own pick is never overridden by claims or the
 	local W = c.W
 	eq(W.SetRuleset("EU-PvE"), true)
 	eq(W.RealmClaimTag(), "A7104", "a pick is claimed to others, with this server id")
-	c.env.WuberHelperData = { v = 1, made = 1, servers = { [7104] = "EU-HC" } }
+	c.env.WappiHelperData = { v = 1, made = 1, servers = { [7104] = "EU-HC" } }
 	for _, k in ipairs({ "A One", "A Two", "A Three", "A Four" }) do W.HeardRealmClaim(k, "B7104") end
 	eq(W.Ruleset(), "EU-PvE", "the pick stands")
 	eq(W.RulesetSource(), "chosen")
@@ -120,23 +120,23 @@ test("zero setup 282: the founders' servers are known and claimed; the Helper's 
 
 	local h = add(w, "Helper Rider", 7201)
 	settle(w)
-	h.env.WuberHelperData = { v = 1, made = 1, servers = { [7201] = "US-RP" } }
+	h.env.WappiHelperData = { v = 1, made = 1, servers = { [7201] = "US-RP" } }
 	h.W.db.serverRulesetHeard = { [7201] = "EU-PvP" }
 	eq(h.W.Ruleset(), "US-RP", "the Helper's servers table (3+ installs agree) goes before players heard")
 	eq(h.W.RulesetSource(), "helper")
 	eq(h.W.RulesetKnown(), nil)
 	eq(h.W.RealmClaimTag(), nil, "never claimed to others")
-	h.env.WuberHelperData = { v = 1, made = 1 }
+	h.env.WappiHelperData = { v = 1, made = 1 }
 	eq(h.W.Ruleset(), "EU-PvP", "with no Helper entry: the players heard")
 
 	local l = add(w, "List Rider", 7202)
 	settle(w)
-	l.env.WuberHelperData = { v = 1, made = 1, ["EU-PvP"] = { A = {} } }
+	l.env.WappiHelperData = { v = 1, made = 1, ["EU-PvP"] = { A = {} } }
 	eq(l.W.Ruleset(), "EU-PvP", "the Helper's one list: the player's own pick in the Helper")
 	eq(l.W.RulesetSource(), "helperlist")
-	l.env.WuberHelperData = { v = 1, made = 1, ["EU-PvP"] = { A = {} }, ["EU-PvE"] = { H = {} } }
+	l.env.WappiHelperData = { v = 1, made = 1, ["EU-PvP"] = { A = {} }, ["EU-PvE"] = { H = {} } }
 	eq(l.W.Ruleset(), nil, "lists for two types: no guess")
-	l.env.WuberHelperData = { v = 1, made = 1, servers = { [7202] = "EU-Mythic" } }
+	l.env.WappiHelperData = { v = 1, made = 1, servers = { [7202] = "EU-Mythic" } }
 	eq(l.W.Ruleset(), nil, "a value that is no realm type counts for nothing")
 	clean(w)
 end)
@@ -146,7 +146,7 @@ test("zero setup 282: the wire carries a known type only; older clients read the
 	local known = drivers(w, 1, 7301, "EU-PvP", "Known")[1]
 	local guess = add(w, "Guess Driver", 7302, { driver = true })
 	settle(w)
-	guess.env.WuberHelperData = { v = 1, made = 1, servers = { [7302] = "EU-PvP" } }
+	guess.env.WappiHelperData = { v = 1, made = 1, servers = { [7302] = "EU-PvP" } }
 	guess.W.SetDriving(true)
 	w:advance(10)
 	local B = known.W.Mod("Net.Beacons")
@@ -311,7 +311,7 @@ test("zero setup 282: when the game names the realm again, the name decides and 
 	r.W.Ping()
 	w:advance(30)
 	eq(r.W.RulesetSource(), "peers", "a guess while the game names nothing")
-	r.env.GetRealmName = function() return "Wuber EU PvE" end
+	r.env.GetRealmName = function() return "Wappi EU PvE" end
 	eq(r.W.Ruleset(), "EU-PvE", "the name decides")
 	eq(r.W.RulesetSource(), "named")
 	eq(r.W.RulesetKnown(), "EU-PvE", "known")

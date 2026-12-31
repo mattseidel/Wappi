@@ -64,7 +64,7 @@ for _, lang in ipairs({ "enUS", unpack(LANGS) }) do
 		end
 	end)
 
-	test("v3 messages box: opened and saved untouched, every whisper stays Wuber's own, " .. lang, function()
+	test("v3 messages box: opened and saved untouched, every whisper stays Wappi's own, " .. lang, function()
 		for _, crew in ipairs(CREWS) do
 			local w, W, DR, Mod = driver(lang, crew)
 			local before = {}
@@ -110,7 +110,7 @@ for _, lang in ipairs({ "enUS", unpack(LANGS) }) do
 	end)
 end
 
-test("v3 messages box: a summoner chosen while the box is open: not touched is still Wuber's", function()
+test("v3 messages box: a summoner chosen while the box is open: not touched is still Wappi's", function()
 	local w, W, DR, Mod = driver("deDE", CREWS[1])
 	-- (3.0.0: the offer. The greeting names who casts anyway, whoever is chosen)
 	local text = open(w, Mod, "offer")
@@ -129,7 +129,7 @@ test("v3 messages box: the line about the gold names the driver, never \"me\"", 
 		local w, W, DR, Mod = driver(lang, CREWS[3])
 		open(w, Mod, "greet")
 		Mod.Acts.typed(DR.TEMPLATES.greet)
-		eq(editor(Mod).payee, W.Lf("%s takes the gold, so Wuber uses its own words.", DR.ShortOf(W.myKey)), lang)
+		eq(editor(Mod).payee, W.Lf("%s takes the gold, so Wappi uses its own words.", DR.ShortOf(W.myKey)), lang)
 		T.clean(w)
 	end
 end)

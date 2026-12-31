@@ -1,7 +1,7 @@
 
--- r32 m: AUD-92: another addon takes over driving (WuberAPI.SetDriver) while Wuber's big button is on
+-- r32 m: AUD-92: another addon takes over driving (WappiAPI.SetDriver) while Wappi's big button is on
 -- screen (keepClosed): Drive.Button's PROVIDER listener only re-binds the key and never re-places the
--- button, so it stays on screen although Wuber's engine is now off.
+-- button, so it stays on screen although Wappi's engine is now off.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -18,15 +18,15 @@ local function setup()
 	return w, d, W, DR
 end
 
-test("r32 m: AUD-92: when another driver addon takes over, Wuber's big button leaves the screen", function()
+test("r32 m: AUD-92: when another driver addon takes over, Wappi's big button leaves the screen", function()
 	local w, d, W, DR = setup()
-	local b = d.env.WuberDriveButton
-	ok(b:IsShown() and DR.Lock() == nil and DR.Active(), "control: the big button is on screen and Wuber's engine runs")
-	d.env.WuberAPI.SetDriver({ name = "Other Driver", beacon = function() return nil end })
+	local b = d.env.WappiDriveButton
+	ok(b:IsShown() and DR.Lock() == nil and DR.Active(), "control: the big button is on screen and Wappi's engine runs")
+	d.env.WappiAPI.SetDriver({ name = "Other Driver", beacon = function() return nil end })
 	w:advance(10)
-	eq(DR.Lock(), "provider", "control: Wuber's engine is now locked by the provider")
+	eq(DR.Lock(), "provider", "control: Wappi's engine is now locked by the provider")
 	ok(not DR.Active(), "control: the engine is off")
-	ok(not b:IsShown(), "10 s after another addon took over driving, Wuber's big button is still on screen (Lock = " .. tostring(DR.Lock()) .. ", engine off)")
+	ok(not b:IsShown(), "10 s after another addon took over driving, Wappi's big button is still on screen (Lock = " .. tostring(DR.Lock()) .. ", engine off)")
 	T.clean(w)
 end)
 

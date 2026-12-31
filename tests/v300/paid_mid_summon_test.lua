@@ -1,4 +1,4 @@
--- 3.0.0: a rider without Wuber pays the captain in the riders' town while their summon is on its way (the cast runs, or the box is up).
+-- 3.0.0: a rider without Wappi pays the captain in the riders' town while their summon is on its way (the cast runs, or the box is up).
 -- Their gold is for that summon: when it fails they are summoned again, and when they leave and come back they are still owed it.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -9,7 +9,7 @@ local STONE, TOWN = "Ratchet", "Orgrimmar"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function row(c, name) return c.W.Drive.customers[key(name)] end
-local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WuberDriveButton) end
+local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WappiDriveButton) end
 local function untilTrue(w, secs, what, fn)
 	for _ = 1, secs * 4 do if fn() then return end w:advance(0.25) end
 	ok(fn(), what)
@@ -19,9 +19,9 @@ end
 local function setup()
 	local w = H.NewWorld()
 	local bob, cam = { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false }
-	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Wuber = { chars = { [key(ANA)] = { captain = "", wizard = true,
+	local ana = w:addClient(ANA, { spot = TOWN, class = "MAGE", saved = { Wappi = { chars = { [key(ANA)] = { captain = "", wizard = true,
 		price = 10000, summoners = { key(BEA) }, crew = { { name = BEA, role = "lock", app = true }, bob, cam } } } } } })
-	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(BEA)] = { captain = ANA,
+	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wappi = { chars = { [key(BEA)] = { captain = ANA,
 		wizard = true, price = 10000, crew = { { name = ANA, role = "helper", app = true }, bob, cam } } } } } })
 	w:addBot(BOB, { spot = STONE, class = "WARRIOR" })
 	w:addBot(CAM, { spot = STONE, class = "WARRIOR" })
@@ -36,7 +36,7 @@ end
 local function join(w, ana)
 	w:botWhisper(DAN, ana, "summon to Ratchet pls")
 	untilTrue(w, 40, "Dan joins", function()
-		if not w:player(DAN).group and tostring(ana.env.WuberDriveButton.title:GetText()):find("nvite") then press(ana) end
+		if not w:player(DAN).group and tostring(ana.env.WappiDriveButton.title:GetText()):find("nvite") then press(ana) end
 		return w:player(DAN).group and row(ana, DAN) and row(ana, DAN).state == "joined"
 	end)
 	w:advance(3)
@@ -180,7 +180,7 @@ test("v300 paid before the summon and gone, the Warlock's window did not see it:
 	T.clean(w)
 end)
 
-test("v300 paid before the summon and gone, with Wuber: every window of the crew notes the gold, as for a rider without", function()
+test("v300 paid before the summon and gone, with Wappi: every window of the crew notes the gold, as for a rider without", function()
 	local w, ana, bea = setup()
 	local EVE = "Eve Moss"
 	local eve = w:addClient(EVE, { spot = TOWN, class = "MAGE", money = 900000 })
@@ -188,7 +188,7 @@ test("v300 paid before the summon and gone, with Wuber: every window of the crew
 	untilTrue(w, 90, "Eve lists Ana", function() local d = eve.W.drivers[key(ANA)] return d and d.state == "open" end)
 	ok(eve.W.RequestRide(key(ANA)), "asked")
 	untilTrue(w, 40, "Eve joins", function()
-		if not w:player(EVE).group and tostring(ana.env.WuberDriveButton.title:GetText()):find("nvite") then press(ana) end
+		if not w:player(EVE).group and tostring(ana.env.WappiDriveButton.title:GetText()):find("nvite") then press(ana) end
 		return w:player(EVE).group and row(ana, EVE) and row(ana, EVE).state == "joined" and row(bea, EVE)
 	end)
 	w:advance(5)

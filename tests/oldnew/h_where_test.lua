@@ -1,5 +1,5 @@
 -- The same messages as main: Simple mode's "Where to?" page and a driver the rider only knows from another driver's list. The
--- rider's Wuber asks that driver, so that "Summon me" is there. The page asks as well: the one place where the engine reads a
+-- rider's Wappi asks that driver, so that "Summon me" is there. The page asks as well: the one place where the engine reads a
 -- screen (Net/RingRider.lua, whereScreen). Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
 local T = ...
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
@@ -22,7 +22,7 @@ local function whereTo(lost) return function(w)
 	P.open(w, d2)
 	local send, gone = w.sendAddon, 0
 	w.sendAddon = function(self, c, prefix, text, chat, to, ...)
-		if lost and gone == 0 and prefix == "WUBER" and chat == "WHISPER" and c.player.name == P.SECOND and P.key(to) == P.key(P.RIDER) and text:match("^D~") then gone = 1 return 0 end
+		if lost and gone == 0 and prefix == "WAPPI" and chat == "WHISPER" and c.player.name == P.SECOND and P.key(to) == P.key(P.RIDER) and text:match("^D~") then gone = 1 return 0 end
 		return send(self, c, prefix, text, chat, to, ...)
 	end
 	P.idle(w, lost and 100 or 60)
@@ -30,7 +30,7 @@ local function whereTo(lost) return function(w)
 	P.answer(w, r)
 	r:clickText(r.W.PlaceLabel(PLACE)) -- the tile
 	w:advance(1)
-	P.clickWords(r, "Summon me", "WuberRequestButton")
+	P.clickWords(r, "Summon me", "WappiRequestButton")
 	w:advance(0.3)
 	eq(r.W.Booking.State().place, PLACE, "booked")
 	P.finish(w, d2, r, 11000, 5)

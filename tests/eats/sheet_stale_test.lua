@@ -1,4 +1,4 @@
--- Wuber Eats E5: when a kind disappears from the order sheet (e.g. a 2.6.0 Mage runs out of water),
+-- Wappi Eats E5: when a kind disappears from the order sheet (e.g. a 2.6.0 Mage runs out of water),
 -- any stacks already selected for that kind are zeroed so they are not ordered unseen.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats sheet stale"
 local T = ...

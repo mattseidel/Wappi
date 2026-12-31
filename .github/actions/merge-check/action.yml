@@ -2,7 +2,7 @@ name: merge-check
 description: Prints which commit this job tests and warns when the tested pull request merge is based on an old tip of the base branch. Only prints; fails only when "expect" is given and the checked-out commit is not that commit.
 inputs:
   event:
-    description: the event of Wuber's own run (default github.event_name; the reusable heavy checks pass it, because in the overflow repository github.* is that repository's run)
+    description: the event of Wappi's own run (default github.event_name; the reusable heavy checks pass it, because in the overflow repository github.* is that repository's run)
     required: false
     default: ""
   pr-head:

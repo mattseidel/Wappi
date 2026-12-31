@@ -4,7 +4,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local TL = dofile(T.dir .. "/../tools/preview/textlayout.lua")
-local POP = "Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Medium.ttf"
+local POP = "Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Medium.ttf"
 
 test("preview text: the fake game keeps its simple text rule in the tests (no real font metrics)", function()
 	eq(H.textMetrics, nil, "H.textMetrics (only tour.lua turns it on)")

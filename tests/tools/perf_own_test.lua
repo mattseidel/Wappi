@@ -1,9 +1,9 @@
--- tools/perf-audit.lua --own counts the garbage made while Wuber's code is running, apart from the fake game's. Each test
+-- tools/perf-audit.lua --own counts the garbage made while Wappi's code is running, apart from the fake game's. Each test
 -- here plants something in a copy of the addon and measures it with the real tool (a one-minute rider session). And the
 -- addon's loadstring: what it makes runs in the addons' globals, never in the real ones. Loaded by tests/run.lua.
 local T = ...
 local H, eq, ok = T.H, T.eq, T.ok
-local LUA = os.getenv("WUBER_LUA") or "lua5.1"
+local LUA = os.getenv("WAPPI_LUA") or "lua5.1"
 local root = T.dir .. "/.."
 local windows = package.config:sub(1, 1) == "\\"
 
@@ -25,7 +25,7 @@ end
 local temp = (os.getenv("TEMP") or os.getenv("TMPDIR") or os.getenv("TMP") or "/tmp"):gsub("\\", "/"):gsub("/+$", "")
 local unique = os.tmpname()
 os.remove(unique) -- only the name is wanted; on Windows tmpname makes a file in the drive root
-local mine = temp .. "/wuber-perf-own-" .. os.time() .. "-" .. (tostring({}):gsub("%W", "")) .. "-"
+local mine = temp .. "/wappi-perf-own-" .. os.time() .. "-" .. (tostring({}):gsub("%W", "")) .. "-"
 	.. ((unique:gsub("\\", "/"):match("([^/]*)$")):gsub("%W", ""))
 local tests, base, copied = 0, nil, false -- the running test's folder, and whether the addon is in it yet
 local function remove(dir)
@@ -44,13 +44,13 @@ local function test(name, fn)
 	end)
 end
 
--- a copy of the addon, in a folder named Wuber as the tool wants it
+-- a copy of the addon, in a folder named Wappi as the tool wants it
 local originals = {}
-for _, file in ipairs({ "UI/Commands.lua", "Theme/Forms.lua" }) do originals[file] = slurp(H.ADDONS.Wuber .. "/" .. file) end
+for _, file in ipairs({ "UI/Commands.lua", "Theme/Forms.lua" }) do originals[file] = slurp(H.ADDONS.Wappi .. "/" .. file) end
 local function copy()
-	local to = base .. "/Wuber"
+	local to = base .. "/Wappi"
 	if not copied then
-		local from = H.ADDONS.Wuber
+		local from = H.ADDONS.Wappi
 		if windows then
 			os.execute('mkdir "' .. base:gsub("/", "\\") .. '" 2>nul')
 			os.execute('xcopy /E /I /Q /Y "' .. from:gsub("/", "\\") .. '" "' .. to:gsub("/", "\\") .. '" >nul')

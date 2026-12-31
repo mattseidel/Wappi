@@ -1,5 +1,5 @@
 -- 3.0.0: a ride given away after the rider has landed, and the one message that tells them is lost: they still read the fare. As they open
--- the trade to pay it their Wuber is told again, before any gold is in it. Who knows of the gift hears nothing more.
+-- the trade to pay it their Wappi is told again, before any gold is in it. Who knows of the gift hears nothing more.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
@@ -21,7 +21,7 @@ local function given(lose)
 	P.reach(w, r, "arrived")
 	local words, real = { n = 0 }, w.sendAddon
 	function w:sendAddon(client, prefix, text, ...)
-		if client == d and prefix == "WUBER" and text:find("^S~.*~gift") then
+		if client == d and prefix == "WAPPI" and text:find("^S~.*~gift") then
 			words.n = words.n + 1
 			if words.n <= lose then return 0 end
 		end

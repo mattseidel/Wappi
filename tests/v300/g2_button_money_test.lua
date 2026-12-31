@@ -41,7 +41,7 @@ test("v300 earnings: a fare paid in full while the gift was still held is a fare
 end)
 
 test("v300 earnings: a guild ride on the house, a tip after they left the group: the same ride, and a tip", function()
-	local s = G.scene({ wuber = true })
+	local s = G.scene({ wappi = true })
 	G.ride(s)
 	eq(#G.lines(s), 1, "control: the ride's own line")
 	G.leave(s, nil, 5)
@@ -53,7 +53,7 @@ test("v300 earnings: a guild ride on the house, a tip after they left the group:
 	T.clean(s.w)
 end)
 
-test("v300 earnings: marked as paid for a Warlock of the crew without Wuber: their ride, not one of mine", function()
+test("v300 earnings: marked as paid for a Warlock of the crew without Wappi: their ride, not one of mine", function()
 	local s = G.scene({ guild = false })
 	local c = G.ride(s)
 	s.DR.PayeeKey = function() return "bea jones" end

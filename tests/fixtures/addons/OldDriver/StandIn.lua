@@ -1,7 +1,7 @@
--- A stand-in for an old driver addon that is still installed next to Wuber.
--- Written for the tests; it holds only what Wuber looks at: the global "RitualRides" table that
--- Wuber's lock reads (DR.Lock), a driver registered through the public WuberAPI.SetDriver,
--- and saved data in RitualRidesDB (which Wuber imports). Nothing here comes from the real addon.
+-- A stand-in for an old driver addon that is still installed next to Wappi.
+-- Written for the tests; it holds only what Wappi looks at: the global "RitualRides" table that
+-- Wappi's lock reads (DR.Lock), a driver registered through the public WappiAPI.SetDriver,
+-- and saved data in RitualRidesDB (which Wappi imports). Nothing here comes from the real addon.
 local _, SI = ...
 SI.VERSION = "1.4.1"
 RitualRides = SI
@@ -26,15 +26,15 @@ end
 
 function SI.onRequest(ride)
 	local c = SI.cfg
-	if not c.open then return WuberAPI.Decline(ride.id, ride.buyer, "closed") end
-	if SI.blocked[ride.buyerKey] then return WuberAPI.Decline(ride.id, ride.buyer, "blocked") end
-	if (tonumber(ride.price) or 0) < c.price then return WuberAPI.Decline(ride.id, ride.buyer, "price") end
+	if not c.open then return WappiAPI.Decline(ride.id, ride.buyer, "closed") end
+	if SI.blocked[ride.buyerKey] then return WappiAPI.Decline(ride.id, ride.buyer, "blocked") end
+	if (tonumber(ride.price) or 0) < c.price then return WappiAPI.Decline(ride.id, ride.buyer, "price") end
 	if c.max and count(SI.customers) >= c.max then
 		SI.queue[#SI.queue + 1] = ride
-		return WuberAPI.Queue(ride.id, ride.buyer, #SI.queue, 60)
+		return WappiAPI.Queue(ride.id, ride.buyer, #SI.queue, 60)
 	end
 	SI.customers[ride.id] = ride
-	return WuberAPI.Accept(ride.id, ride.buyer, 5, ride.price)
+	return WappiAPI.Accept(ride.id, ride.buyer, 5, ride.price)
 end
 
 function SI.onCancel(id)
@@ -49,7 +49,7 @@ end
 local f = CreateFrame("Frame")
 f:RegisterEvent("PLAYER_LOGIN")
 f:SetScript("OnEvent", function()
-	if type(WuberAPI) == "table" then
-		WuberAPI.SetDriver({ name = "Ritual Rides", beacon = SI.beacon, onRequest = SI.onRequest, onCancel = SI.onCancel, onRating = SI.onRating })
+	if type(WappiAPI) == "table" then
+		WappiAPI.SetDriver({ name = "Ritual Rides", beacon = SI.beacon, onRequest = SI.onRequest, onCancel = SI.onCancel, onRating = SI.onRating })
 	end
 end)

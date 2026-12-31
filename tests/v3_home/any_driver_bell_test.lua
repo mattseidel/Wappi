@@ -173,11 +173,11 @@ test("any driver bell: a place the player searched keeps a bell of its own", fun
 	done(w)
 end)
 
--- The key it is saved under is no place: a list an older Wuber saved works as it did, and nothing a player reads ever says the key.
-test("any driver bell: with the bells an older Wuber saved, and saved itself; no words name the key as a place", function()
+-- The key it is saved under is no place: a list an older Wappi saved works as it did, and nothing a player reads ever says the key.
+test("any driver bell: with the bells an older Wappi saved, and saved itself; no words name the key as a place", function()
 	for _, simple in ipairs({ true, false }) do
 		local w = T.newWorld()
-		local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wuber = { coach = true, sizeAsked = true, advanced = not simple,
+		local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wappi = { coach = true, sizeAsked = true, advanced = not simple,
 			watch = { ratchet = true, ["booty bay"] = true }, watchAt = { ["booty bay"] = 1 } } } })
 		local W, notes, looked = r.W, {}, 0
 		local toast = W.UI.Toast
@@ -192,7 +192,7 @@ test("any driver bell: with the bells an older Wuber saved, and saved itself; no
 			end
 		end
 		T.settle(w)
-		eq(W.IsWatched("Ratchet"), true, "a bell of the older Wuber is still on")
+		eq(W.IsWatched("Ratchet"), true, "a bell of the older Wappi is still on")
 		eq(W.IsWatched("Booty Bay"), false, "one that is older than a day has ended")
 		eq(W.IsWatched(ANY), false, "and none of them is the bell for any driver")
 		eq(W.PlaceKey(ANY), "", "no place's name can become the key")
@@ -217,7 +217,7 @@ test("any driver bell: with the bells an older Wuber saved, and saved itself; no
 		ok(#notes > 0 and looked > 50, "control: there was something to read")
 		done(w)
 		w = T.newWorld()
-		r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wuber = { coach = true, sizeAsked = true, advanced = not simple, watch = kept, watchAt = at } } })
+		r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wappi = { coach = true, sizeAsked = true, advanced = not simple, watch = kept, watchAt = at } } })
 		T.settle(w)
 		eq(r.W.IsWatched(ANY), true, "on again after the login")
 		r.W.UI.Toggle(true)

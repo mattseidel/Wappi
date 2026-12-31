@@ -12,7 +12,7 @@ local function reloadWithOldList(w, c)
 	for line in io.lines(T.dir .. "/attacks/files_290.txt") do old[(line:gsub("%s+$", ""))] = true end
 	H.tocFiles = function(addon, ...)
 		local files, dir, x, y = real(addon, ...)
-		if addon ~= "Wuber" then return files, dir, x, y end
+		if addon ~= "Wappi" then return files, dir, x, y end
 		local out = {}
 		for _, f in ipairs(files) do
 			if old[(f:gsub("\\", "/"))] or not f:match("%.lua$") then out[#out + 1] = f else left = left + 1 end

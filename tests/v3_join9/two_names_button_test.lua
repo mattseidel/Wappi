@@ -5,7 +5,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local X = dofile(T.dir .. "/v3_slots_console/setup.lua")(T)
 local TL = dofile((T.root or H.root or ((T.dir or "tests"):gsub("/+$", "") .. "/..")) .. "/tools/preview/textlayout.lua")
 local P, R = X.P, X.R
-local function title(s) return P.plain(s.env.WuberDriveButton.title:GetText() or "") end
+local function title(s) return P.plain(s.env.WappiDriveButton.title:GetText() or "") end
 local function ritual(s) local r = s.w.rituals and s.w.rituals[s.d.player.name] return r and r.target.name end
 
 -- the first summon of two riders: what the button says, whom its plan names, whom the click summons
@@ -73,7 +73,7 @@ test("v3 big button: two long whole names stand whole on it, in English, German 
 			W.db.coach, W.Char().wizard = true, true
 			T.openDrive(a)
 			w:advance(2)
-			local b, real, short = a.env.WuberDriveButton, DR.Plan, W.Mod("Drive.Cast").short
+			local b, real, short = a.env.WappiDriveButton, DR.Plan, W.Mod("Drive.Cast").short
 			for i, name in ipairs({ "Averylongnam Winterbourn", "Averylongnam Featherhill" }) do
 				DR.customers[name:lower()] = { name = name, key = name:lower(), state = "queued", source = "whisper", at = 955, price = 5000, paid = 0, order = i }
 			end

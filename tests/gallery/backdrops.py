@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""What stands behind Wuber's window in a gallery picture: a scene like the game's, drawn here from sums (no picture of the game).
+"""What stands behind Wappi's window in a gallery picture: a scene like the game's, drawn here from sums (no picture of the game).
 
   night   hills under a moon, dark firs, a few lanterns
   snow    the same land by day under snow: the lightest world a see-through window can stand in front of

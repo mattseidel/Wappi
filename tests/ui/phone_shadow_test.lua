@@ -1,4 +1,4 @@
--- Tests of the handset's drop shadow (Wuber/UI/Phone.lua buildPhone, win.shadow).
+-- Tests of the handset's drop shadow (Wappi/UI/Phone.lua buildPhone, win.shadow).
 --   G62: the shadow reached 28 px below the handset at the bottom corners but only 16 px above it
 --   (every part was moved 6 px down), a long smudge bottom left and right. The bottom now reaches as
 --   far as the top, folded (360) and unfolded (720): the two share the code.

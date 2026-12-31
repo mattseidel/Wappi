@@ -13,8 +13,8 @@ end
 
 local FACTS = {
 	open = true, listed = true, bstate = "open", seats = 3, price = 10000, maxGroup = 5, groupSize = 2,
-	canInvite = true, age = 600, live = "WuberRideH", speaking = "WuberRideH", joinedLive = true, joinedAny = true,
-	echoLive = true, echoAge = 100, echoOn = "WuberRideH", othersLive = 60,
+	canInvite = true, age = 600, live = "WappiRideH", speaking = "WappiRideH", joinedLive = true, joinedAny = true,
+	echoLive = true, echoAge = 100, echoOn = "WappiRideH", othersLive = 60,
 }
 local LEVELS = {
 	ok = {},
@@ -69,7 +69,7 @@ test("reach row: shown while the big button is docked over the slot", function()
 	local v = D.ui.console
 	DR.Button = DR.Button or {}
 	DR.Button.Docked = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	T.H.state[DR.button].shown = true
 	D.RefreshNow()
 	w:advance(1)
@@ -113,8 +113,8 @@ test("reach row: a tap opens the check sheet, Check again redraws, Escape closes
 	local s = W.UI.drive.screens.reach
 	ok(s and s.frame.open, "it is the check sheet")
 	ok(has(a, "Can riders see you?"), "its title")
-	ok(has(a, "Wuber only says yes when it has heard proof."), "its caption")
-	for _, label in ipairs({ "Listed for riders", "Seats riders see", "Riders' channel", "Your messages come back", "Other Wuber heard", "A rider asked you", "Fix first" }) do
+	ok(has(a, "Wappi only says yes when it has heard proof."), "its caption")
+	for _, label in ipairs({ "Listed for riders", "Seats riders see", "Riders' channel", "Your messages come back", "Other Wappi heard", "A rider asked you", "Fix first" }) do
 		ok(has(a, label), label)
 	end
 	ok(has(a, "Check again") and has(a, "Close"), "its two buttons")
@@ -314,7 +314,7 @@ local FIT = {
 	{ level = "warn", extra = { resting = true, restLeft = 40 } },
 	{ level = "warn", extra = { paused24 = true, pauseHours = 9 } },
 	{ level = "bad", extra = { echoLive = false, doubt = true } },
-	{ level = "ok", extra = { most = { name = "WuberLiftH", place = 2 }, lookIn = 289 } },
+	{ level = "ok", extra = { most = { name = "WappiLiftH", place = 2 }, lookIn = 289 } },
 	{ level = "warn", extra = { bstate = "paused", auto = "away", canInvite = false, joinedLive = false, echoLive = false, limit = true } },
 }
 

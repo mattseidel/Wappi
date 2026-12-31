@@ -1,7 +1,7 @@
 # Every addon file outside the ring files that reads the driver table (W.drivers, W.DriversSorted, W.DriverList), and on how many lines.
 # Checked by tests/net/rings_rider_test.lua, whose comments tell what each does with a "told" row (a driver known only from hearsay):
 # it may be shown, but never leads to a toast, save, send, count, auto-pick, booking or payment.
-# <file under Wuber/><tab><lines><tab><what it does with a told row>. The test refuses a line without the last column.
+# <file under Wappi/><tab><lines><tab><what it does with a told row>. The test refuses a line without the last column.
 Core/Words.lua	1	the names to take out of a bug report, moved here from UI/Bug.lua: reads names only, nothing is shown or done with a row
 Drive/AutoLines.lua	1	read it before 3.0
 Drive/AutoReply.lua	2	read it before 3.0

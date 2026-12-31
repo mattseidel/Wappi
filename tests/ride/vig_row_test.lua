@@ -1,8 +1,8 @@
 -- (2.9.1 Part G) VIG driver rows stand out in gold:
 --   - Ride tab list, search results, and Confirm card header give VIG drivers a rounded gold frame,
 --     a subtle gold-tinted fill, and gold-family name/place/time text (classy, static, fully still in Reduce motion).
---   - Coexists cleanly with the WUBER HOUR chip/banner and Favourite heart.
---   - Every text on VIG rows, VIG + WUBER HOUR rows, normal rows, and Confirm card headers meets the
+--   - Coexists cleanly with the WAPPI HOUR chip/banner and Favourite heart.
+--   - Every text on VIG rows, VIG + WAPPI HOUR rows, normal rows, and Confirm card headers meets the
 --     4.5:1 contrast rule across Classic, all 9 living skins at Glass 0/20/40, Daylight Deluxe, and Colorblind.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -66,9 +66,9 @@ end
 
 local function texel(path, u, v, wrapH, wrapV)
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/wuber/", 1, true)
+	local i = p:lower():find("addons/wappi/", 1, true)
 	if not i then return nil end
-	local rel = "Wuber/" .. p:sub(i + 13)
+	local rel = "Wappi/" .. p:sub(i + 13)
 	local img = readTga(rel) or readTga(rel .. ".tga")
 	if not img then return nil end
 	if wrapH == true or wrapH == "REPEAT" then u = u % 1 end
@@ -87,8 +87,8 @@ local function worstTexel(path, blend)
 	local key = path .. "|" .. tostring(blend)
 	if worstCache[key] ~= nil then return unpack(worstCache[key]) end
 	local p = path:gsub("\\", "/")
-	local i = p:lower():find("addons/wuber/", 1, true)
-	local img = i and (readTga("Wuber/" .. p:sub(i + 13)) or readTga("Wuber/" .. p:sub(i + 13) .. ".tga"))
+	local i = p:lower():find("addons/wappi/", 1, true)
+	local img = i and (readTga("Wappi/" .. p:sub(i + 13)) or readTga("Wappi/" .. p:sub(i + 13) .. ".tga"))
 	if not img then worstCache[key] = { nil } return nil end
 	local dark = blend == "MOD"
 	local best, br, bg, bb, ba
@@ -196,10 +196,10 @@ local function sample(tx, x, y)
 			u, v = co[1] + (co[2] - co[1]) * fu, co[3] + (co[4] - co[3]) * fv
 		end
 		local tr, tg, tb, ta
-		if tx.obj.wuberGlass then
+		if tx.obj.wappiGlass then
 			tr, tg, tb, ta = worstTexel(s.texture, s.blend)
 		else
-			tr, tg, tb, ta = texel(s.texture, u, v, s.wrapH or tx.obj.wuberWrap, s.wrapV or tx.obj.wuberWrap)
+			tr, tg, tb, ta = texel(s.texture, u, v, s.wrapH or tx.obj.wappiWrap, s.wrapV or tx.obj.wappiWrap)
 		end
 		if not tr then return nil end
 		cr, cg, cb, ca = tr, tg, tb, ta
@@ -279,10 +279,10 @@ local function measureUnder(client, win, rootFrame, label, bad, counted)
 		counted.seen[label] = (counted.seen[label] or 0) + 1
 		local cr, tc, bg, top = judgeText(ft, texs)
 		if cr < MIN then
-			local under = top and (tostring(top.s.texture):gsub("^.*[/\\]", "") .. "/" .. tostring(top.obj.wuberColor or "fixed")) or "nothing"
+			local under = top and (tostring(top.s.texture):gsub("^.*[/\\]", "") .. "/" .. tostring(top.obj.wappiColor or "fixed")) or "nothing"
 			bad[#bad + 1] = ("%s: '%s' %.2f:1 (text %.2f %.2f %.2f [%s] on %.2f %.2f %.2f, %s)"):format(
 				label, ft.text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):sub(1, 28),
-				cr, tc[1], tc[2], tc[3], tostring(ft.obj.wuberColor or "fixed"), bg[1], bg[2], bg[3], under)
+				cr, tc[1], tc[2], tc[3], tostring(ft.obj.wappiColor or "fixed"), bg[1], bg[2], bg[3], under)
 		end
 	end
 end
@@ -323,7 +323,7 @@ local function makeDrivers(now)
 			key = "vig rush", name = "Vig Rush", short = "Vig Rush",
 			service = "Golden Hour", dest = "Booty Bay", price = 6700,
 			state = "open", team = 3, queue = 0, avgSummon = 40, heard = now,
-			badge = "flame", rank = 20, vig = true, wuberHour = true,
+			badge = "flame", rank = 20, vig = true, wappiHour = true,
 			note = "Fast summon at inn",
 		},
 		{
@@ -376,7 +376,7 @@ end
 local function onVig(row, at)
 	at = at or tostring(row.short)
 	ok(row.card ~= nil and shown(row.card) and row.cardKind == "vig", at .. ": a VIG row lies on the gold card")
-	local s = row.card.wuberSurface
+	local s = row.card.wappiSurface
 	ok(sliceVisible(s.edge) and sliceVisible(s.fill), at .. ": its line and its fill are drawn")
 	for _, name in ipairs({ "T", "B", "L", "R" }) do
 		for _, c in ipairs(drawnColours(s.edge.parts[name])) do
@@ -422,7 +422,7 @@ test("vig row: Ride tab list gives VIG row its gold card and gold name; normal r
 	T.clean(w)
 end)
 
-test("vig row: search results keep the gold card; VIG + WUBER HOUR + Favourite coexist cleanly", function()
+test("vig row: search results keep the gold card; VIG + WAPPI HOUR + Favourite coexist cleanly", function()
 	local w, c, W = setupHome()
 	local CM = W.Mod("UI.Rider.Cards")
 	for _, search in ipairs({ "", "Booty Bay" }) do
@@ -430,10 +430,10 @@ test("vig row: search results keep the gold card; VIG + WUBER HOUR + Favourite c
 		if W.UI.RefreshNow then W.UI.RefreshNow() end
 		w:advance(0.5)
 		local row = W.UI.state.cards["vig rush"]
-		ok(row ~= nil and shown(row), "VIG + WUBER HOUR row is shown")
+		ok(row ~= nil and shown(row), "VIG + WAPPI HOUR row is shown")
 		ok(onVig(row), "on the gold card")
 		ok(isWarmGold(row.title:GetTextColor()), "its name is gold")
-		ok(row.subText:find("WUBER HOUR", 1, true), "WUBER HOUR is said: " .. row.subText)
+		ok(row.subText:find("WAPPI HOUR", 1, true), "WAPPI HOUR is said: " .. row.subText)
 		ok(shown(row.tag) and shown(row.heart.fill), "the VIG word and the heart")
 		ok(not boxesOverlap(H.rect(row.tag), H.rect(row.heart)), "VIG and the heart do not overlap")
 	end
@@ -442,7 +442,7 @@ test("vig row: search results keep the gold card; VIG + WUBER HOUR + Favourite c
 	T.clean(w)
 end)
 
-test("vig row: Confirm card header gets gold frame, fill, and gold text, coexists with WUBER HOUR banner + Favourite, and resets for normal drivers", function()
+test("vig row: Confirm card header gets gold frame, fill, and gold text, coexists with WAPPI HOUR banner + Favourite, and resets for normal drivers", function()
 	local w, c, W = setupHome()
 	W.UI.Show("confirm", "vig rush")
 	if W.UI.RefreshNow then W.UI.RefreshNow() end
@@ -452,14 +452,14 @@ test("vig row: Confirm card header gets gold frame, fill, and gold text, coexist
 	local s = W.UI.state.screens.confirm
 	local card = s and s.card
 	ok(card ~= nil and shown(card), "Confirm driver card header is shown")
-	local function onGold() return shown(card.ground) and card.ground.wuberSurface.kind == "vig" end
+	local function onGold() return shown(card.ground) and card.ground.wappiSurface.kind == "vig" end
 	ok(onGold(), "Confirm VIG header lies on the VIG's gold ground")
 	local sr, sg, sb = card.name:GetTextColor()
 	local dr, dg, db = card.service:GetTextColor()
 	ok(isWarmGold(sr, sg, sb), ("Confirm VIG driver name is gold (%.2f, %.2f, %.2f)"):format(sr, sg, sb))
 	ok(isWarmGold(dr, dg, db), ("Confirm VIG service line is gold (%.2f, %.2f, %.2f)"):format(dr, dg, db))
-	ok(shown(s.hour), "Confirm WUBER HOUR banner is shown")
-	ok(not boxesOverlap(H.rect(s.hour), H.rect(card)), "WUBER HOUR banner does not overlap VIG Confirm header")
+	ok(shown(s.hour), "Confirm WAPPI HOUR banner is shown")
+	ok(not boxesOverlap(H.rect(s.hour), H.rect(card)), "WAPPI HOUR banner does not overlap VIG Confirm header")
 	ok(shown(s.fav.heart.fill) and not boxesOverlap(H.rect(s.fav), H.rect(card)), "Favourite heart is shown, clear of the header")
 
 	-- Switch Confirm to normal driver: the gold ground goes away, text returns to neutral
@@ -504,7 +504,7 @@ test("vig row: Confirm card header gets gold frame, fill, and gold text, coexist
 	T.clean(w)
 end)
 
-test("vig row: Ride status (found) driver card gets gold frame/fill/text, resets for normal, excludes founders, and preserves OnTheme + wuberColor", function()
+test("vig row: Ride status (found) driver card gets gold frame/fill/text, resets for normal, excludes founders, and preserves OnTheme + wappiColor", function()
 	local w, c, W, list = setupHome()
 	-- Verify Ride status (found) driver card for VIG driver
 	W.ride = {
@@ -518,7 +518,7 @@ test("vig row: Ride status (found) driver card gets gold frame/fill/text, resets
 	local rcard = rs and rs.card
 	ok(rcard ~= nil and shown(rcard), "Ride status driver card is shown")
 	-- (3.0.0) the row lies on the gold ground every VIG's row has (T.Surface "vig"), instead of a frame and a fill of its own
-	local function onGold() return shown(rcard.ground) and rcard.ground.wuberSurface.kind == "vig" end
+	local function onGold() return shown(rcard.ground) and rcard.ground.wappiSurface.kind == "vig" end
 	ok(onGold(), "Ride status VIG card lies on the VIG's gold ground")
 	local rnr, rng, rnb = rcard.name:GetTextColor()
 	local rsr, rsg, rsb = rcard.service:GetTextColor()
@@ -535,23 +535,23 @@ test("vig row: Ride status (found) driver card gets gold frame/fill/text, resets
 	W.Theme.SetTheme("classic")
 	w:advance(0.2)
 
-	-- Switch Ride status to normal driver: gold frame & fill hide and wuberColor tokens restore
+	-- Switch Ride status to normal driver: gold frame & fill hide and wappiColor tokens restore
 	W.ride.driverKey = "mia plain"
 	W.ride.driver = "Mia Plain"
 	W.ride.service = "Mia's Rides"
 	if W.UI.RefreshNow then W.UI.RefreshNow() end
 	w:advance(0.4)
 	ok(not shown(rcard.ground), "Ride status normal card has no gold ground")
-	eq(rcard.name.wuberColor, "white", "Ride status normal card restores white wuberColor on name")
-	eq(rcard.service.wuberColor, "quiet", "Ride status normal card restores the quiet wuberColor on service")
-	eq(rcard.price.wuberColor, "fare", "Ride status normal card restores the fare's wuberColor on price")
+	eq(rcard.name.wappiColor, "white", "Ride status normal card restores white wappiColor on name")
+	eq(rcard.service.wappiColor, "quiet", "Ride status normal card restores the quiet wappiColor on service")
+	eq(rcard.price.wappiColor, "fare", "Ride status normal card restores the fare's wappiColor on price")
 
-	-- Switch theme while recycled to normal: restored wuberColor repaints cleanly to new theme's white
+	-- Switch theme while recycled to normal: restored wappiColor repaints cleanly to new theme's white
 	W.Theme.SetTheme("daylight_deluxe")
 	w:advance(0.2)
 	local dnr, dng, dnb = rcard.name:GetTextColor()
 	local dwr, dwg, dwb = W.Theme.RGB("white")
-	ok(colorDist({ dnr, dng, dnb }, { dwr, dwg, dwb }) < 0.02, "restored wuberColor repaints normal card on theme change")
+	ok(colorDist({ dnr, dng, dnb }, { dwr, dwg, dwb }) < 0.02, "restored wappiColor repaints normal card on theme change")
 
 	-- Founder who is also VIG: excluded on Ride status too
 	local origIsCreator, origIsVig = W.IsCreator, W.IsVig

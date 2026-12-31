@@ -1,4 +1,4 @@
--- Version 3: the window opens by itself once, at the very first login of a player who never had Wuber, and never again (UI.Moments).
+-- Version 3: the window opens by itself once, at the very first login of a player who never had Wappi, and never again (UI.Moments).
 -- Every other rule of "nothing opens by itself" stays: tests/v3_fin_shell/no_popups_test.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -21,7 +21,7 @@ end
 local function again(w, c, name, class)
 	local saved = w:logout(c)
 	w:advance(3)
-	return login(w, name, name == nil and saved or { Wuber = saved.Wuber }, class)
+	return login(w, name, name == nil and saved or { Wappi = saved.Wappi }, class)
 end
 local function finish(w)
 	eq(#w.errors, 0, table.concat(w.errors, "; "))
@@ -45,7 +45,7 @@ for _, class in ipairs({ "WARRIOR", "MAGE", "WARLOCK" }) do
 		ok(not UI.QuickSetup.IsShown(), "no look to choose")
 		eq(UI.OtherCardUp(), nil, "no card")
 		seen.advance(w, 30)
-		eq(seen.new(), "WuberFrame", "the window and nothing else")
+		eq(seen.new(), "WappiFrame", "the window and nothing else")
 		c:pressEscape()
 		w:advance(1)
 		eq(UI.IsShown(), false, "Escape closes it")
@@ -95,7 +95,7 @@ for _, tag in ipairs({ "v2.5.0", "v2.9.12" }) do
 		local dir, why = dofile(T.dir .. "/lib/release_dir.lua")(T)(tag)
 		if not dir then print("SKIP the release: " .. tostring(why)) return end
 		local w = T.newWorld()
-		local old = T.rider(w, ME, { simple = true, class = "WARRIOR", frontDoor = false, addonDirs = { Wuber = dir } })
+		local old = T.rider(w, ME, { simple = true, class = "WARRIOR", frontDoor = false, addonDirs = { Wappi = dir } })
 		w:advance(20)
 		local c = again(w, old)
 		eq(c.W.freshInstall, false, "their data is there")
@@ -143,7 +143,7 @@ for _, h in ipairs(HOLDS) do
 		w:advance(1)
 		local saved = w:logout(c)
 		w:advance(3)
-		c = login(w, ALT, { Wuber = saved.Wuber })
+		c = login(w, ALT, { Wappi = saved.Wappi })
 		eq(opensIn(w, c, 30), nil, "never for a second character")
 		c = again(w, c, ME)
 		c = w:reload(c, { simple = true })
@@ -167,7 +167,7 @@ test("first open: in the air at the flight master's own flight", function()
 	finish(w)
 end)
 
-test("first open: a player who opened Wuber first needs no opening, nor does one who switched No pop-ups on", function()
+test("first open: a player who opened Wappi first needs no opening, nor does one who switched No pop-ups on", function()
 	local w = T.newWorld()
 	local c = login(w)
 	w:advance(1)

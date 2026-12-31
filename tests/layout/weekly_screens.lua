@@ -41,7 +41,7 @@ local function restoreStage()
 	shownWas = nil
 end
 
--- the card alone, as at login: the Wuber window, the mid-flight card and the big button put away first
+-- the card alone, as at login: the Wappi window, the mid-flight card and the big button put away first
 local function stage(w)
 	w.db.coach = true
 	local okc, Coach = pcall(w.Mod, "UI.Coach") -- the first-open marks may be up already: stop them (as the tip card's scene does)
@@ -57,14 +57,14 @@ local function stage(w)
 	holdButton(w)
 end
 
--- what stands where the card would go, for a failure message: UIParent's size and every one of Wuber's windows that is up
+-- what stands where the card would go, for a failure message: UIParent's size and every one of Wappi's windows that is up
 local function inTheWay(w)
 	local okg, G = pcall(getfenv, w.Mod) -- the client's own globals (the fake game runs each client in its own environment)
 	if not (okg and type(G) == "table") then G = _G end
 	local okd, text = pcall(function()
 	local UIP = rawget(G, "UIParent") or G.UIParent
 	local out = { ("screen %.0fx%.0f"):format(UIP:GetWidth() or 0, UIP:GetHeight() or 0) }
-	for _, name in ipairs({ "WuberFrame", "WuberDriveButton", "WuberDriveMini", "WuberWeeklyCard" }) do
+	for _, name in ipairs({ "WappiFrame", "WappiDriveButton", "WappiDriveMini", "WappiWeeklyCard" }) do
 		local f = rawget(G, name)
 		if type(f) == "table" and f.IsShown and f:IsShown() then
 			out[#out + 1] = ("%s %.0f-%.0f x %.0f-%.0f"):format(name, f:GetLeft() or -1, f:GetRight() or -1, f:GetBottom() or -1, f:GetTop() or -1)

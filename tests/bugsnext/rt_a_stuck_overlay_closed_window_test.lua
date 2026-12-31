@@ -27,7 +27,7 @@ test("red-team a: the Cancel overlay over a closed window in a fight does not ca
 	T.requestVia(r, AKEY)
 	w:advance(1)
 	r.W.UI.SyncSecure()
-	local b = r.env.WuberCancelButton
+	local b = r.env.WappiCancelButton
 	ok(b and H.visible(b), "control: the Cancel overlay is over its pill before the fight")
 	local state0 = T.rideState(r)
 	ok(state0 ~= nil, "control: a ride is booked")
@@ -49,7 +49,7 @@ test("red-team a: the GO ONLINE overlay over a closed window in a fight does not
 	T.openDrive(d)
 	d.W.UI.ShowDrive("console")
 	w:advance(2)
-	local b = d.env.WuberGoButton
+	local b = d.env.WappiGoButton
 	ok(b and H.visible(b), "control: the GO overlay is over its pill before the fight")
 	ok(not d.W.Drive.IsOpen(), "control: the driver is closed")
 	fightLocked(d)

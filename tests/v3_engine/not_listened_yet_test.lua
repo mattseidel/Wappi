@@ -1,4 +1,4 @@
--- (3.0.0) W.NotListenedYet: "no driver is open right now" is only true once Wuber has listened. The pages ask it when they list nobody. It says
+-- (3.0.0) W.NotListenedYet: "no driver is open right now" is only true once Wappi has listened. The pages ask it when they list nobody. It says
 -- yes while the channel is still to come and for the first seconds on it, and never for ever.
 -- On the network as the game runs it (the channel walk and slots on). Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -13,7 +13,7 @@ local function start(o)
 	r.W.UI.Show("home")
 	return w, r
 end
--- every second for secs: how long it said yes, when Wuber was on its channel first, and whether it said no in between
+-- every second for secs: how long it said yes, when Wappi was on its channel first, and whether it said no in between
 local function follow(w, r, secs)
 	local s, from = { gap = false }, w.time
 	for _ = 1, secs do

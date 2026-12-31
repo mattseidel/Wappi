@@ -18,8 +18,8 @@ return {
 	states = {
 		{ id = "one", title = "found by its name", data = { name = "Minimap button" }, shows = { "Minimap button" } },
 		{ id = "why", title = "found by another word", data = { other = "Sounds" }, shows = { "Sounds" } },
-		{ id = "help", title = "replay: the way to Help", data = { last = "Help: how Wuber finds drivers" }, shows = { "Help: how Wuber finds drivers" } },
-		{ id = "many", title = "more than fit", data = { words = "wuber" }, shows = { "Settings" } },
+		{ id = "help", title = "replay: the way to Help", data = { last = "Help: how Wappi finds drivers" }, shows = { "Help: how Wappi finds drivers" } },
+		{ id = "many", title = "more than fit", data = { words = "wappi" }, shows = { "Settings" } },
 		{ id = "advanced", title = "a setting of Advanced mode", views = { "folded" }, data = { name = "Auto-accept my driver's invite" }, shows = { "Auto-accept my driver's invite" } },
 		{ id = "none", title = "nothing", data = { words = "zzqx" }, shows = { "No settings match", "Clear" } },
 	},
@@ -28,7 +28,7 @@ return {
 		{ kind = "clipped", state = "many", reason = "it crosses an edge of the page, which scrolls", words = {
 			"Riding",
 			"Suggestions",
-			"matches: wuber",
+			"matches: wappi",
 			"matches: %s",
 			"No pop-ups", "Look and size", "%s · Advanced",
 			"Accept the invite of a seller I whispered",

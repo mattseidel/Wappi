@@ -141,7 +141,7 @@ end)
 
 test("v3 looktable: the colour-blind colours are there after a login in Classic, and dark enough on every light theme", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { colorblind = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { colorblind = true } } })
 	T.settle(w)
 	local Th = c.W.Theme
 	eq(c.W.db.colorblind, true, "control: the choice was saved") eq(Th.ThemeId(), "classic", "control: in Classic")
@@ -187,7 +187,7 @@ test("v3 looktable: once the window is glass there is one Glass: the older calls
 	Th.SetTheme("fel_fire")
 	Th.GlassWindow(false)
 	eq(Th.GlassPercent(), 40, "and it counts again under the older window")
-	eq(#w.errors, 0, "no Lua errors") eq(W.lastError, nil, "and none of Wuber's")
+	eq(#w.errors, 0, "no Lua errors") eq(W.lastError, nil, "and none of Wappi's")
 	T.clean(w)
 end)
 

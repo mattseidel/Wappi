@@ -96,7 +96,7 @@ local function splashGroups(sp)
 		if type(f.GetAnimationGroups) == "function" then
 			for _, g in ipairs({ f:GetAnimationGroups() }) do add(f, g) end
 		end
-		for _, g in pairs(rawget(f, "wuberAnims") or {}) do add(f, g) end
+		for _, g in pairs(rawget(f, "wappiAnims") or {}) do add(f, g) end
 		if type(f.GetRegions) == "function" then
 			for _, rg in ipairs({ f:GetRegions() }) do walk(rg) end
 		end
@@ -156,7 +156,7 @@ test("ui.phone splash look: the glow peaks at 0.35 alpha and both end by 1.2 s, 
 	ok(sp.shine.ag:GetDuration() <= 1.2, "the shimmer ends by 1.2 s (" .. sp.shine.ag:GetDuration() .. ")")
 	local dx, dy = sp.shine.move:GetOffset()
 	ok(dx > sp.art:GetWidth() and dy == 0, "the shimmer slides left to right across the whole logo (" .. dx .. ")")
-	local move = rawget(sp.caption, "wuberAnims") and sp.caption.wuberAnims.move
+	local move = rawget(sp.caption, "wappiAnims") and sp.caption.wappiAnims.move
 	ok(move, "the caption glides in (A.Move)")
 	if move then
 		local _, oy = move.t0:GetOffset()
@@ -175,7 +175,7 @@ test("ui.phone splash look: Reduce motion and effects Off make no glow and no sh
 		ok(ui.splashing and sp:IsShown(), how .. ": setup: the splash is up")
 		eq(sp.glow, nil, how .. ": no glow copy is made")
 		eq(sp.shine, nil, how .. ": no shimmer is made")
-		ok(not (rawget(sp.caption, "wuberAnims") and sp.caption.wuberAnims.move and sp.caption.wuberAnims.move:IsPlaying()),
+		ok(not (rawget(sp.caption, "wappiAnims") and sp.caption.wappiAnims.move and sp.caption.wappiAnims.move:IsPlaying()),
 			how .. ": the caption does not glide")
 		eq(#w.errors, 0, table.concat(w.errors, "\n"))
 		T.clean(w)

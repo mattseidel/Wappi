@@ -7,8 +7,8 @@ local test, eq, ok = T.test, T.eq, T.ok
 -- UI.TipTexts
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/TipTexts.lua:52 (swap and->or: try returns false when UI.Show returns false)
--- guards Wuber/UI/TipTexts.lua:92 (return -> nil: Show returns false when opener returns false)
+-- guards Wappi/UI/TipTexts.lua:52 (swap and->or: try returns false when UI.Show returns false)
+-- guards Wappi/UI/TipTexts.lua:92 (return -> nil: Show returns false when opener returns false)
 test("mutation b13 driver tiptexts: Show returns false when UI.Show returns false", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -21,7 +21,7 @@ test("mutation b13 driver tiptexts: Show returns false when UI.Show returns fals
 	T.clean(w)
 end)
 
--- guards Wuber/UI/TipTexts.lua:101 (cmp ==->~=: tabButton matches the named tab, not the first other tab)
+-- guards Wappi/UI/TipTexts.lua:101 (cmp ==->~=: tabButton matches the named tab, not the first other tab)
 test("mutation b13 driver tiptexts: Target for drive_setup returns the Drive tab button", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -43,7 +43,7 @@ test("mutation b13 driver tiptexts: Target for drive_setup returns the Drive tab
 	T.clean(w)
 end)
 
--- guards Wuber/UI/TipTexts.lua:108 (return -> nil: Target for fly_or_summon returns home.search when shown)
+-- guards Wappi/UI/TipTexts.lua:108 (return -> nil: Target for fly_or_summon returns home.search when shown)
 test("mutation b13 driver tiptexts: Target for fly_or_summon returns the home search box", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -58,7 +58,7 @@ test("mutation b13 driver tiptexts: Target for fly_or_summon returns the home se
 	T.clean(w)
 end)
 
--- guards Wuber/UI/TipTexts.lua:134 (swap and->or: Target returns nil when a target finder errors)
+-- guards Wappi/UI/TipTexts.lua:134 (swap and->or: Target returns nil when a target finder errors)
 test("mutation b13 driver tiptexts: Target returns nil when finder errors", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)

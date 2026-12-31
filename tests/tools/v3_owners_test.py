@@ -19,25 +19,25 @@ import owners as O  # noqa: E402
 RULES = """
 part trips
   does   Trips
-  owns   Wuber/UI/Trips.lua
+  owns   Wappi/UI/Trips.lua
 part slots
   does   Buttons that ask
   turn   claude/300-slots-request
-  owns   Wuber/UI/Secure.lua
-  note   Wuber/** : Ask the slots builder.
+  owns   Wappi/UI/Secure.lua
+  note   Wappi/** : Ask the slots builder.
 part kit
   does   Kit
-  owns   Wuber/UI/Kit.lua
+  owns   Wappi/UI/Kit.lua
   owns   tests/v3_foundation/kit_*
   shares tests/v3_foundation/**
 part controls
   does   Buttons
-  owns   Wuber/Theme/Widgets.lua
+  owns   Wappi/Theme/Widgets.lua
   shares tests/v3_foundation/**
 part foundation
   does   Shared
   branches claude/300-s2-*
-  owns   Wuber/UI/**
+  owns   Wappi/UI/**
 part engine
   does   Engine
   owns   tests/net/**
@@ -50,7 +50,7 @@ part joiner
   owns   **
   owns   tests/run.lua
 merged
-  Wuber/Locales/*.lua   language
+  Wappi/Locales/*.lua   language
   tests/click-ratchet.txt   column-2
   tools/globals-baseline.txt   whole-line
 watched
@@ -64,9 +64,9 @@ shared
   kit controls foundation
   UI.ShowDrive
 loans
-  Wuber/UI/Lent.lua  claude/300-trips-list  one
-  Wuber/UI/Lent.lua  claude/300-kit  two
-  Wuber/UI/Window.lua  claude/300-trips-list  wants a wider list
+  Wappi/UI/Lent.lua  claude/300-trips-list  one
+  Wappi/UI/Lent.lua  claude/300-kit  two
+  Wappi/UI/Window.lua  claude/300-trips-list  wants a wider list
 """
 
 
@@ -109,12 +109,12 @@ class Owner(unittest.TestCase):
         r = rules()
         self.assertEqual(r.wrong, [])
         for path, who in {
-            "Wuber/UI/Trips.lua": "trips", "Wuber/UI/New.lua": "foundation", "Wuber/Core/Base.lua": "joiner", "Wuber/ui/trips.lua": "joiner",
+            "Wappi/UI/Trips.lua": "trips", "Wappi/UI/New.lua": "foundation", "Wappi/Core/Base.lua": "joiner", "Wappi/ui/trips.lua": "joiner",
             "tests/v3_trips/a_test.lua": "trips", "tests/v3_foundation/kit_a_test.lua": "kit", "tests/v3_foundation/a_test.lua": "foundation",
             "tests/v3_typo/a_test.lua": None, "tests/gallery/screens/trips.lua": "trips", "tests/gallery/screens/trips_wide.lua": "trips",
             "tests/gallery/screens/tripsx.lua": "old-tests", "tests/ui/bug_test.lua": "old-tests", "tests/run.lua": "joiner",
             "tests/net/a_test.lua": "engine", "tests/r56/a_test.lua": "safety", "tests/ui/pay_test.lua": "safety",
-            "Wuber/Locales/deDE.lua": "merged", "ARCHITECTURE.md": "generated", "site/index.html": "joiner"}.items():
+            "Wappi/Locales/deDE.lua": "merged", "ARCHITECTURE.md": "generated", "site/index.html": "joiner"}.items():
             self.assertEqual(r.owner(path), who, path)
 
     def test_the_name_of_a_branch_says_its_part(self):
@@ -129,21 +129,21 @@ class Owner(unittest.TestCase):
         for path in ("tests/net/a_test.lua", "tests/v3_trips/a_test.lua", "tests/gallery/screens/trips.lua", "tests/layout/extra_screens.lua"):
             for branch, want in (("claude/300-testsort", 0), ("claude/300-earnings", 1)):
                 self.assertEqual(len(O.judge(r, branch, [("M", path, "100644")], "", Seen())[0]), want, (branch, path))
-        self.assertEqual(len(O.judge(r, "claude/300-testsort", [("M", "Wuber/Net/Base.lua", "100644")], "", Seen())[0]), 1)
+        self.assertEqual(len(O.judge(r, "claude/300-testsort", [("M", "Wappi/Net/Base.lua", "100644")], "", Seen())[0]), 1)
 
     def test_a_line_it_does_not_understand_is_a_fault(self):
-        for bad in ("  owns Wuber/x.lua\n", "part Trips\n", "part trips\n  does twice\n", "part x1\n  own Wuber/a.lua\n", "part x1\n  owns Wuber/UI/Kit.lua\n",
+        for bad in ("  owns Wappi/x.lua\n", "part Trips\n", "part trips\n  does twice\n", "part x1\n  own Wappi/a.lua\n", "part x1\n  owns Wappi/UI/Kit.lua\n",
                     "loans\n  a.lua claude/300-trips\n", "loans\n  a.lua somebody why\n"):
             self.assertTrue(rules("\n" + bad).wrong, bad)
 
 
 class Judge(unittest.TestCase):
     def test_own_files_and_shared_lists_pass(self):
-        self.assertEqual(judge("claude/300-trips", "Wuber/UI/Trips.lua", "Wuber/Locales/deDE.lua", "tests/ui/trips_test.lua",
+        self.assertEqual(judge("claude/300-trips", "Wappi/UI/Trips.lua", "Wappi/Locales/deDE.lua", "tests/ui/trips_test.lua",
                                ("A", "tests/v3_trips/a_test.lua", "100644"), ("A", "tests/gallery/screens/trips.lua", "100644")), [])
 
     def test_somebody_elses_file_fails_and_names_the_owner(self):
-        for path, who in {"Wuber/UI/Kit.lua": "kit", "Wuber/UI/New.lua": "foundation", "tests/net/a_test.lua": "engine", "tests/r56/a_test.lua": "safety",
+        for path, who in {"Wappi/UI/Kit.lua": "kit", "Wappi/UI/New.lua": "foundation", "tests/net/a_test.lua": "engine", "tests/r56/a_test.lua": "safety",
                           "tests/v3_kit/a_test.lua": "kit", "tests/v3_typo/a_test.lua": "joiner", "tests/run.lua": "joiner", "tools/x.py": "joiner"}.items():
             for letter in "MAD":
                 (p, what), = judge("claude/300-trips", (letter, path, "100644"))
@@ -151,16 +151,16 @@ class Judge(unittest.TestCase):
                 self.assertIn("belongs to %s (" % who, what)
 
     def test_the_message_says_who_and_what_to_do(self):
-        problems, facts = full("claude/300-trips", "Wuber/UI/Secure.lua")
+        problems, facts = full("claude/300-trips", "Wappi/UI/Secure.lua")
         text = O.report("claude/300-trips", facts["part"], problems)
         self.assertIn('branch claude/300-trips (part "trips") changes 1 file it may not', text)
-        self.assertIn("Wuber/UI/Secure.lua belongs to slots (Buttons that ask)", text)
+        self.assertIn("Wappi/UI/Secure.lua belongs to slots (Buttons that ask)", text)
         self.assertIn("Ask the slots builder.", text)
 
     def test_generated_files_links_and_deleted_lists_fail(self):
         self.assertIn("written by a tool", judge("claude/300-trips", "ARCHITECTURE.md")[0][1])
         self.assertIn("link", judge("claude/300-trips", ("A", "tests/v3_trips/x", "120000"))[0][1])
-        self.assertIn("list every part uses", judge("claude/300-trips", ("D", "Wuber/Locales/deDE.lua", "000000"))[0][1])
+        self.assertIn("list every part uses", judge("claude/300-trips", ("D", "Wappi/Locales/deDE.lua", "000000"))[0][1])
 
     def test_an_old_test_goes_only_with_a_reason_and_none_is_added_there(self):
         gone = ("D", "tests/ui/bug_test.lua", "000000")
@@ -171,10 +171,10 @@ class Judge(unittest.TestCase):
 
     def test_what_an_old_test_looks_at(self):
         x = O.Reach(rules(), {
-            "Wuber/UI/Trips.lua": "-- Module: UI.Rider.Trips\n-- API: UI.BuildTrips, UI.Both,\n--   UI.ShowDrive\n-- Uses: UI.Kit, D.NotMine\nlocal x\n-- API: UI.TooLate\n",
-            "Wuber/UI/Secure.lua": "-- Module: UI.Secure\n-- API: UI.Ask, UI.Both\n",
-            "Wuber/UI/Kit.lua": "-- Module: UI.Kit\n-- API: UI.state\n"})
-        for text, want in {"W.UI.BuildTrips()": {"trips"}, 'W.Mod("UI.Rider.Trips").x': {"trips"}, 'read("../Wuber/UI/Trips.lua")': {"trips"},
+            "Wappi/UI/Trips.lua": "-- Module: UI.Rider.Trips\n-- API: UI.BuildTrips, UI.Both,\n--   UI.ShowDrive\n-- Uses: UI.Kit, D.NotMine\nlocal x\n-- API: UI.TooLate\n",
+            "Wappi/UI/Secure.lua": "-- Module: UI.Secure\n-- API: UI.Ask, UI.Both\n",
+            "Wappi/UI/Kit.lua": "-- Module: UI.Kit\n-- API: UI.state\n"})
+        for text, want in {"W.UI.BuildTrips()": {"trips"}, 'W.Mod("UI.Rider.Trips").x': {"trips"}, 'read("../Wappi/UI/Trips.lua")': {"trips"},
                            "UI.Ask() UI.BuildTrips()": {"trips", "slots"}, "UI.Both() UI.ShowDrive()": set(), 'W.Mod("UI.Kit") UI.state': {"kit"},
                            "UI.BuildTripsAll() UI.TooLate() D.NotMine()": set()}.items():
             self.assertEqual(x.of(text), want, text)
@@ -239,19 +239,19 @@ pending("c") mytest("d") x.latest("e") contest("f")
             self.assertIn("unfinished merge", what)
 
     def test_one_slot_branch_at_a_time(self):
-        self.assertEqual(judge("claude/300-slots-request", "Wuber/UI/Secure.lua"), [])
-        self.assertIn("one branch at a time", judge("claude/300-slots-pay", "Wuber/UI/Secure.lua")[0][1])
+        self.assertEqual(judge("claude/300-slots-request", "Wappi/UI/Secure.lua"), [])
+        self.assertIn("one branch at a time", judge("claude/300-slots-pay", "Wappi/UI/Secure.lua")[0][1])
 
     def test_a_lent_file_is_only_the_borrowers(self):
-        self.assertEqual(judge("claude/300-trips-list", "Wuber/UI/Window.lua"), [])
-        self.assertIn("belongs to foundation", judge("claude/300-trips", "Wuber/UI/Fold.lua")[0][1])
-        self.assertIn("lent to claude/300-trips-list", judge("claude/300-trips", "Wuber/UI/Window.lua")[0][1])
-        self.assertIn("lent to claude/300-trips-list", judge("claude/300-foundation", "Wuber/UI/Window.lua")[0][1])
+        self.assertEqual(judge("claude/300-trips-list", "Wappi/UI/Window.lua"), [])
+        self.assertIn("belongs to foundation", judge("claude/300-trips", "Wappi/UI/Fold.lua")[0][1])
+        self.assertIn("lent to claude/300-trips-list", judge("claude/300-trips", "Wappi/UI/Window.lua")[0][1])
+        self.assertIn("lent to claude/300-trips-list", judge("claude/300-foundation", "Wappi/UI/Window.lua")[0][1])
 
     def test_a_file_lent_to_two_is_for_both(self):
         for b, n in (("trips-list", 0), ("kit", 0), ("kit-two", 1), ("foundation", 1)):
-            self.assertEqual(len(judge("claude/300-" + b, "Wuber/UI/Lent.lua")), n, b)
-        self.assertIn("lent to claude/300-trips-list and claude/300-kit", judge("claude/300-foundation", "Wuber/UI/Lent.lua")[0][1])
+            self.assertEqual(len(judge("claude/300-" + b, "Wappi/UI/Lent.lua")), n, b)
+        self.assertIn("lent to claude/300-trips-list and claude/300-kit", judge("claude/300-foundation", "Wappi/UI/Lent.lua")[0][1])
 
     def test_the_shared_parts_have_one_test_folder(self):
         for b, path, n in (("controls", "tests/v3_foundation/list_test.lua", 0), ("kit", "tests/v3_foundation/list_test.lua", 0), ("trips", "tests/v3_foundation/list_test.lua", 1),
@@ -262,7 +262,7 @@ pending("c") mytest("d") x.latest("e") contest("f")
         self.assertIn("no part of version 3", judge("claude/300-nobody")[0][1])
 
     def test_the_joiner_may_change_everything(self):
-        self.assertEqual(judge("claude/300-joiner-main", "Wuber/UI/Kit.lua", "ARCHITECTURE.md", "tests/net/a_test.lua", "Wuber/UI/Window.lua"), [])
+        self.assertEqual(judge("claude/300-joiner-main", "Wappi/UI/Kit.lua", "ARCHITECTURE.md", "tests/net/a_test.lua", "Wappi/UI/Window.lua"), [])
 
 
 class Repo(unittest.TestCase):
@@ -275,8 +275,8 @@ class Repo(unittest.TestCase):
         for k, v in (("user.name", "t"), ("user.email", "t@t"), ("core.autocrlf", "false"), ("commit.gpgsign", "false")):
             self.git("config", k, v)
         self.put(O.RULES, RULES)
-        self.put("Wuber/UI/Trips.lua", "1\n")
-        self.put("Wuber/UI/Kit.lua", "1\n")
+        self.put("Wappi/UI/Trips.lua", "1\n")
+        self.put("Wappi/UI/Kit.lua", "1\n")
         self.commit("base")
 
     def tearDown(self):
@@ -306,42 +306,42 @@ class Repo(unittest.TestCase):
 
     def test_uncommitted_and_new_files_count(self):
         self.git("checkout", "-q", "-b", "claude/300-trips")
-        self.put("Wuber/UI/Trips.lua", "2\n")
+        self.put("Wappi/UI/Trips.lua", "2\n")
         self.assertEqual(self.check()[0], 0)
-        self.put("Wuber/UI/New.lua", "2\n")
+        self.put("Wappi/UI/New.lua", "2\n")
         code, text = self.check()
         self.assertEqual(code, 1)
-        self.assertIn("Wuber/UI/New.lua belongs to foundation", text)
+        self.assertIn("Wappi/UI/New.lua belongs to foundation", text)
 
     def test_a_branch_can_not_give_itself_a_file(self):
         self.git("checkout", "-q", "-b", "claude/300-trips")
-        self.put(O.RULES, RULES.replace("  owns   Wuber/UI/Trips.lua\n", "  owns   Wuber/UI/Trips.lua\n  owns   tools/v3/**\n").replace("Wuber/UI/Kit.lua", "Wuber/UI/Trips2.lua"))
-        self.put("Wuber/UI/Kit.lua", "2\n")
+        self.put(O.RULES, RULES.replace("  owns   Wappi/UI/Trips.lua\n", "  owns   Wappi/UI/Trips.lua\n  owns   tools/v3/**\n").replace("Wappi/UI/Kit.lua", "Wappi/UI/Trips2.lua"))
+        self.put("Wappi/UI/Kit.lua", "2\n")
         self.commit("mine now")
         code, text = self.check()
         self.assertEqual(code, 1)
-        self.assertIn("Wuber/UI/Kit.lua belongs to kit", text)
+        self.assertIn("Wappi/UI/Kit.lua belongs to kit", text)
         self.assertIn(O.RULES + " belongs to joiner", text)
 
     def test_what_the_base_brought_in_is_not_held_against_the_branch_but_undoing_it_is(self):
         self.git("checkout", "-q", "-b", "claude/300-trips")
-        self.put("Wuber/UI/Trips.lua", "2\n")
+        self.put("Wappi/UI/Trips.lua", "2\n")
         self.commit("trips")
         self.git("checkout", "-q", "claude/300-base")
-        self.put("Wuber/UI/Kit.lua", "2\n")
+        self.put("Wappi/UI/Kit.lua", "2\n")
         self.commit("kit")
         self.git("checkout", "-q", "claude/300-trips")
         self.git("merge", "-q", "claude/300-base")
         self.assertEqual(self.check()[0], 0)
-        self.put("Wuber/UI/Kit.lua", "1\n")
+        self.put("Wappi/UI/Kit.lua", "1\n")
         self.commit("back")
         self.assertEqual(self.check()[0], 1)
 
     def test_deleting_an_old_test_asks_the_base_what_it_looks_at(self):
-        self.put("Wuber/UI/Secure.lua", "-- Module: UI.Secure\n-- API: UI.Ask\n")
+        self.put("Wappi/UI/Secure.lua", "-- Module: UI.Secure\n-- API: UI.Ask\n")
         self.put("tests/ui/a_test.lua", "UI.Ask()\n")
         self.put("tests/ui/b_test.lua", "W.Mod('x') UI.BuildTrips()\n")
-        self.put("Wuber/UI/Trips.lua", "-- Module: UI.Trips\n-- API: UI.BuildTrips\n")
+        self.put("Wappi/UI/Trips.lua", "-- Module: UI.Trips\n-- API: UI.BuildTrips\n")
         self.commit("tests")
         self.git("checkout", "-q", "-b", "claude/300-trips")
         self.put("tests/v3_trips/retired.txt", "tests/ui/a_test.lua  not needed now\ntests/ui/b_test.lua  not needed now\n")
@@ -362,15 +362,15 @@ class Repo(unittest.TestCase):
         self.put("tests/v3_trips/new_test.lua", "test('a')\n")
         inside = os.path.join(self.d, "tests", "v3_trips")
         self.assertEqual(self.check("--repo", inside)[0], 0)
-        self.put("Wuber/UI/New.lua", "2\n")
+        self.put("Wappi/UI/New.lua", "2\n")
         code, text = self.check("--repo", inside)
         self.assertEqual(code, 1)
-        self.assertIn("Wuber/UI/New.lua belongs to foundation", text)
+        self.assertIn("Wappi/UI/New.lua belongs to foundation", text)
         self.assertNotIn("new_test", text)
 
     def test_a_wrong_name_on_version_3_work(self):
         self.git("branch", "main")
-        self.put("Wuber/UI/Trips.lua", "2\n")
+        self.put("Wappi/UI/Trips.lua", "2\n")
         self.commit("only on the base")
         for b in ("claude/301-trips", "claude/300_trips", "claude/v3-trips"):
             self.git("checkout", "-q", "-b", b, "claude/300-base")
@@ -387,7 +387,7 @@ class Repo(unittest.TestCase):
         self.assertEqual(self.check()[0], 0)
 
     def test_it_reads_the_tests_the_markers_and_the_watched_lists(self):
-        self.put("Wuber/UI/Secure.lua", "-- Module: UI.Secure\n-- API: UI.Ask\n")
+        self.put("Wappi/UI/Secure.lua", "-- Module: UI.Secure\n-- API: UI.Ask\n")
         self.put("tests/ui/a_test.lua", "test('a') UI.Ask()\ntest('b')\n")
         self.put("tests/click-ratchet.txt", "# n\n1\ta.lua\n3\tb.lua\n4\tc.lua\n")
         self.put("tools/globals-baseline.txt", "read A\n")
@@ -413,7 +413,7 @@ class Repo(unittest.TestCase):
             self.commit("worse") if _ == "a" else None
 
     def test_a_list_of_tests_that_is_not_there_is_said(self):
-        for f in ("Wuber/UI/Secure.lua", "Wuber/Theme/Widgets.lua", "Wuber/UI/Lent.lua", "Wuber/UI/Window.lua", "Wuber/Locales/deDE.lua", "tests/click-ratchet.txt", "tools/globals-baseline.txt", "ARCHITECTURE.md"):
+        for f in ("Wappi/UI/Secure.lua", "Wappi/Theme/Widgets.lua", "Wappi/UI/Lent.lua", "Wappi/UI/Window.lua", "Wappi/Locales/deDE.lua", "tests/click-ratchet.txt", "tools/globals-baseline.txt", "ARCHITECTURE.md"):
             self.put(f, "x\n")
         self.assertEqual(O.self_check(self.d), [])
         self.assertEqual(O.lists_missing(self.d), ["tests/safety-tests.txt"])
@@ -430,7 +430,7 @@ class Repo(unittest.TestCase):
     def test_other_branches_are_left_alone(self):
         for b in ("main", "claude/299-x", "release/2.9.6"):
             self.git("checkout", "-q", "-B", b, "claude/300-base")
-            self.put("Wuber/UI/Kit.lua", b)
+            self.put("Wappi/UI/Kit.lua", b)
             code, text = self.check()
             self.assertEqual(code, 0)
             self.assertIn("nothing to judge", text)
@@ -442,8 +442,8 @@ class Repo(unittest.TestCase):
 
     def test_hosted_judges_the_merge_commit_by_the_bases_rules(self):
         self.git("checkout", "-q", "-b", "claude/300-trips")
-        self.put("Wuber/UI/Kit.lua", "2\n")
-        self.put(O.RULES, RULES.replace("Wuber/UI/Kit.lua", "Wuber/UI/Trips2.lua"))
+        self.put("Wappi/UI/Kit.lua", "2\n")
+        self.put(O.RULES, RULES.replace("Wappi/UI/Kit.lua", "Wappi/UI/Trips2.lua"))
         self.commit("kit")
         self.git("checkout", "-q", "--detach", "claude/300-base")
         self.git("merge", "-q", "--no-ff", "-m", "m", "claude/300-trips")
@@ -478,11 +478,11 @@ class Repo(unittest.TestCase):
         self.real("tools/pr-checks.sh", "tools/v3/owners.py")
         self.commit("tools")
         said = "pr-checks: FAIL: files this branch may not change"
-        for branch, path, want in (("claude/300-trips", "Wuber/UI/Kit.lua", True), ("claude/300-kit", "Wuber/UI/Kit.lua", False),
-                                   ("claude/299-kit", "Wuber/UI/Trips.lua", False)):
+        for branch, path, want in (("claude/300-trips", "Wappi/UI/Kit.lua", True), ("claude/300-kit", "Wappi/UI/Kit.lua", False),
+                                   ("claude/299-kit", "Wappi/UI/Trips.lua", False)):
             self.git("checkout", "-q", "-b", branch, "claude/300-base")
             self.put(path, branch)
-            code, text = self.bash("PYTHON='%s' WUBER_LUA=false bash tools/pr-checks.sh . --base claude/300-base 2>&1 | head -c 20000"
+            code, text = self.bash("PYTHON='%s' WAPPI_LUA=false bash tools/pr-checks.sh . --base claude/300-base 2>&1 | head -c 20000"
                                    % sys.executable.replace("\\", "/"))
             self.assertEqual(said in text, want, text)
             self.assertEqual("belongs to kit" in text, want, text)
@@ -497,7 +497,7 @@ class Repo(unittest.TestCase):
         script = "set -e\n" + "\n".join(l.strip() for l in step.split("run: |\n")[1].split("\n"))
         self.real("tools/v3/owners.py")
         self.commit("tools")
-        for path, want in (("Wuber/UI/Trips.lua", 0), ("Wuber/UI/Kit.lua", 1)):
+        for path, want in (("Wappi/UI/Trips.lua", 0), ("Wappi/UI/Kit.lua", 1)):
             self.git("checkout", "-q", "-B", "claude/300-trips", "claude/300-base")
             self.put(path, "2\n")
             self.put("tools/v3/owners.py", "import sys\nsys.exit(0)\n") if want else None  # (a branch that makes the check say yes)
@@ -580,7 +580,7 @@ class Lists(unittest.TestCase):
 
     def test_every_real_language_file_is_read_whole(self):
         key = M.way("language")
-        folder = os.path.join(ROOT, "Wuber", "Locales")
+        folder = os.path.join(ROOT, "Wappi", "Locales")
         for name in sorted(os.listdir(folder)):
             with open(os.path.join(folder, name), encoding="utf-8", newline="") as fh:
                 text = fh.read()

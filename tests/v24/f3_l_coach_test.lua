@@ -1,18 +1,18 @@
--- Wuber 2.4 fix round 3, group L (stage B, surface 4): a coach mark takes its height from its text.
+-- Wappi 2.4 fix round 3, group L (stage B, surface 4): a coach mark takes its height from its text.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 -- about twice the longest real mark
 local LONG = "Nothing up front. After the summon your driver opens a trade: type the fare yourself and click Trade. "
 	.. "Nothing up front. After the summon your driver opens a trade: type the fare yourself and click Trade. "
-	.. "Wuber only tells you what to type."
+	.. "Wappi only tells you what to type."
 local LONG_TITLE = "Pay when you land, in your own time, and only when you are happy"
 
 local function rectOf(f) return { l = f:GetLeft(), r = f:GetRight(), t = f:GetTop(), b = f:GetBottom() } end
 
 local function start(text, title)
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = false } } })
 	T.settle(w)
 	local UI = r.W.UI
 	if text then UI.COACH[1].text = text end
@@ -43,7 +43,7 @@ test("v24 f3l: a coach mark with twice the longest text and a long title shows b
 	ok(t.b >= nx.t - 0.5, "the text stays above the buttons: text bottom " .. t.b .. ", buttons top " .. nx.t)
 	ok(nx.b >= br.b - 0.5, "Next is inside the card")
 	ok(b:GetHeight() > 126, "the card grew: " .. b:GetHeight())
-	local win = rectOf(r.env.WuberFrame)
+	local win = rectOf(r.env.WappiFrame)
 	ok(br.l >= win.r - 0.5 or br.r <= win.l + 0.5, "(3.0.0) beside the phone, not over it: " .. br.l .. ".." .. br.r .. " by " .. win.l .. ".." .. win.r)
 	T.clean(w)
 end)

@@ -1,5 +1,5 @@
 -- Who gets the rider's gold, as the rider reads it, from the invite to the payment: while any Warlock of the crew may still summon
--- them nobody is named; whoever casts is named from the cast on, in the whispers and in the rider's own Wuber, also when the first
+-- them nobody is named; whoever casts is named from the cast on, in the whispers and in the rider's own Wappi, also when the first
 -- cast broke off and another Warlock's went through.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -48,11 +48,11 @@ local function has(said, words)
 	for _, x in ipairs(said) do if x:find(words, 1, true) then return x end end
 end
 local function show(said)
-	if os.getenv("WUBER_SHOW_LINES") == "1" then print("\n    " .. table.concat(said, "\n    ")) end
+	if os.getenv("WAPPI_SHOW_LINES") == "1" then print("\n    " .. table.concat(said, "\n    ")) end
 	return "\n        " .. table.concat(said, "\n        ")
 end
 
--- a rider without Wuber whispers, is cast by `who`, lands and pays
+-- a rider without Wappi whispers, is cast by `who`, lands and pays
 local function plainRide(w, by, who)
 	w:addBot(DAN, { spot = "Orgrimmar", class = "ROGUE", money = 500000 })
 	local read = reader(w)
@@ -77,7 +77,7 @@ end
 
 for _, o in ipairs({ { "anybody may summon", nil }, { "Bea is chosen to summon", BEA } }) do
 	for _, who in ipairs(o[2] and { o[2] } or { ANA, BEA }) do
-		test(("who is paid: %s, %s casts: a rider without Wuber reads the caster's name with the cast and after landing"):format(o[1], first(who)), function()
+		test(("who is paid: %s, %s casts: a rider without Wappi reads the caster's name with the cast and after landing"):format(o[1], first(who)), function()
 			local w = T.newWorld()
 			local _, by = crew(w, o[2])
 			local said = plainRide(w, by, who)
@@ -91,7 +91,7 @@ for _, o in ipairs({ { "anybody may summon", nil }, { "Bea is chosen to summon",
 			T.clean(w)
 		end)
 
-		test(("who is paid: %s, %s casts: the rider's own Wuber names them from the cast on"):format(o[1], first(who)), function()
+		test(("who is paid: %s, %s casts: the rider's own Wappi names them from the cast on"):format(o[1], first(who)), function()
 			local w = T.newWorld()
 			local _, by = crew(w, o[2])
 			local r = P.rider(w, DAN)

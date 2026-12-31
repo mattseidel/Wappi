@@ -5,7 +5,7 @@ Proves that the checker
 1. exits 0 on this tree (the realm and flight-map fixes have fallbacks it knows) and lists both as
    COVERED_BY_FALLBACK, not hidden;
 2. still exits 1 with both CRITICAL findings for source that relies on TAXIMAP_OPENED and GetRealmName()
-   with no fallback (the old code, in a scratch Wuber folder) against recordings that show the real client
+   with no fallback (the old code, in a scratch Wappi folder) against recordings that show the real client
    never fires TAXIMAP_OPENED and gives an empty realm;
 3. exits 0 for recordings that satisfy every contract.
 It reads recordings read-only; the synthetic ones live in a temp folder.
@@ -24,11 +24,11 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 TOOL = REPO_ROOT / "tools" / "contract-check.py"
 
 BAD_REC = """
-WuberRecDB = { sessions = { { seen = { ["TAXIMAP_CLOSED"] = 3, ["PLAYER_LOGIN"] = 1 },
+WappiRecDB = { sessions = { { seen = { ["TAXIMAP_CLOSED"] = 3, ["PLAYER_LOGIN"] = 1 },
   once = { client = { realmGot = { ["GetRealmName"] = "string:0" } } } } } }
 """
 GOOD_REC = """
-WuberRecDB = { sessions = { { seen = { ["TAXIMAP_OPENED"] = 2, ["TAXIMAP_CLOSED"] = 2 },
+WappiRecDB = { sessions = { { seen = { ["TAXIMAP_OPENED"] = 2, ["TAXIMAP_CLOSED"] = 2 },
   once = { client = { realmGot = { ["GetRealmName"] = "string:23" } } } } } }
 """
 # The old code: relies on the event and on the realm name with no fallback.
@@ -57,10 +57,10 @@ class ContractCheckTests(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    def common(self, rec: str, wuber: Path | None = None) -> list[str]:
+    def common(self, rec: str, wappi: Path | None = None) -> list[str]:
         a = ["--wtf", str(self.tmp / "wtf"), "--fixtures", str(self.tmp / "fixtures"), "--rec", str(self.tmp / rec)]
-        if wuber:
-            a += ["--wuber", str(wuber)]
+        if wappi:
+            a += ["--wappi", str(wappi)]
         return a
 
     def test_this_tree_is_clean_and_fallbacks_are_listed(self) -> None:
@@ -90,10 +90,10 @@ class ContractCheckTests(unittest.TestCase):
         self.assertTrue(any(loc["file"] == "Core/Flights.lua" for loc in flights[0]["locations"]))
 
     # --- --gate (job 211) ---
-    def gate(self, rec: str, wuber: Path | None, known: str | None = None) -> subprocess.CompletedProcess:
+    def gate(self, rec: str, wappi: Path | None, known: str | None = None) -> subprocess.CompletedProcess:
         kf = self.tmp / "known.txt"
         kf.write_text(known or "", encoding="utf-8")
-        return run("--gate", "--known", str(kf), *self.common(rec, wuber))
+        return run("--gate", "--known", str(kf), *self.common(rec, wappi))
 
     def test_gate_old_code_fails_naming_both(self) -> None:
         proc = self.gate("bad.lua", self.tmp / "oldaddon")
@@ -125,25 +125,25 @@ class ContractCheckTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stdout)
         self.assertIn("GAUNTLET recordings result=pass unseen=0 ", proc.stdout)
 
-    def test_gate_bad_wuber_is_exit_2(self) -> None:
+    def test_gate_bad_wappi_is_exit_2(self) -> None:
         proc = self.gate("good.lua", self.tmp / "nothere")
         self.assertEqual(proc.returncode, 2)
         self.assertIn("result=error", proc.stdout.strip().splitlines()[-1])
 
     def test_gate_no_recordings_is_exit_2(self) -> None:
         empty = self.tmp / "empty.lua"
-        empty.write_text("WuberRecDB = {}\n", encoding="utf-8")
+        empty.write_text("WappiRecDB = {}\n", encoding="utf-8")
         proc = run("--gate", "--wtf", str(self.tmp / "wtf"), "--fixtures", str(self.tmp / "fixtures"),
-                   "--rec", str(empty), "--wuber", str(self.tmp / "oldaddon"))
+                   "--rec", str(empty), "--wappi", str(self.tmp / "oldaddon"))
         self.assertEqual(proc.returncode, 2, proc.stdout)
         self.assertIn("result=error", proc.stdout.strip().splitlines()[-1])
 
     def test_gate_target_fixtures_default_to_its_own_tests_folder(self) -> None:
-        (self.tmp / "target" / "Wuber" / "Core").mkdir(parents=True)
+        (self.tmp / "target" / "Wappi" / "Core").mkdir(parents=True)
         (self.tmp / "target" / "tests" / "fixtures" / "rec").mkdir(parents=True)
-        (self.tmp / "target" / "Wuber" / "Core" / "A.lua").write_text('W.On("TAXIMAP_CLOSED", function() end)\n', encoding="utf-8")
+        (self.tmp / "target" / "Wappi" / "Core" / "A.lua").write_text('W.On("TAXIMAP_CLOSED", function() end)\n', encoding="utf-8")
         proc = run("--gate", "--wtf", str(self.tmp / "wtf"), "--rec", str(self.tmp / "good.lua"),
-                   "--wuber", str(self.tmp / "target" / "Wuber"), "--known", str(self.tmp / "none.txt"), "--json")
+                   "--wappi", str(self.tmp / "target" / "Wappi"), "--known", str(self.tmp / "none.txt"), "--json")
         # json mode prints the report then the GAUNTLET line; sources must not include this repo's fixtures
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.assertNotIn(str(REPO_ROOT / "tests" / "fixtures" / "rec"), proc.stdout.replace("\\\\", "\\"))

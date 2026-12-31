@@ -12,9 +12,9 @@ test("r33 j4 HUNT-40: one Escape in the bug report's boxes closes the window", f
 	local a = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK" })
 	w:advance(5)
 	local Bug = a.W.UI.Bug
-	a:slash("/wuber bug")
+	a:slash("/wappi bug")
 	w:advance(0.5)
-	ok(Bug.Shown(), "control: /wuber bug opens the window")
+	ok(Bug.Shown(), "control: /wappi bug opens the window")
 	escape(Bug.frame.copy.edit)
 	w:advance(0.3)
 	ok(not Bug.Shown(), "Escape in the report box (focused on open) should close the window at once")

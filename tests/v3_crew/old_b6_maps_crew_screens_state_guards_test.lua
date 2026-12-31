@@ -11,10 +11,10 @@ local function setupClient(opts)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Driver/Crew.lua
+-- Wappi/UI/Driver/Crew.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Driver/Crew.lua:156 (drop statement: Crew station row omits ready text)
+-- guards Wappi/UI/Driver/Crew.lua:156 (drop statement: Crew station row omits ready text)
 test("mutation b6 maps: Crew screen builds cleanly and updates station rows", function()
 	local w, c = setupClient()
 	c.W.UI.Toggle(true)

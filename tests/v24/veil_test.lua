@@ -1,4 +1,4 @@
--- Wuber 2.4, part 5bc: aura colour contrast and "Wuber only" map veil. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, part 5bc: aura colour contrast and "Wappi only" map veil. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -69,7 +69,7 @@ test("v24 veil: the aura's colours show on a light and on a dark map", function(
 	T.clean(w)
 end)
 
-test("v24 veil: clicking 'Wuber only' shows the veil below the pin with mouse off, saves mapOnly and toggles off", function()
+test("v24 veil: clicking 'Wappi only' shows the veil below the pin with mouse off, saves mapOnly and toggles off", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
 	local r = T.rider(w, T.TESTCHAR)
@@ -88,10 +88,10 @@ test("v24 veil: clicking 'Wuber only' shows the veil below the pin with mouse of
 	ok(pin, "open driver's pin is showing on the world map")
 
 	local pill = r.W.Map.OnlyPill()
-	ok(pill and H.visible(pill), "Wuber only pill is shown")
+	ok(pill and H.visible(pill), "Wappi only pill is shown")
 	local tip = tipOf(r, pill)
-	ok(tip:find("Wuber only", 1, true), "tooltip title says Wuber only")
-	ok(tip:find("Dims the rest of the map so Wuber's pins stand out.", 1, true), "tooltip text matches")
+	ok(tip:find("Wappi only", 1, true), "tooltip title says Wappi only")
+	ok(tip:find("Dims the rest of the map so Wappi's pins stand out.", 1, true), "tooltip text matches")
 
 	local veilBefore = r.W.Map.Veil()
 	ok(not (veilBefore and H.visible(veilBefore)), "veil is not shown before toggling on")
@@ -140,7 +140,7 @@ test("v24 veil: saved mapOnly applies on fresh map open and reload, hides on clo
 	w:advance(0.1)
 	r:clickOn(r.W.Map.OnlyPill())
 	eq(r.W.db.mapOnly, true, "mapOnly saved true before reload")
-	local saved = { Wuber = copyTable(r.env.WuberDB) }
+	local saved = { Wappi = copyTable(r.env.WappiDB) }
 	T.clean(w)
 
 	local w2 = T.newWorld()

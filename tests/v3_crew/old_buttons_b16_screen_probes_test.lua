@@ -13,7 +13,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 2. Wuber/UI/Driver/Crew.lua & 3. Wuber/UI/Driver/Screens.lua
+-- 2. Wappi/UI/Driver/Crew.lua & 3. Wappi/UI/Driver/Screens.lua
 ---------------------------------------------------------------------------
 
 local function openDriverCrew(ctx)

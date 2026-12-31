@@ -183,12 +183,12 @@ test("glow wire: no new message kind, nothing added to the S stage message or th
 		if f then f:close() end
 		return s
 	end
-	local glow = read("Wuber/Drive/Glow.lua")
+	local glow = read("Wappi/Drive/Glow.lua")
 	ok(#glow > 0, "Drive/Glow.lua read")
 	for _, bad in ipairs({ "SendChannel", "SendTo", "SendWhisper", "W.Send", "SendAddonMessage", "RegisterKind", "CX.send" }) do
 		ok(not glow:find(bad, 1, true), "Drive/Glow.lua sends nothing (" .. bad .. ")")
 	end
-	for _, p in ipairs({ "Wuber/Net/RingList.lua", "Wuber/Net/Rings.lua", "Wuber/Net/RingRider.lua" }) do
+	for _, p in ipairs({ "Wappi/Net/RingList.lua", "Wappi/Net/Rings.lua", "Wappi/Net/RingRider.lua" }) do
 		ok(not read(p):find("glow", 1, true), p .. " carries no glow")
 	end
 end)

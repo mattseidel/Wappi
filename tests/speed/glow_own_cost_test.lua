@@ -129,7 +129,7 @@ test("own glow cost: a sheet's box holds every lit pixel of all its frames, with
 		local b = sh.box
 		if b then
 			boxes = boxes + 1
-			local f = assert(io.open("Wuber/Media/fx/glow_up/" .. sh.file .. ".tga", "rb"))
+			local f = assert(io.open("Wappi/Media/fx/glow_up/" .. sh.file .. ".tga", "rb"))
 			local d = f:read("*a")
 			f:close()
 			local wd, ht = byte(d, 13) + byte(d, 14) * 256, byte(d, 15) + byte(d, 16) * 256

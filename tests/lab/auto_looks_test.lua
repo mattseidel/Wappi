@@ -1,18 +1,18 @@
 -- tests/lab/auto_looks_test.lua (3.0.0): the Auto check draws the four looks, narrow and wide, and the player's own look comes back
--- (lab/WuberLab/AutoLooks.lua). Skipped with one passing note when the Lab isn't there. Wuber Lab is never shipped.
+-- (lab/WappiLab/AutoLooks.lua). Skipped with one passing note when the Lab isn't there. Wappi Lab is never shipped.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/AutoLooks.lua") then
-	test("lab looks: Wuber Lab's AutoLooks.lua not found (skipped)", function() end)
+	test("lab looks: Wappi Lab's AutoLooks.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local function client(w, class)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = class, money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = class, money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
@@ -24,7 +24,7 @@ for _, class in ipairs({ "WARLOCK", "WARRIOR" }) do
 	test("lab looks: every page of the four looks passes, narrow and wide, and the own look is back (" .. class .. ")", function()
 		local w = newWorld()
 		local c = client(w, class)
-		local L, Theme = c.ns.WuberLab, c.W.Theme
+		local L, Theme = c.ns.WappiLab, c.W.Theme
 		local own = Theme.LOOK_ORDER[3]
 		ok(Theme.SetLook(own) ~= false, "setup: a look of the player's own")
 		eq(Theme.LookId(), own)
@@ -56,7 +56,7 @@ end
 test("lab looks: a check that is stopped in the middle puts the own look back", function()
 	local w = newWorld()
 	local c = client(w, "WARLOCK")
-	local L, Theme = c.ns.WuberLab, c.W.Theme
+	local L, Theme = c.ns.WappiLab, c.W.Theme
 	local own = Theme.LookId()
 	L.AutoStart({ words = L.AUTO_LOOKS, exact = true })
 	for _ = 1, 200 do if Theme.LookId() ~= own then break end w:advance(0.5) end

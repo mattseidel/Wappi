@@ -1,10 +1,10 @@
--- Guard tests for Wuber/Net/Requests.lua and Wuber/Net/Rides.lua (Big Batch 2, H2).
+-- Guard tests for Wappi/Net/Requests.lua and Wappi/Net/Rides.lua (Big Batch 2, H2).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, ANITA, BOB = T.TESTCHAR, T.ANITA, "Bob Helper"
 
--- guards Wuber/Net/Requests.lua:67 (negate the if)
+-- guards Wappi/Net/Requests.lua:67 (negate the if)
 test("mutation b2 requests: RestoreFinished restores recent finished rides so late ratings count", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -20,11 +20,11 @@ test("mutation b2 requests: RestoreFinished restores recent finished rides so la
 	T.clean(w)
 end)
 
--- Skipped Wuber/Net/Requests.lua:82 (return true instead of false): removeIncoming's only caller
+-- Skipped Wappi/Net/Requests.lua:82 (return true instead of false): removeIncoming's only caller
 -- that checks its return value (DeclineRequest) just found r in W.incoming, so the not-found
 -- return false is unreachable from outside.
 
--- guards Wuber/Net/Requests.lua:105 (delete the line)
+-- guards Wappi/Net/Requests.lua:105 (delete the line)
 test("mutation b2 requests: RestoreIncoming rejects an invalid ride id", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -34,7 +34,7 @@ test("mutation b2 requests: RestoreIncoming rejects an invalid ride id", functio
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Requests.lua:108 (or to and)
+-- guards Wappi/Net/Requests.lua:108 (or to and)
 test("mutation b2 requests: RestoreIncoming refuses missing id or duplicate incoming request", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -46,7 +46,7 @@ test("mutation b2 requests: RestoreIncoming refuses missing id or duplicate inco
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Requests.lua:109 (delete the line)
+-- guards Wappi/Net/Requests.lua:109 (delete the line)
 test("mutation b2 requests: RestoreIncoming cleans the rider version suffix", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -56,8 +56,8 @@ test("mutation b2 requests: RestoreIncoming cleans the rider version suffix", fu
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Requests.lua:111 (or to and)
--- guards Wuber/Net/Requests.lua:113 (return true instead of false)
+-- guards Wappi/Net/Requests.lua:111 (or to and)
+-- guards Wappi/Net/Requests.lua:113 (return true instead of false)
 test("mutation b2 requests: RestoreIncoming remembers paid or done rides for ratings and returns false", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -73,7 +73,7 @@ test("mutation b2 requests: RestoreIncoming remembers paid or done rides for rat
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Requests.lua:121 (return nil)
+-- guards Wappi/Net/Requests.lua:121 (return nil)
 test("mutation b2 requests: RestoreIncoming returns true when a ride is restored", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -82,7 +82,7 @@ test("mutation b2 requests: RestoreIncoming returns true when a ride is restored
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Requests.lua:135 (delete the line)
+-- guards Wappi/Net/Requests.lua:135 (delete the line)
 test("mutation b2 requests: closed driver throttles repeated closed replies to the same rider", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -96,7 +96,7 @@ test("mutation b2 requests: closed driver throttles repeated closed replies to t
 	local closed = 0
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBER" and e.from == ANITA and e.chatType == "WHISPER" and tostring(e.text):match("^N~.*~closed$") then
+		if e.prefix == "WAPPI" and e.from == ANITA and e.chatType == "WHISPER" and tostring(e.text):match("^N~.*~closed$") then
 			closed = closed + 1
 		end
 	end
@@ -104,7 +104,7 @@ test("mutation b2 requests: closed driver throttles repeated closed replies to t
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Requests.lua:259 (delete the line)
+-- guards Wappi/Net/Requests.lua:259 (delete the line)
 test("mutation b2 requests: AcceptRequest falls back to driver beacon price when no price is given", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -116,7 +116,7 @@ test("mutation b2 requests: AcceptRequest falls back to driver beacon price when
 	local sentA
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBER" and e.from == ANITA and e.chatType == "WHISPER" and tostring(e.text):match("^A~") then
+		if e.prefix == "WAPPI" and e.from == ANITA and e.chatType == "WHISPER" and tostring(e.text):match("^A~") then
 			sentA = e.text
 		end
 	end
@@ -126,7 +126,7 @@ test("mutation b2 requests: AcceptRequest falls back to driver beacon price when
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:331 (and to or)
+-- guards Wappi/Net/Rides.lua:331 (and to or)
 test("mutation b2 rides: CancelMacro returns nil when driver name has no valid macro target", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -136,7 +136,7 @@ test("mutation b2 rides: CancelMacro returns nil when driver name has no valid m
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:332 (return nil)
+-- guards Wappi/Net/Rides.lua:332 (return nil)
 test("mutation b2 rides: CancelMacro builds the cancel whisper macro for an active ride", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -146,7 +146,7 @@ test("mutation b2 rides: CancelMacro builds the cancel whisper macro for an acti
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:634 (or to and)
+-- guards Wappi/Net/Rides.lua:634 (or to and)
 test("mutation b2 rides: delayed summoner lookup stops if the summon is cancelled", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -165,7 +165,7 @@ test("mutation b2 rides: delayed summoner lookup stops if the summon is cancelle
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:638 (delete the line)
+-- guards Wappi/Net/Rides.lua:638 (delete the line)
 test("mutation b2 rides: delayed summoner lookup clears summonNoName once the name arrives", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -184,7 +184,7 @@ test("mutation b2 rides: delayed summoner lookup clears summonNoName once the na
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:761 (or to and)
+-- guards Wappi/Net/Rides.lua:761 (or to and)
 test("mutation b2 rides: PayFare records moneyBefore so TRADE_CLOSED can count the payment", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { money = 10000 })
@@ -198,7 +198,7 @@ test("mutation b2 rides: PayFare records moneyBefore so TRADE_CLOSED can count t
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:875 (or to and)
+-- guards Wappi/Net/Rides.lua:875 (or to and)
 test("mutation b2 rides: trade failure clears moneyBefore when the trade window is already closed", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { money = 10000 })

@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- guards Wuber/UI/Settings/Rows.lua:1097 (Wide pages Reset Undo skips applying Fold layout)
+-- guards Wappi/UI/Settings/Rows.lua:1097 (Wide pages Reset Undo skips applying Fold layout)
 test("mutation b3 settings rows: Wide pages Reset Undo re-applies Fold layout", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)

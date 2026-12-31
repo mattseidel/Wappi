@@ -1,4 +1,4 @@
--- 2.9.6: whom Wuber asks first. A driver who does not answer or refuses goes behind the others for a while; "best" goes by
+-- 2.9.6: whom Wappi asks first. A driver who does not answer or refuses goes behind the others for a while; "best" goes by
 -- the price; at one price every rider has their own steady order.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

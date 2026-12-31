@@ -16,7 +16,7 @@ local function two()
 	local spots = { ANA = "Orgrimmar", BEA = "Undercity", CAL = "Undercity" }
 	local cs = {}
 	for i, n in ipairs(names) do
-		cs[i] = w:addClient(n, { spot = (i == 1) and "Orgrimmar" or "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(n, names, ANA) } })
+		cs[i] = w:addClient(n, { spot = (i == 1) and "Orgrimmar" or "Undercity", class = "WARLOCK", saved = { Wappi = crewSaved(n, names, ANA) } })
 	end
 	w:group(names)
 	w:advance(2)

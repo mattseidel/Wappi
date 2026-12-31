@@ -32,9 +32,9 @@ test("bs8 polish 1 (item 10): portal page: only the portal turns, no dot pulses 
 	T.clean(w)
 end)
 
--- Item 12.7: the Greeting "Invite public chat riders" confirm is Blizzard's popup; Wuber lays an opaque backdrop behind it
+-- Item 12.7: the Greeting "Invite public chat riders" confirm is Blizzard's popup; Wappi lays an opaque backdrop behind it
 -- (Drive.PlacePublicWarning) so the Greeting chips do not show through. Driven through the real switch, not a hand-made frame.
-test("bs8 polish 2 (item 12.7): the public-buyers confirm over Wuber gets Wuber's opaque backdrop", function()
+test("bs8 polish 2 (item 12.7): the public-buyers confirm over Wappi gets Wappi's opaque backdrop", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
@@ -46,7 +46,7 @@ test("bs8 polish 2 (item 12.7): the public-buyers confirm over Wuber gets Wuber'
 	w:advance(0.5)
 	local env = d.env
 	local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs[DR.PUBLIC_POPUP]
-	ok(dlg and type(dlg.OnShow) == "function" and type(dlg.OnHide) == "function", "the confirm is registered with Wuber's OnShow and OnHide")
+	ok(dlg and type(dlg.OnShow) == "function" and type(dlg.OnHide) == "function", "the confirm is registered with Wappi's OnShow and OnHide")
 	-- the fake game's StaticPopup_Show draws no frame and calls no OnShow: make the popup frame the game would and run the registered hooks
 	local pop = env.CreateFrame("Frame", nil, env.UIParent)
 	pop:SetSize(320, 120)
@@ -54,12 +54,12 @@ test("bs8 polish 2 (item 12.7): the public-buyers confirm over Wuber gets Wuber'
 	pop.text:SetFont("Fonts\\FRIZQT__.TTF", 14, "")
 	pop.text:SetText(DR.PUBLIC_WARNING)
 	pop:SetAlpha(0.6)
-	env.WuberFrame:Show()
+	env.WappiFrame:Show()
 	dlg.OnShow(pop)
-	ok(pop.wuberBack and pop.wuberBack:IsShown(), "its opaque backdrop is on while Wuber's window is up")
+	ok(pop.wappiBack and pop.wappiBack:IsShown(), "its opaque backdrop is on while Wappi's window is up")
 	eq(pop:GetAlpha(), 1, "the popup itself is not see-through")
 	dlg.OnHide(pop)
-	ok(not pop.wuberBack:IsShown(), "the backdrop goes with the popup")
+	ok(not pop.wappiBack:IsShown(), "the backdrop goes with the popup")
 	eq(pop:GetAlpha(), 0.6, "the alpha is put back")
 	T.clean(w)
 end)

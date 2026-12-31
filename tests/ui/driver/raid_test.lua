@@ -70,7 +70,7 @@ test("ui.driver.raid: S6 folded: raiders below the edge show '+N more below'; a 
 	local hidden = rowsBelow(v, 6)
 	ok(hidden > 0, "the folded list can't show six raiders at once")
 	ok(R.cue and H.visible(R.cue), "a cue shows")
-	ok(R.cue.label.wuberText:find("^%+%d+ more below · Not here %(2%)$"), "it counts the raiders below and names Not here: " .. R.cue.label.wuberText)
+	ok(R.cue.label.wappiText:find("^%+%d+ more below · Not here %(2%)$"), "it counts the raiders below and names Not here: " .. R.cue.label.wappiText)
 	local cb, ct = R.cue:GetBottom(), R.cue:GetTop()
 	for i = 1, 6 do
 		local r = v.rows[i]
@@ -116,12 +116,12 @@ test("ui.driver.raid: S6 folded: raiders below the edge show '+N more below'; a 
 	-- (HUNT-145) a header under the pill's strip counts as below: the cue says so until a tap brings it up
 	if not inside(v, R.nhHead) or H.visible(R.cue) then
 		ok(H.visible(R.cue), "Not here still below: the cue says so")
-		eq(R.cue.label.wuberText, "Not here (2) below")
+		eq(R.cue.label.wappiText, "Not here (2) below")
 		a:clickOn(R.cue)
 		w:advance(1)
 	end
 	ok(inside(v, R.nhHead), "Not here (2) is in view")
-	eq(R.nhHead.label.wuberText, "Not here (2)")
+	eq(R.nhHead.label.wappiText, "Not here (2)")
 	ok(not H.visible(R.cue), "nothing below: no cue")
 	-- scrolled back up: the cue is back
 	v.scroll:ScrollTo(0, true)
@@ -135,7 +135,7 @@ test("ui.driver.raid: S6 folded with one raider: Not here in view, no cue; unfol
 	local v = W.Driver.ui.console
 	local R = v.raid
 	ok(inside(v, v.rows[1]), "the raider shows")
-	ok(inside(v, R.nhHead), "Not here (2) shows: " .. tostring(R.nhHead.label.wuberText))
+	ok(inside(v, R.nhHead), "Not here (2) shows: " .. tostring(R.nhHead.label.wappiText))
 	ok(not (R.cue and H.visible(R.cue)), "no cue")
 	T.clean(w)
 	w, a, W = raidPage(6, true)
@@ -154,17 +154,17 @@ test("ui.driver.raid: F1 Not here with nobody away says everyone is here while a
 	v.raid.open = true
 	W.Driver.RefreshNow()
 	w:advance(1)
-	eq(v.raid.nhMore.wuberText, "Nobody to wait for", "console open but not in a raid")
+	eq(v.raid.nhMore.wappiText, "Nobody to wait for", "console open but not in a raid")
 	DR.InRaid = function() return true end
 	W.Driver.RefreshNow()
 	w:advance(1)
-	eq(v.raid.nhMore.wuberText, "Everyone in your raid is here", "really in a raid")
+	eq(v.raid.nhMore.wappiText, "Everyone in your raid is here", "really in a raid")
 	DR.InRaid = function() return false end
 	DR.RaidQueue = function() return {} end
 	DR.IsOpen = function() return false end
 	W.Driver.RefreshNow()
 	w:advance(1)
-	eq(v.raid.nhMore.wuberText, "Join a raid to see who isn't here", "idle, no raid")
+	eq(v.raid.nhMore.wappiText, "Join a raid to see who isn't here", "idle, no raid")
 	T.clean(w)
 end)
 
@@ -173,7 +173,7 @@ test("ui.driver.raid: E1-13 narrow empty card wraps sub text without cutting or 
 	local v = W.Driver.ui.console
 	local R = v.raid
 	ok(H.visible(R.empty), "empty card shows when nobody is waiting")
-	eq(R.empty.sub.wuberText, "Raiders type 123 in raid chat, or click Summon me", "full sub text kept")
+	eq(R.empty.sub.wappiText, "Raiders type 123 in raid chat, or click Summon me", "full sub text kept")
 	ok(not R.empty.sub:IsTruncated(), "sub text is not truncated")
 	ok(R.empty.sub:GetBottom() >= R.empty:GetBottom() - 1, "wrapped sub text stays inside empty card")
 	ok(R.empty:GetBottom() >= R.nhHead:GetTop(), "empty card does not overlap Not here header")

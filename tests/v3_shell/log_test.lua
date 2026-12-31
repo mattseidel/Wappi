@@ -70,7 +70,7 @@ test("log: a row has its time, what, why, who and a value; the same again is a c
 	T.clean(w)
 end)
 
-test("log: places are the English names of places Wuber knows; what a player typed is not kept", function()
+test("log: places are the English names of places Wappi knows; what a player typed is not kept", function()
 	local w, _, W = start()
 	eq(W.LogPlace("Orgrimmar"), "Orgrimmar") eq(W.LogPlace("orgrimmar"), "Orgrimmar")
 	eq(W.LogPlace("behind the big tree near Bea"), "other-place")
@@ -177,7 +177,7 @@ test("log: many characters share one room: the oldest rows of them all go first"
 		for j = 1, 6 do old[j] = "@" .. (t + i * 100000 + j * 10) .. "\n" .. string.rep("1\told.row\tchar" .. i .. "\t\t" .. string.rep("x", 60) .. "\n", 30):sub(1, -2) end
 		chars["alt number" .. i] = { v = 1, at = t + i * 100000, n = 0, live = {}, old = old }
 	end
-	local w, c, W, Mod = start(ANA, { saved = { Wuber = { log = { v = 1, chars = chars } } } })
+	local w, c, W, Mod = start(ANA, { saved = { Wappi = { log = { v = 1, chars = chars } } } })
 	local others = 0
 	for key, p in pairs(W.db.log.chars) do if key ~= W.myKey then for _, s in ipairs(p.old) do others = others + #s end end end
 	ok(others > 0 and others <= Mod.OTHERS, "the others together: " .. others)
@@ -198,35 +198,35 @@ test("log: a damaged saved file is mended, whatever is in it, and the log goes o
 		{ v = 1, chars = { [key] = { n = 1.5, live = 4 } }, marks = { comm = "x", [4] = {}, invite = { at = "never" } } },
 	}
 	for i, log in ipairs(bad) do
-		local w, c, W = start(ANA, { saved = { Wuber = { log = log } } })
+		local w, c, W = start(ANA, { saved = { Wappi = { log = log } } })
 		W.Log("test.on", "it-goes")
 		eq(#rows(c, "test.on"), 1, "case " .. i)
 		ok(W.UI.Bug.Report():find("test.on it-goes", 1, true), "case " .. i .. ": the report too")
 		T.clean(w)
 	end
 	-- and what is whole beside a damaged list stays
-	local w, c = start(ANA, { saved = { Wuber = { log = { v = 1, chars = { [key] = { n = 99, live = 3, at = {}, old = { "junk", good.old[1] } }, ["bea jones"] = good } } } } })
+	local w, c = start(ANA, { saved = { Wappi = { log = { v = 1, chars = { [key] = { n = 99, live = 3, at = {}, old = { "junk", good.old[1] } }, ["bea jones"] = good } } } } })
 	eq(#rows(c, "old.good"), 2) eq(#rows(c, "good.row"), 1)
 	T.clean(w)
 end)
 
-test("log: an update from 2.9.14: no log yet and refusals saved by it: the one that is kept is told as one from before, the ones Wuber forgets have a line, and the old small log of the finding is read", function()
+test("log: an update from 2.9.14: no log yet and refusals saved by it: the one that is kept is told as one from before, the ones Wappi forgets have a line, and the old small log of the finding is read", function()
 	local build
 	do local w, _, W = start() build = W.Build() T.clean(w) end
-	local w, c, W = start(ANA, { saved = { Wuber = { v = 4, blockedBuild = { [build] = { comm = true, trade = true } },
+	local w, c, W = start(ANA, { saved = { Wappi = { v = 4, blockedBuild = { [build] = { comm = true, trade = true } },
 		findLog = { { at = 1766000000, e = "heard", key = "dan miller", how = "channel" }, { at = 1766000100, e = "dropped", key = "dan miller", secs = 400 } } } } })
 	ok(W.IsBlocked("trade") and not W.IsBlocked("comm"), "control: one old mark still counts, one does not")
 	local gone = rows(c, "refused.cleared")
-	eq(#gone, 1) eq(gone[1].why, "by-the-update-of-wuber") eq(gone[1].val, "comm")
+	eq(#gone, 1) eq(gone[1].why, "by-the-update-of-wappi") eq(gone[1].val, "comm")
 	eq(#rows(c, "game.start"), 1, "the log begins with this login")
 	local text = W.UI.Bug.Report()
-	ok(text:match("Verdict:\n([^\n]+)"):find(W.Mod("UI.BugText").REFUSED.trade[1] .. " are switched off: the game refused one before this log began, or an older Wuber had saved it", 1, true), text)
+	ok(text:match("Verdict:\n([^\n]+)"):find(W.Mod("UI.BugText").REFUSED.trade[1] .. " are switched off: the game refused one before this log began, or an older Wappi had saved it", 1, true), text)
 	ok(text:find("driver.off not-heard-any-more driver1", 1, true) or text:find("driver.off not-heard-any-more player1", 1, true), "the older log's rows:\n" .. text)
 	T.clean(w)
 end)
 
 test("log: a refusal that no longer counts (the game got an update) goes, with a line", function()
-	local w, c, W = start(ANA, { saved = { Wuber = { log = { v = 1, chars = {}, marks = { invite = { at = 1766000000, func = "InviteUnit()", n = 2 } } } } } })
+	local w, c, W = start(ANA, { saved = { Wappi = { log = { v = 1, chars = {}, marks = { invite = { at = 1766000000, func = "InviteUnit()", n = 2 } } } } } })
 	eq(next(W.db.log.marks), nil)
 	local r = rows(c, "refused.cleared")
 	eq(#r, 1) eq(r[1].why, "new-game-update-or-login") eq(r[1].val, "invite")

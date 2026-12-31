@@ -1,6 +1,6 @@
 -- Design round 1, group B: nothing inside the phone window draws a glow. The glow picture (Media\glow), the shimmer
 -- that swept across a driver card and the glowing outline picture (Media\edge) are never SHOWN with alpha above 0 on a
--- region under the Wuber window, the login tip card (the handset's own shadow, the map
+-- region under the Wappi window, the login tip card (the handset's own shadow, the map
 -- pins on the game's map, the driver's big button banner and the floating button are not this test's).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -18,7 +18,7 @@ end
 -- (the slider knob's halo is in Theme/Widgets.lua, the handset's own aura is the window's own regions: group A and Phone.lua)
 local function skip(path, name)
 	if path:find("/dots/", 1, true) then return true end
-	if path == "/WuberFrame" and name == "edge" then return true end
+	if path == "/WappiFrame" and name == "edge" then return true end
 	if path:match("/top$") then return true end
 	return false
 end
@@ -71,14 +71,14 @@ local function scan(c, extra, picture)
 	if picture then seen[picture] = true end
 	local ring = homePortal(c)
 	if ring then seen[ring] = true end
-	found(c.env.WuberFrame, out, seen, "")
+	found(c.env.WappiFrame, out, seen, "")
 	for _, f in ipairs(extra or {}) do found(f, out, seen, "") end
 	return out
 end
 
 test("d1 b: the rider's phone draws no glow, shine or glowing outline", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	w:advance(2)
 	local W = c.W
 	W.UI.Toggle(true)
@@ -93,7 +93,7 @@ test("d1 b: the rider's phone draws no glow, shine or glowing outline", function
 	-- (guard) a glow behind a button of that same page is still a find
 	local bell = W.UI.state.screens.home.main
 	local halo = bell:CreateTexture(nil, "ARTWORK")
-	halo:SetTexture("Interface\\AddOns\\Wuber\\Media\\glow")
+	halo:SetTexture("Interface\\AddOns\\Wappi\\Media\\glow")
 	halo:SetAllPoints(bell)
 	eq(#scan(c, extra), 1, "a glow behind the page's gold button is found")
 	T.clean(w)

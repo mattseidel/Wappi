@@ -21,7 +21,7 @@
 --   unserved   the rider paid by trade before the summon, the driver closed, the rider cancelled and left; the driver is
 --              open again
 -- Every step is what a player does: the Request click (W.RequestRide and the button's chat whisper), the invite box,
--- the big summon button (WuberDriveButton), two portal clicks (bots stand in for the friends who click), the summon
+-- the big summon button (WappiDriveButton), two portal clicks (bots stand in for the friends who click), the summon
 -- box (W.AcceptSummon on a hardware click), the trade (the rider types the money; both accept), the thank click.
 -- Facts: rideState (the addon's name: the rider's W.ride.state, or the customer's state on MY window, nil when off
 -- it), riderState, rideId, price (copper), driverName, riderName, payee, paid (copper),
@@ -185,17 +185,17 @@ local function summon(ctx, t)
 		end
 		ctx:advance(0.5)
 		-- (with slow messages, net=late, the caster's window learns of the rider a few seconds later)
-		local b = t.caster.env.WuberDriveButton
-		waitFor(ctx, function() b = t.caster.env.WuberDriveButton return b and ctx.H.visible(b) end, 6, 0.25)
+		local b = t.caster.env.WappiDriveButton
+		waitFor(ctx, function() b = t.caster.env.WappiDriveButton return b and ctx.H.visible(b) end, 6, 0.25)
 		-- "Show the big button" off hides only the FLOATING button; the docked one is on the Drive tab: a driver with
-		-- that setting opens Wuber on the Drive tab and clicks it there
+		-- that setting opens Wappi on the Drive tab and clicks it there
 		local openedPhone = false
 		if not (b and ctx.H.visible(b)) then
 			local UIc = t.caster.W and t.caster.W.UI
 			if UIc and type(UIc.ShowDrive) == "function" and not (type(UIc.IsShown) == "function" and UIc.IsShown()) then
 				openedPhone = pcall(UIc.ShowDrive) or false
 				if type(ctx.note) == "function" then ctx:note("ride: the big button is hidden (floating off); the Drive tab opened for the docked one") end
-				waitFor(ctx, function() b = t.caster.env.WuberDriveButton return b and ctx.H.visible(b) end, 4, 0.25)
+				waitFor(ctx, function() b = t.caster.env.WappiDriveButton return b and ctx.H.visible(b) end, 4, 0.25)
 			end
 		end
 		must(ctx, b and ctx.H.visible(b), "the big button is not shown on " .. t.caster.player.name .. "'s window")
@@ -227,7 +227,7 @@ local function land(ctx, t)
 	end
 end
 
--- the rider pays the whole fare by trade (he types it; Wuber never puts gold in)
+-- the rider pays the whole fare by trade (he types it; Wappi never puts gold in)
 local function pay(ctx, t)
 	local w = ctx.w
 	local rp, pp = t.rider.player, w:player(t.payee)
@@ -238,7 +238,7 @@ local function pay(ctx, t)
 	w:tradeMoney(rp, fare)
 	w:tradeAccept(pp)
 	w:tradeAccept(rp)
-	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Wuber never saw the fare go")
+	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Wappi never saw the fare go")
 	return fare
 end
 
@@ -251,7 +251,7 @@ local function thank(ctx, t)
 	end
 	-- (paid, or already off the queue: with slow messages the rider can leave the group first, "paid, left")
 	must(ctx, waitFor(ctx, function() return shopState(t) == "paid" or cust(t.shop, t) == nil end, 6), "the driver never marked it paid (" .. tostring(shopState(t)) .. ")")
-	local b = t.caster.env.WuberDriveButton
+	local b = t.caster.env.WappiDriveButton
 	for _ = 1, 3 do
 		if b and ctx.H.visible(b) then t.caster:click(b) end
 		if waitFor(ctx, function() return cust(t.shop, t) == nil end, 2) then break end
@@ -278,7 +278,7 @@ local function upTo(ctx, target)
 	request(ctx, t)
 	if target == "requested" then
 		if driverRole(ctx) then
-			-- (the shop's queue: a crew window learns its captain's queue a moment later, by WUBERT)
+			-- (the shop's queue: a crew window learns its captain's queue a moment later, by WAPPIT)
 			must(ctx, waitFor(ctx, function() return cust(t.shop, t) ~= nil end, 8, 0.05), "the request never reached the driver's queue")
 			waitFor(ctx, function() return cust(ctx.me, t) ~= nil and rank(t) >= R(t, "accepted") end, 4, 0.1)
 		elseif t.old then
@@ -323,14 +323,14 @@ local function timedOut(ctx)
 		must(ctx, waitFor(ctx, function() inviteByHand(ctx, t) local c = cust(ctx.me, t) return c and c.state == "invited" end, 8, 0.25), "the rider was never invited")
 		must(ctx, waitFor(ctx, function() return rstate(t) == "failed" and cust(t.shop, t) == nil end, 70, 1),
 			"the ignored invite never ran out (" .. tostring(rstate(t)) .. " / " .. tostring(shopState(t)) .. ")")
-		waitFor(ctx, function() return cust(ctx.me, t) == nil end, 6, 0.5) -- (a crew window hears it by WUBERT)
+		waitFor(ctx, function() return cust(ctx.me, t) == nil end, 6, 0.5) -- (a crew window hears it by WAPPIT)
 	end
 	facts(ctx, t)
 end
 
 local function unserved(ctx)
 	local t = team(ctx)
-	must(ctx, not t.old, "the round-one Wuber keeps no such ride")
+	must(ctx, not t.old, "the round-one Wappi keeps no such ride")
 	local w = ctx.w
 	local home = t.rider.player
 	local back = home.mapID and { mapID = home.mapID, x = home.x, y = home.y, zone = home.zone, sub = home.subZone }
@@ -345,7 +345,7 @@ local function unserved(ctx)
 	w:tradeMoney(rp, fare)
 	w:tradeAccept(pp)
 	w:tradeAccept(rp)
-	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Wuber never saw the fare go")
+	must(ctx, waitFor(ctx, function() return t.rider.W.ride and (t.rider.W.ride.paid or 0) >= fare end, 4, 0.1), "the rider's Wappi never saw the fare go")
 	-- the driver closes before casting; the rider gives up
 	local DR = t.shop.W.Drive
 	DR.SetOpen(false)
@@ -382,7 +382,7 @@ local function needDriver(ctx)
 end
 
 -- my own invite stays open only when I accept it by hand (Settings > Riding: auto-accept off); with it on (the
--- addon's default) Wuber takes it at once and "invited" is gone before the check looks
+-- addon's default) Wappi takes it at once and "invited" is gone before the check looks
 local function needOwnAccept(ctx)
 	needDriver(ctx)
 	if not driverRole(ctx) and (ctx.sit.autoAccept or "default") ~= "off" then

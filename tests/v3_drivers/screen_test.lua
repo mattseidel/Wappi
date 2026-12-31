@@ -3,7 +3,7 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local V = dofile(T.dir .. "/lib/vig.lua")
 
-local function words(fs) return fs.wuberText or fs:GetText() or "" end
+local function words(fs) return fs.wappiText or fs:GetText() or "" end
 local function done(w)
 	eq(#w.errors, 0, "no Lua errors: " .. tostring(w.errors[1]))
 	T.clean(w)
@@ -190,7 +190,7 @@ test("v3 drivers rows: a special row lies on its card, and an unknown style on t
 	local w, _, W, hear, show = rider()
 	V.mark(W, "Mia Runner")
 	hear("Mia Runner", "Undercity", 12500)
-	hear("Bob Stone", "Ratchet", 13000, { wuberHour = true })
+	hear("Bob Stone", "Ratchet", 13000, { wappiHour = true })
 	hear("Nia Walker", "Ratchet", 13000)
 	local rows = show()
 	eq(rows["mia runner"].cardKind, "vig")
@@ -331,7 +331,7 @@ end)
 
 -- how strong a picture is drawn now
 local function strength(t) return math.min(t:GetAlpha(), (select(4, t:GetVertexColor())) or 1) end
-test("v3 drivers rows: Wuber opens on the list: every letter's circle is as faint as the others, also in the rows made while the window fades in", function()
+test("v3 drivers rows: Wappi opens on the list: every letter's circle is as faint as the others, also in the rows made while the window fades in", function()
 	local w, r, W, hear = rider()
 	W.UI.Toggle(false)
 	w:advance(1)

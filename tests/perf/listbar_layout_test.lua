@@ -1,4 +1,4 @@
--- Home's Sort and Open now chips (Wuber/UI/Rider/ListBar.lua, the block "sort"): laid out again with the same words, colours and
+-- Home's Sort and Open now chips (Wappi/UI/Rider/ListBar.lua, the block "sort"): laid out again with the same words, colours and
 -- place, the bar leaves its chips alone, with fewer game calls. What must not change: a bar laid out through many
 -- states (sort order, Open now on and off, moved down the page, hidden and back) looks exactly like a bar laid out once
 -- for the last of them. Daylight UI is on.

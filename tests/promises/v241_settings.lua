@@ -24,12 +24,12 @@ return function(Hunt)
 	local function openSettings(ctx, section)
 		closeBug(ctx)
 		if not settingsUp(ctx) then
-			ctx.me:slash("/wuber help")
-			ctx:note("/wuber help")
+			ctx.me:slash("/wappi help")
+			ctx:note("/wappi help")
 			ctx:advance(2.4)
 		end
 		local st = settingsUp(ctx)
-		if not st then ctx:cannot("/wuber help did not open Settings") end
+		if not st then ctx:cannot("/wappi help did not open Settings") end
 		ctx.W.UI.OpenSettings(section)
 		ctx:advance(1)
 		ctx:note("open Settings" .. (section and (" " .. section) or ""))
@@ -118,7 +118,7 @@ return function(Hunt)
 	}
 
 	local function hoverMinimap(ctx)
-		local b = ctx.me.env.WuberMinimapButton
+		local b = ctx.me.env.WappiMinimapButton
 		if not b then ctx:na("no minimap button") end
 		if not (b.IsShown and b:IsShown()) then ctx:na("the minimap button is hidden") end
 		local okh = pcall(U.H.runScript, b, "OnEnter")
@@ -146,11 +146,11 @@ return function(Hunt)
 			end
 			local old = D.Today
 			D.Today = function() return 1, 15000 end
-			pcall(U.H.runScript, ctx.me.env.WuberMinimapButton, "OnLeave")
+			pcall(U.H.runScript, ctx.me.env.WappiMinimapButton, "OnLeave")
 			hoverMinimap(ctx)
 			local line2 = find(ctx, "^Driving:")
 			D.Today = old
-			pcall(U.H.runScript, ctx.me.env.WuberMinimapButton, "OnLeave")
+			pcall(U.H.runScript, ctx.me.env.WappiMinimapButton, "OnLeave")
 			ctx:advance(0.3)
 			if not (line2 and line2:find("1g 50s today", 1, true)) then
 				ctx:fail("You hover the minimap button after earning 1g 50s and the Driving line reads \"" .. tostring(line2) .. "\".")

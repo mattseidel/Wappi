@@ -1,4 +1,4 @@
--- Wuber 2.9.2: Top Ranks V2 (11 new tiers, rungs 6..16, 2,000..99,999 verified summons; gold from rung 9 / 5,000+).
+-- Wappi 2.9.2: Top Ranks V2 (11 new tiers, rungs 6..16, 2,000..99,999 verified summons; gold from rung 9 / 5,000+).
 -- Covers: all 11 thresholds (below/at/above), gold boundary (4,999 non-gold vs 5,000 gold), >= 99,999 cap,
 -- FX.TitleForRung / FX.TitleEmblem / 1024x512 title_emblems_top.tga, Reduce motion still frame,
 -- rider row / Confirm / over-head nameplate while selling, VIG & Founder precedence,
@@ -8,20 +8,20 @@ local T = ...
 local H, S, test, eq, ok = T.H, T.S, T.test, T.eq, T.ok
 
 local ROOT = T.dir .. "/../"
-local FX_DIR = ROOT .. "Wuber/Media/fx/"
+local FX_DIR = ROOT .. "Wappi/Media/fx/"
 
 local TOP_STEPS = {
-	{ rung = 6,  at = 2000,  prev = 1999,  after = 2001,   title = "Been Busy, Mate?",     id = "night_shift",    first = 0,   nextAt = 3000,  gold = false, brag = "[Wuber] Bob has summoned 2,000 riders and Been Busy, Mate?" },
-	{ rung = 7,  at = 3000,  prev = 2999,  after = 3001,   title = "2 Mins Away",           id = "surge_pricing",  first = 10,  nextAt = 4000,  gold = false, brag = "[Wuber] Bob has summoned 3,000 riders and is 2 Mins Away." },
-	{ rung = 8,  at = 4000,  prev = 3999,  after = 4001,   title = "Free Mints",            id = "five_stars",     first = 20,  nextAt = 5000,  gold = false, brag = "[Wuber] Bob has summoned 4,000 riders and has Free Mints." },
-	{ rung = 9,  at = 5000,  prev = 4999,  after = 5001,   title = "Knows a Shortcut",      id = "rift_captain",   first = 30,  nextAt = 10000, gold = true,  brag = "[Wuber] Bob has summoned 5,000 riders and Knows a Shortcut." },
-	{ rung = 10, at = 10000, prev = 9999,  after = 10001,  title = "Card Machine's Broken", id = "shard_baron",    first = 40,  nextAt = 20000, gold = true,  brag = "[Wuber] Bob has summoned 10,000 riders and the Card Machine's Broken." },
-	{ rung = 11, at = 20000, prev = 19999, after = 20001,  title = "High Mileage",          id = "portal_tycoon",  first = 50,  nextAt = 30000, gold = true,  brag = "[Wuber] Bob has summoned 20,000 riders and reached High Mileage." },
-	{ rung = 12, at = 30000, prev = 29999, after = 30001,  title = "Epic Wuber Driver",     id = "closet_captain", first = 60,  nextAt = 40000, gold = true,  brag = "[Wuber] Bob has summoned 30,000 riders and is now an Epic Wuber Driver." },
-	{ rung = 13, at = 40000, prev = 39999, after = 40001,  title = "The Dispatcher",        id = "grand_summoner", first = 70,  nextAt = 50000, gold = true,  brag = "[Wuber] Bob has summoned 40,000 riders and is now The Dispatcher." },
-	{ rung = 14, at = 50000, prev = 49999, after = 50001,  title = "Lord of the Rift",      id = "rift_lord",      first = 80,  nextAt = 75000, gold = true,  brag = "[Wuber] Bob has summoned 50,000 riders and is now Lord of the Rift." },
-	{ rung = 15, at = 75000, prev = 74999, after = 75001,  title = "Cosmic Cabbie",         id = "astral_cablord", first = 90,  nextAt = 99999, gold = true,  brag = "[Wuber] Bob has summoned 75,000 riders and is now a Cosmic Cabbie." },
-	{ rung = 16, at = 99999, prev = 99998, after = 100000, title = "Literally Uber",        id = "owns_fleet",     first = 100, nextAt = nil,   gold = true,  brag = "[Wuber] Bob has summoned 99,999 riders and is Literally Uber." },
+	{ rung = 6,  at = 2000,  prev = 1999,  after = 2001,   title = "Been Busy, Mate?",     id = "night_shift",    first = 0,   nextAt = 3000,  gold = false, brag = "[Wappi] Bob has summoned 2,000 riders and Been Busy, Mate?" },
+	{ rung = 7,  at = 3000,  prev = 2999,  after = 3001,   title = "2 Mins Away",           id = "surge_pricing",  first = 10,  nextAt = 4000,  gold = false, brag = "[Wappi] Bob has summoned 3,000 riders and is 2 Mins Away." },
+	{ rung = 8,  at = 4000,  prev = 3999,  after = 4001,   title = "Free Mints",            id = "five_stars",     first = 20,  nextAt = 5000,  gold = false, brag = "[Wappi] Bob has summoned 4,000 riders and has Free Mints." },
+	{ rung = 9,  at = 5000,  prev = 4999,  after = 5001,   title = "Knows a Shortcut",      id = "rift_captain",   first = 30,  nextAt = 10000, gold = true,  brag = "[Wappi] Bob has summoned 5,000 riders and Knows a Shortcut." },
+	{ rung = 10, at = 10000, prev = 9999,  after = 10001,  title = "Card Machine's Broken", id = "shard_baron",    first = 40,  nextAt = 20000, gold = true,  brag = "[Wappi] Bob has summoned 10,000 riders and the Card Machine's Broken." },
+	{ rung = 11, at = 20000, prev = 19999, after = 20001,  title = "High Mileage",          id = "portal_tycoon",  first = 50,  nextAt = 30000, gold = true,  brag = "[Wappi] Bob has summoned 20,000 riders and reached High Mileage." },
+	{ rung = 12, at = 30000, prev = 29999, after = 30001,  title = "Epic Wappi Driver",     id = "closet_captain", first = 60,  nextAt = 40000, gold = true,  brag = "[Wappi] Bob has summoned 30,000 riders and is now an Epic Wappi Driver." },
+	{ rung = 13, at = 40000, prev = 39999, after = 40001,  title = "The Dispatcher",        id = "grand_summoner", first = 70,  nextAt = 50000, gold = true,  brag = "[Wappi] Bob has summoned 40,000 riders and is now The Dispatcher." },
+	{ rung = 14, at = 50000, prev = 49999, after = 50001,  title = "Lord of the Rift",      id = "rift_lord",      first = 80,  nextAt = 75000, gold = true,  brag = "[Wappi] Bob has summoned 50,000 riders and is now Lord of the Rift." },
+	{ rung = 15, at = 75000, prev = 74999, after = 75001,  title = "Cosmic Cabbie",         id = "astral_cablord", first = 90,  nextAt = 99999, gold = true,  brag = "[Wappi] Bob has summoned 75,000 riders and is now a Cosmic Cabbie." },
+	{ rung = 16, at = 99999, prev = 99998, after = 100000, title = "Literally Uber",        id = "owns_fleet",     first = 100, nextAt = nil,   gold = true,  brag = "[Wappi] Bob has summoned 99,999 riders and is Literally Uber." },
 }
 
 local function texName(o) return tostring((o and S[o] and S[o].texture) or "") end
@@ -132,7 +132,7 @@ end)
 
 test("v292 top ranks: 1024x512 title_emblems_top.tga on disk, FX.TitleForRung, FX.TitleEmblem, Reduce motion and VIG/Founder precedence", function()
 	local g = tgaInfo(FX_DIR .. "title_emblems_top.tga")
-	ok(g, "Wuber/Media/fx/title_emblems_top.tga exists")
+	ok(g, "Wappi/Media/fx/title_emblems_top.tga exists")
 	if g then
 		eq(g.w, 1024, "sheet width 1024")
 		eq(g.h, 512, "sheet height 512")
@@ -272,20 +272,20 @@ test("v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted
 	ok(bobRow and calRow and danRow and founderRow, "all four driver rows built")
 
 	-- Cal (4,999 -> Free Mints, rung 8): NOT gold! White name, muted chip, five_stars badge from title_emblems_top
-	eq(calRow.title.wuberColor, "white", "4999 (Free Mints) driver row name stays white")
+	eq(calRow.title.wappiColor, "white", "4999 (Free Mints) driver row name stays white")
 	ok(calRow.tip():find("Free Mints: 4999 verified summons", 1, true), "4999: the tooltip has the title and the count")
 	eq(calRow.medal and calRow.medal.titleId, "five_stars", "4999 row medal is five_stars")
 	ok(texName(calRow.medal.emblem.tex):lower():find("title_emblems_top", 1, true), "4999 medal draws from title_emblems_top")
 
 	-- Bob (5,000 -> Knows a Shortcut, rung 9): GOLD begins here! Gold name, gold chip, rift_captain badge
-	eq(bobRow.title.wuberColor, "gold", "5000 (Knows a Shortcut) driver row name is gold")
+	eq(bobRow.title.wappiColor, "gold", "5000 (Knows a Shortcut) driver row name is gold")
 	ok(bobRow.tip():find("Knows a Shortcut: 5000 verified summons", 1, true), "5000: the tooltip has the title and the count")
 	ok(bobRow.medal and bobRow.medal:IsShown(), "5000 medal shows on row")
 	eq(bobRow.medal.titleId, "rift_captain", "row medal matches Knows a Shortcut")
 	ok(texName(bobRow.medal.emblem.tex):lower():find("title_emblems_top", 1, true), "row medal draws from title_emblems_top")
 
 	-- Dan (99,999 -> Literally Uber, rung 16): GOLD name, gold chip, owns_fleet badge
-	eq(danRow.title.wuberColor, "gold", "99999 (Literally Uber) driver row name is gold")
+	eq(danRow.title.wappiColor, "gold", "99999 (Literally Uber) driver row name is gold")
 	ok(danRow.tip():find("Literally Uber: 99999 verified summons", 1, true), "99999: the tooltip has the title and the count")
 	eq(danRow.medal and danRow.medal.titleId, "owns_fleet", "row medal matches Literally Uber")
 
@@ -300,7 +300,7 @@ test("v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted
 	local card = conf and conf.card
 	ok(card, "Confirm card built")
 	-- (3.0.0: "fare" is the look's gold for words; the medal and the rank stand under the driver)
-	eq(card.name.wuberColor, "fare", "Confirm driver name is gold at 5,000")
+	eq(card.name.wappiColor, "fare", "Confirm driver name is gold at 5,000")
 	-- (3.0.0: a rank as long as this one says it alone: its medal would push Block driver to a second line. The medal is set all the same, and shows
 	-- beside the shorter rank below)
 	ok(not H.visible(conf.medal) and H.visible(conf.block), "the long rank stands without its medal, Block driver beside it")
@@ -315,7 +315,7 @@ test("v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted
 	W.UI.Show("confirm", "cal reed")
 	w:advance(1)
 	W.UI.Refresh(true)
-	eq(card.name.wuberColor, "white", "Confirm driver name resets to white at 4,999")
+	eq(card.name.wappiColor, "white", "Confirm driver name resets to white at 4,999")
 	eq(conf.rank.colour, "muted", "Confirm rank chip resets to muted at 4,999")
 	eq(conf.medal.art.titleId, "five_stars", "Confirm medal switches to five_stars")
 	ok(H.visible(conf.medal), "Confirm shows the medal beside a rank with room for it")
@@ -502,13 +502,13 @@ test("v292 top ranks: Map pin, Driver Console, Trophy Shelf, all 11 DRIVE_RANK p
 	end
 	local rankFs4999 = titleOver("4999 summons · 1 to Knows a Shortcut", "Free Mints")
 	ok(rankFs4999, "Console displays Free Mints progress at 4,999")
-	if rankFs4999 then eq(rankFs4999.wuberColor, "white", "Console text at 4,999 stays white (not gold)") end
+	if rankFs4999 then eq(rankFs4999.wappiColor, "white", "Console text at 4,999 stays white (not gold)") end
 
 	d.W.Char().rank = { n = 5000, seen = {} }
 	d.W.Driver.RefreshNow()
 	local rankFs5000 = titleOver("5000 summons · 5000 to Card Machine's Broken", "Knows a Shortcut")
 	ok(rankFs5000, "Console displays Knows a Shortcut progress at 5,000")
-	if rankFs5000 then eq(rankFs5000.wuberColor, "fare", "Console text at 5,000 turns gold") end
+	if rankFs5000 then eq(rankFs5000.wappiColor, "fare", "Console text at 5,000 turns gold") end
 
 	-- 5c. Trophy Shelf: all 16 driver titles listed, rungs 6..16 point to title_emblems_top; 8 earned white, 9 earned gold, 16 muted
 	r.W.Char().rank = { n = 5000, seen = {} }
@@ -521,11 +521,11 @@ test("v292 top ranks: Map pin, Driver Console, Trophy Shelf, all 11 DRIVE_RANK p
 	for _, sr in ipairs(shelfRows) do if sr:IsShown() and sr.item then byId[sr.item.id] = sr end end
 	ok(byId.title6 and byId.title8 and byId.title9 and byId.title16, "Trophy Shelf shows rungs 6, 8, 9 and 16")
 	eq(byId.title8.earned, true, "Free Mints earned at 5,000")
-	eq(byId.title8.name.wuberColor, "white", "earned non-gold tier (rung 8) stays white on Trophy Shelf")
+	eq(byId.title8.name.wappiColor, "white", "earned non-gold tier (rung 8) stays white on Trophy Shelf")
 	eq(byId.title9.earned, true, "Knows a Shortcut earned at 5,000")
-	eq(byId.title9.name.wuberColor, "fare", "earned gold tier (rung 9) is gold on Trophy Shelf")
+	eq(byId.title9.name.wappiColor, "fare", "earned gold tier (rung 9) is gold on Trophy Shelf")
 	eq(byId.title16.earned, false, "Literally Uber not earned at 5,000")
-	eq(byId.title16.name.wuberColor, "quiet", "unearned top tier stays quiet on Trophy Shelf")
+	eq(byId.title16.name.wappiColor, "quiet", "unearned top tier stays quiet on Trophy Shelf")
 	ok(texName(byId.title6.tile):lower():find("title_emblems_top", 1, true), "Shelf rung 6 uses title_emblems_top")
 	ok(texName(byId.title16.tile):lower():find("title_emblems_top", 1, true), "Shelf rung 16 uses title_emblems_top")
 
@@ -551,7 +551,7 @@ test("v292 top ranks: Map pin, Driver Console, Trophy Shelf, all 11 DRIVE_RANK p
 		local head = textRegion(d, step.title, d.W.UI.state.rankCard)
 		ok(head, "New title pop card shows " .. step.title)
 		if head then
-			eq(head.wuberColor, step.gold and "gold" or "white", step.title .. ": heading colour matches gold=" .. tostring(step.gold))
+			eq(head.wappiColor, step.gold and "gold" or "white", step.title .. ": heading colour matches gold=" .. tostring(step.gold))
 		end
 		local pill = textRegion(d, "Tell the guild")
 		ok(pill, step.title .. ": shows Tell the guild share pill")
@@ -566,7 +566,7 @@ test("v292 top ranks: Map pin, Driver Console, Trophy Shelf, all 11 DRIVE_RANK p
 	-- 5e. All 9 locale files translate all 11 v2 keys ABOVE 'No longer in the code' and drop unused 'Soul Conductor'
 	local locales = { "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }
 	for _, loc in ipairs(locales) do
-		local raw = T.readFile(ROOT .. "Wuber/Locales/" .. loc .. ".lua")
+		local raw = T.readFile(ROOT .. "Wappi/Locales/" .. loc .. ".lua")
 		ok(raw, loc .. ".lua readable")
 		local marker = raw:find("No longer in the code", 1, true)
 		ok(marker, loc .. ": has 'No longer in the code' marker")

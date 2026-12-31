@@ -1,5 +1,5 @@
--- Design round 4, group D (audit item 17): Wuber's own tooltip, the frame WuberTip (Theme.Widgets: T.TipShow, T.TipHide,
--- T.TipOwner; T.Tip draws on it). The game's tooltip is not used for Wuber's tips and is not changed.
+-- Design round 4, group D (audit item 17): Wappi's own tooltip, the frame WappiTip (Theme.Widgets: T.TipShow, T.TipHide,
+-- T.TipOwner; T.Tip draws on it). The game's tooltip is not used for Wappi's tips and is not changed.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -8,7 +8,7 @@ local S = H.state
 local LONG = "A long sentence about what this control does, with enough words in it that no tip could hold it on one line of its card."
 
 local function rects(c, owner)
-	local card = c.env.WuberTip
+	local card = c.env.WappiTip
 	return H.rect(card), H.rect(owner), H.rect(c.env.UIParent)
 end
 -- how much two harness rects ({ l, b, w, h }) share
@@ -44,7 +44,7 @@ local function watchGame(c)
 	return used
 end
 
-test("d4 d: T.Tip draws on Wuber's own card WuberTip: card2, opaque, on the tooltip layer, no mouse, title and line in the theme's sizes and colours", function()
+test("d4 d: T.Tip draws on Wappi's own card WappiTip: card2, opaque, on the tooltip layer, no mouse, title and line in the theme's sizes and colours", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	w:advance(5)
@@ -53,8 +53,8 @@ test("d4 d: T.Tip draws on Wuber's own card WuberTip: card2, opaque, on the tool
 	local f = owner(c, "CENTER")
 	Th.Tip(f, "A title", "One plain sentence.")
 	S[f].scripts.OnEnter(f)
-	local card = env.WuberTip
-	ok(card, "the frame WuberTip exists")
+	local card = env.WappiTip
+	ok(card, "the frame WappiTip exists")
 	if card then
 		ok(H.visible(card), "it shows")
 		eq(card:GetParent(), env.UIParent, "parented to UIParent")
@@ -69,10 +69,10 @@ test("d4 d: T.Tip draws on Wuber's own card WuberTip: card2, opaque, on the tool
 		r, g, b = card.lines[1]:GetTextColor()
 		local mr, mg, mb = Th.RGB("muted")
 		ok(math.abs(r - mr) + math.abs(g - mg) + math.abs(b - mb) < 0.01, "the line is the muted grey")
-		eq(card.title.wuberPx, Th.SIZE.body, "the title is body size")
-		eq(card.title.wuberWeight, "medium", "the title is medium")
-		eq(card.lines[1].wuberPx, Th.SIZE.sub, "the line is sub size")
-		eq(card.lines[1].wuberWeight, "regular", "the line is regular")
+		eq(card.title.wappiPx, Th.SIZE.body, "the title is body size")
+		eq(card.title.wappiWeight, "medium", "the title is medium")
+		eq(card.lines[1].wappiPx, Th.SIZE.sub, "the line is sub size")
+		eq(card.lines[1].wappiWeight, "regular", "the line is regular")
 		-- the fill: the card2 token, solid
 		local fr, fg, fb, fa = Th.RGB("raised")
 		eq(fa, 1, "card2 is a solid colour")
@@ -103,7 +103,7 @@ test("d4 d: the tip card fades in over 0.12 to 0.16 s; with Reduce motion it is 
 	local f = owner(c, "CENTER")
 	Th.Tip(f, "A title", "One plain sentence.")
 	S[f].scripts.OnEnter(f)
-	local card = env.WuberTip
+	local card = env.WappiTip
 	ok(card and card:GetAlpha() < 1, "it starts see-through (a fade)")
 	w:advance(0.05)
 	ok(card:GetAlpha() > 0 and card:GetAlpha() < 1, "part of the way after 0.05 s")
@@ -135,7 +135,7 @@ test("d4 d: the tip stands beside its owner, never on it, wholly on the screen: 
 			local f = owner(c, s[2], s[3], s[4])
 			Th.Tip(f, "A title", words)
 			S[f].scripts.OnEnter(f)
-			local card = env.WuberTip
+			local card = env.WappiTip
 			local cr, orr, up = rects(c, f)
 			ok(onScreen(cr, up), ("%s: wholly on the screen (%.0f, %.0f, %.0f x %.0f)"):format(s[1], cr.l, cr.b, cr.w, cr.h))
 			ok(clearOf(cr, orr), s[1] .. ": not on its owner")
@@ -150,14 +150,14 @@ test("d4 d: the tip stands beside its owner, never on it, wholly on the screen: 
 	Th.Tip(bar, "A title", LONG)
 	S[bar].scripts.OnEnter(bar)
 	local cr, orr, up = rects(c, bar)
-	eq(env.WuberTip.side, "above", "a full-width owner: above it")
+	eq(env.WappiTip.side, "above", "a full-width owner: above it")
 	ok(onScreen(cr, up) and clearOf(cr, orr), "a full-width owner: on the screen and not on it")
 	S[bar].scripts.OnLeave(bar)
 	local topBar = owner(c, "TOP", 0, -2, S[env.UIParent].w - 10, 30)
 	Th.Tip(topBar, "A title", LONG)
 	S[topBar].scripts.OnEnter(topBar)
 	cr, orr, up = rects(c, topBar)
-	eq(env.WuberTip.side, "below", "a full-width owner at the top: below it")
+	eq(env.WappiTip.side, "below", "a full-width owner at the top: below it")
 	ok(onScreen(cr, up) and clearOf(cr, orr), "a full-width owner at the top: on the screen and not on it")
 	S[topBar].scripts.OnLeave(topBar)
 	-- an owner that fills the screen: nowhere is clear, the card is still on the screen
@@ -180,7 +180,7 @@ test("d4 d: T.Tip's anchor is a preference: the side asked for when it fits, the
 		local f = owner(c, point, x, y)
 		Th.Tip(f, "A title", "Words.", anchor)
 		S[f].scripts.OnEnter(f)
-		local s = env.WuberTip.side
+		local s = env.WappiTip.side
 		local cr, orr, up = rects(c, f)
 		ok(onScreen(cr, up) and clearOf(cr, orr), tostring(anchor) .. " at " .. point .. ": on the screen, not on its owner")
 		S[f].scripts.OnLeave(f)
@@ -224,7 +224,7 @@ test("d4 d: a long tip wraps at 240, a long single word widens the card, and no 
 	end
 	Th.Tip(f, "A title", "Short.")
 	S[f].scripts.OnEnter(f)
-	local card = env.WuberTip
+	local card = env.WappiTip
 	local cr = inCard(card, "short")
 	ok(cr.w < 240, ("a short tip is as narrow as its words (%.0f)"):format(cr.w))
 	S[f].scripts.OnLeave(f)
@@ -277,7 +277,7 @@ test("d4 d: the tip goes when its owner hides, and T.RefreshTip changes the word
 	local words = "First."
 	Th.Tip(f, "A title", function() return words end)
 	S[f].scripts.OnEnter(f)
-	local card = env.WuberTip
+	local card = env.WappiTip
 	w:advance(1)
 	words = "Second."
 	Th.RefreshTip(f)
@@ -315,11 +315,11 @@ local function sweep(c, what)
 	local up = H.rect(env.UIParent)
 	for _, f in ipairs(c.widgets) do
 		local s = S[f]
-		if s and s.kind == "frame" and f.wuberTip and H.visible(f) and s.scripts and s.scripts.OnEnter and s.scripts.OnLeave then
+		if s and s.kind == "frame" and f.wappiTip and H.visible(f) and s.scripts and s.scripts.OnEnter and s.scripts.OnLeave then
 			local orr = H.rect(f)
 			if orr and orr.w > 0 and orr.h > 0 and orr.w < up.w / 2 and orr.h < up.h / 2 then
 				s.scripts.OnEnter(f)
-				local card = env.WuberTip
+				local card = env.WappiTip
 				if card and H.visible(card) and card.owner == f then
 					n = n + 1
 					local cr = H.rect(card)
@@ -343,7 +343,7 @@ test("d4 d: every tip of the window stands beside its control and on the screen,
 		c.W.db.coach = true
 		c.W.UI.Toggle(true)
 		w:advance(3)
-		local win = c.env.WuberFrame
+		local win = c.env.WappiFrame
 		ok(win and H.visible(win), "the window is open")
 		local name = wide and "unfolded" or "folded"
 		sweep(c, name .. ", where it opens")
@@ -363,12 +363,12 @@ test("d4 d: the tips built by hand (minimap button, big button) are the same car
 	w:advance(5)
 	local env, Th = c.env, c.W.Theme
 	local used = watchGame(c)
-	local mini, big = env.WuberMinimapButton, env.WuberDriveButton
+	local mini, big = env.WappiMinimapButton, env.WappiDriveButton
 	ok(mini and big, "both buttons exist")
 	S[mini].scripts.OnEnter(mini)
-	local card = env.WuberTip
+	local card = env.WappiTip
 	ok(card and H.visible(card), "the minimap button's tip is the card")
-	eq(card.title:GetText(), "Wuber", "its title")
+	eq(card.title:GetText(), "Wappi", "its title")
 	ok(tostring(card.lines[1]:GetText()):find("open now", 1, true), "its first line: drivers open now")
 	local last
 	for _, fs in ipairs(card.lines) do if fs:IsShown() then last = fs:GetText() end end
@@ -408,28 +408,28 @@ test("d4 d: the fake game answers 'what does this tip say' from the card (the ga
 	eq(table.concat(S[gt].tipLines, "|"), "A title|One.|Two.", "the lines the card shows")
 	eq(S[gt].owner, f, "its owner")
 	eq(S[gt].shown, true, "shown")
-	eq(S[gt].wuberMirror, env.WuberTip, "marked as a copy of the card")
+	eq(S[gt].wappiMirror, env.WappiTip, "marked as a copy of the card")
 	local gr = Th.RGB("gold")
 	ok(math.abs(S[gt].tipMeta[3][1] - gr) < 0.01, "a line's colour")
 	eq(env.GameTooltipTextLeft1:GetText(), "A title", "the game's line strings say the same")
 	Th.TipHide(f)
 	eq(S[gt].shown, false, "hidden with the card")
-	eq(S[gt].wuberMirror, nil, "no copy any more")
+	eq(S[gt].wappiMirror, nil, "no copy any more")
 	gt:SetOwner(env.UIParent, "ANCHOR_CURSOR")
 	gt:AddLine("The game's own")
 	gt:Show()
-	eq(S[gt].wuberMirror, nil, "the game's own tooltip is no copy")
+	eq(S[gt].wappiMirror, nil, "the game's own tooltip is no copy")
 	eq(table.concat(S[gt].tipLines, "|"), "The game's own", "and says what the game put on it")
 	gt:Hide()
 	eq(#w.errors, 0, "Lua errors (" .. table.concat(w.errors, "; ") .. ")")
 	T.clean(w)
 end)
 
-test("d4 d: check.lua rule 11 fails on GameTooltip in a Wuber file, except the unit-tooltip hook in FX/Nameplates.lua", function()
+test("d4 d: check.lua rule 11 fails on GameTooltip in a Wappi file, except the unit-tooltip hook in FX/Nameplates.lua", function()
 	local scan = T.CHECK.scanGameTip
 	ok(type(scan) == "function", "check.lua has the rule")
 	if type(scan) ~= "function" then return end
-	local old = "local function tip(self)\n\tGameTooltip:SetOwner(self, \"ANCHOR_LEFT\")\n\tGameTooltip:AddLine(\"Wuber\")\n\tGameTooltip:Show()\nend\n"
+	local old = "local function tip(self)\n\tGameTooltip:SetOwner(self, \"ANCHOR_LEFT\")\n\tGameTooltip:AddLine(\"Wappi\")\n\tGameTooltip:Show()\nend\n"
 	local line, n, max = scan("UI/Map/Pins.lua", old)
 	eq(line, 2, "a tip drawn on the game's tooltip: the first line that names it")
 	eq(n, 3, "named three times")
@@ -445,7 +445,7 @@ test("d4 d: check.lua rule 11 fails on GameTooltip in a Wuber file, except the u
 	-- today's files pass, and Nameplates uses no more than its allowance
 	local root = T.root or H.root
 	for _, file in ipairs({ "Theme/Widgets.lua", "UI/Minimap.lua", "UI/Map/Map.lua", "UI/Map/Pins.lua", "UI/Rider/HomeMap.lua", "Drive/Button.lua", "FX/Nameplates.lua" }) do
-		local fh = io.open(root .. "/Wuber/" .. file, "rb")
+		local fh = io.open(root .. "/Wappi/" .. file, "rb")
 		ok(fh, file .. " can be read")
 		if fh then
 			local src = fh:read("*a")
@@ -465,7 +465,7 @@ test("d4 d: the layout rule for the tip card: on its owner or off the screen is 
 	local f = owner(c, "CENTER")
 	Th.TipShow(f, "A title", "Words.")
 	eq(#E.tipCard(c), 0, "beside its owner: fine")
-	local card = env.WuberTip
+	local card = env.WappiTip
 	card:ClearAllPoints()
 	card:SetPoint("CENTER", f, "CENTER", 0, 0)
 	local got = E.tipCard(c)

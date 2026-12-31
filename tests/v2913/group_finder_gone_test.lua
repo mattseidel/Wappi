@@ -1,12 +1,12 @@
--- 2.9.13: the Group Finder part is switched off in the released files (GF.ENABLED in Wuber/Net/GroupFinder.lua). A player who had
--- saved the setting as on, with a listing still up, sees nothing of it on any page and Wuber makes no C_LFGList call at all: the
+-- 2.9.13: the Group Finder part is switched off in the released files (GF.ENABLED in Wappi/Net/GroupFinder.lua). A player who had
+-- saved the setting as on, with a listing still up, sees nothing of it on any page and Wappi makes no C_LFGList call at all: the
 -- listing stays as the player left it. The same walk with the switch on finds all of it, so the walk looks in the right places.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
-local NOTE = "Wuber summons to Ashenvale"
+local NOTE = "Wappi summons to Ashenvale"
 local SECTIONS = { "riding", "driving", "map", "sound", "window" }
 
 -- the feature's own words as they start on the screen ("In the Group Finder, %s" up to the %)
@@ -18,7 +18,7 @@ local function wordsOf(W)
 		ok(#s > 8, "the words of " .. k)
 		out[#out + 1] = s
 	end
-	out[#out + 1] = "listings mention Wuber"
+	out[#out + 1] = "listings mention Wappi"
 	out[#out + 1] = "Group Finder"
 	return out
 end
@@ -48,7 +48,7 @@ end
 -- a driver and a rider, both with the setting saved on; on: the switch of the feature. Walks everything and returns what it saw.
 local function walk(on, advanced)
 	local w = T.newWorld()
-	local function saved() return { Wuber = { groupFinder = true, coach = true, tipsOn = false, advanced = advanced } } end
+	local function saved() return { Wappi = { groupFinder = true, coach = true, tipsOn = false, advanced = advanced } } end
 	local d = T.driver(w, T.ANITA, { saved = saved() })
 	local r = T.rider(w, T.TESTCHAR, { saved = saved() })
 	if on then gfOn(d.W) gfOn(r.W) end
@@ -201,7 +201,7 @@ test("2.9.13 Group Finder gone: Settings keeps every other row, and the rows und
 			at[tostring(rec.label)] = rec.frame
 			if rec.label ~= "Group Finder (preview)" then labels[#labels + 1] = tostring(rec.label) end
 		end
-		local a, b = H.rect(at["List me in Wuber's starter list"]), H.rect(at["Show ride passphrase"]) -- (3.0.0: the row that stood under it)
+		local a, b = H.rect(at["List me in Wappi's starter list"]), H.rect(at["Show ride passphrase"]) -- (3.0.0: the row that stood under it)
 		T.clean(w)
 		return table.concat(labels, "|"), a.b - (b.b + b.h)
 	end

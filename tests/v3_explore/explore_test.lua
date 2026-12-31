@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local M = assert(loadfile(T.dir .. "/v3_explore/made_up.lua"))()
 
--- a rider with Wuber open. o: known (which flight paths), seen (continents), spots, drivers, stowOff, shut (Wuber is not open yet)
+-- a rider with Wappi open. o: known (which flight paths), seen (continents), spots, drivers, stowOff, shut (Wappi is not open yet)
 local function rider(o)
 	o = o or {}
 	local w = T.newWorld()
@@ -27,9 +27,9 @@ local function page(w, W)
 	w:advance(1)
 	return W.UI.state.screens.flightmap
 end
-local function words(fs) return fs.wuberText or fs:GetText() or "" end
+local function words(fs) return fs.wappiText or fs:GetText() or "" end
 local function tip(frame)
-	local t = frame.wuberTip
+	local t = frame.wappiTip
 	local function say(v) if type(v) == "function" then return v(frame) end return v end
 	return say(t.title), say(t.text)
 end
@@ -192,7 +192,7 @@ test("v3 explore: no card of it is left, and the page opens from the row alone",
 	local w, r, W, Mod = rider({})
 	W.db.explore, W.db.hints, W.db.coach = {}, nil, true
 	local FM = W.UI.FlightMap
-	ok(FM.TryCard == nil and FM.Card == nil and Mod.Acts.show == nil and r.env.WuberFlightCard == nil, "nothing that could come")
+	ok(FM.TryCard == nil and FM.Card == nil and Mod.Acts.show == nil and r.env.WappiFlightCard == nil, "nothing that could come")
 	W.UI.Toggle(false)
 	w:advance(1)
 	W.UI.Toggle(true)
@@ -237,7 +237,7 @@ local function light(row)
 	return most
 end
 for _, view in ipairs({ "list", "where" }) do
-	test("v3 explore row: Wuber opens on Home: no solid light over the row's words, a soft one under the mouse (" .. view .. ")", function()
+	test("v3 explore row: Wappi opens on Home: no solid light over the row's words, a soft one under the mouse (" .. view .. ")", function()
 		local w, r, W = rider({ spots = M.day() })
 		W.UI.Toggle(false)
 		w:advance(1)
@@ -272,7 +272,7 @@ end
 
 -- (the same light was as good as solid: white under white words at night, dark under dark words in Daylight)
 for _, theme in ipairs({ "classic", "daylight" }) do
-	test("v3 explore row: Wuber opens on Home in " .. theme .. ": the row's words read at 4.5 to 1, over night and over snow", function()
+	test("v3 explore row: Wappi opens on Home in " .. theme .. ": the row's words read at 4.5 to 1, over night and over snow", function()
 		local w, r, W = rider({ spots = M.day(), shut = true })
 		local Drawn = assert(loadfile(T.dir .. "/lib/drawn_contrast.lua"))(T)
 		local Wear = dofile(T.dir .. "/gallery/wear.lua")

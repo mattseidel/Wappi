@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function login(w)
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } }, class = "WARLOCK" })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } }, class = "WARLOCK" })
 	w:advance(2)
 	return c, c.W, c.W.Mod("UI.Tips")
 end

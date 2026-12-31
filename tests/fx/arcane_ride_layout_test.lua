@@ -8,7 +8,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = assert(loadfile(H.root .. "/tests/layout/engine.lua"))(H)
 
 local function setup(scale)
-	local untag = E.tag({ Wuber = H.ADDONS.Wuber })
+	local untag = E.tag({ Wappi = H.ADDONS.Wappi })
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR, { screenW = 1920, screenH = 1080, uiScale = scale })
 	w:advance(15)
@@ -25,7 +25,7 @@ local function ride(w, c, state, after)
 	w:advance(after or 2)
 end
 
--- the checker's problems that name an fx frame (made through Wuber/FX/Effects.lua)
+-- the checker's problems that name an fx frame (made through Wappi/FX/Effects.lua)
 local function fxProblems(c)
 	local bad = {}
 	for _, p in ipairs(E.check(c) or {}) do

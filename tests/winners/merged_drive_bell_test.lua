@@ -22,14 +22,14 @@ test("breakit Drive.Bell: the hello still names a crew member the captain also n
 		end
 		local crew = {}
 		for _, n in ipairs({ T.BEA, T.CAL, T.TESTCHAR, T.BOB, T.ANITA }) do crew[#crew + 1] = { name = n, role = "lock", app = true } end
-		local saved = { Wuber = { chars = { [key(T.ANA)] = { wizard = true, captain = T.BEA, crew = crew } } } }
+		local saved = { Wappi = { chars = { [key(T.ANA)] = { wizard = true, captain = T.BEA, crew = crew } } } }
 		local ana = T.rider(w, T.ANA, { spot = "Undercity", class = "WARLOCK", saved = saved })
-		local wub = T.rider(w, "Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
+		local wub = T.rider(w, "Wappi Rocks", { spot = "Orgrimmar", class = "MAGE" })
 		T.settle(w)
-		ana:slash("/wuber drive bell Wuber Rocks")
+		ana:slash("/wappi drive bell Wappi Rocks")
 		w:advance(3)
 		local team = wub.W.db and wub.W.db.drive and wub.W.db.drive.bell and wub.W.db.drive.bell.team
-		ok(has(team, "wuber testcharacter"), "the alert character knows Wuber from the hello")
+		ok(has(team, "wappi testcharacter"), "the alert character knows Wappi from the hello")
 		T.clean(w)
 		end)
 		if not good then failed[#failed + 1] = case[1] .. ": " .. tostring(err) end
@@ -51,7 +51,7 @@ test("breakit Drive.Bell: a crew hello listing seven names is ignored, so no fla
 		local wub = T.rider(w, T.TESTCHAR)
 		local ana = T.rider(w, T.ANA)
 		T.settle(w)
-		ana.env.C_ChatInfo.SendAddonMessage("WUBERT", C[1], "WHISPER", wub.player.name)
+		ana.env.C_ChatInfo.SendAddonMessage("WAPPIT", C[1], "WHISPER", wub.player.name)
 		w:advance(1)
 		ok(not wub:said("flashes for"), C[2])
 		eq(#wub.W.db.drive.bell.team, 0, "nothing learned from it")
@@ -77,9 +77,9 @@ test("breakit Drive.Bell: a new player can choose an alert character (4 cases)",
 	    local w = T.newWorld()
 	    local r = T.rider(w, T.TESTCHAR)
 	    T.settle(w)
-	    r.env.WuberDB.drive = nil
+	    r.env.WappiDB.drive = nil
 	    r.W.Drive.BellSet(T.ANITA)
-	    local b = r.env.WuberDB.drive and r.env.WuberDB.drive.bell
+	    local b = r.env.WappiDB.drive and r.env.WappiDB.drive.bell
 	    ok(b ~= nil and b.name == T.ANITA, "alert character saved")
 	    T.clean(w)
 		end)

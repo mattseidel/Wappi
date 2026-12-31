@@ -1,5 +1,5 @@
--- Wuber 2.4, PC tool: extracts learned wrong-invite chat lines from SavedVariables into JSONL.
--- Usage: lua5.1 tools/gauntlet/pull-oops.lua <saved Wuber.lua file>... [--out tools/gauntlet/oops-lines.jsonl]
+-- Wappi 2.4, PC tool: extracts learned wrong-invite chat lines from SavedVariables into JSONL.
+-- Usage: lua5.1 tools/gauntlet/pull-oops.lua <saved Wappi.lua file>... [--out tools/gauntlet/oops-lines.jsonl]
 -- Library: assert(loadfile("tools/gauntlet/pull-oops.lua"))("library") -> { collect = fn, json = fn }
 
 local mode = ...
@@ -129,7 +129,7 @@ local function loadSaved(path)
 		io.stderr:write("pull-oops: error in " .. tostring(path) .. ": " .. tostring(runErr) .. "\n")
 		os.exit(1)
 	end
-	return env.WuberDB
+	return env.WappiDB
 end
 
 local function main(args)
@@ -151,7 +151,7 @@ local function main(args)
 		i = i + 1
 	end
 	if #inputs == 0 then
-		io.stderr:write("Usage: lua5.1 tools/gauntlet/pull-oops.lua <saved Wuber.lua file>... [--out tools/gauntlet/oops-lines.jsonl]\n")
+		io.stderr:write("Usage: lua5.1 tools/gauntlet/pull-oops.lua <saved Wappi.lua file>... [--out tools/gauntlet/oops-lines.jsonl]\n")
 		os.exit(1)
 	end
 

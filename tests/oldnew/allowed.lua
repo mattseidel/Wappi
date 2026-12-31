@@ -6,11 +6,11 @@
 --
 -- side "old": main's message, rewritten to what this tree sends. side "new" without `to`: a message only this tree sends, taken
 -- out before the comparison; side "old" without `to`: one that only main sends. road: a part of "<player>, <road>" (addon messages,
--- whispers, chat lines, clicked macros, invites, summons, trades). To see a record's words: WUBER_TWIN_SHOW=1.
+-- whispers, chat lines, clicked macros, invites, summons, trades). To see a record's words: WAPPI_TWIN_SHOW=1.
 -- behind = "a Lua pattern": the message is only moved, behind the first one with these words that this side sends after it in the same moment.
 -- ended = { { "a Lua pattern", "what it becomes" }, ... }: what follows from the change in how the game ended (X.record).
 -- A line that finds nothing to change is a failure. So once main has the change and the baseline names that commit, the line goes.
--- Old and new Wuber must still ride together (m_mixed_test.lua): there is no list for that.
+-- Old and new Wappi must still ride together (m_mixed_test.lua): there is no list for that.
 -- (3.0.0) the last page asks for no stars, so the message with them is not sent any more; an old player still sends it, and it still counts
 local function rated(script)
 	return { script = script, side = "old", road = "addon messages", words = "^.*| T~1~%w+~%d$",
@@ -42,25 +42,25 @@ end
 local allowed = {
 	{ script = "rings: eight drivers at three places and two riders find each other; one driver logs off, one crashes", side = "new", road = "addon messages",
 		words = "~73%w%wBo Lock", to = "~7300Bo Lock", why = "a table says how long ago a driver closed, not always 0 seconds" },
-	{ script = early.script, side = "new", road = "Gus Helper, addon messages", words = "BACK~1~wuber testcharacter~10000~t$",
+	{ script = early.script, side = "new", road = "Gus Helper, addon messages", words = "BACK~1~wappi testcharacter~10000~t$",
 		why = "gold paid early counts for the next ride, so whoever hands it back tells the crew" },
 	{ script = "a raider asks for a summon and takes it back by the buttons of Ride home", side = "old", road = "addon messages",
 		words = "CFG~1~0~5000~", to = "CFG~1~0~10000~", why = "1g is the lowest fare: a raid's settings carry the price a new driver starts with" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
+	{ script = "Wappi Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
 		words = "^.*E~1~e1~a~H$", why = "Ride home does not ask when a Mage was heard first; the press on Order asks at once (the script counts it)" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Bea Jones, addon messages",
+	{ script = "Wappi Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Bea Jones, addon messages",
 		words = "^.*E~1~e1~a~H$", why = "the ask of the press, left out on both sides" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
+	{ script = "Wappi Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
 		words = "~5350x1~", to = "~5350x2~", why = "an order starts with one stack, so the script's one press on + makes two" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
+	{ script = "Wappi Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "old", road = "Bea Jones, addon messages",
 		words = "^.*WHISPER | to Ana Smith |.*Q~1~1~.*$", why = "main asks a Mage it heard whether whispers reach her before its card comes up by itself; there is no such card here" },
-	{ script = "Wuber Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", side = "old", road = "Bea Jones, addon messages",
+	{ script = "Wappi Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", side = "old", road = "Bea Jones, addon messages",
 		words = "^.*E~1~e1~a~H$", why = "a Mage was listed before the ask found its quiet moment, so it had no purpose; the order still goes out in the same second" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Ana Smith, addon messages",
-		words = "^.*WHISPER | to Bea Jones |.*E~1~e1~1~H~.*$", why = "a buyer who opens Wuber Eats also asks the Mages she knows by whisper, and the Mage answers her that way" },
-	{ script = "Wuber Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Ana Smith, addon messages",
+	{ script = "Wappi Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Ana Smith, addon messages",
+		words = "^.*WHISPER | to Bea Jones |.*E~1~e1~1~H~.*$", why = "a buyer who opens Wappi Eats also asks the Mages she knows by whisper, and the Mage answers her that way" },
+	{ script = "Wappi Eats: an order made with the buttons of the buyer's card, accepted by the Mage's button", side = "new", road = "Ana Smith, addon messages",
 		words = "^(.*CHANNEL | .*E~1~e1~1~H~.*)~%-$", to = "%1", why = "a Mage says on which type of realm she is (E field 12; \"-\": her game has not told yet), so that nobody of another type orders from her" },
-	{ script = "Wuber Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", side = "new", road = "Ana Smith, addon messages",
+	{ script = "Wappi Eats: ordered, accepted, handed over; a no; one taken back; the Mage stops", side = "new", road = "Ana Smith, addon messages",
 		words = "^(.*CHANNEL | .*E~1~e1~%d~H~.*)~%-$", to = "%1", why = "the same news of the Mage as with the buttons" },
 	{ script = "free rides: a crew member's, a guild ride on the house", side = "old", road = "Anita Lift, addon messages",
 		words = "ASK~1~Dan Miller~(%l+)~Ratchet~10000", to = "ASK~1~Dan Miller~%1~Ratchet~0", why = "a guild ride is free from the moment it is taken, so the crew hears no fare" },
@@ -88,7 +88,7 @@ local allowed = {
 	rated("three riders ask at once and are served one after another; the second leaves the queue and asks again"),
 	rated("two riders in the group at once, the next one taken while one is on the way, then the last ride: busy"),
 	rated("a crew ride with clickers: a summon that never came (FAIL), cast again, a second rider by the second Warlock"),
-	rated("a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride"),
+	rated("a crew in WAPPI HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride"),
 	rated("a ride made a gift on the way, and one made a gift after landing"),
 	rated("a landed rider gives the fare to a stranger: the ride is not paid; then the driver gets it"),
 	rated("a fare in two parts, then too much, then BALLER"),
@@ -96,7 +96,7 @@ local allowed = {
 	rated("a bounty pinned until a driver serves the place, booked, and one taken back"),
 	rated("Where to?: a driver known only from another driver's list is asked, then booked by Summon me"),
 	rated("Where to?: the same, and the driver's first answer is lost: the page asks again"),
-	rated("a crew whose Warlock has no Wuber: the leader's button asks, the cast and its end are told to the crew"),
+	rated("a crew whose Warlock has no Wappi: the leader's button asks, the cast and its end are told to the crew"),
 	rated("the rider reloads just after asking, in the group and with the portal up"),
 	rated("the driver reloads with a rider in the group and one in the queue, and again before the fare"),
 	rated("a ride by the buttons only: Open, Pause, Resume, Accept invite, Accept summon, BALLER MODE, the stars, Close"),
@@ -108,26 +108,26 @@ local allowed = {
 	rated("a paid ride and a cancelled one in Russian"),
 	rated("the driver's window open on Drive, with room to unfold: Open and the ride by the docked button, then a ride from another tab"),
 }
-atBox(allowed, "new", "Wuber TestCharacter", "^(.* C~1~%w+)~n$", "a cancel at the summon box is a no to the summon, and says so", "%1")
-atBox(allowed, "old", "Anita Lift", "^.*END~1~Wuber TestCharacter~1~~r$", "the summon's end is said again two seconds later only while its rider is on the list")
+atBox(allowed, "new", "Wappi TestCharacter", "^(.* C~1~%w+)~n$", "a cancel at the summon box is a no to the summon, and says so", "%1")
+atBox(allowed, "old", "Anita Lift", "^.*END~1~Wappi TestCharacter~1~~r$", "the summon's end is said again two seconds later only while its rider is on the list")
 for _, side in ipairs({ "old", "new" }) do
-	atBox(allowed, side, "Anita Lift", "^.*DROP~1~Wuber TestCharacter$", "the no takes the rider off the crew's lists at once, main's a second later")
+	atBox(allowed, side, "Anita Lift", "^.*DROP~1~Wappi TestCharacter$", "the no takes the rider off the crew's lists at once, main's a second later")
 	atBox(allowed, side, "Anita Lift", "^.*CHANNEL .*~open~3~[67]~.*~%d%d%d+~1$", "the driver's rows after it, a second sooner as well: one place free, then the next")
 end
-atBox(allowed, "old", "Anita Lift", "^.*ST~1~Wuber TestCharacter~waiting~anita lift~0~~%a-x%a*~.*$", "called off with the box up: here the no takes the rider off the lists instead (DROP)")
-crewed(allowed, "a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", "Anita Lift", "Anita Lift")
-crewed(allowed, "a crew whose Warlock has no Wuber: the leader's button asks, the cast and its end are told to the crew", "Mia Stone", "Pat Lock~Pat Lock")
+atBox(allowed, "old", "Anita Lift", "^.*ST~1~Wappi TestCharacter~waiting~anita lift~0~~%a-x%a*~.*$", "called off with the box up: here the no takes the rider off the lists instead (DROP)")
+crewed(allowed, "a crew in WAPPI HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride", "Anita Lift", "Anita Lift")
+crewed(allowed, "a crew whose Warlock has no Wappi: the leader's button asks, the cast and its end are told to the crew", "Mia Stone", "Pat Lock~Pat Lock")
 crewed(allowed, early.script, "Anita Lift", "Anita Lift")
-crewed(allowed, "captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wuber", "Bob Stone", "Anita Lift~Anita Lift")
+crewed(allowed, "captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wappi", "Bob Stone", "Anita Lift~Anita Lift")
 crewed(allowed, "captain elsewhere: two crews in two towns, the captain at one of them", "Bob Stone", "Anita Lift~Anita Lift,Bea Jones")
 crewed(allowed, PAID_EARLY, "Anita Lift", "Anita Lift")
 -- (3.0.0) in a crew with another Warlock's window the settings end with whose they are and when Open or Close and the price were last
 -- clicked (CFG fields 18 to 20: tests/crew/one_sign_300_test.lua). An older window reads fields 1 to 17, and those are the same bytes
 for _, script in ipairs({
 	"a crew ride with clickers: a summon that never came (FAIL), cast again, a second rider by the second Warlock",
-	"a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride",
+	"a crew in WAPPI HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride",
 	"raid summons: asked in chat and by the click, moved to the top, two Warlocks cast, cancelled, paused, ended",
-	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wuber",
+	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wappi",
 	"captain elsewhere: two crews in two towns, the captain at one of them",
 }) do
 	allowed[#allowed + 1] = { script = script, side = "new", road = "addon messages", words = "(CFG~1~.-)~*1?~%d+~%d+$", to = "%1",
@@ -148,7 +148,7 @@ for _, script in ipairs({
 	"30s of a 1g fare in the trade: the driver's button does not take it; with 1g in it does",
 	"a landed rider gives the fare to a stranger: the ride is not paid; then the driver gets it",
 	"a fare in two parts, then too much, then BALLER",
-	"a rider who shuts the trade window without paying: the driver's Wuber opens it again by itself, then the fare",
+	"a rider who shuts the trade window without paying: the driver's Wappi opens it again by itself, then the fare",
 	"a bounty pinned until a driver serves the place, booked, and one taken back",
 	"Where to?: a driver known only from another driver's list is asked, then booked by Summon me",
 	"Where to?: the same, and the driver's first answer is lost: the page asks again",
@@ -165,7 +165,7 @@ for _, script in ipairs({
 	"both windows shut from the request to the fare",
 	"the driver's window open on Drive, with room to unfold: Open and the ride by the docked button, then a ride from another tab",
 	"a driver who only uses the button's key",
-	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Wuber",
+	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Wappi",
 }) do
 	allowed[#allowed + 1] = { script = script, side = "old", road = "addon messages", words = "^.*HELP~1~.*$", why = "no other window of the crew is there to hear who helped" }
 end
@@ -184,7 +184,7 @@ end
 for _, road in ipairs({ "Anita Lift, whispers", "Anita Lift, clicked macros" }) do
 	for script, words in pairs({
 		["free rides: a crew member's, a guild ride on the house"] = "(please accept the summon! The ride is )free; please open a trade with me when you land%.",
-		["a ride made a gift on the way, and one made a gift after landing"] = "(Wuber.TestCharacter.-please accept the summon! The ride is )1g; please open a trade with me when you land%.",
+		["a ride made a gift on the way, and one made a gift after landing"] = "(Wappi.TestCharacter.-please accept the summon! The ride is )1g; please open a trade with me when you land%.",
 	}) do
 		allowed[#allowed + 1] = { script = script, side = "old", road = road, words = words, to = "%1free.", why = "who owes nothing is asked for no trade" }
 	end
@@ -204,14 +204,14 @@ end
 -- (3.0.0) A name of the network is kept over a /reload, so whoever reloads in the middle of a ride is in it at once and asks there 0.3 s
 -- sooner: the same words, as often. Left out on both sides here (the times: tests/net/channel_stuck_300_test.lua)
 for _, side in ipairs({ "old", "new" }) do
-	allowed[#allowed + 1] = { script = "the rider reloads just after asking, in the group and with the portal up", side = side, road = "Wuber TestCharacter, addon messages",
-		words = "^.*CHANNEL | .*channel WuberRideH | .*Q~1~~~.*$", why = "still in the name after the /reload, so the question goes a moment sooner" }
+	allowed[#allowed + 1] = { script = "the rider reloads just after asking, in the group and with the portal up", side = side, road = "Wappi TestCharacter, addon messages",
+		words = "^.*CHANNEL | .*channel WappiRideH | .*Q~1~~~.*$", why = "still in the name after the /reload, so the question goes a moment sooner" }
 end
--- (3.0.0) A summon taken in the game's own box is told to the driver, as one taken with Wuber's button always was (tests/v3_google/ride_test.lua).
+-- (3.0.0) A summon taken in the game's own box is told to the driver, as one taken with Wappi's button always was (tests/v3_google/ride_test.lua).
 -- In these scripts the riders click in the game's box
 for _, script in ipairs({
 	"a crew ride with clickers: a summon that never came (FAIL), cast again, a second rider by the second Warlock",
-	"a crew in WUBER HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride",
+	"a crew in WAPPI HOUR: the settings carry field 17, the rider pays 67s, a crew window reloads during the ride",
 	"30s of a 1g fare in the trade: the driver's button does not take it; with 1g in it does",
 	"a landed rider gives the fare to a stranger: the ride is not paid; then the driver gets it",
 	"the driver reloads with a rider in the group and one in the queue, and again before the fare",
@@ -222,7 +222,7 @@ for _, script in ipairs({
 	"a driver who only uses the button's key",
 	"a fare in two parts, then too much, then BALLER",
 	"paid early to a crew member in town, the summon never came, the rider gave up and has the gold back; the next ride is paid for itself",
-	"a rider who shuts the trade window without paying: the driver's Wuber opens it again by itself, then the fare",
+	"a rider who shuts the trade window without paying: the driver's Wappi opens it again by itself, then the fare",
 	"Where to?: a driver known only from another driver's list is asked, then booked by Summon me",
 	"Where to?: the same, and the driver's first answer is lost: the page asks again",
 	"the driver's big button in a fight: three clicks do nothing, after it the ride goes on",
@@ -233,30 +233,24 @@ for _, script in ipairs({
 	"a ride made a gift on the way, and one made a gift after landing",
 	"a bounty pinned until a driver serves the place, booked, and one taken back",
 	"a driver's own hand: a rider dropped from the queue, one marked as paid, the queue place and the yes said again",
-	"a crew whose Warlock has no Wuber: the leader's button asks, the cast and its end are told to the crew",
+	"a crew whose Warlock has no Wappi: the leader's button asks, the cast and its end are told to the crew",
 	"a reload in a summon that still runs",
-	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wuber",
-	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Wuber",
+	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wappi",
+	"captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Wappi",
 	"captain elsewhere: two crews in two towns, the captain at one of them",
 	PAID_EARLY,
 }) do
 	allowed[#allowed + 1] = { script = script, side = "new", road = "addon messages", words = "^.*| Y~1~%w+$", why = "the driver hears that the summon was accepted" }
 end
--- the outbox has just sent that word, so in one script the second ride's "landed" leaves 0.3 s sooner: left out on both sides (that it
--- arrives is in the script's own list: S:arrived 2)
-for _, side in ipairs({ "old", "new" }) do
-	allowed[#allowed + 1] = { script = "the driver's window open on Drive, with room to unfold: Open and the ride by the docked button, then a ride from another tab",
-		side = side, road = "Wuber TestCharacter, addon messages", words = "^.*| L~1~bKTQqk$", why = "the same word a moment sooner" }
-end
 -- (3.0.3) A driver who takes nobody for now, or does again, says so by whisper too: once to the riders who asked them by whisper, and behind
 -- the "closed" a request gets (tests/net/paused_303_test.lua). It is the D that the channel hears anyway; nothing else in these scripts changes.
 local GOES_ON = "a driver opens, changes the price, moves, pauses, goes on, closes, opens again, logs out"
 for _, l in ipairs({
-	{ "one driver says no: closed, blocked, paused", "Anita Lift", "Wuber TestCharacter", "~paused~.*" },
-	{ GOES_ON, "Anita Lift", "Wuber TestCharacter", "~paused~.*" },
-	{ GOES_ON, "Anita Lift", "Wuber TestCharacter", "Ratchet~[^|]*~open~.*~14519%d+~1" }, -- (the end of the pause: not the D's before it)
+	{ "one driver says no: closed, blocked, paused", "Anita Lift", "Wappi TestCharacter", "~paused~.*" },
+	{ GOES_ON, "Anita Lift", "Wappi TestCharacter", "~paused~.*" },
+	{ GOES_ON, "Anita Lift", "Wappi TestCharacter", "Ratchet~[^|]*~open~.*~14519%d+~1" }, -- (the end of the pause: not the D's before it)
 	{ "rings: eight drivers at three places and two riders find each other; one driver logs off, one crashes", "Cy Lock", "Dan Miller", "~paused~.*" },
-	{ "rings: eight drivers at three places and two riders find each other; one driver logs off, one crashes", "Cy Lock", "Wuber TestCharacter", "~paused~.*" },
+	{ "rings: eight drivers at three places and two riders find each other; one driver logs off, one crashes", "Cy Lock", "Wappi TestCharacter", "~paused~.*" },
 }) do
 	allowed[#allowed + 1] = { script = l[1], side = "new", road = l[2] .. ", addon messages", words = "^.*WHISPER | to " .. l[3] .. " |.*| D~1~[^|]*" .. l[4] .. "$",
 		why = "a rider who asked by whisper hears of the driver's pause, and of its end, by whisper" }

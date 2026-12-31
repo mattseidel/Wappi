@@ -7,7 +7,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local KEY = P.key(P.RIDER)
 
--- a world whose windows say the version this tree is released as (an older Wuber: its own)
+-- a world whose windows say the version this tree is released as (an older Wappi: its own)
 local function world(o)
 	local w = H.NewWorld(o or {})
 	local add = w.addClient
@@ -34,7 +34,7 @@ local function cancel(r)
 	ok(r.W.CancelRide(), "cancelled")
 	r.W.ClearRide()
 end
--- o.auto = false: the invite waits for a click. o.crew: two Warlocks and two clickers, all with Wuber
+-- o.auto = false: the invite waits for a click. o.crew: two Warlocks and two clickers, all with Wappi
 local function scene(o)
 	o = o or {}
 	local w = world(o.world)
@@ -176,7 +176,7 @@ test("cancel 2931: invited by hand after the cancel is a rider, as before", func
 	w:advance(2)
 	eq(P.rowState(d, P.RIDER), "joined")
 	w:advance(20)
-	eq(grouped(r), true, "and Wuber does not take them out again")
+	eq(grouped(r), true, "and Wappi does not take them out again")
 	T.clean(w)
 end)
 
@@ -318,7 +318,7 @@ for _, crew in ipairs({ false, true }) do
 	-- the player's report, step by step
 	test("cancel 2931: declined, then to the same town by hearthstone: no second summon, no fare, no block" .. who, function()
 		local w, d, r, d2 = boxUp(o)
-		r.W.db.autoLeave = false -- (as an older rider's Wuber: the driver's side alone)
+		r.W.db.autoLeave = false -- (as an older rider's Wappi: the driver's side alone)
 		cancel(r)
 		w:advance(2)
 		decline(r)
@@ -475,7 +475,7 @@ test("cancel 2931: asked again: the crew's other windows learn the new ride id a
 	-- before the cast, 1 s after the cancel (they are still in the group); and with the summon box up
 	for _, up in ipairs({ false, true }) do
 		local w, d, r, d2 = (up and boxUp or joined)({ crew = true })
-		local function id(c) local x = P.row(c, P.RIDER) return x and (x.wuberRide or x.rideId) end
+		local function id(c) local x = P.row(c, P.RIDER) return x and (x.wappiRide or x.rideId) end
 		local first = id(d)
 		ok(first, "control: a ride id")
 		eq(id(d2), first, "control: the other window has it")
@@ -499,17 +499,17 @@ test("cancel 2931: asked again: the crew's other windows learn the new ride id a
 	end
 end)
 
--- a released Wuber's folder, once each: { Wuber = dir }, or nil without the tag
+-- a released Wappi's folder, once each: { Wappi = dir }, or nil without the tag
 local release, dirs = dofile(T.dir .. "/lib/release_dir.lua")(T), {}
 local function old(ver)
 	if dirs[ver] == nil then
 		local dir, no = release("v" .. ver)
 		if not dir then print("SKIP cancel 2931 with " .. ver .. ": " .. tostring(no)) end
-		dirs[ver] = dir and { Wuber = dir } or false
+		dirs[ver] = dir and { Wappi = dir } or false
 	end
 	return dirs[ver] or nil
 end
--- a rider with that Wuber, in the driver's group, with the summon box up
+-- a rider with that Wappi, in the driver's group, with the summon box up
 local function oldBox(ver)
 	local w = world()
 	local d = P.driver(w)
@@ -521,7 +521,7 @@ local function oldBox(ver)
 	P.request(w, r, P.DRIVER)
 	P.reach(w, r, "ingroup")
 	w:advance(3)
-	eq(r.W.VERSION, ver, "control: the rider's Wuber")
+	eq(r.W.VERSION, ver, "control: the rider's Wappi")
 	cast(w, d, d)
 	P.portal(w, P.CLICK1, P.CLICK2)
 	P.wait(w, 10, "the summon box", function() return box(r) end)
@@ -590,7 +590,7 @@ for _, ver in ipairs({ "2.9.30", "2.9.31" }) do if old(ver) then
 end end
 
 ---------------------------------------------------------------------------
--- With a released Wuber in the driver's or the crew's window: it knows no "declined", and lists who goes soon after the box
+-- With a released Wappi in the driver's or the crew's window: it knows no "declined", and lists who goes soon after the box
 ---------------------------------------------------------------------------
 
 -- olds: { [name] = "2.9.30" } runs that one; crew: Bob is a second Warlock of the crew

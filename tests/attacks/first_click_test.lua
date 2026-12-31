@@ -24,7 +24,7 @@ for _, name in ipairs({ "finding", "found" }) do
 		.. " after everything that moves or covers it", function()
 			local S = C.booked(SCREENS.confirm)
 			if name == "found" then C.accepted(S) end
-			C.firstClickReaches(S, S.r.W.UI.state.screens[name].cancel, S.r.env.WuberCancelButton, function(_, button)
+			C.firstClickReaches(S, S.r.W.UI.state.screens[name].cancel, S.r.env.WappiCancelButton, function(_, button)
 				C.cancels(S, button, T.ANITA, "after")
 			end)
 		end)

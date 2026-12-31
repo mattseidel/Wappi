@@ -8,7 +8,7 @@ local ANITA = T.ANITA
 
 -- Media/dash.tga is agent G's (round 8); until it lands, its absence is the only missing file
 -- these tests forgive.
-local DASH = T.dir .. "/../Wuber/Media/dash.tga"
+local DASH = T.dir .. "/../Wappi/Media/dash.tga"
 local function dashMissingOk(w)
 	local f = io.open(DASH, "rb")
 	if f then f:close() return end
@@ -117,7 +117,7 @@ test("ui.rider.worldmap: art probe: C_Map art -> tiles; no C_Map art -> legacy t
 	Mod.Refresh()
 	ok(tostring(wm.boxes[0].tiles[1]:GetTexture()):find("^Interface\\WorldMap\\Azeroth\\Azeroth%d+$"), "the Eastern Kingdoms' legacy tile")
 	-- legacy tiles that don't load: the fallback (the plain panel-colour fill, routes on the node box)
-	Mod.WM.LEGACY = { [1] = "Interface\\AddOns\\Wuber\\Media\\nope", [0] = "Interface\\AddOns\\Wuber\\Media\\nope" }
+	Mod.WM.LEGACY = { [1] = "Interface\\AddOns\\Wappi\\Media\\nope", [0] = "Interface\\AddOns\\Wappi\\Media\\nope" }
 	Mod.Reset()
 	eq(Mod.Probe(), "fallback")
 	Mod.Refresh()
@@ -438,7 +438,7 @@ test("ui.rider.worldmap: inside the real Fold: ride and confirm unfold with the 
 	w:advance(3)
 	eq(UI.Fold.Page(), "ride", "the ride page")
 	ok(UI.Fold.IsUnfolded(), "unfolded")
-	eq(r.env.WuberFrame:GetWidth(), 720, "720 wide")
+	eq(r.env.WappiFrame:GetWidth(), 720, "720 wide")
 	local holder = seen.holders.ride
 	ok(holder, "ride's side pane built")
 	local m = homeMap()
@@ -451,7 +451,7 @@ test("ui.rider.worldmap: inside the real Fold: ride and confirm unfold with the 
 	ok(wm.routeCount and wm.routeCount > 20, "routes drawn: " .. tostring(wm.routeCount))
 	ok(wm.lines.used > 0, "dashed lines in use")
 	eq(wm.pinCount, 1, "Anita's pin (Orgrimmar)")
-	local pl = UI.Fold.Pane():GetLeft() - r.env.WuberFrame:GetLeft()
+	local pl = UI.Fold.Pane():GetLeft() - r.env.WappiFrame:GetLeft()
 	eq(math.floor(pl + 0.5), 360, "the pane is the right half")
 	eq(math.floor(wm.view:GetLeft() - UI.Fold.Pane():GetLeft() + 0.5), 0, "the map fills the pane from its left")
 	-- Here: the docked panel
@@ -476,7 +476,7 @@ test("ui.rider.worldmap: inside the real Fold: ride and confirm unfold with the 
 	r:click(UI.state.phone.fold)
 	w:advance(1)
 	ok(not UI.Fold.IsUnfolded(), "folded")
-	eq(r.env.WuberFrame:GetWidth(), 360, "360 wide")
+	eq(r.env.WappiFrame:GetWidth(), 360, "360 wide")
 	eq(m:GetParent(), home, "undocked")
 	eq(m:GetWidth(), 360, "the panel's own width")
 	eq(m.mapW, nil, "no docked width left")

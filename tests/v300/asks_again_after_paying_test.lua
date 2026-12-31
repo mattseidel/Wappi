@@ -1,4 +1,4 @@
--- 3.0.0: somebody without Wuber who has paid asks for another summon before the driver's thanks: a new ride when the words are clear,
+-- 3.0.0: somebody without Wappi who has paid asks for another summon before the driver's thanks: a new ride when the words are clear,
 -- a row to decide on when they are not, also when they have left the group. Thanks and praise are no request.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -7,7 +7,7 @@ local KIM = "Kim Walker"
 
 local function row(d) return P.row(d, KIM) end
 
--- Kim, no Wuber, was summoned and has paid; the driver has not thanked them yet
+-- Kim, no Wappi, was summoned and has paid; the driver has not thanked them yet
 local function paid()
 	local w = T.newWorld()
 	local d = P.driver(w, P.DRIVER)
@@ -16,7 +16,7 @@ local function paid()
 	local kim = w:player(KIM)
 	w:botWhisper(KIM, d, "summon pls")
 	P.wait(w, 40, "Kim joins", function()
-		if not kim.group and tostring(d.env.WuberDriveButton.title:GetText()):find("nvite") then P.press(d) end
+		if not kim.group and tostring(d.env.WappiDriveButton.title:GetText()):find("nvite") then P.press(d) end
 		return kim.group and row(d) and row(d).state == "joined"
 	end)
 	P.cast(w, d, KIM)
@@ -86,7 +86,7 @@ test("paid, left the group and asks again before the thanks: a new ride, not a r
 	w:move(KIM, "Orgrimmar")
 	w:botWhisper(KIM, d, "summon pls")
 	P.wait(w, 40, "Kim is back", function()
-		if not kim.group and tostring(d.env.WuberDriveButton.title:GetText()):find("nvite") then P.press(d) end
+		if not kim.group and tostring(d.env.WappiDriveButton.title:GetText()):find("nvite") then P.press(d) end
 		return kim.group and row(d) and row(d).state == "joined"
 	end)
 	ok(d.W.Drive.Due(row(d)) > 0, "the new ride costs its fare")
@@ -97,7 +97,7 @@ test("asks again just after landing: standing at the stone they are asked for no
 	local w, d = paid()
 	w:botWhisper(KIM, d, "can you port me again")
 	w:advance(5)
-	ok(not tostring(d.env.WuberDriveButton.title:GetText()):find("Kim"), "the button names somebody else or nobody")
+	ok(not tostring(d.env.WappiDriveButton.title:GetText()):find("Kim"), "the button names somebody else or nobody")
 	T.clean(w)
 end)
 

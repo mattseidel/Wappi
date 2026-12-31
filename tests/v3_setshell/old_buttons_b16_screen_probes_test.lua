@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 1. Wuber/UI/Settings/Find.lua
+-- 1. Wappi/UI/Settings/Find.lua
 ---------------------------------------------------------------------------
 
 local function openSettingsFolded(ctx)

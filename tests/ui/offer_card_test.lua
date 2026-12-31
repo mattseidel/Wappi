@@ -1,6 +1,6 @@
 -- The offer card (UI.Bird): the flight, boat and zeppelin offers have no "Don't show again" link. A player who pressed it
 -- lost every offer for good, so the card now has the Book pill alone and the x, and the offers are switched off in Settings,
--- Riding, only. The big round Wuber button (the driver's WuberDriveButton, and its console) never lies over the card, wherever
+-- Riding, only. The big round Wappi button (the driver's WappiDriveButton, and its console) never lies over the card, wherever
 -- the player has dragged it. Loaded by tests/run.lua with its helper table T; lua tests/run.lua "offer card"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -21,7 +21,7 @@ local function setup(loc, scale)
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved = { Wuber = { languageTest = true } }
+		opts.saved = { Wappi = { languageTest = true } }
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local r = loc and w:addClient(T.TESTCHAR, opts) or T.rider(w, T.TESTCHAR, opts)
@@ -40,7 +40,7 @@ end
 -- the big button, as the driver's console builds it (264 x 60), or the one the client already has
 local function bigButton(r, name)
 	-- (a new frame under the same name: the one the client built is the real secure button, which its own watch keeps placing)
-	local f = r.env.CreateFrame("Frame", name or "WuberDriveButton", r.env.UIParent)
+	local f = r.env.CreateFrame("Frame", name or "WappiDriveButton", r.env.UIParent)
 	f:SetSize(264, 60)
 	f:Show()
 	return f
@@ -136,7 +136,7 @@ end)
 for _, loc in ipairs(NINE) do
 	test("offer card: in " .. loc .. " the Book pill stands alone and the card is whole (no link, no second row)", function()
 		local w, r, W, Mod = setup(loc)
-		eq(W.Locale.Code(), loc, "the language Wuber shows")
+		eq(W.Locale.Code(), loc, "the language Wappi shows")
 		w:openTaxiMap(r, NODES)
 		w:advance(0.5)
 		local c = Mod.Card()
@@ -167,7 +167,7 @@ test("offer card: the x's sentence is in all nine languages above the marker; th
 	local gone = { "No more flight master tips. Turn them back on in Settings > Riding > Flight offers.",
 		"No more of these tips. Turn them back on in Settings > Riding > Flight offers.", "Hide this tip." }
 	for _, loc in ipairs(NINE) do
-		local s = read("Wuber/Locales/" .. loc .. ".lua")
+		local s = read("Wappi/Locales/" .. loc .. ".lua")
 		local at = s:find('L["' .. X_TIP .. '"] = "', 1, true)
 		ok(at, loc .. " has the sentence")
 		local marker = s:find("-- No longer in the code", 1, true)
@@ -176,7 +176,7 @@ test("offer card: the x's sentence is in all nine languages above the marker; th
 		ok(line and line ~= "" and line ~= X_TIP, loc .. ": translated")
 		for _, g in ipairs(gone) do ok(not s:find('L["' .. g .. '"]', 1, true), loc .. ": no line for '" .. g .. "'") end
 	end
-	local bird = read("Wuber/UI/Bird.lua")
+	local bird = read("Wappi/UI/Bird.lua")
 	ok(not bird:find("birdTip = false", 1, true), "Bird.lua no longer switches the offers off")
 	ok(not bird:find("LABEL_MIN", 1, true), "and keeps no width for the link")
 end)
@@ -222,7 +222,7 @@ end)
 test("offer card: wherever the big button and its console sit when the flight map opens, the card is clear of them", function()
 	local w, r, W, Mod = setup()
 	local btn = bigButton(r)
-	local mini = bigButton(r, "WuberDriveMini")
+	local mini = bigButton(r, "WappiDriveMini")
 	mini:SetSize(300, 102)
 	local tried = 0
 	for _, gx in ipairs({ 0, 200, 450, 700, 950, 1101 }) do

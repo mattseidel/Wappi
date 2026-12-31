@@ -1,8 +1,8 @@
 -- 2.7.4 second look: a player who is worse off than on 2.7.3.
 -- 2.7.3 (Net.Base, KEEP_FREE_WAIT) gives /1 and /2 back to General and Trade: for the first 75 s of a session a name of
--- Wuber's found there is left once, and no join goes into them. A /reload loads Net.Base again, so the session (and the
+-- Wappi's found there is left once, and no join goes into them. A /reload loads Net.Base again, so the session (and the
 -- once-per-name memory) starts again. A player who left General and Trade on purpose (or logged in where the game lists
--- neither) has Wuber's channel at /1 after the first wait: every /reload then leaves it and stays off the network for
+-- neither) has Wappi's channel at /1 after the first wait: every /reload then leaves it and stays off the network for
 -- the whole wait again. On 2.7.3 the channel stayed through the /reload.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -34,7 +34,7 @@ for _, who in ipairs({ "rider", "driver on shift" }) do
 		local t0 = w.time
 		while w.time - t0 < 95 and not c.W.OnNetwork() do w:advance(5) end
 		ok(c.W.OnNetwork(), "setup: on the network after the first wait (" .. describe(c) .. ")")
-		ok((c.W.ChannelIndex() or 99) <= 2, "setup: Wuber's channel holds /1 or /2 (" .. describe(c) .. ")")
+		ok((c.W.ChannelIndex() or 99) <= 2, "setup: Wappi's channel holds /1 or /2 (" .. describe(c) .. ")")
 		w:advance(120)
 		ok(c.W.OnNetwork(), "setup: still on the network before the /reload")
 		local c2 = w:reload(c)
@@ -74,7 +74,7 @@ test("second look 274: a /reload inside the wait keeps the login's clock: joined
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { channels = 0 })
 	-- (two old channels of the player's, none of the game's: only the wait for /1 and /2 holds the join)
-	r.player.channels = { { index = 7, name = "WuberSlotA" }, { index = 8, name = "WuberProbe8" } }
+	r.player.channels = { { index = 7, name = "WappiSlotA" }, { index = 8, name = "WappiProbe8" } }
 	local t0 = w.time
 	w:advance(40)
 	ok(not r.W.OnNetwork(), "setup: still waiting at 40 s (" .. describe(r) .. ")")
@@ -85,7 +85,7 @@ test("second look 274: a /reload inside the wait keeps the login's clock: joined
 end)
 
 -- (stream night, 17 Dec 2026) What a /reload finds in the list decides.
-local OLD2 = { { index = 7, name = "WuberSlotA" }, { index = 8, name = "WuberProbe8" } }
+local OLD2 = { { index = 7, name = "WappiSlotA" }, { index = 8, name = "WappiProbe8" } }
 local function setList(c, first)
 	c.player.channels = {}
 	for i, n in ipairs(first or {}) do c.player.channels[i] = { index = i, name = n } end
@@ -99,7 +99,7 @@ local function oursLow(c)
 	return nil
 end
 
-test("second look 274: a /reload long after the wait whose list lost Wuber's names: a join waits again, /1 and /2 stay free", function()
+test("second look 274: a /reload long after the wait whose list lost Wappi's names: a join waits again, /1 and /2 stay free", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { channels = 0 })
 	setList(r)
@@ -117,7 +117,7 @@ test("second look 274: a /reload long after the wait whose list lost Wuber's nam
 	T.clean(w)
 end)
 
-test("second look 274: a /reload whose list shows only after 3 s keeps Wuber's name on /1", function()
+test("second look 274: a /reload whose list shows only after 3 s keeps Wappi's name on /1", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { channels = 0 })
 	r.player.channels = {}

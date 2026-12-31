@@ -1,12 +1,12 @@
--- 2.9.8: whom Wuber offers when a rider picks a place: fares close to the cheapest count as one fare, and those drivers share
+-- 2.9.8: whom Wappi offers when a rider picks a place: fares close to the cheapest count as one fare, and those drivers share
 -- the riders evenly (Net/DriverList.lua shareCloseFares; W.DriverList.OpenFor, W.Booking.Plan).
 --   close         at most 1 gold above the cheapest, and at most half as much again; dearer ones after them, the cheapest first.
 --                 The cheapest counts as the next full step (10 silver below 1 gold, 25 silver from there on)
 --   one rider     has the same driver first at every click (W.TieRank), and who is asked is who was shown
---   before that   as it was: heard first-hand, open, who let this player down last, a proven VIG, WUBER HOUR
+--   before that   as it was: heard first-hand, open, who let this player down last, a proven VIG, WAPPI HOUR
 --   never         through a claim, a mark nobody has proven, a queue, a full group, a price lowered for a moment, over the limit
 --   the lists     stay cheapest first
--- WUBER_CLOSE_SAY=1 prints the shares. Loaded by tests/run.lua with its helper table T; lua tests/run.lua "298 close fares"
+-- WAPPI_CLOSE_SAY=1 prints the shares. Loaded by tests/run.lua with its helper table T; lua tests/run.lua "298 close fares"
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local R = dofile(T.dir .. "/lib/rings.lua")(T)
@@ -78,7 +78,7 @@ test("298 close fares: two at 2g, two at 2g 50s, six at 3g: each of the ten has 
 	local share = riders(r, 1000)
 	for _, d in ipairs(TEN) do
 		local s = share[d[1]] or 0
-		if os.getenv("WUBER_CLOSE_SAY") then print(("  %-9s %5d c  %4.1f %%"):format(d[1], d[2], 100 * s)) end
+		if os.getenv("WAPPI_CLOSE_SAY") then print(("  %-9s %5d c  %4.1f %%"):format(d[1], d[2], 100 * s)) end
 		ok(s >= 0.06 and s <= 0.14, ("%s at %d c is first for %.1f %% of the riders, a tenth is fair"):format(d[1], d[2], 100 * s))
 	end
 	T.clean(w)
@@ -96,7 +96,7 @@ test("298 close fares: one of them a little cheaper pushes nobody out, a real cu
 			if k <= c[2] then ok(s >= 0.6 / c[2] and s <= 1.4 / c[2], ("one at %d c: %s has %.1f %%, a share is %.0f"):format(c[1], d[1], 100 * s, 100 / c[2]))
 			else eq(s, 0, ("one at %d c: %s is not close"):format(c[1], d[1])) end
 		end
-		if os.getenv("WUBER_CLOSE_SAY") then print("  " .. table.concat(line, ", ")) end
+		if os.getenv("WAPPI_CLOSE_SAY") then print("  " .. table.concat(line, ", ")) end
 		T.clean(w)
 	end
 end)
@@ -187,12 +187,12 @@ test("298 close fares: a VIG mark, proven or only claimed, changes nothing: a de
 	T.clean(w)
 end)
 
-test("298 close fares: a WUBER HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last", function()
+test("298 close fares: a WAPPI HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last", function()
 	for i, o in ipairs({ { vig = true }, { f = HOUR } }) do
 		local w, r = rider(55 + i)
-		if o.f then r.env.GetGameTime = function() return 16, 30 end end -- (WUBER HOUR runs)
+		if o.f then r.env.GetGameTime = function() return 16, 30 end end -- (WAPPI HOUR runs)
 		sayAll(w, r, { { "First Aa", 6700, o }, { "Two Aa", 20000 }, { "Three Aa", 30000 } })
-		if o.f then eq(row(r, "First Aa").wuberHour, true, "setup: wears the mark") end
+		if o.f then eq(row(r, "First Aa").wappiHour, true, "setup: wears the mark") end
 		local second = {}
 		riders(r, 300, function(list)
 			eq(list[o.f and 1 or 3].name, "First Aa", "case " .. i .. ": the same place for everybody")

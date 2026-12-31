@@ -1,5 +1,5 @@
 -- A rider pays less than the price: what the driver is asked to say, and what the two switches take away
--- ("Count a smaller payment as paid" in Settings, and "/wuber drive remind off").
+-- ("Count a smaller payment as paid" in Settings, and "/wappi drive remind off").
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, TESTCHAR = T.ANITA, T.TESTCHAR
@@ -125,7 +125,7 @@ end)
 
 test("underpaid: the chat command does the same as the Settings switch", function()
 	local w, d, _, c = paidHalf()
-	d:slash("/wuber drive under on")
+	d:slash("/wappi drive under on")
 	eq(asked(d), "", "no prompt")
 	eq(c.state, "paid", "the ride is paid")
 	T.clean(w)
@@ -145,7 +145,7 @@ test("underpaid: the saved switch is read after /reload, and a saved short ride 
 	T.clean(w)
 end)
 
-test("underpaid: reminders off (/wuber drive remind off) stops the ask for the rest too", function()
+test("underpaid: reminders off (/wappi drive remind off) stops the ask for the rest too", function()
 	local w, d, r, c = paidHalf(function(DR) DR.SetOpt("remindPay", false) end)
 	eq(asked(d), "", "no prompt")
 	w:advance(40)
@@ -165,9 +165,9 @@ end)
 test("underpaid: reminders switched off after the short trade take the prompt away", function()
 	local w, d = paidHalf()
 	ok(toldShort(d), "control: asked before")
-	d:slash("/wuber drive remind off")
+	d:slash("/wappi drive remind off")
 	eq(asked(d), "", "no prompt")
-	d:slash("/wuber drive remind on")
+	d:slash("/wappi drive remind on")
 	ok(toldShort(d), "on again: asked as before")
 	T.clean(w)
 end)
@@ -230,7 +230,7 @@ test("underpaid: reminders off, no pay reminder after a try that had already sta
 	T.clean(w)
 end)
 
-test("underpaid: a Wuber rider who paid before arriving is left alone and is still summoned", function()
+test("underpaid: a Wappi rider who paid before arriving is left alone and is still summoned", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
 	local r = T.rider(w, TESTCHAR, { spot = "Ratchet", money = 500000 })

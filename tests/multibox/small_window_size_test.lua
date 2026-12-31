@@ -25,7 +25,7 @@ for _, size in ipairs({ { 960, 540 }, { 1280, 720 } }) do
 		sized(w, d, pw, ph)
 		eq(d.W.Drive.AutoScale(), 1, "the automatic size")
 		eq(d.W.Drive.Scale(), 1, "the size used")
-		local b = d.env.WuberDriveButton
+		local b = d.env.WappiDriveButton
 		ok(b and (tonumber(b:GetScale()) or 9) <= 1, "the button is drawn at 1.0 or less (got " .. tostring(b and b:GetScale()) .. ")")
 		T.clean(w)
 	end)

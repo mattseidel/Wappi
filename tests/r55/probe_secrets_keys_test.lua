@@ -33,13 +33,13 @@ test("secrets (B4): the measured frames answer secret values with no client:secr
 	withLearning(function()
 		L.reset(H)
 		local w = T.newWorld()
-		local c = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
+		local c = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
 		local calls = 0
 		local orig = c.secretFrame
 		c.secretFrame = function(...) calls = calls + 1 return orig(...) end
 		local party = c.env.CreateFrame("Frame", "CompactPartyFrame") party:SetSize(40, 10) party:SetPoint("CENTER")
 		local bags = c.env.CreateFrame("Frame", "BagsBar") bags:SetSize(30, 12)
-		local mine = c.env.CreateFrame("Frame", "WuberOwnFrame") mine:SetSize(40, 10)
+		local mine = c.env.CreateFrame("Frame", "WappiOwnFrame") mine:SetSize(40, 10)
 		ok(not c.env.issecretvalue(party:GetWidth()), "before: the fake answers plainly (what a test saw until it called secretFrame)")
 		L.apply(H, standIn())
 		ok(c.env.issecretvalue(party:GetWidth()), "CompactPartyFrame:GetWidth is secret")
@@ -60,7 +60,7 @@ test("keys (B3): IsKeyboardEnabled follows the fixture for both orders of Enable
 	withLearning(function()
 		L.reset(H)
 		local w = T.newWorld()
-		local c = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
+		local c = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE", money = 1000 })
 		local function order(disableFirst)
 			local f = c.env.CreateFrame("Frame")
 			if disableFirst then f:EnableKeyboard(false) f:SetScript("OnKeyDown", function() end)

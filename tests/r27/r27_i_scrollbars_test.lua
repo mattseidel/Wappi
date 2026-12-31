@@ -38,7 +38,7 @@ end
 
 local function rig(unfold)
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = false } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = false } } })
 	w:advance(2)
 	local W = c.W
 	local UI = W.UI
@@ -80,7 +80,7 @@ for _, unfold in ipairs({ false, true }) do
 			d.W.Driver.SetOnline(true)
 			w:advance(3)
 		end
-		local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = false } } })
+		local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = false } } })
 		w:advance(2)
 		local W = c.W
 		local UI = W.UI

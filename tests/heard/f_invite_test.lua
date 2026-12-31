@@ -1,5 +1,5 @@
 -- The whispered seller's group invite is accepted for the rider (Net.Heard, setting acceptSeller, OFF by default): from that player only,
--- for 5 minutes, once per whisper, never in a group, on a Wuber ride or booking, in combat, in an instance or while driving.
+-- for 5 minutes, once per whisper, never in a group, on a Wappi ride or booking, in combat, in an instance or while driving.
 -- Loaded by tests/run.lua with its helper table T.
 -- Run: lua5.1 tests/run.lua --files=heard/f_invite_test
 local T = ...
@@ -194,7 +194,7 @@ test("seller invite: never while the rider is in a group", function()
 	T.clean(w)
 end)
 
-test("seller invite: never while a Wuber ride or a booking is on", function()
+test("seller invite: never while a Wappi ride or a booking is on", function()
 	for _, case in ipairs({ "ride", "booking" }) do
 		local w, r, W = world()
 		whisper(w, r)

@@ -1,5 +1,5 @@
 -- Tests of the localisation framework (Core/Locale.lua: W.L, W.LC, W.Format, W.Lf, W.Plural, W.Locale) and of the
--- language files Wuber/Locales/<locale>.lua against the code's keys (tools/i18n/i18n.lua check). Loaded by
+-- language files Wappi/Locales/<locale>.lua against the code's keys (tools/i18n/i18n.lua check). Loaded by
 -- tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -147,7 +147,7 @@ test("locale: no word waits for its translation in version 3.0.0, on main or on 
 	eq(mayWait("2.9.5", "release/3.0.0"), false, "a pull request to a release branch")
 	eq(mayWait("3.0.0", "claude/300-base"), false, "the release itself")
 	eq(mayWait("3.0.1", nil), false, "after it")
-	local toc = assert(io.open(ROOT .. "/Wuber/Wuber.toc", "rb"))
+	local toc = assert(io.open(ROOT .. "/Wappi/Wappi.toc", "rb"))
 	local version = toc:read("*a"):match("## Version: ([%d%.]+)")
 	toc:close()
 	ok(version, "the version of the TOC")

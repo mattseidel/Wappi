@@ -40,7 +40,7 @@ local ASK = "portal to UC pls"
 -- the wrong invite, then Oops, then the row is gone (declined, timed out or removed by the Oops step)
 local function wrongInviteThenOops(w, a, DR, line)
 	say(w, a, line)
-	eq(invitesTo(w), 1, "Wuber invites on the first line")
+	eq(invitesTo(w), 1, "Wappi invites on the first line")
 	local c = DR.customers[key(MAGE)]
 	ok(c, "they are on the list")
 	eq(DR.Oops(c), true, "Oops")
@@ -313,9 +313,9 @@ for how, lift in pairs(LIFTS) do
 	end
 end
 
--- The clearest real request there is: the held player books through their own Wuber (Drive.Net's onRequest).
+-- The clearest real request there is: the held player books through their own Wappi (Drive.Net's onRequest).
 for _, reload in ipairs({ false, true }) do
-	test("862: a held player who asks through their own Wuber" .. (reload and " after a /reload" or "") ..
+	test("862: a held player who asks through their own Wappi" .. (reload and " after a /reload" or "") ..
 		" lifts the hold and is taken", function()
 		local w = H.NewWorld({})
 		local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10 })
@@ -346,13 +346,13 @@ for _, reload in ipairs({ false, true }) do
 		eq(table.concat(declined, ","), "", "not declined")
 		eq(DR.ServeHold(MAGE), nil, "the hold is lifted")
 		local c = DR.customers[key(MAGE)]
-		ok(c and c.wuberRide, "the Wuber ride is taken")
+		ok(c and c.wappiRide, "the Wappi ride is taken")
 		ok(c.state ~= "lead", "a rider, not a lead")
 	end)
 end
 
 -- The wrong invite is often declined too: that is no "left early" against the same player's own booking.
-test("862: a held player who declined the wrong invite is taken when they ask through Wuber", function()
+test("862: a held player who declined the wrong invite is taken when they ask through Wappi", function()
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10 })
 	local r = w:addClient(MAGE, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
@@ -370,10 +370,10 @@ test("862: a held player who declined the wrong invite is taken when they ask th
 	w:advance(9)
 	eq(DR.ServeHold(MAGE), nil, "the hold is lifted")
 	local c = DR.customers[key(MAGE)]
-	ok(c and c.wuberRide, "the Wuber ride is taken")
+	ok(c and c.wappiRide, "the Wappi ride is taken")
 end)
 
-test("862: a request through Wuber leaves a hold the driver set themselves", function()
+test("862: a request through Wappi leaves a hold the driver set themselves", function()
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10 })
 	local r = w:addClient(MAGE, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
@@ -386,7 +386,7 @@ test("862: a request through Wuber leaves a hold the driver set themselves", fun
 	w:advance(9)
 	ok(DR.ServeHold(MAGE), "the driver's own hold stays")
 	local c = DR.customers[key(MAGE)]
-	ok(not (c and c.wuberRide), "no ride taken")
+	ok(not (c and c.wappiRide), "no ride taken")
 end)
 
 test("862: after a lifted hold a portal line is answered again", function()
@@ -413,7 +413,7 @@ end)
 -- At login each mark gets the hold a new Oops sets.
 local DAY = 86400
 
--- a 2.6.5 WuberDB, then a /reload into this version
+-- a 2.6.5 WappiDB, then a /reload into this version
 local function upgraded(players)
 	local w, a, DR = setup()
 	local norm = DR.Norm(ASK)
@@ -521,7 +521,7 @@ test("862: a hold the driver sets while an Oops hold runs is the driver's", func
 	ok(DR.ServeHold(MAGE), "the driver's hold stays")
 end)
 
-test("862: a held player's plain whisper lifts nothing, a request from their Wuber app does", function()
+test("862: a held player's plain whisper lifts nothing, a request from their Wappi app does", function()
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10 })
 	local r = w:addClient(MAGE, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
@@ -539,14 +539,14 @@ test("862: a held player's plain whisper lifts nothing, a request from their Wub
 	ok(r.W.RequestRide(key(ANA)), "requested")
 	w:advance(9)
 	eq(DR.ServeHold(MAGE), nil, "the app request lifts the hold")
-	ok(DR.customers[key(MAGE)] and DR.customers[key(MAGE)].wuberRide, "and the ride is taken")
+	ok(DR.customers[key(MAGE)] and DR.customers[key(MAGE)].wappiRide, "and the ride is taken")
 end)
 
 -- A crew window passes on what it hears ("relay"). That is neither the driver's hand nor the player's own app.
 test("862: a held player heard by a crew window stays held on the driver's window", function()
 	local BEA = "Bea Reed"
 	local function crewSaved(me, captain, other)
-		return { Wuber = { chars = { [me:lower()] = { crew = { { name = other, role = "lock", app = true } },
+		return { Wappi = { chars = { [me:lower()] = { crew = { { name = other, role = "lock", app = true } },
 			captain = captain, wizard = true } } } }
 	end
 	local w = H.NewWorld({})

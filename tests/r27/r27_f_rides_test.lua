@@ -1,4 +1,4 @@
--- r27 group F: rider ride state (Wuber/Net/Rides.lua).
+-- r27 group F: rider ride state (Wappi/Net/Rides.lua).
 -- AUD-08: the driver's S "invited" whisper beats the game's invite box: auto-accept still runs.
 -- AUD-11: a rider already in the driver's group who is dropped sees the declined screen.
 local T = ...
@@ -78,16 +78,16 @@ test("r27 AUD-11: control: dropped while only invited: the rider is told at once
 	T.take(d)
 	w:advance(3)
 	eq(r.W.ride.state, "invited", "setup")
-	d.W.Drive.Do("DROP", "Wuber TestCharacter")
+	d.W.Drive.Do("DROP", "Wappi TestCharacter")
 	w:advance(3)
 	eq(r.W.ride.state, "declined", "control: an invited rider whose driver drops them sees the ride declined")
 	T.clean(w)
 end)
 
-test("r27 AUD-11: rider already in the group is dropped by the driver: Wuber keeps saying 'Waiting for the portal'", function()
+test("r27 AUD-11: rider already in the group is dropped by the driver: Wappi keeps saying 'Waiting for the portal'", function()
 	local w, r, d = joined()
 	eq(r.W.ride.state, "ingroup", "setup: rider joined the group")
-	d.W.Drive.Do("DROP", "Wuber TestCharacter")
+	d.W.Drive.Do("DROP", "Wappi TestCharacter")
 	w:advance(3)
 	ok(#w:messages("N", T.ANITA, "WHISPER") >= 1, "setup: the driver did send N (decline) to the rider")
 	ok(r.W.ride.state == "declined", "the driver dropped the rider and sent N, but the rider's ride still says '" .. tostring(r.W.ride.state) .. "' (waits up to 10 min) instead of declined")
@@ -100,11 +100,11 @@ test("r27 AUD-11: a late decline once the summon is cast is not believed, nor on
 	T.settle(w)
 	eq(r.W.ride.state, "ingroup", "setup: rider joined the group")
 	local id = r.W.ride.id
-	b.W.SendTo("Wuber TestCharacter", "N", id, "busy")
+	b.W.SendTo("Wappi TestCharacter", "N", id, "busy")
 	w:advance(3)
 	eq(r.W.ride.state, "ingroup", "an N from someone who is not this ride's driver is ignored")
 	r.W.ride.state = "portal"
-	d.W.SendTo("Wuber TestCharacter", "N", id, "busy")
+	d.W.SendTo("Wappi TestCharacter", "N", id, "busy")
 	w:advance(3)
 	eq(r.W.ride.state, "portal", "the portal is up: a late N from the driver does not end the ride")
 	T.clean(w)

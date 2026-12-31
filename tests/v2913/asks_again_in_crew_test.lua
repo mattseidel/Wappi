@@ -12,7 +12,7 @@ local LINE -- what the leader's button says meanwhile; a Warlock's own (3.0.0) t
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function row(c) return c.W.Drive.customers[key(DAN)] end
 local function title(c) return c.W.Drive.Plan().title end
-local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WuberDriveButton) end
+local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WappiDriveButton) end
 local function untilTrue(w, secs, what, fn)
 	for _ = 1, secs * 4 do if fn() then return end w:advance(0.25) end
 	ok(fn(), what)
@@ -23,9 +23,9 @@ local function setup(mage)
 	LINE = mage and "Bea Jones summons Dan" or "Bea Jones's turn: Dan"
 	local w = H.NewWorld()
 	local bob, cam = { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false }
-	local ana = w:addClient(ANA, { spot = STONE, class = mage and "MAGE" or "WARLOCK", shards = not mage and 20 or nil, saved = { Wuber = {
+	local ana = w:addClient(ANA, { spot = STONE, class = mage and "MAGE" or "WARLOCK", shards = not mage and 20 or nil, saved = { Wappi = {
 		drive = { opts = { chooseCaster = true } }, chars = { [key(ANA)] = { captain = "", wizard = true, price = 10000, summoners = { key(BEA) }, crew = { { name = BEA, role = "lock", app = true }, bob, cam } } } } } })
-	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(BEA)] = { captain = ANA,
+	local bea = w:addClient(BEA, { spot = STONE, class = "WARLOCK", shards = 20, saved = { Wappi = { chars = { [key(BEA)] = { captain = ANA,
 		wizard = true, price = 10000, crew = { { name = ANA, role = mage and "helper" or "lock", app = true }, bob, cam } } } } } })
 	w:addBot(BOB, { spot = STONE, class = "WARRIOR" })
 	w:addBot(CAM, { spot = STONE, class = "WARRIOR" })
@@ -36,7 +36,7 @@ local function setup(mage)
 	w:addBot(DAN, { spot = TOWN, class = "WARRIOR", money = 900000, acceptsSummon = false })
 	w:botWhisper(DAN, ana, "summon pls")
 	untilTrue(w, 40, "Dan joins", function()
-		if not w:player(DAN).group and tostring(ana.env.WuberDriveButton.title:GetText()):find("nvite") then press(ana) end
+		if not w:player(DAN).group and tostring(ana.env.WappiDriveButton.title:GetText()):find("nvite") then press(ana) end
 		return w:player(DAN).group and row(ana) and row(ana).state == "joined"
 	end)
 	w:advance(3)

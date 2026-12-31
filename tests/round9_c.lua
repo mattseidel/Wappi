@@ -3,7 +3,7 @@
 local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
 
-local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wuber TestCharacter"
+local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wappi TestCharacter"
 local SPOT = "Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
@@ -16,14 +16,14 @@ local function crewSaved(me, names, captain)
 	return { chars = { [key(me)] = { crew = crew, captain = (me == captain) and "" or captain, wizard = true } } }
 end
 
--- Three Warlocks of one crew (Ana leads, the window on the network), open; Wuber (a 2.3.0 app rider)
+-- Three Warlocks of one crew (Ana leads, the window on the network), open; Wappi (a 2.3.0 app rider)
 -- books Ana and joins
 local function crewScene()
 	local w = H.NewWorld({})
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:group(names)
@@ -50,10 +50,10 @@ test("r9 c: C4 a crew window shows the rider's passphrase when the setting is on
 	ok(s.r.W.RequestRide(key(ANA)), "requested")
 	w:advance(9)
 	local ca = s.DR.customers[key(TESTCHAR)]
-	ok(ca and ca.wuberRide, "Ana took the Wuber ride")
+	ok(ca and ca.wappiRide, "Ana took the Wappi ride")
 	local cb = s.bea.W.Drive.customers[key(TESTCHAR)]
-	ok(cb, "Bea's window lists Wuber")
-	ok(cb and cb.rideId == ca.wuberRide and not cb.wuberRide, "Bea knows the ride only from ST field 9")
+	ok(cb, "Bea's window lists Wappi")
+	ok(cb and cb.rideId == ca.wappiRide and not cb.wappiRide, "Bea knows the ride only from ST field 9")
 	-- the setting on (Agent D's W.PassphraseOn, following the captain)
 	s.bea.W.PassphraseOn = function() return true end
 	s.ana.W.PassphraseOn = function() return true end
@@ -116,7 +116,7 @@ test("r9 c: C2 the shift card opens with Post to party beside Nice and the share
 	-- (#16) the share button may not sit below the window while the card rises (the pill is under the window's foot
 	-- then): it docks over the pill as soon as the pill lies inside the window, so it is checked after the rise (0.32 s)
 	w:advance(0.4)
-	local sb = a.env.WuberShareButton
+	local sb = a.env.WappiShareButton
 	ok(sb and sb:IsShown(), "the share button is docked once the card has risen")
 	local br, pr = H.rect(sb), H.rect(p.post)
 	ok(math.abs(br.l - pr.l) < 1 and math.abs(br.b - pr.b) < 1, "over the pill")
@@ -131,7 +131,7 @@ test("r9 c: C2 the shift card opens with Post to party beside Nice and the share
 end)
 
 ---------------------------------------------------------------------------
--- S4: the Closed / Raid stopped card in the Drive tab never says "in Wuber's Drive tab"; the
+-- S4: the Closed / Raid stopped card in the Drive tab never says "in Wappi's Drive tab"; the
 -- Riders card under it doesn't repeat how to open
 ---------------------------------------------------------------------------
 
@@ -150,25 +150,25 @@ test("r9 c: S4 the closed card in the Drive tab says Click here, docked and floa
 	w:advance(1)
 	local b = DR.button
 	ok(b, "the big button")
-	eq(plain(b.title.wuberText), "Closed", "closed")
-	eq(plain(b.sub.wuberText), "Click here to start taking riders", "docked")
+	eq(plain(b.title.wappiText), "Closed", "closed")
+	eq(plain(b.sub.wappiText), "Click here to start taking riders", "docked")
 	local v = W.Driver.ui.console
 	ok(v.empty and v.empty:IsShown(), "the Riders card")
-	ok(not v.empty.sub.wuberText:find("Open", 1, true), "the Riders card doesn't repeat it: " .. v.empty.sub.wuberText)
+	ok(not v.empty.sub.wappiText:find("Open", 1, true), "the Riders card doesn't repeat it: " .. v.empty.sub.wappiText)
 	-- raid summons stopped
 	W.Drive.SetMode("raid")
 	w:advance(2)
 	W.Driver.RefreshNow()
 	w:advance(1)
-	eq(plain(b.title.wuberText), "Raid summons stopped", "raid")
-	eq(plain(b.sub.wuberText), select(2, DR.CanRunRaid()), "alone: why Start is refused")
-	-- the floating button (Wuber's window closed): the same words, for the button itself opens
+	eq(plain(b.title.wappiText), "Raid summons stopped", "raid")
+	eq(plain(b.sub.wappiText), select(2, DR.CanRunRaid()), "alone: why Start is refused")
+	-- the floating button (Wappi's window closed): the same words, for the button itself opens
 	W.Drive.SetMode("sell")
 	W.UI.Toggle(false)
 	w:advance(2)
 	DR.Changed()
 	w:advance(2)
-	eq(plain(b.sub.wuberText), "Click here to start taking riders", "floating")
+	eq(plain(b.sub.wappiText), "Click here to start taking riders", "floating")
 	T.clean(w)
 end)
 
@@ -228,13 +228,13 @@ test("r9 c: S2 Earnings with nothing earned says 0 gold (coin icon), never free;
 	local s = W.UI.drive.screens.earnings
 	local gold = s.numbers.cells.gold.words -- (3.0.0: a cell of its own among the page's numbers)
 	ok(gold:IsVisible(), "it is on the page")
-	local line = gold.wuberText
+	local line = gold.wappiText
 	ok(not table.concat(a:visibleTexts(), " | "):lower():find("free", 1, true), "never free: " .. line)
 	ok(line:find("0g", 1, true) and not line:find("|T", 1, true), "0g, no coin: " .. line)
 	-- some earned: letters (design 1 H)
 	DR.LogTotals = function() return { rides = 2, copper = 52500, tips = 0, open = 30, asks = 3 } end
 	s.update()
-	line = gold.wuberText
+	line = gold.wappiText
 	ok(line:find("5g 25s", 1, true) and not line:find("|T", 1, true), line)
 	T.clean(w)
 end)
@@ -293,13 +293,13 @@ test("r9 c: S7 raid folded: Ready to summon?, one picker, You · 10 shards, no '
 	local v = D.ui.console
 	eq(DR.InRaid(), false, "not in a raid")
 	ok(T.H.visible(v.ready), "the checklist shows while stopped")
-	eq(v.ready.title.wuberText, "Ready to summon?", "raid words, not 'Ready to drive?'")
+	eq(v.ready.title.wappiText, "Ready to summon?", "raid words, not 'Ready to drive?'")
 	ok(not hasText(a, "Ready to drive"), "no driving words")
 	ok(T.H.visible(v.pick), "the Summoners pill")
 	ok(not hasText(a, "Change"), "no second picker (Change)")
 	ok(not hasText(a, "Nobody summons yet"), "the checklist says it; the strip doesn't repeat it")
 	for _, l in ipairs(v.ready.lines) do
-		if l:IsShown() then ok(not l.fix:IsShown() or l.fix.label.wuberText ~= "Pick", "no Pick button: the Summoners pill does it") end
+		if l:IsShown() then ok(not l.fix:IsShown() or l.fix.label.wappiText ~= "Pick", "no Pick button: the Summoners pill does it") end
 	end
 	-- Not here: open it; without a raid it doesn't say everyone is here
 	local R = v.raid
@@ -456,8 +456,8 @@ end)
 -- a one-line label fits when its words, at the size drawn now, are no wider than its room
 local function fitsRoom(W, fs)
 	local room = fs:GetRight() - fs:GetLeft()
-	local need = W.Theme.MeasureText(fs.wuberText or "", fs.wuberPx, fs.wuberWeight)
-	return need <= room + 1, ("%q needs %.1f, has %.1f"):format(fs.wuberText or "", need, room)
+	local need = W.Theme.MeasureText(fs.wappiText or "", fs.wappiPx, fs.wappiWeight)
+	return need <= room + 1, ("%q needs %.1f, has %.1f"):format(fs.wappiText or "", need, room)
 end
 
 test("r9 c: nothing cut short: the status row's fare, a checklist line with no Fix button, the heatmap's sub (folded and unfolded)", function()
@@ -475,14 +475,14 @@ test("r9 c: nothing cut short: the status row's fare, a checklist line with no F
 		W.Driver.RefreshNow()
 		w:advance(1)
 		local v = W.Driver.ui.console
-		ok(v.fare.text.wuberText:find("to Orgrimmar", 1, true), "the fare names the place: " .. tostring(v.fare.text.wuberText))
+		ok(v.fare.text.wappiText:find("to Orgrimmar", 1, true), "the fare names the place: " .. tostring(v.fare.text.wappiText))
 		-- (2.9.1, compact card) a longer fare may take the ladder's two-line
 		-- rung (Build.lua planStatus "two"), never cut; then each of its two lines must hold its share of the words
 		local fs = v.fare.text
-		if fs.wuberLines == 2 then
-			local need = W.Theme.MeasureText(fs.wuberText or "", fs.wuberPx, fs.wuberWeight)
+		if fs.wappiLines == 2 then
+			local need = W.Theme.MeasureText(fs.wappiText or "", fs.wappiPx, fs.wappiWeight)
 			local room = fs:GetRight() - fs:GetLeft()
-			ok(need <= 2 * room - 8, ("two lines hold %q: needs %.1f, has 2 x %.1f"):format(fs.wuberText or "", need, room))
+			ok(need <= 2 * room - 8, ("two lines hold %q: needs %.1f, has 2 x %.1f"):format(fs.wappiText or "", need, room))
 		else
 			ok(fitsRoom(W, fs))
 		end
@@ -496,9 +496,9 @@ test("r9 c: nothing cut short: the status row's fare, a checklist line with no F
 	local v = W.Driver.ui.console
 	local seen = false
 	for _, l in ipairs(v.ready.lines) do
-		if l:IsShown() and not l.fix:IsShown() and (l.text.wuberText or ""):find("Pick who summons", 1, true) then
+		if l:IsShown() and not l.fix:IsShown() and (l.text.wappiText or ""):find("Pick who summons", 1, true) then
 			seen = true
-			ok(l.text.wuberWrapped or fitsRoom(W, l.text))
+			ok(l.text.wappiWrapped or fitsRoom(W, l.text))
 		end
 	end
 	ok(seen, "the 'Pick who summons' line")
@@ -520,7 +520,7 @@ test("r9 c review: raid summons running: the checklist keeps 'You need lead or a
 	w:advance(1)
 	ok(T.H.visible(v.ready), "the checklist stays while it can't run")
 	local shown = {}
-	for _, l in ipairs(v.ready.lines) do if l:IsShown() then shown[#shown + 1] = l.text.wuberText end end
+	for _, l in ipairs(v.ready.lines) do if l:IsShown() then shown[#shown + 1] = l.text.wappiText end end
 	eq(#shown, 1, "one line: " .. table.concat(shown, " | "))
 	eq(shown[1], "You need lead or assist", "the lead/assist line")
 	DR.CanRunRaid = function() return true end
@@ -595,7 +595,7 @@ test("r9 c review: a summoner chip's count is spelled the same folded and unfold
 	local w, a, W = raidConsole(false)
 	local D = W.Driver
 	ok(type(D.ChipCount) == "function", "one place for the words")
-	eq((D.ChipCount({ role = "lock", app = false, shards = 7 })), "no Wuber", "no app")
+	eq((D.ChipCount({ role = "lock", app = false, shards = 7 })), "no Wappi", "no app")
 	eq((D.ChipCount({ role = "lock", shards = 10 })), "10 shards", "shards")
 	eq(select(2, D.ChipCount({ role = "lock", shards = 0 })), "red", "none left: red")
 	eq((D.ChipCount({ role = "ride" })), "", "a clicker: nothing")

@@ -18,7 +18,7 @@ price("away", "a place saved where the driver does not stand", { dest = "Ratchet
 price("bad", "a price nobody can read", {}, { "Type it like 1g, 1g 50s or 2g", "Save" }, function(g) g.c:type(sheetOf(g).price.edit, "abc", false) end)
 price("low", "under the lowest fare", {}, { "Save" }, function(g) g.c:type(sheetOf(g).price.edit, "10s", false) end)
 price("two", "crew at two places", { stations = { "Undercity", "Orgrimmar" } }, { "Each Warlock summons to where they stand", { "Right now: %s", part = true } })
-price("hour", "in WUBER HOUR", { hour = true, price = 15000 }, { "Price and place", "Save" })
+price("hour", "in WAPPI HOUR", { hour = true, price = 15000 }, { "Price and place", "Save" })
 price("simple", "Simple", { simple = true }, { "Price and place", "Summon to", "Another place", "Others in %s ask %s to %s", "Save" })
 
 local LOCKS = {
@@ -35,9 +35,9 @@ local function menu(id, title, rider, data, shows, after)
 	data.sheet, data.rider = "menu", rider
 	add("menu_" .. id, title, data, shows or { "Take off the list", "Block..." }, after)
 end
-menu("lead", "a whisper", { state = "lead", msg = "summon please" }, { app = "ok", falselead = true }, { "Invite", "Send \"Get Wuber\"", "Take off the list" })
-menu("ready", "in the group", { state = "joined", source = "wuber" }, { app = "live" }, { "Summon next", "Mark as paid", "Take off the list" })
-menu("landed", "landed, wrongly invited", { state = "arrived", wuberRide = "r1" }, { oops = true }, { "Mark as paid", "Oops, wrong invite" })
+menu("lead", "a whisper", { state = "lead", msg = "summon please" }, { app = "ok", falselead = true }, { "Invite", "Send \"Get Wappi\"", "Take off the list" })
+menu("ready", "in the group", { state = "joined", source = "wappi" }, { app = "live" }, { "Summon next", "Mark as paid", "Take off the list" })
+menu("landed", "landed, wrongly invited", { state = "arrived", wappiRide = "r1" }, { oops = true }, { "Mark as paid", "Oops, wrong invite" })
 menu("simple", "Simple", { state = "waiting" }, { simple = true }, { "Summon again", "Take off the list", "Block..." })
 menu("raid", "a raider", { state = "waiting" }, { raid = true }, { "Raid summon · no charge", "Move to top", "Take off the list" })
 menu("block", "the block step", { state = "arrived" }, {}, { { "Block %s?", part = true }, "They won't be served again", "Block" }, function(g)
@@ -96,7 +96,7 @@ return {
 			D.Stations = function() return list end
 		end
 		if d.hour then
-			DR.WuberHourActive = function() return true end
+			DR.WappiHourActive = function() return true end
 			DR.EffectivePrice = function() return 6700 end
 		end
 		if d.sheet == "raidpick" then

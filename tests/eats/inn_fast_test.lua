@@ -1,4 +1,4 @@
--- Wuber Eats faster delivery at an Inn (GOOGLE-EATS-INN-FAST):
+-- Wappi Eats faster delivery at an Inn (GOOGLE-EATS-INN-FAST):
 --   Wire: optional trailing `rest` field on `o` and `w`, empty middle optional fields preserved, length < 80, legacy compat
 --   Rule 1: buyer accepted order card shows resting vs non-resting Inn line (hidden when not accepted; updates on PLAYER_UPDATE_RESTING)
 --   Rule 2: Mage accepted offer shows buyer Inn state (hidden when nil) and Scroll of Liminal Passage line when resting + in group
@@ -270,7 +270,7 @@ test("eats inn fast: Rule 2 & 3 Mage console lines, GROUP_ROSTER_UPDATE, Ask but
 	w:advance(0.5)
 
 	m.W.Eats.RefreshConsole()
-	local slot = con.offer and con.offer.wuberOffers and con.offer.wuberOffers[1]
+	local slot = con.offer and con.offer.wappiOffers and con.offer.wappiOffers[1]
 	ok(slot ~= nil, "Mage offer slot built")
 	ok(hasWord(con, lineNot), "buyerResting == false shows not-at-Inn line")
 	ok(not hasWord(con, lineAt), "at-Inn line hidden")
@@ -415,7 +415,7 @@ test("eats inn fast: Rule 5 zero portal wording and buyer lines registered in BU
 	ok(set[INN_KEYS[2]], "at-Inn line in BUYER_WORDS")
 	ok(set[INN_KEYS[8]], "flight line in BUYER_WORDS")
 	for _, loc in ipairs({ "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW" }) do
-		local f = assert(io.open(H.root .. "/Wuber/Locales/" .. loc .. ".lua", "r"))
+		local f = assert(io.open(H.root .. "/Wappi/Locales/" .. loc .. ".lua", "r"))
 		local text = f:read("*a")
 		f:close()
 		local cut = text:find("-- No longer in the code", 1, true)
@@ -621,7 +621,7 @@ test("eats inn fast: scroll gating for ready, missing, and cooldown+refresh", fu
 	b.env.IsResting = function() return true end
 	b:fire("PLAYER_UPDATE_RESTING")
 	ok(hasWord(card, bAt), "case 1 buyer shows at-Inn confirmation")
-	local slot1 = con.offer.wuberOffers[1]
+	local slot1 = con.offer.wappiOffers[1]
 	ok(hasWord(con, mNot) and H.visible(slot1.askInn), "case 1 mage shows not-at-Inn + Ask")
 	eq(E.text(slot1.askInn.label), mAsk, "case 1 Ask label matches")
 	m.W.Eats.SetBuyerResting(id1, true)
@@ -646,7 +646,7 @@ test("eats inn fast: scroll gating for ready, missing, and cooldown+refresh", fu
 	b.env.IsResting = function() return true end
 	b:fire("PLAYER_UPDATE_RESTING")
 	ok(not hasWord(card, bWait) and not hasWord(card, bAt), "case 2 buyer hides innTip when resting")
-	local slot2 = con.offer.wuberOffers[1]
+	local slot2 = con.offer.wappiOffers[1]
 	ok(hasWord(con, mNot) and not H.visible(slot2.askInn), "case 2 mage keeps innState, hides Ask")
 	m.W.Eats.SetBuyerResting(id2, true)
 	w:group({ m.player.name, b.player.name })
@@ -668,7 +668,7 @@ test("eats inn fast: scroll gating for ready, missing, and cooldown+refresh", fu
 	eq(a3[#a3][6], "0", "case 3 sends scroll=0 while on cooldown")
 	eq((b.W.Eats.Order(id3) or {}).mageScroll, false, "case 3 buyer mageScroll=false")
 	ok(not hasWord(card, bWait) and not hasWord(card, bAt), "case 3 buyer hides innTip while scroll was on cooldown")
-	local slot3 = con.offer.wuberOffers[1]
+	local slot3 = con.offer.wappiOffers[1]
 	ok(hasWord(con, mNot) and not H.visible(slot3.askInn), "case 3 mage hides Ask while on cooldown")
 	-- Advance past cooldown and fire BAG_UPDATE_COOLDOWN -> Ask appears live
 	w:advance(61)
@@ -756,7 +756,7 @@ test("eats inn fast: legacy accept without scroll field and unreliable cooldown 
 	m:fire("GROUP_ROSTER_UPDATE")
 	ok(hasWord(con, mAt) and not hasWord(con, mScroll), "case 5 mage hides scroll line")
 	m.W.Eats.SetBuyerResting(id5, false)
-	local slot5 = con.offer.wuberOffers[1]
+	local slot5 = con.offer.wappiOffers[1]
 	ok(hasWord(con, mNot) and not H.visible(slot5.askInn), "case 5 mage hides Ask button")
 	origCI.GetItemCooldown = origCICd
 	m.env.C_Container, m.env.C_Item, m.env.GetItemCooldown = origCC, origCI, origGCd
@@ -898,7 +898,7 @@ test("eats inn fast: flight scenarios (a)-(e), landing m push, fallback tick, ca
 	eq((b.W.Eats.Order(idA) or {}).mageScroll, "landing", "(a) buyer mageScroll=landing")
 	ok(hasWord(card, bFlight), "(a) buyer shows flight line")
 	ok(not hasWord(card, bWait) and not hasWord(card, bAt), "(a) buyer hides ready Inn lines")
-	local slotA = con.offer.wuberOffers[1]
+	local slotA = con.offer.wappiOffers[1]
 	ok(not H.visible(slotA.askInn), "(a) Mage hides Ask while flying")
 	m.W.Eats.SetBuyerResting(idA, true)
 	w:group({ m.player.name, b.player.name })
@@ -991,7 +991,7 @@ test("eats inn fast: flight scenarios (a)-(e), landing m push, fallback tick, ca
 	eq(aB[#aB][6], "0", "(b) sends scroll=0")
 	eq((b.W.Eats.Order(idB) or {}).mageScroll, false, "(b) buyer mageScroll=false")
 	ok(not hasWord(card, bFlight) and not hasWord(card, bWait) and not hasWord(card, bAt), "(b) buyer hides innTip")
-	ok(not H.visible(con.offer.wuberOffers[1].askInn), "(b) Mage hides Ask")
+	ok(not H.visible(con.offer.wappiOffers[1].askInn), "(b) Mage hides Ask")
 	resetOrder(idB)
 
 	-- (c) Flying on long cooldown (> 120s) -> sends scroll=0, buyer hides innTip

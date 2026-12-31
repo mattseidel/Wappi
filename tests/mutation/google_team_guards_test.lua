@@ -1,10 +1,10 @@
--- Tests from the mutation run for Wuber/Drive/Team.lua.
+-- Tests from the mutation run for Wappi/Drive/Team.lua.
 -- Each guards one line that no other test noticed when it was broken.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, BOB, CAP = T.TESTCHAR, "Bob Helper", "Captain Lock"
 
--- guards Wuber/Drive/Team.lua:88 (return true -> return false)
+-- guards Wappi/Drive/Team.lua:88 (return true -> return false)
 test("mutation team: a send error drops the failing message instead of blocking the outbox", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -34,7 +34,7 @@ test("mutation team: a send error drops the failing message instead of blocking 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:115 (cmp < -> >=)
+-- guards Wappi/Drive/Team.lua:115 (cmp < -> >=)
 test("mutation team: chat lock holds the token budget so queued messages flush together when the lock clears", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -63,7 +63,7 @@ test("mutation team: chat lock holds the token budget so queued messages flush t
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:116 (delete tokens = 0)
+-- guards Wappi/Drive/Team.lua:116 (delete tokens = 0)
 test("mutation team: throttle clears the token budget until the next second", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -92,7 +92,7 @@ test("mutation team: throttle clears the token budget until the next second", fu
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:382 (return DR.IsLeader() -> return nil)
+-- guards Wappi/Drive/Team.lua:382 (return DR.IsLeader() -> return nil)
 test("mutation team: group leader answers sync when the captain is not in the group", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -108,7 +108,7 @@ test("mutation team: group leader answers sync when the captain is not in the gr
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:457 (delete DR.customers[key] = nil)
+-- guards Wappi/Drive/Team.lua:457 (delete DR.customers[key] = nil)
 test("mutation team: heardHello clears any stale customer entry for a crew member", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -128,7 +128,7 @@ test("mutation team: heardHello clears any stale customer entry for a crew membe
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:487 (cmp ~= -> ==)
+-- guards Wappi/Drive/Team.lua:487 (cmp ~= -> ==)
 test("mutation team: isContact checks W.Contacts when it is a function", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -142,7 +142,7 @@ test("mutation team: isContact checks W.Contacts when it is a function", functio
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:489 (cmp ~= -> ==)
+-- guards Wappi/Drive/Team.lua:489 (cmp ~= -> ==)
 test("mutation team: isContact accepts a table returned by W.Contacts", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -156,7 +156,7 @@ test("mutation team: isContact accepts a table returned by W.Contacts", function
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:491 (cmp == -> ~=)
+-- guards Wappi/Drive/Team.lua:491 (cmp == -> ~=)
 test("mutation team: non-matching contacts do not keep an unanswered offer waiting", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -170,7 +170,7 @@ test("mutation team: non-matching contacts do not keep an unanswered offer waiti
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:542 (delete DR.offers[k] = nil)
+-- guards Wappi/Drive/Team.lua:542 (delete DR.offers[k] = nil)
 test("mutation team: OfferCrew raid pick for an existing crew member clears any pending offer", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -187,7 +187,7 @@ test("mutation team: OfferCrew raid pick for an existing crew member clears any 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:623 (or -> and)
+-- guards Wappi/Drive/Team.lua:623 (or -> and)
 test("mutation team: accepting a new captain offer clears the old captain from peers", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -202,8 +202,8 @@ test("mutation team: accepting a new captain offer clears the old captain from p
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:628 (and -> or)
-test("mutation team: accepting a captain offer does not whisper TL to a plain helper without Wuber", function()
+-- guards Wappi/Drive/Team.lua:628 (and -> or)
+test("mutation team: accepting a captain offer does not whisper TL to a plain helper without Wappi", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
 	w:addBot("Plain Helper", { spot = "Orgrimmar" })
@@ -225,7 +225,7 @@ test("mutation team: accepting a captain offer does not whisper TL to a plain he
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:632 (cmp ~= -> ==)
+-- guards Wappi/Drive/Team.lua:632 (cmp ~= -> ==)
 test("mutation team: accepting a captain offer clears old crew members from peers", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)
@@ -241,7 +241,7 @@ test("mutation team: accepting a captain offer clears old crew members from peer
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Team.lua:665 (return DR.DropCrewMember(k) -> return nil)
+-- guards Wappi/Drive/Team.lua:665 (return DR.DropCrewMember(k) -> return nil)
 test("mutation team: non-captain RemoveCrew returns DropCrewMember result", function()
 	local w = T.newWorld()
 	local d = T.driver(w, TESTCHAR)

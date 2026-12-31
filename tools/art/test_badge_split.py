@@ -95,9 +95,9 @@ class BadgeSplit(unittest.TestCase):
         self.assertEqual(B.main(["sheet"] + runs + ["--out", os.path.join(self.tmp.name, "b.tga")]), 2)
 
     def test_table_matches_effects_lua(self):
-        lua = os.path.join(HERE, "..", "..", "Wuber", "FX", "Effects.lua")
+        lua = os.path.join(HERE, "..", "..", "Wappi", "FX", "Effects.lua")
         if not os.path.exists(lua):
-            self.skipTest("Wuber/FX/Effects.lua not found")
+            self.skipTest("Wappi/FX/Effects.lua not found")
         with open(lua, encoding="utf-8") as f:
             m = re.search(r"local BADGE_FIRST = \{([^}]*)\}", f.read())
         self.assertIsNotNone(m)

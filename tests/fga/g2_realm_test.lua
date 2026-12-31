@@ -2,7 +2,7 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 -- fga G2: the real client (build 71037) names no realm (GetRealmName() == "", GetNormalizedRealmName() == ""),
--- and a new player has no remembered ruleset. On the same Wuber channel, riders and drivers must still hear
+-- and a new player has no remembered ruleset. On the same Wappi channel, riders and drivers must still hear
 -- each other and a ride must still be booked; the founder lock holds (with no ruleset, another player's
 -- founder name is nobody's founder). Founder-only paths (seed whispers to the founders, the community
 -- invite, a founder-trusted update note) stay off there by the hard rule: that is REC-02/REC-03, not this.

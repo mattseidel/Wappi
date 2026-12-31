@@ -12,7 +12,7 @@ end
 
 local function rider(w, saved, opts)
 	opts = opts or {}
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } }, version = opts.version,
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wappi = { coach = true } }, version = opts.version,
 		screenW = opts.screenW, screenH = opts.screenH })
 	w:advance(2)
 	return c, c.W
@@ -31,7 +31,7 @@ end
 -- with the phone shut it opens the phone, shows a tip, and the guide starts over it as well.
 test("r28 REC-01: a tip asked for before the first-open guide has run shows; the guide waits (r32 REV-r28-2)", function()
 	local w = T.newWorld()
-	local c, W = rider(w, { Wuber = {} })
+	local c, W = rider(w, { Wappi = {} })
 	local mark = #c.chatLines
 	local shown, why = W.Mod("UI.Tips").ShowNow()
 	w:advance(2)

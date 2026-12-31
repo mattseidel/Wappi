@@ -28,7 +28,7 @@ local function client(w, german, class)
 		local extra = table.concat(lines, "\n")
 		o.locale, o.languageOn = "deDE", true
 		o.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end
 	end

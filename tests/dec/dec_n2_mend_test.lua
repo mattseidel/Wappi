@@ -1,6 +1,6 @@
 -- Decisions round, group N2: two faults the whole suite and the whole layout sweep found in group N's work.
 -- 1. Help covers the whole window, and Settings hid its list's soft edges under it (they would draw over Help) but left
---    the rows drawn: a section taller than the list (Riding, since "What Wuber sends") sat cut by a hard edge there.
+--    the rows drawn: a section taller than the list (Riding, since "What Wappi sends") sat cut by a hard edge there.
 --    The rows under Help are not drawn either now, once Help has come in; they are back when it closes.
 -- 2. A toast pushed beside the phone could land on the weekly recap card, which stands beside the phone too.
 local T = ...

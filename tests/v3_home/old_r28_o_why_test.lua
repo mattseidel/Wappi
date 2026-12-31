@@ -41,7 +41,7 @@ local function redraw(w, W)
 	w:advance(1)
 end
 
-test("r28 REC-01: /wuber why says why Your usual is not on Home, rule by rule, and nothing while it shows", function()
+test("r28 REC-01: /wappi why says why Your usual is not on Home, rule by rule, and nothing while it shows", function()
 	local w, r, W, s = riderHome()
 	local Home = W.Mod("UI.Rider.Home")
 	ok(type(Home.WhyUsual) == "function", "UI.Rider.Home.WhyUsual")
@@ -81,11 +81,11 @@ test("r28 REC-01: /wuber why says why Your usual is not on Home, rule by rule, a
 	clean(w)
 end)
 
-test("r28 REC-01: /wuber why says why no bounty is offered on Home, rule by rule, and nothing while one shows", function()
+test("r28 REC-01: /wappi why says why no bounty is offered on Home, rule by rule, and nothing while one shows", function()
 	local w, r, W, s = riderHome()
 	local Home = W.Mod("UI.Rider.Home")
 	local e = parts(r.env)(s)
-	local function place() return H.visible(e.bountyGo) and e.bountyGo.wuberShown.arg or nil end
+	local function place() return H.visible(e.bountyGo) and e.bountyGo.wappiShown.arg or nil end
 	ok(type(Home.WhyBounty) == "function", "UI.Rider.Home.WhyBounty")
 	rides(r, 3)
 	-- Mia online: no empty state, no offer
@@ -109,7 +109,7 @@ test("r28 REC-01: /wuber why says why no bounty is offered on Home, rule by rule
 	-- open as a driver yourself
 	local beacon = W.DriverBeacon
 	W.DriverBeacon = function()
-		return { dest = "Orgrimmar", mapID = 1454, price = 5000, service = "Wuber's Rides", state = "open", team = 1, seats = 1, queue = 0 }
+		return { dest = "Orgrimmar", mapID = 1454, price = 5000, service = "Wappi's Rides", state = "open", team = 1, seats = 1, queue = 0 }
 	end
 	redraw(w, W)
 	ok(not H.visible(e.bountyGo), "no pill while you are open")

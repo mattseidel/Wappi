@@ -12,8 +12,8 @@
 --   6. random:                    seeded random action chains over the same action pool
 --
 -- Usage (from repo/):
---   lua5.1 tools/hunt/seq_hunt.lua [--seed N] [--n N] [--steps N] [--chain id] [--verbose] [--addon <folder with Wuber.toc>] [--out <dir>]
--- --addon judges another Wuber copy (as sweep.lua --addon does); --out writes seq.tsv (status, id, seed, line) there.
+--   lua5.1 tools/hunt/seq_hunt.lua [--seed N] [--n N] [--steps N] [--chain id] [--verbose] [--addon <folder with Wappi.toc>] [--out <dir>]
+-- --addon judges another Wappi copy (as sweep.lua --addon does); --out writes seq.tsv (status, id, seed, line) there.
 -- Last line: "SEQ chains=<n> pass=<n> new=<n> known=<n> cannot=<n>"; exit 0 nothing new, 1 a new failure, 2 could not run.
 -- A "pending" chain that still fails is KNOWN (cancel_then_leave, BUGS-NEXT BS-01), never new.
 local SRC = (debug.getinfo(1, "S").source or ""):gsub("^@", ""):gsub("\\", "/")

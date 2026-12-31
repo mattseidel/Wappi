@@ -36,7 +36,7 @@ local function why(DR, sender)
 	return tostring(can) .. "/" .. tostring(reason)
 end
 
--- guards Wuber/Drive/AutoReply.lua:232,235,239,242,245,250,256,259,262 (mutation run, mutants 9845 9518 27449 4406 11096 9481 1622 10238 27246: drop return value)
+-- guards Wappi/Drive/AutoReply.lua:232,235,239,242,245,250,256,259,262 (mutation run, mutants 9845 9518 27449 4406 11096 9481 1622 10238 27246: drop return value)
 test("mutation autoreply: every switch and state that forbids a whisper-back says false with its reason", function()
 	local w, a, DR = openOrgDriver()
 	eq(why(DR, "Dan Miller"), "true/nil", "control: nothing in the way")
@@ -76,7 +76,7 @@ test("mutation autoreply: every switch and state that forbids a whisper-back say
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:265,268,274,277,280,285 (mutation run, mutants 27484 6283 10815 13425 18984 16162: drop return value)
+-- guards Wappi/Drive/AutoReply.lua:265,268,274,277,280,285 (mutation run, mutants 27484 6283 10815 13425 18984 16162: drop return value)
 test("mutation autoreply: no whisper-back when the driver cannot invite, is fighting, is inside, is mid-ride, is on hold or is full", function()
 	local w, a, DR = openOrgDriver()
 	with(DR, { CanInvite = function() return false end }, function()
@@ -101,7 +101,7 @@ test("mutation autoreply: no whisper-back when the driver cannot invite, is figh
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:290,297,301,304,308,311,314,318,321 (mutation run, mutants 8856 18207 16118 7962 13939 1871 11392 9714 4222: drop return value)
+-- guards Wappi/Drive/AutoReply.lua:290,297,301,304,308,311,314,318,321 (mutation run, mutants 8856 18207 16118 7962 13939 1871 11392 9714 4222: drop return value)
 test("mutation autoreply: never whisper a half name, yourself, the group, a driver, a blocked, crew, held, riding or just-answered player", function()
 	local w, a, DR = openOrgDriver()
 	eq(why(DR, "Dan"), "false/not a full name", "one-word name")
@@ -132,7 +132,7 @@ test("mutation autoreply: never whisper a half name, yourself, the group, a driv
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:294 (mutation run, mutant 28807: drop return value)
+-- guards Wappi/Drive/AutoReply.lua:294 (mutation run, mutant 28807: drop return value)
 test("mutation autoreply: a name that cannot be turned into a key is never whispered", function()
 	local w, a, DR = openOrgDriver()
 	with(a.W, { Key = function() return nil end }, function()
@@ -141,7 +141,7 @@ test("mutation autoreply: a name that cannot be turned into a key is never whisp
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:399,403 (mutation run, mutants 24280 23093: drop return value)
+-- guards Wappi/Drive/AutoReply.lua:399,403 (mutation run, mutants 24280 23093: drop return value)
 -- guard: the name is checked again after the gate, so TryReply alone refuses a bad name even if the gate said yes
 test("mutation autoreply: TryReply re-checks the name itself", function()
 	local w, a, DR = openOrgDriver()
@@ -160,7 +160,7 @@ test("mutation autoreply: TryReply re-checks the name itself", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:177 (mutation run, mutant 14850 is killed by the "fits two different served places" test below, not this one)
+-- guards Wappi/Drive/AutoReply.lua:177 (mutation run, mutant 14850 is killed by the "fits two different served places" test below, not this one)
 test("mutation autoreply: a line naming two places gets no reply place and says why", function()
 	local w, a, DR = openOrgDriver()
 	local place, reason = DR.ReplyPlace("WTB summon to org and uc pls")
@@ -170,7 +170,7 @@ test("mutation autoreply: a line naming two places gets no reply place and says 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:191,194,197,200,201,202,207 (mutation run, mutants 8066 12658 22066 4087 30632 26971 31038: drop return value)
+-- guards Wappi/Drive/AutoReply.lua:191,194,197,200,201,202,207 (mutation run, mutants 8066 12658 22066 4087 30632 26971 31038: drop return value)
 test("mutation autoreply: the reply is only offered when our own whisper-back would be invited, routed here and short enough", function()
 	local w, a, DR = openOrgDriver()
 	local text = "WTB summon to Orgrimmar"
@@ -207,7 +207,7 @@ test("mutation autoreply: the reply is only offered when our own whisper-back wo
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:411 (mutation run, mutant 27335: drop return value)
+-- guards Wappi/Drive/AutoReply.lua:411 (mutation run, mutant 27335: drop return value)
 test("mutation autoreply: TryReply sends nothing when the final line turns out too long", function()
 	local w, a, DR = openOrgDriver()
 	local calls = 0
@@ -224,7 +224,7 @@ test("mutation autoreply: TryReply sends nothing when the final line turns out t
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:387,391 (mutation run, mutants 21860 23689: drop return value)
+-- guards Wappi/Drive/AutoReply.lua:387,391 (mutation run, mutants 21860 23689: drop return value)
 test("mutation autoreply: no whisper for a line with a game link or a place we do not serve, and the reason says so", function()
 	local w, a, DR = openOrgDriver()
 	local sent, reason = DR.TryReply("Dan Miller", "|cff1eff00|Hitem:6948:0:0:0|h[Hearthstone]|h|r WTB summon to Orgrimmar", "invite")
@@ -237,7 +237,7 @@ test("mutation autoreply: no whisper for a line with a game link or a place we d
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:183 (mutation run, mutant 14850: drop return value, the one where two served places answer to the asked place)
+-- guards Wappi/Drive/AutoReply.lua:183 (mutation run, mutant 14850: drop return value, the one where two served places answer to the asked place)
 test("mutation autoreply: when the asked place fits two different served places there is no reply", function()
 	local w, a, DR = openOrgDriver()
 	local function same(x, y) return x == y or x == "Orgrimmar" or y == "Orgrimmar" end
@@ -251,7 +251,7 @@ test("mutation autoreply: when the asked place fits two different served places 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:123,124,126,127 (mutation run, mutants 21733 7212 22511 13509: place matching fallbacks)
+-- guards Wappi/Drive/AutoReply.lua:123,124,126,127 (mutation run, mutants 21733 7212 22511 13509: place matching fallbacks)
 test("mutation autoreply: served and asked places are matched by known entry, then by normal form, then by plain text", function()
 	local w, a, DR = openOrgDriver()
 	local ENTRY = { "Orgrimmar", "Org" }
@@ -299,7 +299,7 @@ test("mutation autoreply: served and asked places are matched by known entry, th
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:135,136,137 (mutation run, mutants 12672 5697 10641: served place fallback)
+-- guards Wappi/Drive/AutoReply.lua:135,136,137 (mutation run, mutants 12672 5697 10641: served place fallback)
 test("mutation autoreply: with no station list the single destination is the served place, unless it is Unknown", function()
 	local w, a, DR = openOrgDriver()
 	with(DR, { ServedPlaces = function() return nil end, Dest = function() return "Orgrimmar" end }, function()
@@ -313,7 +313,7 @@ test("mutation autoreply: with no station list the single destination is the ser
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:222,225,325 (mutation run, mutants 29904 9931 24534: overall whisper-back limits)
+-- guards Wappi/Drive/AutoReply.lua:222,225,325 (mutation run, mutants 29904 9931 24534: overall whisper-back limits)
 test("mutation autoreply: whisper-backs keep 8 seconds apart and stop at the hourly limit, and the gate says so", function()
 	local w, a, DR = openOrgDriver()
 	local sent = DR.TryReply("Dan Miller", "WTB summon to Orgrimmar", "invite")
@@ -331,7 +331,7 @@ test("mutation autoreply: whisper-backs keep 8 seconds apart and stop at the hou
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:419,427 (mutation run, mutants 23531 29870: a whisper that cannot be sent or remembered)
+-- guards Wappi/Drive/AutoReply.lua:419,427 (mutation run, mutants 23531 29870: a whisper that cannot be sent or remembered)
 test("mutation autoreply: a whisper that cannot be remembered or cannot be sent is reported and leaves no stamp", function()
 	local w, a, DR = openOrgDriver()
 	-- cannot be sent: the chat call fails
@@ -367,7 +367,7 @@ local function turnScore(askerKey, driverKey)
 	return h
 end
 
--- guards Wuber/Drive/AutoReply.lua:349,353,357 (mutation run, mutants 12546 21684 16706: early returns of the turn rule)
+-- guards Wappi/Drive/AutoReply.lua:349,353,357 (mutation run, mutants 12546 21684 16706: early returns of the turn rule)
 test("mutation autoreply: with no name, no place or no driver list it is always our turn", function()
 	local w, a, DR = openOrgDriver()
 	local W = a.W
@@ -382,7 +382,7 @@ test("mutation autoreply: with no name, no place or no driver list it is always 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:369,407 (mutation run, mutants 814 2715: the lowest number has the turn)
+-- guards Wappi/Drive/AutoReply.lua:369,407 (mutation run, mutants 814 2715: the lowest number has the turn)
 test("mutation autoreply: the driver with the lowest number for the asker answers, the others stay quiet", function()
 	local w, a, DR = openOrgDriver()
 	local W = a.W
@@ -421,7 +421,7 @@ test("mutation autoreply: the driver with the lowest number for the asker answer
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:73,75 (mutation run, mutants 27971 14885: the clock jumps but the hour has not passed)
+-- guards Wappi/Drive/AutoReply.lua:73,75 (mutation run, mutants 27971 14885: the clock jumps but the hour has not passed)
 test("mutation autoreply: a player answered a moment ago is not whispered again when the wall clock jumps forward", function()
 	local w, a, DR = openOrgDriver()
 	eq(DR.TryReply("Dan Miller", "WTB summon to Orgrimmar", "invite"), true, "first whisper-back")
@@ -434,7 +434,7 @@ test("mutation autoreply: a player answered a moment ago is not whispered again 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:87 (mutation run, mutant 7523: old stamps are dropped from the saved table)
+-- guards Wappi/Drive/AutoReply.lua:87 (mutation run, mutant 7523: old stamps are dropped from the saved table)
 test("mutation autoreply: stale whisper stamps are cleared from the saved table when a new one is written", function()
 	local w, a, DR = openOrgDriver()
 	local now = a.env.time()
@@ -447,7 +447,7 @@ test("mutation autoreply: stale whisper stamps are cleared from the saved table 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:96,97,102,103 (mutation run, mutants 10876 19769 23965 6526: the oldest stamp goes first when the table is full)
+-- guards Wappi/Drive/AutoReply.lua:96,97,102,103 (mutation run, mutants 10876 19769 23965 6526: the oldest stamp goes first when the table is full)
 test("mutation autoreply: a full table of stamps forgets the oldest one only", function()
 	local w, a, DR = openOrgDriver()
 	local now = a.env.time()

@@ -80,7 +80,7 @@ TL.RATIOS = { { 11, 1.060 }, { 14, 1.040 }, { 22, 1.042 } }
 -- flat factor over-flags (tests/r55/probe_labels_test.lua, layout-check --text-rule flat). Off in every normal run.
 TL.FLAT = nil
 TL.RAW = nil -- true: the font's own advances, no ratio (tools/rec/probe-labels.lua records them next to what the game measured)
--- (language simulation) Fonts\ARIALN.TTF, the font of the Russian client's Wuber text, measured by the Lab's ruler probe on a game
+-- (language simulation) Fonts\ARIALN.TTF, the font of the Russian client's Wappi text, measured by the Lab's ruler probe on a game
 -- client (English strings, 53 single-line ones at size 13, game GetStringWidth over this file's raw advances): median 1.024. Only
 -- size 13 was measured; other sizes take that one (as the Inter table does beyond its measured sizes). Korean and Chinese fonts
 -- have no game measurement: they use the Inter table above (a GUESS).

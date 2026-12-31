@@ -9,7 +9,7 @@ local function setup(shards, withFay)
 	w.helperEvents = false
 	local crew = {}
 	for _, n in ipairs({ BOB, CAM }) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = shards, saved = { Wuber = { chars = { [key(ANA)] = { crew = crew, captain = "", wizard = true } } } } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = shards, saved = { Wappi = { chars = { [key(ANA)] = { crew = crew, captain = "", wizard = true } } } } })
 	local all = { ANA, BOB, CAM }
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	w:addBot(FAY, { spot = SPOT, class = "ROGUE" })

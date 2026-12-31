@@ -210,7 +210,7 @@ test("ui.driver.wizard: step 3 order: ticks and arrows reorder the summoners, sa
 	local w, d, W, D, DR = setup()
 	DR.SetOpt("chooseCaster", true)
 	W.Char().caster = ""
-	ok(DR.AddPlainHelper("Zed Lock", "lock"), "control: a Warlock without Wuber joined the crew")
+	ok(DR.AddPlainHelper("Zed Lock", "lock"), "control: a Warlock without Wappi joined the crew")
 	local zk = W.Key("Zed Lock")
 	D.SaveSummoners({ W.myKey, zk })
 	eq(DR.Summoners()[1], W.myKey, "saved order: me first")
@@ -222,7 +222,7 @@ test("ui.driver.wizard: step 3 order: ticks and arrows reorder the summoners, sa
 	local me, zed = summonerRow(wz, W.myKey), summonerRow(wz, zk)
 	ok(me and zed, "both Warlocks are rows")
 	ok(plain(me.sub:GetText()):find("summons first", 1, true), "I am the main caster: " .. plain(me.sub:GetText())) -- Wizard.lua:640
-	eq(plain(zed.sub:GetText()), "summons second · no Wuber", "Zed casts second, and nobody sees his shards") -- Wizard.lua:640-644
+	eq(plain(zed.sub:GetText()), "summons second · no Wappi", "Zed casts second, and nobody sees his shards") -- Wizard.lua:640-644
 	ok(not (me.up and me.up:IsShown()) and me.down:IsShown(), "the first has only Down") -- Wizard.lua:649-650
 	ok(zed.up:IsShown() and not (zed.down and zed.down:IsShown()), "the last has only Up")
 	d:clickOn(zed.up) w:advance(0.5)

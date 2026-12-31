@@ -19,7 +19,7 @@ local function invitesTo(w, name)
 	return n
 end
 
--- a driver (Warlock by default) with crew entries for the given names (no Wuber there: plain helpers or
+-- a driver (Warlock by default) with crew entries for the given names (no Wappi there: plain helpers or
 -- Warlocks), the crew bots in the world; grouped with the names in o.group
 local function setup(o)
 	o = o or {}
@@ -28,7 +28,7 @@ local function setup(o)
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew, runner = o.runner or nil,
 		summoners = o.summoners or nil, mode = o.mode } }
-	local a = w:addClient(ANA, { spot = SPOT, class = o.class or "WARLOCK", saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = o.class or "WARLOCK", saved = { Wappi = { chars = chars } } })
 	a.crewRule = true
 	for _, m in ipairs(o.crew or {}) do w:addBot(m[1], { spot = SPOT, class = m[2] == "lock" and "WARLOCK" or "MAGE" }) end
 	T.settle(w)
@@ -175,7 +175,7 @@ test("crew ready 8: the solo texts changed", function()
 		return s
 	end
 	local NEW = "You need two others in your group to click the portal before you can open."
-	local ready, wiz, crew = src("Wuber/Drive/Ready.lua"), src("Wuber/UI/Driver/Wizard.lua"), src("Wuber/UI/Driver/Crew.lua")
+	local ready, wiz, crew = src("Wappi/Drive/Ready.lua"), src("Wappi/UI/Driver/Wizard.lua"), src("Wappi/UI/Driver/Crew.lua")
 	ok(not ready:find("Driving alone: riders bring 2 clickers.", 1, true), "Ready: the old solo line is gone")
 	ok(not wiz:find("Riders bring two friends to click", 1, true), "Wizard: the old solo tip is gone")
 	ok(wiz:find('"You need %d clicker", "You need %d clickers"', 1, true), "Wizard: how many are missing (3.0.0: the one page says it)")

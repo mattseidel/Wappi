@@ -1,5 +1,5 @@
 -- Status words that can be untrue (the status words truth hunt, 17 Dec 2026). A status word a player acts on must
--- not claim more than Wuber knows: say nothing, or less, instead of a false certainty.
+-- not claim more than Wappi knows: say nothing, or less, instead of a false certainty.
 -- 1. A busy driver whose queue is unknown (a row told by another player's list carries no queue) said
 --    "Busy · about 2 min": an invented wait. It now says "Busy". A first-hand 0 waiting keeps its words.
 -- 2. A rider first in a line whose countdown ran out long ago (the driver is still busy and keeps sending the same

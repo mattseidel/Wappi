@@ -1,16 +1,16 @@
--- (2.9.3) GOOGLE-REQUEST-COVERED: "One moment - click again" on the first click, with /wuber status saying:
---   "Request button: ready. Last missed click: covered WuberFrame > Button."
--- Root causes proved here before fixing Wuber/UI/Secure.lua and Wuber/UI/Window.lua:
---   1. WuberFrame:SetToplevel(true) raises WuberFrame (and its subtree, including the Request pill) on Raise / Show /
---      mouse-down above every peer in its strata. When WuberFrame enters FULLSCREEN_DIALOG (WorldMapFrame open,
+-- (2.9.3) GOOGLE-REQUEST-COVERED: "One moment - click again" on the first click, with /wappi status saying:
+--   "Request button: ready. Last missed click: covered WappiFrame > Button."
+-- Root causes proved here before fixing Wappi/UI/Secure.lua and Wappi/UI/Window.lua:
+--   1. WappiFrame:SetToplevel(true) raises WappiFrame (and its subtree, including the Request pill) on Raise / Show /
+--      mouse-down above every peer in its strata. When WappiFrame enters FULLSCREEN_DIALOG (WorldMapFrame open,
 --      overOptions, overPaused / DRIVE_BUTTON_STALE), placeOverlay kept overlays in FULLSCREEN_DIALOG too, so any raise
---      put WuberFrame > Button above WuberRequestButton.
+--      put WappiFrame > Button above WappiRequestButton.
 --   2. placeOverlay cached b.level / b.strata in Lua instead of reading live GetFrameLevel() / GetFrameStrata(),
 --      hardcoded "FULLSCREEN_DIALOG" without checking pill's / top-level ancestor's strata and level, and clamped at
 --      10000 where a tie loses to the raised pill.
 --   3. Missing re-sync hooks on window raise (win:Raise, OnShow, OnMouseDown, GLOBAL_MOUSE_DOWN), SETTINGS (theme /
 --      Glass / scale / height), popup close (Weekly, HourCard, ThemeTestFrame, Decide, Send feedback), floating
---      bar / second window shown (WuberDriveMini, WuberCrewOffer), and Request pill OnEnter (out of combat).
+--      bar / second window shown (WappiDriveMini, WappiCrewOffer), and Request pill OnEnter (out of combat).
 --   4. UI.RequestButtonState only checked win:GetFrameStrata() == b:GetFrameStrata() instead of comparing strata rank
 --      against pill and pill's top-level ancestor (so a higher strata missed "covered").
 local T = ...
@@ -56,19 +56,19 @@ local function said(toasts, text)
 end
 
 local function assertFirstClickBooks(w, r, toasts, label)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local pill = P.request(r)
-	ok(b and b:IsShown(), label .. ": WuberRequestButton is shown")
+	ok(b and b:IsShown(), label .. ": WappiRequestButton is shown")
 	eq(b:GetParent(), r.env.UIParent, label .. ": overlay stays parented to UIParent")
 	local st0, why0 = r.W.UI.RequestButtonState()
 	eq(st0, "ready", label .. ": RequestButtonState is ready before hover (got " .. tostring(st0) .. " " .. tostring(why0) .. ")")
-	eq(r:topAt(pill), b, label .. ": top frame at Request pill is WuberRequestButton before hover")
+	eq(r:topAt(pill), b, label .. ": top frame at Request pill is WappiRequestButton before hover")
 	r:hoverOn(pill)
-	eq(r:topAt(pill), b, label .. ": top frame at Request pill is WuberRequestButton")
+	eq(r:topAt(pill), b, label .. ": top frame at Request pill is WappiRequestButton")
 	local st, why = r.W.UI.RequestButtonState()
 	eq(st, "ready", label .. ": RequestButtonState is ready (got " .. tostring(st) .. " " .. tostring(why) .. ")")
 	local hit = r:clickOn(pill)
-	eq(hit, b, label .. ": first click lands on WuberRequestButton")
+	eq(hit, b, label .. ": first click lands on WappiRequestButton")
 	w:advance(1)
 	ok(not said(toasts, AGAIN), label .. ": no \"" .. AGAIN .. "\" (toasts: " .. table.concat(toasts, " | ") .. ")")
 	eq(#T.msgs(w, "R", T.TESTCHAR), 1, label .. ": first click sent the request")
@@ -100,7 +100,7 @@ end
 -- Proof tests (fail on unfixed code)
 ---------------------------------------------------------------------------
 
-test("request_covered 2.9.3 proof: WuberFrame in FULLSCREEN_DIALOG raised by win:Raise() keeps Request overlay on top on first click", function()
+test("request_covered 2.9.3 proof: WappiFrame in FULLSCREEN_DIALOG raised by win:Raise() keeps Request overlay on top on first click", function()
 	local w, r, _, toasts = setup()
 	local ui = r.W.UI.state
 	ui.overOptions = true
@@ -115,7 +115,7 @@ end)
 
 test("request_covered 2.9.3 proof: cached b.level/b.strata ignored when overlay was externally lowered", function()
 	local w, r, _, toasts = setup()
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	-- Mutate the live frame without updating b.level / b.strata
 	b:SetFrameStrata("HIGH")
 	b:SetFrameLevel(1)
@@ -124,7 +124,7 @@ test("request_covered 2.9.3 proof: cached b.level/b.strata ignored when overlay 
 	T.clean(w)
 end)
 
-test("request_covered 2.9.3 proof: WuberFrame clamped at level 10000 in FULLSCREEN_DIALOG still leaves Request overlay strictly above", function()
+test("request_covered 2.9.3 proof: WappiFrame clamped at level 10000 in FULLSCREEN_DIALOG still leaves Request overlay strictly above", function()
 	local w, r, _, toasts = setup()
 	local ui = r.W.UI.state
 	local win = ui.win
@@ -132,7 +132,7 @@ test("request_covered 2.9.3 proof: WuberFrame clamped at level 10000 in FULLSCRE
 	win:SetFrameLevel(10000)
 	ui.strata = "FULLSCREEN_DIALOG"
 	r.W.UI.SyncSecure()
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local pill = P.request(r)
 	ok(H.STRATA_RANK(b:GetFrameStrata()) > H.STRATA_RANK(pill:GetFrameStrata()),
 		"overlay escalates above FULLSCREEN_DIALOG when window is at 10000 (" .. b:GetFrameStrata() .. " vs " .. pill:GetFrameStrata() .. ")")
@@ -143,7 +143,7 @@ end)
 test("request_covered 2.9.3 proof: RequestButtonState detects win or pill in strictly higher strata than overlay", function()
 	local w, r = setup()
 	local ui = r.W.UI.state
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	-- Put overlay below win's strata (win HIGH, or win TOOLTIP vs b FULLSCREEN_DIALOG)
 	ui.win:SetFrameStrata("TOOLTIP")
 	ui.win:SetFrameLevel(50)
@@ -185,7 +185,7 @@ end)
 ---------------------------------------------------------------------------
 
 -- (1) Clicked the window (SetToplevel raise) in FULLSCREEN_DIALOG: WorldMapFrame, overOptions, overPaused, child click
-test("request_covered 2.9.3 trigger 1a: clicking WuberFrame (SetToplevel) with WorldMapFrame open keeps Request on top", function()
+test("request_covered 2.9.3 trigger 1a: clicking WappiFrame (SetToplevel) with WorldMapFrame open keeps Request on top", function()
 	local w, r, _, toasts = setup()
 	local map = r.env.WorldMapFrame
 	if not map then
@@ -201,13 +201,13 @@ test("request_covered 2.9.3 trigger 1a: clicking WuberFrame (SetToplevel) with W
 	w:advance(0.2)
 	local ui = r.W.UI.state
 	eq(ui.win:GetFrameStrata(), "FULLSCREEN_DIALOG", "window lifted over WorldMapFrame")
-	-- Click WuberFrame background (triggers SetToplevel) and also click a child frame
+	-- Click WappiFrame background (triggers SetToplevel) and also click a child frame
 	clickBare(r, ui.win)
-	assertFirstClickBooks(w, r, toasts, "after clicking WuberFrame with WorldMapFrame open")
+	assertFirstClickBooks(w, r, toasts, "after clicking WappiFrame with WorldMapFrame open")
 	T.clean(w)
 end)
 
-test("request_covered 2.9.3 trigger 1b: clicking WuberFrame with overOptions and overPaused keeps Request on top", function()
+test("request_covered 2.9.3 trigger 1b: clicking WappiFrame with overOptions and overPaused keeps Request on top", function()
 	local w, r, _, toasts = setup()
 	local ui = r.W.UI.state
 	ui.overOptions = true
@@ -221,8 +221,8 @@ test("request_covered 2.9.3 trigger 1b: clicking WuberFrame with overOptions and
 	T.clean(w)
 end)
 
--- (2) Dragged WuberFrame (including while in FULLSCREEN_DIALOG)
-test("request_covered 2.9.3 trigger 2: dragging WuberFrame in FULLSCREEN_DIALOG keeps Request on top", function()
+-- (2) Dragged WappiFrame (including while in FULLSCREEN_DIALOG)
+test("request_covered 2.9.3 trigger 2: dragging WappiFrame in FULLSCREEN_DIALOG keeps Request on top", function()
 	local w, r, _, toasts = setup()
 	raiseWinFullscreen(r, w)
 	local ui = r.W.UI.state
@@ -276,7 +276,7 @@ test("request_covered 2.9.3 trigger 5: closing Bug sheet and standalone popups k
 	raiseWinFullscreen(r, w)
 	r.W.UI.Bug.Open()
 	w:advance(0.3)
-	ok(not r.env.WuberRequestButton:IsShown(), "overlay stays hidden while Bug modal sheet is up")
+	ok(not r.env.WappiRequestButton:IsShown(), "overlay stays hidden while Bug modal sheet is up")
 	r.W.UI.Bug.Close()
 	w:advance(0.3)
 	ui.win:Raise()
@@ -304,7 +304,7 @@ test("request_covered 2.9.3 trigger 5b: Send feedback modal sheet hides overlays
 	local f = r.W.UI.Bug.feedbackFrame
 	w:advance(0.3)
 	ok(f and H.visible(f), "feedback sheet shown")
-	ok(not r.env.WuberRequestButton:IsShown(), "overlay hidden while the feedback sheet is up")
+	ok(not r.env.WappiRequestButton:IsShown(), "overlay hidden while the feedback sheet is up")
 	f:Close()
 	w:advance(0.5)
 	assertFirstClickBooks(w, r, toasts, "after the feedback sheet closed")
@@ -358,18 +358,18 @@ test("request_covered 2.9.3 trigger 7: UIParent scale 0.64 + offset + FULLSCREEN
 	T.clean(w)
 end)
 
--- (8) Second Wuber window / floating bar shown (WuberDriveMini, WuberDriveButton)
-test("request_covered 2.9.3 trigger 8: showing floating bar / second Wuber window keeps Request on top", function()
+-- (8) Second Wappi window / floating bar shown (WappiDriveMini, WappiDriveButton)
+test("request_covered 2.9.3 trigger 8: showing floating bar / second Wappi window keeps Request on top", function()
 	local w, r, _, toasts = setup()
 	raiseWinFullscreen(r, w)
-	local mini = r.env.WuberDriveMini or r.env.CreateFrame("Frame", "WuberDriveMini", r.env.UIParent)
+	local mini = r.env.WappiDriveMini or r.env.CreateFrame("Frame", "WappiDriveMini", r.env.UIParent)
 	mini:SetFrameStrata("MEDIUM")
 	mini:SetPoint("TOPLEFT", r.env.UIParent, "TOPLEFT", 10, -10)
 	mini:SetSize(200, 80)
 	mini:Show()
 	r.W.UI.state.win:Raise()
 	w:advance(0.2)
-	assertFirstClickBooks(w, r, toasts, "with WuberDriveMini shown")
+	assertFirstClickBooks(w, r, toasts, "with WappiDriveMini shown")
 	T.clean(w)
 end)
 
@@ -396,7 +396,7 @@ test("request_covered 2.9.3 overlays: Home Where to? (Book a place) stays on top
 	ok(H.visible(go), ("Where to? Summon me button visible (screen=%s adv=%s book=%s)"):format(
 		tostring(r.W.UI.state.screen), tostring(r.W.Advanced()), tostring(r.W.Booking.ON)))
 	raiseWinFullscreen(r, w)
-	assertOverlayAbove(r, "WuberRequestButton", go, "Home Where to?")
+	assertOverlayAbove(r, "WappiRequestButton", go, "Home Where to?")
 	r:clickOn(go)
 	eq(r.W.Booking.State().active, true, "first click on Where to? started booking")
 	r.W.Booking.ON = origBookOn
@@ -418,7 +418,7 @@ test("request_covered 2.9.3 overlays: Confirm place booking card and standalone 
 	r.W.UI.RefreshNow()
 	local pill = P.request(r)
 	raiseWinFullscreen(r, w)
-	assertOverlayAbove(r, "WuberRequestButton", pill, "Confirm place mode")
+	assertOverlayAbove(r, "WappiRequestButton", pill, "Confirm place mode")
 	r:clickOn(pill)
 	local bs1 = r.W.Booking.State()
 	eq(bs1.active, true, ("first click on Confirm place started booking (status=%s place=%s msgs=%d ride=%s)"):format(
@@ -454,7 +454,7 @@ test("request_covered 2.9.3 overlays: standalone ArmPlaceRequest card lifted to 
 	summon:Show()
 	r.W.UI.ArmPlaceRequest(summon, "Ratchet")
 	w:advance(0.5) -- (3.0.0: Request takes no click in its first 0.4 s on the screen)
-	assertOverlayAbove(r, "WuberRequestButton", summon, "standalone TOOLTIP ArmPlaceRequest card")
+	assertOverlayAbove(r, "WappiRequestButton", summon, "standalone TOOLTIP ArmPlaceRequest card")
 	r:clickOn(summon)
 	local bs2 = r.W.Booking.State()
 	eq(bs2.active, true, ("first click on standalone TOOLTIP card started booking (status=%s place=%s)"):format(
@@ -473,7 +473,7 @@ test("request_covered 2.9.3 overlays: Cancel button stays on top after FULLSCREE
 	local cancel = P.cancel(r)
 	ok(H.visible(cancel), "Cancel pill visible on " .. tostring(r.W.UI.state.screen) .. " screen")
 	raiseWinFullscreen(r, w)
-	assertOverlayAbove(r, "WuberCancelButton", cancel, "Cancel on finding")
+	assertOverlayAbove(r, "WappiCancelButton", cancel, "Cancel on finding")
 	r:clickOn(cancel)
 	w:advance(0.5)
 	eq(r.W.UI.state.screen, "home", "first click on Cancel returned home")
@@ -487,20 +487,20 @@ test("request_covered 2.9.3 overlays: Go and Advert buttons stay on top after FU
 	local W = d.W
 	W.db.coach = true
 	W.Char().wizard = true
-	W.Driver.AdvertPlan = function() return { channel = "1. General", macro = "/1 [Wuber] Summons to Orgrimmar 50s", text = "[Wuber] Summons to Orgrimmar 50s" } end
+	W.Driver.AdvertPlan = function() return { channel = "1. General", macro = "/1 [Wappi] Summons to Orgrimmar 50s", text = "[Wappi] Summons to Orgrimmar 50s" } end
 	W.UI.Toggle(true)
 	w:advance(1)
 	W.UI.SelectTab("Drive")
 	w:advance(1.5)
 	ok(H.visible(P.go(d)), "Drive Go/Open pill visible")
 	raiseWinFullscreen(d, w)
-	assertOverlayAbove(d, "WuberGoButton", P.go(d), "Drive Go button")
+	assertOverlayAbove(d, "WappiGoButton", P.go(d), "Drive Go button")
 	-- Now go online and verify Advert overlay
 	W.Driver.SetOnline(true)
 	w:advance(1.5)
 	ok(H.visible(P.advert(d)), "Drive Advert pill visible")
 	d.W.UI.state.win:Raise()
-	assertOverlayAbove(d, "WuberAdvertButton", P.advert(d), "Drive Advert button")
+	assertOverlayAbove(d, "WappiAdvertButton", P.advert(d), "Drive Advert button")
 	T.clean(w)
 end)
 
@@ -520,7 +520,7 @@ test("request_covered 2.9.3 overlays: Share button stays on top after FULLSCREEN
 	r.W.UI.Share.Sync()
 	w:advance(0.5)
 	raiseWinFullscreen(r, w)
-	assertOverlayAbove(r, "WuberShareButton", pill, "Share button")
+	assertOverlayAbove(r, "WappiShareButton", pill, "Share button")
 	T.clean(w)
 end)
 
@@ -543,7 +543,7 @@ test("request_covered 2.9.3 overlays: Heard button stays on top after FULLSCREEN
 	r.W.UI.HeardBlock = { Target = function() return pill, "seller" end, Key = function() return "seller" end }
 	r.W.UI.SyncSecure()
 	raiseWinFullscreen(r, w)
-	assertOverlayAbove(r, "WuberHeardButton", pill, "Heard button")
+	assertOverlayAbove(r, "WappiHeardButton", pill, "Heard button")
 	r.W.Heard, r.W.UI.HeardBlock = origHeard, origBlock
 	T.clean(w)
 end)
@@ -567,7 +567,7 @@ test("request_covered 2.9.3 overlays: ScrollKick and ScrollHop stay on top after
 	W.Driver.ScrollKickTarget = function() return kickPill, "Abuser" end
 	W.UI.SyncSecure()
 	raiseWinFullscreen(d, w)
-	assertOverlayAbove(d, "WuberScrollKickButton", kickPill, "ScrollKick button")
+	assertOverlayAbove(d, "WappiScrollKickButton", kickPill, "ScrollKick button")
 	W.Driver.ScrollKickTarget = origKick
 
 	-- ScrollHop (on Ride home when W.SCROLL_HOP_ON == true)
@@ -584,7 +584,7 @@ test("request_covered 2.9.3 overlays: ScrollKick and ScrollHop stay on top after
 	w:advance(0.5)
 	W.UI.state.win:Raise()
 	W.UI.SyncSecure()
-	assertOverlayAbove(d, "WuberScrollHopButton", hopPill, "ScrollHop button")
+	assertOverlayAbove(d, "WappiScrollHopButton", hopPill, "ScrollHop button")
 	hopMod.Target = origHopTarget
 	W.SCROLL_HOP_ON = origHopOn
 	T.clean(w)
@@ -599,8 +599,8 @@ test("request_covered 2.9.3 overlays: EatsAdvert and EatsTarget stay on top afte
 	w:advance(2.5)
 	if r.W.UI.state.splashing and r.W.UI.EndSplash then r.W.UI.EndSplash() end
 	r.W.UI.RefreshNow()
-	if type(r.W.Eats) ~= "table" or not r.env.WuberEatsAdvertButton then
-		ok(true, "Wuber Eats overlays not enabled in this build")
+	if type(r.W.Eats) ~= "table" or not r.env.WappiEatsAdvertButton then
+		ok(true, "Wappi Eats overlays not enabled in this build")
 		T.clean(w)
 		return
 	end
@@ -618,8 +618,8 @@ test("request_covered 2.9.3 overlays: EatsAdvert and EatsTarget stay on top afte
 	r.W.Eats.TargetPill = function() return tgtPill end
 	r.W.UI.SyncSecure()
 	raiseWinFullscreen(r, w)
-	assertOverlayAbove(r, "WuberEatsAdvertButton", advPill, "EatsAdvert button")
-	assertOverlayAbove(r, "WuberEatsTargetButton", tgtPill, "EatsTarget button")
+	assertOverlayAbove(r, "WappiEatsAdvertButton", advPill, "EatsAdvert button")
+	assertOverlayAbove(r, "WappiEatsTargetButton", tgtPill, "EatsTarget button")
 	r.W.Eats.AdvertTarget, r.W.Eats.TargetPill = origAdv, origTgt
 	T.clean(w)
 end)
@@ -666,7 +666,7 @@ test("request_covered 2.9.3 ellesmere: login, 2s, and 5s UIParent:SetScale(0.711
 	T.clean(w)
 end)
 
-test("request_covered 2.9.3 ellesmere: FULLSCREEN_DIALOG level 200+ SetToplevel windows alongside WuberFrame", function()
+test("request_covered 2.9.3 ellesmere: FULLSCREEN_DIALOG level 200+ SetToplevel windows alongside WappiFrame", function()
 	local w, r, _, toasts = setup(function(rr)
 		rr.W.db.pos = { "TOPLEFT", "TOPLEFT", 220, -90 }
 	end)
@@ -690,7 +690,7 @@ test("request_covered 2.9.3 ellesmere: FULLSCREEN_DIALOG level 200+ SetToplevel 
 	raiseWinFullscreen(r, w)
 	r:clickOn(bags)
 	clickBare(r, r.W.UI.state.win)
-	assertFirstClickBooks(w, r, toasts, "after EUI_Bags/Bank + WuberFrame SetToplevel raise + SetScale")
+	assertFirstClickBooks(w, r, toasts, "after EUI_Bags/Bank + WappiFrame SetToplevel raise + SetScale")
 	bags:Hide()
 	bank:Hide()
 	T.clean(w)
@@ -716,7 +716,7 @@ end)
 
 test("request_covered 2.9.3 lifted (b-hhigh): RequestButtonState catches top-right size drift as off", function()
 	local w, r = setup()
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local pill = P.request(r)
 	b:SetSize((pill:GetWidth() or 100) + 20, pill:GetHeight() or 30)
 	local state, why = r.W.UI.RequestButtonState()
@@ -729,7 +729,7 @@ test("request_covered 2.9.3 lifted (b-hhigh): combat UI_SCALE_CHANGED defers Syn
 	local w, r, _, toasts = setup(function(rr)
 		rr.W.db.pos = { "TOPLEFT", "TOPLEFT", 180, -80 }
 	end)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	b:SetFrameStrata("LOW")
 	b:SetFrameLevel(1)
 	w:enterCombat(r)
@@ -746,7 +746,7 @@ end)
 
 test("request_covered 2.9.3 lifted (b-hhigh): hookPillEnter resyncs on exposed pill hover without firing during overlay forwarding", function()
 	local w, r = setup()
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	local pill = P.request(r)
 	-- Lower overlay so pill is exposed, then trigger pill OnEnter directly
 	b:SetFrameStrata("LOW")
@@ -771,7 +771,7 @@ end)
 
 test("request_covered 2.9.3 lifted (b-neon): GLOBAL_MOUSE_DOWN next-frame timer and GLOBAL_MOUSE_UP restore overlay", function()
 	local w, r, _, toasts = setup()
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	r:fire("GLOBAL_MOUSE_DOWN")
 	-- Simulate C-side SetToplevel raise happening after GLOBAL_MOUSE_DOWN Lua handlers ran
 	b:SetFrameStrata("LOW")
@@ -835,7 +835,7 @@ test("request_covered 2.9.3 worldmap: DIALOG WorldMapFrame OnShow/OnSizeChanged 
 	-- Simulate delayed raise/level bump during open animation (0.35s hook catches it)
 	map:SetFrameLevel(350)
 	w:advance(0.35)
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	ok(b and b:IsShown(), "overlay shown after DIALOG map open animation")
 	assertFirstClickBooks(w, r, toasts, "DIALOG map + 0.35s animation + scale without UI_SCALE_CHANGED")
 	T.clean(w)

@@ -632,7 +632,7 @@ function SS.run(opts)
 	local t0 = os.clock()
 	local root = opts.root or "."
 	local paths = {}
-	for _, toc in ipairs(opts.tocs or { "Wuber/Wuber.toc", "lab/WuberLab/WuberLab.toc" }) do
+	for _, toc in ipairs(opts.tocs or { "Wappi/Wappi.toc", "lab/WappiLab/WappiLab.toc" }) do
 		local list, err = tocFiles(root, toc)
 		if not list then return nil, err end
 		for _, p in ipairs(list) do paths[#paths + 1] = p end
@@ -686,7 +686,7 @@ local function main(args)
 			for l in text:gmatch("[^\n]*") do
 				if l:sub(1, 2) == "--" and l ~= "--" then print((l:gsub("^%-%- ?", ""))) elseif l:sub(1, 5) == "local" then break end
 			end
-			print("Options:\n  --root DIR       repo root (default .)\n  --toc A,B        TOC files, relative to the root (default Wuber/Wuber.toc,lab/WuberLab/WuberLab.toc)\n"
+			print("Options:\n  --root DIR       repo root (default .)\n  --toc A,B        TOC files, relative to the root (default Wappi/Wappi.toc,lab/WappiLab/WappiLab.toc)\n"
 				.. "  --file PATH      judge one more .lua file (repeatable); with --toc none only these\n  --surface FILE   apisurface.lua (default tests/surface/apisurface.lua)\n"
 				.. "  --allow FILE     allow list (default tests/surface/allow.lua; entries \"static:KIND:name@file\" with a reason); --allow none\n"
 				.. "  --verbose        also print B4c, G, H, C and the allowed findings\n  --csa all        every ConstSecretAccessor method counts as secret on a foreign frame (default: IsEventRegistered HasScript GetScript GetAttribute)\n  --gate-u         U gates too\n  --quiet          summary only")

@@ -1,7 +1,7 @@
 -- Every event and reason word the bug report's log can have (Core.Log), read out of the source, and tests/v3_shell/log_words.txt: the test file
 -- that reaches each. A word nobody has reached is a line nobody has ever seen in a report. log_words_test.lua holds the list to the source.
 --   lua5.1 tests/v3_shell/log_words.lua list              what the source can say
---   WUBER_LOG_WORDS=<file> lua5.1 tests/run.lua --files=...     notes what those tests reach
+--   WAPPI_LOG_WORDS=<file> lua5.1 tests/run.lua --files=...     notes what those tests reach
 --   lua5.1 tests/v3_shell/log_words.lua take <file>       takes that into the list; what no longer is in the source goes
 --   lua5.1 tests/v3_shell/log_words.lua missing           what no test reaches yet
 -- In a word, * stands for what the code puts there (a state, a code), ? for a whole word out of a variable.
@@ -125,9 +125,9 @@ end
 
 if arg and tostring(arg[0]):find("log_words%.lua$") then
 	local here = arg[0]:gsub("\\", "/"):match("^(.*)/[^/]*$") or "."
-	local root, listPath = here .. "/../../Wuber", here .. "/log_words.txt"
+	local root, listPath = here .. "/../../Wappi", here .. "/log_words.txt"
 	local files = {}
-	for line in read(root .. "/Wuber.toc"):gmatch("[^\n]+") do
+	for line in read(root .. "/Wappi.toc"):gmatch("[^\n]+") do
 		local rel = line:match("^%s*([^#%s].-%.lua)%s*$")
 		if rel then rel = rel:gsub("\\", "/") files[#files + 1] = { rel, root .. "/" .. rel } end
 	end

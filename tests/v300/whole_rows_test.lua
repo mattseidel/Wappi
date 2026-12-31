@@ -119,7 +119,7 @@ local function stream(seed, rewrite)
 	for i = 1, 90 do
 		local who = "Flow" .. letters(i) .. " Test"
 		w:addBot(who, { spot = "Orgrimmar" })
-		w:inject(who, "Q~1~~~~~~~" .. ds[1].W.VERSION .. "~" .. ("b%03d"):format(i), "CHANNEL", nil, "WUBER", name)
+		w:inject(who, "Q~1~~~~~~~" .. ds[1].W.VERSION .. "~" .. ("b%03d"):format(i), "CHANNEL", nil, "WAPPI", name)
 		came[i] = { who = who, at = w.time }
 		w:advance(2)
 	end
@@ -163,8 +163,8 @@ test("whole rows 300: however many come one after the other, nine in ten are ans
 	twelve()
 end)
 
--- The proof, with WUBER_PROVE=1: without the public answer (Net/ChannelSlots.lua coldPublic) the test above is red.
-if os.getenv("WUBER_PROVE") == "1" then
+-- The proof, with WAPPI_PROVE=1: without the public answer (Net/ChannelSlots.lua coldPublic) the test above is red.
+if os.getenv("WAPPI_PROVE") == "1" then
 	test("whole rows 300 proof: without the public answer more than one in ten hear of nobody", function()
 		local n = 0
 		local good, why = pcall(twelve, function(_, file, text)
@@ -299,7 +299,7 @@ end
 local function rush(o)
 	local w, ds, vs, all = world(o.seed or 1), {}, {}, {}
 	local function add(name, old, isDriver)
-		local c = Swarm.addClient(w, name .. " Test", { light = true, driver = isDriver, addonDirs = old and { Wuber = Base.dir() } or nil })
+		local c = Swarm.addClient(w, name .. " Test", { light = true, driver = isDriver, addonDirs = old and { Wappi = Base.dir() } or nil })
 		all[#all + 1] = c
 		return c
 	end

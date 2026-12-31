@@ -26,7 +26,7 @@ local function setup(opts)
 			if n ~= me then crew[#crew + 1] = { name = n, role = "lock", app = true } end
 		end
 		for _, n in ipairs(helpers) do crew[#crew + 1] = { name = n, role = "helper", app = false } end
-		return { Wuber = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true,
+		return { Wappi = { chars = { [key(me)] = { crew = crew, captain = me == ANA and "" or ANA, wizard = true,
 			caster = me == ANA and opts.caster or nil } } } }
 	end
 	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = saved(ANA) })
@@ -65,7 +65,7 @@ local function caster(c, name) local x = c.W.Drive.customers[key(name)] return x
 
 local function press(c)
 	c.W.Drive.Button.Refresh()
-	return c:clickOn(c.env.WuberDriveButton)
+	return c:clickOn(c.env.WappiDriveButton)
 end
 
 -- The clickers complete this caster's portal (the fake's click goes to any portal up: the other one is put aside).
@@ -268,7 +268,7 @@ test("second warlock: two portals: a clicker's button names the oldest that stil
 	w:advance(2)
 	press(bea)
 	w:advance(2)
-	-- a clicker with Wuber: Bea's window once her own cast is out of the way
+	-- a clicker with Wappi: Bea's window once her own cast is out of the way
 	local DR = bea.W.Drive
 	local mine = DR.cast
 	DR.cast = nil
@@ -303,7 +303,7 @@ end)
 local function nextAfter(saved, bag, takes)
 	local w, ana = setup({ solo = true })
 	w:player(DAN).acceptsSummon = takes ~= false
-	ana.W.Drive.opts().takeNextRider = saved -- (what an older Wuber left there counts for nothing)
+	ana.W.Drive.opts().takeNextRider = saved -- (what an older Wappi left there counts for nothing)
 	press(ana)
 	w:advance(4)
 	eq(title(ana), "Summoning Dan")
@@ -409,7 +409,7 @@ for _, on in ipairs({ true, false }) do
 		local c = DR.customers[key("Hal Rider")]
 		ok(booked, "rider 2 books")
 		ok(c and c.state == "invited", "rider 2 has an invite: " .. tostring(c and c.state))
-		-- the sixth person needs a raid group: the game asks the leader, and Wuber says to answer yes
+		-- the sixth person needs a raid group: the game asks the leader, and Wappi says to answer yes
 		ok(ana.env.StaticPopup_Visible == nil or ana.popups.CONVERT_TO_RAID, "the game's own question is up")
 		w:answerConvert(ana, true)
 		w:advance(1)
@@ -423,7 +423,7 @@ for _, on in ipairs({ true, false }) do
 	end)
 end
 
-test("second warlock: two portals open at once, both riders get a summon: both windows count it; /wuber debug has no name", function()
+test("second warlock: two portals open at once, both riders get a summon: both windows count it; /wappi debug has no name", function()
 	local w, ana, bea = setup({})
 	press(ana)
 	w:advance(2)

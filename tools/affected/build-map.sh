@@ -6,7 +6,7 @@
 # The suite's whole time once (about 4 hours of one core). The run proves nothing: its failures only make a test file "unsure".
 # It runs with what an ordinary pull request's hosted suite sets, so it takes the same road through the tests.
 cd "$(dirname "${BASH_SOURCE[0]}")/../.." || exit 2
-LUA="${WUBER_LUA:-lua5.1}"
+LUA="${WAPPI_LUA:-lua5.1}"
 out="tests/out/affected"
 jobs=3; shards=48; one=""; join=""; from="$out"
 while [ $# -gt 0 ]; do
@@ -21,7 +21,7 @@ while [ $# -gt 0 ]; do
 done
 mkdir -p "$out"
 if [ -f tools/cpu-friendly.sh ]; then . tools/cpu-friendly.sh; friendly_lower >/dev/null 2>&1; fi
-export WUBER_LOGIN_MEM_WARN=1 WUBER_FLOOR_SEEDS=2 WUBER_PR_DIET=1
+export WAPPI_LOGIN_MEM_WARN=1 WAPPI_FLOOR_SEEDS=2 WAPPI_PR_DIET=1
 shard() { # K N
   local rec="$out/record-$1-of-$2.txt" log="$out/record-$1-of-$2.log"
   rm -f "$rec"

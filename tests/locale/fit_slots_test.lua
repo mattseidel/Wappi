@@ -1,5 +1,5 @@
 -- The text fit gate's slot test and coverage ratchet (no screen needed; seconds).
--- SLOTS: every kit call in Wuber/ with a literal key gets its box from the call: T.Pill(parent, W.L["..."], style, w, h),
+-- SLOTS: every kit call in Wappi/ with a literal key gets its box from the call: T.Pill(parent, W.L["..."], style, w, h),
 -- T.MainButton(parent, W.L["..."]) (the window's width less the main button's sides) and T.Segmented's choices
 -- ({ label = W.L["..."] } with the width and height of the call; opts.byLabel: the words share the width). The width and
 -- height are read from the call: a number, or a name the file sets (local NAME = ..., XMod.INNER, T.MAIN.h). A call whose
@@ -19,10 +19,10 @@
 -- count may only fall (fit_coverage.txt's "count" line). While version 3 is built, the unused data half of a page's file is not
 -- read for "only used by" (skipDataHalves below says when, and what ends it). A drawn paragraph joined from several keys by a blank line (the
 -- What's new card's lines) draws each of them.
--- WUBER_FIT_SEED=<file>: also writes every failing slot as a fit_known.lua line there (to seed the list; read them first).
+-- WAPPI_FIT_SEED=<file>: also writes every failing slot as a fit_known.lua line there (to seed the list; read them first).
 -- Regenerate the drawn keys (after a sweep that shows new screens):
 --   lua5.1 tools/layout-check.lua --quick --collect-labels tests/out/fit-labels.lua
---   WUBER_FIT_LABELS=tests/out/fit-labels.lua lua5.1 tests/run.lua "text fit coverage"   (writes fit_coverage.txt)
+--   WAPPI_FIT_LABELS=tests/out/fit-labels.lua lua5.1 tests/run.lua "text fit coverage"   (writes fit_coverage.txt)
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local root = H.root
@@ -40,9 +40,9 @@ local function readAll(path)
 	return s
 end
 
--- the Wuber files of the TOC (paths under Wuber/, "/" separators)
-local function wuberFiles()
-	local toc = assert(readAll(root .. "/Wuber/Wuber.toc"), "Wuber.toc")
+-- the Wappi files of the TOC (paths under Wappi/, "/" separators)
+local function wappiFiles()
+	local toc = assert(readAll(root .. "/Wappi/Wappi.toc"), "Wappi.toc")
 	local out = {}
 	for line in toc:gmatch("[^\r\n]+") do
 		local p = line:match("^%s*([^#%s][^\r\n]-%.lua)%s*$")
@@ -329,9 +329,9 @@ end
 
 local function scan(W)
 	local slots, unsized = {}, {}
-	for _, rel in ipairs(wuberFiles()) do
+	for _, rel in ipairs(wappiFiles()) do
 		if rel:find("^UI/") or rel:find("^Drive/") then
-			local src = readAll(root .. "/Wuber/" .. rel)
+			local src = readAll(root .. "/Wappi/" .. rel)
 			if src then scanSource(rel, src, W, slots, unsized) end
 		end
 	end
@@ -364,8 +364,8 @@ local function fontOf(loc, W, size, weight, low)
 		local T2 = W.Theme
 		local fs = T2.Text(client(loc).c.env.UIParent, size, "white", "CENTER", weight)
 		if low then
-			local base = tonumber(fs.wuberBase) or 12
-			local floor = fs.wuberMin or math.max(T2.DrawnSize(8) >= 9 and 8 or 9, math.floor(base * 0.8))
+			local base = tonumber(fs.wappiBase) or 12
+			local floor = fs.wappiMin or math.max(T2.DrawnSize(8) >= 9 and 8 or 9, math.floor(base * 0.8))
 			T2.SetFont(fs, floor, weight)
 		end
 		local path, px = fs:GetFont()
@@ -437,9 +437,9 @@ test("text fit slots: the scan finds the kit's slots with their typed boxes (Sto
 	-- (3.0.0: 2.9 had 116 slots. Version 3's pages say their buttons' words as data, and such a word is no slot: it has to be on a shot of
 	-- the sweep, or it counts as not covered below. So the number of slots says nothing any more, but no call may be missed.)
 	local calls = 0
-	for _, rel in ipairs(wuberFiles()) do
+	for _, rel in ipairs(wappiFiles()) do
 		if rel:find("^UI/") or rel:find("^Drive/") then
-			local src = readAll(root .. "/Wuber/" .. rel) or ""
+			local src = readAll(root .. "/Wappi/" .. rel) or ""
 			for _, call in ipairs({ "T%.Pill%(", "T%.MainButton%(" }) do
 				for _ in src:gmatch(call .. "[^,\n]*,%s*W%.LC?[%[%(]%s*\"") do calls = calls + 1 end
 			end
@@ -451,9 +451,9 @@ test("text fit slots: the scan finds the kit's slots with their typed boxes (Sto
 	-- (3.0.0: before it "at least 60 slots" alone: the new pages take their words from Mod.Data, so fewer are typed with each page)
 	ok(#sc.slots >= 24, "at least 24 slots, got " .. #sc.slots) -- (25 until the drivers' setup became one page that takes its words from Mod.Data; 28 since the cards that came by themselves are gone; 45 until Settings, Driving, Customers and the driver's sheets were drawn anew)
 	local typed, missed = 0, {}
-	for _, rel in ipairs(wuberFiles()) do
+	for _, rel in ipairs(wappiFiles()) do
 		if rel:find("^UI/") or rel:find("^Drive/") then
-			for key, wide, high in readAll(root .. "/Wuber/" .. rel):gmatch('T%.Pill%([^\n]-,%s*W%.L%["([^"\n]*)"%],%s*"%w+",%s*(%d+),%s*(%d+)') do
+			for key, wide, high in readAll(root .. "/Wappi/" .. rel):gmatch('T%.Pill%([^\n]-,%s*W%.L%["([^"\n]*)"%],%s*"%w+",%s*(%d+),%s*(%d+)') do
 				if tonumber(wide) - tonumber(high) >= 8 then
 					typed = typed + 1
 					if not by[rel .. " | " .. key] then missed[#missed + 1] = rel .. " | " .. key end
@@ -552,7 +552,7 @@ test("text fit slots: every slot fits in the nine languages with the margin, or 
 			elseif not failing[k] then bad[#bad + 1] = loc .. " | " .. k .. " | " .. FitKnown.NOW_FITS .. " (tests/locale/fit_known.lua slots)" end
 		end
 	end
-	local seedFile = os.getenv("WUBER_FIT_SEED")
+	local seedFile = os.getenv("WAPPI_FIT_SEED")
 	if seedFile and seedFile ~= "" then
 		table.sort(seed)
 		local fh = io.open(seedFile, "wb")
@@ -568,7 +568,7 @@ end)
 
 -- every key of the language files (translated or not yet: "-- L[...]"), without the retired ones under "No longer in the code"
 local function allKeys()
-	local src = assert(readAll(root .. "/Wuber/Locales/deDE.lua"), "Wuber/Locales/deDE.lua")
+	local src = assert(readAll(root .. "/Wappi/Locales/deDE.lua"), "Wappi/Locales/deDE.lua")
 	src = src:sub(1, (src:find("-- No longer in the code", 1, true) or 0) - 1)
 	local keys, n = {}, 0
 	for q in src:gmatch('\n%s*%-?%-?%s*L%[("[^\n]-")%]%s*=') do
@@ -703,16 +703,16 @@ local function skipDataHalves(files, version)
 	return out, skipped, faults
 end
 
--- every Wuber file but the languages, and the TOC's version
+-- every Wappi file but the languages, and the TOC's version
 local function sources()
 	local files = {}
-	for _, rel in ipairs(wuberFiles()) do
-		if not rel:find("^Locales/") then files[#files + 1] = { rel = rel, src = readAll(root .. "/Wuber/" .. rel) or "" } end
+	for _, rel in ipairs(wappiFiles()) do
+		if not rel:find("^Locales/") then files[#files + 1] = { rel = rel, src = readAll(root .. "/Wappi/" .. rel) or "" } end
 	end
-	return files, (readAll(root .. "/Wuber/Wuber.toc") or ""):match("## Version:%s*(%S+)")
+	return files, (readAll(root .. "/Wappi/Wappi.toc") or ""):match("## Version:%s*(%S+)")
 end
 
--- self-sizing: every use of the key in Wuber/ is a tooltip, a chat line, a paragraph or a row
+-- self-sizing: every use of the key in Wappi/ is a tooltip, a chat line, a paragraph or a row
 local SELF = { "Tip", "Tooltip", "AddLine", "AddDoubleLine", "Print", "print", "Chat", "Whisper", "Say", "Para", "Lines%(", "Row", "row", "Toast", "toast", "say%(", "Lf%(", "button[123]%s*=" }
 -- (3.0.0) Version 3 says a page's tooltips as data: tip = W.L["..."], x.tipTitle, x.tip = W.L["..."], W.L["..."], tip = { W.L["..."] };
 -- the page hands them to T.Tip later, so no line names both the words and the tooltip. tipWords(line) -> { [the W of each W.L, W.Lf,
@@ -870,7 +870,7 @@ test("text fit coverage: keys neither drawn in the sweep, nor in a slot, nor sel
 	local files, skipped, faults = skipDataHalves(sources())
 	local selfK = selfSizing(files)
 	local cov = readCoverage() or { drawn = {} }
-	local labels = os.getenv("WUBER_FIT_LABELS")
+	local labels = os.getenv("WAPPI_FIT_LABELS")
 	if labels and labels ~= "" then
 		-- regenerate the drawn keys from a --collect-labels file, then write fit_coverage.txt with the new count
 		local rows = dofile(labels)
@@ -905,7 +905,7 @@ test("text fit coverage: keys neither drawn in the sweep, nor in a slot, nor sel
 		fh:write("# The text fit gate's coverage ratchet (tests/locale/fit_slots_test.lua): the number of keys of the language files that are not\n")
 		fh:write("# drawn in the layout sweep, not in a slot and not only used by a self-sizing kind (tooltip, chat line, paragraph, row).\n")
 		fh:write("# The test fails when the count rises. Lower it when it falls. \"drawn\" lines: the keys the English sweep drew (written by\n")
-		fh:write("# WUBER_FIT_LABELS=<a layout-check --collect-labels file> lua5.1 tests/run.lua \"text fit coverage\"). " .. nKeys .. " keys in all.\n")
+		fh:write("# WAPPI_FIT_LABELS=<a layout-check --collect-labels file> lua5.1 tests/run.lua \"text fit coverage\"). " .. nKeys .. " keys in all.\n")
 		fh:write("count\t" .. n .. "\n")
 		for _, k in ipairs(drawn) do fh:write("drawn\t" .. k:gsub("[\r\n\t]", " ") .. "\n") end
 		fh:close()

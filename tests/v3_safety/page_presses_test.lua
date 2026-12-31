@@ -230,7 +230,7 @@ test("page presses: Order sends one order for what she chose, none in a fight, a
 	for why, words in pairs({ live = "already have an order", mage = "delivering" }) do
 		answer = why
 		press(b, "Order ")
-		local said = P.words(b, E.home(b)) -- (3.0.0: the page of Wuber Eats)
+		local said = P.words(b, E.home(b)) -- (3.0.0: the page of Wappi Eats)
 		ok(said:find(words, 1, true), why .. ": she is told: " .. said)
 	end
 	answer, asked = nil, {}

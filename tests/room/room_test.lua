@@ -108,9 +108,9 @@ test("room: full group of finished riders accepts a new request, removes ONE on 
 	ok(not (plan.macrotext or ""):find("/uninvite Cal Three", 1, true), "removes only ONE finished rider")
 	ok((plan.title or ""):find("Make room: Bob", 1, true), "button title says Make room: Bob: " .. tostring(plan.title))
 
-	-- Click the real named secure button WuberDriveButton through the topmost-frame click helper
-	local btn = a.env.WuberDriveButton
-	ok(btn and H.visible(btn), "WuberDriveButton visible")
+	-- Click the real named secure button WappiDriveButton through the topmost-frame click helper
+	local btn = a.env.WappiDriveButton
+	ok(btn and H.visible(btn), "WappiDriveButton visible")
 	DR.Button.Refresh() -- (its words first: a click does only what they say)
 	a:clickOn(btn)
 	w:advance(2)
@@ -123,7 +123,7 @@ end)
 
 test("room: never removes unpaid, summoning, or crew; combat empties button", function()
 	local w, a, DR = makeDriver({
-		saved = { Wuber = { chars = { ["ana smith"] = { crew = { { name = "Bob Two", role = "lock", app = true } }, wizard = true } } } }
+		saved = { Wappi = { chars = { ["ana smith"] = { crew = { { name = "Bob Two", role = "lock", app = true } }, wizard = true } } } }
 	})
 	addGroupBots(w, a, { "Bob Two", "Cal Three", "Dan Four", "Eve Five" })
 	local t0 = a.W.Now()
@@ -140,7 +140,7 @@ test("room: never removes unpaid, summoning, or crew; combat empties button", fu
 	addRider(DR, "Eve Five", "done", { order = 4, paidAt = t0 - 10, doneAt = t0 - 10, thanked = true })
 	w:enterCombat(a)
 	w:advance(0.5)
-	local btn = a.env.WuberDriveButton
+	local btn = a.env.WappiDriveButton
 	local mt = btn:GetAttribute("macrotext")
 	ok(mt == nil or mt == "", "combat empties the secure button: " .. tostring(mt))
 	eq(btn.title:GetText(), "Paused during combat", "button title says Paused during combat")

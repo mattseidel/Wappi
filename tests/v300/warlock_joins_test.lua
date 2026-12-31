@@ -4,7 +4,7 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local A, B = "Ana Smith", "Bea Jones"
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
-local function saved(me, char) return { Wuber = { coach = true, chars = { [key(me)] = char } } } end
+local function saved(me, char) return { Wappi = { coach = true, chars = { [key(me)] = char } } } end
 
 local function pair(class, ca, cb)
 	local w = H.NewWorld({ latency = 0.1 })

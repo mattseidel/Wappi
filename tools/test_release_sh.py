@@ -93,7 +93,7 @@ a = sys.argv[1:]
 ref, out = a[-2], a[-1]
 tree = subprocess.run(["git", "rev-parse", ref + "^{tree}"], capture_output=True, text=True).stdout.strip()
 with zipfile.ZipFile(out, "w") as z:
-    z.writestr("Wuber/tree.txt", tree)
+    z.writestr("Wappi/tree.txt", tree)
 open(out + ".ref", "w").write(subprocess.run(["git", "rev-parse", ref + "^{commit}"], capture_output=True, text=True).stdout.strip())
 '''
 
@@ -129,11 +129,11 @@ class Release(unittest.TestCase):
         for rel in ("tools/release.sh", "tools/release-body.py", "tools/release-text-check.py", "tools/release-text-rules.txt", "tools/release-holds.py", "tools/vig-issue.py", "tools/pioneer-list.py", "scrub-check.py"):
             os.makedirs(os.path.dirname(os.path.join(w, rel)) or w, exist_ok=True)
             shutil.copy(os.path.join(ROOT, rel), os.path.join(w, rel))
-        put(os.path.join(w, "Wuber/Wuber.toc"), "## Interface: 16001\n## Version: 2.5.2\n")
-        put(os.path.join(w, "Wuber/Core/Base.lua"), 'local W = {}\nW.VERSION = "2.5.2"\nreturn W\n')
-        put(os.path.join(w, "Wuber/Core/Proof.lua"), 'local Mod = {}\nMod.PUBLIC = "%s"\n' % REAL_KEY)
+        put(os.path.join(w, "Wappi/Wappi.toc"), "## Interface: 16001\n## Version: 2.5.2\n")
+        put(os.path.join(w, "Wappi/Core/Base.lua"), 'local W = {}\nW.VERSION = "2.5.2"\nreturn W\n')
+        put(os.path.join(w, "Wappi/Core/Proof.lua"), 'local Mod = {}\nMod.PUBLIC = "%s"\n' % REAL_KEY)
         put(os.path.join(w, "tests/fixtures/vig-proofs.txt"), "public\t%s\n" % TEST_KEY)
-        put(os.path.join(w, "Wuber/Core/PioneerList.lua"), PIONEERS % (1000, ""))
+        put(os.path.join(w, "Wappi/Core/PioneerList.lua"), PIONEERS % (1000, ""))
         put(os.path.join(w, ".gitignore"), "tests/out/\n")
         git(w, "add", "-A")
         git(w, "commit", "-qm", "base")
@@ -141,10 +141,10 @@ class Release(unittest.TestCase):
         git(w, "push", "-q", "origin", "main")
         git(w, "fetch", "-q", "origin")
         git(w, "switch", "-q", "-c", "release/" + VER)
-        put(os.path.join(w, "release/CHANGELOG-%s.md" % VER), "# Wuber %s\n\n- The driver list keeps its place.\n" % VER)
+        put(os.path.join(w, "release/CHANGELOG-%s.md" % VER), "# Wappi %s\n\n- The driver list keeps its place.\n" % VER)
         put(os.path.join(w, "docs/release-notes-%s.md" % VER),
             "# Release notes %s (CurseForge changelog box)\n\nPaste everything below the line into the CurseForge changelog box.\n\n---\n\n"
-            "# Wuber %s\n\nThe driver list keeps its place.\n" % (VER, VER))
+            "# Wappi %s\n\nThe driver list keeps its place.\n" % (VER, VER))
         git(w, "add", "-A")
         git(w, "commit", "-qm", "Notes for the release")
         put(os.path.join(t, "fakegh.py"), FAKE_GH)
@@ -159,8 +159,8 @@ class Release(unittest.TestCase):
                         RELEASE_GATE='git rev-parse HEAD > "%s"; echo "pr-checks: PASS (full gate)"; echo "pr-checks: mode=full check=ok suite=9/0 => PASS"' % self.gate_sha)
         self.holds = os.path.join(t, "reviews")
         os.makedirs(self.holds)
-        self.env["WUBER_HOLD_DIR"] = self.holds
-        for k in ("FAKEGH_OPEN_INTO_RELEASE", "FAKEGH_CHECKS_FAIL", "FAKEGH_NO_CHECKS", "FAKEGH_MAIN_MOVES", "FAKEGH_ALL_CHECKS", "WUBER_PRIVATE_PATTERNS"):
+        self.env["WAPPI_HOLD_DIR"] = self.holds
+        for k in ("FAKEGH_OPEN_INTO_RELEASE", "FAKEGH_CHECKS_FAIL", "FAKEGH_NO_CHECKS", "FAKEGH_MAIN_MOVES", "FAKEGH_ALL_CHECKS", "WAPPI_PRIVATE_PATTERNS"):
             self.env.pop(k, None)
 
     def tearDown(self):
@@ -191,7 +191,7 @@ class Release(unittest.TestCase):
         self.assertIn("release-gate: PASS on %s (the hosted checks)" % head, st["bodies"][-1])
         self.assertNotIn("pr-checks: PASS", st["bodies"][-1], "no local gate is claimed")
         self.assertIn("gate=hosted checks only", read(os.path.join(self.out, "TESTED.txt")))
-        self.assertEqual(read(os.path.join(self.out, "Wuber-%s.zip.ref" % VER)).strip(), head)
+        self.assertEqual(read(os.path.join(self.out, "Wappi-%s.zip.ref" % VER)).strip(), head)
         self.assertIn("passed the hosted checks; zip", out)
         code, out = self.run_release("--ship")
         self.assertEqual(code, 0, out)
@@ -203,7 +203,7 @@ class Release(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.out, "TESTED.txt")))
 
     def test_the_test_key_never_goes_out(self):
-        proof = os.path.join(self.wt, "Wuber/Core/Proof.lua")
+        proof = os.path.join(self.wt, "Wappi/Core/Proof.lua")
         put(proof, read(proof).replace(REAL_KEY, TEST_KEY))
         git(self.wt, "commit", "-qam", "The test key")
         before = git(self.wt, "rev-parse", "HEAD")
@@ -219,7 +219,7 @@ class Release(unittest.TestCase):
         code, out = self.run_release(FAKEGH_ALL_CHECKS="")
         self.assertEqual(code, 1, out)
         self.assertIn("all-checks did not pass", self.stop_lines(out)[0])
-        self.assertFalse(os.path.exists(os.path.join(self.out, "Wuber-%s.zip" % VER)))
+        self.assertFalse(os.path.exists(os.path.join(self.out, "Wappi-%s.zip" % VER)))
 
     def test_by_default_hosted_checks_that_never_start_stop_and_name_local_wide(self):
         code, out = self.run_release(FAKEGH_NO_CHECKS="1")
@@ -232,8 +232,8 @@ class Release(unittest.TestCase):
         self.assertEqual(code, 0, out)
         head = git(self.wt, "rev-parse", "HEAD")
         self.assertEqual(git(self.wt, "log", "-1", "--format=%s"), "Release %s: set the version" % VER)
-        self.assertIn("## Version: %s" % VER, read(os.path.join(self.wt, "Wuber/Wuber.toc")))
-        self.assertIn('W.VERSION = "%s"' % VER, read(os.path.join(self.wt, "Wuber/Core/Base.lua")))
+        self.assertIn("## Version: %s" % VER, read(os.path.join(self.wt, "Wappi/Wappi.toc")))
+        self.assertIn('W.VERSION = "%s"' % VER, read(os.path.join(self.wt, "Wappi/Core/Base.lua")))
         self.assertEqual(git(self.wt, "--git-dir", self.origin, "rev-parse", "refs/heads/release/" + VER), head)
         self.assertEqual(read(self.gate_sha).strip(), head, "the local gate ran on the pushed commit")
         st = self.gh()
@@ -243,12 +243,12 @@ class Release(unittest.TestCase):
         self.assertIn("release-gate: PASS on " + head, st["bodies"][-1])
         self.assertNotIn("release-gate: running", st["bodies"][-1])
         self.assertFalse(any(l.startswith("pr merge") for l in st["log"]), "prepare never merges")
-        self.assertEqual(read(os.path.join(self.out, "Wuber-%s.zip.ref" % VER)).strip(), head, "the zip is built from that commit")
-        self.assertTrue(read(os.path.join(self.out, "Wuber-%s.zip.sha256" % VER)).split()[0])
+        self.assertEqual(read(os.path.join(self.out, "Wappi-%s.zip.ref" % VER)).strip(), head, "the zip is built from that commit")
+        self.assertTrue(read(os.path.join(self.out, "Wappi-%s.zip.sha256" % VER)).split()[0])
         for f in ("CHANGELOG-%s.md" % VER, "curseforge-changelog-%s.md" % VER, "github-release-%s.md" % VER):
             self.assertTrue(os.path.isfile(os.path.join(self.out, f)), f)
         body = read(os.path.join(self.out, "github-release-%s.md" % VER))
-        self.assertEqual(body, "# Wuber %s\n\nThe driver list keeps its place.\n\n[Get Wuber on CurseForge](https://www.curseforge.com/wow/addons/wuber)\n" % VER, "the GitHub release body is the player part and the CurseForge link")
+        self.assertEqual(body, "# Wappi %s\n\nThe driver list keeps its place.\n\n[Get Wappi on CurseForge](github.com/mattseidel/Wappi/releases)\n" % VER, "the GitHub release body is the player part and the CurseForge link")
         tested = read(os.path.join(self.out, "TESTED.txt"))
         self.assertIn("commit=" + head, tested)
         self.assertIn("release: READY " + VER, out)
@@ -263,13 +263,13 @@ class Release(unittest.TestCase):
         code, out = self.run_release(RELEASE_PIONEERS=self.pioneers((1, "Rowan Vale")))
         self.assertEqual(code, 0, out)
         self.assertEqual(git(self.wt, "log", "-2", "--format=%s"), "Release %s: set the version\nThe Pioneer Drivers of today" % VER)
-        self.assertEqual(git(self.wt, "show", "--format=", "--name-only", "HEAD~1"), "Wuber/Core/PioneerList.lua")
-        self.assertEqual(read(os.path.join(self.wt, "Wuber/Core/PioneerList.lua")), PIONEERS % (999, '\t["EU-PvE"] = "1=rowan vale,",\n'))
+        self.assertEqual(git(self.wt, "show", "--format=", "--name-only", "HEAD~1"), "Wappi/Core/PioneerList.lua")
+        self.assertEqual(read(os.path.join(self.wt, "Wappi/Core/PioneerList.lua")), PIONEERS % (999, '\t["EU-PvE"] = "1=rowan vale,",\n'))
         self.assertIn("release: pioneer-list: new, look at the name: EU-PvE rowan vale", out)
 
     def test_a_bad_or_missing_pioneer_answer_never_stops_a_release(self):
-        path = os.path.join(self.wt, "Wuber/Core/PioneerList.lua")
-        crash = "echo half > Wuber/Core/PioneerList.lua; exit 1"
+        path = os.path.join(self.wt, "Wappi/Core/PioneerList.lua")
+        crash = "echo half > Wappi/Core/PioneerList.lua; exit 1"
         for how in (self.pioneers((1, 'Rowan"Vale')), '"%s" tools/pioneer-list.py --url http://127.0.0.1:9/' % sys.executable.replace("\\", "/"), crash):
             code, out = self.run_release(RELEASE_PIONEERS=how)
             self.assertEqual(code, 0, out)
@@ -292,7 +292,7 @@ class Release(unittest.TestCase):
         self.assertEqual(len(stops), 1, out)
         self.assertIn("local wide gate failed", stops[0])
         self.assertIn("suite=8/1", stops[0])
-        self.assertFalse(os.path.exists(os.path.join(self.out, "Wuber-%s.zip" % VER)))
+        self.assertFalse(os.path.exists(os.path.join(self.out, "Wappi-%s.zip" % VER)))
         self.assertFalse(os.path.exists(os.path.join(self.out, "TESTED.txt")))
 
     def test_hosted_failure_stops_with_one_line_naming_the_check(self):
@@ -302,7 +302,7 @@ class Release(unittest.TestCase):
         self.assertEqual(len(stops), 1, out)
         self.assertIn("hosted checks failed", stops[0])
         self.assertIn("suite (2)", stops[0])
-        self.assertFalse(os.path.exists(os.path.join(self.out, "Wuber-%s.zip" % VER)))
+        self.assertFalse(os.path.exists(os.path.join(self.out, "Wappi-%s.zip" % VER)))
 
     def test_hosted_checks_that_never_start_stop_after_the_local_gate(self):
         code, out = self.run_release("--local-wide", FAKEGH_NO_CHECKS="1")
@@ -316,10 +316,10 @@ class Release(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("not release/" + VER, out)
         git(self.wt, "switch", "-q", "release/" + VER)
-        put(os.path.join(self.wt, "Wuber/Core/Base.lua"), "dirty\n")
+        put(os.path.join(self.wt, "Wappi/Core/Base.lua"), "dirty\n")
         code, out = self.run_release()
         self.assertIn("uncommitted changes", out)
-        git(self.wt, "checkout", "--", "Wuber/Core/Base.lua")
+        git(self.wt, "checkout", "--", "Wappi/Core/Base.lua")
         git(self.wt, "rm", "-q", "docs/release-notes-%s.md" % VER)
         git(self.wt, "commit", "-qm", "drop notes")
         code, out = self.run_release()
@@ -378,7 +378,7 @@ class Release(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(self.out, "TESTED.txt")))
 
     def test_a_missing_hold_folder_is_not_a_yes(self):
-        code, out = self.run_release(WUBER_HOLD_DIR=os.path.join(self.tmp, "nowhere"))
+        code, out = self.run_release(WAPPI_HOLD_DIR=os.path.join(self.tmp, "nowhere"))
         self.assertEqual(code, 1, out)
         self.assertIn("cannot tell", self.stop_lines(out)[0])
 
@@ -398,7 +398,7 @@ class Release(unittest.TestCase):
         self.assertEqual(git(self.wt, "--git-dir", self.origin, "rev-parse", "main"), merged)
         self.assertEqual(git(self.wt, "--git-dir", self.origin, "rev-parse", "v%s^{commit}" % VER), merged, "the tag is on the merged main commit")
         self.assertEqual(git(self.wt, "rev-parse", merged + "^{tree}"), git(self.wt, "rev-parse", tested + "^{tree}"))
-        self.assertEqual(read(os.path.join(self.out, "ship", "Wuber-%s.zip.ref" % VER)).strip(), merged, "the zip is built from main")
+        self.assertEqual(read(os.path.join(self.out, "ship", "Wappi-%s.zip.ref" % VER)).strip(), merged, "the zip is built from main")
         self.assertIn("release: SHIPPED " + VER, out)
 
     def test_ship_stops_when_the_merged_tree_is_not_the_tested_tree(self):
@@ -407,7 +407,7 @@ class Release(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertIn("NOT the tested tree", self.stop_lines(out)[0])
         self.assertEqual(git(self.wt, "--git-dir", self.origin, "tag"), "", "nothing tagged")
-        self.assertFalse(os.path.exists(os.path.join(self.out, "ship", "Wuber-%s.zip" % VER)))
+        self.assertFalse(os.path.exists(os.path.join(self.out, "ship", "Wappi-%s.zip" % VER)))
 
     def test_ship_refuses_when_main_moved_after_the_test(self):
         self.assertEqual(self.run_release()[0], 0)

@@ -12,12 +12,12 @@
 --      riders asking is the same with and without the pass; a text's width is the sum of its letters' widths, the
 --      first time and every time after.
 -- Measured with tests/lib/flood_cost.lua's "count" pass (VM instructions: the same on any PC; the fake game's own
--- widget work is in them, which is why the budgets sit a fifth over today's figures and not at twice them). WUBER_FLOOD_ADDON=<a Wuber folder> measures that folder instead (the figures before a
+-- widget work is in them, which is why the budgets sit a fifth over today's figures and not at twice them). WAPPI_FLOOD_ADDON=<a Wappi folder> measures that folder instead (the figures before a
 -- change); the budgets then apply to it. Every test prints its figures.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local FC = dofile(T.dir .. "/lib/flood_cost.lua")(H)
-local OTHER = os.getenv("WUBER_FLOOD_ADDON")
+local OTHER = os.getenv("WAPPI_FLOOD_ADDON")
 if OTHER == "" then OTHER = nil end
 
 local FIRST = { "Alda", "Bryn", "Cato", "Dara", "Edda", "Faro", "Gwen", "Holt", "Ilsa", "Joss", "Kell", "Lena", "Milo", "Nora", "Odo",
@@ -34,7 +34,7 @@ end
 -- an open driver, the whole addon; the askers are players without a client
 local function openDriver(n)
 	local w = T.newWorld()
-	local d = T.driver(w, T.ANITA, { addonDirs = OTHER and { Wuber = OTHER } or nil })
+	local d = T.driver(w, T.ANITA, { addonDirs = OTHER and { Wappi = OTHER } or nil })
 	local who = names(n or ASKERS)
 	for _, name in ipairs(who) do w:addBot(name) end
 	T.settle(w)

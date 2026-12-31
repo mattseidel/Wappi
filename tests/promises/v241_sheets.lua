@@ -90,7 +90,7 @@ return function(Hunt)
 			if UI.Bug.Shown() then ctx:fail("You close Report a bug and the sheet is still up.") end
 			for _, e in ipairs(list) do
 				if e[2] and strataOf(e[2]) ~= win then
-					ctx:fail("You closed Report a bug and the " .. e[1] .. " button stays lifted above the window (a game dialog over Wuber would not cover it).", strataOf(e[2]) .. " vs " .. win)
+					ctx:fail("You closed Report a bug and the " .. e[1] .. " button stays lifted above the window (a game dialog over Wappi would not cover it).", strataOf(e[2]) .. " vs " .. win)
 				end
 			end
 		end,
@@ -110,7 +110,7 @@ return function(Hunt)
 				end
 			end
 			if rank(strataOf(f.holder)) <= rank(UI.state.win:GetFrameStrata()) then
-				ctx:fail("With Report a bug up, the sheet is not above the Wuber window.", strataOf(f.holder))
+				ctx:fail("With Report a bug up, the sheet is not above the Wappi window.", strataOf(f.holder))
 			end
 		end,
 	}
@@ -150,8 +150,8 @@ return function(Hunt)
 
 	promise{
 		id = "v241.sheets.close_and_escape",
-		text = "Report a bug always lets you out: its x closes the sheet and Wuber stays; Escape closes it too; both leave the header as it was.",
-		source = "E1-07 / r49 B (the x is lifted over the dim and still clickable); Escape closes WuberBug",
+		text = "Report a bug always lets you out: its x closes the sheet and Wappi stays; Escape closes it too; both leave the header as it was.",
+		source = "E1-07 / r49 B (the x is lifted over the dim and still clickable); Escape closes WappiBug",
 		check = function(ctx)
 			local UI = openWindow(ctx)
 			local f = openBug(ctx, UI)
@@ -160,7 +160,7 @@ return function(Hunt)
 			ctx:note("click the sheet's x")
 			ctx.me:clickOn(x) ctx:advance(1.5)
 			if UI.Bug.Shown() then ctx:fail("You click the x on Report a bug and the sheet stays up.") end
-			if not UI.IsShown() then ctx:fail("You close Report a bug with its x and Wuber closes as well.") end
+			if not UI.IsShown() then ctx:fail("You close Report a bug with its x and Wappi closes as well.") end
 			openBug(ctx, UI)
 			ctx:note("press Escape")
 			ctx.me:pressEscape() ctx:advance(1.5)
@@ -168,17 +168,17 @@ return function(Hunt)
 			if UI.state.close:GetFrameStrata() ~= UI.state.win:GetFrameStrata() then
 				ctx:fail("After Escape closed Report a bug, the window's x stays lifted above the window.")
 			end
-			-- and the header x still hides Wuber with no sheet up (Escape may have closed the window as well: open it again)
+			-- and the header x still hides Wappi with no sheet up (Escape may have closed the window as well: open it again)
 			if not UI.IsShown() then UI.Toggle(true) ctx:advance(3) end
 			if not UI.state.close:IsVisible() then ctx:na("no x on this page") end
 			ctx.me:clickOn(UI.state.close) ctx:advance(1.5)
-			if UI.IsShown() then ctx:fail("With no sheet up you click Wuber's own x and the window stays open.") end
+			if UI.IsShown() then ctx:fail("With no sheet up you click Wappi's own x and the window stays open.") end
 		end,
 	}
 
 	promise{
 		id = "v241.sheets.settings_x_guard",
-		text = "With Settings opened by the cog (not from the game's Options), Wuber's own x hides Wuber.",
+		text = "With Settings opened by the cog (not from the game's Options), Wappi's own x hides Wappi.",
 		source = "E1-01 guard (the X closes Settings only when it was opened over the game Options)",
 		check = function(ctx)
 			local UI = openWindow(ctx)
@@ -190,7 +190,7 @@ return function(Hunt)
 			if not ui.close:IsVisible() then ctx:na("no x on this page") end
 			ctx:note("click the x")
 			ctx.me:clickOn(ui.close) ctx:advance(2)
-			if UI.IsShown() then ctx:fail("Settings is open from the cog; you click Wuber's x and the window stays open.") end
+			if UI.IsShown() then ctx:fail("Settings is open from the cog; you click Wappi's x and the window stays open.") end
 		end,
 	}
 end

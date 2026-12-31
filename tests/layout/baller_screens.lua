@@ -97,7 +97,7 @@ function X.install(L, W)
 			post = function(w)
 				local bb = w.UI.trips and w.UI.trips.level and w.UI.trips.level.ballerBadge
 				if not (bb and bb:IsVisible()) then return "the Silver Badge does not show" end
-				bb.wuberTipShown = true
+				bb.wappiTipShown = true
 				w.Theme.RefreshTip(bb)
 				if w.Theme.TipOwner() ~= bb then return "the tip did not show" end
 				return true

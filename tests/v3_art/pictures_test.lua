@@ -6,7 +6,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local S = H.state
 
-local FOLDER = H.ADDONS.Wuber .. "/Media/v3/"
+local FOLDER = H.ADDONS.Wappi .. "/Media/v3/"
 local KINDS = { "plain", "picked", "field", "typing", "raised", "alert", "warn", "gold", "vig", "founder", "sheet", "float" }
 
 -- the file list of an older version: that of 2.9.0 (tests/attacks/files_290.txt), or today's without the mark (2.9.5's)
@@ -23,7 +23,7 @@ local function withList(keep, fn)
 	local left = 0
 	H.tocFiles = function(addon, ...)
 		local files, dir = real(addon, ...)
-		if addon ~= "Wuber" then return files, dir end
+		if addon ~= "Wappi" then return files, dir end
 		local out = {}
 		for _, f in ipairs(files) do if keep(f) then out[#out + 1] = f else left = left + 1 end end
 		return out, dir

@@ -68,13 +68,13 @@ end
 
 -- forget everything Draw.lua compares against, so the next draw writes it all
 local function forget(v)
-	v.wuberDrawn, v.slot.wuberDrawn = nil, nil
-	v.wuberDrawnEpoch, v.slot.wuberDrawnEpoch = nil, nil
+	v.wappiDrawn, v.slot.wappiDrawn = nil, nil
+	v.wappiDrawnEpoch, v.slot.wappiDrawnEpoch = nil, nil
 	for _, slice in ipairs({ v.slot.barFill, v.hero.glow, v.hero.rim, v.skip.fill }) do
-		slice.colour, slice.wuberPaintEpoch = nil, nil
+		slice.colour, slice.wappiPaintEpoch = nil, nil
 	end
 	for _, fs in ipairs({ v.slot.title, v.slot.sub, v.skip.label }) do
-		fs.wuberText, fs.wuberWordsEpoch = nil, nil
+		fs.wappiText, fs.wappiWordsEpoch = nil, nil
 	end
 end
 

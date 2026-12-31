@@ -56,7 +56,7 @@ test("r2900 d: help.back_returns: Back on the help page returns to the tab the s
 end)
 
 -- guard: infra, failed before because the promise pressed Escape once with the login tip sheet holding the window\'s Escape slot
-test("r2900 d: phone.escape_closes_keeps_ride: Escape closes Wuber and the ride carries on (a card over the page takes the first Escape alone)", function()
+test("r2900 d: phone.escape_closes_keeps_ride: Escape closes Wappi and the ride carries on (a card over the page takes the first Escape alone)", function()
 	holds("phone.escape_closes_keeps_ride")
 end)
 

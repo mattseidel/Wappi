@@ -1,7 +1,7 @@
 -- fixture acct3: see the facts below
--- Made by tools/hunt/anonymise.lua from a real Wuber saved-data file; other players' names are Tester01.. , free text blanked.
+-- Made by tools/hunt/anonymise.lua from a real Wappi saved-data file; other players' names are Tester01.. , free text blanked.
 -- Top-level switches and values: advertOnline=true, autoAccept=true, autoLeave=true, coach=true, fx=full, lastDest=Orgrimmar, mapPins=true, mapView=world, minimapAngle=215, minimapHidden=false, openMapHint=false, plates=true, progressReady=true, scale=1, scaleV=2, sound=true, tierSeen=2, timeValue=80000, tipPct=0, tipsOn=true
--- tips seen: 1 of 14; coach: true; last tab: not saved by Wuber (the phone opens on its own default)
+-- tips seen: 1 of 14; coach: true; last tab: not saved by Wappi (the phone opens on its own default)
 -- characters: 2; trips (rides): 20; totals.rides: 14; drive log rows: rides 0, team 0, asks 6; blocked builds: 1; peers: 4; seen drivers: 8
 -- earnings rows (paid queue entries over all characters): 0; flights learned: 2; map calibration sets: 2; milestones: 7
 return {
@@ -35,7 +35,7 @@ return {
 			["team"] = 1,
 			["wizard"] = false,
 		},
-		["wuber rocks"] = {
+		["wappi rocks"] = {
 			["badge"] = "",
 			["captain"] = "",
 			["caster"] = "-",
@@ -63,7 +63,7 @@ return {
 		["bell"] = {
 			["count"] = 0,
 			["lead"] = "",
-			["name"] = "Wuber Rocks",
+			["name"] = "Wappi Rocks",
 			["service"] = "",
 			["team"] = {},
 		},
@@ -451,7 +451,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 527,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 		},
 		[2] = {
@@ -463,7 +463,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 519,
 			["savedValue"] = 11500,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 		},
 		[3] = {
@@ -473,7 +473,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 			["unpaid"] = true,
 		},
@@ -484,7 +484,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 			["unpaid"] = true,
 		},
@@ -495,7 +495,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["unpaid"] = true,
 		},
 		[6] = {
@@ -505,7 +505,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 		},
 		[7] = {
 			["at"] = 1794963619,
@@ -516,7 +516,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["unpaid"] = true,
 		},
 		[8] = {
@@ -526,7 +526,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["unpaid"] = true,
 		},
 		[9] = {
@@ -536,7 +536,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["unpaid"] = true,
 		},
 		[10] = {
@@ -546,7 +546,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Tirisfal Glades",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 		},
 		[11] = {
@@ -560,7 +560,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["unpaid"] = true,
 		},
 		[12] = {
@@ -574,7 +574,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 		},
 		[13] = {
@@ -588,7 +588,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 528,
 			["savedValue"] = 11700,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 		},
 		[14] = {
@@ -600,7 +600,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 305,
 			["savedValue"] = 6778,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 		},
 		[15] = {
 			["at"] = 1795138103,
@@ -613,7 +613,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 162,
 			["savedValue"] = 3600,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["unpaid"] = true,
 		},
 		[16] = {
@@ -627,7 +627,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 288,
 			["savedValue"] = 6400,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 		},
 		[17] = {
@@ -637,7 +637,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Durotar",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 		},
 		[18] = {
 			["at"] = 1795182285,
@@ -646,7 +646,7 @@ return {
 			["driverKey"] = "anita lift",
 			["fromZone"] = "Durotar",
 			["price"] = 5000,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 		},
 		[19] = {
@@ -660,7 +660,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 288,
 			["savedValue"] = 6400,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["stars"] = 5,
 		},
 		[20] = {
@@ -674,7 +674,7 @@ return {
 			["price"] = 5000,
 			["saved"] = 285,
 			["savedValue"] = 6333,
-			["service"] = "Wuber",
+			["service"] = "Wappi",
 			["unpaid"] = true,
 		},
 	},

@@ -1,4 +1,4 @@
--- Wuber 2.4, chat gauntlet format: proves the chat-lines fixture schema, privacy rules and importer round-trip. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, chat gauntlet format: proves the chat-lines fixture schema, privacy rules and importer round-trip. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -10,7 +10,7 @@ end
 
 test("v24 gauntlet format: every line has a text, a channel and one of three labels, and no line is there twice", function()
 	local data = assert(loadfile(T.dir .. "/fixtures/gauntlet/chat-lines.lua"))()
-	eq(data.format, "wuber-gauntlet-1", "fixture format")
+	eq(data.format, "wappi-gauntlet-1", "fixture format")
 	ok(type(data.lines) == "table" and #data.lines > 0, "fixture has lines")
 
 	local seen = {}
@@ -116,7 +116,7 @@ test("v24 gauntlet format: the importer reads JSON and JSONL, drops doubles and 
 
 	local rendered = lib.render(entries)
 	local loaded = assert(loadstring(rendered))()
-	eq(loaded.format, "wuber-gauntlet-1", "rendered format")
+	eq(loaded.format, "wappi-gauntlet-1", "rendered format")
 	eq(#loaded.lines, #entries, "rendered line count")
 	for i = 1, #entries do
 		eq(loaded.lines[i].n, entries[i].n, "round-trip n " .. i)

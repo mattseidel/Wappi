@@ -32,21 +32,21 @@ end
 
 local function plain(t) return (tostring(t or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
 
--- a client whose game and Wuber are in loc (the language pack, the saved test switch on), or English (nil)
+-- a client whose game and Wappi are in loc (the language pack, the saved test switch on), or English (nil)
 -- (coachDone: the guide card has been seen, so it is not over the screen a probe reads)
 local function client(w, name, class, loc, spot, coachNew)
 	-- (the layout check's game window: 1920x1080 at UI scale 1, 768 units high)
 	local opts = { spot = spot or "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI,
-		saved = { Wuber = { coach = not coachNew or nil } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
+		saved = { Wappi = { coach = not coachNew or nil } }, screenW = 1920 / 1080 * 768, screenH = 768, physW = 1920, physH = 1080 }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
-		opts.saved.Wuber.languageTest = true
+		opts.saved.Wappi.languageTest = true
 		opts.prepare = function(env) env.GetLocale = function() return loc end end
 	end
 	local c = w:addClient(name, opts)
 	T.settle(w)
-	eq(c.W.Locale.Code(), loc or "enUS", "the language Wuber shows")
+	eq(c.W.Locale.Code(), loc or "enUS", "the language Wappi shows")
 	return c
 end
 
@@ -55,15 +55,15 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 -- one control as the player sees it: its width, its words, whether they are cut or run out of it or off its card
 local function read(name, b, lab, card)
 	local br, lr = H.rect(b), H.rect(lab)
-	-- cut: the layout check's own rule (tests/layout/engine.lua): the game says the string is cut short (and Wuber did not cut
+	-- cut: the layout check's own rule (tests/layout/engine.lua): the game says the string is cut short (and Wappi did not cut
 	-- it on purpose), or it was laid out before its font loaded
 	local okT, isT = pcall(lab.IsTruncated, lab)
 	local tr = H.truncation(lab)
-	local cut = (tr and tr.stale and "stale") or (okT and isT and not rawget(lab, "wuberEllipsis") and "cut") or nil
+	local cut = (tr and tr.stale and "stale") or (okT and isT and not rawget(lab, "wappiEllipsis") and "cut") or nil
 	local out = { name = name, w = b:GetWidth(), text = plain(lab:GetText()), cut = cut, shown = H.visible(b) }
-	out.info = ("[size %s of %s, room %s, game width %s, lines %s]"):format(tostring(lab.wuberPx), tostring(lab.wuberBase),
+	out.info = ("[size %s of %s, room %s, game width %s, lines %s]"):format(tostring(lab.wappiPx), tostring(lab.wappiBase),
 		tostring(H.textRoom(lab) and math.floor(H.textRoom(lab)) or "-"), tostring(math.floor(tonumber(lab:GetStringWidth()) or 0)),
-		tostring(lab.wuberLines or "-"))
+		tostring(lab.wappiLines or "-"))
 	if br and lr and lr.w and lr.w > 0 and (lab:GetNumPoints() or 0) < 2 then
 		out.spill = lr.l < br.l - 0.5 or lr.l + lr.w > br.l + br.w + 0.5
 	end
@@ -206,7 +206,7 @@ PROBES[#PROBES + 1] = { name = "bird Book", run = function(loc)
 	w:advance(10)
 	W.drivers = W.drivers or {}
 	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3,
-		service = "Wuber", heard = r.env.GetTime() }
+		service = "Wappi", heard = r.env.GetTime() }
 	w:advance(5)
 	w:openTaxiMap(r, NODES)
 	w:advance(1)
@@ -336,10 +336,10 @@ local function hideThem(loc)
 		local e = H.effScale(lab)
 		local ww, wh = (tonumber(lab:GetStringWidth()) or 0) * e, (tonumber(lab:GetStringHeight()) or 0) * e
 		local cy = lr and (lr.b + lr.h / 2)
-		out = { text = plain(lab:GetText()), b = br, no = nor, lines = lab.wuberLines }
+		out = { text = plain(lab:GetText()), b = br, no = nor, lines = lab.wappiLines }
 		if lr then out.words = { l = lr.l, r = lr.l + ww, b = cy - wh / 2, t = cy + wh / 2 } end
 		local okT, isT = pcall(lab.IsTruncated, lab)
-		out.cut = okT and isT and not rawget(lab, "wuberEllipsis")
+		out.cut = okT and isT and not rawget(lab, "wappiEllipsis")
 	end
 	T.clean(w)
 	return out
@@ -386,7 +386,7 @@ test("fit handbuilt: in every language the crew offer that names a blocked playe
 			d.W.Drive.db.blocklist["wilhelmina thunderstrike"] = { reason = "you left without paying last time", at = "1" }
 			d.W.UI.CrewOffer("Wilhelmina Thunderstrike", "")
 			w:advance(0.5)
-			local f = d.env.WuberCrewOffer
+			local f = d.env.WappiCrewOffer
 			local t, y = H.rect(f.text), H.rect(f.yes)
 			local foot = t.b + t.h - (tonumber(f.text:GetStringHeight()) or 0) * H.effScale(f.text) -- the last line's
 			if f.text:IsTruncated() == true then bad[#bad + 1] = (loc or "enUS") .. ": cut: " .. f.text:GetText() end
@@ -414,13 +414,13 @@ test("fit handbuilt: in every language the crew offer's words begin under its ti
 				d.W.Drive.db.blocklist["wilhelmina thunderstrike"] = o[2] and { reason = "you left without paying last time", at = "1" } or nil
 				d.W.UI.CrewOffer(o[1], "")
 				w:advance(0.5)
-				local f = d.env.WuberCrewOffer
+				local f = d.env.WappiCrewOffer
 				local a, t = H.rect(f.title), H.rect(f.text)
 				local what = (loc or "enUS") .. ": " .. o[1] .. (o[2] and ", blocked" or "")
-				if o[1] ~= "Bo Li" then ok(f.title.wuberWrapped, what .. ": setup, two lines") end
+				if o[1] ~= "Bo Li" then ok(f.title.wappiWrapped, what .. ": setup, two lines") end
 				if a.b < t.b + t.h then bad[#bad + 1] = ("%s: the title ends at %.1f, the words begin at %.1f"):format(what, a.b, t.b + t.h) end
 				local _, _, _, _, y = f.text:GetPoint(1)
-				if not f.title.wuberWrapped and y ~= -72 then bad[#bad + 1] = ("%s: one line, and the words moved to %.1f"):format(what, y) end
+				if not f.title.wappiWrapped and y ~= -72 then bad[#bad + 1] = ("%s: one line, and the words moved to %.1f"):format(what, y) end
 			end
 			T.clean(w)
 		end)

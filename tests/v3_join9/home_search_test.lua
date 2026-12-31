@@ -17,7 +17,7 @@ test("v3 home: the page scrolls from the lower edge of the head on, and its firs
 		if listed then
 			for i = 1, 12 do
 				local name = "Driver" .. string.char(64 + i) .. " Lift"
-				W.drivers[name:lower()] = { name = name, key = name:lower(), dest = i % 2 == 0 and "Undercity" or "Ratchet", price = 10000 + i, state = "open", team = 3, service = "Wuber", heard = r.env.GetTime() }
+				W.drivers[name:lower()] = { name = name, key = name:lower(), dest = i % 2 == 0 and "Undercity" or "Ratchet", price = 10000 + i, state = "open", team = 3, service = "Wappi", heard = r.env.GetTime() }
 			end
 		end
 		W.UI.Toggle(true)

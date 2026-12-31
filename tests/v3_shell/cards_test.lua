@@ -58,7 +58,7 @@ test("v3 shell cards: Heard in chat and a driver under the mouse are the look's 
 	local row = UI.state.cards["zed"]
 	ok(H.visible(row) and s.rows.bg == nil and not (row.card and row.card:IsShown()), "a driver at rest has no card")
 	c:hoverOn(row)
-	local lit = row.card and row.card.wuberSurface
+	local lit = row.card and row.card.wappiSurface
 	ok(lit and H.visible(row.card), "the driver under the mouse has one")
 	plain(Th, { bg = lit.fill, IsShown = function() return true end, card = row.card }, "the driver under the mouse")
 	lined(Th, lit, "the driver under the mouse")

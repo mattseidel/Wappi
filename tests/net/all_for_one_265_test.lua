@@ -78,7 +78,7 @@ local function sentTo(w, from, target, kind, since)
 	local n = 0
 	for i = (since or 0) + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == from and e.prefix == "WUBER" and e.chatType == "WHISPER" and e.result == 0 and e.target == target
+		if e.from == from and e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.result == 0 and e.target == target
 			and (e.text == kind or e.text:find("^" .. kind .. "~")) then
 			n = n + 1
 		end
@@ -487,8 +487,8 @@ end)
 -- only she gave. Swept seeds 1 to 12 with both kinds of random numbers (this PC's and the hosted runners'): no Lua error,
 -- liars caught in every run, no honest driver ever; rows for names that never drove at 90 s 0 to 56% a run, 10 to 25% on
 -- average (the home design of 2.6.5 before turns: 7 to 9%). Seed 1: 36% here, none on the hosted runners; the check is
--- the worst share seen, so a change that lets liars further in fails it. WUBER_TURN_LIAR_SEED=n runs another seed.
-local TURN_LIAR_SEED = tonumber(os.getenv("WUBER_TURN_LIAR_SEED")) or 1
+-- the worst share seen, so a change that lets liars further in fails it. WAPPI_TURN_LIAR_SEED=n runs another seed.
+local TURN_LIAR_SEED = tonumber(os.getenv("WAPPI_TURN_LIAR_SEED")) or 1
 
 test("all for one: liars' scene asking in turn: liars are caught by the rider's own checks, no honest driver is", function()
 	local Swarm = dofile(T.dir .. "/lib/swarm.lua")(T.H)
@@ -514,7 +514,7 @@ local function loseNext(w, from, to, kinds, n)
 	local real = w.sendAddon
 	local lost = {}
 	function w.sendAddon(self, client, prefix, text, chatType, target)
-		if n > 0 and prefix == "WUBER" and chatType == "WHISPER" and client.player and client.player.name == from and type(target) == "string"
+		if n > 0 and prefix == "WAPPI" and chatType == "WHISPER" and client.player and client.player.name == from and type(target) == "string"
 			and (target:match("^([^%-]+)") or target) == to and kinds[text:match("^([^~]*)")] then
 			n = n - 1
 			lost[#lost + 1] = self.time
@@ -588,7 +588,7 @@ end)
 local function lockFor(w, from, secs)
 	local real, untilAt, lost = w.sendAddon, w.time + secs, {}
 	function w.sendAddon(self, client, prefix, text, chatType, target)
-		if self.time < untilAt and prefix == "WUBER" and chatType == "WHISPER" and client.player and client.player.name == from then
+		if self.time < untilAt and prefix == "WAPPI" and chatType == "WHISPER" and client.player and client.player.name == from then
 			lost[#lost + 1] = self.time
 			return 0
 		end
@@ -743,7 +743,7 @@ test("all for one T2: with turns on, a rider who lists one driver still walks th
 	local qs, most = {}, 0
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == TESTCHAR and e.prefix == "WUBER" and e.chatType == "WHISPER" and e.text:find("^Q~") and type(e.target) == "string"
+		if e.from == TESTCHAR and e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.text:find("^Q~") and type(e.target) == "string"
 			and (e.target:find("Away") or e.target:find("Bee Starter")) and e.at <= (foundTime or math.huge) then
 			qs[#qs + 1] = e.at
 		end
@@ -810,7 +810,7 @@ local function kindsTo(w, from, target, since)
 	local out = { D = 0, Z = 0, M = 0, X = 0, all = 0 }
 	for i = (since or 0) + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == from and e.prefix == "WUBER" and e.chatType == "WHISPER" and e.result == 0 and e.target == target then
+		if e.from == from and e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.result == 0 and e.target == target then
 			local k = e.text:match("^(%u)")
 			if k then out[k] = (out[k] or 0) + 1 end
 			out.all = out.all + 1

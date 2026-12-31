@@ -1,4 +1,4 @@
--- (3.0.0) The right sum stands in the open trade: under the trade window and on the ride's page Wuber says only what is left to do, the click on
+-- (3.0.0) The right sum stands in the open trade: under the trade window and on the ride's page Wappi says only what is left to do, the click on
 -- Trade. A copper more or less and it says again what to type. Only words: nothing in the trade is touched. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H

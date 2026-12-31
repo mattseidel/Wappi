@@ -182,7 +182,7 @@ test("v3 rebuild: a size a column, row or grid gave a part is never taken for it
 			local what = name .. (opts.scroll and " (scrolling)" or "") .. ": "
 			eq(shown .. "/" .. full, shown2 .. "/" .. full2, what .. "as tall as a fresh one")
 			for i, part in ipairs(p) do
-				if q[i].wuberIn then eq(at(page, part), at(page2, q[i]), what .. "part " .. i) end
+				if q[i].wappiIn then eq(at(page, part), at(page2, q[i]), what .. "part " .. i) end
 			end
 			T.clean(w)
 		end

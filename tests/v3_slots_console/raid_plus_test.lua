@@ -6,7 +6,7 @@ local P, R = X.P, X.R
 local LEAD, CAP, SECOND = "Lea Dorn", T.CAL, T.BEA
 local AWAY = { "Raider Ra", "Raider Rb", "Raider Rc" }
 
--- a raid of ten: a Warlock with assist runs the summons, a second Warlock has Wuber too, three raiders are far away
+-- a raid of ten: a Warlock with assist runs the summons, a second Warlock has Wappi too, three raiders are far away
 local function scene(o)
 	o = o or {}
 	local w = T.newWorld()
@@ -102,7 +102,7 @@ for _, view in ipairs({ { "narrow" }, { "wide", wide = true } }) do
 			local want
 			for _, f in ipairs(s.d.widgets) do
 				local st = H.state[f]
-				if f.add == b or (type(b.wuberOffer) == "table") then want = b.wuberOffer and b.wuberOffer.arg and b.wuberOffer.arg.name end
+				if f.add == b or (type(b.wappiOffer) == "table") then want = b.wappiOffer and b.wappiOffer.arg and b.wappiOffer.arg.name end
 			end
 			local x, y = s:middle(b)
 			local had = {}

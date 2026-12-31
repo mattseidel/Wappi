@@ -1,4 +1,4 @@
--- Round 8 (Wuber 2.3.0), agent C (rider): the folded rider UI of every new feature, on the
+-- Round 8 (Wappi 2.3.0), agent C (rider): the folded rider UI of every new feature, on the
 -- Net/Drive stubs (W.Bounty, W.Passphrase, W.FounderSummon replaced per test).
 -- Test names start "r8 c:". Loaded by run.lua with the module tests' helpers.
 --   Two clients (SPEC7 8.2, "r8 c e2e:"): the PvP warning on Confirm from a real beacon, the
@@ -82,12 +82,12 @@ test("r8 c: confirm - the dial with its words, the route header, all inside the 
 	r.W.DestHere = function() return "Orgrimmar", { name = "Orgrimmar", kind = "city" } end
 	local s = show(w, r, "confirm", "mia runner")
 	ok(H.visible(s.dial), "the dial: " .. texts(r))
-	eq(s.dial.verdict.wuberText, "Summon wins by about 9 min", "the verdict")
+	eq(s.dial.verdict.wappiText, "Summon wins by about 9 min", "the verdict")
 	ok(has(r, "Net " .. G("27" .. SI) .. " vs flying", true), "the pill's words under it: " .. texts(r))
-	ok(H.visible(s.route) and s.route.from.wuberText == "Orgrimmar" and s.route.to.wuberText == "Undercity", "the route header")
+	ok(H.visible(s.route) and s.route.from.wappiText == "Orgrimmar" and s.route.to.wappiText == "Undercity", "the route header")
 	ok(apart(R(s.route), R(s.back)), "clear of the back button")
 	ok(inside(R(s.dial), R(s.column)), "the dial inside the page")
-	ok(H.visible(r.env.WuberRequestButton), "the secure Request button over its pill")
+	ok(H.visible(r.env.WappiRequestButton), "the secure Request button over its pill")
 	-- no flying data: the old look
 	r.W.FlightCost = function() return nil end
 	r.W.TravelSaved = function() return nil end
@@ -104,8 +104,8 @@ test("r8 c: confirm - PvP card per level; dial + PvP fit 544", function()
 	local s = show(w, r, "confirm", "mia runner")
 	forgiveArt(w)
 	ok(H.visible(s.danger), "the danger card")
-	eq(s.danger.head.wuberText, "Danger at the landing spot", "head")
-	eq(s.danger.body.wuberText, "Mia's crew fought enemy players 2 min ago. You may land in a fight.", "level 2")
+	eq(s.danger.head.wappiText, "Danger at the landing spot", "head")
+	eq(s.danger.body.wappiText, "Mia's crew fought enemy players 2 min ago. You may land in a fight.", "level 2")
 	ok(has(r, "Pay 50s when you land", true), "what to pay: " .. texts(r))
 	ok(apart(R(s.route), R(s.title)) and apart(R(s.route), R(s.back)), "the route header clear")
 	-- every block inside the sheet, above the Request pill, none on another
@@ -122,12 +122,12 @@ test("r8 c: confirm - PvP card per level; dial + PvP fit 544", function()
 	d.danger, d.dangerSecs = 1, 30
 	r.W.UI.Refresh(true)
 	w:advance(1)
-	eq(s.danger.body.wuberText, "Enemy players were seen near the summon spot.", "level 1")
+	eq(s.danger.body.wappiText, "Enemy players were seen near the summon spot.", "level 1")
 	-- the beacon's raw "l:s" form
 	d.danger, d.dangerSecs = "2:300", nil
 	r.W.UI.Refresh(true)
 	w:advance(1)
-	eq(s.danger.body.wuberText, "Mia's crew fought enemy players 5 min ago. You may land in a fight.", "D field 18 form")
+	eq(s.danger.body.wappiText, "Mia's crew fought enemy players 5 min ago. You may land in a fight.", "D field 18 form")
 	d.danger = 0
 	r.W.UI.Refresh(true)
 	w:advance(1)
@@ -180,7 +180,7 @@ test("r8 c: found - the passphrase (2.3.0 drivers only), the gold ring for a gen
 	r.W.ride.ritual = { phase = "c", danger = 2, need = 2 }
 	r.W.UI.Refresh(true)
 	w:advance(1)
-	ok(H.visible(s.alert) and s.alert.head.wuberText == "Danger at the landing spot", "the PvP line on Found: " .. texts(r))
+	ok(H.visible(s.alert) and s.alert.head.wappiText == "Danger at the landing spot", "the PvP line on Found: " .. texts(r))
 	forgiveArt(w)
 	clean(w)
 end)
@@ -320,7 +320,7 @@ test("r8 c: round 9 Y2 - the empty Home: usual hours from real times, the bell a
 	if W.UI.EndCoach then W.UI.EndCoach(); w:advance(0.5) end
 	r:clickOn(e.more)
 	w:advance(0.5)
-	ok(H.visible(e.bountyGo) and e.bountyGo.title:GetText() == "Ask for a summon" and e.bountyGo.wuberShown.arg == "Undercity", "a bounty for it")
+	ok(H.visible(e.bountyGo) and e.bountyGo.title:GetText() == "Ask for a summon" and e.bountyGo.wappiShown.arg == "Undercity", "a bounty for it")
 	ok(H.visible(e.ping) and H.visible(e.why), "ping and why stay under More")
 	for _, f in ipairs({ e.title, e.line, e.more, e.bountyGo, e.ping, e.why }) do
 		ok(inside(R(f), R(s.clip)), "inside the list (folded): " .. tostring(f.GetText and f:GetText() or (f.title and f.title:GetText()) or "More"))
@@ -335,7 +335,7 @@ test("r8 c: round 9 Y2 - the empty Home: usual hours from real times, the bell a
 	ok(has(r, "Nobody goes there yet. Drivers see what you'd like to pay.", true) and r:button("Ask for a summon · 1g"), "its bounty card: " .. texts(r))
 	W.UI.SetSearch("")
 	w:advance(1)
-	-- no pattern (rides spread over the day) but drivers seen: when Wuber last saw one
+	-- no pattern (rides spread over the day) but drivers seen: when Wappi last saw one
 	for i = 1, 5 do
 		local d = r.env.date("*t", stamp - i * 86400)
 		d.hour = i * 4
@@ -382,11 +382,11 @@ test("r8 c: 2.3.2 B6 - no bounty offer for the place you stand in", function()
 	if W.UI.EndCoach then W.UI.EndCoach(); w:advance(0.5) end
 	r:clickOn(e.more)
 	w:advance(0.5)
-	ok(H.visible(e.bountyGo) and e.bountyGo.wuberShown.arg == "Undercity", "away from Undercity: the offer is there")
+	ok(H.visible(e.bountyGo) and e.bountyGo.wappiShown.arg == "Undercity", "away from Undercity: the offer is there")
 	W.AlreadyAt = function(place) return place == "Undercity" and "Undercity" or nil end
 	W.UI.Refresh(true)
 	w:advance(1)
-	ok(H.visible(e.bountyGo) and e.bountyGo.wuberShown.arg ~= "Undercity", "standing in Undercity: no bounty offer for Undercity")
+	ok(H.visible(e.bountyGo) and e.bountyGo.wappiShown.arg ~= "Undercity", "standing in Undercity: no bounty offer for Undercity")
 	clean(w)
 end)
 
@@ -408,7 +408,7 @@ test("r8 c: 2.3.2 B4 - Home while open as a driver: the line, what riders see, a
 	ok(line:find("Riders see you in Orgrimmar for 50s", 1, true), "the line: " .. line)
 	ok(not line:find("last saw", 1, true) and not line:find("Last driver", 1, true), "no 'last saw a driver'")
 	ok(not H.visible(e.ping) and not H.visible(e.watch) and not H.visible(e.bountyGo), "no ping, bell or bounty")
-	ok(e.own.wuberTip, "a tooltip")
+	ok(e.own.wappiTip, "a tooltip")
 	-- a tap goes to the Drive tab
 	local went
 	UI.SelectTab = function(name) went = name return true end
@@ -428,7 +428,7 @@ test("r8 c: 2.3.2 B4 - Home while open as a driver: the line, what riders see, a
 	ok(not H.visible(e.page), "not the empty state")
 	local own = s.parts.own
 	ok(H.visible(own) and own.title:GetText() == "You're open as a driver" and own.sub:GetText() == "Orgrimmar · 50s · open", "the row: " .. tostring(own.title:GetText()) .. " / " .. tostring(own.sub:GetText()))
-	ok(own.wuberTip, "the row's tooltip")
+	ok(own.wappiTip, "the row's tooltip")
 	went = nil
 	own:Click()
 	eq(went, "Drive", "the row -> Drive")
@@ -459,7 +459,7 @@ test("r19 c: F3 - folded Confirm with the flight card and a danger warning: both
 	Fit.expect(T, r, s.column, { kinds = { "inside", "truncated" } })
 	ok(H.visible(s.danger) and s.danger.head:GetText() == "Danger at the landing spot" and s.danger.body:GetText():find("fought enemy players"), "danger words kept")
 	-- (3.0.0: with no room for its card, "About this driver" is in the tooltip of the driver's card)
-	ok(H.visible(s.about) or s.card.wuberTip.text(s.card):find("Your first ride with Mia", 1, true), "About this driver is lost: " .. texts(r))
+	ok(H.visible(s.about) or s.card.wappiTip.text(s.card):find("Your first ride with Mia", 1, true), "About this driver is lost: " .. texts(r))
 	ok(H.visible(s.pay), "the how-you-pay row: " .. texts(r))
 	ok(H.visible(s.request), "Request")
 	local blocks = { s.dial, s.card, s.danger, s.pay, s.request }
@@ -567,15 +567,15 @@ local function same(a, b, what)
 end
 
 -- screen units per window unit (the window's scale), and the side pane's left edge on screen
-local function unit(r) return R(r.env.WuberFrame).w / r.env.WuberFrame:GetWidth() end
-local function sideLeft(r) return R(r.env.WuberFrame).l + 360 * unit(r) end
+local function unit(r) return R(r.env.WappiFrame).w / r.env.WappiFrame:GetWidth() end
+local function sideLeft(r) return R(r.env.WappiFrame).l + 360 * unit(r) end
 local function errs(w, r)
 	return " [errors: " .. table.concat(w.errors or {}, " / ") .. ((r and r.W.lastError) and (" / last: " .. r.W.lastError) or "") .. "]"
 end
 
 -- the left (primary) pane of the window: x from its left edge to 360
 local function inLeft(r, f)
-	local win = R(r.env.WuberFrame)
+	local win = R(r.env.WappiFrame)
 	local a = R(f)
 	return a.l >= win.l - 0.5 and a.l + a.w <= sideLeft(r) + 0.5
 end
@@ -593,15 +593,15 @@ test("r8 c: unfolded ride - drivers left from y 16, Home's map in the side pane 
 	ok(not UI.Fold.IsUnfolded(), "folded (its choice)")
 	local clipF = R(s.clip) -- (3.0.0: folded, the drivers have the whole page and there is no map strip over them)
 	ok(not (s.map and H.visible(s.map)), "no map strip folded")
-	local win = R(r.env.WuberFrame)
+	local win = R(r.env.WappiFrame)
 	UI.Fold.Toggle()
 	w:advance(1)
 	ok(UI.Fold.IsUnfolded(), "unfolded")
-	eq(r.env.WuberFrame:GetWidth(), 720, "720 wide")
+	eq(r.env.WappiFrame:GetWidth(), 720, "720 wide")
 	ok(s.holder and s.map:GetParent() == s.holder, "Home's map is in the side pane" .. errs(w, r))
 	-- (3.0.0: the map lies on a card of its own in the pane, with the page's own margin at the window's edge)
 	local mapR, u = R(s.map), unit(r)
-	local left, right = (mapR.l - sideLeft(r)) / u, (win.l + R(r.env.WuberFrame).w - mapR.l - mapR.w) / u
+	local left, right = (mapR.l - sideLeft(r)) / u, (win.l + R(r.env.WappiFrame).w - mapR.l - mapR.w) / u
 	ok(left >= 0 and left <= 24 and right >= 8 and right <= 24, ("the map stands clear in its pane: %.1f and %.1f beside it"):format(left, right))
 	ok(s.map:GetWidth() >= 328 and s.map:GetHeight() >= 450, ("the map fills the pane: %.0f x %.0f"):format(s.map:GetWidth(), s.map:GetHeight()))
 	ok(R(s.map).l >= sideLeft(r) - 0.5, "on the right")
@@ -634,11 +634,11 @@ test("r8 c: unfolded confirm - the map and About this driver right, Request left
 	ok(side.holder and s.map:GetParent() == side.holder, "Confirm's map in the side pane")
 	-- (2.3.2, I29) About this driver never over the map; the ride count stands under the driver, so About leaves it out
 	-- (3.0.0: beside the flight card its words are in the tooltip of the driver's card)
-	local function about() return H.visible(s.about) and s.about.sub:GetText() or tostring(s.card.wuberTip.text(s.card)):match("\n\n(.*)$") end
+	local function about() return H.visible(s.about) and s.about.sub:GetText() or tostring(s.card.wappiTip.text(s.card)):match("\n\n(.*)$") end
 	ok(not H.visible(s.about) or inLeft(r, s.about), "About this driver left, not over the map")
 	ok(H.visible(s.again) and s.again.label:GetText() == "2nd ride with Mia", "rides with you, under the driver")
 	eq(about(), "No clickers needed", "no fare line with fewer than 3 drivers")
-	ok(H.visible(r.env.WuberRequestButton) and inLeft(r, r.env.WuberRequestButton) and inLeft(r, s.request), "Request stays left")
+	ok(H.visible(r.env.WappiRequestButton) and inLeft(r, r.env.WappiRequestButton) and inLeft(r, s.request), "Request stays left")
 	ok(inLeft(r, s.card) and inLeft(r, s.column), "the booking page left")
 	-- (round 9, S9) the line stays under the verdict as folded (no separate pill); one header row
 	-- (back + route); no grab handle in two panes
@@ -726,7 +726,7 @@ local function online(c)
 	c.world:advance(3)
 end
 
--- Wuber on 2.3.0, the window folded and open
+-- Wappi on 2.3.0, the window folded and open
 local function appRider(w, opts)
 	local r = T.rider(w, TESTCHAR, opts or {})
 	r.W.VERSION = "2.3.0"
@@ -766,7 +766,7 @@ test("r8 c: unfolded Wrapped - the slide on the left, the month as a list on the
 	ok(H.visible(st) and inLeft(r, st), "the slide on the left")
 	ok(sum and H.visible(sum), "the month list on the right")
 	ok(R(sum).l >= sideLeft(r) - 0.5, "in the side pane")
-	eq(sum.rows[1].title.wuberText, "4 summons", "row 1")
+	eq(sum.rows[1].title.wappiText, "4 summons", "row 1")
 	ok(#r:findText("in short", false, true) > 0, "its head: " .. texts(r))
 	sum.rows[3]:Click()
 	w:advance(0.5)
@@ -784,7 +784,7 @@ test("r8 c: unfolded Wrapped - the slide on the left, the month as a list on the
 end)
 
 ---------------------------------------------------------------------------
--- The app opens on the pay screen (the author's test 18 Nov #1: "Wuber didn't open for the passenger
+-- The app opens on the pay screen (the author's test 18 Nov #1: "Wappi didn't open for the passenger
 -- when he got there"): arrived with a fare due, once per ride; not when paid or free; not in
 -- combat (after it); an open window is left alone; the driver's trade opens it too.
 ---------------------------------------------------------------------------

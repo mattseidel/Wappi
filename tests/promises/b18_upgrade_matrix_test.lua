@@ -3,7 +3,7 @@
 -- ONE-PAGE DESIGN
 --
 -- 1. What it models
---    Historical WuberDB shapes built by hand:
+--    Historical WappiDB shapes built by hand:
 --      * v1_early   (v1.x / early 2.0): pre-progressReady, pre-totals, pre-advanced; basic buyer
 --                   fields, rides without paidOnly/flightExact, basic char driver table.
 --      * v2_prepaid (v2.1 / v2.2): progressReady=true, totals without paidOnly + mix of paid and
@@ -12,9 +12,9 @@
 --      * v24_curr   (v2.4.x current): advanced, theme, fx, timeValue, heardSellers, showNotes,
 --                   full char table.
 --    Edge, partial, wrong-typed, and hostile shapes:
---      * fresh_nil      (WuberDB = nil) and fresh_empty (WuberDB = {}).
+--      * fresh_nil      (WappiDB = nil) and fresh_empty (WappiDB = {}).
 --      * partial_trunc  (partial char, partial totals, truncated ride entries).
---      * wrong_root     (WuberDB = 42, non-table root).
+--      * wrong_root     (WappiDB = 42, non-table root).
 --      * wrong_types    (numbers/strings/booleans where tables expected; invalid fx/theme/
 --                        timeValue/booleans).
 --      * hostile_huge   (500 rides, 500 favs, 500 extra keys).
@@ -29,9 +29,9 @@
 --    (a) No Lua error (W.errorLog empty) and no taint violation (w.violations empty, H.taint.scan).
 --    (b) No data lost that the current version would have kept (rides, favs, player prefs, char
 --        settings, notes, drive.log, extra keys).
---    (c) Migration is idempotent (WuberDB after 2nd load equals WuberDB after 1st load).
+--    (c) Migration is idempotent (WappiDB after 2nd load equals WappiDB after 1st load).
 --    (d) Defaults fill in missing/invalid keys without overwriting valid player-set values.
---    (e) Nothing grows without bound across 50 reloads (total entry count in WuberDB stays bounded).
+--    (e) Nothing grows without bound across 50 reloads (total entry count in WappiDB stays bounded).
 --    (f) Login memory budget is not changed by old data (collectgarbage("count") delta vs fresh DB
 --        stays within budget).
 --
@@ -412,7 +412,7 @@ test("b18_upgrade_matrix: (a) every historical and hostile shape loads, reloads 
 	for _, entry in ipairs(MATRIX) do
 		local w = newWorld({ realm = H.FOUNDER_REALM })
 		local raw = entry.make()
-		local saved = raw ~= nil and { Wuber = raw } or nil
+		local saved = raw ~= nil and { Wappi = raw } or nil
 		local r = rider(w, RIDER_NAME, { saved = saved })
 		local d = driver(w, DRIVER_NAME, { saved = copyTable(saved) })
 		settle(w)
@@ -451,7 +451,7 @@ test("b18_upgrade_matrix: (b) no data lost that the current version would have k
 	-- v1_early -> totals rebuilt from rides, char price/service kept, simpleNote set
 	do
 		local w = newWorld({ realm = H.FOUNDER_REALM })
-		local d = driver(w, DRIVER_NAME, { saved = { Wuber = shapeV1Early() } })
+		local d = driver(w, DRIVER_NAME, { saved = { Wappi = shapeV1Early() } })
 		settle(w)
 		local db = d.W.db
 		eq(#db.rides, 2, "v1 rides kept")
@@ -469,7 +469,7 @@ test("b18_upgrade_matrix: (b) no data lost that the current version would have k
 	-- v2_prepaid -> unpaid ride excluded from rebuilt totals, old totals kept in totalsOld
 	do
 		local w = newWorld({ realm = H.FOUNDER_REALM })
-		local d = driver(w, DRIVER_NAME, { saved = { Wuber = shapeV2PrePaid() } })
+		local d = driver(w, DRIVER_NAME, { saved = { Wappi = shapeV2PrePaid() } })
 		settle(w)
 		local db = d.W.db
 		eq(db.totals.paidOnly, true, "v2 totals migrated to paidOnly")
@@ -485,7 +485,7 @@ test("b18_upgrade_matrix: (b) no data lost that the current version would have k
 	-- v23_pre24 -> drive.log, notes, newsSeen, flightSaved kept
 	do
 		local w = newWorld({ realm = H.FOUNDER_REALM })
-		local d = driver(w, DRIVER_NAME, { saved = { Wuber = shapeV23Pre24() } })
+		local d = driver(w, DRIVER_NAME, { saved = { Wappi = shapeV23Pre24() } })
 		settle(w)
 		local db = d.W.db
 		eq(db.notes[H.key(BOB)].text, "Fast summon", "v23 notes kept")
@@ -498,7 +498,7 @@ test("b18_upgrade_matrix: (b) no data lost that the current version would have k
 	-- hostile_keys -> unknown future key preserved, bogus ruleset not trusted
 	do
 		local w = newWorld({ realm = H.FOUNDER_REALM })
-		local d = driver(w, DRIVER_NAME, { saved = { Wuber = shapeHostileKeys() } })
+		local d = driver(w, DRIVER_NAME, { saved = { Wappi = shapeHostileKeys() } })
 		settle(w)
 		local db = d.W.db
 		ok(type(db.futureUnknownKey) == "table" and db.futureUnknownKey.keepMe == 123, "unknown extra key kept")
@@ -512,7 +512,7 @@ test("b18_upgrade_matrix: (c) migration is idempotent (loading twice equals load
 	for _, entry in ipairs(MATRIX) do
 		local w = newWorld({ realm = H.FOUNDER_REALM })
 		local raw = entry.make()
-		local saved = raw ~= nil and { Wuber = raw } or nil
+		local saved = raw ~= nil and { Wappi = raw } or nil
 		local c = driver(w, DRIVER_NAME, { saved = saved })
 		settle(w)
 		local snap1 = copyTable(c.W.db)
@@ -531,7 +531,7 @@ test("b18_upgrade_matrix: (d) defaults fill in missing/invalid keys without over
 	-- Player-set values in v24_curr must survive untouched
 	do
 		local w = newWorld({ realm = H.FOUNDER_REALM })
-		local d = driver(w, DRIVER_NAME, { saved = { Wuber = shapeV24Current() } })
+		local d = driver(w, DRIVER_NAME, { saved = { Wappi = shapeV24Current() } })
 		settle(w)
 		local db = d.W.db
 		local ch = d.W.Char()
@@ -561,7 +561,7 @@ test("b18_upgrade_matrix: (d) defaults fill in missing/invalid keys without over
 	-- Wrong-typed values are repaired to valid defaults
 	do
 		local w = newWorld({ realm = H.FOUNDER_REALM })
-		local d = driver(w, DRIVER_NAME, { saved = { Wuber = shapeWrongTypes() } })
+		local d = driver(w, DRIVER_NAME, { saved = { Wappi = shapeWrongTypes() } })
 		settle(w)
 		local db = d.W.db
 		eq(type(db.chars), "table", "chars repaired to table")
@@ -584,7 +584,7 @@ end)
 
 test("b18_upgrade_matrix: (e) nothing grows without bound across 50 reloads", function()
 	local w = newWorld({ realm = H.FOUNDER_REALM })
-	local c = driver(w, DRIVER_NAME, { saved = { Wuber = shapeV23Pre24() } })
+	local c = driver(w, DRIVER_NAME, { saved = { Wappi = shapeV23Pre24() } })
 	settle(w)
 	-- (the log of 3.0 stands by itself: 50 logins alike are one row more in it, counted up, and nothing else)
 	local function logRows()
@@ -632,7 +632,7 @@ local function checkLoginMemoryBudget(label, makeShape)
 		clean(w)
 		return after - before
 	end
-	local saved = { Wuber = makeShape() }
+	local saved = { Wappi = makeShape() }
 	do local w0 = loginOnce(nil) clean(w0) end
 	do local w0 = loginOnce(saved) clean(w0) end
 	local deltas, fresh, old = {}, {}, {}
@@ -641,7 +641,7 @@ local function checkLoginMemoryBudget(label, makeShape)
 		old[i] = readLoginKB(saved)
 		deltas[i] = old[i] - fresh[i]
 	end
-	if os.getenv("WUBER_B18_PRINT") then
+	if os.getenv("WAPPI_B18_PRINT") then
 		local s = {}
 		for i = 1, 5 do s[i] = ("%.1f/%.1f"):format(fresh[i], old[i]) end
 		print("b18 " .. label .. " fresh/old readings " .. table.concat(s, " "))
@@ -650,7 +650,7 @@ local function checkLoginMemoryBudget(label, makeShape)
 	table.sort(fresh)
 	table.sort(old)
 	local dKB, fKB, oKB = deltas[3], fresh[3], old[3]
-	if os.getenv("WUBER_B18_PRINT") then print(("b18 login delta KB %s=%.1f"):format(label, dKB)) end
+	if os.getenv("WAPPI_B18_PRINT") then print(("b18 login delta KB %s=%.1f"):format(label, dKB)) end
 	local budgetKB = 512
 	ok(dKB <= budgetKB, ("%s login delta %.1f KB > %d KB (fresh=%.1f, %s=%.1f)"):format(label, dKB, budgetKB, fKB, label, oKB))
 end

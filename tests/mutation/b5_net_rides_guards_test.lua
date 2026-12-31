@@ -1,10 +1,10 @@
--- Guard tests for Wuber/Net/Rides.lua.
+-- Guard tests for Wappi/Net/Rides.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, ANITA, BOB = T.TESTCHAR, T.ANITA, "Bob Helper"
 
--- guards Wuber/Net/Rides.lua:150 (drop statement: fb.riders[key] = nil)
+-- guards Wappi/Net/Rides.lua:150 (drop statement: fb.riders[key] = nil)
 test("mutation b5 rides: offline system error drops rider from beacon whisper list", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar", price = 5000 })
@@ -15,12 +15,12 @@ test("mutation b5 rides: offline system error drops rider from beacon whisper li
 	w:advance(1)
 	-- Driver whispered to Bob, so whisperedRecently("bob helper") is true.
 	d:fire("CHAT_MSG_SYSTEM", "No player named 'Bob Helper' is currently playing.")
-	eq(d.W.Drive.HasWuber(BOB), nil, "offline rider is dropped from fb.riders")
+	eq(d.W.Drive.HasWappi(BOB), nil, "offline rider is dropped from fb.riders")
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:307 (drop statement: W.ride = nil)
--- guards Wuber/Net/Rides.lua:308 (drop statement: persist(nil))
+-- guards Wappi/Net/Rides.lua:307 (drop statement: W.ride = nil)
+-- guards Wappi/Net/Rides.lua:308 (drop statement: persist(nil))
 test("mutation b5 rides: ClearRide clears W.ride and saved W.db.ride", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -33,8 +33,8 @@ test("mutation b5 rides: ClearRide clears W.ride and saved W.db.ride", function(
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:322 (swap and->or: local dest = (d.destOk and d.destWire) or d.dest)
--- guards Wuber/Net/Rides.lua:323 (return -> nil: return "WTB summon to " ..)
+-- guards Wappi/Net/Rides.lua:322 (swap and->or: local dest = (d.destOk and d.destWire) or d.dest)
+-- guards Wappi/Net/Rides.lua:323 (return -> nil: return "WTB summon to " ..)
 test("mutation b5 rides: RequestWhisper uses display dest when destWire is unwhitelisted", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -52,8 +52,8 @@ test("mutation b5 rides: RequestWhisper uses display dest when destWire is unwhi
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:329 (swap and->or: if not (text and to) then return nil end)
--- guards Wuber/Net/Rides.lua:330 (return -> nil: return "/w " .. to .. " " .. text)
+-- guards Wappi/Net/Rides.lua:329 (swap and->or: if not (text and to) then return nil end)
+-- guards Wappi/Net/Rides.lua:330 (return -> nil: return "/w " .. to .. " " .. text)
 test("mutation b5 rides: RequestMacro returns /w macro for valid driver and nil when name is missing", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -65,10 +65,10 @@ test("mutation b5 rides: RequestMacro returns /w macro for valid driver and nil 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:395 (cmp ==->~=: local heard = type(d) == "table" and tonumber(d.heard))
--- guards Wuber/Net/Rides.lua:396 (cmp >-><=: if heard and heard > at then at = heard end)
--- guards Wuber/Net/Rides.lua:397 (return -> nil: return at)
--- guards Wuber/Net/Rides.lua:553 (cmp ==->~=: if r.state == "accepted" and r.position then)
+-- guards Wappi/Net/Rides.lua:395 (cmp ==->~=: local heard = type(d) == "table" and tonumber(d.heard))
+-- guards Wappi/Net/Rides.lua:396 (cmp >-><=: if heard and heard > at then at = heard end)
+-- guards Wappi/Net/Rides.lua:397 (return -> nil: return at)
+-- guards Wappi/Net/Rides.lua:553 (cmp ==->~=: if r.state == "accepted" and r.position then)
 test("mutation b5 rides: queued accepted ride uses driver beacon heard time to stay alive", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -94,7 +94,7 @@ test("mutation b5 rides: queued accepted ride uses driver beacon heard time to s
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:396 (cmp >-><=: older driver heard does not shorten queue timeout)
+-- guards Wappi/Net/Rides.lua:396 (cmp >-><=: older driver heard does not shorten queue timeout)
 test("mutation b5 rides: older driver beacon heard time does not override newer ride change", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -116,8 +116,8 @@ test("mutation b5 rides: older driver beacon heard time does not override newer 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:517 (drop statement: r.arrivedZone = zone)
--- guards Wuber/Net/Rides.lua:519 (return -> nil: return W.EndRide("auto"))
+-- guards Wappi/Net/Rides.lua:517 (drop statement: r.arrivedZone = zone)
+-- guards Wappi/Net/Rides.lua:519 (return -> nil: return W.EndRide("auto"))
 test("mutation b5 rides: leaving the arrival zone ends an arrived ride automatically", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { spot = "Orgrimmar" })
@@ -143,7 +143,7 @@ test("mutation b5 rides: leaving the arrival zone ends an arrived ride automatic
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:530 (swap and->or: if r.state == "requesting" and not r.resent)
+-- guards Wappi/Net/Rides.lua:530 (swap and->or: if r.state == "requesting" and not r.resent)
 test("mutation b5 rides: CheckRide does not resend R once ride is accepted", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -166,7 +166,7 @@ test("mutation b5 rides: CheckRide does not resend R once ride is accepted", fun
 	local sentR = 0
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBER" and e.from == TESTCHAR and e.chatType == "WHISPER"
+		if e.prefix == "WAPPI" and e.from == TESTCHAR and e.chatType == "WHISPER"
 			and tostring(e.text):match("^R~") then
 			sentR = sentR + 1
 		end
@@ -175,7 +175,7 @@ test("mutation b5 rides: CheckRide does not resend R once ride is accepted", fun
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:674 (swap and->or: if W.ride == r and r.state == "ingroup" and not W.InGroup())
+-- guards Wappi/Net/Rides.lua:674 (swap and->or: if W.ride == r and r.state == "ingroup" and not W.InGroup())
 test("mutation b5 rides: CANCEL_SUMMON keeps ingroup state when rider stays in group", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
@@ -204,8 +204,8 @@ test("mutation b5 rides: CANCEL_SUMMON keeps ingroup state when rider stays in g
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:721 (drop statement: r.autoLeft = true)
--- guards Wuber/Net/Rides.lua:722 (cmp ==->~=: if r == W.ride then fireRide(r) end)
+-- guards Wappi/Net/Rides.lua:721 (drop statement: r.autoLeft = true)
+-- guards Wappi/Net/Rides.lua:722 (cmp ==->~=: if r == W.ride then fireRide(r) end)
 test("mutation b5 rides: AutoLeave sets autoLeft and fires RIDE when leaving the driver group", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })

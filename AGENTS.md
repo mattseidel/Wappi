@@ -1,4 +1,4 @@
-# AGENTS.md: working on Wuber
+# AGENTS.md: working on Wappi
 
 For any coding tool or person working on this project. Read it first, then:
 - before you touch code: `CODE-RULES.md`;
@@ -6,7 +6,7 @@ For any coding tool or person working on this project. Read it first, then:
 - your role and its limits: `ROLES.md`.
 
 ## What the project is
-Wuber is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) that treats a Warlock summon like a ride: a rider sees which Warlocks are online, requests one with a click, and the driver summons and is paid in the trade window. There is no server; clients talk over a chat channel, whispers and addon messages.
+Wappi is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) that treats a Warlock summon like a ride: a rider sees which Warlocks are online, requests one with a click, and the driver summons and is paid in the trade window. There is no server; clients talk over a chat channel, whispers and addon messages.
 
 ## How work is organised
 - **Issues are the work list.** Work only on an issue you were given.
@@ -24,25 +24,25 @@ Wuber is a World of Warcraft addon for WoW Forever (Interface 16001, Lua 5.1) th
 - **Never change words players see** without the maintainer's approval (label `needs-author`). Never shorten player-facing text to make it fit: make the frame fit, or leave the change open and ask.
 - **Secure and hardware-click rules:** chat, cast, `/target` and trade-accept happen only from a secure macro on a real click (`UI.Secure`, `Drive.Button`). No `SendChatMessage` from addon code. Secure frames are created at PLAYER_LOGIN only and are never shown, hidden, moved or changed in combat.
 - **Addon messages** are at most 250 bytes (the game's limit is 255) and go through the existing outboxes, because the game allows each prefix only 10 messages plus 1 a second.
-- **Forbidden calls:** `C_TradeInfo.SetTradeMoney` and everything in `tools/forbidden.lua`, the one list. Wuber never puts gold in a trade; the player does.
-- **No one-click payment claims.** Never word or design anything as if one click pays: the trade needs the players' own steps, and Wuber only says what to type.
-- **Only `[Wuber]` drivers appear as drivers** in the rider's list. A line tagged `[Wuber]` is another driver's advert, never a buyer. Sellers heard in public chat may be shown only in the separate "Heard in chat" block (off unless the player turns it on), never as drivers: never in `W.drivers`, on a map, in a count or in a ride record.
+- **Forbidden calls:** `C_TradeInfo.SetTradeMoney` and everything in `tools/forbidden.lua`, the one list. Wappi never puts gold in a trade; the player does.
+- **No one-click payment claims.** Never word or design anything as if one click pays: the trade needs the players' own steps, and Wappi only says what to type.
+- **Only `[Wappi]` drivers appear as drivers** in the rider's list. A line tagged `[Wappi]` is another driver's advert, never a buyer. Sellers heard in public chat may be shown only in the separate "Heard in chat" block (off unless the player turns it on), never as drivers: never in `W.drivers`, on a map, in a count or in a ride record.
 - **Founder status is locked** to EU-PvE and `W.CREATOR` (`Core/Base.lua`: `W.FOUNDER_RULESET`, `W.IsCreator`). Do not loosen it or add another way to become a founder.
-- **Mages get only Wuber Eats deliveries:** no Mage portals. The Scroll of Liminal Passage (item 213548, spell 434752) is allowed only as (a) driver protection, on by default, and (b) an opt-in Wuber-to-Wuber hop route behind `W.SCROLL_HOP_ON` (off); neither lets a Mage sell portals.
-- **Public names never change** (`W.*`, `UI.*`, `DR.*`, `D.*`, `T.*`, `FX.*`, `W.Map.*`, `WuberAPI.*`): they keep name and behaviour even if you move the code.
+- **Mages get only Wappi Eats deliveries:** no Mage portals. The Scroll of Liminal Passage (item 213548, spell 434752) is allowed only as (a) driver protection, on by default, and (b) an opt-in Wappi-to-Wappi hop route behind `W.SCROLL_HOP_ON` (off); neither lets a Mage sell portals.
+- **Public names never change** (`W.*`, `UI.*`, `DR.*`, `D.*`, `T.*`, `FX.*`, `W.Map.*`, `WappiAPI.*`): they keep name and behaviour even if you move the code.
 - **New files need a full game restart** (a `/reload` does not find them); say so in the pull request. The other steps for a new file: `CODE-RULES.md`, "Add a new module".
 - **Generated files** (`ARCHITECTURE.md`, the seed and flight blocks) are regenerated only by the maintainer or lead after the last merge, never on a feature branch.
 
 ## Where things are
 | What | Where |
 |---|---|
-| The addon | `Wuber/{Core,Net,Theme,FX,UI,Drive}/` (`Wuber/Wuber.toc` is the load order) |
+| The addon | `Wappi/{Core,Net,Theme,FX,UI,Drive}/` (`Wappi/Wappi.toc` is the load order) |
 | Module map (generated) | `ARCHITECTURE.md`; hand-written intro `tools/architecture-intro.md` |
-| Adding a feature (one folder, `Wuber/Features/<Name>/`) | `docs/FEATURES.md` |
+| Adding a feature (one folder, `Wappi/Features/<Name>/`) | `docs/FEATURES.md` |
 | Tests and fake game | `tests/`, `tests/run.lua`, `tests/harness.lua`; the fake game: `tests/README.md` (when to run what: only "Testing gate" below) |
-| Every limit on what Wuber sends to other players (checked by a test) | `docs/POLITE-SENDING.md` |
+| Every limit on what Wappi sends to other players (checked by a test) | `docs/POLITE-SENDING.md` |
 | Every helper script and its options | `tools/README.md` |
-| In-game test addon (Wuber never mentions it) | `lab/` |
+| In-game test addon (Wappi never mentions it) | `lab/` |
 | Release steps | `docs/RELEASING.md` |
 | Lines no test protects (mutation run) | `tools/audit/README.md` |
 | Version 3 (branches `claude/300-...`): who owns which file, new and old tests, joining | `tools/v3/README.md` |
@@ -58,14 +58,14 @@ Use Lua 5.1, not LuaJIT (it changes table order and random numbers, so tests dif
 - A bookkeeping gate that fails because its rows are behind: run the command its message names (`bash tools/update-gates.sh <gate id>`) and read the diff.
 
 ### Set up on Windows
-- **Lua 5.1:** get the official binaries (lua.org, or LuaBinaries on SourceForge). Put `lua5.1.exe` on your PATH, or set `WUBER_LUA` to its full path and call that same file (PowerShell: `& $env:WUBER_LUA tools/check.lua`).
+- **Lua 5.1:** get the official binaries (lua.org, or LuaBinaries on SourceForge). Put `lua5.1.exe` on your PATH, or set `WAPPI_LUA` to its full path and call that same file (PowerShell: `& $env:WAPPI_LUA tools/check.lua`).
 - **The `.sh` tools need Git Bash**, not the `bash` PowerShell finds first (WSL's, which cannot see your Windows Lua): `& "$env:ProgramFiles\Git\bin\bash.exe" tools/pr-checks.sh .`
 - **Shell rule:** never write long nested-quote PowerShell inside a bash command. Put it in a `.ps1` or `.py` file and run that.
 
 ## Testing gate
 The heavy work runs on GitHub, not on your PC. This holds for every contributor and tool.
 - **Before a pull request** run `bash tools/pr-checks.sh .` in your worktree (`--private <patterns file>` adds the private scrub list). It picks the gate itself and says which on its first line. Never pass `--mode`.
-- **LIGHT gate**, for every ordinary pull request, a change under `Wuber/` too: check.lua, only the tests the changed files reach, and the scrub check with both lists. It must PASS. Aim: under 2 minutes.
+- **LIGHT gate**, for every ordinary pull request, a change under `Wappi/` too: check.lua, only the tests the changed files reach, and the scrub check with both lists. It must PASS. Aim: under 2 minutes.
 - **SMALL change** (docs, release text, `lab/`, a new test file in an existing `tests/` folder, tools that are not gate or CI machinery; `tools/pr-scope.lua` decides): the scrub check only, plus the click ratchet when it adds a test. This file, `CLAUDE.md`, `GEMINI.md` and `CONTRIBUTING.md` are not small.
 - **One local gate at a time** on one PC.
 - **Never run the full suite (`--suite`, `--wide`, `tools/suite-par.sh`), the whole layout check or the languages pass locally unless the maintainer asks.**

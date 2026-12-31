@@ -18,7 +18,7 @@ local function oldCode(commits)
 	for _, c in ipairs(commits) do want[c] = true end
 	local function lf(s) return (s:gsub("\r\n", "\n")) end -- (a checkout with CRLF line ends matches too)
 	return function(addon, file, text)
-		if addon ~= "Wuber" then return text end
+		if addon ~= "Wappi" then return text end
 		text = lf(text)
 		for _, h in ipairs(OLD) do
 			if h.file == file and want[h.commit] then
@@ -81,7 +81,7 @@ test("harness draw: the client's rule (alpha probe, 20 Nov): drawn-then-hidden a
 	w:advance(2)
 	local env = c.env
 	local savedHold = H.ALPHA_HOLD
-	H.ALPHA_HOLD = "anim" -- the client's rule, whatever WUBER_ALPHA_HOLD a run sets
+	H.ALPHA_HOLD = "anim" -- the client's rule, whatever WAPPI_ALPHA_HOLD a run sets
 	local function kept() return (w.alphaKept or {})["?"] or 0 end
 	local t
 	local function step(heldWant, alphaWant, what, r, g, b, a)
@@ -320,7 +320,7 @@ local function topNav(old, how)
 	UI.Toggle(false)
 	w:advance(2)
 	if how == "tour" then
-		-- WuberLab's rider(): the window opened, then the Ride tab picked, in one frame
+		-- WappiLab's rider(): the window opened, then the Ride tab picked, in one frame
 		UI.Toggle(true)
 		UI.SelectTab("Ride")
 	else
@@ -377,7 +377,7 @@ local function earnings(old, seenBefore)
 	w:advance(1)
 	local got = {}
 	for shot = 1, 2 do
-		-- WuberLab's earningsBase: the screen shown, then the range and the pill set, then a redraw, in one frame
+		-- WappiLab's earningsBase: the screen shown, then the range and the pill set, then a redraw, in one frame
 		W.UI.ShowDrive("earnings")
 		local e = W.UI.drive.screens.earnings
 		e.range = "week"
@@ -408,22 +408,22 @@ test("harness draw: F5 the old Earnings pills draw Today lit under 7-day totals,
 end)
 
 ---------------------------------------------------------------------------
--- The photo tour itself (WuberLab), old and today's code: the pattern the game showed
+-- The photo tour itself (WappiLab), old and today's code: the pattern the game showed
 ---------------------------------------------------------------------------
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 
 test("harness draw: the photo tour on the old code draws what the game drew (Drive lit on Ride, Trips and Drive right, Today lit on Earnings)", function()
 	if not H.exists(LAB_DIR .. "/Photo.lua") then
-		print("      skipped: WuberLab's Photo.lua not found at " .. LAB_DIR .. " (set WUBER_LAB_DIR)")
+		print("      skipped: WappiLab's Photo.lua not found at " .. LAB_DIR .. " (set WAPPI_LAB_DIR)")
 		return
 	end
 	local function tour(old)
 		local w = T.newWorld()
-		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 			screenW = 1920, screenH = 1080, rewrite = old and oldCode({ "0aa37c2", "28a70b8", "441fcf8", "after a fade" }) or nil })
 		T.settle(w)
-		local W, L = c.W, c.ns.WuberLab
+		local W, L = c.W, c.ns.WappiLab
 		local shots = {}
 		c.env.Screenshot = function()
 			c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end)
@@ -448,15 +448,15 @@ test("harness draw: the photo tour on the old code draws what the game drew (Dri
 		return table.concat(shots, " | ")
 	end
 	-- the lab is loaded from LAB_DIR for these two tours only; H.ADDONS is put back whatever happens
-	local before = H.ADDONS.WuberLab
-	H.ADDONS.WuberLab = LAB_DIR
+	local before = H.ADDONS.WappiLab
+	H.ADDONS.WappiLab = LAB_DIR
 	local done, err = pcall(function()
 		eq(tour(true), "Ride:Drive | Ride:Drive | Trips:Trips | Trips:Trips | Drive:Drive | Drive:Drive | Drive:Drive today,week | Drive:Drive today,week",
 			"the old code, shot by shot (home, trips, console, earnings; folded, unfolded)")
 		eq(tour(false), "Ride:Ride | Ride:Ride | Trips:Trips | Trips:Trips | Drive:Drive | Drive:Drive | Drive:Drive week | Drive:Drive week",
 			"today's code, shot by shot")
 	end)
-	H.ADDONS.WuberLab = before
+	H.ADDONS.WappiLab = before
 	if not done then error(err, 0) end
 end)
 

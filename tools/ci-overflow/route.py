@@ -2,7 +2,7 @@
 """ci.yml job "route": run all the heavy checks here (home), or split them with the overflow repository (garage)?
 
 Repository variable CI_OVERFLOW (the one switch):
-  off or unset   always home: everything runs on WuberAddon/wuber's own runners
+  off or unset   always home: everything runs on mattseidel/Wappi's own runners
   on or always   split whenever the overflow can take it: 13 jobs here and 20 there at the same time, however busy or
                  idle our own runners are, so both pools fill together
 Always home, whatever the switch says: forks, release pull requests, pull requests into a branch that is neither main nor
@@ -102,7 +102,7 @@ def main(env=os.environ):
             why = overflow_reason(mirror, ref_blob, common.local_blob(common.HEAVY_FILE),
                                   0 if existing else overflow_active(), int(env.get("CI_OVERFLOW_MAX_RUNS") or 4))
             if why is None and existing:
-                print("route: overflow (wuber-garage runners); adopted the run already started for us: %s (%s)"
+                print("route: overflow (wappi-garage runners); adopted the run already started for us: %s (%s)"
                       % (existing.get("html_url"), name))
                 common.output(env, where="garage")
                 return 0
@@ -121,7 +121,7 @@ def main(env=os.environ):
               % (type(e).__name__, e))
         common.output(env, where="home")
         return 0
-    print("route: overflow (wuber-garage runners); started " + json.dumps(inputs, sort_keys=True))
+    print("route: overflow (wappi-garage runners); started " + json.dumps(inputs, sort_keys=True))
     common.output(env, where="garage")
     return 0
 

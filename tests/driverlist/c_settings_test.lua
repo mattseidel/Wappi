@@ -64,7 +64,7 @@ test("driver list C: the line under the box says everyone sees the note; the ful
 	local w, c, st = open(true)
 	local f = st.controls.driverNote
 	local LW = words(c)
-	eq(f.pub:GetText(), "Every Wuber user on your realm and faction sees this while you are open.", "the public line")
+	eq(f.pub:GetText(), "Every Wappi user on your realm and faction sees this while you are open.", "the public line")
 	eq(f.stat:GetText(), "", "no warning while the beacon fits")
 	c.W.Mod("Net.Beacons").noteFull = true
 	c.W.UI.UpdateSettings()
@@ -86,12 +86,12 @@ for _, wide in ipairs({ false, true }) do
 		local r = rowFor(st, "What riders see about you")
 		ok(r, "the block is a row of Driving")
 		eq(r.desc:GetText(), LW.seenShort, "(3.0.0) the row says it in short")
-		eq(r.wuberTip and r.wuberTip.text, LW.seenText, "and the whole text is its tooltip")
-		ok(LW.seenText:find("which Wuber version you use", 1, true) and LW.seenText:find("Seen in the last 48 hours", 1, true), "every fact is in it")
-		local st2 = rowFor(st, "List me in Wuber's starter list")
+		eq(r.wappiTip and r.wappiTip.text, LW.seenText, "and the whole text is its tooltip")
+		ok(LW.seenText:find("which Wappi version you use", 1, true) and LW.seenText:find("Seen in the last 48 hours", 1, true), "every fact is in it")
+		local st2 = rowFor(st, "List me in Wappi's starter list")
 		ok(st2 and r:GetTop() >= st2:GetTop(), "above the starter row")
-		ok(st2.wuberTip.text:find("Seen in the last 48 hours", 1, true), "the starter row's hint says it too")
-		ok(r.desc:GetText() ~= r.wuberTip.text, "which does not repeat the row")
+		ok(st2.wappiTip.text:find("Seen in the last 48 hours", 1, true), "the starter row's hint says it too")
+		ok(r.desc:GetText() ~= r.wappiTip.text, "which does not repeat the row")
 		T.clean(w)
 	end)
 end

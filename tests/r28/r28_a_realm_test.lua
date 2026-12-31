@@ -1,4 +1,4 @@
--- Round 28, group A: REC-02 and REC-03 (build 71037 gives Wuber no realm name). Wuber remembers, per character,
+-- Round 28, group A: REC-02 and REC-03 (build 71037 gives Wappi no realm name). Wappi remembers, per character,
 -- the ruleset the GAME named on an earlier login, and uses it only while the game names no realm at all.
 -- Helpers copied from tests/rec/real_realm_test.lua (that folder belongs to another job).
 local T = ...
@@ -18,15 +18,15 @@ local function earlierLogin(names, realm)
 	for i, n in ipairs(names) do cs[i] = make(w, n, { driver = n == T.ANITA, realm = realm or T.H.FOUNDER_REALM }) end
 	T.settle(w)
 	local out = {}
-	for i, n in ipairs(names) do out[n] = rawget(cs[i].env, "WuberDB") end
+	for i, n in ipairs(names) do out[n] = rawget(cs[i].env, "WappiDB") end
 	T.clean(w)
 	return out
 end
 
 local function founderRide(realm, saved)
 	local w = T.newWorld()
-	local d = make(w, T.ANITA, { driver = true, realm = realm, saved = saved and { Wuber = saved[T.ANITA] } })
-	local r = make(w, T.TESTCHAR, { realm = realm, saved = saved and { Wuber = saved[T.TESTCHAR] } })
+	local d = make(w, T.ANITA, { driver = true, realm = realm, saved = saved and { Wappi = saved[T.ANITA] } })
+	local r = make(w, T.TESTCHAR, { realm = realm, saved = saved and { Wappi = saved[T.TESTCHAR] } })
 	T.settle(w)
 	w:group({ T.ANITA, T.TESTCHAR })
 	local ride = { id = "AbCdEf", driverKey = T.ANITA:lower(), driver = T.ANITA, state = "portal" }
@@ -47,7 +47,7 @@ end)
 test("r28 REC-03: realm unknown after an earlier named login: the rider still has the founders as seed drivers", function()
 	local saved = earlierLogin({ T.TESTCHAR })
 	local w = T.newWorld()
-	local r = make(w, T.TESTCHAR, { realm = false, saved = { Wuber = saved[T.TESTCHAR] } })
+	local r = make(w, T.TESTCHAR, { realm = false, saved = { Wappi = saved[T.TESTCHAR] } })
 	T.settle(w)
 	local list = r.W.SeedList()
 	eq(list[1], T.ANITA, "the founders first")
@@ -58,7 +58,7 @@ end)
 test("r28 REC-02: a named realm of another ruleset always wins over a remembered founders' ruleset, and replaces it", function()
 	local saved = earlierLogin({ T.TESTCHAR })
 	local w = T.newWorld()
-	local r = make(w, T.TESTCHAR, { realm = "CAMWOW US2 Realm 1 PvP", saved = { Wuber = saved[T.TESTCHAR] } })
+	local r = make(w, T.TESTCHAR, { realm = "CAMWOW US2 Realm 1 PvP", saved = { Wappi = saved[T.TESTCHAR] } })
 	T.settle(w)
 	eq(r.W.Ruleset(), "US-PvP", "the realm the game names now")
 	eq(r.W.OnFounderRuleset(), false, "not the founders' ruleset")
@@ -87,12 +87,12 @@ end)
 
 test("r28 REC-02: only a ruleset the game could name is used: an edited memory of another shape counts for nothing", function()
 	local w = T.newWorld()
-	local r = make(w, T.TESTCHAR, { realm = false, saved = { Wuber = { chars = { [T.TESTCHAR:lower()] = { ruleset = "eu-pve founder" } } } } })
+	local r = make(w, T.TESTCHAR, { realm = false, saved = { Wappi = { chars = { [T.TESTCHAR:lower()] = { ruleset = "eu-pve founder" } } } } })
 	T.settle(w)
 	eq(r.W.Ruleset(), nil, "not a ruleset")
 	-- another character's memory is not mine
 	local w2 = T.newWorld()
-	local r2 = make(w2, T.TESTCHAR, { realm = false, saved = { Wuber = { chars = { ["mia lift"] = { ruleset = "EU-PvE" } } } } })
+	local r2 = make(w2, T.TESTCHAR, { realm = false, saved = { Wappi = { chars = { ["mia lift"] = { ruleset = "EU-PvE" } } } } })
 	T.settle(w2)
 	eq(r2.W.Ruleset(), nil, "another character's memory")
 	T.clean(w)

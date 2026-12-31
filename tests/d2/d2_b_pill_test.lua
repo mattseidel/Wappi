@@ -145,7 +145,7 @@ test("d2 b: a click on the pill opens the ride from another tab and from Setting
 	ok(not ui.settingsOpen, "the click leaves Settings")
 	eq(ui.tab, "Ride", "on the Ride tab")
 	eq(ui.screen, "found", "on the ride's own screen")
-	local tip = ui.phone.island.wuberTip
+	local tip = ui.phone.island.wappiTip
 	eq(tip and tip.title, "Your ride", "tooltip title")
 	eq(tip and tip.text, "Click to open your ride.", "tooltip body")
 	eq(#w.errors, 0, "Lua errors (" .. table.concat(w.errors, "; ") .. ")")

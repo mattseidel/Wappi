@@ -43,7 +43,7 @@ end)
 
 local function world()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK", addons = { "Wappi" } })
 	T.settle(w)
 	return w, c
 end

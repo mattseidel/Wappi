@@ -1,4 +1,4 @@
--- Wuber 2.4 quick wins, part B1: a quiet "what Wuber won't do" line under "Invite riders who whisper me" and under
+-- Wappi 2.4 quick wins, part B1: a quiet "what Wappi won't do" line under "Invite riders who whisper me" and under
 -- "Whisper back to public requests". The words are the author's picks of 22 Nov (UI.Settings.Rows NOTES).
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -16,8 +16,8 @@ local function open(wide)
 	return w, c, c.W.UI.settings
 end
 
-local INVITE = "Wuber won't invite on an unclear whisper or for a place you don't summon to: those wait in your list. It never invites a blocked player."
-local REPLY = "Wuber won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride."
+local INVITE = "Wappi won't invite on an unclear whisper or for a place you don't summon to: those wait in your list. It never invites a blocked player."
+local REPLY = "Wappi won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride."
 
 local function check(c, st, key, words, label, sub, mode)
 	local ctl = st.controls["drive." .. key]
@@ -50,7 +50,7 @@ for _, wide in ipairs({ false, true }) do
 	local mode = wide and "wide" or "narrow"
 	test("v24 qw-b wontdo: both lines sit under their switch, wrapped, whole, " .. mode, function()
 		local w, c, st = open(wide)
-		check(c, st, "autoInvite", INVITE, "Invite riders who whisper me", "Whispers and Wuber app requests.", mode)
+		check(c, st, "autoInvite", INVITE, "Invite riders who whisper me", "Whispers and Wappi app requests.", mode)
 		check(c, st, "autoReply", REPLY, "Whisper back to public requests", "Advanced: one whisper, then they whisper you.", mode)
 		T.clean(w)
 	end)
@@ -64,7 +64,7 @@ for _, wide in ipairs({ false, true }) do
 			w:advance(1)
 			ok(not c.W.Drive.opts()[key], key .. " is off")
 		end
-		check(c, st, "autoInvite", INVITE, "Invite riders who whisper me", "Whispers and Wuber app requests.", mode .. " off")
+		check(c, st, "autoInvite", INVITE, "Invite riders who whisper me", "Whispers and Wappi app requests.", mode .. " off")
 		check(c, st, "autoReply", REPLY, "Whisper back to public requests", "Advanced: one whisper, then they whisper you.", mode .. " off")
 		T.clean(w)
 	end)

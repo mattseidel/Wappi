@@ -1,4 +1,4 @@
--- The fake game's conjured items and probe switch for Wuber Eats (tests/harness.lua): GetItemInfo knows the 14 conjured
+-- The fake game's conjured items and probe switch for Wappi Eats (tests/harness.lua): GetItemInfo knows the 14 conjured
 -- ids (design section 1, UNVERIFIED in the real game), answers nil first and the name after GET_ITEM_INFO_RECEIVED (U1);
 -- GetItemCount counts from the player's fake bag (Client:setBag, which sends BAG_UPDATE_DELAYED); Client:probeFail makes
 -- a probe call missing, nil, erroring or secret, and puts it back (U12). lua tests/run.lua "eats fake"

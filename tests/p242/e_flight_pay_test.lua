@@ -22,7 +22,7 @@ local function stripAfterLateArrival(step)
 	r.W.ride.state = "arrived"
 	r.W.Fire("RIDE")
 	w:advance(3)
-	local n = #r:findText("Wuber: ")
+	local n = #r:findText("Wappi: ")
 	T.clean(w)
 	return n
 end
@@ -44,6 +44,6 @@ test("AU24-08 guard: no trade open, no strip after a RIDE event", function()
 		at = r.env.GetTime(), payee = MIA, payto = "Mia", summoner = MIA, service = "Mia's Rides" }
 	r.W.Fire("RIDE")
 	w:advance(3)
-	ok(#r:findText("Wuber: ") == 0, "no strip without a trade")
+	ok(#r:findText("Wappi: ") == 0, "no strip without a trade")
 	T.clean(w)
 end)

@@ -2,10 +2,10 @@
 # SWITCHED OFF until the maintainer sets a site up: a site whose token secret (or project id) is missing is skipped with one line, so
 # with no secrets this workflow uploads nothing and still passes. Turning a site on = adding its secret; turning it off = deleting it.
 #   secrets      CF_API_KEY (CurseForge), WAGO_API_TOKEN (Wago Addons), WOWI_API_TOKEN (WoWInterface)
-#   project ids  "## X-Curse-Project-ID", "## X-Wago-ID", "## X-WoWI-ID" in Wuber/Wuber.toc (read from the zip), else the repository
+#   project ids  "## X-Curse-Project-ID", "## X-Wago-ID", "## X-WoWI-ID" in Wappi/Wappi.toc (read from the zip), else the repository
 #                variables CURSE_PROJECT_ID, WAGO_PROJECT_ID, WOWI_ADDON_ID
 #   variable     RELEASE_JSON=on also attaches release.json to the GitHub release (WowUp reads it to match the zip to WoW Forever)
-# What is sent: the release asset Wuber-<x.y.z>.zip byte for byte (built by tools/release.sh from the tag; never rebuilt here), and as
+# What is sent: the release asset Wappi-<x.y.z>.zip byte for byte (built by tools/release.sh from the tag; never rebuilt here), and as
 # changelog docs/release-notes-<x.y.z>.md from the tag (below its "---" line: the CurseForge changelog text), else the release's own text.
 # A pre-release goes to CurseForge and Wago as beta and is not sent to WoWInterface (no beta channel there).
 # Runs on: a release being published (only the maintainer publishes), and by hand (Actions > addon-hosts > Run workflow) for one tag,
@@ -37,7 +37,7 @@ env:
   HOSTS: ${{ inputs.hosts || 'curseforge,wago,wowi' }}
 jobs:
   upload:
-    # only Wuber's own v* releases: the Streamer Kit (and any other tag) is not an addon release
+    # only Wappi's own v* releases: the Streamer Kit (and any other tag) is not an addon release
     if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -73,15 +73,15 @@ jobs:
           dir="$RUNNER_TEMP/release"; mkdir -p "$dir"
           gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease,isDraft,body > "$dir/release.json"
           [ "$(jq -r .isDraft "$dir/release.json")" = false ] || { echo "$TAG is still a draft"; exit 1; }
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "Wuber-$ver.zip" --dir "$dir" || { echo "the release $TAG has no asset Wuber-$ver.zip"; exit 1; }
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "Wappi-$ver.zip" --dir "$dir" || { echo "the release $TAG has no asset Wappi-$ver.zip"; exit 1; }
           if git cat-file -e "$TAG:docs/release-notes-$ver.md" 2>/dev/null; then
             git show "$TAG:docs/release-notes-$ver.md" > "$dir/changelog.md"; echo "changelog: docs/release-notes-$ver.md at $TAG"
           else
             jq -r .body "$dir/release.json" > "$dir/changelog.md"; echo "changelog: the text of the GitHub release $TAG"
           fi
-          sha256sum "$dir/Wuber-$ver.zip"
+          sha256sum "$dir/Wappi-$ver.zip"
           {
-            echo "version=$ver"; echo "zip=$dir/Wuber-$ver.zip"; echo "changelog=$dir/changelog.md"
+            echo "version=$ver"; echo "zip=$dir/Wappi-$ver.zip"; echo "changelog=$dir/changelog.md"
             echo "beta=$(jq -r .isPrerelease "$dir/release.json")"
           } >> "$GITHUB_OUTPUT"
       - name: Upload to each site that is set up
@@ -121,6 +121,6 @@ jobs:
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bad tag '$TAG'"; exit 1; }
           ver="${TAG#v}"; dir="$RUNNER_TEMP/release"; mkdir -p "$dir"
-          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "Wuber-$ver.zip" --dir "$dir"
-          python3 tools/upload-hosts.py --zip "$dir/Wuber-$ver.zip" --version "$ver" --release-json "$dir/release.json"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "Wappi-$ver.zip" --dir "$dir"
+          python3 tools/upload-hosts.py --zip "$dir/Wappi-$ver.zip" --version "$ver" --release-json "$dir/release.json"
           gh release upload "$TAG" "$dir/release.json" --repo "$GITHUB_REPOSITORY" --clobber

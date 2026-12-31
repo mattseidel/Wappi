@@ -30,7 +30,7 @@ test("r34 k3: the badge over another player's nameplate is on BACKGROUND strata 
 	restore() T.clean(w)
 end)
 
-test("r34 k3: /wuber emblem mine off|on sends the beacon at once (HUNT-70)", function()
+test("r34 k3: /wappi emblem mine off|on sends the beacon at once (HUNT-70)", function()
 	local w, r, restore = world()
 	local W = r.W
 	local n = 0

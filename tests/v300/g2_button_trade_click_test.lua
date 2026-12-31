@@ -8,7 +8,7 @@ local ANA, BOB, CAM, DAN, EVE = "Ana Smith", "Bob Helper", "Cam Helper", "Dan Mi
 local function scene()
 	local w = H.NewWorld({})
 	w.helperEvents = false
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(ANA)] = {
 		crew = { { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } }, captain = "", wizard = true } } } } })
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = "Undercity", class = "MAGE" }) end
 	for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = "Orgrimmar", class = "ROGUE", money = 500000 }) end
@@ -20,7 +20,7 @@ local function scene()
 	DR.Do("ADD", DAN)
 	w:advance(1)
 	DR.Button.Refresh()
-	ana:clickOn(ana.env.WuberDriveButton)
+	ana:clickOn(ana.env.WappiDriveButton)
 	w:advance(2)
 	w:clickPortal(BOB) w:clickPortal(CAM)
 	ana:fire("BAG_UPDATE_DELAYED")
@@ -31,7 +31,7 @@ local function scene()
 	local n = 0
 	ana.env.TradeFrameTradeButton:HookScript("OnClick", function() n = n + 1 end)
 	local function gold(g, s, copper) w:typeTradeMoney(w:player(DAN), g, s, copper) w:advance(0.1) end
-	return w, ana, DR, gold, function() ana:clickOn(ana.env.WuberDriveButton) return n end
+	return w, ana, DR, gold, function() ana:clickOn(ana.env.WappiDriveButton) return n end
 end
 
 test("v300 trade click: the gold was taken out and less is put in: the click of that moment accepts nothing, the next does", function()

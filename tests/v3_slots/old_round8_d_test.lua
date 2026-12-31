@@ -121,7 +121,7 @@ local function crewWorld(shards)
 	local cs = {}
 	for i, name in ipairs(names) do
 		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", shards = shards[i],
-			saved = { Wuber = crewSaved(name, names, ANA) } })
+			saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	r.W.VERSION = "2.3.0"
@@ -150,7 +150,7 @@ test("r8 driver e2e: fuel - Ana's gauge is her own shards; its tip names Bea's a
 	local D = ana.W.Driver
 	local g = D.ui.console.status.fuel
 	ok(g and H.visible(g), "the gauge shows")
-	eq(g.num.wuberText, "12", "Ana's own 12")
+	eq(g.num.wappiText, "12", "Ana's own 12")
 	eq(g.shardText, "12 shards", "Ana's own 12, in words for the tooltip")
 	local tip = tipOf(ana, g)
 	ok(tip:find("Bea", 1, true) and tip:find("9", 1, true), "Bea's 9 in the tip: " .. tip)

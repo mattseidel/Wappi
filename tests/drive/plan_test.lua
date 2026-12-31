@@ -31,7 +31,7 @@ local function pays(w, name, copper)
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button")
 	return c:click(b)
 end
@@ -45,9 +45,9 @@ end
 test("drive.plan: I13 the queue row follows the big button (Summon / Summoning / CLICK THE PORTAL); I28 landed words are neutral", function()
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names, ANA) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names, ANA) } })
-	local cal = w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(ANA, names, ANA) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(BEA, names, ANA) } })
+	local cal = w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(CAL, names, ANA) } })
 	w:group(names)
 	w:advance(1)
 	ana.W.Drive.SetOpen(true)
@@ -83,9 +83,9 @@ test("#792 drive.plan: a gift reaches the crew windows (before and after the rid
 	for _, early in ipairs({ false, true }) do
 		local w = H.NewWorld({ restricted = true })
 		local names = { ANA, BEA, CAL }
-		local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names, ANA) } })
-		local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names, ANA) } })
-		w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names, ANA) } })
+		local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(ANA, names, ANA) } })
+		local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(BEA, names, ANA) } })
+		w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(CAL, names, ANA) } })
 		w:group(names)
 		w:advance(1)
 		ana.W.Drive.SetOpen(true)
@@ -131,7 +131,7 @@ test("drive.plan BRIEF20 B5: raid summons never say nobody waiting while a raide
 	T.clean(w)
 end)
 
--- (BRIEF20 B5, shot 79: the tour faked "No Soul Shards" beside a gauge it set to 12) in Wuber the
+-- (BRIEF20 B5, shot 79: the tour faked "No Soul Shards" beside a gauge it set to 12) in Wappi the
 -- button's "No Soul Shards" and the console's shard gauge read the same count: 0 on both.
 test("drive.plan BRIEF20 B5: No Soul Shards on the button, 0 on the shard gauge", function()
 	local w = T.newWorld()
@@ -156,9 +156,9 @@ end)
 local function ready(opts)
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names, ANA) } })
-	w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names, ANA) } })
-	w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(ANA, names, ANA) } })
+	w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(BEA, names, ANA) } })
+	w:addClient(CAL, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(CAL, names, ANA) } })
 	w:group(names)
 	w:advance(1)
 	ana.W.Drive.SetOpen(true)
@@ -168,7 +168,7 @@ local function ready(opts)
 		w:botWhisper(name, ana, "summon pls")
 		w:advance(3.5)
 	end
-	local b = ana.env.WuberDriveButton
+	local b = ana.env.WappiDriveButton
 	local function words() return b.title:GetText(), b.sub:GetText() end
 	return w, ana, b, words
 end
@@ -231,7 +231,7 @@ test("#394 drive.plan: a call that is missing, raises or answers with a secret i
 		local title, sub = words()
 		eq(title, "Summon Dan", kind .. ": the button")
 		says(sub, "click: ", kind .. ": its usual words")
-		says(ana.env.WuberDriveButton:GetAttribute("macrotext"), "/cast ", kind .. ": the cast")
+		says(ana.env.WappiDriveButton:GetAttribute("macrotext"), "/cast ", kind .. ": the cast")
 		e.UnitIsVisible = near
 	end
 	e.C_Spell.IsSpellUsable = spell
@@ -263,7 +263,7 @@ test("#394 drive.plan: a dead rider is passed over for the next one, the button 
 	local title, sub = words()
 	eq(title, "Dan is in the group", "nobody to summon")
 	eq(sub, "they are dead: no summon can reach them", "and why")
-	ok(not tostring(ana.env.WuberDriveButton:GetAttribute("macrotext")):find("/cast", 1, true), "no cast on the click")
+	ok(not tostring(ana.env.WappiDriveButton:GetAttribute("macrotext")):find("/cast", 1, true), "no cast on the click")
 	w:player("Dan Miller").dead = nil
 	w:advance(1.2)
 	eq((words()), "Summon Dan", "alive: Dan is next again")

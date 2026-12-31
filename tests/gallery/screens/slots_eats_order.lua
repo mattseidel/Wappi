@@ -1,10 +1,10 @@
--- Wuber Eats: ordering food and water (UI/Eats/Shop.lua), one scene for each state of the inventory. The states and their made-up data are in
+-- Wappi Eats: ordering food and water (UI/Eats/Shop.lua), one scene for each state of the inventory. The states and their made-up data are in
 -- tests/v3_slots_eats/states.lua; what Ride home's card itself shows is in the screen "eats".
 local Made = assert(loadfile("tests/v3_slots_eats/states.lua"))()
 
 return {
 	id = "slots_eats_order",
-	title = "Wuber Eats: ordering food and water",
+	title = "Wappi Eats: ordering food and water",
 	side = "rider",
 	name = "Pip Rider",
 	class = "PRIEST",

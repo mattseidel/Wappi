@@ -1,10 +1,10 @@
--- 2.7.3: Wuber never holds /1 or /2 while the game's General and Trade are not in the list, and gives those numbers back.
--- Seen live on 17 Dec 2026 (the maintainer's main window, Thunder Bluff, 2.7.2): the chat list read 1.WuberRideH,
--- 2.WuberNet, 7.WuberSlotA, 8.WuberProbe8, with no General and no Trade at all, so no public chat and no "LF summon" line
+-- 2.7.3: Wappi never holds /1 or /2 while the game's General and Trade are not in the list, and gives those numbers back.
+-- Seen live on 17 Dec 2026 (the maintainer's main window, Thunder Bluff, 2.7.2): the chat list read 1.WappiRideH,
+-- 2.WappiNet, 7.WappiSlotA, 8.WappiProbe8, with no General and no Trade at all, so no public chat and no "LF summon" line
 -- reached the driver side. The game had dropped General and Trade from that character's saved channel list (a Lab probe
 -- asked the game about them by their full names: tests/lab/lab265_chan_probe_test.lua), so they never came back at
 -- login; the list then held only two old test channels at /7 and /8, which Net.Base read as "the game's list has come",
--- and Wuber's names took the lowest free numbers, /1 and /2.
+-- and Wappi's names took the lowest free numbers, /1 and /2.
 -- In game (Lab notices, 13-16 Dec 2026) General is /1 and Trade /2 on every login, Trade kept there (SUSPENDED) outside
 -- a city: a free /1 or /2 means one of them is missing, and that number is theirs.
 local T = ...
@@ -35,7 +35,7 @@ end
 
 -- The maintainer's saved list on 17 Dec 2026: two old test channels, nothing of the game's.
 local function leftovers(c)
-	c.player.channels = { { index = 7, name = "WuberSlotA" }, { index = 8, name = "WuberProbe8" } }
+	c.player.channels = { { index = 7, name = "WappiSlotA" }, { index = 8, name = "WappiProbe8" } }
 end
 
 -- (PR review, 17 Dec 2026) The wait for General and Trade is bounded (Net.Base KEEP_FREE_WAIT, 75 s): inside it no name
@@ -72,7 +72,7 @@ test("keep general trade: names of ours found at /1 and /2 are given back, and j
 	leftovers(r)
 	-- (as the game brings back a session's own channels at login: ours first, at the lowest numbers)
 	r.env.JoinTemporaryChannel(r.W.CHANNEL)
-	r.env.JoinTemporaryChannel("WuberNet")
+	r.env.JoinTemporaryChannel("WappiNet")
 	ok(#ours(r) >= 1 and ours(r)[1].index == 1, "setup: a name of ours at /1 (" .. describe(r) .. ")")
 	w:advance(30)
 	keepsGameNumbers(r, "after 30 s")
@@ -86,7 +86,7 @@ test("keep general trade: names of ours found at /1 and /2 are given back, and j
 	T.clean(w)
 end)
 
-test("keep general trade: an ordinary login is untouched: General /1, Trade /2, Wuber after the game's channels", function()
+test("keep general trade: an ordinary login is untouched: General /1, Trade /2, Wappi after the game's channels", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	w:advance(30)
@@ -94,16 +94,16 @@ test("keep general trade: an ordinary login is untouched: General /1, Trade /2, 
 	for _, ch in ipairs(r.player.channels) do s[ch.name:lower()] = ch.index end
 	eq(s.general, 1, "General /1")
 	eq(s.trade, 2, "Trade /2")
-	ok(r.W.ChannelIndex() and r.W.ChannelIndex() > 4, "Wuber after the game's channels (" .. describe(r) .. ")")
+	ok(r.W.ChannelIndex() and r.W.ChannelIndex() > 4, "Wappi after the game's channels (" .. describe(r) .. ")")
 	eq(r.leftChannels, nil, "nothing left")
 	T.clean(w)
 end)
 
 
 -- 2.7.3 (job of 17 Dec 2026, the maintainer's second report): Services was lost too. Every channel of the game's the player
--- has (General, Trade, Services, LocalDefense, LookingForGroup) keeps its place in the list through Wuber's joins, its
+-- has (General, Trade, Services, LocalDefense, LookingForGroup) keeps its place in the list through Wappi's joins, its
 -- moves (keepAfterGame: C_ChatInfo.SwapChatChannelsByChannelIndex swaps two numbers, it never takes a channel out) and
--- its leaves (Net.Base.leaveOurs: Wuber's own names only).
+-- its leaves (Net.Base.leaveOurs: Wappi's own names only).
 local FIVE = { "General", "Trade", "LocalDefense", "LookingForGroup", "Services" }
 
 local function gameNames(c)
@@ -120,7 +120,7 @@ local function allFive(c, what)
 	return s
 end
 
--- Every LeaveChannelByName Wuber makes, by name.
+-- Every LeaveChannelByName Wappi makes, by name.
 local function spyLeaves(c)
 	local names = {}
 	local orig = c.env.LeaveChannelByName
@@ -133,7 +133,7 @@ end
 
 local function onlyOurs(names, what)
 	for _, n in ipairs(names) do
-		ok(n:lower():find("^wuber") ~= nil, what .. ": Wuber left " .. n)
+		ok(n:lower():find("^wappi") ~= nil, what .. ": Wappi left " .. n)
 	end
 end
 
@@ -157,7 +157,7 @@ for _, who in ipairs({ "rider", "driver on shift" }) do
 			for i, g in ipairs(FIVE) do eq(s[g], i, g .. " keeps /" .. i) end
 		end
 		ok(c.W.OnNetwork(), who .. " is on the network (" .. describe(c) .. ")")
-		ok((c.W.ChannelIndex() or 0) > 5, "Wuber after the five (" .. describe(c) .. ")")
+		ok((c.W.ChannelIndex() or 0) > 5, "Wappi after the five (" .. describe(c) .. ")")
 		onlyOurs(left, who)
 		local c2 = w:reload(c)
 		local left2 = spyLeaves(c2)
@@ -171,7 +171,7 @@ for _, who in ipairs({ "rider", "driver on shift" }) do
 	end)
 end
 
-test("keep general trade: Services, LocalDefense and LookingForGroup arriving above Wuber are moved before it, none is lost", function()
+test("keep general trade: Services, LocalDefense and LookingForGroup arriving above Wappi are moved before it, none is lost", function()
 	local w = T.newWorld({ seed = 3 })
 	local r = T.rider(w, TESTCHAR, { channels = 2 }) -- (General /1, Trade /2 only at first)
 	local left = spyLeaves(r)
@@ -184,15 +184,15 @@ test("keep general trade: Services, LocalDefense and LookingForGroup arriving ab
 	local s = allFive(r, "after the late three")
 	local top = 0
 	for _, i in pairs(s) do if i > top then top = i end end
-	ok((r.W.ChannelIndex() or 0) > top, "Wuber after every game channel (" .. describe(r) .. ")")
+	ok((r.W.ChannelIndex() or 0) > top, "Wappi after every game channel (" .. describe(r) .. ")")
 	eq(s.General, 1, "General /1")
 	eq(s.Trade, 2, "Trade /2")
-	ok((r.chanSwaps or 0) > 0, "Wuber moved its channel by swapping numbers")
+	ok((r.chanSwaps or 0) > 0, "Wappi moved its channel by swapping numbers")
 	onlyOurs(left, "late game channels")
 	T.clean(w)
 end)
 
-test("keep general trade: Net.Base.leaveOurs refuses every name of the game's or the player's, sends Wuber's own", function()
+test("keep general trade: Net.Base.leaveOurs refuses every name of the game's or the player's, sends Wappi's own", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
 	w:advance(30)
@@ -200,26 +200,26 @@ test("keep general trade: Net.Base.leaveOurs refuses every name of the game's or
 	local left = spyLeaves(r)
 	for _, n in ipairs({ "General", "General - Thunder Bluff", "Trade", "Trade - City", "Trade (Services) - City", "Services",
 		"Services - City", "LocalDefense - Thunder Bluff", "LookingForGroup", "WorldDefense", "1. General", "2. Trade - City",
-		"world", "MyGuildChat", "zzSlot1", "Wuber", "WuberSlotA", "WuberProbe8", "", "   " }) do
+		"world", "MyGuildChat", "zzSlot1", "Wappi", "WappiSlotA", "WappiProbe8", "", "   " }) do
 		eq(B.leaveOurs(n), false, "refused: '" .. n .. "'")
 	end
 	eq(B.leaveOurs(nil), false, "refused: nil")
 	eq(#left, 0, "no LeaveChannelByName for any of them")
 	ok((r.W.net.leaveRefused or 0) >= 18, "counted (" .. tostring(r.W.net.leaveRefused) .. ")")
-	eq(B.leaveOurs("WuberNet"), true, "WuberNet: sent")
+	eq(B.leaveOurs("WappiNet"), true, "WappiNet: sent")
 	eq(B.leaveOurs(r.W.Mod("Net.Channels").Name(1)), true, "the faction's first name: sent")
 	eq(B.leaveOurs(r.W.Mod("Net.Channels").Name(3, "A")), true, "the other faction's third name: sent")
 	eq(#left, 3, "three leaves sent")
 	T.clean(w)
 end)
 
-test("keep general trade: Net.Base.leaveOurs is the only LeaveChannelByName call in Wuber", function()
-	local toc = assert(io.open("Wuber/Wuber.toc", "r"))
+test("keep general trade: Net.Base.leaveOurs is the only LeaveChannelByName call in Wappi", function()
+	local toc = assert(io.open("Wappi/Wappi.toc", "r"))
 	local calls = {}
 	for line in toc:lines() do
 		local f = line:match("^%s*([%w_/\\%.]+%.lua)%s*$")
 		if f then
-			local h = io.open("Wuber/" .. f:gsub("\\", "/"), "r")
+			local h = io.open("Wappi/" .. f:gsub("\\", "/"), "r")
 			if h then
 				local src = h:read("*a")
 				h:close()
@@ -236,7 +236,7 @@ end)
 
 
 -- PR review, 17 Dec 2026: many players /leave General or Trade on purpose. A wait for /1 and /2 with no end kept those
--- players off every channel of Wuber's for good (as a driver never found by riders, as a rider never hearing channel
+-- players off every channel of Wappi's for good (as a driver never found by riders, as a rider never hearing channel
 -- drivers), and a give-back without a limit would leave and rejoin /1 every 10 s. The wait is bounded and the give-back
 -- happens at most once per name a session.
 local JOINED_BY = 95 -- s after login: the wait (75 s) and one join try (every 10 s)
@@ -307,7 +307,7 @@ test("keep general trade: a /reload of a player who left General and Trade gives
 	T.clean(w)
 end)
 
-test("keep general trade: General and Trade arriving inside the wait still get /1 and /2, Wuber lands after them", function()
+test("keep general trade: General and Trade arriving inside the wait still get /1 and /2, Wappi lands after them", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR, { channels = 0 })
 	leftovers(r)
@@ -325,6 +325,6 @@ test("keep general trade: General and Trade arriving inside the wait still get /
 	for _, ch in ipairs(r.player.channels) do s[ch.name:lower()] = ch.index end
 	eq(s.general, 1, "General /1")
 	eq(s.trade, 2, "Trade /2")
-	ok((r.W.ChannelIndex() or 0) > 2, "Wuber after them (" .. describe(r) .. ")")
+	ok((r.W.ChannelIndex() or 0) > 2, "Wappi after them (" .. describe(r) .. ")")
 	T.clean(w)
 end)

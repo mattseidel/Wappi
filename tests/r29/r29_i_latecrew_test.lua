@@ -9,8 +9,8 @@ local function customer(c, name) return c.W.Drive.customers[key(name)] end
 local function state(c, name) local x = customer(c, name) return x and x.state or nil end
 local function plan(c) return c.W.Drive.Plan() end
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, "no WuberDriveButton") ok(H.visible(b), "the big button is hidden")
+	local b = c.env.WappiDriveButton
+	ok(b, "no WappiDriveButton") ok(H.visible(b), "the big button is hidden")
 	return c:click(b)
 end
 local function saved(me, names, extra, roles, apps)
@@ -34,9 +34,9 @@ local function setup()
 	local w = T.newWorld()
 	local names = { MIA, BEA, PAT }
 	local roles = { [BEA] = "lock", [PAT] = "helper" }
-	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wuber = saved(MIA, names, { runner = true, summoners = { BEA } }, roles) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = member(BEA, MIA, names, roles) } })
-	local pat = w:addClient(PAT, { spot = SPOT, class = "PRIEST", saved = { Wuber = member(PAT, MIA, names, roles) } })
+	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE", saved = { Wappi = saved(MIA, names, { runner = true, summoners = { BEA } }, roles) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = member(BEA, MIA, names, roles) } })
+	local pat = w:addClient(PAT, { spot = SPOT, class = "PRIEST", saved = { Wappi = member(PAT, MIA, names, roles) } })
 	w:group(names)
 	w:advance(2)
 	ok(DRof(mia).SetOpen(true)) w:advance(3)
@@ -62,7 +62,7 @@ local function relog(w, who, name)
 	local roles = { [BEA] = "lock", [PAT] = "helper" }
 	name = name or BEA
 	local class = name == PAT and "PRIEST" or "WARLOCK"
-	local nc = w:addClient(name, { spot = SPOT, class = class, saved = { Wuber = member(name, MIA, names, roles) } })
+	local nc = w:addClient(name, { spot = SPOT, class = class, saved = { Wappi = member(name, MIA, names, roles) } })
 	eq(nc.W.myKey, key(name), "the window that came back is " .. name .. "'s")
 	return nc
 end

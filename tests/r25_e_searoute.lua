@@ -49,7 +49,7 @@ end)
 test("r25 M2: Draw makes the lines and the label on a frame", function()
 	local M, r = mod()
 	local env = r.env
-	local f = env.CreateFrame("Frame", "WuberSeaTest", env.UIParent)
+	local f = env.CreateFrame("Frame", "WappiSeaTest", env.UIParent)
 	f:SetSize(300, 200)
 	local a = M.Arrow(M.Split(legs, 1), { x = 200 })
 	local o = M.Draw(f, a)

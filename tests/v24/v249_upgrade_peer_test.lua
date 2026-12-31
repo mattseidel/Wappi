@@ -6,7 +6,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local ANITA, TESTCHAR, BOB, BEA, CAL = T.ANITA, T.TESTCHAR, T.BOB, T.BEA, T.CAL
 
-local NOTE = "Wuber 2.4.9 is out. Get it on CurseForge."
+local NOTE = "Wappi 2.4.9 is out. Get it on GitHub."
 
 local function beacon(w, from, ver)
 	w:inject(from, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. ver, "CHANNEL")
@@ -98,7 +98,7 @@ end)
 -- guard: 2.4.9 release check, version handling and mixed-version rides already work on 2.4.8 (no bug found)
 test("v249 upgrade: a 2.4.8 copy saved before the update forgets the notice once it runs 2.4.9", function()
 	local w = T.newWorld({ realm = H.FOUNDER_REALM })
-	local r = T.rider(w, TESTCHAR, { version = "2.4.9", saved = { Wuber = { newer = { ver = "2.4.9", at = H.EPOCH } } } })
+	local r = T.rider(w, TESTCHAR, { version = "2.4.9", saved = { Wappi = { newer = { ver = "2.4.9", at = H.EPOCH } } } })
 	T.settle(w)
 	w:advance(60)
 	eq(r.W.NewerVersion(), nil, "updated: the saved notice is cleared")
@@ -121,7 +121,7 @@ test("v249 upgrade: two real windows: the founder's 2.4.9 driver beacon reaches 
 	w:inject(ANITA, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. sent, "CHANNEL")
 	w:advance(8)
 	eq(old.W.NewerVersion(), "2.4.9", "the 2.4.8 rider learned of 2.4.9")
-	ok(old:said("Wuber 2%.4%.9 is out%. Get it on CurseForge%."), "the 2.4.8 rider reads the line in the chat")
+	ok(old:said("Wappi 2%.4%.9 is out%. Get it on GitHub%."), "the 2.4.8 rider reads the line in the chat")
 	eq(new.W.NewerVersion(), nil, "the 2.4.9 rider knows nothing newer")
 	ok(not new:said("is out%. Get it"), "the 2.4.9 rider reads none")
 	eq(#old:findText(NOTE, false, true) + #new:findText(NOTE, false, true), 0, "nothing on either screen")

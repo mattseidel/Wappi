@@ -28,7 +28,7 @@ local function pinOf(pins, key) for _, p in ipairs(pins) do if p.key == key and 
 local function away(r) return r:moveMouse(1, 1) end
 -- the words of the card that is up
 local function said(r)
-	local out, tip = {}, r.env.WuberTip
+	local out, tip = {}, r.env.WappiTip
 	if tip and tip:IsShown() then for i, s in ipairs(tip.shown) do out[i] = s:GetText() end end
 	return table.concat(out, " / "), #out
 end
@@ -64,7 +64,7 @@ test("v3 maps tip: a pin's card is measured a few times, not at every picture", 
 	local w, r, pins = world(90)
 	local pin = pinOf(pins, "driver 40")
 	r:hoverOn(pin) w:advance(1) away(r) w:advance(1)
-	local tip = r.env.WuberTip
+	local tip = r.env.WappiTip
 	local parts = { tip, tip.title }
 	for _, l in ipairs(tip.lines) do parts[#parts + 1] = l end
 	for _, l in pairs(tip.probe) do parts[#parts + 1] = l end
@@ -84,13 +84,13 @@ test("v3 maps tip: a font that comes a moment late still widens the card", funct
 		local w, r, pins = world(1)
 		local pin = pinOf(pins, "driver 01")
 		r:hoverOn(pin) w:advance(1) away(r) w:advance(1)
-		local probe, from = r.env.WuberTip.probe.body, w.time
+		local probe, from = r.env.WappiTip.probe.body, w.time
 		local real = probe.GetStringWidth
 		probe.GetStringWidth = function(self) return w.time - from < late and 1 or real(self) + 300 end
 		r:hoverOn(pin)
-		local first = r.env.WuberTip:GetWidth()
+		local first = r.env.WappiTip:GetWidth()
 		w:advance(0.7)
-		ok(r.env.WuberTip:GetWidth() > first + 100, ("a font %.2f s late: %.0f, then %.0f wide"):format(late, first, r.env.WuberTip:GetWidth()))
+		ok(r.env.WappiTip:GetWidth() > first + 100, ("a font %.2f s late: %.0f, then %.0f wide"):format(late, first, r.env.WappiTip:GetWidth()))
 		T.clean(w)
 	end
 end)
@@ -99,7 +99,7 @@ test("v3 maps tip: from one pin to the next the card is there at once; after a p
 	local w, r, pins = world(20)
 	local tip
 	r:hoverOn(pinOf(pins, "driver 03"))
-	tip = r.env.WuberTip
+	tip = r.env.WappiTip
 	ok(tip:GetAlpha() < 1, "control: the first one fades in")
 	w:advance(0.05)
 	for _, key in ipairs({ "driver 04", "driver 05", "driver 06" }) do
@@ -185,7 +185,7 @@ test("v3 maps tip: the card by the cursor goes with the mouse at every picture, 
 	end
 	ok(stood <= 1, "pictures in which the mouse moved and the card did not: " .. stood .. " of 12")
 	r:hoverOn(pinOf(pins, "bob stone"))
-	ok(H.visible(r.env.WuberTip), "control: the pin's card is up")
+	ok(H.visible(r.env.WappiTip), "control: the pin's card is up")
 	ok(not H.visible(tag), "and the place's is gone at the same moment")
 	w:advance(0.3)
 	over(0.6300) w:advance(0.12)

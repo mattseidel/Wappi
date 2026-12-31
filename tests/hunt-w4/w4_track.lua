@@ -1,4 +1,4 @@
--- Wave 4 (issue 211): the rider's LIVE PORTAL TRACKER (Wuber/UI/Rider/Ride.lua UI.RitualText / the kitchen card on the
+-- Wave 4 (issue 211): the rider's LIVE PORTAL TRACKER (Wappi/UI/Rider/Ride.lua UI.RitualText / the kitchen card on the
 -- Found screen; Net/Portal.lua hears kind G). The news comes the real way: the driver's own window sends it
 -- (W.SendRitual, as its Drive.Kitchen does), the rider's window hears it over the fake network.
 return function(Hunt)
@@ -41,13 +41,13 @@ return function(Hunt)
 	local function want(ctx, phase, tapped, need, words, pips)
 		news(ctx, phase, tapped, need)
 		local got = line(ctx)
-		if got ~= words then ctx:fail(("Your driver's Wuber says %s and the tracker says %s."):format(words, got and ('"' .. got .. '"') or "nothing")) end
+		if got ~= words then ctx:fail(("Your driver's Wappi says %s and the tracker says %s."):format(words, got and ('"' .. got .. '"') or "nothing")) end
 		if pips and lit(ctx) ~= pips then ctx:fail(("The tracker says \"%s\" with %d of 2 clicker lights lit."):format(words, lit(ctx))) end
 	end
 	local function short(ctx) return (ctx.peers.driver.player.name:match("^%S+")) end
-	local function P(p) p.area, p.kind, p.source = "PortalTracker", "scenario", p.source or "Wuber/UI/Rider/Ride.lua (UI.RitualText, kitchenTick); Net/Portal.lua" Hunt.promise(p) end
+	local function P(p) p.area, p.kind, p.source = "PortalTracker", "scenario", p.source or "Wappi/UI/Rider/Ride.lua (UI.RitualText, kitchenTick); Net/Portal.lua" Hunt.promise(p) end
 	P{ id = "w4track.quiet_before_news", needs = WAY,
-		text = "Before your driver's Wuber says anything about the summon, the ride screen shows no tracker card.",
+		text = "Before your driver's Wappi says anything about the summon, the ride screen shows no tracker card.",
 		check = function(ctx)
 			ctx.W.SetAdvanced(true)
 			ctx:advance(1)
@@ -55,7 +55,7 @@ return function(Hunt)
 			if line(ctx) then ctx:fail("No news came from your driver and the tracker says \"" .. line(ctx) .. "\".") end
 		end }
 	P{ id = "w4track.caster_getting_ready", needs = WAY,
-		text = "When your driver's Wuber says the caster is getting ready, the tracker names the caster.",
+		text = "When your driver's Wappi says the caster is getting ready, the tracker names the caster.",
 		check = function(ctx) want(ctx, "t", 0, 2, short(ctx) .. " is getting ready", 0) end }
 	P{ id = "w4track.clickers_counted", needs = WAY,
 		text = "When one of two clickers has tapped the portal, the tracker says that 1 of 2 have tapped and lights one of its two lights.",
@@ -66,7 +66,7 @@ return function(Hunt)
 	P{ id = "w4track.rift_closed", needs = WAY,
 		text = "When the summon fails, the tracker says the rift closed and that the driver tries again, with no light lit.",
 		check = function(ctx) want(ctx, "f", 0, 2, "The portal closed - trying again", 0) end }
-	P{ id = "w4track.pill_agrees_when_sent", needs = { role = "rider", net = "one", ride = "summoning", phone = "home", combat = "no" }, source = "Wuber/UI/Phone.lua pillWords; Ride.lua UI.RitualText",
+	P{ id = "w4track.pill_agrees_when_sent", needs = { role = "rider", net = "one", ride = "summoning", phone = "home", combat = "no" }, source = "Wappi/UI/Phone.lua pillWords; Ride.lua UI.RitualText",
 		text = "When the tracker says the summon was sent, the status pill at the top does not say the portal is still opening.",
 		check = function(ctx)
 			ctx.W.SetAdvanced(true)
@@ -85,7 +85,7 @@ return function(Hunt)
 			if line(ctx) then ctx:fail("News about another ride came and your tracker says \"" .. line(ctx) .. "\".") end
 		end }
 	P{ id = "w4track.simple_hides", needs = WAY,
-		text = "In Simple mode the tracker card never shows, even while your driver's Wuber sends news.",
+		text = "In Simple mode the tracker card never shows, even while your driver's Wappi sends news.",
 		check = function(ctx)
 			news(ctx, "h", 1, 2)
 			ctx.W.SetAdvanced(false)
@@ -100,22 +100,22 @@ return function(Hunt)
 			if line(ctx) then ctx:fail("You have landed and the tracker still says \"" .. line(ctx) .. "\".", X.seen(ctx)) end
 		end }
 	P{ id = "w4track.tip_and_fit", needs = WAY,
-		text = "The tracker card has a tooltip, sits inside the Wuber window and is never scaled.",
+		text = "The tracker card has a tooltip, sits inside the Wappi window and is never scaled.",
 		check = function(ctx)
 			news(ctx, "h", 1, 2)
 			local k = card(ctx)
-			if not k:IsVisible() then ctx:fail("Your driver's Wuber sends news and no tracker card shows.", X.seen(ctx)) end
+			if not k:IsVisible() then ctx:fail("Your driver's Wappi sends news and no tracker card shows.", X.seen(ctx)) end
 			if not X.tip(k) then ctx:fail("The tracker card has no tooltip.") end
 			local win = ctx:mod("UI.Kit").ui.win
-			if win and not X.inside(k, win) then ctx:fail("The tracker card sticks out of the Wuber window.") end
+			if win and not X.inside(k, win) then ctx:fail("The tracker card sticks out of the Wappi window.") end
 			if math.abs((k:GetScale() or 1) - 1) > 0.001 then ctx:fail("The tracker card is drawn scaled (" .. k:GetScale() .. ").") end
 		end }
 	P{ id = "w4track.queue_line", needs = WAY,
-		text = "When your driver's Wuber says you are in the queue, the tracker says In the queue.",
+		text = "When your driver's Wappi says you are in the queue, the tracker says In the queue.",
 		check = function(ctx)
 			news(ctx, "q", 0, 2)
 			local got = line(ctx)
-			-- ("You're next" and "You're 2nd in line" when the driver's Wuber said the place too)
-			if not (got and (got:find("^In the queue") or got:find("^You're %d*%a+"))) then ctx:fail("Your driver's Wuber says you are in the queue and the tracker says " .. tostring(got) .. ".") end
+			-- ("You're next" and "You're 2nd in line" when the driver's Wappi said the place too)
+			if not (got and (got:find("^In the queue") or got:find("^You're %d*%a+"))) then ctx:fail("Your driver's Wappi says you are in the queue and the tracker says " .. tostring(got) .. ".") end
 		end }
 end

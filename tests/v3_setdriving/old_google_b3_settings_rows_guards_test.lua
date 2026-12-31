@@ -33,7 +33,7 @@ local function captureKey(d, st, keyName, modFnName)
 	return withoutMod, withMod
 end
 
--- guards Wuber/UI/Settings/Rows.lua:691 (Alt modifier check inverted during keybind capture)
+-- guards Wappi/UI/Settings/Rows.lua:691 (Alt modifier check inverted during keybind capture)
 test("mutation b3 settings rows: key capture applies ALT- only when Alt is held", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -45,7 +45,7 @@ test("mutation b3 settings rows: key capture applies ALT- only when Alt is held"
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:692 (Ctrl modifier check inverted during keybind capture)
+-- guards Wappi/UI/Settings/Rows.lua:692 (Ctrl modifier check inverted during keybind capture)
 test("mutation b3 settings rows: key capture applies CTRL- only when Ctrl is held", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -57,7 +57,7 @@ test("mutation b3 settings rows: key capture applies CTRL- only when Ctrl is hel
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:693 (Shift modifier check inverted during keybind capture)
+-- guards Wappi/UI/Settings/Rows.lua:693 (Shift modifier check inverted during keybind capture)
 test("mutation b3 settings rows: key capture applies SHIFT- only when Shift is held", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -69,7 +69,7 @@ test("mutation b3 settings rows: key capture applies SHIFT- only when Shift is h
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:938 (Reset place Undo skips placing the big button back)
+-- guards Wappi/UI/Settings/Rows.lua:938 (Reset place Undo skips placing the big button back)
 test("mutation b3 settings rows: Reset place Undo places the big button back", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -93,7 +93,7 @@ test("mutation b3 settings rows: Reset place Undo places the big button back", f
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:787 (switching Group size back to Auto leaves old maxGroup saved)
+-- guards Wappi/UI/Settings/Rows.lua:787 (switching Group size back to Auto leaves old maxGroup saved)
 test("mutation b3 settings rows: Group size slider back to Auto resets saved maxGroup to 0", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)
@@ -110,7 +110,7 @@ test("mutation b3 settings rows: Group size slider back to Auto resets saved max
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Settings/Rows.lua:978 (Alert character field skips calling DR().BellSet)
+-- guards Wappi/UI/Settings/Rows.lua:978 (Alert character field skips calling DR().BellSet)
 test("mutation b3 settings rows: Alert character field saves name via BellSet", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB)

@@ -1,9 +1,9 @@
--- Wuber 2.7.0 translations ahead: zhTW
+-- Wappi 2.7.0 translations ahead: zhTW
 -- Terms: 司機, 乘客, 召喚, 傳送門, 車隊, 班次, 車資, 小費,
 --        飛行地圖, 飛行路線, 飛行管理員, 懸賞, 設定, 戰鬥, 偷渡客, 乘客名單.
 -- Uses 傳送 (not 發送) and 清單 per TRANSLATION-REVIEW-265.md.
 -- Creature names (Fizzle, Hitch, Shortcut, Backseat, Roundabout, Detour, Layover, Jetlag) stay in English.
--- Towns/commands in /wuber tanaris and /ride booty bay stay in English per WORDS-270.md #104.
+-- Towns/commands in /wappi tanaris and /ride booty bay stay in English per WORDS-270.md #104.
 
 return {
   -- A. Ride page: the Explore card (WORDS-270 #1-#9)
@@ -16,7 +16,7 @@ return {
   ["All %d flight paths. Nice one!"] = "全部 %d 條飛行路線已開。太棒了！",
   ["Flight map %d of %d · %d Stowaways out today"] = "飛行地圖 %d/%d · 今日 %d 隻偷渡客",
   ["Flight map %d of %d · 1 Stowaway out today"] = "飛行地圖 %d/%d · 今日 1 隻偷渡客",
-  ["Open any flight map and Wuber starts counting"] = "開啟任何飛行地圖，Wuber 就會開始統計",
+  ["Open any flight map and Wappi starts counting"] = "開啟任何飛行地圖，Wappi 就會開始統計",
 
   -- B. Explore page: the flight map (WORDS-270 #10-#23)
   ["Explore"] = "探索",
@@ -30,7 +30,7 @@ return {
   ["Nobody summons there right now"] = "目前沒有人召喚到那裡",
   ["Get me there"] = "帶我去",
   ["Pin a bounty"] = "釘選懸賞",
-  ["Wuber counts your flight paths when you open a flight map. Nothing is sent."] = "開啟飛行地圖時，Wuber 會統計你的飛行路線。不會傳送任何資料。",
+  ["Wappi counts your flight paths when you open a flight map. Nothing is sent."] = "開啟飛行地圖時，Wappi 會統計你的飛行路線。不會傳送任何資料。",
   ["Got one of these already? Open the flight map there and it's ticked off."] = "已經開過其中某處？在那裡開啟飛行地圖就會自動勾選。",
   ["%s: a flight path and %s, %s. One trip, two wins."] = "%s：一條飛行路線和 %s，%s。一趟行程，雙重收穫。",
 
@@ -56,7 +56,7 @@ return {
 
   -- D. Settings (WORDS-270 #41-#48)
   ["My time is worth"] = "我的時間價值",
-  ["What an hour of your time is worth, in gold. Wuber uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "你一小時時間值多少金幣。Wuber 會在你預約前據此判斷車資是否划算。數字由你決定。",
+  ["What an hour of your time is worth, in gold. Wappi uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "你一小時時間值多少金幣。Wappi 會在你預約前據此判斷車資是否划算。數字由你決定。",
   ["Flight map card"] = "飛行地圖卡片",
   ["Shows the flight paths you're missing and who can summon you there. Nothing is sent."] = "顯示你缺少的飛行路線以及誰能召喚你過去。不會傳送任何資料。",
   ["Stowaways"] = "偷渡客",
@@ -124,10 +124,10 @@ return {
   ["\"Five more minutes.\""] = "「再睡五分鐘。」",
   ["\"What day is it?\""] = "「今天星期幾來著？」",
 
-  -- H & I. /wuber <place> & What's new card (WORDS-270 #103, #105-#108)
-  -- Slash commands and town names (/wuber tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
-  ["Know where you're going? Type /wuber tanaris or /ride booty bay."] = "知道要去哪裡？輸入 /wuber tanaris 或 /ride booty bay。",
-  ["What's new in Wuber 2.7"] = "Wuber 2.7 新功能",
+  -- H & I. /wappi <place> & What's new card (WORDS-270 #103, #105-#108)
+  -- Slash commands and town names (/wappi tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
+  ["Know where you're going? Type /wappi tanaris or /ride booty bay."] = "知道要去哪裡？輸入 /wappi tanaris 或 /ride booty bay。",
+  ["What's new in Wappi 2.7"] = "Wappi 2.7 新功能",
   ["Explore: see the flight paths you're missing, who can summon you there, and whether the fare is worth your time."] = "探索：查看缺少的飛行路線、誰能召喚你過去，以及車資是否值你的時間。",
   ["Stowaways: little portal creatures turn up around the world each day. Find one, win its game, add it to your Passenger list."] = "偷渡客：每天都有小傳送門生物在世界各地出現。找到牠、贏下小遊戲，加入你的乘客名單。",
   ["Exit the game completely and start it again once: this update adds new files."] = "請完全退出遊戲並重新啟動一次：這次更新新增了檔案。",

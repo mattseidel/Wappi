@@ -12,14 +12,14 @@ local function ridden(w)
 	T.requestVia(r, "anita lift")
 	w:advance(8)
 	local c = d.W.Drive.customers[key(T.TESTCHAR)]
-	ok(c and c.state == "joined", "setup: Wuber is in Anita's group (" .. tostring(c and c.state) .. ")")
+	ok(c and c.state == "joined", "setup: Wappi is in Anita's group (" .. tostring(c and c.state) .. ")")
 	return d, r, c
 end
 
 local function popup(d)
 	local env = d.env
-	local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-	local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS")
+	local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+	local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS")
 	return dlg, shown
 end
 
@@ -36,14 +36,14 @@ test("dec b: raid summons with a rider listed asks '1 rider is still with you. S
 	eq(dlg and dlg.button2, "Cancel")
 	eq(dlg and dlg.button3, "Yes")
 	ok(d.W.Drive.IsOpen(), "still open while the question is up")
-	d.env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+	d.env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 	dlg.OnCancel()
 	w:advance(1)
 	ok(d.W.Drive.IsOpen(), "Cancel: stays open")
 	D.SetMode("raid")
 	w:advance(1)
 	dlg = popup(d)
-	d.env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+	d.env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 	dlg.OnAlt()
 	w:advance(1)
 	ok(not d.W.Drive.IsOpen(), "Yes: closed as before")
@@ -65,12 +65,12 @@ test("dec b: the question says '2 riders are' with two riders, and a grey lead r
 	d.W.Driver.SetMode("raid")
 	local dlg = popup(d)
 	eq(dlg and dlg.text, "1 rider is still with you. Stop anyway?", "the lead row is not counted")
-	d.env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+	d.env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 	DR.customers["fake two"] = { name = "Fake Two", key = "fake two", state = "queued", order = 99 }
 	d.W.Driver.SetMode("raid")
 	dlg = popup(d)
 	eq(dlg and dlg.text, "2 riders are still with you. Stop anyway?")
-	d.env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+	d.env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 	T.clean(w)
 end)
 

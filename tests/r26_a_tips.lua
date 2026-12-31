@@ -1,5 +1,5 @@
--- Round 26 item 1 (group A): since 3.0.0 no tip comes at a login, after a /reload or with the window, whatever an older Wuber saved. A tip
--- that is asked for comes on Ride's Home from every tab, Show me rings the thing it is about, and ShowAgain (the Help row, /wuber tips)
+-- Round 26 item 1 (group A): since 3.0.0 no tip comes at a login, after a /reload or with the window, whatever an older Wappi saved. A tip
+-- that is asked for comes on Ride's Home from every tab, Show me rings the thing it is about, and ShowAgain (the Help row, /wappi tips)
 -- brings the same tip back in the same session. Uses the real tip texts (UI.TipTexts).
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -15,7 +15,7 @@ end
 
 local function login(w, saved, opts)
 	opts = opts or {}
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } }, class = opts.class, prepare = opts.prepare })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wappi = { coach = true } }, class = opts.class, prepare = opts.prepare })
 	w:advance(2)
 	return c, c.W, c.W.Mod("UI.Tips")
 end
@@ -48,9 +48,9 @@ local function onHome(W)
 	return ui.tab == "Ride" and ui.screen == "home"
 end
 
-test("r26 A: a tip an older Wuber had saved as due comes neither at the login nor after a /reload, and the window stays on its tab", function()
+test("r26 A: a tip an older Wappi had saved as due comes neither at the login nor after a /reload, and the window stays on its tab", function()
 	local w = T.newWorld()
-	local c, W, Mod = login(w, { Wuber = { coach = true, tipsPending = true } }, { class = "WARLOCK" })
+	local c, W, Mod = login(w, { Wappi = { coach = true, tipsPending = true } }, { class = "WARLOCK" })
 	open(w, W, "Drive")
 	ok(not cardUp(Mod), "none at the login")
 	eq(W.Mod("UI.Kit").ui.tab, "Drive", "and nothing moves the window to Ride")
@@ -116,13 +116,13 @@ test("r26 A: Show me rings the tip's target for about 3 s; ShowAgain brings the 
 	card = cardUp(Mod)
 	ok(card, "the card is back")
 	eq(Mod.state.current.id, id, "the same tip again")
-	-- /wuber tips brings it back too
+	-- /wappi tips brings it back too
 	card.close:Click()
 	w:advance(1)
 	ok(not cardUp(Mod), "closed")
 	W.SlashCommand("tips")
 	w:advance(1)
-	ok(cardUp(Mod), "/wuber tips brings it back")
+	ok(cardUp(Mod), "/wappi tips brings it back")
 	eq(Mod.state.current.id, id, "the same tip")
 	T.clean(w)
 end)

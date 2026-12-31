@@ -1,4 +1,4 @@
--- Tests of UI.Rider.Ride (Wuber/UI/Rider/Ride.lua). Loaded by tests/run.lua with its helper table T.
+-- Tests of UI.Rider.Ride (Wappi/UI/Rider/Ride.lua). Loaded by tests/run.lua with its helper table T.
 -- Final home: tests/ui/rider/ride_test.lua; add it to the per-module list in tests/run.lua.
 -- Pins: UI.RitualText (the live tracker's line per phase, clamps, nil for a missing or unknown phase);
 -- Pins: UI.FlexText (the arrival share line: "about" for a worked-out time, no time under a minute, none when spammy);
@@ -22,7 +22,7 @@ local function says(r, line, why)
 end
 local function hides(r, words, why) ok(not P.sees(r, words), (why or "not on screen") .. ": \"" .. words .. "\"") end
 local function cancelShown(r)
-	local b = P.slot(r, "WuberCancelButton")
+	local b = P.slot(r, "WappiCancelButton")
 	return b ~= nil and T.H.visible(b)
 end
 
@@ -157,7 +157,7 @@ test("ui.rider.ride: FlexText is the share line, 'about' only for a worked-out t
 	local UI = r.W.UI
 	local function has(line, part) return line ~= nil and line:find(part, 1, true) ~= nil end
 	local line = UI.FlexText({ dest = "Undercity", short = "Anita", saved = 540, raw = {} })
-	ok(has(line, "Summoned to Undercity by Anita with Wuber"), "the start: " .. tostring(line)) -- Ride.lua:279-293
+	ok(has(line, "Summoned to Undercity by Anita with Wappi"), "the start: " .. tostring(line)) -- Ride.lua:279-293
 	ok(has(line, "about 9 min saved"), "a worked-out time says about: " .. tostring(line))
 	line = UI.FlexText({ dest = "Undercity", short = "Anita", saved = 540, raw = { savedHow = "own" } })
 	ok(has(line, "9 min saved") and not has(line, "about"), "a timed trip is exact: " .. tostring(line))
@@ -166,7 +166,7 @@ test("ui.rider.ride: FlexText is the share line, 'about' only for a worked-out t
 	line = UI.FlexText({ dest = "Undercity", short = "Anita", saved = 59, raw = {} })
 	ok(line and not has(line, "saved"), "under a minute says no time: " .. tostring(line))
 	line = UI.FlexText({ dest = "Undercity", short = "Anita", summoner = "Mia", saved = 540, raw = {} })
-	ok(has(line, "by Mia with Wuber"), "the summoner, not the driver, is named: " .. tostring(line))
+	ok(has(line, "by Mia with Wappi"), "the summoner, not the driver, is named: " .. tostring(line))
 	ok(not has(line, "gold") and not has(line, "|H"), "no price, no link")
 	eq(UI.FlexText({ short = "Anita", raw = {} }), nil, "no destination, no line")
 	eq(UI.FlexText(nil), nil, "no ride, no line")
@@ -418,4 +418,4 @@ end)
 
 -- NEEDS FAKE-GAME: a stranger's trade (TradeFrame open with a partner who is not the driver) so the amber "isn't your driver"
 -- card and the dimmed pay card can be driven; the harness has no trade-window fake that sets UnitName("npc").
--- NEEDS FAKE-GAME: the PARTY_INVITE static popup (StaticPopup_FindVisible) to pin invitePending when Wuber did not auto-accept.
+-- NEEDS FAKE-GAME: the PARTY_INVITE static popup (StaticPopup_FindVisible) to pin invitePending when Wappi did not auto-accept.

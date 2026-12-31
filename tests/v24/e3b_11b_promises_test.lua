@@ -19,7 +19,7 @@ end
 test("e3b_11b: F025 queue.row_menu repro passes on 2.4 and checks row tap invites + Options menu", function()
 	local Hunt = dofile("tests/hunt/lib.lua")
 	local rc = Hunt.repro({
-		addon = "Wuber",
+		addon = "Wappi",
 		id = "queue.row_menu--opt_autoIn-off--role-warlock",
 		promise = "queue.row_menu",
 		seed = 308455638,
@@ -38,7 +38,7 @@ test("e3b_11b: F015-F018 FAB-02 Stop anyway? repros pass on 2.4", function()
 			id = "driver.open_button--ride-requested--role-warlock",
 			promise = "driver.open_button",
 			seed = 1097666281,
-			seen = "You tap Close on the Drive tab and Wuber still thinks you are open.",
+			seen = "You tap Close on the Drive tab and Wappi still thinks you are open.",
 			situation = { ride = "requested", role = "warlock" },
 		},
 		{
@@ -57,7 +57,7 @@ test("e3b_11b: F015-F018 FAB-02 Stop anyway? repros pass on 2.4", function()
 		},
 	}
 	for _, c in ipairs(cases) do
-		c.addon = "Wuber"
+		c.addon = "Wappi"
 		eq(Hunt.repro(c), 0, c.promise .. " passes on 2.4")
 	end
 end)

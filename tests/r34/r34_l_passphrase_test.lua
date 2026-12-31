@@ -37,7 +37,7 @@ for _, copy in ipairs({ false, "B" }) do
 		eq(passLine(r), nil, "control: no passphrase line yet")
 		d.W.Drive.SetOpt("showPass", true)
 		w:advance(70)
-		r:slash("/wuber") w:advance(3)
+		r:slash("/wappi") w:advance(3)
 		eq(r.W.ride and r.W.ride.showPass, true, "the rider's ride knows the driver shows the passphrase")
 		local line = passLine(r)
 		ok(line, "the ride screen shows the passphrase. Visible: " .. T.list(r:visibleTexts()):sub(1, 400))

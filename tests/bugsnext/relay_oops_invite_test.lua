@@ -15,11 +15,11 @@ local function openOwnCrew(opts)
 	opts = opts or {}
 	local w = T.newWorld()
 	local clickerName = opts.clickerName or "Mia"
-	local leader = T.driver(w, T.ANITA, { spot = opts.leaderSpot or "Orgrimmar", saved = { Wuber = { chars = {
+	local leader = T.driver(w, T.ANITA, { spot = opts.leaderSpot or "Orgrimmar", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = clickerName, role = "helper", app = true } }, captain = "", wizard = true },
 	} } } })
 	leader.W.VERSION = "2.6.5"
-	local clicker = w:addClient(clickerName, { spot = opts.clickerSpot or "Undercity", class = "WARRIOR", faction = "Horde", allowMissing = not T.HAVE_UI, saved = { Wuber = { chars = {
+	local clicker = w:addClient(clickerName, { spot = opts.clickerSpot or "Undercity", class = "WARRIOR", faction = "Horde", allowMissing = not T.HAVE_UI, saved = { Wappi = { chars = {
 		[key(clickerName)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	clicker.W.VERSION = "2.6.5"

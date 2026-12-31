@@ -3,15 +3,15 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 test("r33 j3 AUD-113: Test says 'sent' to the alert character while the game blocks addon whispers", function()
 	local w = H.NewWorld({})
-	local wub = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
+	local wub = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	local ana = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "WARLOCK" })
 	w:advance(5)
-	ana:slash("/wuber drive bell Wuber Rocks")
+	ana:slash("/wappi drive bell Wappi Rocks")
 	w:advance(3)
 	local function count()
 		local n = 0
 		for _, e in ipairs(w.addonLog) do
-			if e.prefix == "WUBERT" and e.from == "Ana Smith" and e.chatType == "WHISPER" and (e.text or ""):match("^B[EH]~") and e.result == 0 then n = n + 1 end
+			if e.prefix == "WAPPIT" and e.from == "Ana Smith" and e.chatType == "WHISPER" and (e.text or ""):match("^B[EH]~") and e.result == 0 then n = n + 1 end
 		end
 		return n
 	end
@@ -26,7 +26,7 @@ test("r33 j3 AUD-113: Test says 'sent' to the alert character while the game blo
 	local api, refuse = ana.env.C_ChatInfo, true
 	local send = api.SendAddonMessage
 	api.SendAddonMessage = function(prefix, ...)
-		if refuse and prefix == "WUBERT" then ana:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()") return end
+		if refuse and prefix == "WAPPIT" then ana:fire("ADDON_ACTION_BLOCKED", "Wappi", "UNKNOWN()") return end
 		return send(prefix, ...)
 	end
 	w:advance(700) -- clear the 5 s repeat guard

@@ -56,9 +56,9 @@ local function check(s, Th)
 	for _, h in ipairs(s.hits) do
 		if h:IsShown() then
 			n = n + 1
-			local want = math.min(150, math.floor(Th.MeasureText(h.place, h.label.wuberBase, h.label.wuberWeight) + 28))
+			local want = math.min(150, math.floor(Th.MeasureText(h.place, h.label.wappiBase, h.label.wappiWeight) + 28))
 			local got = math.floor(h:GetWidth())
-			if got < want then bad[#bad + 1] = h.place .. " is " .. got .. " wide, its name needs " .. want .. " (label drawn at " .. tostring(h.label.wuberPx) .. " not " .. tostring(h.label.wuberBase) .. ")" end
+			if got < want then bad[#bad + 1] = h.place .. " is " .. got .. " wide, its name needs " .. want .. " (label drawn at " .. tostring(h.label.wappiPx) .. " not " .. tostring(h.label.wappiBase) .. ")" end
 		end
 	end
 	return n, bad

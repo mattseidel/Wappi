@@ -144,7 +144,7 @@ end
 
 	local function statsLine(ctx, which)
 		local before = #ctx.me.chatLines
-		ctx.me:slash("/wuber drive stats")
+		ctx.me:slash("/wappi drive stats")
 		local rides, copper
 		for i = before + 1, #ctx.me.chatLines do
 			local l = strip(ctx.me.chatLines[i])
@@ -157,7 +157,7 @@ end
 	Hunt.promise{
 		id = "earnings.payment_counted",
 		area = "Earnings",
-		text = "When a rider pays you by trade while Earnings is open, the same ride and the same gold show in Today, in /wuber stats and in the earnings log.",
+		text = "When a rider pays you by trade while Earnings is open, the same ride and the same gold show in Today, in /wappi stats and in the earnings log.",
 		source = "tooltip (Earnings); CHANGELOG 2.3.2; inferred",
 		kind = "scenario",
 		needs = { phone = "drive_earnings", ride = "arrived" },
@@ -177,7 +177,7 @@ end
 			if added ~= 1 then say(ctx, "A rider pays you %s by trade and your earnings log gained %d lines (one expected).", ctx.W.Money(fare), added) end
 			local s1, sc1 = statsLine(ctx, "This session")
 			if s0 and s1 and (s1 ~= s0 + 1 or sc1 ~= sc0 + fare) then
-				say(ctx, "A rider pays you %s by trade and /wuber stats says %d rides, %s this session (it said %d rides, %s).", ctx.W.Money(fare), s1, ctx.W.Money(sc1), s0, ctx.W.Money(sc0))
+				say(ctx, "A rider pays you %s by trade and /wappi stats says %d rides, %s this session (it said %d rides, %s).", ctx.W.Money(fare), s1, ctx.W.Money(sc1), s0, ctx.W.Money(sc0))
 			end
 		end,
 	}
@@ -226,7 +226,7 @@ end
 	Hunt.promise{
 		id = "earnings.reset_twice",
 		area = "Earnings",
-		text = "Reset stats asks you to click again; the second click sets this session's counters (and /wuber drive stats) back to zero rides and gold, and keeps the hour-by-hour log and the ever-on-this-account totals. (job 146: the ever totals stay after a reset, HUNT-15, Earnings.lua:653 tooltip.)",
+		text = "Reset stats asks you to click again; the second click sets this session's counters (and /wappi drive stats) back to zero rides and gold, and keeps the hour-by-hour log and the ever-on-this-account totals. (job 146: the ever totals stay after a reset, HUNT-15, Earnings.lua:653 tooltip.)",
 		source = "tooltip (Reset stats)",
 		kind = "scenario",
 		needs = { phone = "drive_earnings", ride = "paid" },
@@ -257,7 +257,7 @@ end
 			local e1, ec1 = statsLine(ctx, "Ever, on this account")
 			-- (job 146: only the session counters go to zero; "Ever, on this account" comes from the log and stays)
 			if s1 ~= 0 or (c1 or 0) ~= 0 then
-				say(ctx, "You click Reset stats twice and /wuber stats still says %s rides this session.", tostring(s1))
+				say(ctx, "You click Reset stats twice and /wappi stats still says %s rides this session.", tostring(s1))
 			end
 			if ever0 and e1 ~= ever0 then
 				ctx:note("ever-on-this-account rides went from " .. tostring(ever0) .. " to " .. tostring(e1) .. " (they come from the log, so they may change only if the log did)")
@@ -359,9 +359,9 @@ end
 			ctx:advance(1)
 			ctx:note("click Close")
 			local env = ctx.me and ctx.me.env
-			if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then
-				local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-				env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+			if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS") then
+				local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+				env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 				local yes = dlg and (dlg.OnAlt or dlg.OnAccept)
 				if yes then yes() end
 				ctx:advance(1)

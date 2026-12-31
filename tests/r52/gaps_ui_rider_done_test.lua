@@ -41,7 +41,7 @@ local function toasts(r)
 end
 
 local function tipWords(f)
-	local tip = f.wuberTip
+	local tip = f.wappiTip
 	return type(tip.text) == "function" and tip.text(f) or tip.text
 end
 
@@ -57,8 +57,8 @@ end)
 -- guard: coverage, fable-2411 draft adopted in r52
 test("ui.rider.done: a paid ride says where, what was really paid and to whom, and thanks the driver", function()
 	local w, r, s = rideScreen("done", { paid = 6000, saved = 840 }, "done")
-	eq(s.title.wuberText, "Undercity", "where")
-	eq(s.paid.wuberText, "Paid 60s to Mia", "the tip is in what was paid") -- Done.lua:336-338
+	eq(s.title.wappiText, "Undercity", "where")
+	eq(s.paid.wappiText, "Paid 60s to Mia", "the tip is in what was paid") -- Done.lua:336-338
 	ok(has(r, "riding with Mia"), "the thank-you (" .. T.list(r:visibleTexts()):sub(1, 400) .. ")") -- Done.lua:340
 	eq(s.savedPill.words, "You saved about 14 min of flying " .. DOT .. " saved to your trips", "an estimate says about") -- Done.lua:350
 	eq(s.unpaid, false, "not an unpaid end")
@@ -77,22 +77,22 @@ test("ui.rider.done: a measured flight time says no about; no time saved says on
 	r.W.ride.saved = 0
 	r.W.UI.RefreshNow()
 	w:advance(0.5)
-	eq(s.saved.wuberText, "Saved to your trips", "nothing saved: just the note") -- Done.lua:352
+	eq(s.saved.wappiText, "Saved to your trips", "nothing saved: just the note") -- Done.lua:352
 	T.clean(w)
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
 test("ui.rider.done: the title falls back to the fare, then to the driver's short name, then to the place alone", function()
 	local w, r, s = rideScreen("done", { paid = 0 }, "done")
-	eq(s.paid.wuberText, "Paid 50s to Mia", "no trade total: the fare; payee Mia") -- Done.lua:337-338
+	eq(s.paid.wappiText, "Paid 50s to Mia", "no trade total: the fare; payee Mia") -- Done.lua:337-338
 	r.W.ride.payto, r.W.ride.payee = nil, nil
 	r.W.UI.RefreshNow()
 	w:advance(0.5)
-	eq(s.paid.wuberText, "Paid 50s to Mia", "no payee: the driver's short name") -- Done.lua:338
+	eq(s.paid.wappiText, "Paid 50s to Mia", "no payee: the driver's short name") -- Done.lua:338
 	r.W.ride.price, r.W.ride.paid = 0, nil
 	r.W.UI.RefreshNow()
 	w:advance(0.5)
-	eq(s.title.wuberText, "Undercity", "a free ride: the place alone")
+	eq(s.title.wappiText, "Undercity", "a free ride: the place alone")
 	ok(not s.paid:IsVisible(), "and no payment") -- Done.lua:338
 	T.clean(w)
 end)
@@ -123,7 +123,7 @@ end)
 -- guard: coverage, fable-2411 draft adopted in r52
 test("ui.rider.done: an unpaid end is no victory - Ride ended, no stars, no saved line, and Done says it is not saved", function()
 	local w, r, s = rideScreen("done", { unpaid = true, saved = 840 }, "done")
-	eq(s.title.wuberText, "Ride ended", "the title") -- Done.lua:313
+	eq(s.title.wappiText, "Ride ended", "the title") -- Done.lua:313
 	eq(s.unpaid, true, "marked unpaid")
 	eq(r.W.Rate(5), false, "nothing to rate")
 	ok(not s.savedPill:IsShown(), "no 'saved to your trips' line for a ride that is not saved") -- Done.lua:327
@@ -146,13 +146,13 @@ end)
 -- guard: coverage, fable-2411 draft adopted in r52
 test("ui.rider.done: Sorry says what happened for each ending and each decline reason", function()
 	local w, r, s = rideScreen("declined", { reason = "busy" }, "sorry")
-	eq(s.title.wuberText, "Mia can't take this one", "declined") -- Done.lua:475
-	eq(s.sub.wuberText, "They're busy with another ride.", "busy") -- Done.lua:374
+	eq(s.title.wappiText, "Mia can't take this one", "declined") -- Done.lua:475
+	eq(s.sub.wappiText, "They're busy with another ride.", "busy") -- Done.lua:374
 	local function look(state, reason)
 		r.W.ride.state, r.W.ride.reason = state, reason
 		r.W.UI.RefreshNow()
 		w:advance(0.5)
-		return s.title.wuberText, (s.sub.wuberText:gsub("\n", " "))
+		return s.title.wappiText, (s.sub.wappiText:gsub("\n", " "))
 	end
 	local _, sub = look("declined", "full")
 	eq(sub, "Their group is full right now.", "full")
@@ -184,7 +184,7 @@ test("ui.rider.done: a cancelled ride the rider paid for does not say 'Nothing t
 	local w, r, s = rideScreen("cancelled", { paid = 5000 }, "sorry")
 	r.W.UI.RefreshNow()
 	w:advance(0.5)
-	eq(s.sub.wuberText, "Pick another driver when you're ready.", "AUD-190: no 'Nothing to pay'") -- Done.lua:464-466
+	eq(s.sub.wappiText, "Pick another driver when you're ready.", "AUD-190: no 'Nothing to pay'") -- Done.lua:464-466
 	T.clean(w)
 end)
 
@@ -205,8 +205,8 @@ test("ui.rider.done: Next best driver is the cheapest other open or busy driver 
 	w:advance(1)
 	ok(s.alt:IsShown(), "the card shows")
 	eq(s.alt.key, "bea jones", "the cheapest eligible driver") -- Done.lua:382-392
-	eq(s.alt.name.wuberText, "Bea's Rides " .. DOT .. " Bea", "service and short name") -- Done.lua:484
-	eq(s.alt.price.wuberText, "60s", "their fare")
+	eq(s.alt.name.wappiText, "Bea's Rides " .. DOT .. " Bea", "service and short name") -- Done.lua:484
+	eq(s.alt.price.wappiText, "60s", "their fare")
 	W.drivers["bea jones"] = nil
 	W.UI.RefreshNow()
 	w:advance(1)
@@ -267,7 +267,7 @@ test("ui.rider.done: 03c all asked drivers decline or time out shows Nobody coul
 
 	eq(W.UI.state.screen, "sorry", "all 3 failed -> sorry screen")
 	local s = W.UI.state.screens.sorry
-	eq(s.title.wuberText, "Nobody could take it right now", "03c title")
+	eq(s.title.wappiText, "Nobody could take it right now", "03c title")
 	eq(s.alt:IsShown(), false, "no Next best card on 03c screen")
 	ok(s.watch and s.watch:IsShown(), "bell pill is shown")
 	-- If auto-pin succeeded (drivers expired), watch is already on; if served, watch is off: test both states
@@ -313,7 +313,7 @@ test("ui.rider.done: 03c single-driver booking after a nobody booking keeps toda
 	W.Mod("Net.Rides").heardDecline(W.ride.driverKey, { W.ride.id, "busy" })
 	W.UI.RefreshNow()
 	w:advance(1)
-	eq(W.UI.state.screens.sorry.title.wuberText, "Nobody could take it right now", "booking failed -> 03c")
+	eq(W.UI.state.screens.sorry.title.wappiText, "Nobody could take it right now", "booking failed -> 03c")
 	r:clickText("Ask again") -- (nobody is there to try)
 	w:advance(1)
 	eq(W.UI.state.screen, "home", "back at the list")
@@ -324,7 +324,7 @@ test("ui.rider.done: 03c single-driver booking after a nobody booking keeps toda
 	W.UI.RefreshNow()
 	w:advance(1)
 	eq(W.UI.state.screen, "sorry", "single-driver decline opens sorry")
-	eq(W.UI.state.screens.sorry.title.wuberText, "Ana can't take this one", "single-driver keeps today's Sorry title")
+	eq(W.UI.state.screens.sorry.title.wappiText, "Ana can't take this one", "single-driver keeps today's Sorry title")
 
 	W.Booking.ON = false
 	T.clean(w)
@@ -351,11 +351,11 @@ test("ui.rider.done: 03c no open driver gives place reason, pins wish once per 3
 	w:advance(1)
 
 	eq(W.UI.state.screen, "sorry", "sorry screen shown")
-	eq(s.title.wuberText, "No driver is open to Gadgetzan right now.", "no-open-driver reason")
+	eq(s.title.wappiText, "No driver is open to Gadgetzan right now.", "no-open-driver reason")
 	local mine = W.Bounty.Mine()
 	ok(mine ~= nil and mine.place == "Gadgetzan", "wish pinned automatically for Gadgetzan")
 	eq(mine.copper, W.UI.BOUNTY_PICKS[1], "uses Home's default bounty amount")
-	eq(s.sub.wuberText, "Drivers see you want it.", "pinned line shown")
+	eq(s.sub.wappiText, "Drivers see you want it.", "pinned line shown")
 	ok(s.unpin and s.unpin:IsShown(), "Unpin button shown")
 
 	-- Click Unpin -> removes wish

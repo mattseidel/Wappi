@@ -101,7 +101,7 @@ test("minimap drawing: the portal turns only under the mouse or while the button
 	local w, r, W = rider()
 	W.UI.Toggle(false)
 	w:advance(1)
-	local b = r.env.WuberMinimapButton
+	local b = r.env.WappiMinimapButton
 	ok(b.portal and H.visible(b.portal), "the face is a portal")
 	ok(b.portal.stopped, "at rest it stands still")
 	r:moveMouse(b:GetCenter())
@@ -135,7 +135,7 @@ test("minimap drawing: what it shows comes from its data half", function()
 	eq(d.open, true, "somebody drives")
 	eq(d.count, 2, "two to her usual place")
 	W.UI.RefreshMinimap()
-	local b = r.env.WuberMinimapButton
+	local b = r.env.WappiMinimapButton
 	eq(b.count:GetText(), "2", "the number")
 	ok(b.badge:IsShown() and b.badgeRim:IsShown() and b.countRim:IsShown(), "the lights with their rims")
 	W.ride = { id = "r1", driver = "Mia", driverKey = "mia", dest = "Undercity", price = 4001, state = "portal", at = r.env.GetTime() }

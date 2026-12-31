@@ -83,7 +83,7 @@ test("r6 ui: flight - the pay strip, Found and Done use the ride's cost (fare + 
 	r.W.ride.state = "paying"
 	w:openTrade(w:player(MIA), r.player)
 	w:advance(1)
-	ok(#r:findText("^Wuber: Pay Bea") > 0, "the strip")
+	ok(#r:findText("^Wappi: Pay Bea") > 0, "the strip")
 	ok(#r:findText("Flying here costs 23s · this summon really costs 37s", false, true) >= 1, "under the strip (the game world: plain s): " .. texts(r))
 	w:tradeCancel(r.player)
 	-- Done: what was paid

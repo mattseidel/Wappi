@@ -1,5 +1,5 @@
 -- 2.9.25: two things a driver's own set-up got wrong.
---  1. A place name of the driver's own with the real place under "Also called": every ride booked through Wuber was refused.
+--  1. A place name of the driver's own with the real place under "Also called": every ride booked through Wappi was refused.
 --  2. The EU's RP-PvP servers were not built in, and one server had a type its players do not agree on.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -15,7 +15,7 @@ local function drive(dest, words)
 		for _, n in ipairs({ BEA, MIA, PIA }) do
 			if n ~= me then out[#out + 1] = { name = n, role = n == BEA and "lock" or "helper", app = true } end
 		end
-		return { Wuber = { chars = { [key(me)] = { crew = out, captain = me == BEA and "" or BEA, wizard = true,
+		return { Wappi = { chars = { [key(me)] = { crew = out, captain = me == BEA and "" or BEA, wizard = true,
 			dest = me == BEA and dest or nil, destWords = me == BEA and words or nil } } } }
 	end
 	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = crew(BEA) })
@@ -41,7 +41,7 @@ for _, case in ipairs({
 	{},
 }) do
 	local name = tostring(case[1]) .. " / " .. tostring(case[2])
-	test("own names 2925: a ride booked through Wuber is taken: " .. name, function()
+	test("own names 2925: a ride booked through Wappi is taken: " .. name, function()
 		local w, bea = drive(case[1], case[2])
 		local dan = T.rider(w, DAN, { spot = "Undercity" })
 		T.settle(w)
@@ -113,7 +113,7 @@ end)
 
 test("own names 2925: the type 2.9.24 saved for a server in doubt is forgotten; the player's own pick stays", function()
 	local function saved(chosen)
-		return { Wuber = { serverRuleset = { [6936] = "US-RPPvP" }, serverRulesetChosen = chosen and { [6936] = true } or {},
+		return { Wappi = { serverRuleset = { [6936] = "US-RPPvP" }, serverRulesetChosen = chosen and { [6936] = true } or {},
 			chars = { [key(T.TESTCHAR)] = { ruleset = "US-RPPvP", rulesetServer = 6936, rulesetChosen = chosen } } } }
 	end
 	local w, c = on(6936, saved(nil))
@@ -132,10 +132,10 @@ test("own names 2925: a zone no list knows by its name here is served as it is, 
 	for _, o in ipairs({ { "Brachland", "barrens, the barrens" }, { "Orgrimmar", "org, og, orgrimmar", "Orgrimmar" } }) do
 		local w = T.newWorld()
 		w:setLocale("deDE")
-		local bea = w:addClient(BEA, { spot = o[3] or spot, class = "WARLOCK", locale = "deDE", saved = { Wuber = { chars = { [key(BEA)] = {
+		local bea = w:addClient(BEA, { spot = o[3] or spot, class = "WARLOCK", locale = "deDE", saved = { Wappi = { chars = { [key(BEA)] = {
 			crew = { { name = "Mia Stone", role = "helper", app = true }, { name = "Pia Rose", role = "helper", app = true } }, captain = "", wizard = true, dest = o[1], destWords = o[2] } } } } })
 		for _, n in ipairs({ "Mia Stone", "Pia Rose" }) do
-			w:addClient(n, { spot = o[3] or spot, class = "PRIEST", locale = "deDE", saved = { Wuber = { chars = { [key(n)] = { crew = { { name = BEA, role = "lock", app = true } },
+			w:addClient(n, { spot = o[3] or spot, class = "PRIEST", locale = "deDE", saved = { Wappi = { chars = { [key(n)] = { crew = { { name = BEA, role = "lock", app = true } },
 				captain = BEA, wizard = true } } } } })
 		end
 		w:group({ BEA, "Mia Stone", "Pia Rose" })

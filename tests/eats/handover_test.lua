@@ -1,6 +1,6 @@
--- Wuber Eats E4, the hand-over by hand and the delivery proof (Wuber/Eats/Handover.lua, Wuber/UI/Eats/Handover.lua), two
+-- Wappi Eats E4, the hand-over by hand and the delivery proof (Wappi/Eats/Handover.lua, Wappi/UI/Eats/Handover.lua), two
 -- windows with the trade events in the "real" order: the by-hand lines on both sides (the Mage: "Right-click %s's
--- portrait, then Trade."; the buyer: "Type %s" with the fee; Wuber never touches the money box), the ticks for the rows
+-- portrait, then Trade."; the buyer: "Type %s" with the fee; Wappi never touches the money box), the ticks for the rows
 -- the trade window can read, the delivery proof (the trade with the order's other party completed by the game's own
 -- line with goods in it, or closed with the bag count changed), the buyer's "I got it" when nothing can be read, MarkDelivered once per order id, and the refused trade
 -- (design U8: "The game refused the trade" with Try again / Cancel, the Mage's only).
@@ -214,7 +214,7 @@ test("eats handover: the game refused the trade -> Try again / Cancel on the Mag
 	eq(Em.Refused(id), true, "refused again")
 	if T.HAVE_UI then
 		local con = E.console(m)
-		local h = con and con.handover and con.handover.wuberHandover
+		local h = con and con.handover and con.handover.wappiHandover
 		ok(h and h.cancel and H.visible(h.cancel), "the Cancel button shows")
 		if h and h.cancel then m:click(h.cancel) end -- direct-click: the console/card is built in a bare test holder (stacked copies at CENTER); the test pins the button's own OnClick
 		w:advance(1)
@@ -268,7 +268,7 @@ test("eats handover: ranked ticks need the ordered item; wrong item or too-high 
 	w:advance(1)
 	ok(Em.AcceptOrder(id), "accepted")
 	w:advance(1)
-	m:probeFail("C_Container.PickupContainerItem", "missing") -- (all by hand here: Wuber cannot take anything out of the bags)
+	m:probeFail("C_Container.PickupContainerItem", "missing") -- (all by hand here: Wappi cannot take anything out of the bags)
 	w:openTrade(m, b)
 	w:advance(0.2)
 	-- Mage puts in Conjured Crystal Water (level 55+, wrong item for level 37 buyer who ordered Mineral Water)
@@ -373,9 +373,9 @@ test("eats handover: two accepted orders: panel and tracker follow the open trad
 		w:tradeItem(m, 1, 5349, 20)
 		w:advance(0.2)
 		Em.RefreshConsole()
-		local h = con.handover and con.handover.wuberHandover
+		local h = con.handover and con.handover.wappiHandover
 		eq(h and h.id, id2, "hand-over panel follows open trade with second buyer")
-		local tr = con.track and con.track.wuberEatsTrack
+		local tr = con.track and con.track.wappiEatsTrack
 		eq(tr and tr.id, id2, "tracker follows open trade with second buyer")
 		local ticks2 = Em.TradeTicks(id2) or {}
 		eq(ticks2[1], true, "second order's row ticked")

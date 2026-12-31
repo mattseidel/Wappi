@@ -1,4 +1,4 @@
-Wuber pull request speed, 2026-12-02 up to 2026-12-22 (not in it), into main, commits up to 96036de383
+Wappi pull request speed, 2026-12-02 up to 2026-12-22 (not in it), into main, commits up to 96036de383
 
 Small screen changes (merged pull requests)   with words (headline)         strict                        any
    how many                                   50                            40                            127

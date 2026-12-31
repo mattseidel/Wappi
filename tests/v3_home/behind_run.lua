@@ -29,7 +29,7 @@ local function callers()
 	local out, seen = {}, {}
 	for _, d in ipairs(Run.Declared.list()) do
 		for _, file in ipairs(d.files or {}) do
-			local f = io.open(root .. "/Wuber/" .. file, "r")
+			local f = io.open(root .. "/Wappi/" .. file, "r")
 			local text = f and f:read("*a") or ""
 			if f then f:close() end
 			if text:find("FX%.Portal%(") and not seen[d.id] then seen[d.id] = true out[#out + 1] = d.id .. "." end

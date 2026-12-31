@@ -7,7 +7,7 @@ local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local function booked(o)
 	local w = T.newWorld()
 	local d, r = P.driver(w), P.rider(w)
-	r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wuber before 2.9.31; tests/v2931/cancel_test.lua has the others)
+	r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wappi before 2.9.31; tests/v2931/cancel_test.lua has the others)
 	if o and o.before then o.before(w, d, r) end
 	T.settle(w)
 	P.open(w, d)

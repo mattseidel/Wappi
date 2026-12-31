@@ -11,10 +11,10 @@ local function makeRider()
 end
 
 ---------------------------------------------------------------------------
--- Wuber/FX/Emblem.lua
+-- Wappi/FX/Emblem.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/FX/Emblem.lua:93 (return nil / wrap: FrameCoords wraps frame index modulo 32)
+-- guards Wappi/FX/Emblem.lua:93 (return nil / wrap: FrameCoords wraps frame index modulo 32)
 test("mutation b16 emblem FrameCoords wraps index modulo frame count", function()
 	local w, c, W = makeRider()
 	local l0, r0, t0, b0 = W.Emblem.FrameCoords(0)
@@ -26,7 +26,7 @@ test("mutation b16 emblem FrameCoords wraps index modulo frame count", function(
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Emblem.lua:150 (and/or swap: Look falls back to default 2 for invalid db value)
+-- guards Wappi/FX/Emblem.lua:150 (and/or swap: Look falls back to default 2 for invalid db value)
 test("mutation b16 emblem Look returns default 2 for invalid saved look and honours valid look", function()
 	local w, c, W = makeRider()
 	W.db.emblemLook = 99
@@ -38,7 +38,7 @@ test("mutation b16 emblem Look returns default 2 for invalid saved look and hono
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Emblem.lua:506 (negate if: SetLook rejects out-of-range look and clears default)
+-- guards Wappi/FX/Emblem.lua:506 (negate if: SetLook rejects out-of-range look and clears default)
 test("mutation b16 emblem SetLook rejects invalid look and clears db on default look 2", function()
 	local w, c, W = makeRider()
 	eq(W.Emblem.SetLook(0), false, "look 0 rejected")
@@ -50,7 +50,7 @@ test("mutation b16 emblem SetLook rejects invalid look and clears db on default 
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Emblem.lua:167 (negate if: Kind returns nil for founders even if on Pioneer list)
+-- guards Wappi/FX/Emblem.lua:167 (negate if: Kind returns nil for founders even if on Pioneer list)
 test("mutation b16 emblem Kind returns nil for founders even when listed as Pioneer", function()
 	local w, c, W = makeRider()
 	local origPioneers, origCreator, origPioneerKind = W.PIONEERS, W.IsCreator, W.PioneerKind
@@ -64,7 +64,7 @@ test("mutation b16 emblem Kind returns nil for founders even when listed as Pion
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Emblem.lua:200 (negate if: EmblemFlag returns 0 only when Pioneer hid emblem)
+-- guards Wappi/FX/Emblem.lua:200 (negate if: EmblemFlag returns 0 only when Pioneer hid emblem)
 test("mutation b16 emblem EmblemFlag returns 0 only when Pioneer has myEmblem false", function()
 	local w, c, W = makeRider()
 	local origPioneers, origPioneerKind = W.PIONEERS, W.PioneerKind

@@ -90,7 +90,7 @@ test("2961 requests: the same request again is answered three times at once, the
 	T.clean(w)
 end)
 
-test("2961 requests: a fifth new ride in a row waits, in words the rider's Wuber knows; the ride they have stays", function()
+test("2961 requests: a fifth new ride in a row waits, in words the rider's Wappi knows; the ride they have stays", function()
 	for _, ver in ipairs({ "2.9.6", "2.7.0", "2.6.5", "" }) do
 		local w, d = open()
 		for i, id in ipairs({ "rideAa", "rideBb", "rideCc", "rideDd" }) do

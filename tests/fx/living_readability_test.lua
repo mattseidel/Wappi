@@ -364,13 +364,13 @@ test("LivingReadability.Moments: every Big Moment is over within 1.5 s (fake clo
 			mo.run(M, card)
 			local t, endedAt = 0, nil
 			local function alive()
-				if M.Stats().burstUsed > 0 or card.wuberSpring then return true end
-				for _, key in ipairs({ "wuberFlashTex", "wuberReadyRingTex", "wuberAcceptShineTex" }) do
+				if M.Stats().burstUsed > 0 or card.wappiSpring then return true end
+				for _, key in ipairs({ "wappiFlashTex", "wappiReadyRingTex", "wappiAcceptShineTex" }) do
 					local tex = card[key]
 					if tex and shown(tex) and (S[tex].alpha or 1) > 0.02 then return true end
 				end
 				-- (painted art) the moments' flipbooks (ready flash, coin burst, driver accept)
-				for _, key in ipairs({ "wuberReadyFlip", "wuberPaidFlip", "wuberAcceptFlip" }) do
+				for _, key in ipairs({ "wappiReadyFlip", "wappiPaidFlip", "wappiAcceptFlip" }) do
 					local h = card[key]
 					if h and h.tex and shown(h.tex) and (S[h.tex].alpha or 1) > 0.02 then return true end
 				end
@@ -422,7 +422,7 @@ test("LivingReadability.MiniRide: the mini Ride previews in Settings and Quick S
 	local W, w, env, r = loadWorld()
 	local client = clientOf(env)
 	local bad, seen = {}, {}
-	r:slash("/wuber settings")
+	r:slash("/wappi settings")
 	T.settle(w)
 	-- the previews live on This window (Pages.fxRow) and are made the first time their row shows: open that page
 	W.UI.OpenSettings("window")
@@ -540,7 +540,7 @@ test("LivingReadability.ShowcaseContrast: every showcase text has 4.5:1 against 
 		for _, id in ipairs(SKINS) do
 			setSkin(W, id, cb)
 			TP.RunTest()
-			local root = env.WuberThemeTestFrame
+			local root = env.WappiThemeTestFrame
 			local label = id .. (cb and " (cb)" or "")
 			w:advance(0.1)
 			showcaseContrast(client, root, label .. " start", bad, counted)
@@ -555,7 +555,7 @@ test("LivingReadability.ShowcaseContrast: every showcase text has 4.5:1 against 
 		for _, id in ipairs(SKINS) do
 			setSkin(W, id, cb)
 			w:advance(0.1)
-			showcaseContrast(client, env.WuberThemeTestFrame, id .. (cb and " (cb)" or "") .. " live", bad, counted)
+			showcaseContrast(client, env.WappiThemeTestFrame, id .. (cb and " (cb)" or "") .. " live", bad, counted)
 		end
 		TP.StopTest()
 	end
@@ -601,7 +601,7 @@ test("LivingReadability.ParticleLayer: an attached particle layer, ambient and b
 end)
 
 ---------------------------------------------------------------------------
--- Pictures: with WUBER_SHOTS_DIR set, this writes the showcase's scenes during each Big Moment for every skin as
+-- Pictures: with WAPPI_SHOTS_DIR set, this writes the showcase's scenes during each Big Moment for every skin as
 -- plain data files that tools/living-shots.py turns into PNGs. Without it the test only checks the run goes through.
 ---------------------------------------------------------------------------
 
@@ -625,7 +625,7 @@ local function enc(v)
 end
 
 test("LivingReadability.Shots: the showcase scenes of every Big Moment are written out for the picture tool", function()
-	local dir = os.getenv("WUBER_SHOTS_DIR")
+	local dir = os.getenv("WAPPI_SHOTS_DIR")
 	local W, w, env = loadWorld()
 	local TP = W.UI.ThemePicker
 	local client = clientOf(env)
@@ -640,7 +640,7 @@ test("LivingReadability.Shots: the showcase scenes of every Big Moment are writt
 			w:advance(mo[2] - clock)
 			clock = mo[2]
 			local sm = scan(client)
-			local card = env.WuberThemeTestFrame
+			local card = env.WappiThemeTestFrame
 			local cr = card and H.rect(card)
 			ok(cr ~= nil, "the showcase frame has a box")
 			if dir and cr then

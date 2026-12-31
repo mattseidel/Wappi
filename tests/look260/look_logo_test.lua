@@ -13,7 +13,7 @@ local function mediaName(tex)
 	local s = T.S[tex] -- the path set (GetTexture answers a file id, as the game does)
 	local p = s and s.texture
 	if type(p) ~= "string" then return nil end
-	return p:match("[Ww]uber[\\/]Media[\\/]([%w_]+)$")
+	return p:match("[Ww]appi[\\/]Media[\\/]([%w_]+)$")
 end
 
 -- every texture region under root: { name, w, h, tex }
@@ -53,8 +53,8 @@ local function noBigPortal(list, where)
 end
 
 test("ui.look logo: the crest file is a 128 x 128 32-bit TGA with a round alpha", function()
-	local t = T.readFile(ROOT .. "/Wuber/Media/crest.tga")
-	ok(t, "Wuber/Media/crest.tga is in the addon")
+	local t = T.readFile(ROOT .. "/Wappi/Media/crest.tga")
+	ok(t, "Wappi/Media/crest.tga is in the addon")
 	if not t then return end
 	local w, h = t:byte(13) + t:byte(14) * 256, t:byte(15) + t:byte(16) * 256
 	eq(w, 128, "width") eq(h, 128, "height")

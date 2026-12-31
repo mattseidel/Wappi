@@ -11,7 +11,7 @@ local function open(opts, before)
 	opts = opts or {}
 	local saved = { coach = true }
 	for k, v in pairs(opts.db or {}) do saved[k] = v end
-	opts.saved = { Wuber = saved }
+	opts.saved = { Wappi = saved }
 	opts.screenW, opts.screenH = opts.screenW or 1920, opts.screenH or 1080
 	local c = T.rider(w, T.TESTCHAR, opts)
 	if before then before(c) end
@@ -194,10 +194,10 @@ end)
 
 test("v3 shell glass: until the new pictures are there the 2.9 handset is drawn, and it asks for no new file", function()
 	-- (a /reload straight after the update from 2.9: the game knows the files of 2.9.33, and no other)
-	local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+	local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 	local w = T.newWorld()
 	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, screenW = 1920, screenH = 1080,
-		saved = { Wuber = { coach = true } }, knownFiles = { Wuber = Old.get("2.9.33").known } })
+		saved = { Wappi = { coach = true } }, knownFiles = { Wappi = Old.get("2.9.33").known } })
 	c.W.Char().frontDoor = true
 	w:advance(10)
 	-- (at login W.MissingParts asks for the number of one new picture, on a texture that is never shown: so it knows a restart is due)
@@ -224,7 +224,7 @@ end)
 
 test("v3 shell glass: opened in a fight it is whole, and nothing is blocked", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { screenW = 1920, screenH = 1080, saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { screenW = 1920, screenH = 1080, saved = { Wappi = { coach = true } } })
 	w:advance(20)
 	w:enterCombat(c)
 	c.W.UI.Toggle(true)
@@ -313,7 +313,7 @@ test("v3 shell glass: once round is nine seconds, on the line only, and it makes
 	T.clean(w)
 end)
 
-test("v3 shell glass: at Wuber's own place the window lands on whole pixels; the player's own place and a fight move only the picture", function()
+test("v3 shell glass: at Wappi's own place the window lands on whole pixels; the player's own place and a fight move only the picture", function()
 	local w, c, ui = open({ physW = 2560, physH = 1440 })
 	local win, UIParent = ui.win, c.env.UIParent
 	local Glass = c.W.Mod("UI.Phone").Glass
@@ -441,7 +441,7 @@ end)
 
 test("v3 shell glass: under the logo of the first moment no page shows through", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { screenW = 1920, screenH = 1080, saved = { Wuber = { coach = true, fx = "full" } } })
+	local c = T.rider(w, T.TESTCHAR, { screenW = 1920, screenH = 1080, saved = { Wappi = { coach = true, fx = "full" } } })
 	c.W.UI.Toggle(true)
 	w:advance(0.4)
 	local ui = c.W.UI.state

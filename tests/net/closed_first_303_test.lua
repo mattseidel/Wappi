@@ -15,7 +15,7 @@ local function scene(o)
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
 	s.d = T.driver(w, T.ANITA, { spot = "Orgrimmar", shards = 5 })
 	for i = 1, s.n do
-		s.rs[i] = Swarm.addClient(w, "Ri" .. string.char(97 + i % 26) .. (i > 25 and "x" or "") .. " Er", { light = true, spot = "Ratchet", addonDirs = o.dir and { Wuber = o.dir } or nil })
+		s.rs[i] = Swarm.addClient(w, "Ri" .. string.char(97 + i % 26) .. (i > 25 and "x" or "") .. " Er", { light = true, spot = "Ratchet", addonDirs = o.dir and { Wappi = o.dir } or nil })
 	end
 	w:advance(30)
 	T.goOnline(s.d, { price = 16000 })

@@ -24,7 +24,7 @@ test("mini console: the shard gauge never overlaps Pause or Close, and both labe
 	local DR, D = a.W.Drive, a.W.Driver
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	ok(DR.button, "the big button")
 	H.state[DR.button].shown = true
 	local st = { paused = false, open = false, can = true, raid = false }
@@ -108,7 +108,7 @@ test("mini console BRIEF20 B5: no Pause pill while Closed or Stopped, back when 
 	DR.Button = DR.Button or {}
 	local realFloating = DR.Button.Floating
 	DR.Button.Floating = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	local open, raid = false, false
 	local realOpen, realRaid = DR.IsOpen, D.kit and D.kit.RaidMode
@@ -163,7 +163,7 @@ test("mini console E1-11: Pause and Close stay on screen when room below the but
 			{ key = "r4", name = "RiderFour", class = "WARRIOR", state = "waiting" },
 		}
 	end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	DR.button:SetScale(1)
 	DR.button:SetWidth(340)
@@ -203,12 +203,12 @@ local function floatingWorld(opts)
 	d.W.Fire("SETTINGS", "advanced")
 	d.W.Drive.SetOpen(true)
 	w:advance(5)
-	if d.env.WuberFrame and d.env.WuberFrame:IsShown() then d.env.WuberFrame:Hide() end
+	if d.env.WappiFrame and d.env.WappiFrame:IsShown() then d.env.WappiFrame:Hide() end
 	w:advance(1)
-	local m = d.env.WuberDriveMini
+	local m = d.env.WappiDriveMini
 	if m then m.dirty = true end
 	d.W.Driver.UpdateMini()
-	return w, d, r, d.env.WuberDriveMini
+	return w, d, r, d.env.WappiDriveMini
 end
 
 -- (3.0.0) Skip and Gift ride never leave the bar, in Simple either: where they were hidden they are off now, and a click says why
@@ -221,8 +221,8 @@ local function hoverTip(w, d, btn)
 	w:advance(0.2)
 	eq(d:hoverOn(btn), btn, "button is topmost under mouse")
 	w:advance(0.2)
-	local card = d.env.WuberTip
-	ok(card and card:IsShown() and d.W.Theme.TipOwner() == btn, "WuberTip is shown for button")
+	local card = d.env.WappiTip
+	ok(card and card:IsShown() and d.W.Theme.TipOwner() == btn, "WappiTip is shown for button")
 	local out = {}
 	for _, fs in ipairs(card.shown or {}) do out[#out + 1] = fs:GetText() end
 	return table.concat(out, "\n")
@@ -231,13 +231,13 @@ end
 test("mini skip/gift 2.9.2: off keeping their place when empty, no-op when empty, T.ATLAS icons and tooltips name rider", function()
 	local w, d, r, m = floatingWorld()
 	local DR, D = d.W.Drive, d.W.Driver
-	ok(m and m:IsShown(), "WuberDriveMini is shown")
+	ok(m and m:IsShown(), "WappiDriveMini is shown")
 	ok(m.skip and m.gift, "both Skip and Gift icon buttons exist")
 	ok(off(m.skip) and off(m.gift), "empty queue: both icon buttons hidden")
 	ok(H.state[m.skip].secure ~= true and H.state[m.gift].secure ~= true, "both icon buttons are non-secure")
 	ok(not m.skip:IsProtected() and not m.gift:IsProtected(), "neither icon button is protected/secure")
 
-	-- The pictures are Wuber's own (3.0.0: Skip is "next track", two "chevron" and a bar, no more a cross: nothing is closed or deleted)
+	-- The pictures are Wappi's own (3.0.0: Skip is "next track", two "chevron" and a bar, no more a cross: nothing is closed or deleted)
 	local Th = d.W.Theme
 	eq(m.skip.icon.parts[1]:GetTextureFilePath(), Th.MEDIA .. "chevron", "Skip: the arrow head")
 	eq(m.gift.icon:GetTextureFilePath(), Th.MEDIA .. "icons", "Gift uses T.ATLAS icons sheet")
@@ -296,11 +296,11 @@ test("mini skip/gift 2.9.2: off keeping their place when empty, no-op when empty
 	-- Tooltips name the rider and the action
 	local skipTip = hoverTip(w, d, m.skip)
 	ok(skipTip:find("Skip this rider", 1, true) ~= nil, "Skip tip names action: " .. skipTip)
-	ok(skipTip:find("Wuber", 1, true) ~= nil, "Skip tip names front-of-queue rider: " .. skipTip)
+	ok(skipTip:find("Wappi", 1, true) ~= nil, "Skip tip names front-of-queue rider: " .. skipTip)
 	ok(skipTip:find("Shift-click: skip and block them.", 1, true) ~= nil, "Skip tip includes Shift-click in sell mode")
 	local giftTip = hoverTip(w, d, m.gift)
 	ok(giftTip:find("Gift this ride", 1, true) ~= nil, "Gift tip names action: " .. giftTip)
-	ok(giftTip:find("Wuber", 1, true) ~= nil, "Gift tip names front-of-queue rider: " .. giftTip)
+	ok(giftTip:find("Wappi", 1, true) ~= nil, "Gift tip names front-of-queue rider: " .. giftTip)
 
 	eq(#w.errors, 0, "no Lua errors")
 	T.clean(w)
@@ -379,7 +379,7 @@ test("mini skip/gift 2.9.2: calls same console Skip/Gift functions for DR.SkipTa
 	ok(DR.BlockEntry("sam shift") ~= nil, "Shift-click added rider to blocklist")
 	D.SkipClick, DR.Skip = origSkipClick, origSkip
 
-	-- Combat parity: matches console (non-secure, works in combat, never touches WuberDriveButton)
+	-- Combat parity: matches console (non-secure, works in combat, never touches WappiDriveButton)
 	local r3 = w:addClient("Cora Combat", { spot = "Orgrimmar", class = "PRIEST", money = 100000 })
 	w:advance(15)
 	ok(r3.W.RequestRide("ana smith"), "third rider booked")
@@ -570,7 +570,7 @@ test("mini skip/gift 2.9.2: works across Small/Medium/Large + Reset place, skins
 	d.W.Fire("SETTINGS", "reduceMotion")
 	local tip = hoverTip(w, d, m.gift)
 	ok(tip:find("Gift this ride", 1, true) ~= nil, "Reduce motion: Gift tooltip shows cleanly")
-	eq(d.env.WuberTip:GetAlpha(), 1, "Reduce motion: tooltip at full alpha immediately")
+	eq(d.env.WappiTip:GetAlpha(), 1, "Reduce motion: tooltip at full alpha immediately")
 
 	eq(#w.errors, 0, "no Lua errors")
 	T.clean(w)
@@ -592,8 +592,8 @@ test("mini skip/gift 2.9.2: Main window and reserved icons fit cleanly in all 9 
 		ok(inside(rect(m.skip), rect(m)) and inside(rect(m.gift), rect(m)), loc .. ": icons inside bar")
 		local st = hoverTip(w, d, m.skip)
 		local gt = hoverTip(w, d, m.gift)
-		ok(st:find("Wuber", 1, true) ~= nil, loc .. ": Skip tooltip names rider")
-		ok(gt:find("Wuber", 1, true) ~= nil, loc .. ": Gift tooltip names rider")
+		ok(st:find("Wappi", 1, true) ~= nil, loc .. ": Skip tooltip names rider")
+		ok(gt:find("Wappi", 1, true) ~= nil, loc .. ": Gift tooltip names rider")
 		eq(#w.errors, 0, loc .. ": no Lua errors")
 		T.clean(w)
 	end

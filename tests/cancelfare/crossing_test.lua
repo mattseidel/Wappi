@@ -7,7 +7,7 @@ local G = dofile(T.dir .. "/lib/went_out.lua")(T)
 local P, FARE = G.P, G.FARE
 
 local function callOff(w, who)
-	who.r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wuber before 2.9.31; tests/v2931/cancel_test.lua has the others)
+	who.r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wappi before 2.9.31; tests/v2931/cancel_test.lua has the others)
 	ok(who.r.W.CancelRide(), "called off")
 	who.r.W.ClearRide()
 	w:advance(1)

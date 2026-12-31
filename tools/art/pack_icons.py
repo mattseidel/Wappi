@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack small static Media icons into Wuber/Media/icons.tga (512x512, 2 px padding)
+"""Pack small static Media icons into Wappi/Media/icons.tga (512x512, 2 px padding)
 and right-size oversized static textures (portal.tga 256->128).
 
 Usage:
@@ -157,7 +157,7 @@ def apply(media_dir: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--media", default="Wuber/Media")
+    ap.add_argument("--media", default="Wappi/Media")
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--print-lua", action="store_true")
     args = ap.parse_args()

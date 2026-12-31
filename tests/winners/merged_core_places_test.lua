@@ -148,7 +148,7 @@ test("breakit Core.Places: the confirm card shows the map-name destination (4 ca
 	    local cm = r.env.C_Map
 	    local oldMapInfo = cm.GetMapInfo
 	    cm.GetMapInfo = function(id)
-	        if tonumber(id) == 9999 then return { name = "Zqx Zone" } end -- (a map Wuber has no place for: a known zone shows as that zone, 3.0.0)
+	        if tonumber(id) == 9999 then return { name = "Zqx Zone" } end -- (a map Wappi has no place for: a known zone shows as that zone, 3.0.0)
 	        return oldMapInfo(id)
 	    end
 	    w:inject(T.ANITA, "D~1~Zqx Zone~9999~0~0~5000~~open~1~0~~2.3.1", "CHANNEL")

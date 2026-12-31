@@ -1,4 +1,4 @@
-"""Wuber Arcane FX Pack - Item 7 (Round 2): Title Emblems (BLEND, 6 x 10 = 60 frames).
+"""Wappi Arcane FX Pack - Item 7 (Round 2): Title Emblems (BLEND, 6 x 10 = 60 frames).
 
 (2.6.0) No longer the shipped art: tools/make_media.py draws title_emblems.tga as flat phone medals.
 

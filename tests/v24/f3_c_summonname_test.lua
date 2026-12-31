@@ -1,4 +1,4 @@
--- Wuber 2.4 fix round 3, group C: LRN-05, the summoner's name may arrive late after CONFIRM_SUMMON.
+-- Wappi 2.4 fix round 3, group C: LRN-05, the summoner's name may arrive late after CONFIRM_SUMMON.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, TESTCHAR = T.ANITA, T.TESTCHAR

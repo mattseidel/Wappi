@@ -1,4 +1,4 @@
--- The fake game's language fonts (tests/lib/locale_fonts.lua): the table per locale agrees with Wuber's own (Core/Locale.lua), the CJK
+-- The fake game's language fonts (tests/lib/locale_fonts.lua): the table per locale agrees with Wappi's own (Core/Locale.lua), the CJK
 -- widths are full-width, ARIALN has Cyrillic, CJK lines are taller than Inter's, and English widths did not change.
 -- Every number is about a Windows stand-in or a guess about the game's own font (said in the model); this pins that the model keeps
 -- its shape, not that the game's fonts are exactly so.
@@ -10,18 +10,18 @@ local TL = dofile(root .. "/tools/preview/textlayout.lua")
 local function near(a, b, tol, msg) ok(math.abs(a - b) <= (tol or 0.0001), (msg or "") .. ": got " .. tostring(a) .. ", want " .. tostring(b)) end
 
 for _, loc in ipairs(LF.LOCALES) do
-	test("font model: " .. loc .. "'s font table is what Core/Locale.lua gives Wuber's text on that client", function()
+	test("font model: " .. loc .. "'s font table is what Core/Locale.lua gives Wappi's text on that client", function()
 		local w = T.newWorld()
-		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", locale = loc, languageOn = true, addons = { "Wuber" } })
+		local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", locale = loc, languageOn = true, addons = { "Wappi" } })
 		w:advance(3)
 		local row = LF.locale[loc]
 		ok(row, "no font table for " .. loc)
 		local font = c.W.Locale.font
-		eq(font, row.wuber, loc .. ": W.Locale.font (nil = Inter)")
-		eq(c.W.Locale.Font(), row.wuber, loc .. ": W.Locale.Font()")
-		if row.wuber then eq(c.W.Theme.FONT, row.wuber, loc .. ": the theme's text font") end
+		eq(font, row.wappi, loc .. ": W.Locale.font (nil = Inter)")
+		eq(c.W.Locale.Font(), row.wappi, loc .. ": W.Locale.Font()")
+		if row.wappi then eq(c.W.Theme.FONT, row.wappi, loc .. ": the theme's text font") end
 		if loc == "koKR" or loc == "zhCN" or loc == "zhTW" then eq(c.env.STANDARD_TEXT_FONT, row.standard, loc .. ": STANDARD_TEXT_FONT of the client") end
-		ok(LF.face(LF.wuberFont(loc, "regular")), loc .. ": the font Wuber draws in has a face model")
+		ok(LF.face(LF.wappiFont(loc, "regular")), loc .. ": the font Wappi draws in has a face model")
 	end)
 end
 
@@ -56,7 +56,7 @@ end)
 
 test("font model: a CJK character in a Latin font is measured as a box of one em, not as the width of 'n' (it was half that)", function()
 	TL.RAW = true
-	local han = TL.width("Interface\\AddOns\\Wuber\\Media\\fonts\\Inter-Regular.ttf", 14, LF.chr(0x56FD))
+	local han = TL.width("Interface\\AddOns\\Wappi\\Media\\fonts\\Inter-Regular.ttf", 14, LF.chr(0x56FD))
 	near(han / 14, 1.0, 0.0001, "Han in Inter")
 	TL.RAW = nil
 end)

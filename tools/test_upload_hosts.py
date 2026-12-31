@@ -14,7 +14,7 @@ spec = importlib.util.spec_from_file_location("upload_hosts", os.path.join(HERE,
 UH = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(UH)
 
-TOC = "## Interface: 16001\n## Title: Wuber\n## Version: 2.5.3\n## X-Curse-Project-ID: 1813140\n\nCore\\Base.lua\n"
+TOC = "## Interface: 16001\n## Title: Wappi\n## Version: 2.5.3\n## X-Curse-Project-ID: 1813140\n\nCore\\Base.lua\n"
 CF_VERSIONS = [{"id": 15000, "gameVersionTypeID": 88568, "name": "1.60.1"},
                {"id": 14000, "gameVersionTypeID": 517, "name": "12.1.7"}]
 WAGO_GAME = {"patches": {"retail": ["12.1.7"], "forever": ["1.60.1"], "classic": ["1.15.9"]}}
@@ -45,11 +45,11 @@ class FakeSites:
 class UploadHosts(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp()
-        self.zip = os.path.join(self.d, "Wuber-2.5.3.zip")
+        self.zip = os.path.join(self.d, "Wappi-2.5.3.zip")
         self.make_zip()
         self.changelog = os.path.join(self.d, "notes.md")
         with open(self.changelog, "w", encoding="utf-8") as f:
-            f.write("# Wuber 2.5.3\n\n- A fix.\n")
+            f.write("# Wappi 2.5.3\n\n- A fix.\n")
         self.real_request = UH.request
         self.sites = FakeSites()
         UH.request = self.sites
@@ -60,10 +60,10 @@ class UploadHosts(unittest.TestCase):
 
     def make_zip(self, toc=TOC, extra=(), licence=True):
         with zipfile.ZipFile(self.zip, "w") as z:
-            z.writestr("Wuber/Wuber.toc", toc)
-            z.writestr("Wuber/Core/Base.lua", "-- code\n")
+            z.writestr("Wappi/Wappi.toc", toc)
+            z.writestr("Wappi/Core/Base.lua", "-- code\n")
             if licence:
-                z.writestr("Wuber/LICENSE", "GPL\n")
+                z.writestr("Wappi/LICENSE", "GPL\n")
             for name in extra:
                 z.writestr(name, "x")
 
@@ -75,7 +75,7 @@ class UploadHosts(unittest.TestCase):
 
     # the zip checks: nothing is sent when one fails
     def test_zip_with_lab_or_tests_is_refused(self):
-        for bad in ("lab/WuberLab/WuberLab.toc", "Wuber/tests/x_test.lua", "Wuber/tools/x.py", "site/index.html"):
+        for bad in ("lab/WappiLab/WappiLab.toc", "Wappi/tests/x_test.lua", "Wappi/tools/x.py", "site/index.html"):
             self.make_zip(extra=[bad])
             code, out = self.run_main(env={"CF_API_KEY": "t"})
             self.assertEqual(code, 1, bad)
@@ -121,7 +121,7 @@ class UploadHosts(unittest.TestCase):
         self.assertIn(b'"releaseType": "release"', body)
         self.assertIn(b'"changelogType": "markdown"', body)
         self.assertIn(b"A fix.", body)
-        self.assertIn(b'filename="Wuber-2.5.3.zip"', body)
+        self.assertIn(b'filename="Wappi-2.5.3.zip"', body)
         with open(self.zip, "rb") as f:
             self.assertIn(f.read(), body)  # the zip itself, byte for byte
         self.assertNotIn("secret-cf", out)
@@ -193,17 +193,17 @@ class UploadHosts(unittest.TestCase):
         self.assertEqual(code, 0)
         with open(out_json, encoding="utf-8") as f:
             data = json.load(f)
-        self.assertEqual(data["releases"][0]["filename"], "Wuber-2.5.3.zip")
+        self.assertEqual(data["releases"][0]["filename"], "Wappi-2.5.3.zip")
         self.assertEqual(data["releases"][0]["metadata"], [{"flavor": "forever", "interface": 16001}])
         self.assertEqual(self.sites.calls, [])
 
     def test_release_notes_header_is_not_sent(self):
         with open(self.changelog, "w", encoding="utf-8") as f:
-            f.write("# Release notes 2.5.3 (CurseForge changelog box)\n\nPaste everything below the line into the box.\n\n---\n\n# Wuber 2.5.3\n\n- A fix.\n")
+            f.write("# Release notes 2.5.3 (CurseForge changelog box)\n\nPaste everything below the line into the box.\n\n---\n\n# Wappi 2.5.3\n\n- A fix.\n")
         code, out = self.run_main("--hosts", "curseforge", env={"CF_API_KEY": "c"})
         self.assertEqual(code, 0, out)
         body = self.sites.posts()[0][3]
-        self.assertIn(b'"changelog": "# Wuber 2.5.3\\n\\n- A fix."', body)
+        self.assertIn(b'"changelog": "# Wappi 2.5.3\\n\\n- A fix."', body)
         self.assertNotIn(b"Paste everything", body)
 
     def test_game_version_and_flavour(self):

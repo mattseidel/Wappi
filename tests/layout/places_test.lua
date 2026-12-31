@@ -213,7 +213,7 @@ test("places: two texts on each other and a text cut short are found, the same w
 		local win = env.CreateFrame("Frame", nil, env.UIParent)
 		win:SetPoint("CENTER")
 		win:SetSize(300, 400)
-		S[win].lcTag = "Wuber"
+		S[win].lcTag = "Wappi"
 		local function text(y, words, width)
 			local fs = win:CreateFontString(nil, "OVERLAY")
 			fs:SetFont("Fonts\\FRIZQT__.TTF", 12)

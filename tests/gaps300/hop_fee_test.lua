@@ -13,7 +13,7 @@ test("gaps 300: Ask hop fee opens the trade with the player the card names", fun
 	d.W.UI.ShowDrive("console")
 	w:advance(1)
 	local DR, key = d.W.Drive, d.W.Key("Hop Mage")
-	ok(DR.units[key], "the driver's Wuber knows the Mage's place in the group")
+	ok(DR.units[key], "the driver's Wappi knows the Mage's place in the group")
 	DR.scrollAbuse[key] = { key = key, name = "Hop Mage", status = "hopped with a scroll", hopFeeDue = 5000, at = d.env.GetTime() }
 	d.W.Driver.RefreshNow()
 	w:advance(0.2)

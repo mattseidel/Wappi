@@ -71,13 +71,13 @@ test("r52 B2: the header's buttons can be clicked while a sheet is up and after 
 		UI.Bug.Close() w:advance(1.5)
 		assert(not UI.Bug.Shown() and ui.close:GetFrameStrata() == win:GetFrameStrata(), "control: the sheet is gone")
 		free("the sheet is gone")
-		-- the other addon's window goes, and Wuber's own is lowered: the buttons still lie as high over it as ever
+		-- the other addon's window goes, and Wappi's own is lowered: the buttons still lie as high over it as ever
 		other:Hide() win:SetFrameLevel(10) UI.RefreshNow()
 		assert(ui.close:GetFrameLevel() == 74 and ui.gear:GetFrameLevel() == 74 and ui.phone.fold:GetFrameLevel() == 74, how .. ": lowered: " .. ui.close:GetFrameLevel())
 		T.clean(w)
 	end
 end)
--- 3.0.0: every sheet over the whole window (T.Sheet opts.head), shut the ways a player shuts it. Each click raises Wuber (clickRaises); the
+-- 3.0.0: every sheet over the whole window (T.Sheet opts.head), shut the ways a player shuts it. Each click raises Wappi (clickRaises); the
 -- header's buttons went back to the level they once had and lay under the page, gone until the next /reload
 test("r52 B2: after a report or the feedback the header's buttons and the page's back arrow are all there", function()
 	for _, from in ipairs({ "open", "shut", "settings", "feedback" }) do for _, how in ipairs({ "x", "text, x", "escape" }) do
@@ -92,7 +92,7 @@ test("r52 B2: after a report or the feedback the header's buttons and the page's
 			if from == "shut" then UI.Toggle(false) w:advance(1) end
 			if from == "settings" then UI.OpenSettings() w:advance(1) UI.Bug.Open()
 			elseif from == "feedback" then UI.Bug.OpenFeedback() f = UI.Bug.feedbackFrame
-			else c:slash("/wuber netreport") end
+			else c:slash("/wappi netreport") end
 			f = f or UI.Bug.frame
 			w:advance(1)
 			assert(f and f.open, what .. ": control: the sheet is up")
@@ -103,8 +103,8 @@ test("r52 B2: after a report or the feedback the header's buttons and the page's
 				c.env.CloseSpecialWindows()
 			else c:clickOn(f.close) end
 			w:advance(2)
-			assert(ui.win:GetFrameLevel() > level, what .. ": control: the click raised Wuber")
-			assert(not f:IsShown() and ui.win:IsShown(), what .. ": control: the sheet is shut, Wuber is up")
+			assert(ui.win:GetFrameLevel() > level, what .. ": control: the click raised Wappi")
+			assert(not f:IsShown() and ui.win:IsShown(), what .. ": control: the sheet is shut, Wappi is up")
 			local list = { x = ui.close, ["fold button"] = ui.phone.fold }
 			if from == "settings" then list["back arrow"] = W.Mod("UI.Settings.Rows").st.back else list.cog = ui.gear end
 			for name, b in pairs(list) do
@@ -116,8 +116,8 @@ test("r52 B2: after a report or the feedback the header's buttons and the page's
 end)
 -- a sheet over the whole window that is not in the test above must be put there
 test("r52 B2 guard: the sheets over the whole window are the ones that are looked at", function()
-	local dir, found = T.H.ADDONS.Wuber, {}
-	for file in io.lines(dir .. "/Wuber.toc") do
+	local dir, found = T.H.ADDONS.Wappi, {}
+	for file in io.lines(dir .. "/Wappi.toc") do
 		file = file:gsub("%s+$", ""):gsub("\\", "/")
 		local fh = file:find("^[^#].*%.lua$") and io.open(dir .. "/" .. file)
 		if fh then
@@ -136,7 +136,7 @@ test("r52 B4: the weekly recap card's close X shows its pressed fill", function(
 	w:advance(15)
 	local x = c.W.Mod("UI.Weekly").Card().close
 	assert(x, "control: it has a close X")
-	assert(x.wuberPress and x.wuberPress.fill, "the close X lost its pressed fill")
+	assert(x.wappiPress and x.wappiPress.fill, "the close X lost its pressed fill")
 	T.clean(w)
 end)
 -- guard: the T.Press contract itself (the in-flight card's X is the same sheet round button, pressed again with no options)
@@ -146,11 +146,11 @@ test("r52 B4: a round button pressed again with no options keeps its fill; expli
 	w:advance(15)
 	local Th = c.W.Theme
 	local b = Th.RoundButton(c.env.UIParent, "close", 28, "card")
-	local fill = b.wuberPress and b.wuberPress.fill
+	local fill = b.wappiPress and b.wappiPress.fill
 	assert(fill, "control: a round button has a fill")
 	Th.Press(b)
-	assert(b.wuberPress.fill == fill, "T.Press(b) with no options wiped the fill")
+	assert(b.wappiPress.fill == fill, "T.Press(b) with no options wiped the fill")
 	Th.Press(b, { fill = fill, pressed = "line" })
-	assert(b.wuberPress.pressed == "line", "guard: explicit options still replace")
+	assert(b.wappiPress.pressed == "line", "guard: explicit options still replace")
 	T.clean(w)
 end)

@@ -1,4 +1,4 @@
-"""Wuber 2.8.0 pictures: the painted card pictures in Wuber/Media, one per line of a picks file.
+"""Wappi 2.8.0 pictures: the painted card pictures in Wappi/Media, one per line of a picks file.
     python tools/art/make_280_art.py                         rebuild from the small sources in tools/art/src-280/
     python tools/art/make_280_art.py --from <art folder>     take the pictures named in the picks file (new sources first)
     python tools/art/make_280_art.py --picks <file>          another picks file (default tools/art/picks-280.txt)

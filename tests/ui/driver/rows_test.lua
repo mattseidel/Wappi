@@ -237,11 +237,11 @@ test("ui.driver.rows row cache: skips widget writes on 10 unchanged redraws and 
 	local D, DR, Theme = W.Driver, W.Drive, W.Theme
 	local t0 = a.env.GetTime()
 	local cs = {
-		{ name = "Dan Rider", key = "dan rider", state = "queued", source = "wuber", at = t0 - 10, price = 5000, paid = 0 },
-		{ name = "Eve Night", key = "eve night", state = "joined", source = "wuber", at = t0 - 20, price = 5000, paid = 0 },
-		{ name = "Gus Hill", key = "gus hill", state = "arrived", source = "wuber", at = t0 - 30, price = 5000, paid = 0 },
+		{ name = "Dan Rider", key = "dan rider", state = "queued", source = "wappi", at = t0 - 10, price = 5000, paid = 0 },
+		{ name = "Eve Night", key = "eve night", state = "joined", source = "wappi", at = t0 - 20, price = 5000, paid = 0 },
+		{ name = "Gus Hill", key = "gus hill", state = "arrived", source = "wappi", at = t0 - 30, price = 5000, paid = 0 },
 		{ name = "Ivy Moss", key = "ivy moss", state = "lead", source = "whisper", msg = "summon please", at = t0 - 40, price = 5000, paid = 0 },
-		{ name = "Leo Vance", key = "leo vance", state = "paid", source = "wuber", at = t0 - 50, price = 5000, paid = 5000 },
+		{ name = "Leo Vance", key = "leo vance", state = "paid", source = "wappi", at = t0 - 50, price = 5000, paid = 5000 },
 	}
 	DR.Sorted = function() return cs end
 	DR.LeftEarlyList = function() return {} end

@@ -52,10 +52,10 @@ test("d2 n: Home to Confirm pushes Confirm in from a full width right, alone on 
 	w:advance(0.1)
 	local mid = dx(confirm)
 	ok(mid > 20 and mid < bw - 20, "half-way Confirm is between: " .. mid)
-	local cover = body.wuberPageCover
+	local cover = body.wappiPageCover
 	ok(not (cover and cover:IsShown()), "no cover: nothing lies under the page but the flat fill")
 	-- (3.0.0) the page travels over the window's glass; a flat fill would be a dark block in it (the 2.9 handset has one: d2 ta)
-	ok(r.W.Theme.GlassWindow() and not body.wuberPageBacking:IsShown(), "and on the glass there is no fill either")
+	ok(r.W.Theme.GlassWindow() and not body.wappiPageBacking:IsShown(), "and on the glass there is no fill either")
 	-- a refresh in the middle repaints and leaves the travel alone
 	UI.RefreshNow()
 	ok(near(dx(confirm), mid), "a refresh does not move the travelling page")
@@ -63,7 +63,7 @@ test("d2 n: Home to Confirm pushes Confirm in from a full width right, alone on 
 	w:advance(0.5)
 	ok(near(dx(confirm), 0), "Confirm ends in its place: " .. dx(confirm))
 	ok(confirm:IsShown() and not home:IsShown(), "Home is hidden at the end")
-	ok(not body.wuberPageBacking:IsShown(), "the fill is gone")
+	ok(not body.wappiPageBacking:IsShown(), "the fill is gone")
 	eq(confirm:GetAlpha(), 1, "nothing faded")
 	-- back: the mirror
 	UI.Show("home")
@@ -83,7 +83,7 @@ end)
 
 test("d2 n: the Request overlay tracks Confirm while it travels and lies over its pill when the move ends", function()
 	local w, r, ui, UI, key = open()
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	UI.Show("confirm", key)
 	local pill = ui.screens.confirm.request
 	-- (2.9.1) out of combat, the Request overlay docks on the moving pill during Confirm's travel so a quick first click books
@@ -107,7 +107,7 @@ test("d2 n: a tab change swaps at once: no page moves and nothing fades", functi
 	UI.SelectTab("Trips")
 	ok(trips:IsShown() and not ride:IsShown(), "Trips shows, Ride is hidden, at once")
 	eq(trips:GetAlpha(), 1, "at full alpha")
-	local g = trips.wuberAnims and trips.wuberAnims.fadein
+	local g = trips.wappiAnims and trips.wappiAnims.fadein
 	ok(not (g and g:IsPlaying()), "no fade plays on the tab")
 	w:advance(0.1)
 	UI.SelectTab("Ride")
@@ -160,7 +160,7 @@ test("d2 n: Settings from the cog is a push inside a frame that clips, and its c
 	ok(not UI.GetTab("Ride"):IsVisible(), "the tab is gone from under it")
 	w:advance(0.1)
 	ok(dx(p, ui.win) > 20 and dx(p, ui.win) < ww - 20, "on its way")
-	local cover = clip.wuberPageCover
+	local cover = clip.wappiPageCover
 	ok(not (cover and cover:IsVisible() and cover:GetAlpha() > 0), "no dark cover over the glass")
 	UI.RefreshNow()
 	ok(dx(p, ui.win) > 20, "a refresh leaves it travelling")
@@ -262,7 +262,7 @@ end)
 test("d2 n: combat starting in the middle of a move ends it at once, and nothing secure changes in the fight", function()
 	local w, r, ui, UI, key = open()
 	local home, confirm = ui.screens.home.frame, ui.screens.confirm.frame
-	local b = r.env.WuberRequestButton
+	local b = r.env.WappiRequestButton
 	UI.Show("confirm", key)
 	w:advance(0.1)
 	ok(dx(confirm) > 20, "on its way")

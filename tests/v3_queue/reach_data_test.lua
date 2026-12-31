@@ -5,8 +5,8 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local GOOD = {
 	open = true, listed = true, bstate = "open", seats = 3, price = 10000, maxGroup = 5, groupSize = 2, canInvite = true,
-	age = 600, live = "WuberRideH", speaking = "WuberRideH", joinedLive = true, joinedAny = true,
-	echoLive = true, echoOn = "WuberRideH", othersLive = 60,
+	age = 600, live = "WappiRideH", speaking = "WappiRideH", joinedLive = true, joinedAny = true,
+	echoLive = true, echoOn = "WappiRideH", othersLive = 60,
 }
 local NONE = {}
 local AWAY = { joinedLive = false, echoLive = false }
@@ -30,7 +30,7 @@ local STATES = {
 	{ "pending", "check", { pending = true, joinedLive = false, echoLive = false } },
 	{ "notjoined", "bad", AWAY },
 	{ "echo", "bad", { echoLive = false, doubt = true } },
-	{ "ok", "ok", { most = { name = "WuberRideA", place = 2 } } }, -- (since 2.9.16 the page says nothing of the name others speak on)
+	{ "ok", "ok", { most = { name = "WappiRideA", place = 2 } } }, -- (since 2.9.16 the page says nothing of the name others speak on)
 	{ "joining", "check", { age = 20 } },
 	{ "ok", "ok", {} },
 	{ "noproof", "check", { othersLive = NONE } },
@@ -64,7 +64,7 @@ test("v3 reach data: every state has its line, its level and what to do", functi
 	say.facts = with({ seats = 0, joinedLive = false, echoLive = false })
 	local d = Reach.Data({ view = "sheet" })
 	eq(d.more, "1 more", "a second problem")
-	eq(d.next, "Then: Type /join WuberRideH", "and what to do about it")
+	eq(d.next, "Then: Type /join WappiRideH", "and what to do about it")
 	T.clean(w)
 end)
 

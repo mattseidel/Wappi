@@ -9,7 +9,7 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 -- the build switch off in a client's copy of Net/Clickers.lua (the hotfix line)
 local function buildOff(addon, file, text)
-	if addon == "Wuber" and file:gsub("\\", "/") == "Net/Clickers.lua" then
+	if addon == "Wappi" and file:gsub("\\", "/") == "Net/Clickers.lua" then
 		local out, n = text:gsub("local BUILD_ON = true", "local BUILD_ON = false")
 		assert(n == 1, "the build switch line is in Net/Clickers.lua")
 		return out
@@ -17,14 +17,14 @@ local function buildOff(addon, file, text)
 	return text
 end
 
--- A Warlock driver ANA whose crew is short (BEA and CAL on the list, only BEA in the group: 2 of 3) and a Wuber
+-- A Warlock driver ANA whose crew is short (BEA and CAL on the list, only BEA in the group: 2 of 3) and a Wappi
 -- player DAN (a Mage) elsewhere. opts.anaOff / opts.danOff: that client's build switch is off.
 local function setup(opts)
 	opts = opts or {}
 	local crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = chars } }, rewrite = opts.anaOff and buildOff or nil })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = chars } }, rewrite = opts.anaOff and buildOff or nil })
 	a.crewRule = true
 	local d = w:addClient(DAN, { spot = "Orgrimmar", class = "MAGE", rewrite = opts.danOff and buildOff or nil })
 	for _, n in ipairs({ BEA, CAL }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
@@ -58,7 +58,7 @@ test("v3 find clickers, gate: SetOpen, CrewShort, AutoPauseReason and NetBeacon 
 		{ name = DAV, role = "helper", app = false }, { name = EVE, role = "helper", app = false } }
 	local w = T.newWorld()
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = crew } }
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = chars } } })
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = chars } } })
 	a.crewRule = true
 	for _, n in ipairs({ BEA, CAL, DAV, EVE }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	T.settle(w)

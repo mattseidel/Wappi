@@ -59,7 +59,7 @@ local function plainSheet(head)
 	return w, host, sh
 end
 
--- guard: break-it, Wuber/Theme/Forms.lua:546 the catcher starts 20 lower (head - 20 below the strip is left open to the page)
+-- guard: break-it, Wappi/Theme/Forms.lua:546 the catcher starts 20 lower (head - 20 below the strip is left open to the page)
 test("h24 a bk: T.Sheet head strip: the point just under the strip is caught, the strip itself is not", function()
 	local w, host, sh = plainSheet(56)
 	w:advance(1)
@@ -72,7 +72,7 @@ test("h24 a bk: T.Sheet head strip: the point just under the strip is caught, th
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/Theme/Forms.lua:547 the catcher stops 30 above the bottom (the dim's foot strip is open while the card is still down)
+-- guard: break-it, Wappi/Theme/Forms.lua:547 the catcher stops 30 above the bottom (the dim's foot strip is open while the card is still down)
 test("h24 a bk: T.Sheet head strip: while the card rises the dim's foot is caught too", function()
 	local w, host, sh = plainSheet(56)
 	local hr = H.rect(host)
@@ -80,7 +80,7 @@ test("h24 a bk: T.Sheet head strip: while the card rises the dim's foot is caugh
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/Theme/Forms.lua:548 the catcher takes no mouse (EnableMouse(false))
+-- guard: break-it, Wappi/Theme/Forms.lua:548 the catcher takes no mouse (EnableMouse(false))
 test("h24 a bk: T.Sheet head strip: the dim under the strip takes the mouse (nothing under it is clickable)", function()
 	local w, host, sh = plainSheet(56)
 	w:advance(1)
@@ -90,7 +90,7 @@ test("h24 a bk: T.Sheet head strip: the dim under the strip takes the mouse (not
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/Theme/Forms.lua:550 a click on the catcher no longer closes the sheet
+-- guard: break-it, Wappi/Theme/Forms.lua:550 a click on the catcher no longer closes the sheet
 test("h24 a bk: T.Sheet head strip: a click on the dim below the strip closes the sheet", function()
 	local w, host, sh = plainSheet(56)
 	w:advance(1)
@@ -105,7 +105,7 @@ test("h24 a bk: T.Sheet head strip: a click on the dim below the strip closes th
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/Theme/Forms.lua:549 the catcher's frame level goes 20 above the card (a click on the card's rows would close the sheet)
+-- guard: break-it, Wappi/Theme/Forms.lua:549 the catcher's frame level goes 20 above the card (a click on the card's rows would close the sheet)
 test("h24 a bk: T.Sheet head strip: a click on the card is the card's, not the dim's", function()
 	local w, host, sh = plainSheet(56)
 	w:advance(1)
@@ -119,15 +119,15 @@ test("h24 a bk: T.Sheet head strip: a click on the card is the card's, not the d
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/Theme/Forms.lua:551 the catcher loses wuberNoTip (a tooltip over empty dim)
+-- guard: break-it, Wappi/Theme/Forms.lua:551 the catcher loses wappiNoTip (a tooltip over empty dim)
 test("h24 a bk: T.Sheet head strip: the dim's catcher shows no tooltip on empty space", function()
 	local w, host, sh = plainSheet(56)
-	ok(sh.catch and sh.catch.wuberNoTip == true, "the catcher is marked as a click blocker")
-	ok(sh.wuberNoTip == true, "so is the sheet")
+	ok(sh.catch and sh.catch.wappiNoTip == true, "the catcher is marked as a click blocker")
+	ok(sh.wappiNoTip == true, "so is the sheet")
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/Bug.lua:439 and Bug.lua:446 the open report does not move when the tab bar goes away (no re-place, no re-layout)
+-- guard: break-it, Wappi/UI/Bug.lua:439 and Bug.lua:446 the open report does not move when the tab bar goes away (no re-place, no re-layout)
 test("h24 a bk: Report a bug open on Home follows the phone's foot down when a ride starts, and its card grows to fill", function()
 	local w, r, ui, UI = openWin()
 	ok(UI.Bug.Open(), "the report opens")
@@ -146,7 +146,7 @@ test("h24 a bk: Report a bug open on Home follows the phone's foot down when a r
 	T.clean(w)
 end)
 
--- guard: break-it, Wuber/UI/Bug.lua:498-499 Bug.Open does not place or lay out again (a sheet opened after the foot changed is right at once)
+-- guard: break-it, Wappi/UI/Bug.lua:498-499 Bug.Open does not place or lay out again (a sheet opened after the foot changed is right at once)
 test("h24 a bk: Report a bug opened again after the tab bar went away is placed on the foot at once, full height", function()
 	local w, r, ui, UI = openWin()
 	ok(UI.Bug.Open(), "the report opens")

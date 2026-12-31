@@ -1,4 +1,4 @@
--- Tests for lab/WuberLab/GameFacts6.lua (the Game facts "Layer check" and "Who probe" buttons):
+-- Tests for lab/WappiLab/GameFacts6.lua (the Game facts "Layer check" and "Who probe" buttons):
 --   1. nothing is made at load; the two rows are in the Game facts panel (before "Show the answers") and in G.IDS
 --   2. Layer check: UnitPhaseReason per group member (number, nil, error) with time and zone, unit tokens only, no names
 --   3. Who probe: three presses, filter in the text then as a table then two calls in one click; one timer call after step 1,
@@ -8,12 +8,12 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/GameFacts6.lua") then
 	test("lab layer who: GameFacts6.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local NAMES = { "Anita Lift", "Farra Lock" }
 
@@ -21,8 +21,8 @@ local function setup()
 	local w = newWorld({})
 	local saved = { WHO_LIST_UPDATE = H.KNOWN_EVENTS.WHO_LIST_UPDATE, UNIT_PHASE = H.KNOWN_EVENTS.UNIT_PHASE }
 	H.KNOWN_EVENTS.WHO_LIST_UPDATE, H.KNOWN_EVENTS.UNIT_PHASE = true, true
-	local a = w:addClient(NAMES[1], { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" } })
-	local b = w:addClient(NAMES[2], { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wuber" } })
+	local a = w:addClient(NAMES[1], { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" } })
+	local b = w:addClient(NAMES[2], { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wappi" } })
 	settle(w)
 	return w, a, b, function()
 		H.KNOWN_EVENTS.WHO_LIST_UPDATE, H.KNOWN_EVENTS.UNIT_PHASE = saved.WHO_LIST_UPDATE, saved.UNIT_PHASE
@@ -31,7 +31,7 @@ local function setup()
 end
 
 local function facts(c, id)
-	local f = c.env.WuberLabDB and c.env.WuberLabDB.facts or {}
+	local f = c.env.WappiLabDB and c.env.WappiLabDB.facts or {}
 	return f[id] or {}
 end
 
@@ -68,7 +68,7 @@ end
 
 test("lab layer who: nothing at load; two panel rows before Show the answers; PHASE and WHO in G.IDS", function()
 	local w, a, _, done = setup()
-	local G = a.ns.WuberLab.GameFacts
+	local G = a.ns.WappiLab.GameFacts
 	ok(type(G.LayerWho) == "table" and G.LayerWho.wired == false, "no event wired at load")
 	local names = {}
 	for i, row in ipairs(G.PANEL) do names[row[1]] = i end
@@ -82,7 +82,7 @@ end)
 
 test("lab layer who: Layer check reads UnitPhaseReason per member with time and zone, never a name", function()
 	local w, a, _, done = setup()
-	local G = a.ns.WuberLab.GameFacts
+	local G = a.ns.WappiLab.GameFacts
 	eq(G.PhasePress(), false, "not in a group: nothing read")
 	w:group(NAMES)
 	settle(w)
@@ -117,7 +117,7 @@ end)
 
 test("lab layer who: Who probe runs text, table and two-in-one-click; one timer call, no retry; sends nothing", function()
 	local w, a, _, done = setup()
-	local G = a.ns.WuberLab.GameFacts
+	local G = a.ns.WappiLab.GameFacts
 	local F = fakeWho(w, a)
 	local sent0, wh0 = a.sent or 0, #(w.whispers or {})
 	eq(G.WhoPress(), 1)
@@ -154,21 +154,21 @@ end)
 
 test("lab layer who: a blocked SendWho from the timer is logged, and a missing call is said", function()
 	local w, a, _, done = setup()
-	local G = a.ns.WuberLab.GameFacts
+	local G = a.ns.WappiLab.GameFacts
 	local F = fakeWho(w, a)
 	local real = a.env.C_FriendList.SendWho
 	G.WhoPress()
 	w:advance(5)
 	a.env.C_FriendList.SendWho = function(...)
-		a:fire("ADDON_ACTION_BLOCKED", "WuberLab", "SendWho()")
-		error("ADDON_ACTION_BLOCKED: WuberLab tried to call the protected function 'SendWho()'")
+		a:fire("ADDON_ACTION_BLOCKED", "WappiLab", "SendWho()")
+		error("ADDON_ACTION_BLOCKED: WappiLab tried to call the protected function 'SendWho()'")
 	end
 	w:advance(6)
 	local list = facts(a, "WHO")
 	local c = list[#list].a
 	eq(c.origin, "timer")
 	ok(tostring(c.result):find("^error: "), "the error is written")
-	ok(list[#list].line:find('ADDON_ACTION_BLOCKED "WuberLab SendWho()"', 1, true), "the blocked event is written: " .. list[#list].line)
+	ok(list[#list].line:find('ADDON_ACTION_BLOCKED "WappiLab SendWho()"', 1, true), "the blocked event is written: " .. list[#list].line)
 	a.env.C_FriendList.SendWho = real
 	a.env.C_FriendList = nil
 	w:advance(10)

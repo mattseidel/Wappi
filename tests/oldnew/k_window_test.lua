@@ -75,6 +75,6 @@ X.same("a driver who only uses the button's key", function(w)
 	eq(r.player.money, 490000, "the key accepted the trade")
 	P.idle(w, 20)
 end, "R, A, S:arrived, S:paid", nil, {
-	{ "the key clicks a button that is not there", "Drive/Button.lua", 'SetOverrideBindingClick(b, true, key, "WuberDriveButton", "LeftButton")',
-		'SetOverrideBindingClick(b, true, key, "WuberBigButton", "LeftButton")' },
+	{ "the key clicks a button that is not there", "Drive/Button.lua", 'SetOverrideBindingClick(b, true, key, "WappiDriveButton", "LeftButton")',
+		'SetOverrideBindingClick(b, true, key, "WappiBigButton", "LeftButton")' },
 })

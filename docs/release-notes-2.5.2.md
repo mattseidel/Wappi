@@ -4,7 +4,7 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# Wuber 2.5.2
+# Wappi 2.5.2
 
 A small update: clickers see their own share, riders are told when the driver is relogging a clicker, fixes for small game windows, "tp" counts like "summon", and whole words on a few buttons in other languages.
 
@@ -15,7 +15,7 @@ A small update: clickers see their own share, riders are told when the driver is
 
 ### Fixed
 
-* **Minimap icon (everyone):** the icon now sits above the Wuber window, so it closes the window even when the window was dragged over it, and it moves out of the big button's way as soon as the button is placed.
+* **Minimap icon (everyone):** the icon now sits above the Wappi window, so it closes the window even when the window was dragged over it, and it moves out of the big button's way as soon as the button is placed.
 * **Wrapped story (riders):** in the narrow Trips view, the Azeroth Wrapped story's x closes it again instead of dragging the window.
 * **"tp" in public chat (everyone):** a public ask that says "tp" now counts like "summon": "wtb tp to uc" is a buyer, "wts tp uc" is a seller.
 * **Whole words in other languages:** in German, French, Spanish, Portuguese, Russian, Korean and Chinese, the crew offer's "Hide them", the Drive tab's Open, Pause and Advertise row and the Whisper button under "Heard in chat" now show their whole words and can be clicked. English is unchanged.

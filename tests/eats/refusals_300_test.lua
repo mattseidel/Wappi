@@ -1,4 +1,4 @@
--- 3.0.0: a Mage who cannot take an order says so at once, to every buyer. One buyer gets as many of those answers as their own Wuber can ask
+-- 3.0.0: a Mage who cannot take an order says so at once, to every buyer. One buyer gets as many of those answers as their own Wappi can ask
 -- for, and no more: the other messages of the Mage's window do not wait behind them.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

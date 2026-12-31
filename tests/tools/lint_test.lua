@@ -57,12 +57,12 @@ local function covered()
 	local c = T.rider(w, "Anna")
 	local env = c.env
 	local hits = { pill = 0 }
-	local pill = env.CreateFrame("Button", "WuberTestPill", env.UIParent)
+	local pill = env.CreateFrame("Button", "WappiTestPill", env.UIParent)
 	pill:SetSize(100, 30)
 	pill:SetPoint("CENTER")
 	pill:SetFrameStrata("TOOLTIP")
 	pill:SetScript("OnClick", function() hits.pill = hits.pill + 1 end)
-	local sec = env.CreateFrame("Button", "WuberTestSecureButton", env.UIParent, "SecureActionButtonTemplate")
+	local sec = env.CreateFrame("Button", "WappiTestSecureButton", env.UIParent, "SecureActionButtonTemplate")
 	sec:SetAllPoints(pill)
 	sec:SetFrameStrata("TOOLTIP")
 	sec:SetFrameLevel(pill:GetFrameLevel() + 20)
@@ -78,7 +78,7 @@ test("fake game: every way of clicking a frame under a shown secure button fails
 		script = function() pill:GetScript("OnClick")(pill) end, -- direct-click: the rule under test
 	}) do
 		local done, err = pcall(click)
-		ok(not done and tostring(err):find("covered by WuberTestSecureButton", 1, true), how .. ": " .. tostring(err))
+		ok(not done and tostring(err):find("covered by WappiTestSecureButton", 1, true), how .. ": " .. tostring(err))
 	end
 	eq(hits.pill, 0, "the script never ran")
 end)

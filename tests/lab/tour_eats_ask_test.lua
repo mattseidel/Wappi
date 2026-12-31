@@ -1,18 +1,18 @@
--- tests/lab/tour_eats_ask_test.lua: while the Lab's tour or Auto check runs, Wuber Eats' "any Mages?" ask (2.8.3, Eats.AskMages)
--- does not run. The tour opens Ride home and the order screen, each an opening of Wuber Eats; the ask found W.SendChannel
+-- tests/lab/tour_eats_ask_test.lua: while the Lab's tour or Auto check runs, Wappi Eats' "any Mages?" ask (2.8.3, Eats.AskMages)
+-- does not run. The tour opens Ride home and the order screen, each an opening of Wappi Eats; the ask found W.SendChannel
 -- dropped, tried again every 2 s, and a try after the tour had put W.SendChannel back went on the channel for real (hosted l26
 -- lab auto coverage, parts 1, 3 and 4: "E~1~e1~a~H").
--- Skipped with one passing note when the Lab isn't there. Wuber Lab is never shipped.
+-- Skipped with one passing note when the Lab isn't there. Wappi Lab is never shipped.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
-	test("lab tour eats ask: Wuber Lab's AutoCheck.lua not found (skipped)", function() end)
+	test("lab tour eats ask: Wappi Lab's AutoCheck.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local ME = "Anita Lift"
 
@@ -31,13 +31,13 @@ end
 
 test("lab tour eats ask: an ask made while the Auto check runs sends nothing, during it or after it", function()
 	local w = newWorld()
-	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient(ME, { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.IsInGuild = function() return true end
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
-	local L, W = c.ns.WuberLab, c.W
-	ok(type(W.Eats) == "table" and type(W.Eats.AskMages) == "function", "Wuber Eats has its ask")
+	local L, W = c.ns.WappiLab, c.W
+	ok(type(W.Eats) == "table" and type(W.Eats.AskMages) == "function", "Wappi Eats has its ask")
 	if not (type(W.Eats) == "table" and type(W.Eats.AskMages) == "function") then return end
 	-- (more than a minute after login: the once-a-minute limit says yes)
 	w:advance(70)
@@ -47,7 +47,7 @@ test("lab tour eats ask: an ask made while the Auto check runs sends nothing, du
 	if not started then return end
 	w:advance(1)
 	ok(L.AutoRunning(), "the Auto check runs")
-	-- the window is open (the check opened it): Wuber Eats opened while the check runs, then the check ends at once
+	-- the window is open (the check opened it): Wappi Eats opened while the check runs, then the check ends at once
 	W.UI.Toggle(true)
 	W.Eats.AskMages()
 	if type(W.Eats.OpenOrder) == "function" then W.Eats.OpenOrder(nil) end

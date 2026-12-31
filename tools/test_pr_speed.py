@@ -7,7 +7,7 @@ import unittest
 spec = importlib.util.spec_from_file_location("pr_speed", os.path.join(os.path.dirname(os.path.abspath(__file__)), "pr-speed.py"))
 P = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(P)
-UI, WORDS, LOGIC, TEST = "Wuber/UI/Rider/Home.lua", "Wuber/Locales/deDE.lua", "Wuber/Net/Rings.lua", "tests/ui/home_test.lua"
+UI, WORDS, LOGIC, TEST = "Wappi/UI/Rider/Home.lua", "Wappi/Locales/deDE.lua", "Wappi/Net/Rings.lua", "tests/ui/home_test.lua"
 
 
 def pr(number, files, branch=None, opened="10:00", merged="20:00", who="User"):
@@ -24,8 +24,8 @@ class Speed(unittest.TestCase):
     def test_the_three_groups(self):
         self.assertEqual(P.groups(40, False, False), ["any", "with words", "strict"])
         for files, want in (([(UI, 40)], 3), ([(UI, 41)], 0), ([(TEST, 5)], 0), ([(UI, 1), (WORDS, 90)], 2), ([(UI, 1), (LOGIC, 1)], 1),
-                            ([(UI, 1), ("Wuber/Wuber.toc", 1)], 1), ([(UI, 20), ("Wuber/Theme/Glass.lua", 20)], 3),
-                            ([(UI, 20), ("Wuber/Theme/Glass.lua", 21)], 0), ([(UI, 1), ("Wuber/Media/a.tga", 0)], 1)):
+                            ([(UI, 1), ("Wappi/Wappi.toc", 1)], 1), ([(UI, 20), ("Wappi/Theme/Glass.lua", 20)], 3),
+                            ([(UI, 20), ("Wappi/Theme/Glass.lua", 21)], 0), ([(UI, 1), ("Wappi/Media/a.tga", 0)], 1)):
             screen, _, words, other, _ = P.sums(files)
             self.assertEqual(len(P.groups(screen, words, other)), want, files)
 

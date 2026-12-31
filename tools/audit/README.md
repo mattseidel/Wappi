@@ -4,11 +4,11 @@ Scripts for finding lines that no test protects. They break one line at a time i
 
 | Script | What it does |
 |---|---|
-| gen_candidates.py | Picks mutation sites in Wuber/ (one per line: flip a comparison, return nil, negate an if, nil a local, drop a statement, swap and/or) and writes cand.json. |
+| gen_candidates.py | Picks mutation sites in Wappi/ (one per line: flip a comparison, return nil, negate an if, nil a local, drop a statement, swap and/or) and writes cand.json. |
 | instrument.py | Puts a hit marker in front of each site in a scratch tree and patches its tests/run.lua so each test records the sites it ran. It starts one Lua process per parse check. |
 | instrument_fast.py | The same as instrument.py, but with one persistent Lua process for the parse checks. The whole addon (about 32,000 sites) takes 40 s instead of hours. |
 | run_mutants.py | Runs a sample of mutants against every test that ran the line (the first audit). |
-| run_mutants_fast.py | Runs the whole addon's mutants. The cheapest tests run first, and the run stops at the first failure (WUBER_BAIL; --patch-bail adds it to the scratch copies). It has a time budget per mutant ("partial" = no failure within the budget) and a --full pass. Mutants run riskiest first (Net, Drive and Core; trade, invite, summon, whisper and price lines), and the run can resume. |
+| run_mutants_fast.py | Runs the whole addon's mutants. The cheapest tests run first, and the run stops at the first failure (WAPPI_BAIL; --patch-bail adds it to the scratch copies). It has a time budget per mutant ("partial" = no failure within the budget) and a --full pass. Mutants run riskiest first (Net, Drive and Core; trade, invite, summon, whisper and price lines), and the run can resume. |
 | prove_mutant.py | Applies one mutant in a worktree, runs the named tests, puts the file back, and prints KILLED or SURVIVED. Use it to prove that a new guard test fails with its line broken. |
 | analyze.py, dupes.py, merge_*.py | Reports and the table-driven merge of near-identical tests (TEST-AUDIT, PR #59). |
 

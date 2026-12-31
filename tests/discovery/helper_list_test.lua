@@ -1,4 +1,4 @@
--- Proof tests for 2.6.2 step 13b: reading WuberHelperData at PLAYER_LOGIN,
+-- Proof tests for 2.6.2 step 13b: reading WappiHelperData at PLAYER_LOGIN,
 -- validating entries, walking the 40-slot KnownDrivers pool, Settings line, and
 -- once-per-date login chat line.
 local T = ...
@@ -15,25 +15,25 @@ local function helperClient(w, name, opts)
 		faction = opts.faction or "Horde",
 		realm = opts.realm,
 		allowMissing = true,
-		saved = opts.db and { Wuber = opts.db } or nil,
+		saved = opts.db and { Wappi = opts.db } or nil,
 		seeds = opts.seeds,
 	})
 	if opts.beforeLoad then opts.beforeLoad(c) end
 	if opts.helperData ~= nil then
-		c.env.WuberHelperData = opts.helperData
+		c.env.WappiHelperData = opts.helperData
 		c.W.Mod("Net.Discovery").loadHelperList()
 	end
 	return c
 end
 
-test("helper list: no WuberHelperData changes nothing", function()
+test("helper list: no WappiHelperData changes nothing", function()
 	local w = newWorld({ realm = H.FOUNDER_REALM })
 	local c = helperClient(w, "Rider Empty", { realm = "EU-PvE" })
 	w:advance(2)
 	eq(type(c.W.HelperListInfo), "function", "HelperListInfo API exists")
-	eq(c.W.HelperListInfo(), nil, "no WuberHelperData -> nil info")
+	eq(c.W.HelperListInfo(), nil, "no WappiHelperData -> nil info")
 	for _, line in ipairs(c.chatLines or {}) do
-		ok(not line:find("Wuber Helper connected", 1, true), "no helper chat line when data missing")
+		ok(not line:find("Wappi Helper connected", 1, true), "no helper chat line when data missing")
 	end
 	clean(w)
 end)
@@ -279,7 +279,7 @@ test("helper list: Settings line uses made time, chat line printed once per list
 	-- Chat line once on first login with this madeTs
 	local foundChat = 0
 	for _, line in ipairs(c.chatLines or {}) do
-		if line:find("Wuber Helper connected: 2 drivers to check on your server type and faction.", 1, true) then
+		if line:find("Wappi Helper connected: 2 drivers to check on your server type and faction.", 1, true) then
 			foundChat = foundChat + 1
 		end
 	end
@@ -294,7 +294,7 @@ test("helper list: Settings line uses made time, chat line printed once per list
 	w:advance(1)
 	local expectedTime = c.env.date("%H:%M", madeTs)
 	local noteStr = P.words(c)
-	ok(noteStr:find("3 names from the Wuber Helper", 1, true), "Settings line shows total valid count (3): " .. tostring(noteStr))
+	ok(noteStr:find("3 names from the Wappi Helper", 1, true), "Settings line shows total valid count (3): " .. tostring(noteStr))
 	ok(noteStr:find("loaded " .. expectedTime, 1, true), "Settings line shows file's made time (" .. expectedTime .. "): " .. tostring(noteStr))
 
 	-- Second login with same madeTs: no duplicate chat line
@@ -308,7 +308,7 @@ test("helper list: Settings line uses made time, chat line printed once per list
 	w2:advance(1)
 	local foundChat2 = 0
 	for _, line in ipairs(c2.chatLines or {}) do
-		if line:find("Wuber Helper connected", 1, true) then
+		if line:find("Wappi Helper connected", 1, true) then
 			foundChat2 = foundChat2 + 1
 		end
 	end

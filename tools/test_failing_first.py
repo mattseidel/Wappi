@@ -51,7 +51,7 @@ class T(unittest.TestCase):
             t = open(p, newline="").read()
             self.assertIn("WF.on and not WF[name]", t)
             self.assertNotIn("\r\n\n", t.replace("\r\n", "\n\n"[:0] + "\r\n"))
-            open(p, "w").write("WUBER_ONLY_TESTS")
+            open(p, "w").write("WAPPI_ONLY_TESTS")
             self.assertEqual(ff.patch_run(p), "env")
             open(p, "w").write("nothing")
             with self.assertRaises(RuntimeError):

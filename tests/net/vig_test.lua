@@ -226,7 +226,7 @@ end
 
 test("vig own: the proof is this character's, kept per character; db.vig alone means nothing; one friendly line", function()
 	local w = T.newWorld()
-	local c = client(w, GOLD, { light = true, saved = { Wuber = { vig = true, vigNo = 12, vigSeen = true } } })
+	local c = client(w, GOLD, { light = true, saved = { Wappi = { vig = true, vigNo = 12, vigSeen = true } } })
 	local W, lines = c.W, told(c)
 	T.settle(w)
 	eq(W.VigFlag(), nil, "the old unlock claims nothing")
@@ -343,7 +343,7 @@ end)
 -- 4. Honest drivers
 ---------------------------------------------------------------------------
 
-test("vig honest: an older Wuber's mark or one of an unknown version: no gold, by its price, never asked, never left out", function()
+test("vig honest: an older Wappi's mark or one of an unknown version: no gold, by its price, never asked, never left out", function()
 	local w, _, r = scene()
 	hear(w, r, "Cheap Lock", { price = 5000 })
 	for name, ver in pairs({ ["Old Lock"] = "2.9.5", ["Older Lock"] = "2.8.0", ["Dark Lock"] = "" }) do
@@ -402,7 +402,7 @@ honest("the rider's account cannot send (a trial account)", { before = function(
 	r.addonFails = true
 end })
 
-honest("a proof made with a key this rider does not know yet (a newer Wuber)", { before = function(_, d)
+honest("a proof made with a key this rider does not know yet (a newer Wappi)", { before = function(_, d)
 	d.W.VERSION = "2.9.9"
 	d.W.Mod("Core.Proof").PUBLIC = ("f"):rep(256)
 	d.W.VigProof = function() return "5." .. ("B"):rep(170) .. "A" end
@@ -719,12 +719,12 @@ test("vig false: list, map, suggestions, favourites, places, adverts and the big
 		has("booking", W.Booking.Plan("Ratchet").drivers)
 		if W.UI.Driver(key) then out[#out + 1] = "card" end
 		for _, e in ipairs(W.DriverList.PlaceSummary() or {}) do if e.place == "Ratchet" and e.open > 1 then out[#out + 1] = "place count" end end
-		for _, d in ipairs(r.env.WuberAPI.Drivers() or {}) do if W.Key(d.name) == key then out[#out + 1] = "api" end end
+		for _, d in ipairs(r.env.WappiAPI.Drivers() or {}) do if W.Key(d.name) == key then out[#out + 1] = "api" end end
 		w:advance(1)
 		local card = W.UI.state.cards[key]
 		if card and card:IsVisible() then out[#out + 1] = "on the screen" end
-		local _, line = W.BookChatFilter(nil, "CHAT_MSG_SAY", "[Wuber] summons to Ratchet", GOLD)
-		if tostring(line):find("wuber:book", 1, true) then out[#out + 1] = "chat link" end
+		local _, line = W.BookChatFilter(nil, "CHAT_MSG_SAY", "[Wappi] summons to Ratchet", GOLD)
+		if tostring(line):find("wappi:book", 1, true) then out[#out + 1] = "chat link" end
 		return table.concat(out, ",")
 	end
 	local before = offers()
@@ -835,7 +835,7 @@ test("vig releases: a new VIG driver with an old rider, an old VIG driver with a
 		local w = T.newWorld()
 		local d = client(w, GOLD, { light = true, driver = true })
 		claimant(d, "real")
-		local r = Swarm.addClient(w, SPY, { light = true, addonDirs = { Wuber = dir } })
+		local r = Swarm.addClient(w, SPY, { light = true, addonDirs = { Wappi = dir } })
 		T.settle(w)
 		d.W.SetDriving(true)
 		Swarm.setWindow(r, true)
@@ -852,7 +852,7 @@ test("vig releases: a new VIG driver with an old rider, an old VIG driver with a
 		T.clean(w)
 		-- the old driver with the old mark, the new rider: listed, no gold, never asked
 		w = T.newWorld()
-		local od = Swarm.addClient(w, GOLD, { light = true, driver = true, addonDirs = { Wuber = dir }, saved = { Wuber = { vig = true, vigSeen = true } } })
+		local od = Swarm.addClient(w, GOLD, { light = true, driver = true, addonDirs = { Wappi = dir }, saved = { Wappi = { vig = true, vigSeen = true } } })
 		local nr = client(w, SPY, { light = true })
 		T.settle(w)
 		eq(od.W.VigFlag(), "1", tag .. ": claims it as it always did")

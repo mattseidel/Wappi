@@ -1,4 +1,4 @@
--- Wuber 2.4 fix3 group M, idea 12: the palette's contrast (WCAG 2.x ratio). Every text colour token on every
+-- Wappi 2.4 fix3 group M, idea 12: the palette's contrast (WCAG 2.x ratio). Every text colour token on every
 -- background token it is really drawn on (the table below; found from Theme/Tokens.lua, Theme/Widgets.lua variants
 -- and how the cards call T.Text). Main text must reach 7:1, grey / secondary text 4.5:1, coloured status text
 -- (gold, violet, amber, red, teal words) 4.5:1 (the brief names two tiers; this third one is the usual AA bar).
@@ -79,5 +79,5 @@ test("v24 f3m contrast: the palette's text/background pairs reach 7:1 / 4.5:1 ex
 	end
 	for _ in pairs(KNOWN) do listed = listed + 1 end
 	eq(#failing, listed, "every KNOWN pair still fails: " .. table.concat(failing, " / "))
-	if os.getenv("WUBER_CONTRAST_LIST") then for _, l in ipairs(failing) do print(l) end end
+	if os.getenv("WAPPI_CONTRAST_LIST") then for _, l in ipairs(failing) do print(l) end end
 end)

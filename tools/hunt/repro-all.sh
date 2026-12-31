@@ -5,10 +5,10 @@
 # itself changed). tests/hunt/KNOWN.md maps each file to its line on the shared bug list: a file that exits 1 while its
 # line says "fixed" is either a regression or an outdated check, and somebody must judge which (22 Nov 2026: of eight
 # such files one was a regression, HUNT-127). Cheap enough to run after every fix round.
-# Needs WUBER_REC_DIR (a copy of the recorder addon) on the 2.4 tree; WUBER_LAB_DIR has a default here.
+# Needs WAPPI_REC_DIR (a copy of the recorder addon) on the 2.4 tree; WAPPI_LAB_DIR has a default here.
 cd "$(dirname "$0")/../.." || exit 9
-export WUBER_LAB_DIR="${WUBER_LAB_DIR:-$(pwd)/lab/WuberLab}"
-LUA="${WUBER_LUA:-${LUA:-lua5.1}}"
+export WAPPI_LAB_DIR="${WAPPI_LAB_DIR:-$(pwd)/lab/WappiLab}"
+LUA="${WAPPI_LUA:-${LUA:-lua5.1}}"
 OUT="${1:-tests/out/hunt/repro-all.tsv}"
 mkdir -p "$(dirname "$OUT")"
 : > "$OUT"

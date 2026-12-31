@@ -11,7 +11,7 @@ local function backs(a)
 	local out = {}
 	for _, f in ipairs(a.frames) do
 		local ok1, ot = pcall(f.GetObjectType, f)
-		if ok1 and ot == "Button" and rawget(f, "wuberBackArrow") and H.visible(f) then out[#out + 1] = f end
+		if ok1 and ot == "Button" and rawget(f, "wappiBackArrow") and H.visible(f) then out[#out + 1] = f end
 	end
 	return out
 end
@@ -37,7 +37,7 @@ test("#202 the fake game answers GetTexture with a file id and GetTextureFilePat
 	W.UI.SelectTab("Ride") w:advance(2)
 	W.UI.OpenSettings() w:advance(2)
 	local arrow = backs(a)[1]
-	ok(arrow ~= nil, "control: the back arrow is flagged wuberBackArrow")
+	ok(arrow ~= nil, "control: the back arrow is flagged wappiBackArrow")
 	eq(type(arrow.glyph:GetTexture()), "number", "GetTexture is a file id")
 	-- (3.0.0: with the new pictures the arrow is cut from the sheet of signs; without them it is a file of its own)
 	eq(arrow.glyph:GetTextureFilePath():match("([^\\/]+)$"), W.Theme.HasArt() and "glyph" or "back", "GetTextureFilePath is the path")

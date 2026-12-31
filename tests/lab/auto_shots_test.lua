@@ -1,18 +1,18 @@
--- Lab job 2880: the Auto check takes a screenshot only of a screen that needs a look or is new (WuberLabDB.autoSeen);
+-- Lab job 2880: the Auto check takes a screenshot only of a screen that needs a look or is new (WappiLabDB.autoSeen);
 -- /lab auto shots takes them all (the old way). The checks run on every screen either way. Times are the fake game's clock.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle = T.newWorld, T.settle
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/AutoCheck.lua") then
 	test("lab auto shots: AutoCheck.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local function client(w)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	return c
@@ -20,7 +20,7 @@ end
 
 -- one Auto check in the fake game: seconds on the fake clock, the screenshots taken, the saved result
 local function run(c, w, opts)
-	local L = c.ns.WuberLab
+	local L = c.ns.WappiLab
 	local taken = 0
 	c.env.Screenshot = function() taken = taken + 1 c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	local t0 = c.env.GetTime()
@@ -45,13 +45,13 @@ test("lab auto shots: only new screens and looks get a screenshot; /lab auto sho
 	local w = newWorld()
 	w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 	local c = client(w)
-	local L, W = c.ns.WuberLab, c.W
+	local L, W = c.ns.WappiLab, c.W
 	c.env.IsInGuild = function() return true end
 	W.UI.Toggle(true)
 	w:advance(2)
 	local words = { "ride" } -- the rider's screens: enough to time, quick to run
 	if os.getenv("AUTO_SHOTS_FULL") then words = {} end -- every screen (the report's measurement)
-	ok(c.ns.WuberLab.db.autoSeen == nil, "no new-screens list yet")
+	ok(c.ns.WappiLab.db.autoSeen == nil, "no new-screens list yet")
 	local tAll, nAll, lastAll = run(c, w, { words = words, shots = true })
 	local screens = #lastAll.screens
 	ok(screens > 10, "screens checked: " .. screens)

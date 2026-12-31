@@ -1,4 +1,4 @@
--- Wuber Eats E2, the wire protocol (Wuber/Eats/Net.lua): two kinds through W.NetKind, "E" the courier beacon (a channel
+-- Wappi Eats E2, the wire protocol (Wappi/Eats/Net.lua): two kinds through W.NetKind, "E" the courier beacon (a channel
 -- kind that may also come by whisper from its own sender) and "O" the order traffic (whisper only). Field 1 of every O is
 -- the sub-letter (o a d x w m t g), field 2 the protocol letter e1; an unknown sub-letter, a wrong protocol or a malformed
 -- field is dropped silently. A handler (Eats.On) gets the sender the game reported, never a name from the payload. Every
@@ -189,14 +189,14 @@ test("eats net: E by whisper counts only for its own sender; Eats off: nothing i
 	eq(list[1] and list[1].key, b.W.Key(CAL), "the whisper's sender")
 	eq(list[1] and list[1].name, CAL, "named as the game named the sender")
 	-- Eats switched off on the buyer: the beacon is not heard, the list is empty
-	b:slash("/wuber eats off")
+	b:slash("/wappi eats off")
 	eq(#Eats.Couriers(), 0, "off: no couriers")
 	w:inject(T.ANITA, "E~1~e1~1~H~40~0~5000~1454~2", "CHANNEL")
 	w:advance(1)
-	b:slash("/wuber eats on")
+	b:slash("/wappi eats on")
 	eq(#Eats.Couriers(), 0, "nothing was kept while off")
 	-- and a Mage with Eats off sends nothing
-	m:slash("/wuber eats off")
+	m:slash("/wappi eats off")
 	eq(m.W.Eats.Send(BUYER, "a", { id = "AbCdEf" }), false, "off: Send refuses")
 	T.clean(w)
 end)

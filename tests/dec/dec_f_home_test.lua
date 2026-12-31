@@ -6,7 +6,7 @@ local parts = assert(loadfile(H.root .. "/tests/v3_home/parts.lua"))(H) -- (3.0.
 
 local function setup5(pinned)
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = { coach = false } } })
 	w:advance(15)
 	local mine = pinned and { place = "Gadgetzan", copper = 6000, at = r.env.time() } or nil
 	r.W.Bounty = { Mine = function() return mine end, Cancel = function() mine = nil return true end, Demand = function() return {} end,
@@ -28,7 +28,7 @@ end
 
 test("dec f: audit C27r-5: control, with nothing pinned the button asks for a summon and its tip says Ask for a summon", function()
 	local w, r, bb, lines = setup5(false)
-	ok(bb.pin.label.wuberText ~= "Remove", "label " .. tostring(bb.pin.label.wuberText))
+	ok(bb.pin.label.wappiText ~= "Remove", "label " .. tostring(bb.pin.label.wappiText))
 	eq(lines[1], "Ask for a summon", "tip title")
 end)
 
@@ -37,7 +37,7 @@ test("dec f: audit C27r-5: with a bounty up the pin button is gone and the Take 
 	ok(not H.visible(bb.pin), "the Pin button hides while the bounty is up")
 	local chip = { close = r.W.UI.state.screens.home.parts.bounty.controls[1].frame } -- (3.0.0: the button of its row)
 	ok(chip and H.visible(chip.close), "the Take down link shows")
-	eq(chip.close.label.wuberText, "Remove", "control: the link is Take down")
+	eq(chip.close.label.wappiText, "Remove", "control: the link is Take down")
 	chip.close:GetScript("OnEnter")(chip.close)
 	eq(r.env.GameTooltipTextLeft1:GetText(), "Remove", "tip title")
 	eq(r.env.GameTooltipTextLeft2:GetText(), "Drivers stop seeing it.", "tip text")
@@ -49,7 +49,7 @@ local function home4(bobOpen)
 	local bob = T.driver(w, T.BOB, { spot = "Undercity" })
 	if bobOpen then T.goOnline(bob) end
 	w:advance(5)
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", screenW = 1365, screenH = 768, saved = { Wappi = { coach = false } } })
 	w:advance(15)
 	local W = r.W
 	-- the usual driver is Anita, who is not online
@@ -83,7 +83,7 @@ test("dec f: audit C27r-4: another driver is open at the usual place: Home does 
 end)
 test("dec f: the empty screen's button reads 'Tell me when one opens', as on the Ride screen", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = { coach = false } } })
 	w:advance(15)
 	r.W.UI.Toggle(true)
 	w:advance(3)

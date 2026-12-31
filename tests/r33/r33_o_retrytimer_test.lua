@@ -9,7 +9,7 @@ local RATCHET = {
 local function sentF(w, from)
 	local n = 0
 	for _, e in ipairs(w.addonLog) do
-		if e.from == from and e.prefix == "WUBER" and e.result == 0 and e.text:find("^F~") then n = n + 1 end
+		if e.from == from and e.prefix == "WAPPI" and e.result == 0 and e.text:find("^F~") then n = n + 1 end
 	end
 	return n
 end

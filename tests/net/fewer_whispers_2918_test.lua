@@ -41,7 +41,7 @@ test("whispers 2918: a rider sends no names to drivers who hear the channel", fu
 	T.clean(w)
 end)
 
-test("whispers 2918: who says that they hear nobody on the channel, or runs a Wuber before 2.6.5, still gets the names", function()
+test("whispers 2918: who says that they hear nobody on the channel, or runs a Wappi before 2.6.5, still gets the names", function()
 	local w = world()
 	local ds = shift(w, 4)
 	w:advance(60)

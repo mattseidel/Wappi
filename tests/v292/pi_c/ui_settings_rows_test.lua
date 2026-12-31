@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- 20261219-184246-H-Wuber-UI-Settings-Rows-lua.lua
+-- 20261219-184246-H-Wappi-UI-Settings-Rows-lua.lua
 test("v292 pi UI.Settings.Rows: reused extra check line clears stale detail", function()
 	local w = T.newWorld()
 	local c = w:addClient("Testchar", { spot = "Orgrimmar", class = "WARLOCK" })

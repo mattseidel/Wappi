@@ -1,4 +1,4 @@
--- Version 3: a yes to a captain with an older Wuber counts, also when that captain was in my own crew before and my list still says so
+-- Version 3: a yes to a captain with an older Wappi counts, also when that captain was in my own crew before and my list still says so
 -- (they left while I was logged out). The older window is the release itself (tests/lib/release_dir.lua). What both windows say is
 -- read from the captain's list and the clicker's captain. lua5.1 tests/run.lua "v3 crew rejoin, older"
 local T = ...
@@ -10,16 +10,16 @@ local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 local function listed(cap, member) return cap.W.Drive.CrewEntry(member.W.myKey) end
 local function names(member, cap) return member.W.Drive.char().captain ~= "" and member.W.Drive.CaptainKey() == cap.W.myKey end
 
--- fn(open): open(w, name, saved) is a Warlock's window, Bea's with the older Wuber
+-- fn(open): open(w, name, saved) is a Warlock's window, Bea's with the older Wappi
 local function with(tag, fn)
 	local dir, why = release(tag)
 	if not dir then return T.pending and T.pending(why) or ok(false, why) end
-	local before = H.ADDONS.WuberOlder
-	H.ADDONS.WuberOlder = dir
+	local before = H.ADDONS.WappiOlder
+	H.ADDONS.WappiOlder = dir
 	local good, err = pcall(fn, function(w, name, saved)
-		return w:addClient(name, { spot = "Orgrimmar", class = "WARLOCK", saved = saved, addonDirs = name == BEA and { Wuber = dir } or nil })
+		return w:addClient(name, { spot = "Orgrimmar", class = "WARLOCK", saved = saved, addonDirs = name == BEA and { Wappi = dir } or nil })
 	end)
-	H.ADDONS.WuberOlder = before
+	H.ADDONS.WappiOlder = before
 	if not good then error(err, 0) end
 end
 local function joined(w, cap, member)

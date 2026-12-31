@@ -30,7 +30,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.away.idle_driver_paused",
 		area = "Away pause",
-		text = "You are open, 'Pause me if I'm away' is on, a rider waits and you do nothing for a good while: Wuber pauses you, but not before about four minutes.",
+		text = "You are open, 'Pause me if I'm away' is on, a rider waits and you do nothing for a good while: Wappi pauses you, but not before about four minutes.",
 		source = "AU24-01 guard (f84aa8e4): the pause still fires for an idle driver",
 		kind = "scenario", needs = NEEDS, when = guardOn,
 		check = function(ctx)
@@ -39,7 +39,7 @@ return function(Hunt)
 			run(ctx, 200)
 			if paused(ctx) then ctx:fail("You are open and idle, a rider has waited under four minutes and you are already paused as away.") end
 			run(ctx, 80)
-			if not paused(ctx) then ctx:fail("You are open and do nothing for over five minutes with a rider waiting, and Wuber never pauses you as away.") end
+			if not paused(ctx) then ctx:fail("You are open and do nothing for over five minutes with a rider waiting, and Wappi never pauses you as away.") end
 		end,
 	}
 
@@ -58,7 +58,7 @@ return function(Hunt)
 			ctx:note("Resume")
 			ctx:advance(1)
 			run(ctx, 180)
-			if paused(ctx) then ctx:fail("You press Resume after the away pause and, three minutes later, Wuber has paused you again for the same waiting rider.") end
+			if paused(ctx) then ctx:fail("You press Resume after the away pause and, three minutes later, Wappi has paused you again for the same waiting rider.") end
 			run(ctx, 100)
 			if not paused(ctx) then ctx:fail("You press Resume and then stay idle for over four minutes with a rider waiting, and the away pause never comes back.") end
 		end,
@@ -98,7 +98,7 @@ return function(Hunt)
 			p.online = false
 			ctx:note("rider logs off")
 			run(ctx, 320)
-			if paused(ctx) then ctx:fail("The only rider on your list logged off and, five minutes on, Wuber paused you as away because of them.") end
+			if paused(ctx) then ctx:fail("The only rider on your list logged off and, five minutes on, Wappi paused you as away because of them.") end
 		end,
 	}
 
@@ -120,7 +120,7 @@ return function(Hunt)
 				if not (ok1 and ok2) then ctx:cannot("could not summon") end
 			end
 			run(ctx, 85)
-			if paused(ctx) then ctx:fail("You summoned a rider less than two minutes ago, another rider has waited over four minutes, and Wuber paused you as away.") end
+			if paused(ctx) then ctx:fail("You summoned a rider less than two minutes ago, another rider has waited over four minutes, and Wappi paused you as away.") end
 		end,
 	}
 
@@ -135,7 +135,7 @@ return function(Hunt)
 			ready(ctx)
 			rider(ctx, "Zed Quick")
 			run(ctx, 320)
-			if paused(ctx) then ctx:fail("'Pause me if I'm away' is off, you sit idle with a rider waiting, and Wuber pauses you anyway.") end
+			if paused(ctx) then ctx:fail("'Pause me if I'm away' is off, you sit idle with a rider waiting, and Wappi pauses you anyway.") end
 		end,
 	}
 end

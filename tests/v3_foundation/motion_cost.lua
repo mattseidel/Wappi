@@ -2,10 +2,10 @@
 -- motion part beside it; not a test itself).
 --   local C = dofile(T.dir .. "/v3_foundation/motion_cost.lua")(H)
 --   local m = C.run(world, client, seconds, fps, fast) -- plays the seconds and gives, per frame:
---       m.calls   calls to the game's frames, pictures and texts (everything Wuber says to a widget)
---       m.steps   Lua steps taken in Wuber's own files
+--       m.calls   calls to the game's frames, pictures and texts (everything Wappi says to a widget)
+--       m.steps   Lua steps taken in Wappi's own files
 --                 (every step is looked at; fast: every 97th, for a whole window)
---       m.kb      memory Wuber leaves behind, KB in the whole run (the fake game's own is kept out)
+--       m.kb      memory Wappi leaves behind, KB in the whole run (the fake game's own is kept out)
 --       m.names   method -> calls in the whole run
 --   C.scripts(client, "part/of/a/path") -> how many frame scripts run now (all, or those from that file)
 return function(H)
@@ -59,14 +59,14 @@ return function(H)
 		c.playing = plays
 		putBack()
 		if not good then error(err, 0) end
-		-- Wuber's own Lua steps on a run of their own (the counting above would be counted too): a step counts when it is taken in
-		-- one of the addon's files (the fake game's own work is not Wuber's cost)
+		-- Wappi's own Lua steps on a run of their own (the counting above would be counted too): a step counts when it is taken in
+		-- one of the addon's files (the fake game's own work is not Wappi's cost)
 		local steps, every = 0, fast and 97 or 1
 		local lines, own = C.lines, {}
 		debug.sethook(function()
 			local i = debug.getinfo(2, lines and "Sl" or "S")
 			local src = i and i.source
-			if own[src] == nil and src then own[src] = src:gsub("\\", "/"):find("Wuber/", 1, true) ~= nil end
+			if own[src] == nil and src then own[src] = src:gsub("\\", "/"):find("Wappi/", 1, true) ~= nil end
 			if own[src] then
 				steps = steps + every
 				if lines then
@@ -87,7 +87,7 @@ return function(H)
 			local fn = s and s.scripts.OnUpdate
 			if fn and H.visible(f) then
 				local src = tostring(debug.getinfo(fn, "S").source):gsub("\\", "/")
-				if src:find("Wuber/", 1, true) and (not path or src:find(path, 1, true)) then n = n + 1 end
+				if src:find("Wappi/", 1, true) and (not path or src:find(path, 1, true)) then n = n + 1 end
 			end
 		end
 		return n

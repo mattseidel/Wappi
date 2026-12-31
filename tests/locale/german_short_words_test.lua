@@ -10,7 +10,7 @@ local function german()
 	local w = T.newWorld()
 	w:setLocale("deDE")
 	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "WARLOCK", money = 100000, shards = 20, locale = "deDE",
-		allowMissing = not T.HAVE_UI, saved = { Wuber = { coach = true, languageTest = true } },
+		allowMissing = not T.HAVE_UI, saved = { Wappi = { coach = true, languageTest = true } },
 		prepare = function(env) env.GetLocale = function() return "deDE" end end })
 	T.settle(w)
 	return c.W

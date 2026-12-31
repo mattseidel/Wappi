@@ -23,13 +23,13 @@ test("d1 e: the picked message in the wide window's list is the violet card, its
 	local on, off = sc.rows[2], sc.rows[1]
 	d:clickOn(on) w:advance(0.5)
 	eq(on.picked, true, "control: one message is picked") eq(off.picked, false, "another is not")
-	eq(on.wuberSurface.kind, "picked", "the picked one is the look's violet card") ok(on.wuberSurface.fill.parts.TL:IsShown())
+	eq(on.wappiSurface.kind, "picked", "the picked one is the look's violet card") ok(on.wappiSurface.fill.parts.TL:IsShown())
 	ok(textIs(d, on.title, "white"), "its title is in the words' own colour, which is made to read on it")
 	ok(textIs(d, off.title, "white"), "an unpicked title stays white")
-	ok(not (off.wuberSurface and off.wuberSurface.fill.parts.TL:IsShown()), "an unpicked one has no fill")
+	ok(not (off.wappiSurface and off.wappiSurface.fill.parts.TL:IsShown()), "an unpicked one has no fill")
 	on:GetScript("OnEnter")(on)
 	on:GetScript("OnLeave")(on)
-	eq(on.wuberSurface.kind, "picked", "hover on and off keeps the violet fill") ok(on.wuberSurface.fill.parts.TL:IsShown())
+	eq(on.wappiSurface.kind, "picked", "hover on and off keeps the violet fill") ok(on.wappiSurface.fill.parts.TL:IsShown())
 	T.clean(w)
 end)
 

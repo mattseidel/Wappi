@@ -1,10 +1,10 @@
--- Proof tests for 2.6.4 step 07h: "Your Wuber Helper is out of date: wuber.io/helper"
+-- Proof tests for 2.6.4 step 07h: "Your Wappi Helper is out of date: github.com/mattseidel/Wappi"
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/lib/player.lua")(T) -- what the player sees and presses
 local newWorld, clean = T.newWorld, T.clean
 
-local OUTDATED_LINE = "Your Wuber Helper is out of date: wuber.io/helper"
+local OUTDATED_LINE = "Your Wappi Helper is out of date: github.com/mattseidel/Wappi"
 
 local function helperClient(w, name, opts)
 	opts = opts or {}
@@ -14,13 +14,13 @@ local function helperClient(w, name, opts)
 		faction = opts.faction or "Horde",
 		realm = opts.realm or "CAMWOW US4 Realm 1 PvE",
 		allowMissing = true,
-		saved = opts.db and { Wuber = opts.db } or nil,
+		saved = opts.db and { Wappi = opts.db } or nil,
 	})
 	if opts.isMac then
 		c.env.IsMacClient = function() return true end
 	end
 	if opts.helperData ~= nil then
-		c.env.WuberHelperData = opts.helperData
+		c.env.WappiHelperData = opts.helperData
 		c.W.Mod("Net.Discovery").loadHelperList()
 	end
 	return c
@@ -41,7 +41,7 @@ end
 local function starterNoteText(c) return P.words(c) end
 local function countOutdatedInSettings(c) return #c:findText(OUTDATED_LINE, nil, true) end
 
-test("helper outdated: no WuberHelperData or v ~= 1 -> false, no line", function()
+test("helper outdated: no WappiHelperData or v ~= 1 -> false, no line", function()
 	local w = newWorld({ realm = "CAMWOW US4 Realm 1 PvE" })
 	local cNone = helperClient(w, "No Helper")
 	local cBadV = helperClient(w, "Bad Version", {
@@ -49,11 +49,11 @@ test("helper outdated: no WuberHelperData or v ~= 1 -> false, no line", function
 	})
 	w:advance(1)
 	eq(type(cNone.W.HelperOutdated), "function", "W.HelperOutdated exists")
-	eq(cNone.W.HelperOutdated(), false, "no WuberHelperData -> false")
+	eq(cNone.W.HelperOutdated(), false, "no WappiHelperData -> false")
 	eq(cBadV.W.HelperOutdated(), false, "v ~= 1 -> false")
 
 	local rowsNone = openDrivingSettings(w, cNone)
-	eq(countOutdatedInSettings(rowsNone), 0, "no WuberHelperData -> no line in Settings")
+	eq(countOutdatedInSettings(rowsNone), 0, "no WappiHelperData -> no line in Settings")
 	local rowsBadV = openDrivingSettings(w, cBadV)
 	eq(countOutdatedInSettings(rowsBadV), 0, "v ~= 1 -> no line in Settings")
 	clean(w)
@@ -84,7 +84,7 @@ test("helper outdated: missing helper field or 1.0.6 -> true, line shown; 1.0.7 
 
 	local rNoField = openDrivingSettings(w, cNoField)
 	ok(starterNoteText(rNoField):find(OUTDATED_LINE, 1, true), "missing helper field shows outdated line")
-	ok(starterNoteText(rNoField):find("1 names from the Wuber Helper", 1, true), "missing helper field keeps list line too")
+	ok(starterNoteText(rNoField):find("1 names from the Wappi Helper", 1, true), "missing helper field keeps list line too")
 
 	local r106 = openDrivingSettings(w, c106)
 	ok(starterNoteText(r106):find(OUTDATED_LINE, 1, true), "1.0.6 shows outdated line")
@@ -155,7 +155,7 @@ test("helper outdated: no toast and no chat line at login; shown once across clo
 
 	for _, line in ipairs(c.chatLines or {}) do
 		ok(not line:find("out of date", 1, true), "no chat line at login for outdated helper")
-		ok(not line:find("wuber.io/helper", 1, true), "no helper URL in chat at login")
+		ok(not line:find("github.com/mattseidel/Wappi", 1, true), "no helper URL in chat at login")
 	end
 	local toast = c.W.UI and c.W.UI.state and c.W.UI.state.toast
 	if toast and toast.IsShown and toast:IsShown() then
@@ -198,7 +198,7 @@ test("helper outdated: Simple mode and non-Warlock riders show outdated line; Ad
 		realm = "CAMWOW US4 Realm 1 PvE",
 		allowMissing = true,
 	})
-	cRider.env.WuberHelperData = { v = 1, made = 1765093320, helper = "1.0.6" }
+	cRider.env.WappiHelperData = { v = 1, made = 1765093320, helper = "1.0.6" }
 	cRider.W.Mod("Net.Discovery").loadHelperList()
 	cRider.W.SetAdvanced(true)
 	w:advance(1)

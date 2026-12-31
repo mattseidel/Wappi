@@ -66,7 +66,7 @@ test("regulars 2: the price for a regular, a newcomer, the floor and a rule that
 	eq(DR.RegularPrice("Pat Rider", "Undercity"), 10000, "half off 2g")
 	DR.char().price = 12000
 	eq(DR.RegularPrice("Pat Rider", "Undercity"), 10000, "never under 1g")
-	-- (3.0.0) only the price of an older Wuber's captain can still be under 1g
+	-- (3.0.0) only the price of an older Wappi's captain can still be under 1g
 	DR.char().captain = "Bea Other"
 	DR.char().price = 5200
 	eq(DR.RegularPrice("Pat Rider", "Undercity"), nil, "nor is a price under 1g raised by it")

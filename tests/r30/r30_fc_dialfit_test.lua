@@ -10,7 +10,7 @@ end
 
 test("r30 fc: dial: the knob clears the verdict and the small line ends inside the card, at every size", function()
 	local w = T.newWorld()
-	local wub = w:addClient("Wuber Rocks", { spot = "Orgrimmar", class = "MAGE" })
+	local wub = w:addClient("Wappi Rocks", { spot = "Orgrimmar", class = "MAGE" })
 	w:advance(5)
 	local Booking = wub.W.Mod("UI.Rider.Booking")
 	for _, size in ipairs({ { 324, 88 }, { 324, 96 }, { 324, 62 }, { 280, 88 } }) do
@@ -18,7 +18,7 @@ test("r30 fc: dial: the knob clears the verdict and the small line ends inside t
 		dial:SetSize(size[1], size[2])
 		dial:SetPoint("CENTER", wub.env.UIParent, "CENTER", 0, 0)
 		dial:Set({ fare = 5000, wait = 30, waitKnown = true, flySecs = 270, timeSaved = 240, flyAbout = true, line = "about 1 min back" })
-		eq(dial.verdict.wuberText, "Summon wins by about 4 min", "setup")
+		eq(dial.verdict.wappiText, "Summon wins by about 4 min", "setup")
 		w:advance(0.5)
 		local tag = size[1] .. "x" .. size[2]
 		for _, p in ipairs({ 0, 0.25, 0.5, 0.75, 1 }) do

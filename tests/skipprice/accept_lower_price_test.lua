@@ -70,7 +70,7 @@ test("accept lower 1: the rule table (skip on, lowest unset, below, at, between,
 	eq(deal("wtb summon to uc 5s or 2g"), nil, "a price that cannot be read cleanly: the normal price")
 	eq(deal("wtb summon to uc 70"), nil, "a bare number: no price")
 	-- (3.0.0) the lowest price at or above mine: less than my price is skipped, as the setting's words say (it was ignored, and a
-	-- lower offer invited at my price); under Wuber's lowest fare it is that fare
+	-- lower offer invited at my price); under Wappi's lowest fare it is that fare
 	DR.SetLowestPrice(GOLD)
 	eq(DR.LowestPrice("Undercity"), GOLD, "lowest = my price: my price")
 	eq(deal("wtb summon to uc 1g 70s"), "skip", "below it: skipped")
@@ -79,7 +79,7 @@ test("accept lower 1: the rule table (skip on, lowest unset, below, at, between,
 	eq(DR.LowestPrice("Undercity"), GOLD, "lowest above my price: my price")
 	eq(deal("wtb summon to uc 2g"), nil, "at my price: the normal price")
 	DR.SetLowestPrice(100)
-	eq(DR.char().lowestPrice, 10000, "stored no lower than Wuber's lowest fare")
+	eq(DR.char().lowestPrice, 10000, "stored no lower than Wappi's lowest fare")
 	DR.SetLowestPrice(nil)
 	eq(DR.char().lowestPrice, nil, "empty: off")
 	eq(deal("wtb summon to uc 50c"), "tell", "lowest unset, skip off: (3.0.0) told my price first")
@@ -261,10 +261,10 @@ end)
 
 test("accept lower 11: crew: the helper hears the offer and passes their price; the leader's ride uses it", function()
 	local w = T.newWorld()
-	local lead = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { chars = {
+	local lead = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = T.BOB, role = "lock", app = true } }, captain = "", wizard = true },
 	} } } })
-	local helper = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wuber = { chars = {
+	local helper = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wappi = { chars = {
 		[key(T.BOB)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	w:group({ T.ANITA, T.BOB })
@@ -298,7 +298,7 @@ test("accept lower 11: crew: the helper hears the offer and passes their price; 
 	T.clean(w)
 end)
 
-test("accept lower 12: an asker with Wuber who books in the app is charged the agreed price", function()
+test("accept lower 12: an asker with Wappi who books in the app is charged the agreed price", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	local r = T.rider(w)
@@ -318,7 +318,7 @@ test("accept lower 12: an asker with Wuber who books in the app is charged the a
 	w:advance(3)
 	c = DR.customers[key(T.TESTCHAR)]
 	eq(c and c.price, 17000, "the driver bills their price")
-	eq(c and c.wuberPrice, 17000, "the app ride is at their price")
+	eq(c and c.wappiPrice, 17000, "the app ride is at their price")
 	local acc = T.msgs(w, "A", T.ANITA)
 	local fields = acc[#acc] and T.fields(acc[#acc]) or {}
 	local named = false
@@ -329,7 +329,7 @@ end)
 
 test("accept lower 13: saved data: old data has no lowest price (as today); the deal is saved with the queue", function()
 	local w = T.newWorld()
-	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { drive = { opts = { skipLowOffers = false } } } } })
+	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wappi = { drive = { opts = { skipLowOffers = false } } } } })
 	T.settle(w)
 	local DR = a.W.Drive
 	eq(DR.char().lowestPrice, nil, "no lowest price in old data")

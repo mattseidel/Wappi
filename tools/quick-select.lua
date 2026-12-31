@@ -1,10 +1,10 @@
 -- tools/quick-select.lua: the tests a quick check runs for a list of changed files (job 2690).
 --
 --   lua5.1 tools/quick-select.lua --map=<coverage-map.txt> --out=<dir> [--jobs=N] [--times=<test-times.txt>]
---          [--chunk-secs=S] [--max-chunks=M] [--always=<substring>]... [--skip-prefix=<name start>]... <changed Wuber/ file>...
+--          [--chunk-secs=S] [--max-chunks=M] [--always=<substring>]... [--skip-prefix=<name start>]... <changed Wappi/ file>...
 --          (from the repo root)
 --
--- Reads the coverage map (tools/coverage-map.lua: test name TAB the Wuber/ files it ran code of) and writes
+-- Reads the coverage map (tools/coverage-map.lua: test name TAB the Wappi/ files it ran code of) and writes
 -- <dir>/names-1.txt .. names-K.txt (K <= N): the exact names of every test that ran code of a changed file, plus
 -- every test whose name holds an --always substring (the cheap whole-repo checks), split into K balanced chunks
 -- by the time tests/fixtures/test-times.txt gives each (20 s when unknown: a slow test); tests/run.lua --names=<file> runs one.
@@ -16,7 +16,7 @@
 -- Prints: "selected N tests (M by --always) for F mapped files, K chunks, about S s" and, when a changed file has
 -- no map entry (nothing ever called its code), "unmapped: <file> ..." so the caller falls back to the name-based
 -- list (tools/tests-for.lua). --skip-prefix drops every chosen test whose name starts with that text (any case): the bookkeeping
--- gates nothing they watch changed (tools/gates.lua --skip; the hosted suite still runs them). A Wuber/Locales/*.lua file picks
+-- gates nothing they watch changed (tools/gates.lua --skip; the hosted suite still runs them). A Wappi/Locales/*.lua file picks
 -- nothing here (data: quick-check.sh runs the locale and text fit tests for it). "picked: <n> tests picked because of <file>" names
 -- the changed file that ran in the most tests. Exit 0; exit 4: no map (the caller
 -- runs the file-name fallback). Lua 5.1.
@@ -36,7 +36,7 @@ for _, a in ipairs(arg or {}) do
 	else files[#files + 1] = (a:gsub("\\", "/")) end
 end
 local function slurp(p) local f = io.open(p, "rb") if not f then return nil end local s = f:read("*a") f:close() return s end
--- --layout-scope <files>: "none" (no Wuber file), "narrow" (every file is one tools/layout-check.lua draws a known set of
+-- --layout-scope <files>: "none" (no Wappi file), "narrow" (every file is one tools/layout-check.lua draws a known set of
 -- screens for: its FILE_SCREENS table, read from that file so the two cannot drift) or "full <file>" (a shared UI file: Core, Theme,
 -- Kit, Window, Fold, Media ...; the whole sweep, as the finish stage runs it)
 if layoutScope then
@@ -45,7 +45,7 @@ if layoutScope then
 	for pre in lc:match("local FILE_SCREENS = (%b{})"):gmatch('{ "([^"]+)", {') do prefixes[#prefixes + 1] = pre end
 	local any = false
 	for _, f in ipairs(files) do
-		local rel = f:match("[Ww]uber/(.*)$")
+		local rel = f:match("[Ww]appi/(.*)$")
 		if rel then
 			any = true
 			local hit = false
@@ -87,7 +87,7 @@ local function add(n)
 end
 local mostN, mostFile = 0, nil -- the changed file that ran in the most tests: why a run is slow
 for _, f in ipairs(files) do
-	local rel = f:match("[Ww]uber/(.*)$")
+	local rel = f:match("[Ww]appi/(.*)$")
 	-- a locale file is data (words, no logic): the map's tests for it are left out; tools/quick-check.sh runs the locale and
 	-- text fit tests for it instead
 	if rel and rel:match("%.lua$") and not rel:match("^Locales/") then

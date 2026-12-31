@@ -3,7 +3,7 @@
 -- The status card holds the Drive row (drive_status_compact_291_test.lua), and the "Ready to drive?" card under it has one
 -- short line per missing item with its button(s) on the same line (Draw.lua drawReady): no row of pills under the words
 -- while the words fit two lines beside them.
--- With WUBER_SHOTS_DIR set it also writes the phone in Closed (the maintainer's: crew not in the group; and a new driver's,
+-- With WAPPI_SHOTS_DIR set it also writes the phone in Closed (the maintainer's: crew not in the group; and a new driver's,
 -- with the first shift's ticks) / Paused / Open, Small and Large, under two living skins at
 -- Glass 20, as scenes for tools/living-shots.py, and the measured heights to heights.txt there.
 -- Loaded by tests/run.lua with its helper table T.
@@ -109,8 +109,8 @@ test("compact Closed screen: each Ready to drive line keeps its button(s) on its
 						if p:IsShown() then
 							local pr = H.rect(p)
 							local mid = pr.b + pr.h / 2
-							ok(mid >= tr.b - 1 and mid <= tr.b + tr.h + 1, how .. "a fix button is on its line's words' line: " .. tostring(l.text.wuberText))
-							ok(pr.l >= tr.l + tr.w - 0.5, how .. "the button is right of the words: " .. tostring(l.text.wuberText))
+							ok(mid >= tr.b - 1 and mid <= tr.b + tr.h + 1, how .. "a fix button is on its line's words' line: " .. tostring(l.text.wappiText))
+							ok(pr.l >= tr.l + tr.w - 0.5, how .. "the button is right of the words: " .. tostring(l.text.wappiText))
 							ok(pr.l + pr.w <= lr.l + lr.w + 0.5, how .. "the button is inside its line")
 						end
 					end
@@ -189,7 +189,7 @@ local function phoneScene(W, client, ph, pr, id)
 end
 
 test("compact Closed screen: Closed, Paused and Open at Small and Large under two living skins at Glass 20 (pictures, heights)", function()
-	local dir = os.getenv("WUBER_SHOTS_DIR")
+	local dir = os.getenv("WAPPI_SHOTS_DIR")
 	local out = dir and assert(io.open(dir .. "/heights.txt", "w"))
 	local done = 0
 	for _, skin in ipairs({ "arcane_plasma", "frost" }) do

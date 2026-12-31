@@ -14,7 +14,7 @@ return function(T)
 		local s = { w = w, crew = {} }
 		local add = w.addClient
 		for i, me in ipairs({ L.ANA, L.BEA }) do
-			s.crew[i] = add(w, me, { version = "3.0.0", spot = i == 1 and L.TOWN or L.STONE, class = i == 1 and "MAGE" or "WARLOCK", shards = 20, saved = { Wuber = { chars = {
+			s.crew[i] = add(w, me, { version = "3.0.0", spot = i == 1 and L.TOWN or L.STONE, class = i == 1 and "MAGE" or "WARLOCK", shards = 20, saved = { Wappi = { chars = {
 				[key(me)] = { captain = i == 1 and "" or L.ANA, summoners = i == 1 and { key(L.BEA) } or nil, wizard = true, price = 10000,
 					crew = { { name = i == 1 and L.BEA or L.ANA, role = i == 1 and "lock" or "helper", app = true }, { name = L.CAM, role = "helper", app = false },
 						{ name = L.DEE, role = "helper", app = false } } } } } } })

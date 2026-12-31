@@ -9,11 +9,11 @@ local L = dofile(T.dir .. "/rec/real_lib.lua")
 local LOGGED = L.set({ "TRADE_SHOW", "TRADE_ACCEPT_UPDATE", "TRADE_MONEY_CHANGED", "TRADE_CLOSED",
 	"TRADE_REQUEST_CANCEL", "PLAYER_MONEY" })
 
--- the rider (Wuber Rocks) and the driver (Anita Lift) side by side in Orgrimmar, a trade open
+-- the rider (Wappi Rocks) and the driver (Anita Lift) side by side in Orgrimmar, a trade open
 local function setup(opts)
 	local w = T.newWorld(opts)
 	local d = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
-	local r = T.rider(w, "Wuber Rocks")
+	local r = T.rider(w, "Wappi Rocks")
 	w:advance(2)
 	local rd, rr = L.record(w, d, LOGGED), L.record(w, r, LOGGED)
 	ok(w:openTrade(r, d), "the trade opens")
@@ -25,11 +25,11 @@ end
 --   13:58:24.421 Anita Lift  TRADE_MONEY_CHANGED trade=shown my=0 their=500
 --   13:58:25.271 Anita Lift  TRADE_MONEY_CHANGED trade=shown my=0 their=5000
 --   13:58:35.527 Anita Lift  TRADE_ACCEPT_UPDATE me=1 them=0 trade=shown my=0 their=5000
---   13:58:35.591 Wuber Rocks TRADE_ACCEPT_UPDATE me=0 them=1 trade=shown my=5000 their=0
---   13:58:39.511 Wuber Rocks TRADE_ACCEPT_UPDATE me=1 them=1 trade=shown my=5000 their=0
---   13:58:39.732 Wuber Rocks TRADE_CLOSED, TRADE_CLOSED (same millisecond)
+--   13:58:35.591 Wappi Rocks TRADE_ACCEPT_UPDATE me=0 them=1 trade=shown my=5000 their=0
+--   13:58:39.511 Wappi Rocks TRADE_ACCEPT_UPDATE me=1 them=1 trade=shown my=5000 their=0
+--   13:58:39.732 Wappi Rocks TRADE_CLOSED, TRADE_CLOSED (same millisecond)
 --   13:58:39.780 Anita Lift  TRADE_CLOSED, TRADE_CLOSED (same millisecond)
---   13:58:39.985 Wuber Rocks PLAYER_MONEY -5000 now=4545   (+0.253 s)
+--   13:58:39.985 Wappi Rocks PLAYER_MONEY -5000 now=4545   (+0.253 s)
 --   13:58:39.999 Anita Lift  PLAYER_MONEY +5000 now=37559  (+0.219 s)
 -- All 8 completed windows had the close twice and the purse 0.10-0.45 s after it.
 test("rec: real: a completed trade: accept updates, TRADE_CLOSED twice, then the purse (trade.complete.order)", function()
@@ -61,7 +61,7 @@ test("rec: real: a completed trade: accept updates, TRADE_CLOSED twice, then the
 end)
 
 -- trade.accept.update, the other 6 samples: the rider accepted first and saw only (1,0), e.g.
---   20 Nov 13:04:59.178 Wuber Rocks TRADE_ACCEPT_UPDATE me=1 them=0 trade=shown my=5000 their=0
+--   20 Nov 13:04:59.178 Wappi Rocks TRADE_ACCEPT_UPDATE me=1 them=0 trade=shown my=5000 their=0
 --   13:05:05.529 TRADE_CLOSED, 13:05:05.529 TRADE_CLOSED, 13:05:05.929 PLAYER_MONEY -5000 now=14545
 test("rec: real: the first to accept sees only (1,0) (trade.accept.update)", function()
 	local w, d, r, rd, rr = setup()
@@ -88,8 +88,8 @@ end)
 -- trade.cancel.sequence: TRADE_REQUEST_CANCEL in all 13 cancelled windows, with PLAYER_MONEY +0. The one
 -- cancel both sides logged (21 Nov), verbatim:
 --   00:06:59.317 Anita Lift  PLAYER_MONEY +0 now=27529 (trade open), TRADE_REQUEST_CANCEL, TRADE_CLOSED, TRADE_CLOSED
---   00:06:59.331 Wuber Rocks TRADE_CLOSED, TRADE_CLOSED
---   00:06:59.438 Wuber Rocks PLAYER_MONEY +0 now=14545, TRADE_REQUEST_CANCEL   (+0.107 s)
+--   00:06:59.331 Wappi Rocks TRADE_CLOSED, TRADE_CLOSED
+--   00:06:59.438 Wappi Rocks PLAYER_MONEY +0 now=14545, TRADE_REQUEST_CANCEL   (+0.107 s)
 -- The first pattern (all at once, the purse while the trade is still open) is read as the side that
 -- cancelled (it comes first; 5 windows), the second as the other side (4 windows with two closes,
 -- 4 older ones on build 70938 with one). Who pressed Cancel is not in the log: an inference.

@@ -1,4 +1,4 @@
--- (3.0.0) "Tell me when a driver opens" and a wish for a place ring with the Wuber window closed too: while a bell is on, the player keeps the
+-- (3.0.0) "Tell me when a driver opens" and a wish for a place ring with the Wappi window closed too: while a bell is on, the player keeps the
 -- one channel name a rider holds, listens there, and lets it go when the bell is off. What that costs is counted here for a whole evening.
 -- On the network as the game runs it (the channel walk and slots on). Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -21,7 +21,7 @@ local ON = {
 	bell = function(r) eq(r.W.ToggleWatch(r.W.WATCH_ANY), true, "control: on") return r.W.WATCH_ANY end,
 	wish = function(r) eq(r.W.Bounty.Pin(WISH, 12500), true, "control: on") return WISH end,
 }
--- what the rider's Wuber sent since `from`: on the channel, and to one player
+-- what the rider's Wappi sent since `from`: on the channel, and to one player
 local function sent(w, from)
 	local all, whispers, kinds = 0, 0, {}
 	for _, e in ipairs(w.addonLog) do
@@ -36,7 +36,7 @@ end
 -- the names of ours the rider is in
 local function names(r)
 	local n, list = 0, { r.env.GetChannelList() }
-	for i = 2, #list, 3 do if tostring(list[i]):lower():find("wuber", 1, true) then n = n + 1 end end
+	for i = 2, #list, 3 do if tostring(list[i]):lower():find("wappi", 1, true) then n = n + 1 end end
 	return n
 end
 
@@ -85,7 +85,7 @@ test("no bell: the channel goes soon after the window is closed", function()
 	T.clean(w)
 end)
 
--- Four hours with the window closed; a driver opens for ten minutes in each of them. What the rider's Wuber sent, and the most names it held
+-- Four hours with the window closed; a driver opens for ten minutes in each of them. What the rider's Wappi sent, and the most names it held
 local function evening(seed, on)
 	local w, d, r, rung = start(seed)
 	P.open(w, d)
@@ -127,7 +127,7 @@ test("a whole evening with the window closed: a wish holds one channel, and says
 	ok(rung >= 1, "told")
 end)
 
--- A player whom the first three names do not let in, the Wuber window never opened this session. The game keeps a refused name in the list
+-- A player whom the first three names do not let in, the Wappi window never opened this session. The game keeps a refused name in the list
 -- until a full log out, so each one costs her a place of her channel list.
 local function shutOut(seed, opts)
 	local w = T.newWorld({ seed = seed })
@@ -142,13 +142,13 @@ local function shutOut(seed, opts)
 end
 local function dead(r)
 	local n = 0
-	for _, e in ipairs(r.player.channels) do if e.deaf and e.name:lower():find("^wuber") then n = n + 1 end end
+	for _, e in ipairs(r.player.channels) do if e.deaf and e.name:lower():find("^wappi") then n = n + 1 end end
 	return n
 end
 local LISTEN = {
 	bell = { on = ON.bell, still = function(r) return r.W.AnyWatch() end },
 	-- (low on health with nothing to eat: Eats.Mage listens for a Mage's beacon)
-	["Wuber Eats listening"] = { opts = { class = "WARRIOR" }, on = function(r) r.player.health, r.player.healthMax = 30, 100 end,
+	["Wappi Eats listening"] = { opts = { class = "WARRIOR" }, on = function(r) r.player.health, r.player.healthMax = 30, 100 end,
 		still = function(r) return r.W.Eats.Listening() end },
 }
 for how, x in pairs(LISTEN) do

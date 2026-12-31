@@ -4,7 +4,7 @@
 -- DIALOG strata with a 97% background, half on the phone and half off it. The layout scenes drew the card alone (the window
 -- and the button put away), so nothing judged it over the tab. These tests show it exactly as he saw it: Daylight UI on, the
 -- Drive tab open behind it, the Open click; the smallest and the largest screen, all ten languages.
--- Promises: nothing of the Wuber window (or anything else) is drawn above the card where they meet, also after the window
+-- Promises: nothing of the Wappi window (or anything else) is drawn above the card where they meet, also after the window
 -- is clicked (it is toplevel: the game raises it); the card's background is fully opaque; the card lies wholly over the
 -- phone's screen or wholly beside the handset, never across its edge.
 -- lua tests/run.lua "setup over the drive tab"
@@ -24,12 +24,12 @@ local function setup(o)
 	o = o or {}
 	local w = T.newWorld()
 	local char = { captain = "", wizard = true, frontDoor = true }
-	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Wuber = { chars = { [key(ANA)] = char } } } }
+	local opts = { spot = "Undercity", class = "WARLOCK", youDecide = true, saved = { Wappi = { chars = { [key(ANA)] = char } } } }
 	if o.screen then opts.screenW, opts.screenH = o.screen[1], o.screen[2] end
 	if o.locale then
 		w:setLocale(o.locale)
 		opts.locale = o.locale
-		opts.saved.Wuber.languageTest = true
+		opts.saved.Wappi.languageTest = true
 		opts.prepare = function(env) env.GetLocale = function() return o.locale end end
 	end
 	local a = w:addClient(ANA, opts)
@@ -40,7 +40,7 @@ local function setup(o)
 	w:advance(1)
 	a.W.Driver.ShowSetup("open") -- (3.0.0: the Open click itself brings no setup any more; an Open that waits for one is still in it)
 	w:advance(1)
-	local card = rawget(a.env, "WuberYouDecide")
+	local card = rawget(a.env, "WappiYouDecide")
 	ok(card ~= nil and H.visible(card), "the setup shows")
 	return w, a, card
 end
@@ -80,7 +80,7 @@ end
 
 -- the handset (screen plus bezel, status bar and home strip) and its screen, in the same units as H.rect
 local function phone(a)
-	local win = a.env.WuberFrame
+	local win = a.env.WappiFrame
 	local ph = a.W.UI.PHONE
 	local s = rect(win)
 	local k = win:GetEffectiveScale()
@@ -112,8 +112,8 @@ end
 
 test("setup over the drive tab: nothing of the open Drive tab is drawn over the card; its background is opaque; not across the phone's edge", function()
 	local w, a, card = setup()
-	ok(a.env.WuberFrame:IsShown(), "the Wuber window is open behind it")
-	local btn = rawget(a.env, "WuberDriveButton")
+	ok(a.env.WappiFrame:IsShown(), "the Wappi window is open behind it")
+	local btn = rawget(a.env, "WappiDriveButton")
 	ok(btn ~= nil and H.visible(btn), "the big button is docked in the Drive tab, as in the game")
 	judge(a, card, "after Open")
 	-- fully opaque: the card itself and every part of its background
@@ -123,7 +123,7 @@ test("setup over the drive tab: nothing of the open Drive tab is drawn over the 
 		ok((al or 1) >= 0.999 and (t:GetAlpha() or 1) >= 0.999, "the card's background part " .. tostring(name) .. " is opaque (" .. tostring(al) .. ")")
 	end
 	-- the window is clicked (toplevel: the game raises it above its strata): the card stays above
-	local win = a.env.WuberFrame
+	local win = a.env.WappiFrame
 	local hand = phone(a)
 	-- a part of the window the player can click (not under the card): the game raises the toplevel window
 	local at

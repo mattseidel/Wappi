@@ -23,7 +23,7 @@ local function til(w, limit, fn)
 	end
 	return nil
 end
-local function isWalk(name) return type(name) == "string" and name:lower():find("^wuber%a+[hax]%d*$") ~= nil end
+local function isWalk(name) return type(name) == "string" and name:lower():find("^wappi%a+[hax]%d*$") ~= nil end
 -- The walk's names a client is in now.
 local function inNames(c)
 	local out = {}
@@ -292,7 +292,7 @@ test("channel refused 2917: what counts as the game's answer to a join", functio
 	local w = world(1)
 	local r = T.rider(w, TESTCHAR)
 	w:advance(5)
-	local B, n = r.W.Mod("Net.Base"), "WuberRideH"
+	local B, n = r.W.Mod("Net.Base"), "WappiRideH"
 	B.joinAsked(n)
 	ok(B.waitingJoin(n) and not B.answered(n), "asked: it is waited for")
 	B.joinAnswered(n)
@@ -308,7 +308,7 @@ test("channel refused 2917: what counts as the game's answer to a join", functio
 	ok(B.waitingJoin(n) and not B.turnedAway(n), "asked anew")
 	w:advance(3.5)
 	ok(B.turnedAway(n), "a second join the game says nothing to changes nothing: still refused")
-	local fresh = "WuberLiftH"
+	local fresh = "WappiLiftH"
 	B.joinAsked(fresh)
 	w:advance(3.5)
 	ok(B.answered(fresh), "no answer after three seconds: the list decides")
@@ -356,7 +356,7 @@ test("channel refused 2917: nothing goes on a name beside the one spoken on befo
 	T.clean(w)
 end)
 
-test("channel refused 2917: while names refuse a player one after the other no other part of Wuber joins one before its time", function()
+test("channel refused 2917: while names refuse a player one after the other no other part of Wappi joins one before its time", function()
 	local w = world(1)
 	local d = T.driver(w, ANITA)
 	T.settle(w, 40)
@@ -366,7 +366,7 @@ test("channel refused 2917: while names refuse a player one after the other no o
 	T.goOnline(d)
 	local function names() -- (the stops are no names of the walk)
 		local out = {}
-		for _, j in ipairs(joins) do if not j.name:find("^wuberstop") then out[#out + 1] = j.name end end
+		for _, j in ipairs(joins) do if not j.name:find("^wappistop") then out[#out + 1] = j.name end end
 		return out
 	end
 	w:advance(B.slowUntil - B.now() - 0.5) -- (going online took a moment of it)
@@ -398,12 +398,12 @@ test("channel refused 2917: the game letting a player in ends a remembered refus
 	r.W.UI.Toggle()
 	w:advance(10)
 	local s = r.W.db.chanCycle.worlds[chan(r).world()]
-	s.refused.wuberroadh = w.time
-	local function notice(index) r:fire("CHAT_MSG_CHANNEL_NOTICE", "YOU_CHANGED", "", "", index .. ". WuberRoadH", "", "", 0, index, "WuberRoadH") end
+	s.refused.wappiroadh = w.time
+	local function notice(index) r:fire("CHAT_MSG_CHANNEL_NOTICE", "YOU_CHANGED", "", "", index .. ". WappiRoadH", "", "", 0, index, "WappiRoadH") end
 	notice(0)
-	ok(s.refused.wuberroadh ~= nil, "a join without a number: kept")
+	ok(s.refused.wappiroadh ~= nil, "a join without a number: kept")
 	notice(7)
-	eq(s.refused.wuberroadh, nil, "let in: forgotten")
+	eq(s.refused.wappiroadh, nil, "let in: forgotten")
 	T.clean(w)
 end)
 
@@ -617,7 +617,7 @@ end)
 test("channel refused 2917: a remembered refusal ends six hours after the last one", function()
 	local w = world(1)
 	local one, _, saved = refusedOnce(w, TESTCHAR, false)
-	for _, s in pairs(saved.Wuber.chanCycle.worlds) do
+	for _, s in pairs(saved.Wappi.chanCycle.worlds) do
 		for n, at in pairs(s.refused or {}) do s.refused[n] = at - 21600 end
 	end
 	local joins = watchJoins(w, TESTCHAR)
@@ -656,10 +656,10 @@ test("channel refused 2917: the driver's page never shows how many seconds are l
 	T.goOnline(d)
 	w:advance(20)
 	local f = d.W.Driver.ReachFacts()
-	f.most, f.lookIn = { name = "WuberLiftH", place = 2 }, 1799
+	f.most, f.lookIn = { name = "WappiLiftH", place = 2 }, 1799
 	f.rider, f.age = nil, 600
 	local s = d.W.Driver.ReachState(w.time, f)
-	ok(not (tostring(s.line) .. tostring(s.todo)):find("WuberLiftH"), "the channel works: nothing about another name")
+	ok(not (tostring(s.line) .. tostring(s.todo)):find("WappiLiftH"), "the channel works: nothing about another name")
 	ok(not tostring(s.todo):find("%d"), "no number: " .. tostring(s.todo))
 	f.rider = 30
 	s = d.W.Driver.ReachState(w.time, f)
@@ -694,7 +694,7 @@ test("channel refused 2920: every name refuses and none can be left: never more 
 			w:advance(5)
 			if who == "rider" and not c.W.UI.IsShown() then c.W.UI.Show("home") end
 			local n = 0
-			for _, name in ipairs(inNames(c)) do if not name:find("^wuberstop") then n = n + 1 end end -- (the stops have a limit of their own)
+			for _, name in ipairs(inNames(c)) do if not name:find("^wappistop") then n = n + 1 end end -- (the stops have a limit of their own)
 			most, full = math.max(most, n), math.max(full, #c.player.channels)
 		end
 		local tag = who .. ", " .. others .. " other channels: "
@@ -763,7 +763,7 @@ test("channel refused 300: a name whose leave did nothing counts again once it g
 	T.clean(w)
 end)
 
--- (2.9.20) Drivers of 2.6.5 to 2.9.19 who heard a 2.6.4 client hold the first name and WuberNet, nothing else (here: this code with
+-- (2.9.20) Drivers of 2.6.5 to 2.9.19 who heard a 2.6.4 client hold the first name and WappiNet, nothing else (here: this code with
 -- their switch on). A rider the first name gives nothing asks there once, and leaves it again (Net.ChannelSlots Mod.oldVisit).
 local Swarm = dofile(T.dir .. "/lib/swarm.lua")(T.H)
 local function visitWorld(how, free, seed, old, new)
@@ -783,7 +783,7 @@ local function visitWorld(how, free, seed, old, new)
 	function w.joinChannel(self, c, name, ...)
 		if c == v.r and v.open then
 			v.joins[#v.joins + 1] = name:lower()
-			if name:lower() == "wubernet" then v.visits = v.visits + 1 end
+			if name:lower() == "wappinet" then v.visits = v.visits + 1 end
 		end
 		local a, b = join(self, c, name, ...)
 		self:after(self.joinDelay + 0.001, function() seat(c) end, c, "seat")
@@ -820,7 +820,7 @@ local function visitWorld(how, free, seed, old, new)
 	Swarm.setWindow(v.r, true)
 	return v
 end
--- s seconds go by: when she first listed a driver (v.first), how many she lists, whether she is on WuberNet
+-- s seconds go by: when she first listed a driver (v.first), how many she lists, whether she is on WappiNet
 local function watchVisit(v, secs)
 	for s = 1, secs do
 		if s % 60 == 0 then v.heard() end
@@ -831,12 +831,12 @@ local function watchVisit(v, secs)
 			if x and not x.told then v.n = v.n + 1 end
 		end
 		if v.n > 0 then v.first = v.first or s elseif v.first then v.none = (v.none or 0) + 1 end
-		for _, e in ipairs(v.r.player.channels) do v.on = v.on or e.name:lower() == "wubernet" end
+		for _, e in ipairs(v.r.player.channels) do v.on = v.on or e.name:lower() == "wappinet" end
 		if v.on then v.inOld = v.inOld + 1 end
 	end
 end
 
-test("channel refused 2920: a rider the first name gives nothing finds the drivers of 2.6.5 to 2.9.19 within 25 s, and leaves WuberNet", function()
+test("channel refused 2920: a rider the first name gives nothing finds the drivers of 2.6.5 to 2.9.19 within 25 s, and leaves WappiNet", function()
 	for seed = 1, 3 do for _, how in ipairs({ "refused", "full" }) do for _, free in ipairs({ 2, 1 }) do
 		local v = visitWorld(how, free, seed, 2, 0)
 		local tag = ("%s, %d free, seed %d: "):format(how, free, seed)
@@ -844,8 +844,8 @@ test("channel refused 2920: a rider the first name gives nothing finds the drive
 		ok(v.first and v.first <= 25, tag .. "first driver after " .. tostring(v.first))
 		eq(v.n, 2, tag .. "both are listed ten minutes later")
 		eq(v.none, nil, tag .. "never nobody in between")
-		eq(v.visits, 1, tag .. "WuberNet joined once")
-		ok(v.inOld <= 15, tag .. "seconds on WuberNet: " .. v.inOld)
+		eq(v.visits, 1, tag .. "WappiNet joined once")
+		ok(v.inOld <= 15, tag .. "seconds on WappiNet: " .. v.inOld)
 		eq(v.on, false, tag .. "and left")
 		-- (a look round, every three minutes, holds another name for ten seconds: one that is on now is waited for)
 		for _ = 1, 25 do if #inNames(v.r) > 1 then v.w:advance(1) end end
@@ -854,13 +854,13 @@ test("channel refused 2920: a rider the first name gives nothing finds the drive
 	end end end
 end)
 
-test("channel refused 2920: a rider whom two names refuse and who lists nobody asks on WuberNet at once, with room for two names", function()
+test("channel refused 2920: a rider whom two names refuse and who lists nobody asks on WappiNet at once, with room for two names", function()
 	for seed = 1, 4 do
 		local v = visitWorld("third", 2, seed, 2, 0)
 		watchVisit(v, 300)
 		ok(v.first and v.first <= 12, "seed " .. seed .. ": first driver after " .. tostring(v.first))
 		eq(v.n, 2, "seed " .. seed .. ": both are listed")
-		eq(v.on, false, "seed " .. seed .. ": WuberNet is left")
+		eq(v.on, false, "seed " .. seed .. ": WappiNet is left")
 		T.clean(v.w)
 	end
 end)
@@ -894,42 +894,42 @@ test("channel refused 2920: every join answered 30 s late: she comes back to the
 	end
 end)
 
-test("channel refused 2920: a fight while she waits: WuberNet is asked after it, with one free place too, and left", function()
+test("channel refused 2920: a fight while she waits: WappiNet is asked after it, with one free place too, and left", function()
 	for _, how in ipairs({ "refused", "full" }) do for _, free in ipairs({ 2, 1 }) do
 		local v = visitWorld(how, free, 1, 2, 0)
 		watchVisit(v, free == 2 and 0 or 12) -- (with room for two her visit begins as soon as she is on her name)
 		v.w:enterCombat(v.r)
 		watchVisit(v, free == 2 and 100 or 88)
-		eq(v.visits, 0, how .. ", " .. free .. " free: WuberNet joined in the fight")
+		eq(v.visits, 0, how .. ", " .. free .. " free: WappiNet joined in the fight")
 		v.w:leaveCombat(v.r)
 		watchVisit(v, 120)
 		ok(v.first and v.first <= 145, how .. ", " .. free .. " free: first driver after " .. tostring(v.first))
-		eq(v.visits, 1, how .. ", " .. free .. " free: WuberNet joined once")
+		eq(v.visits, 1, how .. ", " .. free .. " free: WappiNet joined once")
 		eq(v.on, false, how .. ", " .. free .. " free: and left")
 		T.clean(v.w)
 	end end
 end)
 
-test("channel refused 2920: with one updated driver open she visits WuberNet once at most, with room for one name too when the first name refused her; nor does a rider the first name lets in", function()
+test("channel refused 2920: with one updated driver open she visits WappiNet once at most, with room for one name too when the first name refused her; nor does a rider the first name lets in", function()
 	for _, how in ipairs({ "refused", "full" }) do for _, free in ipairs({ 2, 1 }) do
 		local v = visitWorld(how, free, 1, 1, 1)
 		watchVisit(v, 300)
 		ok(v.first and v.first <= 25, how .. ", " .. free .. " free: first driver after " .. tostring(v.first))
 		-- (2.9.21: with one place too, few drivers count like none. 3.0.0: in a full first name she asks once although she lists
 		-- somebody, so she finds out that it is silent)
-		eq(v.visits, 1, how .. ", " .. free .. " free: WuberNet joined")
+		eq(v.visits, 1, how .. ", " .. free .. " free: WappiNet joined")
 		eq(v.on, false, how .. ", " .. free .. " free: and left")
 		T.clean(v.w)
 	end end
 	for _, free in ipairs({ 2, 1 }) do
 		local v = visitWorld("fine", free, 1, 0, 0)
 		watchVisit(v, 1300)
-		eq(v.visits, 0, "nobody open, in the first name, " .. free .. " free: WuberNet joined")
+		eq(v.visits, 0, "nobody open, in the first name, " .. free .. " free: WappiNet joined")
 		T.clean(v.w)
 	end
 end)
 
-test("channel refused 2920: nobody open: the question on WuberNet comes every five minutes, once an hour with one free place, and costs few joins", function()
+test("channel refused 2920: nobody open: the question on WappiNet comes every five minutes, once an hour with one free place, and costs few joins", function()
 	-- (2.9.19 in the same hour: joins, messages. With two places she may join six times more: at ten minutes from one question
 	-- to the next it was as many as in 2.9.19, but a driver who opened after her question was found that much later, and nobody who
 	-- updates may stop seeing drivers. Few riders are in that place: refused by the first name, and nobody listed. Four messages
@@ -941,11 +941,11 @@ test("channel refused 2920: nobody open: the question on WuberNet comes every fi
 		watchVisit(v, 3600)
 		local tag = c[1] .. ", " .. c[2] .. " free: "
 		ok(v.visits >= 1 and v.visits <= (c[2] == 1 and 1 or 12), tag .. "visits " .. v.visits)
-		ok(v.inOld <= v.visits * 30, tag .. "seconds on WuberNet: " .. v.inOld)
+		ok(v.inOld <= v.visits * 30, tag .. "seconds on WappiNet: " .. v.inOld)
 		eq(v.on, false, tag .. "left")
 		ok(#v.joins <= c[3] + (c[2] == 1 and 0 or c[1] == "refused" and 14 or 6), tag .. "joins " .. #v.joins .. ", 2.9.19 " .. c[3])
 		local first, others = 0, 0
-		for _, l in ipairs(v.joins) do if l == v.one then first = first + 1 elseif l ~= "wubernet" then others = others + 1 end end
+		for _, l in ipairs(v.joins) do if l == v.one then first = first + 1 elseif l ~= "wappinet" then others = others + 1 end end
 		ok(c[1] ~= "refused" or first <= 12, tag .. "of these the first name " .. first)
 		ok(others <= 25, tag .. "of these names she looks at " .. others)
 		ok(v.sent <= c[4] + 4, tag .. "messages " .. v.sent .. ", 2.9.19 " .. c[4])
@@ -963,7 +963,7 @@ test("channel refused 2920: a driver of 2.6.5 to 2.9.19 who opens after her ques
 		watchVisit(v, 300)
 		ok(v.first and v.first <= 270, how .. ": found after the driver opened, s: " .. tostring(v.first))
 		eq(v.n, 2, how .. ": both are listed")
-		eq(v.visits, 2, how .. ": WuberNet joined")
+		eq(v.visits, 2, how .. ": WappiNet joined")
 		eq(v.on, false, how .. ": and left")
 		T.clean(v.w)
 	end
@@ -977,13 +977,13 @@ test("channel refused 2920: the window shut before an answer and opened again a 
 		eq(v.visits, 1, tag .. "setup: her visit has begun")
 		Swarm.setWindow(v.r, false)
 		watchVisit(v, 60)
-		eq(v.on, false, tag .. "WuberNet is left meanwhile")
+		eq(v.on, false, tag .. "WappiNet is left meanwhile")
 		if not v.first then -- (an answer may still have come by whisper)
 			Swarm.setWindow(v.r, true)
 			watchVisit(v, 200)
-			ok(v.inOld <= 20, tag .. "seconds on WuberNet in both visits: " .. v.inOld)
+			ok(v.inOld <= 20, tag .. "seconds on WappiNet in both visits: " .. v.inOld)
 			ok(v.first and v.first <= 35, tag .. "a driver after so many s with the window open again: " .. tostring(v.first))
-			eq(v.on, false, tag .. "and WuberNet is left again")
+			eq(v.on, false, tag .. "and WappiNet is left again")
 		end
 		T.clean(v.w)
 	end end end
@@ -1001,16 +1001,16 @@ test("channel refused 2920: opening and shutting the window again and again make
 		-- (every five minutes, and three more with two places; the window opens ten times)
 		ok(v.visits >= 1 and v.visits <= (free == 1 and 2 or 5), free .. " free: visits in ten minutes: " .. v.visits)
 		eq(v.on, false, free .. " free: and left")
-		ok(v.inOld <= v.visits * 18, free .. " free: seconds on WuberNet: " .. v.inOld)
+		ok(v.inOld <= v.visits * 18, free .. " free: seconds on WappiNet: " .. v.inOld)
 		T.clean(v.w)
 	end
 end)
 
--- Her questions on WuberNet: with a request id (a few drivers answer by whisper), and without (every driver there says their D).
+-- Her questions on WappiNet: with a request id (a few drivers answer by whisper), and without (every driver there says their D).
 local function askedOld(v)
 	local cold, plain = 0, 0
 	for _, e in ipairs(v.w.addonLog) do
-		if e.from == v.r.player.name and tostring(e.channel):lower() == "wubernet" and e.text:find("Q~", 1, true) then
+		if e.from == v.r.player.name and tostring(e.channel):lower() == "wappinet" and e.text:find("Q~", 1, true) then
 			if select(2, e.text:gsub("~%w%w%w%w$", "")) > 0 then cold = cold + 1 else plain = plain + 1 end
 		end
 	end
@@ -1026,11 +1026,11 @@ test("channel refused 2920: the drivers have given their whispers to others: she
 			M.coldGiven = function() return M.K.COLD_BUDGET, {} end
 		end
 		watchVisit(v, 12)
-		if late then for _, d in ipairs(v.ds) do d.W.Mod("Net.ChannelSlots").bridgeAnswer("WuberNet") end end
+		if late then for _, d in ipairs(v.ds) do d.W.Mod("Net.ChannelSlots").bridgeAnswer("WappiNet") end end
 		watchVisit(v, 280)
 		ok(v.first and v.first <= (late and 45 or 32), tag .. "a driver after so many s: " .. tostring(v.first))
 		eq(v.n, 2, tag .. "both listed at the end")
-		eq(v.visits, 1, tag .. "WuberNet joined")
+		eq(v.visits, 1, tag .. "WappiNet joined")
 		eq(v.on, false, tag .. "and left")
 		T.clean(v.w)
 	end end end
@@ -1043,7 +1043,7 @@ test("channel refused 2920: how often she asks there: once when a driver answers
 		local cold, plain = askedOld(v)
 		local tag = c[1] .. " free, " .. c[2] .. " drivers: "
 		eq(cold .. " " .. plain, c[3], tag .. "her questions to a few and to all")
-		ok(v.inOld <= 30, tag .. "seconds on WuberNet: " .. v.inOld)
+		ok(v.inOld <= 30, tag .. "seconds on WappiNet: " .. v.inOld)
 		T.clean(v.w)
 	end
 end)
@@ -1152,12 +1152,12 @@ test("channel refused 2920: a rider on the second name lists its drivers and, so
 		local v = visitWorld("later", 2, seed, 2, 1)
 		local tag = ("seed %d%s: "):format(seed, late and ", they answered somebody just before she came" or "")
 		watchVisit(v, 3)
-		if late then for i = 1, 2 do v.ds[i].W.Mod("Net.ChannelSlots").bridgeAnswer("WuberNet") end end
+		if late then for i = 1, 2 do v.ds[i].W.Mod("Net.ChannelSlots").bridgeAnswer("WappiNet") end end
 		watchVisit(v, late and 27 or 15)
 		eq(v.n, 3, tag .. "drivers listed")
 		watchVisit(v, 3570)
-		eq(v.visits, 1, tag .. "WuberNet joined in an hour")
-		ok(v.inOld <= (late and 28 or 15), tag .. "seconds on WuberNet: " .. v.inOld)
+		eq(v.visits, 1, tag .. "WappiNet joined in an hour")
+		ok(v.inOld <= (late and 28 or 15), tag .. "seconds on WappiNet: " .. v.inOld)
 		eq(v.on, false, tag .. "and left")
 		local cold, plain = askedOld(v)
 		ok(cold == 0 and plain <= (late and 2 or 1), tag .. "questions there: " .. cold .. " " .. plain)
@@ -1179,12 +1179,12 @@ test("channel refused 2920: the drivers of 2.6.5 to 2.9.19 found in the visit st
 			if n < low then low, at = n, s end
 		end
 		eq(low, 8, "seed " .. seed .. ": the fewest of them listed in 15 minutes, first after " .. tostring(at) .. " s")
-		eq(v.visits, 1, "seed " .. seed .. ": WuberNet joined")
+		eq(v.visits, 1, "seed " .. seed .. ": WappiNet joined")
 		T.clean(v.w)
 	end
 end)
 
-test("channel refused 2920: no visit to WuberNet beside five drivers with room for one name, on the first name, or a second time within the hour", function()
+test("channel refused 2920: no visit to WappiNet beside five drivers with room for one name, on the first name, or a second time within the hour", function()
 	local v = visitWorld("later", 1, 1, 0, 5)
 	watchVisit(v, 600)
 	eq(v.visits .. " " .. v.n, "0 5", "one free: visits, drivers listed")
@@ -1206,7 +1206,7 @@ test("channel refused 2920: no visit to WuberNet beside five drivers with room f
 end)
 
 -- 2.9.21: a rider with one place and few drivers visits too. A single row that leads to nobody (a driver who answers no question) kept her
--- from the drivers on WuberNet: the visit was for a rider who lists nobody at all.
+-- from the drivers on WappiNet: the visit was for a rider who lists nobody at all.
 local function stray(v)
 	local w, name = v.w, "Stray Lock"
 	w:addBot(name, { spot = "Ratchet" })
@@ -1214,7 +1214,7 @@ local function stray(v)
 	w:advance(1)
 	return function() return v.r.W.drivers[v.r.W.Key(name)] ~= nil end
 end
-test("minute 2921: a rider with one place and few drivers visits WuberNet too: one stray row does not keep her from the drivers there", function()
+test("minute 2921: a rider with one place and few drivers visits WappiNet too: one stray row does not keep her from the drivers there", function()
 	-- (four: some of them answer no question with a request id, so the visit asks again without one, listing somebody or not)
 	for _, how in ipairs({ "refused", "third" }) do for seed = 1, 3 do
 		local v = visitWorld(how, 1, seed, 4, 0)
@@ -1227,9 +1227,9 @@ test("minute 2921: a rider with one place and few drivers visits WuberNet too: o
 			lost = lost or not listed() or all and v.n < 4
 		end
 		ok(all and all <= 30, tag .. "all four drivers there listed after " .. tostring(all) .. " s")
-		eq(v.visits, 1, tag .. "WuberNet joined")
+		eq(v.visits, 1, tag .. "WappiNet joined")
 		ok(not lost, tag .. "nobody she lists is lost by it")
-		eq(v.on, false, tag .. "WuberNet is left")
+		eq(v.on, false, tag .. "WappiNet is left")
 		ok(v.inOld <= 15, tag .. "seconds away from her own name: " .. v.inOld)
 		T.clean(v.w)
 	end end
@@ -1242,14 +1242,14 @@ test("minute 2921: a rider with one place and few drivers visits WuberNet too: o
 	T.clean(v.w)
 end)
 
--- (WuberNet is the rider's only place then: a fight that begins in the visit keeps them off their own name until it is over.)
+-- (WappiNet is the rider's only place then: a fight that begins in the visit keeps them off their own name until it is over.)
 test("minute 2921: that visit never begins while a ride is asked for or on, ends when one is asked for, and comes after the ride", function()
 	for _, at in ipairs({ 8, 17 }) do -- (before the visit would begin, and in it)
 		local v = visitWorld("refused", 1, 2, 2, 1)
 		local drv
 		for d in pairs(v.new) do drv = d end
 		watchVisit(v, at)
-		eq(v.on, at == 17, "setup: on WuberNet when the ride is asked for")
+		eq(v.on, at == 17, "setup: on WappiNet when the ride is asked for")
 		ok(v.r.W.drivers[drv.W.Key(drv.player.name)], "setup: the driver of the own name is listed")
 		v.r.W.RequestRide(drv.W.Key(drv.player.name))
 		ok(v.r.W.RideActive(), "setup: a ride is asked for")
@@ -1260,7 +1260,7 @@ test("minute 2921: that visit never begins while a ride is asked for or on, ends
 			watchVisit(v, 1)
 			if v.on and v.r.W.RideActive() then inRide = inRide + 1 end
 		end
-		eq(inRide, 0, "asked at " .. at .. " s: seconds on WuberNet in the ride")
+		eq(inRide, 0, "asked at " .. at .. " s: seconds on WappiNet in the ride")
 		eq(v.r.W.ride.state, "accepted", "asked at " .. at .. " s: the driver's answer came, and the ride is on")
 		if at == 8 then
 			eq(v.visits, 0, "and no visit")
@@ -1278,7 +1278,7 @@ test("300 one seat: a visit for more drivers ends when a ride is asked for, also
 	local W, drv = v.r.W, nil
 	for d in pairs(v.new) do drv = d end
 	watchVisit(v, 17)
-	eq(v.on, true, "setup: on WuberNet when the ride is asked for")
+	eq(v.on, true, "setup: on WappiNet when the ride is asked for")
 	W.RequestRide(drv.W.Key(drv.player.name))
 	ok(W.RideActive(), "setup: a ride is asked for")
 	for key in pairs(W.drivers) do W.drivers[key] = nil end
@@ -1289,17 +1289,17 @@ test("300 one seat: a visit for more drivers ends when a ride is asked for, also
 		if i > 8 and v.on and W.RideActive() then inRide = inRide + 1 end
 	end
 	eq(next(W.drivers), nil, "setup: the list stays empty")
-	eq(inRide, 0, "seconds on WuberNet in the ride, after the next look (K.TICK)")
+	eq(inRide, 0, "seconds on WappiNet in the ride, after the next look (K.TICK)")
 	T.clean(v.w)
 end)
 
-test("lists 300: a ride that began before the question on WuberNet had gone: it is asked soon after the ride, not five minutes later", function()
+test("lists 300: a ride that began before the question on WappiNet had gone: it is asked soon after the ride, not five minutes later", function()
 	for seed = 1, 2 do
 		local v = visitWorld("refused", 1, seed, 2, 1)
 		local tag, drv = "seed " .. seed .. ": "
 		for d in pairs(v.new) do drv = d end
 		local function asked()
-			for _, e in ipairs(v.w.addonLog) do if e.from == "Look Rider" and tostring(e.channel):lower() == "wubernet" then return true end end
+			for _, e in ipairs(v.w.addonLog) do if e.from == "Look Rider" and tostring(e.channel):lower() == "wappinet" then return true end end
 			return false
 		end
 		for _ = 1, 40 do if v.visits > 0 then break end watchVisit(v, 1) end
@@ -1308,7 +1308,7 @@ test("lists 300: a ride that began before the question on WuberNet had gone: it 
 		v.r.W.RequestRide(drv.W.Key(drv.player.name))
 		ok(v.r.W.RideActive(), tag .. "setup: a ride is asked for")
 		watchVisit(v, 20)
-		eq(v.on, false, tag .. "WuberNet is left for it")
+		eq(v.on, false, tag .. "WappiNet is left for it")
 		eq(asked(), false, tag .. "setup: still no question")
 		v.r.W.CancelRide()
 		local at
@@ -1355,7 +1355,7 @@ test("channel refused 2920: a rider who knows many drivers of other days: her qu
 	end
 end)
 
-test("channel refused 2920: a rider who turns driver in the middle of the visit leaves WuberNet, and is no rider in a visit any more", function()
+test("channel refused 2920: a rider who turns driver in the middle of the visit leaves WappiNet, and is no rider in a visit any more", function()
 	for _, free in ipairs({ 2, 1 }) do
 		local v = visitWorld("refused", free, 1, 0, 0)
 		watchVisit(v, 18)
@@ -1364,19 +1364,19 @@ test("channel refused 2920: a rider who turns driver in the middle of the visit 
 		local M = v.r.W.Mod("Net.ChannelSlots")
 		if M.role() == "driver" then
 			watchVisit(v, 30)
-			eq(v.on, false, free .. " free: WuberNet is left")
+			eq(v.on, false, free .. " free: WappiNet is left")
 			ok(place(v.r) ~= nil and v.r.W.OnNetwork(), free .. " free: in a name of the walk's")
 		end
 		T.clean(v.w)
 	end
 end)
 
-test("channel refused 2920: a WuberNet that refuses her too is asked once, not again after a /reload, and she keeps her name", function()
+test("channel refused 2920: a WappiNet that refuses her too is asked once, not again after a /reload, and she keeps her name", function()
 	for _, free in ipairs({ 2, 1 }) do
 		local v = visitWorld("refused", free, 1, 0, 0)
-		v.w:disableChannel("WuberNet", function(c) return c == v.r end)
+		v.w:disableChannel("WappiNet", function(c) return c == v.r end)
 		watchVisit(v, 900)
-		eq(v.visits, 1, free .. " free: WuberNet joined")
+		eq(v.visits, 1, free .. " free: WappiNet joined")
 		eq(#inNames(v.r), 1, free .. " free: she is in a name of the walk's")
 		v.r = v.w:reload(v.r)
 		v.r.W.UI = v.r.W.UI or {}

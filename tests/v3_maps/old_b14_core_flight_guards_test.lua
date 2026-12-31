@@ -4,7 +4,7 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 ---------------------------------------------------------------------------
--- Wuber/UI/FlightPins.lua guards
+-- Wappi/UI/FlightPins.lua guards
 ---------------------------------------------------------------------------
 
 local function addDriver(r, key, opts)
@@ -22,8 +22,8 @@ local function addDriver(r, key, opts)
 	}
 end
 
--- guards Wuber/UI/FlightPins.lua:328 (if cond negated: Refresh hides pins and returns 0 when flightOffers is false)
--- guards Wuber/UI/FlightPins.lua:577 (if cond negated: Why explains flightOffers off in Settings)
+-- guards Wappi/UI/FlightPins.lua:328 (if cond negated: Refresh hides pins and returns 0 when flightOffers is false)
+-- guards Wappi/UI/FlightPins.lua:577 (if cond negated: Why explains flightOffers off in Settings)
 test("mutation b14 flight FlightPins hides pins and reports Why when flightOffers is false", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
@@ -41,8 +41,8 @@ test("mutation b14 flight FlightPins hides pins and reports Why when flightOffer
 	T.clean(w)
 end)
 
--- guards Wuber/UI/FlightPins.lua:353 (if cond negated: Refresh skips closed drivers and own beacon)
--- guards Wuber/UI/FlightPins.lua:358 (if cond negated: Refresh picks cheapest open driver per place)
+-- guards Wappi/UI/FlightPins.lua:353 (if cond negated: Refresh skips closed drivers and own beacon)
+-- guards Wappi/UI/FlightPins.lua:358 (if cond negated: Refresh picks cheapest open driver per place)
 test("mutation b14 flight FlightPins picks cheapest open driver and skips closed or own beacon", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
@@ -69,8 +69,8 @@ test("mutation b14 flight FlightPins picks cheapest open driver and skips closed
 	T.clean(w)
 end)
 
--- guards Wuber/UI/FlightPins.lua:397 (if cond negated: Refresh ignores 0,0 or out-of-bounds TaxiNodePosition)
--- guards Wuber/UI/FlightPins.lua:408 (if cond negated: Refresh deduplicates multiple taxi nodes for same place)
+-- guards Wappi/UI/FlightPins.lua:397 (if cond negated: Refresh ignores 0,0 or out-of-bounds TaxiNodePosition)
+-- guards Wappi/UI/FlightPins.lua:408 (if cond negated: Refresh deduplicates multiple taxi nodes for same place)
 test("mutation b14 flight FlightPins ignores zero positions and deduplicates same place", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
@@ -95,10 +95,10 @@ test("mutation b14 flight FlightPins ignores zero positions and deduplicates sam
 	T.clean(w)
 end)
 
--- guards Wuber/UI/FlightPins.lua:455 (drop statement: close pins shrink ring size)
--- guards Wuber/UI/FlightPins.lua:481 (local value -> nil: tiny ring below ringMinInner is hidden)
--- guards Wuber/UI/FlightPins.lua:482 (if cond negated: marker overlapping Wuber window is hidden)
-test("mutation b14 flight FlightPins hides ring when pins are too close or under Wuber window", function()
+-- guards Wappi/UI/FlightPins.lua:455 (drop statement: close pins shrink ring size)
+-- guards Wappi/UI/FlightPins.lua:481 (local value -> nil: tiny ring below ringMinInner is hidden)
+-- guards Wappi/UI/FlightPins.lua:482 (if cond negated: marker overlapping Wappi window is hidden)
+test("mutation b14 flight FlightPins hides ring when pins are too close or under Wappi window", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)
@@ -120,8 +120,8 @@ test("mutation b14 flight FlightPins hides ring when pins are too close or under
 	T.clean(w)
 end)
 
--- guards Wuber/UI/FlightPins.lua:583 (swap or->and: Why reports unknown flight map when no node placed)
--- guards Wuber/UI/FlightPins.lua:584 (return -> nil: Why reports no open driver on this flight map)
+-- guards Wappi/UI/FlightPins.lua:583 (swap or->and: Why reports unknown flight map when no node placed)
+-- guards Wappi/UI/FlightPins.lua:584 (return -> nil: Why reports no open driver on this flight map)
 test("mutation b14 flight FlightPins Why distinguishes unknown map from no matching open driver", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
@@ -142,7 +142,7 @@ test("mutation b14 flight FlightPins Why distinguishes unknown map from no match
 		if b then b:Hide() end
 	end
 	local whyUnknown = Mod.Why()
-	ok(type(whyUnknown) == "string" and whyUnknown:find("not one Wuber knows", 1, true) ~= nil, "Why reports unknown flight map")
+	ok(type(whyUnknown) == "string" and whyUnknown:find("not one Wappi knows", 1, true) ~= nil, "Why reports unknown flight map")
 	r.env.TaxiNodePosition = origPos
 	T.clean(w)
 end)

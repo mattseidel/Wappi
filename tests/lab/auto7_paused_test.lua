@@ -1,20 +1,20 @@
 -- T243-2 (Lab): the Auto check's a_paused_clicks row. It reads a fight the player is in anyway (never enters one), says
--- "needs combat: skipped" when it has read none, says pass on the current Wuber and look on a Wuber with the window-lift undone.
+-- "needs combat: skipped" when it has read none, says pass on the current Wappi and look on a Wappi with the window-lift undone.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/AutoSteps7.lua") then
 	test("lab auto7 paused: AutoSteps7.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local function undo(file, find, repl)
 	local hit = false
 	local function rewrite(addon, f, text)
-		if addon ~= "Wuber" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
+		if addon ~= "Wappi" or not f:gsub("\\", "/"):find(file, 1, true) then return text end
 		text = text:gsub("\r\n", "\n")
 		local s, e = text:find(find, 1, true)
 		if not s then error("the broken copy's text is not in " .. file .. ": " .. find) end
@@ -26,7 +26,7 @@ end
 
 local function setup(rewrite)
 	local w = newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080, rewrite = rewrite })
 	settle(w)
 	local W = c.W
@@ -36,18 +36,18 @@ local function setup(rewrite)
 	w:advance(2)
 	W.UI.Toggle(true) w:advance(1)
 	W.UI.SelectTab("Drive") w:advance(1.2)
-	return w, c, W, c.ns.WuberLab
+	return w, c, W, c.ns.WappiLab
 end
 
 local function centre(f) return f:GetLeft() + f:GetWidth() / 2, f:GetBottom() + f:GetHeight() / 2 end
 
 -- the player drags the window so the Settings cog lands where the paused button was left
 local function moveCogOverButton(c, W)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	local ui = W.UI.state
 	local bx, by = centre(b)
 	local gx, gy = centre(ui.gear)
-	local win = c.env.WuberFrame
+	local win = c.env.WappiFrame
 	local p, rel, rp, px, py = win:GetPoint(1)
 	win:ClearAllPoints()
 	win:SetPoint(p, rel, rp, px + (bx - gx), py + (by - gy))
@@ -67,7 +67,7 @@ test("lab auto7 paused: a fight on the Drive tab: the label on the button on its
 	clean(w)
 end)
 
-test("lab auto7 paused: the window moved over the left-behind button in a fight: pass on the current Wuber", function()
+test("lab auto7 paused: the window moved over the left-behind button in a fight: pass on the current Wappi", function()
 	local w, c, W, L = setup()
 	w:enterCombat(c) w:advance(0.5)
 	moveCogOverButton(c, W) w:advance(8)

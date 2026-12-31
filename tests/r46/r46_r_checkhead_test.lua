@@ -44,5 +44,5 @@ end)
 test("r46 r: HUNT-108: no crossed extra line keeps the old heading", function()
 	local res = runCheck(function(r) r.W.Drive.Readiness = function() return {} end; r.W.Drive.comm = { sent = 1, failed = 0, heard = 1 } end)
 	local head = res.head:GetText() or ""
-	ok(head:find("^All %d+ checks passed%. Your game runs Wuber fully%.$"), head)
+	ok(head:find("^All %d+ checks passed%. Your game runs Wappi fully%.$"), head)
 end)

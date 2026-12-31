@@ -181,7 +181,7 @@ test("v3 riding pay: far too much typed is said in red under the trade, and gone
 	T.clean(w)
 end)
 
-test("v3 riding pay: Wuber never puts gold into a trade, never presses Trade, and says so in no word", function()
+test("v3 riding pay: Wappi never puts gold into a trade, never presses Trade, and says so in no word", function()
 	local w = T.newWorld()
 	local d, r = S.landed(w)
 	ok(w:openTrade(d, r), "the trade")
@@ -257,7 +257,7 @@ test("v3 riding pay: the chosen tip is kept for the next ride, BALLER MODE never
 	T.clean(w)
 end)
 
--- A member of the crew stands in town. named: with Wuber and marked as the driver's own window, so the driver's word names them (2.9.6: a
+-- A member of the crew stands in town. named: with Wappi and marked as the driver's own window, so the driver's word names them (2.9.6: a
 -- fare goes to a Warlock who summons or to an own window, never to one who only clicks); else a friend who only clicks the portal.
 local function inTown(w, named)
 	local TOWN = "Gus Helper"

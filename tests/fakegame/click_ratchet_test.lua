@@ -59,7 +59,7 @@ end)
 local OLD = "tests/fixtures/old/Window_pre36.lua"
 local function withoutRepair()
 	ok(not slurp(OLD):find("HeadHit", 1, true), "control: the old file had no such repair")
-	local text, n = slurp("Wuber/UI/Window.lua"):gsub("(local function headHit%([^\n]-%))", "%1 do return 0 end", 1)
+	local text, n = slurp("Wappi/UI/Window.lua"):gsub("(local function headHit%([^\n]-%))", "%1 do return 0 end", 1)
 	eq(n, 1, "control: the repair stands in today's file")
 	return text
 end
@@ -67,7 +67,7 @@ local function openConfirm(old)
 	local w = T.newWorld()
 	local prepare = old and function(_, c)
 		local text = withoutRepair()
-		c.rewrite = function(addon, file) if addon == "Wuber" and file:gsub("\\", "/") == "UI/Window.lua" then return text end end
+		c.rewrite = function(addon, file) if addon == "Wappi" and file:gsub("\\", "/") == "UI/Window.lua" then return text end end
 	end or nil
 	local c = T.rider(w, T.TESTCHAR, { screenW = 1920, screenH = 1080, prepare = prepare })
 	w:advance(15)
@@ -79,7 +79,7 @@ local function openConfirm(old)
 	c.W.drivers[key] = { name = "Mia Runner", key = key, dest = "Undercity", price = 5000, state = "open", team = 3, service = "Mia's Rides", heard = c.env.GetTime() }
 	UI.Show("confirm", key) w:advance(1)
 	eq(K.ui.screen, "confirm", "control: on confirm")
-	local left = K.ui.top and K.ui.top.wuberHitLeft or 0
+	local left = K.ui.top and K.ui.top.wappiHitLeft or 0
 	if old then eq(left, 0, "control: the strip of this Window.lua leaves nothing free") else ok(left > 20, "control: today's strip leaves the arrow free") end
 	local back = K.ui.screens and K.ui.screens.confirm and K.ui.screens.confirm.back
 	ok(back, "control: the chevron exists")

@@ -1,4 +1,4 @@
-# Wuber 2.7.0 Portal & Summon Chat Corpus
+# Wappi 2.7.0 Portal & Summon Chat Corpus
 
 `portal-lines.tsv` is a labelled corpus of realistic World of Warcraft (WoW Forever) public chat lines about Mage portals, Warlock summons, Mage food/water, and look-alike chat lines, across English (`enUS`) and all 9 non-English game locales (`deDE`, `frFR`, `esES`, `esMX`, `ruRU`, `koKR`, `zhCN`, `zhTW`, `ptBR`).
 

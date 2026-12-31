@@ -36,9 +36,9 @@ end
 local function setupCrew(beaClass, adv, extra)
 	local w = H.NewWorld({})
 	local roles = { [ANA] = "lock", [BEA] = (beaClass == "WARLOCK") and "lock" or "helper", [CAL] = "helper" }
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, roles, ANA) } })
-	local bea = w:addClient(BEA, { spot = SPOT, class = beaClass, saved = { Wuber = crewSaved(BEA, roles, ANA) } })
-	local cal = w:addClient(CAL, { spot = SPOT, class = "PRIEST", saved = { Wuber = crewSaved(CAL, roles, ANA) } })
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(ANA, roles, ANA) } })
+	local bea = w:addClient(BEA, { spot = SPOT, class = beaClass, saved = { Wappi = crewSaved(BEA, roles, ANA) } })
+	local cal = w:addClient(CAL, { spot = SPOT, class = "PRIEST", saved = { Wappi = crewSaved(CAL, roles, ANA) } })
 	bea.W.db.advanced = adv
 	local all = { ANA, BEA, CAL, "Dan Rider" }
 	w:addBot("Dan Rider", { spot = "Orgrimmar" })

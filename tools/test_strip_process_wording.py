@@ -94,25 +94,25 @@ class EditLine(unittest.TestCase):
 class Whole(unittest.TestCase):
     def setUp(self):
         self.d = make_repo({
-            "Wuber/A.lua": "-- (BRIEF17) peek\nlocal s = 'keep -- (BRIEF9)'\n",
+            "Wappi/A.lua": "-- (BRIEF17) peek\nlocal s = 'keep -- (BRIEF9)'\n",
             "tests/fixtures/gauntlet/chat-lines.lua": '{ n = 1, text = "hi", writer = "writer-sonnet" },\n{ n = 2, text = "yo", writer = "author" },\n',
             "AGENTS.md": "- **One issue per branch and per pull request.** Branch names: `claude/<n>`, `google/<n>`, `author/<topic>` (n = the issue number).\n",
             "other.txt": "(BRIEF1) not code, not listed\n",
         })
 
     def test_dry_run_writes_nothing_and_lists_changes(self):
-        before = read(self.d, "Wuber/A.lua")
+        before = read(self.d, "Wappi/A.lua")
         code, out = run(self.d, "--dry-run")
         self.assertEqual(code, 0)
-        self.assertEqual(read(self.d, "Wuber/A.lua"), before)
-        self.assertIn("Wuber/A.lua:1", out)
+        self.assertEqual(read(self.d, "Wappi/A.lua"), before)
+        self.assertIn("Wappi/A.lua:1", out)
         self.assertIn("writer tests/fixtures/gauntlet/chat-lines.lua:1", out)
         self.assertIn("doc AGENTS.md", out)
         self.assertNotIn("other.txt", out)
 
     def test_apply_then_nothing_left(self):
         run(self.d, "--apply")
-        self.assertEqual(read(self.d, "Wuber/A.lua"), "-- peek\nlocal s = 'keep -- (BRIEF9)'\n")
+        self.assertEqual(read(self.d, "Wappi/A.lua"), "-- peek\nlocal s = 'keep -- (BRIEF9)'\n")
         lines = read(self.d, "tests/fixtures/gauntlet/chat-lines.lua")
         self.assertIn('writer = "writer-4"', lines)
         self.assertIn('writer = "author"', lines)

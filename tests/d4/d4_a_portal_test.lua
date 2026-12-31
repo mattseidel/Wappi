@@ -26,7 +26,7 @@ end
 local function turned(tex) return (tex:GetRotation() or 0) % TWO_PI end
 
 
-test("d4 a: the Ride screen's portal is Wuber's own portal, no flipbook", function()
+test("d4 a: the Ride screen's portal is Wappi's own portal, no flipbook", function()
 	local w, r, s = stateOf()
 	ok(T.H.visible(s.portal) and s.portal.swirl and s.portal.swirl:IsShown(), "it shows")
 	eq(s.portal:GetWidth(), s.portal:GetHeight(), "as wide as it is high")
@@ -109,7 +109,7 @@ local function slurp(path)
 end
 
 test("d4 a: portal_still.tga is 512 x 512, 32-bit, and its corners are clear", function()
-	local d = slurp(T.dir .. "/../Wuber/Media/" .. STILL .. ".tga")
+	local d = slurp(T.dir .. "/../Wappi/Media/" .. STILL .. ".tga")
 	ok(d, "the file exists")
 	if not d then return end
 	local function u16(i) return d:byte(i) + d:byte(i + 1) * 256 end

@@ -1,5 +1,5 @@
 -- tests/fixtures/client/api/world.lua: client API ledger for Lane e4 (world: trade, money, mail, maps, taxi, zones, timers, sound, items, LFG, cvars, misc).
--- Complement of e1 (chat), e2 (units), and e3 (frames): 87 names Wuber calls in Wuber/**/*.lua that tests/surface/apisurface.lua knows.
+-- Complement of e1 (chat), e2 (units), and e3 (frames): 87 names Wappi calls in Wappi/**/*.lua that tests/surface/apisurface.lua knows.
 --
 -- Evidence words (never write "measured"):
 --   one-real-case   recording/fixture in this repo (tests/fixtures/rec/**, tests/fixtures/probe/**, tests/README.md)
@@ -11,7 +11,7 @@ return {
 	{
 		name = ":AddLine",
 		calls = 1,
-		first = "Wuber/FX/Nameplates.lua:491",
+		first = "Wappi/FX/Nameplates.lua:491",
 		fake = "GameTooltip:AddLine(text, r, g, b) appends a line to the tooltip and returns nil",
 		evidence = "guess",
 		source = "tests/harness.lua GameTooltip model; in apisurface.lua only via S.called.m (no doc flag)",
@@ -21,7 +21,7 @@ return {
 	{
 		name = ":GetMapID",
 		calls = 1,
-		first = "Wuber/UI/Map/Base.lua:207",
+		first = "Wappi/UI/Map/Base.lua:207",
 		fake = "WorldMapFrame:GetMapID() returns the current uiMapID number (default 1454 in Orgrimmar)",
 		evidence = "guess",
 		source = "tests/harness.lua WorldMapFrame model; S.methods.GetMapID has no doc flag",
@@ -31,7 +31,7 @@ return {
 	{
 		name = ":GetNormalizedCursorPosition",
 		calls = 2,
-		first = "Wuber/UI/Map/Map.lua:180",
+		first = "Wappi/UI/Map/Map.lua:180",
 		fake = "WorldMapFrame.ScrollContainer:GetNormalizedCursorPosition() returns two numbers (0.5, 0.5 by default)",
 		evidence = "guess",
 		source = "tests/harness.lua ScrollContainer model; in apisurface.lua only via S.called.m",
@@ -41,7 +41,7 @@ return {
 	{
 		name = ":GetXY",
 		calls = 7,
-		first = "Wuber/Core/Places.lua:274",
+		first = "Wappi/Core/Places.lua:274",
 		fake = "Vector2D:GetXY() returns the stored x, y numbers",
 		evidence = "guess",
 		source = "the maintainer's field notes, section 7.1 (C_Map.GetPlayerMapPosition(...):GetXY())",
@@ -51,7 +51,7 @@ return {
 	{
 		name = ":NumLines",
 		calls = 1,
-		first = "Wuber/FX/Nameplates.lua:485",
+		first = "Wappi/FX/Nameplates.lua:485",
 		fake = "GameTooltip:NumLines() returns the integer count of tooltip lines (0 initially)",
 		evidence = "guess",
 		source = "tests/harness.lua GameTooltip model; in apisurface.lua only via S.called.m",
@@ -61,17 +61,17 @@ return {
 	{
 		name = ":RemoveChannel",
 		calls = 3,
-		first = "Wuber/Net/Base.lua:389",
+		first = "Wappi/Net/Base.lua:389",
 		fake = "ChatFrameUtil.RemoveChannel(frame, channel) returns nil (no-op stub in fake)",
 		evidence = "guess",
 		source = "tests/harness.lua ChatFrameUtil stub; in apisurface.lua only via S.called.m",
 		build = nil,
-		game = "chat_hide_channel: join Wuber channel and verify it is hidden from ChatFrame1",
+		game = "chat_hide_channel: join Wappi channel and verify it is hidden from ChatFrame1",
 	},
 	{
 		name = ":SetFlipBookFrameHeight",
 		calls = 1,
-		first = "Wuber/FX/Effects.lua:458",
+		first = "Wappi/FX/Effects.lua:458",
 		fake = "FlipBookAnimation:SetFlipBookFrameHeight(h) stores the frame height and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.methods.SetFlipBookFrameHeight (aut=true)",
@@ -81,7 +81,7 @@ return {
 	{
 		name = ":SetFlipBookFrameWidth",
 		calls = 1,
-		first = "Wuber/FX/Effects.lua:457",
+		first = "Wappi/FX/Effects.lua:457",
 		fake = "FlipBookAnimation:SetFlipBookFrameWidth(w) stores the frame width and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.methods.SetFlipBookFrameWidth (aut=true)",
@@ -91,7 +91,7 @@ return {
 	{
 		name = ":SetMapID",
 		calls = 1,
-		first = "Wuber/UI/Map/Map.lua:882",
+		first = "Wappi/UI/Map/Map.lua:882",
 		fake = "WorldMapFrame:SetMapID(mapID) updates WorldMapFrame's mapID and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.methods.SetMapID (aut=true)",
@@ -103,7 +103,7 @@ return {
 	{
 		name = "C_AddOns.DisableAddOn",
 		calls = 2,
-		first = "Wuber/UI/Driver/Sheets.lua:671",
+		first = "Wappi/UI/Driver/Sheets.lua:671",
 		fake = "C_AddOns.DisableAddOn(name) marks the addon disabled for next reload and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_AddOns.DisableAddOn (aut=true)",
@@ -113,7 +113,7 @@ return {
 	{
 		name = "C_AddOns.GetAddOnInfo",
 		calls = 1,
-		first = "Wuber/UI/Bug.lua:333",
+		first = "Wappi/UI/Bug.lua:333",
 		fake = "Returns name, title, notes, loadable, reason, security for a loaded addon.",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_AddOns.GetAddOnInfo (aut=true)",
@@ -123,17 +123,17 @@ return {
 	{
 		name = "C_AddOns.GetAddOnMetadata",
 		calls = 1,
-		first = "Wuber/Core/Base.lua:64",
-		fake = "C_AddOns.GetAddOnMetadata(name, field) reads a toc field: returns \"1\" for Wuber's X-Wuber-Test-Build when the window is marked a test build (client.testBuild), nil when it is not, and a fixed string for Version",
+		first = "Wappi/Core/Base.lua:64",
+		fake = "C_AddOns.GetAddOnMetadata(name, field) reads a toc field: returns \"1\" for Wappi's X-Wappi-Test-Build when the window is marked a test build (client.testBuild), nil when it is not, and a fixed string for Version",
 		evidence = "docs",
-		source = "tests/surface/apisurface.lua S.ns.C_AddOns.GetAddOnMetadata (aut=true); W.IsTestBuild reads the installed toc's X-Wuber-Test-Build field with it at run time (not yet seen in the game)",
+		source = "tests/surface/apisurface.lua S.ns.C_AddOns.GetAddOnMetadata (aut=true); W.IsTestBuild reads the installed toc's X-Wappi-Test-Build field with it at run time (not yet seen in the game)",
 		build = nil,
 		game = "test_build_marker: install a test build and check that it sends the version with -dev after it",
 	},
 	{
 		name = "C_AddOns.GetNumAddOns",
 		calls = 1,
-		first = "Wuber/UI/Bug.lua:332",
+		first = "Wappi/UI/Bug.lua:332",
 		fake = "Returns the number of addons the client loads.",
 		evidence = "guess",
 		source = "tests/harness.lua omits C_AddOns.GetNumAddOns; S.ns.C_AddOns.GetNumAddOns has no doc flag",
@@ -143,8 +143,8 @@ return {
 	{
 		name = "C_AddOns.IsAddOnLoaded",
 		calls = 2,
-		first = "Wuber/FX/Nameplates.lua:82",
-		fake = "C_AddOns.IsAddOnLoaded(name) returns loaded, finished booleans (true, true for Wuber)",
+		first = "Wappi/FX/Nameplates.lua:82",
+		fake = "C_AddOns.IsAddOnLoaded(name) returns loaded, finished booleans (true, true for Wappi)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_AddOns.IsAddOnLoaded (aut=true)",
 		build = nil,
@@ -153,7 +153,7 @@ return {
 	{
 		name = "C_CVar.GetCVar",
 		calls = 2,
-		first = "Wuber/FX/Nameplates.lua:372",
+		first = "Wappi/FX/Nameplates.lua:372",
 		fake = "C_CVar.GetCVar(name) returns the cvar string or nil (default '1' for taintLog)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_CVar.GetCVar (sa=true)",
@@ -163,7 +163,7 @@ return {
 	{
 		name = "C_CVar.GetCVarBool",
 		calls = 1,
-		first = "Wuber/UI/Settings/Rows.lua:363",
+		first = "Wappi/UI/Settings/Rows.lua:363",
 		fake = "C_CVar.GetCVarBool(name) returns boolean (true for Sound_EnableSFX by default)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_CVar.GetCVarBool (sa=true)",
@@ -173,7 +173,7 @@ return {
 	{
 		name = "C_CVar.SetCVar",
 		calls = 2,
-		first = "Wuber/FX/Nameplates.lua:383",
+		first = "Wappi/FX/Nameplates.lua:383",
 		fake = "C_CVar.SetCVar(name, val) stores non-protected cvars and returns boolean (false in combat or for unmodelled)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_CVar.SetCVar (sa=true)",
@@ -183,7 +183,7 @@ return {
 	{
 		name = "C_IncomingSummon.IncomingSummonStatus",
 		calls = 2,
-		first = "Wuber/Drive/Cast.lua:257",
+		first = "Wappi/Drive/Cast.lua:257",
 		fake = "C_IncomingSummon.IncomingSummonStatus(unit) returns integer status 0..3 (0 when none)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_IncomingSummon.IncomingSummonStatus (aut=true)",
@@ -193,7 +193,7 @@ return {
 	{
 		name = "C_InputInterfaceStyle.GetCurrentStyle",
 		calls = 2,
-		first = "Wuber/Core/Runtime.lua:576",
+		first = "Wappi/Core/Runtime.lua:576",
 		fake = "C_InputInterfaceStyle.GetCurrentStyle() returns 0 (desktop input style) by default",
 		evidence = "guess",
 		source = "tests/harness.lua input style stub; S.ns.C_InputInterfaceStyle.GetCurrentStyle has no doc flag",
@@ -203,7 +203,7 @@ return {
 	{
 		name = "C_Item.GetItemCount",
 		calls = 1,
-		first = "Wuber/Drive/Core.lua:757",
+		first = "Wappi/Drive/Core.lua:757",
 		fake = "C_Item.GetItemCount(itemID) returns integer count from client bag/shard state (10 Soul Shards by default)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Item.GetItemCount (aut=true)",
@@ -213,7 +213,7 @@ return {
 	{
 		name = "C_LFGList.GetActiveEntryInfo",
 		calls = 2,
-		first = "Wuber/Net/GroupFinder.lua:116",
+		first = "Wappi/Net/GroupFinder.lua:116",
 		fake = "C_LFGList.GetActiveEntryInfo() returns the active listing table or nil when not listed",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_LFGList.GetActiveEntryInfo (scl=true, sr=true)",
@@ -223,7 +223,7 @@ return {
 	{
 		name = "C_LFGList.GetActivityInfoTable",
 		calls = 2,
-		first = "Wuber/Net/GroupFinder.lua:88",
+		first = "Wappi/Net/GroupFinder.lua:88",
 		fake = "C_LFGList.GetActivityInfoTable(id) returns activity table or nil for unknown id",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_LFGList.GetActivityInfoTable (aut=true)",
@@ -233,7 +233,7 @@ return {
 	{
 		name = "C_LFGList.GetAvailableActivities",
 		calls = 2,
-		first = "Wuber/Net/GroupFinder.lua:128",
+		first = "Wappi/Net/GroupFinder.lua:128",
 		fake = "C_LFGList.GetAvailableActivities() returns a table of available activity IDs",
 		evidence = "guess",
 		source = "tests/harness.lua Group Finder model; in apisurface.lua only via S.called.n",
@@ -243,7 +243,7 @@ return {
 	{
 		name = "C_LFGList.GetSearchResultInfo",
 		calls = 2,
-		first = "Wuber/Net/GroupFinder.lua:191",
+		first = "Wappi/Net/GroupFinder.lua:191",
 		fake = "C_LFGList.GetSearchResultInfo(id) returns result table or nil for missing id",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_LFGList.GetSearchResultInfo (aut=true, scl=true, sr=true)",
@@ -253,7 +253,7 @@ return {
 	{
 		name = "C_LFGList.GetSearchResultPlayerInfo",
 		calls = 2,
-		first = "Wuber/Net/GroupFinder.lua:177",
+		first = "Wappi/Net/GroupFinder.lua:177",
 		fake = "C_LFGList.GetSearchResultPlayerInfo(id, i) returns member info table or nil for missing entry",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_LFGList.GetSearchResultPlayerInfo (aut=true, scl=true, sr=true)",
@@ -263,7 +263,7 @@ return {
 	{
 		name = "C_LFGList.GetSearchResults",
 		calls = 2,
-		first = "Wuber/Net/GroupFinder.lua:191",
+		first = "Wappi/Net/GroupFinder.lua:191",
 		fake = "C_LFGList.GetSearchResults() returns count and table of result IDs (empty table by default)",
 		evidence = "guess",
 		source = "tests/harness.lua Group Finder model; in apisurface.lua only via S.called.n",
@@ -273,7 +273,7 @@ return {
 	{
 		name = "C_LFGList.HasActiveEntryInfo",
 		calls = 4,
-		first = "Wuber/Net/GroupFinder.lua:116",
+		first = "Wappi/Net/GroupFinder.lua:116",
 		fake = "C_LFGList.HasActiveEntryInfo() returns boolean (false when not listed)",
 		evidence = "guess",
 		source = "tests/harness.lua Group Finder model; in apisurface.lua only via S.called.n",
@@ -283,7 +283,7 @@ return {
 	{
 		name = "C_LFGList.RemoveListing",
 		calls = 1,
-		first = "Wuber/Net/GroupFinder.lua:276",
+		first = "Wappi/Net/GroupFinder.lua:276",
 		fake = "C_LFGList.RemoveListing() clears active listing and returns nil",
 		evidence = "guess",
 		source = "tests/harness.lua Group Finder model; in apisurface.lua only via S.called.n",
@@ -293,7 +293,7 @@ return {
 	{
 		name = "C_LFGList.Search",
 		calls = 5,
-		first = "Wuber/Net/GroupFinder.lua:142",
+		first = "Wappi/Net/GroupFinder.lua:142",
 		fake = "C_LFGList.Search(cat) starts a search and fires LFG_LIST_SEARCH_RESULTS_RECEIVED, returning nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_LFGList.Search (aut=true, hr=true)",
@@ -303,7 +303,7 @@ return {
 	{
 		name = "C_Map.GetAreaInfo",
 		calls = 1,
-		first = "Wuber/Core/Places.lua:553",
+		first = "Wappi/Core/Places.lua:553",
 		fake = "C_Map.GetAreaInfo(areaID) returns the area's name in the client's language, or nothing",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.GetAreaInfo (aut=true)",
@@ -313,7 +313,7 @@ return {
 	{
 		name = "C_Map.GetBestMapForUnit",
 		calls = 2,
-		first = "Wuber/UI/Rider/HomeMap.lua:155",
+		first = "Wappi/UI/Rider/HomeMap.lua:155",
 		fake = "C_Map.GetBestMapForUnit(unit) returns uiMapID number (1454 in Orgrimmar, nil in instance)",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:319 (selftest.login)",
@@ -322,7 +322,7 @@ return {
 	{
 		name = "C_Map.GetMapArtLayerTextures",
 		calls = 3,
-		first = "Wuber/UI/Rider/HomeMap.lua:140",
+		first = "Wappi/UI/Rider/HomeMap.lua:140",
 		fake = "C_Map.GetMapArtLayerTextures(mapID, layer) returns table of texture fileIDs",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.GetMapArtLayerTextures (aut=true)",
@@ -332,7 +332,7 @@ return {
 	{
 		name = "C_Map.GetMapArtLayers",
 		calls = 2,
-		first = "Wuber/UI/Rider/HomeMap.lua:134",
+		first = "Wappi/UI/Rider/HomeMap.lua:134",
 		fake = "C_Map.GetMapArtLayers(mapID) returns table of layer dimension tables",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.GetMapArtLayers (aut=true)",
@@ -342,7 +342,7 @@ return {
 	{
 		name = "C_Map.GetMapChildrenInfo",
 		calls = 1,
-		first = "Wuber/UI/Rider/WorldMap.lua:143",
+		first = "Wappi/UI/Rider/WorldMap.lua:143",
 		fake = "C_Map.GetMapChildrenInfo(mapID) returns array of child map info tables",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.GetMapChildrenInfo (aut=true)",
@@ -352,7 +352,7 @@ return {
 	{
 		name = "C_Map.GetMapInfo",
 		calls = 6,
-		first = "Wuber/Core/Places.lua:297",
+		first = "Wappi/Core/Places.lua:297",
 		fake = "C_Map.GetMapInfo(mapID) returns map info table { mapID, name, mapType, parentMapID } or nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.GetMapInfo (aut=true)",
@@ -362,7 +362,7 @@ return {
 	{
 		name = "C_Map.GetMapInfoAtPosition",
 		calls = 2,
-		first = "Wuber/UI/Map/Map.lua:263",
+		first = "Wappi/UI/Map/Map.lua:263",
 		fake = "C_Map.GetMapInfoAtPosition(mapID, x, y) returns child map info table or nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.GetMapInfoAtPosition (aut=true)",
@@ -372,7 +372,7 @@ return {
 	{
 		name = "C_Map.GetMapPosFromWorldPos",
 		calls = 4,
-		first = "Wuber/UI/Rider/HomeMap.lua:345",
+		first = "Wappi/UI/Rider/HomeMap.lua:345",
 		fake = "C_Map.GetMapPosFromWorldPos(instanceID, pos) returns mapID, Vector2D",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.GetMapPosFromWorldPos (aut=true)",
@@ -382,7 +382,7 @@ return {
 	{
 		name = "C_Map.GetPlayerMapPosition",
 		calls = 2,
-		first = "Wuber/UI/Rider/HomeMap.lua:158",
+		first = "Wappi/UI/Rider/HomeMap.lua:158",
 		fake = "C_Map.GetPlayerMapPosition(mapID, unit) returns Vector2D with :GetXY() or nil in instances",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.GetPlayerMapPosition (aut=true)",
@@ -392,7 +392,7 @@ return {
 	{
 		name = "C_Map.GetWorldPosFromMapPos",
 		calls = 6,
-		first = "Wuber/Core/Places.lua:482",
+		first = "Wappi/Core/Places.lua:482",
 		fake = "C_Map.GetWorldPosFromMapPos(mapID, pos) returns continentID, Vector2D",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:319 (selftest.login: C_Map world positions)",
@@ -401,7 +401,7 @@ return {
 	{
 		name = "C_Map.OpenWorldMap",
 		calls = 1,
-		first = "Wuber/UI/Map/Map.lua:873",
+		first = "Wappi/UI/Map/Map.lua:873",
 		fake = "C_Map.OpenWorldMap(mapID) opens WorldMapFrame to mapID and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.OpenWorldMap (aut=true, hr=true)",
@@ -411,7 +411,7 @@ return {
 	{
 		name = "C_SummonInfo.ConfirmSummon",
 		calls = 3,
-		first = "Wuber/Net/Transport.lua:679",
+		first = "Wappi/Net/Transport.lua:679",
 		fake = "C_SummonInfo.ConfirmSummon() accepts pending summon and schedules arrival, returning nil",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:127 (summon.api)",
@@ -420,7 +420,7 @@ return {
 	{
 		name = "C_SummonInfo.GetSummonConfirmSummoner",
 		calls = 1,
-		first = "Wuber/Net/Rides.lua:628",
+		first = "Wappi/Net/Rides.lua:628",
 		fake = "C_SummonInfo.GetSummonConfirmSummoner() returns summoner name string or nil",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:127 (summon.api)",
@@ -429,7 +429,7 @@ return {
 	{
 		name = "C_TaxiMap.GetAllTaxiNodes",
 		calls = 1,
-		first = "Wuber/Core/Flights.lua:567",
+		first = "Wappi/Core/Flights.lua:567",
 		fake = "C_TaxiMap.GetAllTaxiNodes(mapID) returns array of TaxiNodeInfo tables for the open flight map, every field",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-taxi.lua:8 (node ids from C_TaxiMap on real client)",
@@ -438,7 +438,7 @@ return {
 	{
 		name = "C_TaxiMap.GetTaxiNodesForMap",
 		calls = 1,
-		first = "Wuber/Core/Flights.lua:567",
+		first = "Wappi/Core/Flights.lua:567",
 		fake = "C_TaxiMap.GetTaxiNodesForMap(mapID) returns array of MapTaxiNodeInfo tables, empty for a map this client was never shown",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_TaxiMap.GetTaxiNodesForMap (aut=true)",
@@ -448,7 +448,7 @@ return {
 	{
 		name = "C_Timer.After",
 		calls = 3,
-		first = "Wuber/Core/Runtime.lua:80",
+		first = "Wappi/Core/Runtime.lua:80",
 		fake = "C_Timer.After(delay, fn) schedules fn on world clock and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Timer.After (aut=true)",
@@ -458,7 +458,7 @@ return {
 	{
 		name = "C_Timer.NewTicker",
 		calls = 1,
-		first = "Wuber/Core/Runtime.lua:88",
+		first = "Wappi/Core/Runtime.lua:88",
 		fake = "C_Timer.NewTicker(interval, fn) returns ticker handle with :Cancel() and fires on world clock",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Timer.NewTicker (aut=true)",
@@ -470,7 +470,7 @@ return {
 	{
 		name = "CloseTrade",
 		calls = 1,
-		first = "Wuber/Net/Rides.lua:550",
+		first = "Wappi/Net/Rides.lua:550",
 		fake = "CloseTrade() closes the open trade window on both sides (as CancelTrade).",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua lists CloseTrade with no protected flag; addons call it with no click (TradeDispenser, F field notes); not in tools/forbidden.lua",
@@ -480,7 +480,7 @@ return {
 	{
 		name = "CreateVector2D",
 		calls = 13,
-		first = "Wuber/Core/Places.lua:486",
+		first = "Wappi/Core/Places.lua:486",
 		fake = "CreateVector2D(x, y) returns a vector table { x = x, y = y } with :GetXY()",
 		evidence = "guess",
 		source = "the maintainer's field notes, section 7.1 (C_Map vector helpers)",
@@ -490,7 +490,7 @@ return {
 	{
 		name = "FlashClientIcon",
 		calls = 1,
-		first = "Wuber/Drive/Bell.lua:712",
+		first = "Wappi/Drive/Bell.lua:712",
 		fake = "FlashClientIcon() increments client.flashes and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.FlashClientIcon (aut=true)",
@@ -500,7 +500,7 @@ return {
 	{
 		name = "GetBuildInfo",
 		calls = 4,
-		first = "Wuber/Core/Runtime.lua:415",
+		first = "Wappi/Core/Runtime.lua:415",
 		fake = "GetBuildInfo() returns version, build, date, interface, localizedVersion, buildType ('1.60.1', '71037', 'Nov 18 2026', 16001)",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:63 (build.number)",
@@ -509,7 +509,7 @@ return {
 	{
 		name = "GetLocale",
 		calls = 1,
-		first = "Wuber/Core/Locale.lua:112",
+		first = "Wappi/Core/Locale.lua:112",
 		fake = "GetLocale() returns the client's locale code ('enGB' by default; the harness option locale or the world's setLocale sets another, e.g. 'deDE')",
 		evidence = "docs",
 		source = "warcraft.wiki.gg API_GetLocale (enUS, enGB, deDE, esES, esMX, frFR, itIT, koKR, ptBR, ruRU, zhCN, zhTW)",
@@ -519,7 +519,7 @@ return {
 	{
 		name = "GetCVar",
 		calls = 6,
-		first = "Wuber/UI/Settings/Rows.lua:343",
+		first = "Wappi/UI/Settings/Rows.lua:343",
 		fake = "GetCVar(name) returns cvar string or nil (default '1' for taintLog)",
 		evidence = "one-real-case",
 		source = "tests/README.md:260 (PF-061 Lab row L18: reads taintLog switch as 1)",
@@ -528,7 +528,7 @@ return {
 	{
 		name = "GetCVarBool",
 		calls = 1,
-		first = "Wuber/UI/Settings/Rows.lua:363",
+		first = "Wappi/UI/Settings/Rows.lua:363",
 		fake = "GetCVarBool(name) returns boolean (true for Sound_EnableSFX by default)",
 		evidence = "guess",
 		source = "tests/harness.lua cvar model; in apisurface.lua only via S.blizz",
@@ -538,7 +538,7 @@ return {
 	{
 		name = "GetGameTime",
 		calls = 1,
-		first = "Wuber/UI/Phone.lua:227",
+		first = "Wappi/UI/Phone.lua:227",
 		fake = "GetGameTime() returns hour, minute integers (19, 33 by default)",
 		evidence = "guess",
 		source = "tests/harness.lua clock model; S.globals.GetGameTime has no doc flag",
@@ -548,7 +548,7 @@ return {
 	{
 		name = "GetGuildInfo",
 		calls = 4,
-		first = "Wuber/Net/Outreach.lua:151",
+		first = "Wappi/Net/Outreach.lua:151",
 		fake = "GetGuildInfo(unit) returns guildName, guildRankName, guildRankIndex of that unit (nil when not in a guild, or a group member out of sight)",
 		evidence = "guess",
 		source = "tests/harness.lua guild model; in apisurface.lua only via S.called.g",
@@ -558,7 +558,7 @@ return {
 	{
 		name = "GetInboxHeaderInfo",
 		calls = 2,
-		first = "Wuber/Drive/Mail.lua:228",
+		first = "Wappi/Drive/Mail.lua:228",
 		fake = "GetInboxHeaderInfo(i) returns mail header fields or nil when inbox is empty",
 		evidence = "guess",
 		source = "tests/harness.lua mail model; in apisurface.lua only via S.called.g",
@@ -568,7 +568,7 @@ return {
 	{
 		name = "GetInboxNumItems",
 		calls = 2,
-		first = "Wuber/Drive/Mail.lua:228",
+		first = "Wappi/Drive/Mail.lua:228",
 		fake = "GetInboxNumItems() returns numItems, totalItems integers (0, 0 by default)",
 		evidence = "guess",
 		source = "tests/harness.lua mail model; in apisurface.lua only via S.called.g",
@@ -578,7 +578,7 @@ return {
 	{
 		name = "GetMoney",
 		calls = 4,
-		first = "Wuber/Net/Transport.lua:702",
+		first = "Wappi/Net/Transport.lua:702",
 		fake = "GetMoney() returns player copper integer (1000000 by default)",
 		evidence = "guess",
 		source = "tests/harness.lua money model; S.globals.GetMoney has no doc flag",
@@ -588,7 +588,7 @@ return {
 	{
 		name = "GetPlayerTradeMoney",
 		calls = 4,
-		first = "Wuber/Drive/Trade.lua:70",
+		first = "Wappi/Drive/Trade.lua:70",
 		fake = "GetPlayerTradeMoney() returns copper integer offered by player in trade (0 by default)",
 		evidence = "guess",
 		source = "tests/harness.lua trade model; in apisurface.lua only via S.called.g",
@@ -598,7 +598,7 @@ return {
 	{
 		name = "GetInstanceInfo",
 		calls = 1,
-		first = "Wuber/Core/Places.lua:451",
+		first = "Wappi/Core/Places.lua:451",
 		fake = "GetInstanceInfo() returns name, type, difficulty id and name, players, two more, the instance's id (outside: the continent's)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.GetInstanceInfo",
@@ -608,7 +608,7 @@ return {
 	{
 		name = "GetRealZoneText",
 		calls = 2,
-		first = "Wuber/Core/Places.lua:289",
+		first = "Wappi/Core/Places.lua:289",
 		fake = "GetRealZoneText() returns current zone string ('Orgrimmar' by default); with an instance's id that instance's name",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.GetRealZoneText (aut=true)",
@@ -618,7 +618,7 @@ return {
 	{
 		name = "GetServerTime",
 		calls = 2,
-		first = "Wuber/Core/FlightTimes.lua:212",
+		first = "Wappi/Core/FlightTimes.lua:212",
 		fake = "GetServerTime() returns unix epoch seconds integer",
 		evidence = "guess",
 		source = "tests/harness.lua clock model; S.globals.GetServerTime has no doc flag",
@@ -628,7 +628,7 @@ return {
 	{
 		name = "GetSubZoneText",
 		calls = 2,
-		first = "Wuber/Core/Places.lua:283",
+		first = "Wappi/Core/Places.lua:283",
 		fake = "GetSubZoneText() returns current subzone string ('Valley of Strength' by default)",
 		evidence = "guess",
 		source = "tests/harness.lua zone model; S.globals.GetSubZoneText has no doc flag",
@@ -638,7 +638,7 @@ return {
 	{
 		name = "GetTargetTradeMoney",
 		calls = 2,
-		first = "Wuber/Drive/Trade.lua:63",
+		first = "Wappi/Drive/Trade.lua:63",
 		fake = "GetTargetTradeMoney() returns copper integer offered by trade partner (0 by default)",
 		evidence = "guess",
 		source = "tests/harness.lua trade model; in apisurface.lua only via S.called.g",
@@ -648,17 +648,17 @@ return {
 	{
 		name = "GetTaxiMapID",
 		calls = 1,
-		first = "Wuber/Core/Flights.lua:560",
+		first = "Wappi/Core/Flights.lua:560",
 		fake = "GetTaxiMapID() returns the open flight map's mapID, nil with no map open",
 		evidence = "guess",
-		source = "Blizzard_FlightMap/Blizzard_FlightMap.lua (OnShow reads GetTaxiMapID); nil with no map open in rec/sim-20261117-191655-wuber-rocks.lua:309",
+		source = "Blizzard_FlightMap/Blizzard_FlightMap.lua (OnShow reads GetTaxiMapID); nil with no map open in rec/sim-20261117-191655-wappi-rocks.lua:309",
 		build = nil,
 		game = "taxi_map_id: check GetTaxiMapID() at flight master",
 	},
 	{
 		name = "GetTime",
 		calls = 275,
-		first = "Wuber/Core/Runtime.lua:50",
+		first = "Wappi/Core/Runtime.lua:50",
 		fake = "GetTime() returns monotonic session seconds number (1000 + world.now)",
 		evidence = "guess",
 		source = "the maintainer's field notes, section 8.6 (GetTime counts from start-up)",
@@ -668,7 +668,7 @@ return {
 	{
 		name = "GetTradePlayerItemInfo",
 		calls = 2,
-		first = "Wuber/Drive/Trade.lua:74",
+		first = "Wappi/Drive/Trade.lua:74",
 		fake = "GetTradePlayerItemInfo(slot) returns item info or nil when slot is empty",
 		evidence = "guess",
 		source = "tests/harness.lua trade model; in apisurface.lua only via S.called.g",
@@ -678,7 +678,7 @@ return {
 	{
 		name = "GetZoneText",
 		calls = 2,
-		first = "Wuber/Core/Places.lua:289",
+		first = "Wappi/Core/Places.lua:289",
 		fake = "GetZoneText() returns current zone string ('Orgrimmar' by default)",
 		evidence = "guess",
 		source = "tests/harness.lua zone model; S.globals.GetZoneText has no doc flag",
@@ -688,7 +688,7 @@ return {
 	{
 		name = "InCinematic",
 		calls = 1,
-		first = "Wuber/UI/Kit.lua:585",
+		first = "Wappi/UI/Kit.lua:585",
 		fake = "Returns false.",
 		evidence = "guess",
 		source = "tests/harness.lua omits InCinematic; S.globals.InCinematic has no doc flag",
@@ -698,7 +698,7 @@ return {
 	{
 		name = "InitiateTrade",
 		calls = 2,
-		first = "Wuber/Drive/Trade.lua:259",
+		first = "Wappi/Drive/Trade.lua:259",
 		fake = "InitiateTrade(unit) opens trade with unit if in range and returns nil",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.InitiateTrade (aut=true)",
@@ -708,7 +708,7 @@ return {
 	{
 		name = "IsInCinematicScene",
 		calls = 1,
-		first = "Wuber/UI/Kit.lua:585",
+		first = "Wappi/UI/Kit.lua:585",
 		fake = "Returns false.",
 		evidence = "guess",
 		source = "tests/harness.lua omits IsInCinematicScene; in apisurface.lua only via S.called.g",
@@ -718,7 +718,7 @@ return {
 	{
 		name = "IsInGuild",
 		calls = 1,
-		first = "Wuber/UI/Share.lua:70",
+		first = "Wappi/UI/Share.lua:70",
 		fake = "IsInGuild() returns boolean (false by default)",
 		evidence = "guess",
 		source = "tests/harness.lua guild model; S.globals.IsInGuild has no doc flag",
@@ -728,7 +728,7 @@ return {
 	{
 		name = "IsInInstance",
 		calls = 2,
-		first = "Wuber/Core/Runtime.lua:391",
+		first = "Wappi/Core/Runtime.lua:391",
 		fake = "IsInInstance() returns inInstance boolean, instanceType string (false, 'none' by default)",
 		evidence = "guess",
 		source = "tests/harness.lua instance model; S.globals.IsInInstance has no doc flag",
@@ -738,7 +738,7 @@ return {
 	{
 		name = "IsMounted",
 		calls = 2,
-		first = "Wuber/FX/Nameplates.lua:306",
+		first = "Wappi/FX/Nameplates.lua:306",
 		fake = "IsMounted() returns boolean (false by default)",
 		evidence = "guess",
 		source = "tests/harness.lua mount model; S.globals.IsMounted has no doc flag",
@@ -748,7 +748,7 @@ return {
 	{
 		name = "NumTaxiNodes",
 		calls = 4,
-		first = "Wuber/Core/Flights.lua:298",
+		first = "Wappi/Core/Flights.lua:298",
 		fake = "NumTaxiNodes() is 0 before the first flight map; once open returns #nodes",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:191 (taxi.numnodes)",
@@ -757,7 +757,7 @@ return {
 	{
 		name = "PlaySound",
 		calls = 2,
-		first = "Wuber/Core/Runtime.lua:357",
+		first = "Wappi/Core/Runtime.lua:357",
 		fake = "PlaySound(soundKitID) returns willPlay boolean, soundHandle integer (true, 1)",
 		evidence = "one-real-case",
 		source = "tests/README.md:260 (PF-061 Lab row L18: addon sound plays)",
@@ -766,7 +766,7 @@ return {
 	{
 		name = "SetCVar",
 		calls = 4,
-		first = "Wuber/FX/Nameplates.lua:383",
+		first = "Wappi/FX/Nameplates.lua:383",
 		fake = "SetCVar(name, val) stores non-protected cvars and returns boolean (false in combat or for unmodelled)",
 		evidence = "guess",
 		source = "tests/harness.lua cvar model; in apisurface.lua only via S.blizz/S.curated",
@@ -776,7 +776,7 @@ return {
 	{
 		name = "TakeTaxiNode",
 		calls = 1,
-		first = "Wuber/Core/FlightTimes.lua:358",
+		first = "Wappi/Core/FlightTimes.lua:358",
 		fake = "TakeTaxiNode(slot) starts a flight to node slot and sets UnitOnTaxi true, returning nil",
 		evidence = "guess",
 		source = "tests/harness.lua flight model; in apisurface.lua only via S.called.g",
@@ -786,7 +786,7 @@ return {
 	{
 		name = "TaxiNodeCost",
 		calls = 1,
-		first = "Wuber/Core/Flights.lua:313",
+		first = "Wappi/Core/Flights.lua:313",
 		fake = "TaxiNodeCost(slot) is 0 before the first flight map; once open returns copper integer",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:199 (taxi.reachable) and tests/fixtures/rec/lab-taxi.lua:65",
@@ -795,7 +795,7 @@ return {
 	{
 		name = "TaxiNodeGetType",
 		calls = 3,
-		first = "Wuber/Core/Flights.lua:303",
+		first = "Wappi/Core/Flights.lua:303",
 		fake = "TaxiNodeGetType(slot) is 'NONE' before the first flight map; once open returns 'CURRENT', 'REACHABLE', or 'DISTANT'",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:199 (taxi.reachable); the word DISTANT: Lab 'Flight map facts', 9 Dec, build 71346",
@@ -804,7 +804,7 @@ return {
 	{
 		name = "TaxiNodeName",
 		calls = 5,
-		first = "Wuber/Core/Flights.lua:303",
+		first = "Wappi/Core/Flights.lua:303",
 		fake = "TaxiNodeName(slot) is nil before the first flight map; once open returns node name string",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-taxi.lua:9 (TaxiNodes names)",
@@ -813,7 +813,7 @@ return {
 	{
 		name = "TaxiNodePosition",
 		calls = 6,
-		first = "Wuber/Core/FlightTimes.lua:426",
+		first = "Wappi/Core/FlightTimes.lua:426",
 		fake = "TaxiNodePosition(slot) returns x, y numbers (0, 0 for missing node)",
 		evidence = "one-real-case",
 		source = "tests/fixtures/rec/lab-real-facts.lua:207 (taxi.positions) and tests/fixtures/rec/lab-taxi.lua:6",
@@ -822,7 +822,7 @@ return {
 	{
 		name = "UnitIsGroupAssistant",
 		calls = 1,
-		first = "Wuber/Drive/Raid.lua:73",
+		first = "Wappi/Drive/Raid.lua:73",
 		fake = "UnitIsGroupAssistant(unit) returns boolean (false when not raid assistant)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitIsGroupAssistant (aut=true, sr=true, sw=UnitIdentityRestricted)",
@@ -832,7 +832,7 @@ return {
 	{
 		name = "UnitIsRaidOfficer",
 		calls = 1,
-		first = "Wuber/Drive/Raid.lua:73",
+		first = "Wappi/Drive/Raid.lua:73",
 		fake = "UnitIsRaidOfficer(unit) returns boolean (false when not raid officer)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.UnitIsRaidOfficer (aut=true, sr=true, sw=UnitIdentityRestricted)",
@@ -842,7 +842,7 @@ return {
 	{
 		name = "canaccessvalue",
 		calls = 1,
-		first = "Wuber/Net/GroupFinder.lua:67",
+		first = "Wappi/Net/GroupFinder.lua:67",
 		fake = "canaccessvalue(v) returns true unless v is a secret value",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.canaccessvalue (aut=true)",
@@ -852,7 +852,7 @@ return {
 	{
 		name = "date",
 		calls = 7,
-		first = "Wuber/Core/Stats.lua:30",
+		first = "Wappi/Core/Stats.lua:30",
 		fake = "date(fmt, t) formats epoch timestamp in WoW Lua sandbox",
 		evidence = "guess",
 		source = "tests/harness.lua clock model; in apisurface.lua only via S.called.g",
@@ -862,7 +862,7 @@ return {
 	{
 		name = "debugstack",
 		calls = 2,
-		first = "Wuber/Core/Runtime.lua:473",
+		first = "Wappi/Core/Runtime.lua:473",
 		fake = "Returns debug.traceback().",
 		evidence = "guess",
 		source = "tests/harness.lua omits debugstack; in apisurface.lua only via S.called.g",
@@ -872,7 +872,7 @@ return {
 	{
 		name = "geterrorhandler",
 		calls = 1,
-		first = "Wuber/Core/Runtime.lua:533",
+		first = "Wappi/Core/Runtime.lua:533",
 		fake = "geterrorhandler() returns the active error handler function",
 		evidence = "guess",
 		source = "tests/harness.lua error handler stub; in apisurface.lua only via S.called.g",
@@ -882,7 +882,7 @@ return {
 	{
 		name = "hooksecurefunc",
 		calls = 1,
-		first = "Wuber/Core/FlightTimes.lua:358",
+		first = "Wappi/Core/FlightTimes.lua:358",
 		fake = "hooksecurefunc([tbl, ]name, fn) post-hooks global or table function and returns nil",
 		evidence = "one-real-case",
 		source = "tests/README.md:260 (PF-061, Lab row L18: hooksecurefunc hook on PlaySound)",
@@ -891,7 +891,7 @@ return {
 	{
 		name = "issecretvalue",
 		calls = 10,
-		first = "Wuber/Core/Base.lua:315",
+		first = "Wappi/Core/Base.lua:315",
 		fake = "issecretvalue(v) returns false unless v is a secret value",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.issecretvalue (aut=true)",
@@ -901,7 +901,7 @@ return {
 	{
 		name = "time",
 		calls = 145,
-		first = "Wuber/Core/FlightTimes.lua:460",
+		first = "Wappi/Core/FlightTimes.lua:460",
 		fake = "time() returns unix epoch seconds integer in WoW Lua sandbox",
 		evidence = "guess",
 		source = "the maintainer's field notes, section 8.6 (time() is the real clock); in apisurface.lua via S.called.g",
@@ -911,7 +911,7 @@ return {
 	{
 		name = "GetTradePlayerItemLink",
 		calls = 1,
-		first = "Wuber/Eats/Handover.lua:250",
+		first = "Wappi/Eats/Handover.lua:250",
 		fake = "GetTradePlayerItemLink(slot) returns the item link in the player's own trade slot, or nil when the slot is empty",
 		evidence = "borrowed",
 		source = "two WoW Forever addons call GetTradePlayerItemLink(slot): ButtonsForever 1.0.4 ButtonsForever.lua:421 (nil for an empty own slot) and ImprovedForever 0.20.0 ImprovedForever_Journal/JournalPeople.lua:399; fake in tests/harness.lua trade model (beside GetTradePlayerItemInfo)",
@@ -921,7 +921,7 @@ return {
 	{
 		name = "GetNumGuildMembers",
 		calls = 2,
-		first = "Wuber/Eats/Titles.lua:114",
+		first = "Wappi/Eats/Titles.lua:114",
 		fake = "Returns total, online, online with mobile for the players of the same guild.",
 		evidence = "borrowed",
 		source = "two WoW Forever addons call GetNumGuildMembers(): ForeverPlusPlus 1.8.0 Lib/Players.lua:327 and Lib/Units.lua:155 (first return as the roster size) and ForeverLayerHop 0.2.1 ForeverLayerHop_Visual.lua:667 (second return as the online count); not in tests/harness.lua",
@@ -931,7 +931,7 @@ return {
 	{
 		name = "GetTradeTargetItemLink",
 		calls = 1,
-		first = "Wuber/Eats/Handover.lua:347",
+		first = "Wappi/Eats/Handover.lua:347",
 		fake = "Returns the item link in the other side's trade slot, or nil.",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.called.g (Blizzard TradeFrame.lua); confirmed present on build 1.60.1 (71309) in Lab Eats facts",
@@ -941,7 +941,7 @@ return {
 	{
 		name = "GetTradeTargetItemInfo",
 		calls = 2,
-		first = "Wuber/Eats/Handover.lua:149",
+		first = "Wappi/Eats/Handover.lua:149",
 		fake = "GetTradeTargetItemInfo(slot) returns item info for the trade partner's slot, or nil when empty",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.called.g (Blizzard TradeFrame.lua); confirmed present on build 1.60.1 (71309) in Lab Eats facts",
@@ -951,7 +951,7 @@ return {
 	{
 		name = "C_Container.GetItemCooldown",
 		calls = 2,
-		first = "Wuber/Drive/ScrollHop.lua:99",
+		first = "Wappi/Drive/ScrollHop.lua:99",
 		fake = "Returns startTime, duration, enable (number).",
 		evidence = "docs",
 		source = "WoW 1.60.1 / Retail container item cooldown API",
@@ -961,7 +961,7 @@ return {
 	{
 		name = "C_Item.GetItemCooldown",
 		calls = 2,
-		first = "Wuber/Drive/ScrollHop.lua:100",
+		first = "Wappi/Drive/ScrollHop.lua:100",
 		fake = "Returns startTime, duration, enableCooldownTimer (boolean).",
 		evidence = "docs",
 		source = "WoW 1.60.1 item cooldown API",
@@ -971,7 +971,7 @@ return {
 	{
 		name = "IsResting",
 		calls = 1,
-		first = "Wuber/Drive/ScrollHop.lua:75",
+		first = "Wappi/Drive/ScrollHop.lua:75",
 		fake = "Returns true while the player is set resting.",
 		evidence = "docs",
 		source = "WoW 1.60.1 player resting state API",
@@ -981,7 +981,7 @@ return {
 	{
 		name = "C_QuestLog.GetInfo",
 		calls = 1,
-		first = "Wuber/Net/ForYou.lua:127",
+		first = "Wappi/Net/ForYou.lua:127",
 		fake = "returns { title, isHeader, isComplete } from player.questLog[i] (or SECRET)",
 		evidence = "one-real-case",
 		source = "Lab QUEST probe (1.60.1 build 71346)",
@@ -990,7 +990,7 @@ return {
 	{
 		name = "GetBindLocation",
 		calls = 1,
-		first = "Wuber/Net/ForYou.lua:68",
+		first = "Wappi/Net/ForYou.lua:68",
 		fake = "returns player.bindLocation (or SECRET)",
 		evidence = "one-real-case",
 		source = "Lab HEARTH probe (1.60.1 build 71346)",
@@ -999,7 +999,7 @@ return {
 	{
 		name = "C_QuestLog.GetNumQuestLogEntries",
 		calls = 1,
-		first = "Wuber/Net/ForYou.lua:126",
+		first = "Wappi/Net/ForYou.lua:126",
 		fake = "returns #player.questLog and non-header count (or SECRET)",
 		evidence = "one-real-case",
 		source = "Lab QUEST probe (1.60.1 build 71346)",
@@ -1008,7 +1008,7 @@ return {
 	{
 		name = "IsMacClient",
 		calls = 1,
-		first = "Wuber/Net/Discovery.lua:311",
+		first = "Wappi/Net/Discovery.lua:311",
 		fake = "Returns false.",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.called.g.IsMacClient; Blizzard IsMacClient() API",
@@ -1018,7 +1018,7 @@ return {
 	{
 		name = "C_Map.GetUserWaypoint",
 		calls = 2,
-		first = "Wuber/Net/Heading.lua:414",
+		first = "Wappi/Net/Heading.lua:414",
 		fake = "C_Map.GetUserWaypoint() returns client.userWaypoint ({ uiMapID, position = vector(x, y) }) or nil; returns secret fields when client.secrets.C_Map is set",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Map.GetUserWaypoint; Blizzard MapDocumentation.lua; Lab MAPPIN",
@@ -1028,7 +1028,7 @@ return {
 	{
 		name = "C_FriendList.GetFriendInfoByIndex",
 		calls = 2,
-		first = "Wuber/Drive/Team.lua:668",
+		first = "Wappi/Drive/Team.lua:668",
 		fake = "not modelled: tests/harness.lua has no C_FriendList, so Drive.Team's type() check skips the friends list offline (tests/crew/crew_offers_offline_test.lua stubs it)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_FriendList (the client lists it)",
@@ -1038,7 +1038,7 @@ return {
 	{
 		name = "C_FriendList.GetNumFriends",
 		calls = 2,
-		first = "Wuber/Drive/Team.lua:668",
+		first = "Wappi/Drive/Team.lua:668",
 		fake = "not modelled: tests/harness.lua has no C_FriendList, so Drive.Team's type() check skips the friends list offline (tests/crew/crew_offers_offline_test.lua stubs it)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_FriendList (the client lists it)",
@@ -1048,7 +1048,7 @@ return {
 	{
 		name = "C_FriendList.IsIgnored",
 		calls = 1,
-		first = "Wuber/UI/Driver/ICanClick.lua:72",
+		first = "Wappi/UI/Driver/ICanClick.lua:72",
 		fake = "not modelled: tests/harness.lua has no C_FriendList, so UI.Driver.ICanClick's type() check takes nobody for ignored (tests/v3_find_clickers/click_side_test.lua stubs it: a name in, true or false out)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_FriendList.IsIgnored flag aut=true (the client's own surface dump, build 1.60.1.71139)",
@@ -1058,7 +1058,7 @@ return {
 	{
 		name = "C_GuildInfo.GuildRoster",
 		calls = 1,
-		first = "Wuber/Net/Beacons.lua:701",
+		first = "Wappi/Net/Beacons.lua:701",
 		fake = "not modelled: tests/harness.lua has no C_GuildInfo, so Net.Beacons' type() check asks for nothing offline (tests/drive/guild_rides_test.lua stubs it: the roster comes 0.5 s later with GUILD_ROSTER_UPDATE)",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_GuildInfo (the client lists GuildRoster, no flag); docs/FIELD-NOTES-WOW-FOREVER.md 12.6 (another addon asks for the roster before it reads it: it is empty until then)",
@@ -1068,7 +1068,7 @@ return {
 	{
 		name = "IsPlayerMoving",
 		calls = 1,
-		first = "Wuber/Drive/Cast.lua:508",
+		first = "Wappi/Drive/Cast.lua:508",
 		fake = "IsPlayerMoving() returns boolean (client.moving, false by default)",
 		evidence = "docs",
 		source = "Blizzard_APIDocumentationGenerated/PlayerScriptDocumentation.lua:1453; Blizzard_FrameXMLBase/PlayerMovementFrameFader.lua:6 (client 1.60.1.71037)",
@@ -1078,7 +1078,7 @@ return {
 	{
 		name = "C_Spell.IsSpellUsable",
 		calls = 1,
-		first = "Wuber/Drive/Cast.lua:504",
+		first = "Wappi/Drive/Cast.lua:504",
 		fake = "IsSpellUsable(spell) returns isUsable, insufficientPower booleans (client.noMana; false, false for an unknown spell)",
 		evidence = "docs",
 		source = "Blizzard_APIDocumentationGenerated/SpellDocumentation.lua:980; Blizzard_ActionBar/Shared/SpellFlyout.lua:125 (client 1.60.1.71037)",
@@ -1088,7 +1088,7 @@ return {
 	{
 		name = "C_SummonInfo.GetSummonConfirmTimeLeft",
 		calls = 1,
-		first = "Wuber/UI/Bird.lua:1416",
+		first = "Wappi/UI/Bird.lua:1416",
 		fake = "C_SummonInfo.GetSummonConfirmTimeLeft() returns the seconds left on the pending summon (120 counting down), or 0 when none",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_SummonInfo.GetSummonConfirmTimeLeft (the client's own surface dump)",
@@ -1098,7 +1098,7 @@ return {
 	{
 		name = "C_UnitAuras.GetBuffDataByIndex",
 		calls = 1,
-		first = "Wuber/UI/Eats/Offer.lua:98",
+		first = "Wappi/UI/Eats/Offer.lua:98",
 		fake = "C_UnitAuras.GetBuffDataByIndex(unit, i) returns an AuraData table (name, spellId, icon, duration, expirationTime) for the i-th of c.player.buffs, or nil past the last",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_UnitAuras.GetBuffDataByIndex flags aut=true, sr=true, sw=UnitAuraRestricted (the client's own surface dump)",
@@ -1108,7 +1108,7 @@ return {
 	{
 		name = "C_Container.GetContainerItemID",
 		calls = 1,
-		first = "Wuber/UI/Eats/Offer.lua:115",
+		first = "Wappi/UI/Eats/Offer.lua:115",
 		fake = "C_Container.GetContainerItemID(bag, slot) returns the item id in that slot of the backpack (bag 0: one slot per id in the fake bag, lowest id first), nil elsewhere",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Container.GetContainerItemID flag aut=true (the client's own surface dump)",
@@ -1118,7 +1118,7 @@ return {
 	{
 		name = "C_Item.GetItemSpell",
 		calls = 1,
-		first = "Wuber/UI/Eats/Offer.lua:116",
+		first = "Wappi/UI/Eats/Offer.lua:116",
 		fake = "C_Item.GetItemSpell(id) returns the use spell's name and id of food and drink the fake knows (\"Food\", 433 / \"Drink\", 430; H.ITEM_SPELL), nil for any other item",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Item.GetItemSpell flag aut=true (the client's own surface dump)",
@@ -1128,7 +1128,7 @@ return {
 	{
 		name = "C_Container.GetContainerNumSlots",
 		calls = 1,
-		first = "Wuber/UI/Eats/Offer.lua:114",
+		first = "Wappi/UI/Eats/Offer.lua:114",
 		fake = "C_Container.GetContainerNumSlots(bag) returns 16 for the backpack (bag 0) and 0 for the other bags",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Container.GetContainerNumSlots flag aut=true (the client's own surface dump)",
@@ -1138,7 +1138,7 @@ return {
 	{
 		name = "C_RestrictedActions.IsAddOnRestrictionActive",
 		calls = 1,
-		first = "Wuber/Core/Runtime.lua:652",
+		first = "Wappi/Core/Runtime.lua:652",
 		fake = "C_RestrictedActions.IsAddOnRestrictionActive(type) is true for Combat while the player fights and for PvPMatch inside a battleground or arena (instance \"pvp\" / \"arena\"), or what a test sets in player.restrictions (H.restrictionActive)",
 		evidence = "docs",
 		source = "Blizzard_APIDocumentationGenerated/RestrictedActionsDocumentation.lua (IsAddOnRestrictionActive) and RestrictedActionsConstantsDocumentation.lua (Enum.AddOnRestrictionType: PvPMatch = an active PvP match); a player's battleground report 20 Dec 2026",
@@ -1148,18 +1148,18 @@ return {
 	{
 		name = "IsIndoors",
 		calls = 1,
-		first = "Wuber/Core/Places.lua:1012",
+		first = "Wappi/Core/Places.lua:1012",
 		fake = "Not there unless a test sets it (tests/v297/places_doors_test.lua, places_new_test.lua): true under a roof, false out in the open",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua (S.globals.IsIndoors, client build 1.60.1.71139)",
 		build = nil,
-		offline = "type(IsIndoors) == 'function' (in the client's own list of functions); without it Wuber goes by the subzone alone",
+		offline = "type(IsIndoors) == 'function' (in the client's own list of functions); without it Wappi goes by the subzone alone",
 	},
 	{
 		name = "C_SummonInfo.CancelSummon",
 		calls = 1,
-		first = "Wuber/Net/Rides.lua:1559",
-		fake = "never called by Wuber, only watched (hooksecurefunc): the summon box was answered with a no, or its time ran out",
+		first = "Wappi/Net/Rides.lua:1559",
+		fake = "never called by Wappi, only watched (hooksecurefunc): the summon box was answered with a no, or its time ran out",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua (S.ns.C_SummonInfo.CancelSummon)",
 		build = nil,
@@ -1168,7 +1168,7 @@ return {
 	{
 		name = "C_Container.GetContainerItemInfo",
 		calls = 1,
-		first = "Wuber/Eats/Handover.lua:413",
+		first = "Wappi/Eats/Handover.lua:413",
 		fake = "C_Container.GetContainerItemInfo(bag, slot) returns a table (itemID, stackCount, isLocked, hyperlink ...) for a stack in the backpack, nil for an empty slot; isLocked while the stack is on the cursor or in the trade window",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.ns.C_Container.GetContainerItemInfo flag aut=true (the client's own surface dump); isLocked in a trade: VendingMachine 1.0.0 VendingMachine.lua:63",
@@ -1178,17 +1178,17 @@ return {
 	{
 		name = "C_Container.PickupContainerItem",
 		calls = 1,
-		first = "Wuber/Eats/Handover.lua:414",
+		first = "Wappi/Eats/Handover.lua:414",
 		fake = "C_Container.PickupContainerItem(bag, slot) takes the stack on the cursor at once; a locked slot gives nothing; refused when a test says so (client.refuses)",
 		evidence = "docs",
-		source = "tests/surface/apisurface.lua S.ns.C_Container.PickupContainerItem flag aut=true (the client's own surface dump), no HasRestrictions there; never tried by Wuber in the real game",
+		source = "tests/surface/apisurface.lua S.ns.C_Container.PickupContainerItem flag aut=true (the client's own surface dump), no HasRestrictions there; never tried by Wappi in the real game",
 		build = nil,
 		offline = "tests/v3_slots_eats/fill_test.lua: the ordered stacks go into the open trade, by themselves or at the button",
 	},
 	{
 		name = "CursorHasItem",
 		calls = 1,
-		first = "Wuber/Eats/Handover.lua:415",
+		first = "Wappi/Eats/Handover.lua:415",
 		fake = "CursorHasItem() returns true while an item is on the cursor",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.CursorHasItem (the client's own list of functions)",
@@ -1198,7 +1198,7 @@ return {
 	{
 		name = "GetCursorInfo",
 		calls = 1,
-		first = "Wuber/Eats/Handover.lua:416",
+		first = "Wappi/Eats/Handover.lua:416",
 		fake = "GetCursorInfo() returns what the cursor holds (\"item\", id, link; another kind when a test puts it there), nil for an empty one",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.GetCursorInfo (the client's own list of functions)",
@@ -1208,7 +1208,7 @@ return {
 	{
 		name = "ClearCursor",
 		calls = 1,
-		first = "Wuber/Eats/Handover.lua:417",
+		first = "Wappi/Eats/Handover.lua:417",
 		fake = "ClearCursor() puts the item on the cursor back into its bag slot",
 		evidence = "docs",
 		source = "tests/surface/apisurface.lua S.globals.ClearCursor (the client's own list of functions)",
@@ -1218,7 +1218,7 @@ return {
 	{
 		name = "ClickTradeButton",
 		calls = 1,
-		first = "Wuber/Eats/Handover.lua:418",
+		first = "Wappi/Eats/Handover.lua:418",
 		fake = "ClickTradeButton(slot) with an item on the cursor empties the cursor and the item stands in that trade slot 0.12 s later (TRADE_PLAYER_ITEM_CHANGED); with an empty cursor it takes the item out; refused when a test says so (client.refuses)",
 		evidence = "borrowed",
 		source = "two WoW Forever addons put stacks into the trade window with it: ButtonsForever 1.0.4 ButtonsForever.lua:424 (several in one click) and VendingMachine 1.0.0 VendingMachine.lua:104 (0.2 s between two); the client's own TradeFrame.lua:254 calls it",

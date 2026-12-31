@@ -1,4 +1,4 @@
--- Wuber 2.4, part 6: wiring FlightPins, /wuber why and Settings Flight offers. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, part 6: wiring FlightPins, /wappi why and Settings Flight offers. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -18,7 +18,7 @@ end
 
 local function runWhy(c)
 	local from = #c.chatLines + 1
-	c:slash("/wuber why")
+	c:slash("/wappi why")
 	local lines = {}
 	for i = from, #c.chatLines do
 		lines[#lines + 1] = c.chatLines[i]
@@ -42,7 +42,7 @@ local function findRowByLabel(st, label)
 	end
 end
 
-test("v24 flightwire: /wuber why prints Flight map prices only in its three cases and is quiet when nothing is hidden", function()
+test("v24 flightwire: /wappi why prints Flight map prices only in its three cases and is quiet when nothing is hidden", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)
@@ -78,7 +78,7 @@ test("v24 flightwire: /wuber why prints Flight map prices only in its three case
 	w:advance(0.2)
 	lines = runWhy(r)
 	ln = findLine(lines, "Flight map prices:")
-	ok(ln and ln:find("Flight map prices: this flight map is not one Wuber knows.", 1, true) ~= nil, "why explains unknown flight map")
+	ok(ln and ln:find("Flight map prices: this flight map is not one Wappi knows.", 1, true) ~= nil, "why explains unknown flight map")
 	eq(findLine(lines, "Mid-flight offer:"), nil, "still quiet for Mid-flight offer")
 	fm:Hide()
 	r.env.FlightMapFrame = nil
@@ -118,7 +118,7 @@ test("v24 flightwire: Settings Flight offers row toggles flightOffers, and hides
 	eq(key, "flightOffers", "row control key is flightOffers")
 	eq(ctl.on, true, "Flight offers starts on")
 	eq(row.desc:GetText(), "A summon that beats flying: beside the flight map and on it.", "row short line matches")
-	local tipBody = row.wuberTip and (type(row.wuberTip.text) == "function" and row.wuberTip.text(row) or row.wuberTip.text) or ""
+	local tipBody = row.wappiTip and (type(row.wappiTip.text) == "function" and row.wappiTip.text(row) or row.wappiTip.text) or ""
 	ok(tipBody:find("Shows a faster summon at a flight master's map. Never in combat or during a ride. Off: none.", 1, true), "row tooltip says where it shows and ends with the Off line (the 20 rewrites, W-2): " .. tipBody)
 
 	-- toggle off: saves flightOffers = false and hides shown pins on next refresh
@@ -129,7 +129,7 @@ test("v24 flightwire: Settings Flight offers row toggles flightOffers, and hides
 	eq(PinsMod.Refresh(), 0, "Refresh hides pins when flightOffers is false")
 	eq(#PinsMod.Pins(), 0, "no pins remain after refresh")
 	ok(not H.visible(tag1), "price tag hidden after refresh")
-	ok(not H.visible(r.env.WuberFlightPins), "pin holder hidden after refresh")
+	ok(not H.visible(r.env.WappiFlightPins), "pin holder hidden after refresh")
 
 	-- toggle back on: saves flightOffers = true
 	r:click(ctl)

@@ -1,4 +1,4 @@
--- Bug hunt wave 4 (issue 211): promises for three Wuber screens that had none in the hunt: the driver's row menu
+-- Bug hunt wave 4 (issue 211): promises for three Wappi screens that had none in the hunt: the driver's row menu
 -- (w4menu.*), the end-of-shift card (w4shift.*) and the rider's live portal tracker (w4track.*). PROMISES-W4.md lists
 -- them and the judged failures. Loads tests/hunt/lib.lua and adds this folder's promise files to its loadAll, so the
 -- shared sweep (tools/hunt/sweep.lua, through run_sweep.lua) runs them too. Not a *_test.lua file.
@@ -20,7 +20,7 @@ function X.words(f)
 	return f.GetText and X.strip(f:GetText()) or ""
 end
 function X.tip(f)
-	local t = f and f.wuberTip
+	local t = f and f.wappiTip
 	if not t then return nil end
 	local function v(x) if type(x) == "function" then local ok, s = pcall(x, f) return ok and s or nil end return x end -- (as T.Tip asks: with the frame)
 	local s = X.strip((v(t.title) or "") .. " " .. (v(t.text) or ""))

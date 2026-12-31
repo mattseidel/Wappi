@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Drive/Core.lua.
+-- Mutation run guards for Wappi/Drive/Core.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -32,9 +32,9 @@ local function makePopup(a, opts)
 	return pop
 end
 
--- Skipped: Wuber/Drive/Core.lua:155 (return -> nil: unreachable fallback because all keys in DR.OPT_DEFAULTS and DR.OPT_LATE are special-cased, boolean, or string)
+-- Skipped: Wappi/Drive/Core.lua:155 (return -> nil: unreachable fallback because all keys in DR.OPT_DEFAULTS and DR.OPT_LATE are special-cased, boolean, or string)
 
--- guards Wuber/Drive/Core.lua:247 (drop statement: wuberPublicOrig not cleared on restore)
+-- guards Wappi/Drive/Core.lua:247 (drop statement: wappiPublicOrig not cleared on restore)
 test("mutation b5 drive core: RestorePublicWarning clears snapshot so a second restore returns false", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { font = "Fonts\\FRIZQT__.TTF", fontSize = 10, strH = 40 })
@@ -44,17 +44,17 @@ test("mutation b5 drive core: RestorePublicWarning clears snapshot so a second r
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:249 (swap and->or: nil wuberBack crashes on restore)
-test("mutation b5 drive core: RestorePublicWarning handles missing wuberBack without error", function()
+-- guards Wappi/Drive/Core.lua:249 (swap and->or: nil wappiBack crashes on restore)
+test("mutation b5 drive core: RestorePublicWarning handles missing wappiBack without error", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { font = "Fonts\\FRIZQT__.TTF", fontSize = 10, strH = 40 })
 	ok(DR.PlacePublicWarning(pop), "places warning")
-	pop.wuberBack = nil
-	ok(DR.RestorePublicWarning(pop), "restores cleanly without wuberBack")
+	pop.wappiBack = nil
+	ok(DR.RestorePublicWarning(pop), "restores cleanly without wappiBack")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:250 (swap and->or: nil saved alpha calls SetAlpha(nil))
+-- guards Wappi/Drive/Core.lua:250 (swap and->or: nil saved alpha calls SetAlpha(nil))
 test("mutation b5 drive core: RestorePublicWarning does not call SetAlpha when original alpha was nil", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { noGetAlpha = true })
@@ -66,7 +66,7 @@ test("mutation b5 drive core: RestorePublicWarning does not call SetAlpha when o
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:251 (swap and->or: nil saved scale calls SetScale(nil))
+-- guards Wappi/Drive/Core.lua:251 (swap and->or: nil saved scale calls SetScale(nil))
 test("mutation b5 drive core: RestorePublicWarning does not call SetScale when original scale was nil", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { noGetScale = true })
@@ -78,7 +78,7 @@ test("mutation b5 drive core: RestorePublicWarning does not call SetScale when o
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:252 (local value -> nil: pop.text font not restored)
+-- guards Wappi/Drive/Core.lua:252 (local value -> nil: pop.text font not restored)
 test("mutation b5 drive core: RestorePublicWarning restores original popup text font and size", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { font = "Fonts\\FRIZQT__.TTF", fontSize = 10, flags = "OUTLINE", strH = 40 })
@@ -93,7 +93,7 @@ test("mutation b5 drive core: RestorePublicWarning restores original popup text 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:253 (swap and->or: missing pop.text with saved font crashes on restore)
+-- guards Wappi/Drive/Core.lua:253 (swap and->or: missing pop.text with saved font crashes on restore)
 test("mutation b5 drive core: RestorePublicWarning handles pop.text removed before restore", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { font = "Fonts\\FRIZQT__.TTF", fontSize = 10, strH = 40 })
@@ -103,17 +103,17 @@ test("mutation b5 drive core: RestorePublicWarning handles pop.text removed befo
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:281 (drop statement: wuberBack not anchored to popup)
+-- guards Wappi/Drive/Core.lua:281 (drop statement: wappiBack not anchored to popup)
 test("mutation b5 drive core: PlacePublicWarning anchors opaque backdrop to popup", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { font = "Fonts\\FRIZQT__.TTF", fontSize = 10, strH = 40 })
 	ok(DR.PlacePublicWarning(pop), "places warning")
-	ok(pop.wuberBack ~= nil, "backdrop created")
-	ok(pop.wuberBack:GetNumPoints() > 0, "backdrop anchored to popup")
+	ok(pop.wappiBack ~= nil, "backdrop created")
+	ok(pop.wappiBack:GetNumPoints() > 0, "backdrop anchored to popup")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:282 (drop statement: wuberBack has no opaque color)
+-- guards Wappi/Drive/Core.lua:282 (drop statement: wappiBack has no opaque color)
 test("mutation b5 drive core: PlacePublicWarning colors opaque backdrop", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { font = "Fonts\\FRIZQT__.TTF", fontSize = 10, strH = 40 })
@@ -134,18 +134,18 @@ test("mutation b5 drive core: PlacePublicWarning colors opaque backdrop", functi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:288 (drop statement: popup width not set to fit phone)
+-- guards Wappi/Drive/Core.lua:288 (drop statement: popup width not set to fit phone)
 test("mutation b5 drive core: PlacePublicWarning sets popup width to fit inside phone", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { w = 500, font = "Fonts\\FRIZQT__.TTF", fontSize = 10, strH = 40 })
 	ok(DR.PlacePublicWarning(pop), "places warning")
-	local pw = a.env.WuberFrame:GetWidth()
+	local pw = a.env.WappiFrame:GetWidth()
 	local expected = math.min(340, pw - 40)
 	eq(pop:GetWidth(), expected, "popup width matches phone-fitted width")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:292 (swap and->or: nil font calls SetFont(nil, ...))
+-- guards Wappi/Drive/Core.lua:292 (swap and->or: nil font calls SetFont(nil, ...))
 test("mutation b5 drive core: PlacePublicWarning skips SetFont when text has no font", function()
 	local w, a, DR = setupDriver()
 	local pop = makePopup(a, { noGetFont = true, strH = 40 })
@@ -156,8 +156,8 @@ test("mutation b5 drive core: PlacePublicWarning skips SetFont when text has no 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:293 (local value -> nil: popup height not resized to string height)
--- guards Wuber/Drive/Core.lua:294 (swap and->or: nil string height crashes comparing nil > 0)
+-- guards Wappi/Drive/Core.lua:293 (local value -> nil: popup height not resized to string height)
+-- guards Wappi/Drive/Core.lua:294 (swap and->or: nil string height crashes comparing nil > 0)
 test("mutation b5 drive core: PlacePublicWarning resizes popup height to text height and survives nil height", function()
 	local w, a, DR = setupDriver()
 	local pop1 = makePopup(a, { h = 200, font = "Fonts\\FRIZQT__.TTF", fontSize = 10, strH = 40 })
@@ -170,7 +170,7 @@ test("mutation b5 drive core: PlacePublicWarning resizes popup height to text he
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:302 (swap or->and: SetAutoPublic(false) before InitDB does not record publicChosen)
+-- guards Wappi/Drive/Core.lua:302 (swap or->and: SetAutoPublic(false) before InitDB does not record publicChosen)
 test("mutation b5 drive core: SetAutoPublic(false) initializes Drive DB and marks publicChosen", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -183,7 +183,7 @@ test("mutation b5 drive core: SetAutoPublic(false) initializes Drive DB and mark
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:304 (cmp ==->~=: SetAutoPublic(false) skips DR.SetOpt when DR.SetOpt is a function)
+-- guards Wappi/Drive/Core.lua:304 (cmp ==->~=: SetAutoPublic(false) skips DR.SetOpt when DR.SetOpt is a function)
 test("mutation b5 drive core: SetAutoPublic(false) calls DR.SetOpt when available", function()
 	local w, a, DR = setupDriver()
 	local origSetOpt = DR.SetOpt
@@ -199,7 +199,7 @@ test("mutation b5 drive core: SetAutoPublic(false) calls DR.SetOpt when availabl
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:623 (swap and->or: AddPlainHelper calls AddSummoner even when crew is full)
+-- guards Wappi/Drive/Core.lua:623 (swap and->or: AddPlainHelper calls AddSummoner even when crew is full)
 test("mutation b5 drive core: AddPlainHelper does not add summoner when crew is already full", function()
 	local w, a, DR = setupDriver()
 	for i = 1, DR.CREW_MAX do
@@ -215,7 +215,7 @@ test("mutation b5 drive core: AddPlainHelper does not add summoner when crew is 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:624 (if cond negated: AddPlainHelper does not mark existing offer as yes)
+-- guards Wappi/Drive/Core.lua:624 (if cond negated: AddPlainHelper does not mark existing offer as yes)
 test("mutation b5 drive core: AddPlainHelper marks matching offer state as yes", function()
 	local w, a, DR = setupDriver()
 	DR.offers = DR.offers or {}
@@ -226,7 +226,7 @@ test("mutation b5 drive core: AddPlainHelper marks matching offer state as yes",
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:900 (return -> nil: mergeLines breaks tie order when timestamps match)
+-- guards Wappi/Drive/Core.lua:900 (return -> nil: mergeLines breaks tie order when timestamps match)
 test("mutation b5 drive core: ImportRR preserves order of log lines with identical timestamps", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -257,13 +257,13 @@ test("mutation b5 drive core: ImportRR preserves order of log lines with identic
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:983 (cmp ==->~=: ImportRR skips bellLead string)
--- guards Wuber/Drive/Core.lua:984 (cmp ==->~=: ImportRR skips bellService string)
--- guards Wuber/Drive/Core.lua:994 (cmp ==->~=: ImportRR skips button scale)
--- guards Wuber/Drive/Core.lua:996 (cmp ==->~=: ImportRR skips button boolean flags)
--- guards Wuber/Drive/Core.lua:1038 (cmp ==->~=: ImportRR skips char dest)
--- guards Wuber/Drive/Core.lua:1039 (cmp ==->~=: ImportRR skips char destWords)
--- guards Wuber/Drive/Core.lua:1044 (cmp ==->~=: ImportRR skips char paused)
+-- guards Wappi/Drive/Core.lua:983 (cmp ==->~=: ImportRR skips bellLead string)
+-- guards Wappi/Drive/Core.lua:984 (cmp ==->~=: ImportRR skips bellService string)
+-- guards Wappi/Drive/Core.lua:994 (cmp ==->~=: ImportRR skips button scale)
+-- guards Wappi/Drive/Core.lua:996 (cmp ==->~=: ImportRR skips button boolean flags)
+-- guards Wappi/Drive/Core.lua:1038 (cmp ==->~=: ImportRR skips char dest)
+-- guards Wappi/Drive/Core.lua:1039 (cmp ==->~=: ImportRR skips char destWords)
+-- guards Wappi/Drive/Core.lua:1044 (cmp ==->~=: ImportRR skips char paused)
 test("mutation b5 drive core: ImportRR copies bell, button and character fields from RitualRidesDB", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -295,7 +295,7 @@ test("mutation b5 drive core: ImportRR copies bell, button and character fields 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:1019 (return -> nil: empty rr.team does not fall back to RitualRides_Team)
+-- guards Wappi/Drive/Core.lua:1019 (return -> nil: empty rr.team does not fall back to RitualRides_Team)
 test("mutation b5 drive core: ImportRR falls back to RitualRides_Team when rr.team is empty", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -312,7 +312,7 @@ test("mutation b5 drive core: ImportRR falls back to RitualRides_Team when rr.te
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:1022 (cmp ==->~=: empty RitualRides_Team skips GigaLocksTeam fallback)
+-- guards Wappi/Drive/Core.lua:1022 (cmp ==->~=: empty RitualRides_Team skips GigaLocksTeam fallback)
 test("mutation b5 drive core: ImportRR falls back to GigaLocksTeam when RitualRides_Team is empty", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -330,8 +330,8 @@ test("mutation b5 drive core: ImportRR falls back to GigaLocksTeam when RitualRi
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:1172 (return true->false: ImportRR returns false on fresh charSeed import)
--- guards Wuber/Drive/Core.lua:1200 (if cond negated: ImportRR does not fire DRIVE_CREW when did is true)
+-- guards Wappi/Drive/Core.lua:1172 (return true->false: ImportRR returns false on fresh charSeed import)
+-- guards Wappi/Drive/Core.lua:1200 (if cond negated: ImportRR does not fire DRIVE_CREW when did is true)
 test("mutation b5 drive core: ImportRR returns true on charSeed import and fires DRIVE_CREW on full import", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
@@ -354,7 +354,7 @@ test("mutation b5 drive core: ImportRR returns true on charSeed import and fires
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:1226 (swap and->or: Snapshot saves lead customers into queue.list)
+-- guards Wappi/Drive/Core.lua:1226 (swap and->or: Snapshot saves lead customers into queue.list)
 test("mutation b5 drive core: Snapshot does not save lead-only customers in queue", function()
 	local w, a, DR = setupDriver()
 	DR.on = true
@@ -366,7 +366,7 @@ test("mutation b5 drive core: Snapshot does not save lead-only customers in queu
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Core.lua:1284 (cmp ==->~=: RestoreQueue skips arrivedAt for arrived customers)
+-- guards Wappi/Drive/Core.lua:1284 (cmp ==->~=: RestoreQueue skips arrivedAt for arrived customers)
 test("mutation b5 drive core: RestoreQueue sets arrivedAt when restoring an arrived rider", function()
 	local w, a, DR = setupDriver()
 	w:addBot("Dan Miller", { spot = "Undercity", acceptsInvites = true })

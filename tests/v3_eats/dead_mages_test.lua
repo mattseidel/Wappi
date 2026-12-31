@@ -14,7 +14,7 @@ local function say(S, name, o, how)
 	local text = S.b.W.Eats.EncodeBeacon({ on = o.on ~= false, faction = S.b.W.Faction(), water = o.water or 60, food = o.food or 40, fee = o.fee or 5000,
 		map = 1411, rank = 0, maxWater = 1, maxFood = 1 })
 	ok(text, "control: a beacon")
-	if how == "WHISPER" then S.w:inject(name, text, "WHISPER", S.b) else S.w:inject(name, text, "CHANNEL", S.b, "WUBER", S.b.W.CHANNEL) end
+	if how == "WHISPER" then S.w:inject(name, text, "WHISPER", S.b) else S.w:inject(name, text, "CHANNEL", S.b, "WAPPI", S.b.W.CHANNEL) end
 	S.w:advance(0.2)
 end
 local function lists(S, name)

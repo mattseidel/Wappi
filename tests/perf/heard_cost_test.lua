@@ -1,5 +1,5 @@
 -- tests/perf/heard_cost_test.lua: what a message costs that tells this client nothing new.
---   1. A D heard on WuberNet (or on the other faction's names) has no place in this faction's walk. The walk of 400 names was gone
+--   1. A D heard on WappiNet (or on the other faction's names) has no place in this faction's walk. The walk of 400 names was gone
 --      through for it at every such message; the answer is kept now, as it is for a name that has a place.
 --   2. A list of names (K) in which every name is listed already, waiting to be asked or too old to be asked: the long lists of known
 --      drivers and contacts decide nothing then, and are not made. A name that hangs on them still has them made, once.
@@ -20,7 +20,7 @@ test("heard cost: a channel name with no place in the walk is looked for once, n
 	local other = W.Faction() == "H" and "A" or "H"
 	local asked, real = 0, chan.Name
 	chan.Name = function(...) asked = asked + 1 return real(...) end
-	for _, name in ipairs({ "WuberNet", real(1, other), real(7, other) }) do
+	for _, name in ipairs({ "WappiNet", real(1, other), real(7, other) }) do
 		eq(slots.placeOf(name), nil, name .. " has no place here")
 		local once = asked
 		for _ = 1, 10 do eq(slots.placeOf(name), nil, name .. " still has none") end

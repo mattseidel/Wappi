@@ -1,9 +1,9 @@
--- Wuber Lab Bar, More, Network test (lab/WuberLabBar/NetTest.lua): the panel opens, every button runs without an
+-- Wappi Lab Bar, More, Network test (lab/WappiLabBar/NetTest.lua): the panel opens, every button runs without an
 -- error, and the lines are saved for the report.
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
 
-local BAR_DIR = H.root .. "/lab/WuberLabBar"
+local BAR_DIR = H.root .. "/lab/WappiLabBar"
 if not H.exists(BAR_DIR .. "/NetTest.lua") then
 	test("lab network test panel: not found (skipped)", function() end)
 	return
@@ -15,10 +15,10 @@ test("lab network test: every button runs, lines are saved, other channels' noti
 	T.settle(w)
 	local chunk = assert(loadfile(BAR_DIR .. "/NetTest.lua"))
 	setfenv(chunk, c.env)
-	chunk("WuberLabBar", {})
-	local P = c.env.WuberLabNetTest
+	chunk("WappiLabBar", {})
+	local P = c.env.WappiLabNetTest
 	P.Toggle()
-	ok(c.env.WuberLabNetTestFrame:IsShown(), "the panel opens")
+	ok(c.env.WappiLabNetTestFrame:IsShown(), "the panel opens")
 	local names = {}
 	for name in pairs(P.actions) do names[#names + 1] = name end
 	table.sort(names)
@@ -27,12 +27,12 @@ test("lab network test: every button runs, lines are saved, other channels' noti
 		ok(okRun, name .. ": " .. tostring(err))
 		w:advance(12)
 	end
-	local saved = c.env.WuberLabBarDB.netCheck
+	local saved = c.env.WappiLabBarDB.netCheck
 	ok(#saved > #names / 2, "lines are saved")
 	local before = #saved
 	c:fire("CHAT_MSG_CHANNEL_NOTICE", "YOU_JOINED", "", "", "1. General", "", 0, 1, 1, "General")
 	eq(#saved, before, "another channel's notice is not kept")
-	c:fire("CHAT_MSG_CHANNEL_NOTICE", "BANNED", "", "", "5. WuberCheckA", "", 0, 0, 5, "WuberCheckA")
+	c:fire("CHAT_MSG_CHANNEL_NOTICE", "BANNED", "", "", "5. WappiCheckA", "", 0, 0, 5, "WappiCheckA")
 	eq(#saved, before + 1, "a notice about the test channel is kept")
 	eq(#(c.errors or {}), 0, "no errors")
 end)

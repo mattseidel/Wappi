@@ -1,8 +1,8 @@
-"""The CurseForge zip: only the committed addon folder Wuber\\ (as Interface\\AddOns expects), from a git ref.
+"""The CurseForge zip: only the committed addon folder Wappi\\ (as Interface\\AddOns expects), from a git ref.
 
     python tools/make_release_zip.py --version 2.3.2 [git ref, default HEAD] <out.zip>
         THE release build (BRIEF21 S1): from master, which says "2.3.2-dev", stamps 2.3.2 into the ZIP's copy
-        only (## Version in Wuber/Wuber.toc, W.VERSION in Wuber/Core/Base.lua: see STAMPS). The checkout, the
+        only (## Version in Wappi/Wappi.toc, W.VERSION in Wappi/Core/Base.lua: see STAMPS). The checkout, the
         index and the branch are untouched (the stamped files go in as git objects through a temporary index).
         Refuses a number the ref doesn't say (master "2.3.3-dev" can't become 2.3.2). Every other entry is the
         bytes git archive makes from that commit, with its date, and the zip comment is its commit id.
@@ -12,16 +12,16 @@
     names one. Runs from anywhere in the repo: every git call runs at its root.
 
 Builds the zip with `git archive` (so only committed files, never a stray local file), then checks it:
-every entry is under Wuber/, nothing from lab, tests, tools or docs, Wuber/Wuber.toc says the expected
+every entry is under Wappi/, nothing from lab, tests, tools or docs, Wappi/Wappi.toc says the expected
 ## Version (and Core/Base.lua's W.VERSION says the same) and keeps ## X-Curse-Project-ID, and every
-file the TOC lists is in the zip. It also requires Wuber/LICENSE (the GNU GPL v3 text) in the zip and
+file the TOC lists is in the zip. It also requires Wappi/LICENSE (the GNU GPL v3 text) in the zip and
 `## X-License: GPL-3.0-only` in the TOC, and prints the licence line when it has built the zip.
 
 It REFUSES to build (exit 1, file:line:word on stderr) if any shipped file, the changelog
 (release/CHANGELOG-<version>.md, else the newest CHANGELOG-*.md; release/ is untracked, so it is looked for
 in this checkout and then in the main checkout when run from a worktree) or the CurseForge page text
-(wuber-curseforge-flat.html / -now.html in the folder $WUBER_CF_DIR names) holds a personal
-word (the list in the file $WUBER_PERSONAL_WORDS names; none when unset), an email address or a local path. Game character names in W.CREATOR are fine.
+(wappi-curseforge-flat.html / -now.html in the folder $WAPPI_CF_DIR names) holds a personal
+word (the list in the file $WAPPI_PERSONAL_WORDS names; none when unset), an email address or a local path. Game character names in W.CREATOR are fine.
 
     python tools/make_release_zip.py --check-only [git ref] [--changelog F] [--curseforge DIR]
         scans without building (default ref HEAD); same exit codes.
@@ -29,7 +29,7 @@ word (the list in the file $WUBER_PERSONAL_WORDS names; none when unset), an ema
     --smoke (with a build, not with --check-only): after the zip is written, unpack it into a new empty folder (in the
         system temp folder, left there for you to look at), run tools/zip-smoke.lua on it (every TOC carries the
         version, every listed file is there and compiles) and load the unpacked addon in the fake game
-        (tests/zipsmoke/zip_smoke_test.lua, WUBER_SMOKE_DIR). Any problem: exit 1. Needs lua5.1 (WUBER_LUA names another).
+        (tests/zipsmoke/zip_smoke_test.lua, WAPPI_SMOKE_DIR). Any problem: exit 1. Needs lua5.1 (WAPPI_LUA names another).
 """
 import glob
 import io
@@ -42,15 +42,15 @@ import sys
 import tempfile
 import zipfile
 
-# What goes into the zip: the addon without its features' own tests (Wuber/Features/<Name>/tests, docs/FEATURES.md). Left out
+# What goes into the zip: the addon without its features' own tests (Wappi/Features/<Name>/tests, docs/FEATURES.md). Left out
 # here and not with export-ignore in .gitattributes: that would hide them from the scrub checks too, which read a git archive.
-SHIPPED = ("Wuber", ":(exclude,glob)Wuber/Features/*/tests/**")
+SHIPPED = ("Wappi", ":(exclude,glob)Wappi/Features/*/tests/**")
 
 # Personal words are NOT kept in this file: they come from the optional file named by the environment variable
-# WUBER_PERSONAL_WORDS (one word per line; blank lines and # lines are ignored). Without that file only the
+# WAPPI_PERSONAL_WORDS (one word per line; blank lines and # lines are ignored). Without that file only the
 # generic checks run (e-mail addresses, drive-letter paths, Users folders). Whole words, case-insensitive.
 def load_personal_words(path=None):
-    path = path or os.environ.get("WUBER_PERSONAL_WORDS")
+    path = path or os.environ.get("WAPPI_PERSONAL_WORDS")
     if not path or not os.path.isfile(path):
         return []
     with open(path, encoding="utf-8") as f:
@@ -69,13 +69,13 @@ _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
 # Drive-letter paths and Users folders (either slash, also doubled backslashes), and the git-bash drive forms.
 _PATH_RE = re.compile(r"(?<![A-Za-z0-9])(?:[Ff]:[\\/]|[Cc]:[\\/]+Users)|(?<![A-Za-z0-9_./-])/(?:[fF]/|[cC]/Users)", re.I)
 _TEXT_EXT = re.compile(r"\.(lua|toc|xml|txt|md|html?|json|cfg)$", re.I)
-CF_FILES = ["wuber-curseforge-flat.html", "wuber-curseforge-now.html"]
+CF_FILES = ["wappi-curseforge-flat.html", "wappi-curseforge-now.html"]
 
 # What a release build changes in the zip's copy (all that differed between master and release-2.3.2):
 # (path in the repo, pattern whose group 2 is the version). Each must match exactly once.
 STAMPS = [
-    ("Wuber/Wuber.toc", re.compile(r"^(## Version: *)(\S+)", re.M)),
-    ("Wuber/Core/Base.lua", re.compile(r'^(W\.VERSION = ")([^"\r\n]*)(")', re.M)),
+    ("Wappi/Wappi.toc", re.compile(r"^(## Version: *)(\S+)", re.M)),
+    ("Wappi/Core/Base.lua", re.compile(r'^(W\.VERSION = ")([^"\r\n]*)(")', re.M)),
 ]
 _VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
 
@@ -116,7 +116,7 @@ def source_version(path, text):
 
 
 def stamped_archive(ref, version):
-    """git archive bytes of ref's Wuber/ with the version stamped into STAMPS' files."""
+    """git archive bytes of ref's Wappi/ with the version stamped into STAMPS' files."""
     commit = git("rev-parse", "--verify", ref + "^{commit}").decode().strip()
     ctime = git("log", "-1", "--format=%ct", commit).decode().strip()
     with tempfile.TemporaryDirectory() as d:
@@ -220,7 +220,7 @@ def scan_extras(roots, want, changelog=None, cf_dir=None):
         changelog = find_changelog(roots, want)
     scan_extras.changelog = changelog
     files = [changelog] if changelog else []
-    cf_dir = cf_dir or os.environ.get("WUBER_CF_DIR")
+    cf_dir = cf_dir or os.environ.get("WAPPI_CF_DIR")
     files += [os.path.join(cf_dir, f) for f in CF_FILES] if cf_dir else []
     for f in files:
         if os.path.exists(f):
@@ -232,10 +232,10 @@ def scan_extras(roots, want, changelog=None, cf_dir=None):
 def smoke_zip(data, version=None, root=None):
     """Unpack the zip bytes into a new empty folder, smoke-check it with Lua, return (folder, problems list)."""
     root = root or ROOT or repo_root()
-    lua = os.environ.get("WUBER_LUA") or os.environ.get("LUA") or "lua5.1"
+    lua = os.environ.get("WAPPI_LUA") or os.environ.get("LUA") or "lua5.1"
     if shutil.which(lua) is None:
-        fail("--smoke needs a Lua 5.1: %s was not found (set WUBER_LUA to its full path)" % lua)
-    folder = tempfile.mkdtemp(prefix="wuber-zip-smoke-")
+        fail("--smoke needs a Lua 5.1: %s was not found (set WAPPI_LUA to its full path)" % lua)
+    folder = tempfile.mkdtemp(prefix="wappi-zip-smoke-")
     zipfile.ZipFile(io.BytesIO(data)).extractall(folder)
     problems = []
     cmd = [lua, os.path.join(root, "tools", "zip-smoke.lua"), folder] + ([version] if version else [])
@@ -243,7 +243,7 @@ def smoke_zip(data, version=None, root=None):
     if r.returncode != 0:
         problems += [l for l in (r.stdout + r.stderr).splitlines() if l.strip()]
     else:
-        env = dict(os.environ, WUBER_SMOKE_DIR=folder, WUBER_SMOKE_VERSION=version or "")
+        env = dict(os.environ, WAPPI_SMOKE_DIR=folder, WAPPI_SMOKE_VERSION=version or "")
         r = subprocess.run([lua, os.path.join(root, "tests", "run.lua"), "--files=zipsmoke/zip_smoke_test", "zip smoke live"], capture_output=True,
                            text=True, cwd=root, env=env)
         out = r.stdout + r.stderr
@@ -314,43 +314,43 @@ def main():
         print("%s: clean (no personal words, emails or local paths)" % ref)
         return
     names = [n for n in z.namelist() if not n.endswith("/")]
-    bad = [n for n in names if not n.startswith("Wuber/") or re.search(r"(^|/)(tests?|tools|lab|docs)/|\.md$", n, re.I)]
+    bad = [n for n in names if not n.startswith("Wappi/") or re.search(r"(^|/)(tests?|tools|lab|docs)/|\.md$", n, re.I)]
     if bad:
         fail("not addon files: %s" % bad[:10])
     if any("ritual" in n.lower() for n in names):
         fail("a file name says ritual")
-    toc = z.read("Wuber/Wuber.toc").decode("utf-8")
+    toc = z.read("Wappi/Wappi.toc").decode("utf-8")
     m = re.search(r"^## Version: *(\S+)", toc, re.M)
     if not m:
-        fail("Wuber/Wuber.toc has no ## Version")
+        fail("Wappi/Wappi.toc has no ## Version")
     ver = m.group(1)
     if want and ver != want:
         fail("TOC says %s, wanted %s" % (ver, want))
-    base = source_version("Wuber/Core/Base.lua", z.read("Wuber/Core/Base.lua").decode("utf-8")) \
-        if "Wuber/Core/Base.lua" in names else None
+    base = source_version("Wappi/Core/Base.lua", z.read("Wappi/Core/Base.lua").decode("utf-8")) \
+        if "Wappi/Core/Base.lua" in names else None
     if base != ver:
-        fail("Wuber/Core/Base.lua says W.VERSION %s, the TOC %s" % (base, ver))
+        fail("Wappi/Core/Base.lua says W.VERSION %s, the TOC %s" % (base, ver))
     if not re.search(r"^## X-Curse-Project-ID: *1813140\s*$", toc, re.M):
         fail("X-Curse-Project-ID missing")
     # the one-line marker of a test install (tools/test-build.py) must never be published
-    if re.search(r"^## *X-Wuber-Test-Build:", toc, re.M):
-        fail("Wuber/Wuber.toc carries the test-build marker (X-Wuber-Test-Build): a published zip never has it")
-    # the licence (GPL-3.0-only): the zip carries its text as Wuber/LICENSE and the TOC names it
-    if "Wuber/LICENSE" not in names:
-        fail("Wuber/LICENSE is missing from the zip (the GPL-3.0 text must ship)")
-    lic = z.read("Wuber/LICENSE").decode("utf-8", "replace")
+    if re.search(r"^## *X-Wappi-Test-Build:", toc, re.M):
+        fail("Wappi/Wappi.toc carries the test-build marker (X-Wappi-Test-Build): a published zip never has it")
+    # the licence (GPL-3.0-only): the zip carries its text as Wappi/LICENSE and the TOC names it
+    if "Wappi/LICENSE" not in names:
+        fail("Wappi/LICENSE is missing from the zip (the GPL-3.0 text must ship)")
+    lic = z.read("Wappi/LICENSE").decode("utf-8", "replace")
     if "GNU GENERAL PUBLIC LICENSE" not in lic or "Version 3, 29 June 2007" not in lic:
-        fail("Wuber/LICENSE is not the GNU GPL version 3 text")
+        fail("Wappi/LICENSE is not the GNU GPL version 3 text")
     if not re.search(r"^## X-License: *GPL-3\.0-only\s*$", toc, re.M):
-        fail("Wuber/Wuber.toc has no '## X-License: GPL-3.0-only'")
+        fail("Wappi/Wappi.toc has no '## X-License: GPL-3.0-only'")
     listed = [l.strip() for l in toc.splitlines() if l.strip() and not l.startswith("#")]
-    missing = [l for l in listed if "Wuber/" + l.replace("\\", "/") not in names]
+    missing = [l for l in listed if "Wappi/" + l.replace("\\", "/") not in names]
     if missing:
         fail("TOC files missing from the zip: %s" % missing)
-    # Wuber/Bindings.xml (the game's Key Bindings list) is loaded by the game itself: it must ship, and the TOC must not
+    # Wappi/Bindings.xml (the game's Key Bindings list) is loaded by the game itself: it must ship, and the TOC must not
     # list it (a listed copy registers twice)
-    if "Wuber/Bindings.xml" not in names:
-        fail("Wuber/Bindings.xml is missing from the zip")
+    if "Wappi/Bindings.xml" not in names:
+        fail("Wappi/Bindings.xml is missing from the zip")
     if any(l.replace("\\", "/").lower().endswith("bindings.xml") for l in listed):
         fail("the TOC lists Bindings.xml: the game loads it by itself")
     with open(out, "wb") as f:
@@ -360,10 +360,10 @@ def main():
         if problems:
             fail("SMOKE FAILED on %s (unpacked in %s):\n  %s" % (out, folder, "\n  ".join(problems)))
         print("smoke: the unpacked zip (%s) loads in the fake game and every TOC says %s" % (folder, ver))
-    print("%s: %d files, %.1f KB, Wuber/Wuber.toc ## Version: %s%s, %d TOC files all present; changelog scanned: %s"
+    print("%s: %d files, %.1f KB, Wappi/Wappi.toc ## Version: %s%s, %d TOC files all present; changelog scanned: %s"
           % (out, len(names), len(data) / 1024, ver, " (stamped into the zip only)" if version else "", len(listed),
              getattr(scan_extras, "changelog", None) or "none found"))
-    print("licence: GPL-3.0-only (Wuber/LICENSE in the zip, ## X-License in the TOC)")
+    print("licence: GPL-3.0-only (Wappi/LICENSE in the zip, ## X-License in the TOC)")
 
 if __name__ == "__main__":
     main()

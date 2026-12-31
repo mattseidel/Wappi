@@ -1,4 +1,4 @@
--- 2.9.10: Wuber's own cards no longer come up by themselves, and one Christmas line a year in the player's own chat window. Version 3
+-- 2.9.10: Wappi's own cards no longer come up by themselves, and one Christmas line a year in the player's own chat window. Version 3
 -- has none of those cards nor their switches, so 2.9.10's own way (W.NO_POPUPS, UI.Gone) is not in it: this file proves that a player who
 -- comes from 2.9.10 finds the same quiet, and that rides, payments, the crew and the flight map's card may come as before.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "2910 no pop-ups"
@@ -8,9 +8,9 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function from2910(more)
 	local saved = { coach = true, popupsOff = true, tipsOn = false, weeklyRecap = false, newsCard = false, midFlight = false, mageTip = false, eatsOffers = false }
 	for k, v in pairs(more or {}) do saved[k] = v end
-	return { saved = { Wuber = saved } }
+	return { saved = { Wappi = saved } }
 end
-local LINE = "Happy Christmas from Wuber!"
+local LINE = "Happy Christmas from Wappi!"
 
 local function world(o)
 	o = o or {}
@@ -45,11 +45,11 @@ test("2910 no pop-ups: a ride, a payment, the crew and the flight map's card may
 end)
 
 test("2910 no pop-ups: ten minutes with the window shut, open and shut again: no card of these is on screen", function()
-	for _, o in ipairs({ { saved = { Wuber = { coach = true, tipsOn = true, weeklyRecap = true, newsCard = true, eatsOffers = true } } }, from2910() }) do
+	for _, o in ipairs({ { saved = { Wappi = { coach = true, tipsOn = true, weeklyRecap = true, newsCard = true, eatsOffers = true } } }, from2910() }) do
 		local w, r, W, UI = world(o)
 		local function none(when)
-			for _, name in ipairs({ "WuberNextStopCard", "WuberHelperNudgeCard", "WuberGetHelperCard", "WuberNewsCard", "WuberWeeklyCard", "WuberHourCard",
-				"WuberInFlight", "WuberTipCard", "WuberMageTipCard", "WuberEatsOfferCard", "WuberSizeCard", "WuberFrontDoorCard" }) do
+			for _, name in ipairs({ "WappiNextStopCard", "WappiHelperNudgeCard", "WappiGetHelperCard", "WappiNewsCard", "WappiWeeklyCard", "WappiHourCard",
+				"WappiInFlight", "WappiTipCard", "WappiMageTipCard", "WappiEatsOfferCard", "WappiSizeCard", "WappiFrontDoorCard" }) do
 				local f = r.env[name]
 				ok(not (f and f:IsShown()), name .. " " .. when)
 			end
@@ -64,10 +64,10 @@ test("2910 no pop-ups: ten minutes with the window shut, open and shut again: no
 end)
 
 test("2910 no pop-ups: there is no What's new card, whatever was seen last", function()
-	local w, r, W = world({ saved = { Wuber = { coach = true, newsSeen = "2.9.9" } } })
+	local w, r, W = world({ saved = { Wappi = { coach = true, newsSeen = "2.9.9" } } })
 	eq(W.modules["UI.WhatsNew"], nil, "the card's code is gone")
 	w:advance(60)
-	eq(r.env.WuberNewsCard, nil)
+	eq(r.env.WappiNewsCard, nil)
 	T.clean(w)
 end)
 
@@ -100,7 +100,7 @@ test("2910 Christmas line: said by itself some seconds after the login, and not 
 	for _, case in ipairs({ { nil, 1 }, { ts - 3600, 0 } }) do
 		local w = T.newWorld()
 		local said = 0
-		local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wuber = { coach = true, xmasSaid = case[1] } }, prepare = function(env)
+		local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wappi = { coach = true, xmasSaid = case[1] } }, prepare = function(env)
 			env.GetServerTime = function() return ts end
 			env.date = function(fmt, t) return os.date(fmt, t or ts) end
 		end })

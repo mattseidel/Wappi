@@ -26,7 +26,7 @@ for _, page in ipairs(X.PAGES) do
 					second = { price = 10200, state = "busy", spot = page.tiles and C.LONG_SPOT or nil } })
 				page.open(S)
 				-- (the place's page only says another price: its words change and none grows)
-				C.holdsStill(S, X.button(S), S.env.WuberRequestButton, way, function() grow(page, S) end, function() return #C.sent(S).asks == 1 end, page.id == "place")
+				C.holdsStill(S, X.button(S), S.env.WappiRequestButton, way, function() grow(page, S) end, function() return #C.sent(S).asks == 1 end, page.id == "place")
 			end
 			test(name, body)
 		end

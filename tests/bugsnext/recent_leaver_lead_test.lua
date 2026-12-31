@@ -1,4 +1,4 @@
--- Issue #767 (Wuber/Drive/Queue.lua): a customer who recently left the group (or declined an invite)
+-- Issue #767 (Wappi/Drive/Queue.lua): a customer who recently left the group (or declined an invite)
 -- before receiving their summon (DR.leftEarly, 30-minute window) is held as a lead requiring manual
 -- invitation on subsequent automatic requests, without clearing DR.leftEarly when creating a lead.
 -- (3.0.0) Their own whisper is forgiven the first time in that window: it may have been a slip. The second time holds as before.

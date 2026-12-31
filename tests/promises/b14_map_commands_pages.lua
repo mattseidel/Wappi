@@ -30,7 +30,7 @@ return function(Hunt)
 		id = "b14map.route_on_panel_clipped_hides_dest_ring",
 		area = "MapRoute",
 		text = "When a panel route's destination lies outside the panel bounds, the clipped route draws without showing the destination ring.",
-		source = "Wuber/UI/Map/Route.lua:148-160,302-331",
+		source = "Wappi/UI/Map/Route.lua:148-160,302-331",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -55,7 +55,7 @@ return function(Hunt)
 		id = "b14map.prominence_ranks_cheaper_open_driver_higher",
 		area = "MapBase",
 		text = "Map.Base Prominence gives a cheaper open driver a higher glow than a pricier open driver, and <= 0.15 to a paused non-creator.",
-		source = "Wuber/UI/Map/Base.lua:381-411",
+		source = "Wappi/UI/Map/Base.lua:381-411",
 		kind = "scenario",
 		check = function(ctx)
 			local Base = ctx:mod("UI.Map.Base")
@@ -87,7 +87,7 @@ return function(Hunt)
 		id = "b14map.drivers_excludes_hidden_drivers",
 		area = "MapBase",
 		text = "Map.Base Drivers excludes any driver whose key is marked in W.db.hidden.",
-		source = "Wuber/UI/Map/Base.lua:330-357",
+		source = "Wappi/UI/Map/Base.lua:330-357",
 		kind = "scenario",
 		check = function(ctx)
 			local Base = ctx:mod("UI.Map.Base")
@@ -116,7 +116,7 @@ return function(Hunt)
 		id = "b14map.chosen_falls_back_to_focus_when_idle",
 		area = "MapBase",
 		text = "When no ride is active, Map.Base Chosen returns M.focus only if that driver exists in W.drivers.",
-		source = "Wuber/UI/Map/Base.lua:446-451",
+		source = "Wappi/UI/Map/Base.lua:446-451",
 		kind = "scenario",
 		when = function(sit) return sit.ride == "none" end,
 		check = function(ctx)
@@ -151,24 +151,24 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b14cmd.price_sets_fare_and_prints_confirmation",
 		area = "Commands",
-		text = "Typing /wuber price <fare> updates your fare and prints the new price in chat.",
-		source = "Wuber/UI/Commands.lua:137-167",
+		text = "Typing /wappi price <fare> updates your fare and prints the new price in chat.",
+		source = "Wappi/UI/Commands.lua:137-167",
 		kind = "scenario",
 		check = function(ctx)
 			if ctx.W.Provider() then ctx:na("external provider sets price") end
 			local c = ctx.W.Char()
 			local oldPrice = c.price
 			local n = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber price 1g 75s")
-			ctx:note("/wuber price 1g 75s")
+			ctx.me:slash("/wappi price 1g 75s")
+			ctx:note("/wappi price 1g 75s")
 			ctx:advance(0.2)
 			local newPrice = c.price
 			c.price = oldPrice
 			if newPrice ~= 17500 then
-				ctx:fail("Typing /wuber price 1g 75s did not update W.Char().price to 17500.", "got=" .. tostring(newPrice))
+				ctx:fail("Typing /wappi price 1g 75s did not update W.Char().price to 17500.", "got=" .. tostring(newPrice))
 			end
 			if not chatHas(ctx, n, "Your price is now ") then
-				ctx:fail("Typing /wuber price 1g 75s did not print the new price confirmation.", lastChat(ctx))
+				ctx:fail("Typing /wappi price 1g 75s did not print the new price confirmation.", lastChat(ctx))
 			end
 		end,
 	}
@@ -176,22 +176,22 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b14cmd.price_without_arg_prints_current_fare",
 		area = "Commands",
-		text = "Typing /wuber price with no argument prints your current price without changing it.",
-		source = "Wuber/UI/Commands.lua:144-147",
+		text = "Typing /wappi price with no argument prints your current price without changing it.",
+		source = "Wappi/UI/Commands.lua:144-147",
 		kind = "scenario",
 		check = function(ctx)
 			if ctx.W.Provider() then ctx:na("external provider sets price") end
 			local c = ctx.W.Char()
 			local before = c.price
 			local n = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber price")
-			ctx:note("/wuber price")
+			ctx.me:slash("/wappi price")
+			ctx:note("/wappi price")
 			ctx:advance(0.2)
 			if c.price ~= before then
-				ctx:fail("Typing /wuber price without an argument changed the saved price.", "after=" .. tostring(c.price))
+				ctx:fail("Typing /wappi price without an argument changed the saved price.", "after=" .. tostring(c.price))
 			end
 			if not chatHas(ctx, n, "Your price is ") then
-				ctx:fail("Typing /wuber price without an argument did not print the current price.", lastChat(ctx))
+				ctx:fail("Typing /wappi price without an argument did not print the current price.", lastChat(ctx))
 			end
 		end,
 	}
@@ -199,24 +199,24 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b14cmd.price_rejects_invalid_and_too_high",
 		area = "Commands",
-		text = "Typing /wuber price with invalid text or over the maximum fare rejects the input and keeps the current fare.",
-		source = "Wuber/UI/Commands.lua:148-160",
+		text = "Typing /wappi price with invalid text or over the maximum fare rejects the input and keeps the current fare.",
+		source = "Wappi/UI/Commands.lua:148-160",
 		kind = "scenario",
 		check = function(ctx)
 			if ctx.W.Provider() then ctx:na("external provider sets price") end
 			local c = ctx.W.Char()
 			local before = c.price
 			local n1 = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber price abc")
+			ctx.me:slash("/wappi price abc")
 			ctx:advance(0.2)
 			if c.price ~= before or not chatHas(ctx, n1, "That isn't a price.") then
-				ctx:fail("Invalid /wuber price input was not rejected with the expected message.", lastChat(ctx))
+				ctx:fail("Invalid /wappi price input was not rejected with the expected message.", lastChat(ctx))
 			end
 			local n2 = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber price 10000g")
+			ctx.me:slash("/wappi price 10000g")
 			ctx:advance(0.2)
-			if c.price ~= before or not chatHas(ctx, n2, "The highest fare on Wuber is ") then
-				ctx:fail("Over-max /wuber price input was not rejected with the max fare message.", lastChat(ctx))
+			if c.price ~= before or not chatHas(ctx, n2, "The highest fare on Wappi is ") then
+				ctx:fail("Over-max /wappi price input was not rejected with the max fare message.", lastChat(ctx))
 			end
 		end,
 	}
@@ -224,16 +224,16 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b14cmd.status_prints_summary_lines",
 		area = "Commands",
-		text = "Typing /wuber status prints version, driving state, and message counts in chat.",
-		source = "Wuber/UI/Commands.lua:255-284",
+		text = "Typing /wappi status prints version, driving state, and message counts in chat.",
+		source = "Wappi/UI/Commands.lua:255-284",
 		kind = "scenario",
 		check = function(ctx)
 			local n = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber status")
-			ctx:note("/wuber status")
+			ctx.me:slash("/wappi status")
+			ctx:note("/wappi status")
 			ctx:advance(0.2)
 			if not chatHas(ctx, n, "version ") or not chatHas(ctx, n, "Driving:") or not chatHas(ctx, n, "Messages:") then
-				ctx:fail("Typing /wuber status did not print version, driving, and message summary lines.", lastChat(ctx))
+				ctx:fail("Typing /wappi status did not print version, driving, and message summary lines.", lastChat(ctx))
 			end
 		end,
 	}
@@ -241,19 +241,19 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b14cmd.ping_prints_result_or_cooldown",
 		area = "Commands",
-		text = "Typing /wuber ping reports either that drivers were pinged, offline status, or the remaining cooldown.",
-		source = "Wuber/UI/Commands.lua:169-178",
+		text = "Typing /wappi ping reports either that drivers were pinged, offline status, or the remaining cooldown.",
+		source = "Wappi/UI/Commands.lua:169-178",
 		kind = "scenario",
 		check = function(ctx)
 			local n = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber ping")
-			ctx:note("/wuber ping")
+			ctx.me:slash("/wappi ping")
+			ctx:note("/wappi ping")
 			ctx:advance(0.2)
 			local ok = chatHas(ctx, n, "Drivers have been asked to check in.")
-				or chatHas(ctx, n, "Wuber can't send messages right now.")
+				or chatHas(ctx, n, "Wappi can't send messages right now.")
 				or chatHas(ctx, n, "before asking again.")
 			if not ok then
-				ctx:fail("Typing /wuber ping did not print a known ping status line.", lastChat(ctx))
+				ctx:fail("Typing /wappi ping did not print a known ping status line.", lastChat(ctx))
 			end
 		end,
 	}
@@ -261,22 +261,22 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b14cmd.updates_without_arg_prints_without_changing",
 		area = "Commands",
-		text = "Typing /wuber updates with no argument prints the current Update notes state without toggling it.",
-		source = "Wuber/UI/Commands.lua:208-216",
+		text = "Typing /wappi updates with no argument prints the current Update notes state without toggling it.",
+		source = "Wappi/UI/Commands.lua:208-216",
 		kind = "scenario",
 		check = function(ctx)
 			local db = ctx.W.db or ctx.W.InitDB()
 			local before = db.updateNotes ~= false
 			local n = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber updates")
-			ctx:note("/wuber updates")
+			ctx.me:slash("/wappi updates")
+			ctx:note("/wappi updates")
 			ctx:advance(0.2)
 			local after = db.updateNotes ~= false
 			if after ~= before then
-				ctx:fail("Typing /wuber updates without an argument changed updateNotes.", "before=" .. tostring(before))
+				ctx:fail("Typing /wappi updates without an argument changed updateNotes.", "before=" .. tostring(before))
 			end
 			if not chatHas(ctx, n, "Update notes: " .. (after and "on" or "off") .. ".") then
-				ctx:fail("Typing /wuber updates did not print the current Update notes state.", lastChat(ctx))
+				ctx:fail("Typing /wappi updates did not print the current Update notes state.", lastChat(ctx))
 			end
 		end,
 	}
@@ -289,7 +289,7 @@ return function(Hunt)
 		id = "b14sea.arrow_points_left_when_edge_left_of_start",
 		area = "SeaRoute",
 		text = "When the continent cut edge is to the left of the route start, SeaRoute.Arrow points left (dir = -1) with at least GAP length.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:56-71",
+		source = "Wappi/UI/Rider/SeaRoute.lua:56-71",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = ctx:mod("UI.Rider.SeaRoute")
@@ -308,7 +308,7 @@ return function(Hunt)
 		id = "b14sea.draw_below_anchors_label_under_arrow",
 		area = "SeaRoute",
 		text = "When spec.below is true, SeaRoute.Draw anchors the label below the arrow line instead of above it.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:124-130",
+		source = "Wappi/UI/Rider/SeaRoute.lua:124-130",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = ctx:mod("UI.Rider.SeaRoute")
@@ -335,7 +335,7 @@ return function(Hunt)
 		id = "b14home.dock_and_undock_restore_panel_state",
 		area = "HomeMap",
 		text = "HomeMap.Dock moves a map panel into a side holder, and HomeMap.Undock restores its original parent, size, and shown state.",
-		source = "Wuber/UI/Rider/HomeMap.lua:565-624",
+		source = "Wappi/UI/Rider/HomeMap.lua:565-624",
 		kind = "scenario",
 		check = function(ctx)
 			local HM = ctx:mod("UI.Rider.HomeMap")
@@ -364,7 +364,7 @@ return function(Hunt)
 		id = "b14pages.section_ranges_orders_visible_sections",
 		area = "SettingsPages",
 		text = "When Settings is open, Pages.sectionRanges lists visible sections in SECTIONS order with non-negative heights.",
-		source = "Wuber/UI/Settings/Pages.lua:267-298",
+		source = "Wappi/UI/Settings/Pages.lua:267-298",
 		kind = "scenario",
 		needs = { phone = "closed", tipsOn = "off" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -399,7 +399,7 @@ return function(Hunt)
 		id = "b14pages.place_para_wraps_long_text_in_narrow_room",
 		area = "SettingsPages",
 		text = "Settings.Pages placePara wraps a long paragraph into multiple lines and sets its height to fit.",
-		source = "Wuber/UI/Settings/Pages.lua:126-148,206-221",
+		source = "Wappi/UI/Settings/Pages.lua:126-148,206-221",
 		kind = "scenario",
 		check = function(ctx)
 			local P = ctx:mod("UI.Settings.Pages")

@@ -3,18 +3,18 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local ANA, BEA, DAN, EVE, FAY = "Ana Smith", "Bea Lock", "Dan Miller", "Eve Stone", "Fay Brook"
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 
--- crew facts travel on the WUBERT prefix: DROP~1~<rider> tells every crew window to forget that rider
+-- crew facts travel on the WAPPIT prefix: DROP~1~<rider> tells every crew window to forget that rider
 local function drops(w, from)
 	local out = {}
 	for i = (from or 0) + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBERT" and e.result == 0 and e.text:match("^DROP~") then out[#out + 1] = e.text end
+		if e.prefix == "WAPPIT" and e.result == 0 and e.text:match("^DROP~") then out[#out + 1] = e.text end
 	end
 	return out
 end
 
 local function saved(me, captain, crew)
-	return { Wuber = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+	return { Wappi = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 end
 
 -- the rows as a window sees them: order (by rank), state and price

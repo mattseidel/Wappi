@@ -1,23 +1,23 @@
 #!/bin/bash
 # Helpers sourced by tools/suite-par.sh: a machine-wide queue for full suites, a result cache, the shard count.
 # Nothing here kills a process; a stale lock is moved aside, never deleted by name.
-#   WUBER_SUITE_LOCK   folder shared by every checkout on the PC. Unset = no queue (one run per tree only).
+#   WAPPI_SUITE_LOCK   folder shared by every checkout on the PC. Unset = no queue (one run per tree only).
 #                      Holds "held.<pid>" (one file per running suite: "<pid> <start epoch>"; the old single "held" counts as
-#                      one taken slot) and "wait.<pid>" (queued suites). Up to WUBER_SUITE_SLOTS (default 3) run at once.
+#                      one taken slot) and "wait.<pid>" (queued suites). Up to WAPPI_SUITE_SLOTS (default 3) run at once.
 #                      Stale = dead pid (kill -0, works from PowerShell and Git Bash) or older than 60 minutes.
-#   slots.txt          optional file in the lock folder holding a number 1-8: it wins over WUBER_SUITE_SLOTS and is re-read at every wait poll.
-#   WUBER_SUITE_SLOTS  how many full suites may run at once (default 3; 8 shards each fit this PC's 90% CPU cap).
-#   WUBER_SUITE_WAIT_MAX  seconds to wait in line before running anyway (default 2700 = 45 min).
-#   WUBER_SUITE_POLL   seconds between lock checks (default 5).
-#   WUBER_SUITE_CACHE  folder for the "this code already passed" files (default tests/out/cache of the tree). Key = git tree hash of the
+#   slots.txt          optional file in the lock folder holding a number 1-8: it wins over WAPPI_SUITE_SLOTS and is re-read at every wait poll.
+#   WAPPI_SUITE_SLOTS  how many full suites may run at once (default 3; 8 shards each fit this PC's 90% CPU cap).
+#   WAPPI_SUITE_WAIT_MAX  seconds to wait in line before running anyway (default 2700 = 45 min).
+#   WAPPI_SUITE_POLL   seconds between lock checks (default 5).
+#   WAPPI_SUITE_CACHE  folder for the "this code already passed" files (default tests/out/cache of the tree). Key = git tree hash of the
 #                      working tree + sha256 of the lua5.1 executable + run.lua arguments (suite_key); never used for --fresh/--force/judged runs.
-#   WUBER_CORES        core count to use instead of nproc / NUMBER_OF_PROCESSORS.
+#   WAPPI_CORES        core count to use instead of nproc / NUMBER_OF_PROCESSORS.
 
 suite_pid_alive() { [[ "$1" =~ ^[0-9]+$ ]] && kill -0 "$1" 2>/dev/null; }
 
 # cores of this machine, at most 16 (4 when it cannot be told)
 suite_cores() {
-  local c="${WUBER_CORES:-}"
+  local c="${WAPPI_CORES:-}"
   [ -n "$c" ] || c=$(nproc 2>/dev/null)
   [[ "$c" =~ ^[0-9]+$ ]] || c="${NUMBER_OF_PROCESSORS:-}"
   if ! [[ "$c" =~ ^[0-9]+$ ]] || [ "$c" -lt 1 ]; then c=4; fi
@@ -28,8 +28,8 @@ suite_cores() {
 # how many OTHER suites (running or queued, live pid) the lock folder shows
 suite_others() {
   local n=0 f p
-  [ -n "$WUBER_SUITE_LOCK" ] || { echo 0; return; }
-  for f in "$WUBER_SUITE_LOCK"/held "$WUBER_SUITE_LOCK"/held.[0-9]* "$WUBER_SUITE_LOCK"/wait.*; do
+  [ -n "$WAPPI_SUITE_LOCK" ] || { echo 0; return; }
+  for f in "$WAPPI_SUITE_LOCK"/held "$WAPPI_SUITE_LOCK"/held.[0-9]* "$WAPPI_SUITE_LOCK"/wait.*; do
     [ -f "$f" ] || continue
     p=""; read -r p _ < "$f"
     [ "$p" = "$$" ] && continue
@@ -45,19 +45,19 @@ suite_default_shards() {
   echo "$c"
 }
 
-# --- slot lock: up to WUBER_SUITE_SLOTS (default 3) full suites at once ---
+# --- slot lock: up to WAPPI_SUITE_SLOTS (default 3) full suites at once ---
 # Each holder owns a file held.<pid> ("<pid> <start epoch>") in the lock folder. The old single file "held" (older
 # copies of this script) counts as one taken slot. The count-and-take step runs under a short mutex file, slots.mutex.
-# Order: "$WUBER_SUITE_LOCK/slots.txt" (a number 1-8; re-read at every wait poll, so a running queue picks up a change) wins,
-# then WUBER_SUITE_SLOTS, then 3. A value outside 1-8 or not a number in the file is ignored.
+# Order: "$WAPPI_SUITE_LOCK/slots.txt" (a number 1-8; re-read at every wait poll, so a running queue picks up a change) wins,
+# then WAPPI_SUITE_SLOTS, then 3. A value outside 1-8 or not a number in the file is ignored.
 suite_slots() {
   local s="" v=""
-  if [ -n "$WUBER_SUITE_LOCK" ] && [ -f "$WUBER_SUITE_LOCK/slots.txt" ]; then
-    read -r v _ < "$WUBER_SUITE_LOCK/slots.txt" 2>/dev/null
+  if [ -n "$WAPPI_SUITE_LOCK" ] && [ -f "$WAPPI_SUITE_LOCK/slots.txt" ]; then
+    read -r v _ < "$WAPPI_SUITE_LOCK/slots.txt" 2>/dev/null
     v="${v//$'\r'/}"
     if [[ "$v" =~ ^[0-9]+$ ]] && [ "${#v}" -le 2 ] && [ "$((10#$v))" -ge 1 ] && [ "$((10#$v))" -le 8 ]; then echo "$((10#$v))"; return; fi
   fi
-  s="${WUBER_SUITE_SLOTS:-3}"
+  s="${WAPPI_SUITE_SLOTS:-3}"
   { [[ "$s" =~ ^[0-9]+$ ]] && [ "$s" -ge 1 ]; } || s=3
   echo "$s"
 }
@@ -76,7 +76,7 @@ suite_holder_stale() {
 
 # short mutex around count-and-take; a mutex file older than 30 s is moved aside
 suite_mutex_take() {
-  local m="$WUBER_SUITE_LOCK/slots.mutex" mt now i
+  local m="$WAPPI_SUITE_LOCK/slots.mutex" mt now i
   for i in 1 2 3 4 5 6 7 8 9 10; do
     if ( set -C; echo "$$ $(date +%s)" > "$m" ) 2>/dev/null; then return 0; fi
     now=$(date +%s); mt=$(stat -c %Y "$m" 2>/dev/null || echo "$now")
@@ -85,25 +85,25 @@ suite_mutex_take() {
   done
   return 1
 }
-suite_mutex_free() { local p=""; read -r p _ < "$WUBER_SUITE_LOCK/slots.mutex" 2>/dev/null; [ "$p" = "$$" ] && rm -f "$WUBER_SUITE_LOCK/slots.mutex"; }
+suite_mutex_free() { local p=""; read -r p _ < "$WAPPI_SUITE_LOCK/slots.mutex" 2>/dev/null; [ "$p" = "$$" ] && rm -f "$WAPPI_SUITE_LOCK/slots.mutex"; }
 
 SUITE_HELD=0
 # wait in line for a free slot; after the wait cap run anyway
 suite_lock_acquire() {
-  [ -n "$WUBER_SUITE_LOCK" ] || return 0
-  mkdir -p "$WUBER_SUITE_LOCK" 2>/dev/null && [ -d "$WUBER_SUITE_LOCK" ] && [ -w "$WUBER_SUITE_LOCK" ] || { echo "suite-par: ERROR: cannot use WUBER_SUITE_LOCK=$WUBER_SUITE_LOCK (not a writable folder); refusing to run without the lock" >&2; return 2; }
-  local mine="$WUBER_SUITE_LOCK/held.$$" waitf="$WUBER_SUITE_LOCK/wait.$$" slots
-  local start=$SECONDS max="${WUBER_SUITE_WAIT_MAX:-2700}" poll="${WUBER_SUITE_POLL:-5}" said=-9999 live lpid lstart first f moved mp
+  [ -n "$WAPPI_SUITE_LOCK" ] || return 0
+  mkdir -p "$WAPPI_SUITE_LOCK" 2>/dev/null && [ -d "$WAPPI_SUITE_LOCK" ] && [ -w "$WAPPI_SUITE_LOCK" ] || { echo "suite-par: ERROR: cannot use WAPPI_SUITE_LOCK=$WAPPI_SUITE_LOCK (not a writable folder); refusing to run without the lock" >&2; return 2; }
+  local mine="$WAPPI_SUITE_LOCK/held.$$" waitf="$WAPPI_SUITE_LOCK/wait.$$" slots
+  local start=$SECONDS max="${WAPPI_SUITE_WAIT_MAX:-2700}" poll="${WAPPI_SUITE_POLL:-5}" said=-9999 live lpid lstart first f moved mp
   echo "$$ $(date +%s)" > "$waitf"
   while :; do
     first=""; slots=$(suite_slots)   # re-read every poll: slots.txt may change while queued
     if suite_mutex_take; then
       live=0
-      for f in "$WUBER_SUITE_LOCK"/held "$WUBER_SUITE_LOCK"/held.[0-9]*; do
+      for f in "$WAPPI_SUITE_LOCK"/held "$WAPPI_SUITE_LOCK"/held.[0-9]*; do
         [ -f "$f" ] || continue
         lpid=""; lstart=""; read -r lpid lstart < "$f" 2>/dev/null
         if suite_holder_stale "$f"; then
-          moved="$WUBER_SUITE_LOCK/stale.$$.${f##*/}"
+          moved="$WAPPI_SUITE_LOCK/stale.$$.${f##*/}"
           if mv "$f" "$moved" 2>/dev/null; then
             echo "suite-par: note: taking over a stale suite lock (pid ${lpid:-?}, started ${lstart:-?}); old file kept as $moved"
           fi
@@ -130,11 +130,11 @@ suite_lock_acquire() {
 }
 
 suite_lock_release() {
-  [ -n "$WUBER_SUITE_LOCK" ] || return 0
-  rm -f "$WUBER_SUITE_LOCK/wait.$$"
+  [ -n "$WAPPI_SUITE_LOCK" ] || return 0
+  rm -f "$WAPPI_SUITE_LOCK/wait.$$"
   if [ "$SUITE_HELD" = 1 ]; then
-    local p=""; read -r p _ < "$WUBER_SUITE_LOCK/held.$$" 2>/dev/null
-    [ "$p" = "$$" ] && rm -f "$WUBER_SUITE_LOCK/held.$$"
+    local p=""; read -r p _ < "$WAPPI_SUITE_LOCK/held.$$" 2>/dev/null
+    [ "$p" = "$$" ] && rm -f "$WAPPI_SUITE_LOCK/held.$$"
   fi
 }
 
@@ -154,7 +154,7 @@ suite_key() {
   local top idx t rc luabin lh x skip=() sk
   top=$(git rev-parse --show-toplevel 2>/dev/null) || return 1
   git check-ignore -q tests/out/.x 2>/dev/null || skip+=(':(exclude)tests/out')
-  for x in "${WUBER_SUITE_CACHE:-}" "${WUBER_SUITE_LOCK:-}"; do
+  for x in "${WAPPI_SUITE_CACHE:-}" "${WAPPI_SUITE_LOCK:-}"; do
     [ -n "$x" ] && { sk=$(suite_inside "$x" "$top"); [ -n "$sk" ] && skip+=(":(exclude)$sk"); }
   done
   idx=$(mktemp -u 2>/dev/null) || return 1
@@ -168,7 +168,7 @@ suite_key() {
   printf 'tree=%s\nlua=%s\nargs=%s\n' "$t" "$lh" "$*" | sha256sum | cut -c1-40
 }
 
-suite_cache_dir() { echo "${WUBER_SUITE_CACHE:-tests/out/cache}"; }
+suite_cache_dir() { echo "${WAPPI_SUITE_CACHE:-tests/out/cache}"; }
 
 # prints "same code already passed (<time>)" and returns 0 when the key has a pass file
 suite_cache_hit() {

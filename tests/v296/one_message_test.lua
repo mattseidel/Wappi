@@ -87,14 +87,14 @@ test("296 one message: an older driver's count is judged, the mark gives no gold
 	T.clean(w)
 end)
 
-test("296 one message: a driver whose mark is false is still another Wuber on the channel (Can riders see you?)", function()
+test("296 one message: a driver whose mark is false is still another Wappi on the channel (Can riders see you?)", function()
 	local w = T.newWorld()
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)
 	local W, D = a.W, a.W.Driver
 	W.Drive.IsOpen = function() return true end
-	local row = { key = "pop lock", state = "open", chanAt = a.env.GetTime() - 60, chanName = "wubernet" }
+	local row = { key = "pop lock", state = "open", chanAt = a.env.GetTime() - 60, chanName = "wappinet" }
 	W.drivers, W.hiddenDrivers = { ["pop lock"] = row }, {}
 	local before = D.ReachFacts(a.env.GetTime()).others
 	ok(before and before.age == 60, "heard a minute ago")
@@ -113,8 +113,8 @@ local OWN = { D = true, X = true, Q = true, K = true, F = true, VG = true, U = t
 local function rides(dDir, rDir, cast)
 	local w = world()
 	local function client(make, name, dir, o)
-		o.addonDirs = dir and { Wuber = dir } or nil
-		o.saved = dir and { Wuber = { vig = true, vigSeen = true } } or nil
+		o.addonDirs = dir and { Wappi = dir } or nil
+		o.saved = dir and { Wappi = { vig = true, vigSeen = true } } or nil
 		local c = make(w, name, o)
 		if not dir then
 			now296(c)
@@ -181,7 +181,7 @@ local function rides(dDir, rDir, cast)
 	for _, e in ipairs(w.addonLog) do
 		local kind = e.text:match("^([^~]*)")
 		-- (3.0.0: a rider in the group hears their place among those to be summoned; it carries no money and no step)
-		if e.prefix == "WUBER" and e.chatType == "WHISPER" and e.result == 0 and not OWN[kind] and kind ~= "P" then
+		if e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.result == 0 and not OWN[kind] and kind ~= "P" then
 			local f = {}
 			for v in (e.text .. "~"):gmatch("(.-)~") do f[#f + 1] = v end
 			if f[3] and #f[3] >= 4 then

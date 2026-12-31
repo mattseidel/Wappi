@@ -8,7 +8,7 @@ local function memberSaved(me, captain, all)
 	for _, m in ipairs(all) do
 		if m.name ~= me then crew[#crew + 1] = { name = m.name, role = m.role, app = m.app ~= false } end
 	end
-	return { Wuber = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+	return { Wappi = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 end
 
 -- A Mage runs the service from Orgrimmar; the Warlock who summons (Bea) stands in Undercity.
@@ -16,7 +16,7 @@ end
 test("r32 n2: a runner in one city, its Warlock summoner in another, no typed place: the rider is taken", function()
 	local w = T.newWorld()
 	local all = { { name = MIA, role = "helper" }, { name = BEA, role = "lock", app = true }, { name = PIA, role = "helper" } }
-	local mia = w:addClient(MIA, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = { chars = { [key(MIA)] = {
+	local mia = w:addClient(MIA, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = { chars = { [key(MIA)] = {
 		crew = { { name = BEA, role = "lock", app = true }, { name = PIA, role = "helper", app = true } },
 		captain = "", wizard = true, runner = true, summoners = { BEA } } } } } })
 	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = memberSaved(BEA, MIA, all) })
@@ -46,7 +46,7 @@ end)
 test("r32 n2 control: same crew with the place typed in is taken", function()
 	local w = T.newWorld()
 	local all = { { name = MIA, role = "helper" }, { name = BEA, role = "lock", app = true }, { name = PIA, role = "helper" } }
-	local mia = w:addClient(MIA, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = { chars = { [key(MIA)] = {
+	local mia = w:addClient(MIA, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = { chars = { [key(MIA)] = {
 		crew = { { name = BEA, role = "lock", app = true }, { name = PIA, role = "helper", app = true } },
 		captain = "", wizard = true, runner = true, summoners = { BEA }, dest = "Undercity" } } } } })
 	local bea = w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = memberSaved(BEA, MIA, all) })

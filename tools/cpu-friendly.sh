@@ -2,26 +2,26 @@
 # - friendly_lower: drops this shell to below-normal priority once (Windows: tools/below-normal.py on its Windows pid;
 #   elsewhere renice +10). Every process it starts after that (lua5.1 shards, the layout check) inherits the class.
 #   It never raises a priority (a process already at idle or below normal is left as it is).
-# - friendly_wow: 0 when the game (Wow.exe, or WUBER_WOW_EXE) is running. Checked at the start and again before each phase.
-#   WUBER_WOW_RUNNING=1 or 0 overrides the check (the tests use it).
+# - friendly_wow: 0 when the game (Wow.exe, or WAPPI_WOW_EXE) is running. Checked at the start and again before each phase.
+#   WAPPI_WOW_RUNNING=1 or 0 overrides the check (the tests use it).
 # - friendly_shards N: the shard count a --suite run uses (default 8) when the PC is free: at most 8 and never more than the cores; at most 4
 #   while another full suite holds or waits for the suite lock (friendly_busy); while the game runs at most 2, and never more than
 #   half the cores (so the run stays under about half the CPU), at least 1. Wide mode (--wide, 16 shards) does not come here.
-# - friendly_busy: 0 when another full suite holds or waits for WUBER_SUITE_LOCK (suite_others in tools/suite-guard.sh).
-#   WUBER_SUITE_BUSY=1 or 0 overrides the check (the tests use it).
+# - friendly_busy: 0 when another full suite holds or waits for WAPPI_SUITE_LOCK (suite_others in tools/suite-guard.sh).
+#   WAPPI_SUITE_BUSY=1 or 0 overrides the check (the tests use it).
 # - friendly_beside: 0 when the layout check may run beside the suite (always, unless the game runs on a PC with
 #   fewer than 6 cores: then it runs after the suite, so at most half the cores are busy).
-# Cores: WUBER_CORES, else nproc, else NUMBER_OF_PROCESSORS, else 4.
+# Cores: WAPPI_CORES, else nproc, else NUMBER_OF_PROCESSORS, else 4.
 friendly_cores() {
-  local c="${WUBER_CORES:-}"
+  local c="${WAPPI_CORES:-}"
   [ -n "$c" ] || c=$(nproc 2>/dev/null)
   [[ "$c" =~ ^[0-9]+$ ]] || c="${NUMBER_OF_PROCESSORS:-}"
   { [[ "$c" =~ ^[0-9]+$ ]] && [ "$c" -ge 1 ]; } || c=4
   echo "$c"
 }
 friendly_wow() {
-  case "${WUBER_WOW_RUNNING:-}" in 1) return 0 ;; 0) return 1 ;; esac
-  local exe="${WUBER_WOW_EXE:-Wow.exe}"
+  case "${WAPPI_WOW_RUNNING:-}" in 1) return 0 ;; 0) return 1 ;; esac
+  local exe="${WAPPI_WOW_EXE:-Wow.exe}"
   if command -v tasklist.exe >/dev/null 2>&1; then
     local list
     list=$(MSYS_NO_PATHCONV=1 tasklist.exe /FI "IMAGENAME eq $exe" /NH /FO CSV 2>/dev/null)
@@ -33,8 +33,8 @@ friendly_wow() {
   return 1
 }
 friendly_busy() {
-  case "${WUBER_SUITE_BUSY:-}" in 1) return 0 ;; 0) return 1 ;; esac
-  [ -n "$WUBER_SUITE_LOCK" ] || return 1
+  case "${WAPPI_SUITE_BUSY:-}" in 1) return 0 ;; 0) return 1 ;; esac
+  [ -n "$WAPPI_SUITE_LOCK" ] || return 1
   if ! declare -F suite_others >/dev/null; then
     local g; g="$(dirname "${BASH_SOURCE[0]}")/suite-guard.sh"
     [ -f "$g" ] || return 1

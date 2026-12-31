@@ -14,7 +14,7 @@ test("bugsnext: crew offer dodges the login tip card so No thanks is clickable",
 	local W = a.W
 	ok(W.Mod("UI.Tips").ShowNow(), "the login tip card opens")
 	w:advance(5)
-	local tip = a.env.WuberTipCard
+	local tip = a.env.WappiTipCard
 	ok(tip and tip:IsShown(), "the login tip card is shown")
 
 	ok(W.UI.CrewOffer("CaptainOne", "Orgrimmar"), "UI.CrewOffer shows")

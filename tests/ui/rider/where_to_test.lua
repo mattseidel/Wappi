@@ -67,7 +67,7 @@ test("ui.rider.where_to: tile order (usual, served by open drivers, faction capi
 	local c = T.driver(w, T.CAL, { spot = "Ratchet", netOnly = true }); T.goOnline(c, { price = 15000 })
 	local d = T.driver(w, T.DAN, { spot = "Gadgetzan", netOnly = true }); T.goOnline(d, { price = 150000 })
 	T.settle(w)
-	W.db.bookMaxGold = 1 -- (3.0.0: saved by an older Wuber, and read no more)
+	W.db.bookMaxGold = 1 -- (3.0.0: saved by an older Wappi, and read no more)
 	W.Usual = function() return { dest = "Undercity", driverKey = "old", count = 3 } end
 
 	local home = openSimpleHome(w, r)
@@ -96,7 +96,7 @@ test("ui.rider.where_to: tile order (usual, served by open drivers, faction capi
 	T.clean(w)
 end)
 
-test("ui.rider.where_to: Summon me clicks WuberRequestButton -> W.Booking.Start -> Finding; tile tap changes place; grey tile sets bell", function()
+test("ui.rider.where_to: Summon me clicks WappiRequestButton -> W.Booking.Start -> Finding; tile tap changes place; grey tile sets bell", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { faction = "Horde" })
 	local W = r.W
@@ -115,7 +115,7 @@ test("ui.rider.where_to: Summon me clicks WuberRequestButton -> W.Booking.Start 
 	eq(wh.go.title:GetText(), "Summon me", "gold button reads Summon me")
 	ok((wh.go.sub:GetText() or ""):find("to Booty Bay", 1, true) ~= nil, "second line names Booty Bay")
 	ok((wh.go.sub:GetText() or ""):find("up to 3g", 1, true) ~= nil, "second line shows up to 3g")
-	eq(wh.pay1:GetText(), "Wuber picks the best open driver.", "pay line 1")
+	eq(wh.pay1:GetText(), "Wappi picks the best open driver.", "pay line 1")
 	ok((wh.pay2:GetText() or ""):find("Pay up to 3g when you land", 1, true) ~= nil, "pay line 2")
 
 	-- Select second tile (Ratchet): single price 2g
@@ -126,11 +126,11 @@ test("ui.rider.where_to: Summon me clicks WuberRequestButton -> W.Booking.Start 
 	ok((wh.go.sub:GetText() or ""):find("up to", 1, true) == nil, "single price has no 'up to'")
 	ok((wh.go.sub:GetText() or ""):find("2g", 1, true) ~= nil, "single price 2g")
 
-	-- Click the REAL named secure button WuberRequestButton
+	-- Click the REAL named secure button WappiRequestButton
 	W.UI.state.animUntil = 0
 	W.UI.SyncSecure()
 	w:advance(0.5) -- (3.0.0: Request takes no click in its first 0.4 s on the screen)
-	clickGlobal(r, "WuberRequestButton")
+	clickGlobal(r, "WappiRequestButton")
 	W.UI.RefreshNow()
 	local bs = W.Booking.State()
 	eq(bs.active, true, "W.Booking.Start ran")
@@ -194,10 +194,10 @@ test("ui.rider.where_to: See all drivers, Back, Somewhere else focus, Ride here,
 	W.net.cantSend = true
 	W.UI.RefreshNow()
 	W.UI.SyncSecure()
-	eq(W.UI.state.armedPlace, nil, "WuberRequestButton is disarmed when cantSend is true")
+	eq(W.UI.state.armedPlace, nil, "WappiRequestButton is disarmed when cantSend is true")
 	ok(home.where:IsShown(), "Where to? still shows when cantSend is true")
 	eq(home.where.go.title:GetText(), "See all drivers", "no Summon me while nobody can be asked")
-	ok((home.where.pay1:GetText() or ""):find("Wuber can't send messages right now.", 1, true), "and the page says why")
+	ok((home.where.pay1:GetText() or ""):find("Wappi can't send messages right now.", 1, true), "and the page says why")
 	r:clickOn(home.where.go)
 	W.UI.RefreshNow()
 	ok(not home.where:IsShown(), "See all drivers with cantSend opens today's list")
@@ -230,7 +230,7 @@ test("ui.rider.where_to: open driver count pluralization for n = 0, 1, 2, 5, 21"
 	local W = r.W
 	W.Booking.ON = true
 	T.settle(w)
-	w:advance(12) -- (3.0.0: until Wuber has listened it says "Searching...")
+	w:advance(12) -- (3.0.0: until Wappi has listened it says "Searching...")
 	local home = openSimpleHome(w, r)
 	local list = {}
 	W.UI.Drivers = function() return list end

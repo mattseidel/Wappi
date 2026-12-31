@@ -1,4 +1,4 @@
-# Fake Game vs Blizzard UI 1.60.1.71037 Audit (Wuber 2.7.0)
+# Fake Game vs Blizzard UI 1.60.1.71037 Audit (Wappi 2.7.0)
 
 Scope: Comparison of `tests/harness.lua` and `tests/lib/*.lua` against Blizzard UI 1.60.1.71037 (`Blizzard_APIDocumentationGenerated` and `Interface/AddOns/Blizzard_*`) for all **329** APIs in `tests/fixtures/client/api/{chat,frames,units,world}.lua`, plus events, enums, and combat lockdown.
 
@@ -16,7 +16,7 @@ Pinned-assumption tests: [tests/fakegaps270/fake_gaps_270_test.lua](../../tests/
 ## Key Findings by Area
 
 ### 1. Faction Values (`UnitFactionGroup`)
-- **Same**: `tests/harness.lua:6625` returns `u.faction or "Horde", u.faction or "Horde"` (e.g., `"Horde", "Horde"` or `"Alliance", "Alliance"`), and returns nothing for nonexistent units. Matches `Blizzard_APIDocumentationGenerated/UnitDocumentation.lua:1207` (`factionGroupTag`, `localized`). Wuber itself normalizes `"Horde"` -> `"H"` and `"Alliance"` -> `"A"` in `Wuber/Core/Base.lua:470` and `Wuber/Net/Base.lua:442`.
+- **Same**: `tests/harness.lua:6625` returns `u.faction or "Horde", u.faction or "Horde"` (e.g., `"Horde", "Horde"` or `"Alliance", "Alliance"`), and returns nothing for nonexistent units. Matches `Blizzard_APIDocumentationGenerated/UnitDocumentation.lua:1207` (`factionGroupTag`, `localized`). Wappi itself normalizes `"Horde"` -> `"H"` and `"Alliance"` -> `"A"` in `Wappi/Core/Base.lua:470` and `Wappi/Net/Base.lua:442`.
 
 ### 2. Taxi Node States (`TaxiNodeGetType`, `TAXIMAP_OPENED`)
 - **Same**: `Blizzard_UIPanels_Game/Shared/TaxiFrame.lua:15-32,69` defines `"CURRENT"`, `"REACHABLE"`, `"DISTANT"`, `"UNREACHABLE"`, and `"NONE"`. `tests/harness.lua:8055` returns `nodes[i] and nodes[i].type or "NONE"`, and `tests/harness.lua:8059` fires `TAXIMAP_OPENED` with 1 numeric argument (`system`), matching `Blizzard_APIDocumentationGenerated/TaxiMapDocumentation.lua:74`.

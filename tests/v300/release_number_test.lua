@@ -7,7 +7,7 @@ local test, ok, eq = T.test, T.ok, T.eq
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 -- the old windows run 2.9.31 (its tag), not main's last commit
-X.Base.dir = dofile(T.dir .. "/lib/baseline.lua")(T, { sha = "f8986658cf21512c1b6b4eb91e443ae247befb09" }).dir
+X.Base.dir = dofile(T.dir .. "/lib/baseline.lua")(T, { sha = "f38bbcf0b6359a818f146c9b961d46730224bbad" }).dir
 
 local SAYS = { old = "2.9.31", new = "3.0.0" }
 local PAIRS = { { "new", "new" }, { "old", "new" }, { "new", "old" } }
@@ -25,7 +25,7 @@ local function world(sides, tradeOrder)
 	local add = w.addClient
 	w.addClient = function(self, name, o)
 		local c = add(self, name, o)
-		eq(c.W.VERSION, SAYS[c.side], "control: " .. name .. "'s Wuber")
+		eq(c.W.VERSION, SAYS[c.side], "control: " .. name .. "'s Wappi")
 		return c
 	end
 	return w
@@ -44,7 +44,7 @@ local function joined(a, b, open)
 	P.request(w, r, P.DRIVER)
 	P.reach(w, r, "ingroup")
 	w:advance(1)
-	eq(P.row(d, P.RIDER).wuberVer, SAYS[b], "the driver reads the rider's version")
+	eq(P.row(d, P.RIDER).wappiVer, SAYS[b], "the driver reads the rider's version")
 	return w, d, r
 end
 -- nobody owes, is listed or blocked for this ride
@@ -73,7 +73,7 @@ each("a cancel during the cast", function(a, b)
 	P.wait(w, 5, "the rider sees the cast", function() return P.state(r) == "summoning" end)
 	P.cancel(w, r)
 	w:advance(2)
-	eq(#X.sent(w, P.RIDER, "WUBER", "C"), 1, "the cancel is sent once")
+	eq(#X.sent(w, P.RIDER, "WAPPI", "C"), 1, "the cancel is sent once")
 	local row = P.row(d, P.RIDER)
 	ok(row == nil or row.cancelled == "app" or row.calledOff, "and the driver heard it") -- (calledOff: 2.9.31's name for it)
 	w:cancelRitual(P.DRIVER)

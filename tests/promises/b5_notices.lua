@@ -1,5 +1,5 @@
 -- Bug hunt wave 4 promises for Toasts, Tips, Coach, Moments, Minimap, and Bird
--- (Wuber/UI/Toasts.lua, Tips.lua, TipTexts.lua, Coach.lua, Moments.lua, Minimap.lua, Bird.lua).
+-- (Wappi/UI/Toasts.lua, Tips.lua, TipTexts.lua, Coach.lua, Moments.lua, Minimap.lua, Bird.lua).
 -- Prefix: b5notices.
 return function(Hunt)
 	local FOLDABLE = {
@@ -53,12 +53,12 @@ return function(Hunt)
 		if K and type(K.rideActive) == "function" and K.rideActive() then ctx:na("ride is active") end
 		local UI = ctx.W.UI
 		if not UI.IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/wappi")
 			ctx:advance(2.0)
 		end
 		clearOverlays(ctx)
 		if not UI.IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/wappi")
 			ctx:advance(2.0)
 		end
 		local ui = kit(ctx)
@@ -79,7 +79,7 @@ return function(Hunt)
 		id = "b5notices.toast_dedup_within_two_sec",
 		area = "Toasts",
 		text = "Showing the same toast message twice within two seconds does not reset it, while a different message replaces a plain toast.",
-		source = "Wuber/UI/Toasts.lua:459-479",
+		source = "Wappi/UI/Toasts.lua:459-479",
 		kind = "scenario",
 		check = function(ctx)
 			local UI = ctx.W.UI
@@ -104,7 +104,7 @@ return function(Hunt)
 		id = "b5notices.toast_sticky_portal_stays",
 		area = "Toasts",
 		text = "While a sticky 'CLICK THE PORTAL' (portal) toast is up, a plain info toast does not push it off, while an Undo toast stacks beneath it.",
-		source = "Wuber/UI/Toasts.lua:228,468-479",
+		source = "Wappi/UI/Toasts.lua:228,468-479",
 		kind = "scenario",
 		check = function(ctx)
 			local UI = ctx.W.UI
@@ -132,7 +132,7 @@ return function(Hunt)
 		id = "b5notices.undo_toast_runs_once_and_expires",
 		area = "Toasts",
 		text = "Clicking Undo on an Undo toast runs the undo action once and removes the toast; replacing it drops the undo action.",
-		source = "Wuber/UI/Toasts.lua:521-562",
+		source = "Wappi/UI/Toasts.lua:521-562",
 		kind = "scenario",
 		check = function(ctx)
 			local UI = ctx.W.UI
@@ -168,7 +168,7 @@ return function(Hunt)
 		id = "b5notices.clear_of_chat_moves_box",
 		area = "Toasts",
 		text = "UI.ClearOfChat moves a box that overlaps the visible chat frame to a clear spot on screen, and leaves an already-clear box where it is.",
-		source = "Wuber/UI/Toasts.lua:85-109",
+		source = "Wappi/UI/Toasts.lua:85-109",
 		kind = "scenario",
 		check = function(ctx)
 			local UI = ctx.W.UI
@@ -196,7 +196,7 @@ return function(Hunt)
 		id = "b5notices.coach_replay_starts_step_one",
 		area = "Coach",
 		text = "Replaying the first-open coach marks resets coach completion and shows Tip 1 on Home.",
-		source = "Wuber/UI/Coach.lua:134-185",
+		source = "Wappi/UI/Coach.lua:134-185",
 		kind = "scenario",
 		when = function(sit) return isRider(sit) end,
 		check = function(ctx)
@@ -204,7 +204,7 @@ return function(Hunt)
 			local K = ctx:mod("UI.Kit")
 			if K and type(K.rideActive) == "function" and K.rideActive() then ctx:na("ride is active") end
 			local UI = ctx.W.UI
-			if not UI.IsShown() then ctx.me:slash("/wuber") ctx:advance(2.0) end
+			if not UI.IsShown() then ctx.me:slash("/wappi") ctx:advance(2.0) end
 			clearOverlays(ctx)
 			local Tips = ctx:mod("UI.Tips")
 			if Tips and type(Tips.Hide) == "function" then pcall(Tips.Hide) ctx:advance(0.3) end
@@ -237,7 +237,7 @@ return function(Hunt)
 		id = "b5notices.coach_skip_saves_done",
 		area = "Coach",
 		text = "Clicking 'Skip tips' closes the first-open coach marks and saves that they are done.",
-		source = "Wuber/UI/Coach.lua:83-90,116-132",
+		source = "Wappi/UI/Coach.lua:83-90,116-132",
 		kind = "scenario",
 		when = function(sit) return isRider(sit) end,
 		check = function(ctx)
@@ -245,7 +245,7 @@ return function(Hunt)
 			local K = ctx:mod("UI.Kit")
 			if K and type(K.rideActive) == "function" and K.rideActive() then ctx:na("ride is active") end
 			local UI = ctx.W.UI
-			if not UI.IsShown() then ctx.me:slash("/wuber") ctx:advance(2.0) end
+			if not UI.IsShown() then ctx.me:slash("/wappi") ctx:advance(2.0) end
 			clearOverlays(ctx)
 			local oldCoach = ctx.W.db and ctx.W.db.coach
 			UI.ReplayCoach()
@@ -272,7 +272,7 @@ return function(Hunt)
 		id = "b5notices.coach_next_through_to_got_it",
 		area = "Coach",
 		text = "Stepping through the coach marks with 'Next' reaches 'Got it' on the final tip and finishes when clicked.",
-		source = "Wuber/UI/Coach.lua:81-89,145-178",
+		source = "Wappi/UI/Coach.lua:81-89,145-178",
 		kind = "scenario",
 		when = function(sit) return isRider(sit) end,
 		check = function(ctx)
@@ -280,7 +280,7 @@ return function(Hunt)
 			local K = ctx:mod("UI.Kit")
 			if K and type(K.rideActive) == "function" and K.rideActive() then ctx:na("ride is active") end
 			local UI = ctx.W.UI
-			if not UI.IsShown() then ctx.me:slash("/wuber") ctx:advance(2.0) end
+			if not UI.IsShown() then ctx.me:slash("/wappi") ctx:advance(2.0) end
 			clearOverlays(ctx)
 			local oldCoach = ctx.W.db and ctx.W.db.coach
 			UI.ReplayCoach()
@@ -315,7 +315,7 @@ return function(Hunt)
 		id = "b5notices.moments_pop_held_in_combat_and_ride",
 		area = "Moments",
 		text = "A milestone pop card does not appear while in combat, and appears once combat ends.",
-		source = "Wuber/UI/Moments.lua:179-225",
+		source = "Wappi/UI/Moments.lua:179-225",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "in" end,
 		check = function(ctx)
@@ -374,8 +374,8 @@ return function(Hunt)
 	promise{
 		id = "b5notices.moments_pop_click_opens_trips",
 		area = "Moments",
-		text = "Clicking a milestone pop card opens Wuber on the Trips tab and closes Settings if open.",
-		source = "Wuber/UI/Moments.lua:161-172",
+		text = "Clicking a milestone pop card opens Wappi on the Trips tab and closes Settings if open.",
+		source = "Wappi/UI/Moments.lua:161-172",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "in" and sit.ride ~= "summoning" end,
 		check = function(ctx)
@@ -393,7 +393,7 @@ return function(Hunt)
 			local ok = UI.IsShown() and kit(ctx).tab == "Trips" and not kit(ctx).settingsOpen
 			if pop:IsShown() then pop:Hide() end
 			if not ok then
-				ctx:fail("Clicking a milestone pop card did not open Wuber on the Trips tab.", seen(ctx))
+				ctx:fail("Clicking a milestone pop card did not open Wappi on the Trips tab.", seen(ctx))
 			end
 		end,
 	}
@@ -402,8 +402,8 @@ return function(Hunt)
 	promise{
 		id = "b5notices.moments_bounty_served_once",
 		area = "Moments",
-		text = "When your pinned bounty is served by a driver coming online, Wuber shows the 'Your bounty ended' toast once, and never in combat.",
-		source = "Wuber/UI/Moments.lua:273-308",
+		text = "When your pinned bounty is served by a driver coming online, Wappi shows the 'Your bounty ended' toast once, and never in combat.",
+		source = "Wappi/UI/Moments.lua:273-308",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "in" and sit.ride ~= "summoning" end,
 		check = function(ctx)
@@ -419,7 +419,7 @@ return function(Hunt)
 			ctx:advance(0.3)
 			ctx:advance(5.0)
 			if not firstMsg then
-				ctx:fail("When a pinned bounty was served, Wuber did not show the 'Your bounty ended.' toast.", seen(ctx))
+				ctx:fail("When a pinned bounty was served, Wappi did not show the 'Your bounty ended.' toast.", seen(ctx))
 			end
 		end,
 	}
@@ -428,8 +428,8 @@ return function(Hunt)
 	promise{
 		id = "b5notices.minimap_left_click_toggles",
 		area = "Minimap",
-		text = "Left-clicking the Wuber minimap button opens the window when closed and closes it when open.",
-		source = "Wuber/UI/Minimap.lua:70-85",
+		text = "Left-clicking the Wappi minimap button opens the window when closed and closes it when open.",
+		source = "Wappi/UI/Minimap.lua:70-85",
 		kind = "scenario",
 		check = function(ctx)
 			local b = kit(ctx).minimap
@@ -445,7 +445,7 @@ return function(Hunt)
 			if h2 ~= b then ctx:na("opened window covers the minimap button at this size/position") end
 			local after2 = UI.IsShown()
 			if after1 == wasShown or after2 ~= wasShown then
-				ctx:fail("Left-clicking the minimap button did not toggle the Wuber window open and closed.", string.format("was=%s after1=%s after2=%s", tostring(wasShown), tostring(after1), tostring(after2)))
+				ctx:fail("Left-clicking the minimap button did not toggle the Wappi window open and closed.", string.format("was=%s after1=%s after2=%s", tostring(wasShown), tostring(after1), tostring(after2)))
 			end
 		end,
 	}
@@ -454,8 +454,8 @@ return function(Hunt)
 	promise{
 		id = "b5notices.minimap_right_click_drive_or_toast",
 		area = "Minimap",
-		text = "Right-clicking the Wuber minimap button opens the Drive tab for drivers, or tells riders that driving isn't available here.",
-		source = "Wuber/UI/Minimap.lua:71-82",
+		text = "Right-clicking the Wappi minimap button opens the Drive tab for drivers, or tells riders that driving isn't available here.",
+		source = "Wappi/UI/Minimap.lua:71-82",
 		kind = "scenario",
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
@@ -486,7 +486,7 @@ return function(Hunt)
 		id = "b5notices.minimap_portal_flash_stops_when_open",
 		area = "Minimap",
 		text = "While a summon portal is up, the minimap button pulses magenta when the window is closed and stops pulsing when the window is open.",
-		source = "Wuber/UI/Minimap.lua:130-163",
+		source = "Wappi/UI/Minimap.lua:130-163",
 		kind = "scenario",
 		needs = { ride = "summoning" },
 		when = function(sit) return isRider(sit) and sit.net ~= "none" and sit.net ~= "oldpeer" end,
@@ -509,7 +509,7 @@ return function(Hunt)
 				ctx:fail("With a summon portal up and the window closed, the minimap button was not pulsing.", tostring(b.pulse.running))
 			end
 			if pulsingOpen then
-				ctx:fail("With the Wuber window open, the minimap summon pulse kept running.", tostring(b.pulse.running))
+				ctx:fail("With the Wappi window open, the minimap summon pulse kept running.", tostring(b.pulse.running))
 			end
 		end,
 	}
@@ -519,7 +519,7 @@ return function(Hunt)
 		id = "b5notices.tips_next_and_dont_show_again",
 		area = "Tips",
 		text = "On a login tip card, clicking 'Next tip' moves to another tip, and clicking 'Don't show again' turns login tips off and says how to re-enable them.",
-		source = "Wuber/UI/Tips.lua:59-64,515-560",
+		source = "Wappi/UI/Tips.lua:59-64,515-560",
 		kind = "scenario",
 		when = function(sit) return isRider(sit) and sit.coach ~= "not_done" end,
 		check = function(ctx)

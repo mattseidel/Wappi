@@ -18,7 +18,7 @@ test("ui.accessibility: another addon shifting the Escape list while a sheet is 
 	local list = a.env.UISpecialFrames
 	local n = #list
 	local sheetAt
-	for i = 1, n do if tostring(list[i]):find("^WuberSheet%d+$") then sheetAt = i end end
+	for i = 1, n do if tostring(list[i]):find("^WappiSheet%d+$") then sheetAt = i end end
 	ok(sheetAt, "control: the sheet's name holds its window's slot")
 	local other = "OtherAddonFrame"
 	table.insert(list, 1, other) -- another addon puts its frame first: every index moves up one
@@ -28,7 +28,7 @@ test("ui.accessibility: another addon shifting the Escape list while a sheet is 
 	ok(not D.SheetOpen(), "the sheet closed")
 	local seen = 0
 	for i = 1, #list do
-		ok(not tostring(list[i]):find("^WuberSheet%d+$"), "no sheet name left behind at " .. i)
+		ok(not tostring(list[i]):find("^WappiSheet%d+$"), "no sheet name left behind at " .. i)
 		if list[i] == other then seen = seen + 1 end
 	end
 	eq(seen, 1, "the other addon's entry is untouched")

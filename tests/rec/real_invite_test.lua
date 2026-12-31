@@ -17,7 +17,7 @@ local function listen(name, fn)
 	return got
 end
 
--- invite.args (41 of 41): "Wuber Rocks 21 Nov 00:06:32 PARTY_INVITE_REQUEST inviter='Anita Lift' type=string
+-- invite.args (41 of 41): "Wappi Rocks 21 Nov 00:06:32 PARTY_INVITE_REQUEST inviter='Anita Lift' type=string
 -- extra=8": a plain string, then 8 more arguments (the retail documentation lists 7: isTank, isHealer, isDamage,
 -- isNativeRealm, allowMultipleRoles, inviterGUID, questSessionActive; this client sends one more).
 -- chat.system.lines (41 of 41): in the same frame, just after it, the invitee's

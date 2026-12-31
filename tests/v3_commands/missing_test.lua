@@ -10,7 +10,7 @@ local function without(make)
 	local real, left = H.tocFiles, 0
 	H.tocFiles = function(addon, ...)
 		local files, dir = real(addon, ...)
-		if addon ~= "Wuber" then return files, dir end
+		if addon ~= "Wappi" then return files, dir end
 		local out = {}
 		for _, f in ipairs(files) do if f == "Theme/Pictures.lua" then left = left + 1 else out[#out + 1] = f end end
 		return out, dir
@@ -26,7 +26,7 @@ local function restartSaid(c, w)
 	local n = 0
 	local real = c.W.UI.Toast
 	c.W.UI.Toast = function(text, ...)
-		if text == "Restart the game to finish updating Wuber." then n = n + 1 end
+		if text == "Restart the game to finish updating Wappi." then n = n + 1 end
 		return real(text, ...)
 	end
 	w:advance(15)
@@ -34,7 +34,7 @@ local function restartSaid(c, w)
 	return n
 end
 
-test("v3 missing parts: a whole Wuber misses nothing and asks for no restart", function()
+test("v3 missing parts: a whole Wappi misses nothing and asks for no restart", function()
 	local w = T.newWorld()
 	local c = T.rider(w, T.TESTCHAR)
 	eq(restartSaid(c, w), 0)

@@ -30,9 +30,9 @@ local function plain(Th, text, px, weight, room, slack)
 end
 
 local WORDS = {
-	"A", "bounty", "is", "a", "wish,", "not", "payment:", "riders", "still", "pay", "your", "fare.", "Wuber", "never", "moves", "gold.",
+	"A", "bounty", "is", "a", "wish,", "not", "payment:", "riders", "still", "pay", "your", "fare.", "Wappi", "never", "moves", "gold.",
 	"Rechtsschutzversicherungen", "Beschwörung", "für", "Straße", "Fähre", "invocación", "señal", "où", "déjà", "Призыв", "водитель", "소환", "운전사",
-	"召唤术士", "正在前往加基森的司机", "Wuber司机", "术士，请稍等。", "|cffF9C53EGold", "now|r", "|TInterface\\Icons\\Spell", "x:12|t", "-", "12", "3/5",
+	"召唤术士", "正在前往加基森的司机", "Wappi司机", "术士，请稍等。", "|cffF9C53EGold", "now|r", "|TInterface\\Icons\\Spell", "x:12|t", "-", "12", "3/5",
 }
 
 test("v3 lines: words measured once and added up give the lines that measuring every beginning gave", function()

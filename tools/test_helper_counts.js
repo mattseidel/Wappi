@@ -161,7 +161,7 @@ async function runTests() {
   // 2. Endpoint allowlist: strictly the 20 existing public Helper list files
   const targets = counts.listTargets();
   assert.strictEqual(targets.length, 20);
-  const allowedUrl = /^https:\/\/helper\.wuber\.io\/v1\/list\/(EU|US)-(PvE|PvP|RP|RPPvP|HC)\/(H|A)\.json$/;
+  const allowedUrl = /^https:\/\/helper\.wappi\.io\/v1\/list\/(EU|US)-(PvE|PvP|RP|RPPvP|HC)\/(H|A)\.json$/;
   for (const t of targets) {
     assert.match(t.url, allowedUrl, "unexpected URL: " + t.url);
   }
@@ -186,7 +186,7 @@ async function runTests() {
     assert.strictEqual(src.toLowerCase().includes(forbidden.toLowerCase()), false, "forbidden token in counts.js: " + forbidden);
   }
   const urlsInSrc = src.match(/https?:\/\/[^\s"'`]+/g) || [];
-  assert.deepStrictEqual(urlsInSrc, ["https://helper.wuber.io/v1/list/"]);
+  assert.deepStrictEqual(urlsInSrc, ["https://helper.github.com/mattseidel/Wappi1/list/"]);
 
   // 4. All 20 lists succeed: totals, sorting, formatting, credentials omitted, accessible table, zero player names leaked
   {

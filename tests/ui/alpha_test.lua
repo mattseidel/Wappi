@@ -1,23 +1,23 @@
 -- Textures as the game draws them: the client-faithful fake keeps a texture's alpha where the
 -- game would (a SetVertexColor alpha change on a drawn texture that is hidden, or was
--- just shown again, or under an Alpha animation, is not drawn). Wuber's looks never change a texture's
+-- just shown again, or under an Alpha animation, is not drawn). Wappi's looks never change a texture's
 -- vertex alpha after it is made: a second texture is shown or hidden, or the region's alpha changes.
 -- Loaded by tests/run.lua with its helper table T. lab_photo's tour checks the same over every screen.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local S = H.state
 
--- the Wuber lines whose alpha change the game would not draw (world.alphaKept, by line)
+-- the Wappi lines whose alpha change the game would not draw (world.alphaKept, by line)
 local function held(w)
 	local out = {}
 	for line in pairs(w.alphaKept or {}) do
-		if line:find("^Wuber/") and not (H.alphaKnown or {})[line] then out[#out + 1] = line end -- known: tests/fixtures/alpha-known.txt
+		if line:find("^Wappi/") and not (H.alphaKnown or {})[line] then out[#out + 1] = line end -- known: tests/fixtures/alpha-known.txt
 	end
 	table.sort(out)
 	return table.concat(out, ", ")
 end
 
--- the shown textures whose drawn alpha is not the one Wuber last asked for
+-- the shown textures whose drawn alpha is not the one Wappi last asked for
 local function stale(c)
 	local out = {}
 	for _, o in ipairs(c.widgets) do
@@ -33,7 +33,7 @@ local function stale(c)
 	return table.concat(out, ", ")
 end
 
-test("ui.alpha: a rider's Home cards and Trips, the window shut and opened again, draw the alpha Wuber asks for", function()
+test("ui.alpha: a rider's Home cards and Trips, the window shut and opened again, draw the alpha Wappi asks for", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.BOB, { netOnly = true })
 	local r = T.rider(w)
@@ -173,7 +173,7 @@ test("ui.alpha: a faint fill made while its page fades in is faint from its firs
 	T.clean(w)
 end)
 
--- (3.0.0) The window itself fades in as it opens. A page that is built in that moment, because Wuber opens on it, asks for its
+-- (3.0.0) The window itself fades in as it opens. A page that is built in that moment, because Wappi opens on it, asks for its
 -- strengths in vain: a disc of 18 percent was solid and hid its icon, a locked medal shone like one that was earned.
 test("ui.alpha: Trips and Drive, built while the window fades in, are as strong as asked once it stands", function()
 	local w = T.newWorld()

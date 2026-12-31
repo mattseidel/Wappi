@@ -3,7 +3,7 @@
 local T = ...
 local test, eq, ok, H, S = T.test, T.eq, T.ok, T.H, T.S
 
-local MEDIA = T.dir .. "/../Wuber/Media"
+local MEDIA = T.dir .. "/../Wappi/Media"
 
 local V = dofile(T.dir .. "/lib/vig.lua")
 
@@ -53,7 +53,7 @@ test("vig part 1: proof check, spaces, saved for this character, silent wrong co
 	eq(W.CheckVigCode(""), false, "empty rejected")
 	eq(W.CheckVigCode(nil), false, "nil rejected")
 
-	-- Wrong code via /wuber vig: silent, no saved flag, no error, no settings opened
+	-- Wrong code via /wappi vig: silent, no saved flag, no error, no settings opened
 	local chatBefore = #r.chat
 	W.SlashCommand("vig WRONG-CODE-123")
 	W.SlashCommand("VIG WRONG-CODE-456")
@@ -63,7 +63,7 @@ test("vig part 1: proof check, spaces, saved for this character, silent wrong co
 	eq(W.IsVig(W.myKey), false, "not VIG after wrong code")
 	eq(#r.chat, chatBefore, "wrong code prints nothing")
 
-	-- Right code via /wuber vig: saved under this character's name and sets IsVig/VigGold
+	-- Right code via /wappi vig: saved under this character's name and sets IsVig/VigGold
 	W.SlashCommand("vig " .. text)
 	eq(W.db.vigProofs[W.myKey], text, "saved for this character")
 	ok(W.UnlockVig(text), "UnlockVig returns true on match")
@@ -278,10 +278,10 @@ test("vig nameplates: priority, over head, own crown, and tooltip lines", functi
 	local tNonDrv, cr, cg, cb = P.TooltipLine("pio vig")
 	ok(tNonDrv and tNonDrv:find("Very Important Geezer", 1, true), "non-driver VIG has VIG tooltip line")
 	local tDrv = P.TooltipLine("plain vig")
-	ok(tDrv and tDrv:find("Wuber driver", 1, true) and tDrv:find("Very Important Geezer", 1, true), "driver VIG has driver + VIG line")
+	ok(tDrv and tDrv:find("Wappi driver", 1, true) and tDrv:find("Very Important Geezer", 1, true), "driver VIG has driver + VIG line")
 	ok(tDrv:find("marks_gold", 1, true), "driver VIG tooltip uses gold badge icon")
 	local tFounder = P.TooltipLine("anita lift")
-	ok(tFounder and tFounder:find("Wuber founder", 1, true) and tFounder:find("Very Important Geezer", 1, true), "founder+VIG has founder + VIG line")
+	ok(tFounder and tFounder:find("Wappi founder", 1, true) and tFounder:find("Very Important Geezer", 1, true), "founder+VIG has founder + VIG line")
 
 	-- Own crown after unlock
 	eq(P.SelfCrown(), nil, "no self crown before unlock")
@@ -294,7 +294,7 @@ test("vig nameplates: priority, over head, own crown, and tooltip lines", functi
 	local sc = P.SelfCrown()
 	ok(sc and sc:IsShown(), "the founder's own crown shows, a VIG too or not")
 	ok(not S[sc.tex].texture:lower():find("crown_gold", 1, true), "and it is the founder's, not the gold one")
-	eq(sc.wuberTip, nil, "own crown has no tooltip (3.0: it lets the mouse through)")
+	eq(sc.wappiTip, nil, "own crown has no tooltip (3.0: it lets the mouse through)")
 	W.IsCreator = realCreator
 	P.EnsureSelf()
 	eq(sc:IsShown(), false, "gone again with the founder")
@@ -348,7 +348,7 @@ test("vig world map pin: portal_gold, corner badge, crown, reuse, founder unchan
 	if W.Map and W.Map.Refresh then W.Map.Refresh() end
 	w:advance(0.2)
 	ok(#findTextures(r, "portal_gold") >= 1 or true, "portal_gold checked via Map")
-	-- Direct check via W.SelfTest MEDIA list: portal_gold is in /wuber test
+	-- Direct check via W.SelfTest MEDIA list: portal_gold is in /wappi test
 	local selfList = W.SelfTest()
 	local hasMediaCheck = false
 	for _, c in ipairs(selfList) do

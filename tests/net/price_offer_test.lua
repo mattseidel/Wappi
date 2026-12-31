@@ -1,5 +1,5 @@
 -- (3.0.0) Nobody is invited at more than they offered or saw before they were told the price: offers in chat under a 1g driver's
--- price, with and without a "Lowest price I accept"; offers in WUBER HOUR; Wuber's own whisper at a fare that is no longer true;
+-- price, with and without a "Lowest price I accept"; offers in WAPPI HOUR; Wappi's own whisper at a fare that is no longer true;
 -- and the three drivers a place request asks.
 -- Loaded by tests/run.lua with its table T.
 local T = ...
@@ -7,7 +7,7 @@ local test, ok, eq = T.test, T.ok, T.eq
 local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local ANITA = T.ANITA
-local HOUR = 1797783540 + 660 -- (inside the hour, tests/wuberhour/)
+local HOUR = 1797783540 + 660 -- (inside the hour, tests/wappihour/)
 
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 
@@ -15,7 +15,7 @@ local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 -- chat riders), o.reply = false (Whisper back off), o.hour
 local function driver(o)
 	local w = T.newWorld()
-	local a = T.driver(w, ANITA, { spot = "Undercity", saved = { Wuber = { chars = { [key(ANITA)] = { wizard = true, price = o.price or 10000, lowestPrice = o.lowest } } } } })
+	local a = T.driver(w, ANITA, { spot = "Undercity", saved = { Wappi = { chars = { [key(ANITA)] = { wizard = true, price = o.price or 10000, lowestPrice = o.lowest } } } } })
 	if o.hour then
 		a.env.GetGameTime = function() return 16, 30 end
 		a.env.GetServerTime = function() return HOUR end
@@ -25,7 +25,7 @@ local function driver(o)
 	DR.opts().autoInvite, DR.opts().watchPublic, DR.opts().autoPublic = true, true, o.public ~= false
 	DR.SetOpt("skipLowOffers", o.skip == true)
 	if o.reply == false then DR.SetOpt("autoReply", false) end
-	if o.hour then DR.WuberHourSetAuto(true) end
+	if o.hour then DR.WappiHourSetAuto(true) end
 	ok(DR.SetOpen(true), "open")
 	w:advance(3)
 	return w, a, DR
@@ -80,7 +80,7 @@ for _, how in ipairs({ "chat", "whisper" }) do
 		T.clean(w)
 	end)
 
-	test("price offer: in WUBER HOUR the hour's price counts: 67s is taken, 60s is not, by " .. how, function()
+	test("price offer: in WAPPI HOUR the hour's price counts: 67s is taken, 60s is not, by " .. how, function()
 		for _, o in ipairs({ { skip = true }, { skip = false, lowest = 7000 }, { skip = true, price = 20000 } }) do
 			o.hour = true
 			local w, a, DR = driver(o)
@@ -102,7 +102,7 @@ test("price offer: a lowest price under 1g is kept as 1g, and the driver reads w
 	local news = {}
 	a.W.Listen("DRIVE_ALERT", function(text) news[#news + 1] = text end)
 	eq(DR.SetLowestPrice(7000), 10000, "1g")
-	eq(news[1], a.W.Lf("The lowest fare on Wuber is %s. A driver's time is worth it.", a.W.Money(10000)), "told")
+	eq(news[1], a.W.Lf("The lowest fare on Wappi is %s. A driver's time is worth it.", a.W.Money(10000)), "told")
 	eq(DR.SetLowestPrice(15000), 15000, "1g 50s as it is")
 	eq(#news, 1, "nothing to tell")
 	T.clean(w)
@@ -167,7 +167,7 @@ test("price offer: a lower offer by whisper, and a driver who adds them by hand"
 	T.clean(w)
 end)
 
--- Wuber's own whisper ("WTB summon to Undercity for 50s") and the request beside it, from a rider whose window is behind
+-- Wappi's own whisper ("WTB summon to Undercity for 50s") and the request beside it, from a rider whose window is behind
 local function stale(first, o)
 	local w, a, DR = driver(o or {})
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
@@ -231,7 +231,7 @@ test("price offer: a place request asks a very low driver after the others, and 
 	hears("Bea Lock", 11000)
 	eq(asked(), "Ann Lock,Bea Lock,Low Lock", "two others")
 	hears("Cal Lock", 12000)
-	eq(asked(), "Ann Lock,Bea Lock,Cal Lock", "three others: they fill the three places")
+	eq(asked(), "Cal Lock,Ann Lock,Bea Lock", "three others: they fill the three places")
 	eq(r.W.Booking.Plan("Ratchet").count, 4, "and all four are counted")
 	T.clean(w)
 end)

@@ -47,7 +47,7 @@ return function(H, LIST)
 		for _, name in ipairs(R.LIST.globals) do guard(client, api, name, name) end
 		for _, full in ipairs(R.LIST.namespaced) do
 			local ns, fn = full:match("^(.-)%.(.+)$")
-			-- a namespace the fake game does not have stays away (restricted_test.lua: Wuber names none of those)
+			-- a namespace the fake game does not have stays away (restricted_test.lua: Wappi names none of those)
 			if not R.LIST.own[full] and type(rawget(api, ns)) == "table" then guard(client, api[ns], fn, full) end
 		end
 		-- the old global of the same function, while the fake game still has it (H.GONE takes the others away)

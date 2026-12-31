@@ -1,4 +1,4 @@
--- tests/lib/swarm.lua: many simulated Wuber players in the fake game, and the traffic they make, measured.
+-- tests/lib/swarm.lua: many simulated Wappi players in the fake game, and the traffic they make, measured.
 --
 -- local Swarm = dofile(dir .. "/lib/swarm.lua")(H)        (H = tests/harness.lua's table)
 --
@@ -197,7 +197,7 @@ Swarm.NET_FOLDERS = { Core = true, Net = true }
 
 function Swarm.lightRewrite(addon, file, text)
 	local top = file:match("^([^\\/]+)[\\/]")
-	if addon == "Wuber" and top and Swarm.NET_FOLDERS[top] then return text end
+	if addon == "Wappi" and top and Swarm.NET_FOLDERS[top] then return text end
 	return ""
 end
 
@@ -209,7 +209,7 @@ end
 -- The fake game finds out which addon is running code by looking for the addon's folder in the source name of every stack level
 -- (H.caller, called on every API use that is not recorded yet). A folder it does not know is never found, the answer is never
 -- recorded, and every call walks the stack again: clients loaded from another folder (addonDirs) ran three times slower.
--- So every folder a client loads from is made known, under a name that starts with "Wuber" (as Wuber1, the round-one folder).
+-- So every folder a client loads from is made known, under a name that starts with "Wappi" (as Wappi1, the round-one folder).
 local function knowFolders(dirs)
 	for key, dir in pairs(dirs or {}) do
 		local known = false
@@ -275,7 +275,7 @@ end
 ---------------------------------------------------------------------------
 -- Accounting
 ---------------------------------------------------------------------------
--- Every Wuber addon message is counted for its sender and for every receiver, per client, per kind and chat type, in
+-- Every Wappi addon message is counted for its sender and for every receiver, per client, per kind and chat type, in
 -- consecutive windows of 60 simulated seconds (bucket k = the k-th minute after A.t0). The game's own refusals (the
 -- throttle), whisper bounces ("No player named ...") and messages lost on the way are counted too. It works by
 -- wrapping the world INSTANCE (sendAddon) and each client's fire and chatEvent; the addon code is not touched.
@@ -391,7 +391,7 @@ local function kindOf(text) return text:match("^([^~]*)") or "?" end
 
 -- the entry sendAddon has just logged: counted for the sender; returns the delivery info of a message that went out
 local function countSent(A, client, e)
-	if e.prefix ~= "WUBER" then return nil end
+	if e.prefix ~= "WAPPI" then return nil end
 	local kind = kindOf(e.text)
 	local chat = CHATK[e.chatType] or "O"
 	local st = kindStat(A, kind, chat)
@@ -461,7 +461,7 @@ local function watchClient(A, c)
 	c.fire = function(self, event, ...)
 		if event == "CHAT_MSG_ADDON" then
 			local prefix, text, chatType = ...
-			if prefix == "WUBER" and type(text) == "string" then
+			if prefix == "WAPPI" and type(text) == "string" then
 				local kind, chat = kindOf(text), CHATK[chatType] or "O"
 				local r = self.swarmRec
 				if chat == "W" then -- what each role gets, by kind and by the sender's role (for the per-kind driver table)
@@ -598,7 +598,7 @@ end
 function Swarm.assertClean(w)
 	local errs, blocked = {}, 0
 	for _, e in ipairs(w.errors) do
-		if tostring(e):find("errorhandler: Wuber: the game blocked ", 1, true) then blocked = blocked + 1
+		if tostring(e):find("errorhandler: Wappi: the game blocked ", 1, true) then blocked = blocked + 1
 		else errs[#errs + 1] = tostring(e):match("^[^\n]*") end
 	end
 	for _, v in ipairs(w.violations) do errs[#errs + 1] = "violation: " .. tostring(v) end
@@ -694,7 +694,7 @@ function Swarm.switchRewrite(set)
 	end
 	local tail = "\n" .. table.concat(lines, "\n") .. "\n"
 	return function(addon, file, text)
-		if addon == "Wuber" and file:gsub("\\", "/") == "Core/Base.lua" then return text .. tail end
+		if addon == "Wappi" and file:gsub("\\", "/") == "Core/Base.lua" then return text .. tail end
 		return text
 	end
 end
@@ -1082,7 +1082,7 @@ function Swarm.scenario(opts)
 		local old = p.oldShare > 0 and p.oldDir ~= nil and rng.float() < p.oldShare
 		local hears = rng.float() >= p.noChannel
 		local dirs
-		if old then dirs = { Wuber = p.oldDir } elseif p.addonDir then dirs = { Wuber = p.addonDir } end
+		if old then dirs = { Wappi = p.oldDir } elseif p.addonDir then dirs = { Wappi = p.addonDir } end
 		local c = Swarm.addClient(w, name, { light = p.light, driver = warlock, addonDirs = dirs, rewrite = newRewrite(old) })
 		if o.hears ~= nil then hears = o.hears end
 		if not hears then
@@ -1505,7 +1505,7 @@ end
 --   fakeRows         share of the rows in those riders' lists that name nobody who ever drove (0 until liars exist)
 --   driver / rider / closed / founder  each: minutes (client-minutes), sent and received discovery whispers per ROLLING minute
 --                    (kinds D X Q K M) as { mean, p50, busy (95th percentile of client-minutes), worst }: for each client-minute the
---                    largest count in any 60 s window that ended inside that minute; sentAll / recvAll the same for every Wuber
+--                    largest count in any 60 s window that ended inside that minute; sentAll / recvAll the same for every Wappi
 --                    whisper; sentFixed / recvFixed the count in the fixed 60 s window of the minute (the lower figure)
 --   driverAtLimit    share of driver-minutes in which some rolling 60 s window held 30 or more discovery whispers sent (kinds D X Q K M Z;
 --                    sentM is the list column alone, M and the packed Z; sentAll counts every whisper)
@@ -1711,7 +1711,7 @@ function Swarm.metrics(scn)
 	M.crashed = scn.crashed
 	local blocked = 0
 	for _, e in ipairs(scn.w.errors) do
-		if tostring(e):find("errorhandler: Wuber: the game blocked ", 1, true) then blocked = blocked + 1 end
+		if tostring(e):find("errorhandler: Wappi: the game blocked ", 1, true) then blocked = blocked + 1 end
 	end
 	M.blockedErrors = blocked
 	local qs = scn.queueSamples

@@ -7,7 +7,7 @@ local R = dofile(T.dir .. "/lib/rings.lua")(T)
 
 -- the whisper kinds the outbox budgets (everything but a ride message; see Transport's priority())
 local BUDGETED = { D = true, X = true, Q = true, K = true, F = true }
-local function kindOf(e) return e.prefix == "WUBER" and tostring(e.text):match("^([^~]*)") or nil end
+local function kindOf(e) return e.prefix == "WAPPI" and tostring(e.text):match("^([^~]*)") or nil end
 
 -- when the budgeted whispers of one sender went out (accepted by the game), oldest first
 local function budgetedTimes(w, from)

@@ -8,7 +8,7 @@ local function rider(saved, o)
 	local w = T.newWorld()
 	o = o or {}
 	saved = saved or { coach = true }
-	o.saved = { Wuber = saved }
+	o.saved = { Wappi = saved }
 	local r = T.rider(w, T.TESTCHAR, o)
 	T.settle(w)
 	return w, r
@@ -50,7 +50,7 @@ test("size 2.9.0: MigrateScale never changes a saved size (1.15 and 1.0 stay)", 
 	end
 	-- a whole load of a saved 1.15 (his): the window is drawn at 1.15
 	local w, r = rider({ coach = true, scale = 1.15 })
-	near(r.env.WuberFrame:GetScale(), 1.15, "the window drawn at the saved 1.15")
+	near(r.env.WappiFrame:GetScale(), 1.15, "the window drawn at the saved 1.15")
 	T.clean(w)
 end)
 
@@ -101,7 +101,7 @@ test("size 2.9.0: Settings, This window: the size by name sets the window and fo
 	end
 	w:advance(0.5)
 	near(r.W.db.scale, 0.8, "Small saved")
-	near(r.env.WuberFrame:GetScale(), 0.8, "the window took it")
+	near(r.env.WappiFrame:GetScale(), 0.8, "the window took it")
 	UI.SetSize("fit")
 	w:advance(0.5)
 	eq(seg.value, "fit", "the row follows a size set elsewhere")

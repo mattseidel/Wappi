@@ -1,4 +1,4 @@
--- 3.0.0: two windows that follow each other (an older Wuber saves such crews): both asked and both said yes, so one of them becomes the
+-- 3.0.0: two windows that follow each other (an older Wappi saves such crews): both asked and both said yes, so one of them becomes the
 -- captain by itself. Nothing else is settled by itself: not with a rider on the list, not with somebody blocked, hidden or never met, not
 -- when a window follows somebody who follows somebody else. Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -19,7 +19,7 @@ local function world(o)
 		for _, m in ipairs(s[2] or {}) do ch.crew[#ch.crew + 1] = { name = m, role = "lock", app = true } end
 		for k, v in pairs(s[4] or {}) do ch[k] = v end
 		cs[n] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true,
-			saved = { Wuber = { coach = true, drive = s[3] and { mates = s[3] } or nil, chars = { [key(n)] = ch } } } })
+			saved = { Wappi = { coach = true, drive = s[3] and { mates = s[3] } or nil, chars = { [key(n)] = ch } } } })
 	end
 	for _, n in ipairs({ A, B, C }) do
 		if o.saved[n] then
@@ -32,7 +32,7 @@ local function world(o)
 	local sent = {}
 	local real = w.sendAddon
 	function w:sendAddon(client, prefix, text, chatType, target)
-		if prefix == "WUBERT" then
+		if prefix == "WAPPIT" then
 			local kind = text:match("^%u+")
 			sent[kind] = (sent[kind] or 0) + 1
 			if o.heard then o.heard(w, client.player.name, kind, text) end
@@ -58,7 +58,7 @@ end
 local function unasked(cs, sent, when)
 	eq(sent.TO, nil, when .. ": questions")
 	for n, c in pairs(cs) do
-		local f = rawget(c.env, "WuberCrewOffer")
+		local f = rawget(c.env, "WappiCrewOffer")
 		ok(not (f and f:IsVisible()), when .. ": no card at " .. n)
 	end
 end
@@ -75,7 +75,7 @@ local function rides(w, cs, cap, who)
 		for _, n in ipairs(who) do eq(title(n), want, n .. "'s button") end
 		for _ = 1, 8 do
 			if w.rituals and w.rituals[by] then break end
-			local b = cs[by].env.WuberDriveButton
+			local b = cs[by].env.WappiDriveButton
 			if b and H.visible(b) then cs[by]:clickOn(b) end
 			w:advance(0.8)
 		end
@@ -90,7 +90,7 @@ local function rides(w, cs, cap, who)
 	end
 end
 
--- as an older Wuber leaves them: both asked, both said yes, and the second Yes emptied that window's list
+-- as an older Wappi leaves them: both asked, both said yes, and the second Yes emptied that window's list
 local function pair() return { [A] = { B, { B } }, [B] = { A, {} } } end
 
 for _, o in ipairs({ { A, A }, { B, B }, { PAT, A } }) do
@@ -180,7 +180,7 @@ end)
 local function friends(knows)
 	return { [A] = { nil, { B }, knows.ana and { [key(C)] = "mine" } }, [B] = { A, { A }, { [key(C)] = "mine" } }, [C] = { B, { B }, knows.cal and { [key(A)] = "seen" } } }
 end
-local function asked(c) local f = rawget(c.env, "WuberCrewOffer") return f ~= nil and f:IsVisible() and next(c.W.Drive.pendingOffers) ~= nil end
+local function asked(c) local f = rawget(c.env, "WappiCrewOffer") return f ~= nil and f:IsVisible() and next(c.W.Drive.pendingOffers) ~= nil end
 
 for _, o in ipairs({
 	{ "and never was in Ana's", {} },
@@ -345,7 +345,7 @@ local function comesLater(do_)
 	eq(captain(cs[A]), OLD, "Ana waits for him: she did not leave")
 	do_(w, cs)
 	cs[OLD] = w:addClient(OLD, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true,
-		saved = { Wuber = { coach = true, chars = { [key(OLD)] = { wizard = true, price = 90000, crew = { { name = A, role = "lock", app = true } } } } } } })
+		saved = { Wappi = { coach = true, chars = { [key(OLD)] = { wizard = true, price = 90000, crew = { { name = A, role = "lock", app = true } } } } } } })
 	w:advance(1) w:join(w:player(A), w:player(OLD)) w:advance(25)
 	return w, cs, sent
 end
@@ -375,12 +375,12 @@ test("crew rings: Ana's player drives by herself since: nobody takes her car, he
 	end
 end)
 
--- An older window (a bot that says what such a window says): it does not become the captain by itself, whoever leads. ver: its Wuber;
+-- An older window (a bot that says what such a window says): it does not become the captain by itself, whoever leads. ver: its Wappi;
 -- follows: whom its hello names; from: the second from which on it answers a hello that asks for the crew's settings, answers: with this.
 -- each(a, i, w): looked at every second. with: who else is in the group (nobody)
 local function older(ver, follows, answers, from, each, with)
 	local a, now = nil, 0
-	local function say(text) if a then a.W.Drive.OnTeamAddon("WUBERT", text, "PARTY", B) end end
+	local function say(text) if a then a.W.Drive.OnTeamAddon("WAPPIT", text, "PARTY", B) end end
 	local function hello() say("HI~1~" .. ver .. "~20~1~0~0~L~WARLOCK~Undercity~1458~~~1" .. (follows and "~" .. follows or "")) end
 	local w, cs, sent, login = world({ saved = { [A] = { B, { B } } }, late = A, heard = function(w, who, kind, text)
 		if who == A and kind == "HI" and text:match("^HI~[^~]*~[^~]*~[^~]*~[^~]*~1") then
@@ -434,14 +434,14 @@ test("crew rings: both asked and both said yes, and the other window is older: o
 	for i, with in ipairs({ {}, { PAT, PAM }, { PAT, PAM } }) do
 		local w, cs, sent = world({ saved = { [A] = {} }, late = A })
 		w:addBot(B, { spot = "Undercity", class = "WARLOCK" })
-		cs[A] = w:addClient(A, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wuber = { coach = true, chars = { [key(A)] = { wizard = true, price = 10000 } } } } })
+		cs[A] = w:addClient(A, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wappi = { coach = true, chars = { [key(A)] = { wizard = true, price = 10000 } } } } })
 		w:advance(1) w:group({ B, A, unpack(with) }) w:advance(5)
 		local DR = cs[A].W.Drive
-		DR.OnTeamAddon("WUBERT", "HI~1~2.9.14~20~1~0~0~L~WARLOCK~Undercity~1458~~~1", "PARTY", B)
-		DR.OfferCrew(B) DR.OnTeamAddon("WUBERT", "TO~1~", "WHISPER", B) w:advance(1)
+		DR.OnTeamAddon("WAPPIT", "HI~1~2.9.14~20~1~0~0~L~WARLOCK~Undercity~1458~~~1", "PARTY", B)
+		DR.OfferCrew(B) DR.OnTeamAddon("WAPPIT", "TO~1~", "WHISPER", B) w:advance(1)
 		DR.AnswerOffer(B, true) eq(captain(cs[A]), B)
-		DR.OnTeamAddon("WUBERT", "TY~1~L", "WHISPER", B)
-		if i == 3 then w:advance(0.5) DR.OnTeamAddon("WUBERT", "TL~1", "WHISPER", B) end -- (what 2.9.15 answers to Ana's Yes)
+		DR.OnTeamAddon("WAPPIT", "TY~1~L", "WHISPER", B)
+		if i == 3 then w:advance(0.5) DR.OnTeamAddon("WAPPIT", "TL~1", "WHISPER", B) end -- (what 2.9.15 answers to Ana's Yes)
 		w:advance(10)
 		if i == 1 then
 			eq(captain(cs[A]), "") ok(DR.CrewEntry(key(B)), "Bea is on the list") eq(sent.TL, nil, "nobody is told to go")

@@ -1,7 +1,7 @@
 -- Layout scene changes for the 2.6.0 busy-zone hint (UI.Driver.Demand's drawBusy), on the two lab shots the layout check
 -- maps to UI/Driver/Demand: "demand" (the console's "what riders want" page) also shows "3 riders asked for a ride" in its header
 -- with "2 of them to Orgrimmar" and who only checked under it (3.0.0: the header counts them, so the hint's own line says nothing),
--- and "pvp" (the console with the PvP warning) the hint's line "2 Wuber players checked for drivers", as nobody asked. So both
+-- and "pvp" (the console with the PvP warning) the hint's line "2 Wappi players checked for drivers", as nobody asked. So both
 -- forms and the zone part are drawn in the sweep (tests/locale/fit_coverage.txt) and the layout check
 -- measures them. No new screen: the shots' runs are wrapped here (installed by tests/layout/extra_screens.lua), so the lab
 -- need not change and the probe gate sees the same screens (the line is not a control: a tip only). The demo summary is a
@@ -47,7 +47,7 @@ function X.install(L, W)
 				if type(d.RefreshNow) == "function" then d.RefreshNow() elseif type(d.Refresh) == "function" then d.Refresh(true) end
 				local v = type(d.ui) == "table" and d.ui.console
 				if type(v) ~= "table" then return "no console" end
-				local checked = w.Plural(demo.checking, "%d Wuber player checked for drivers", "%d Wuber players checked for drivers")
+				local checked = w.Plural(demo.checking, "%d Wappi player checked for drivers", "%d Wappi players checked for drivers")
 				local line, head, asked = v.busy, v.openHeader, v.askedNote
 				if demo.asking > 0 then
 					local want = w.Plural(demo.asking, "%d rider asked for a ride in the last 10 minutes", "%d riders asked for a ride in the last 10 minutes")

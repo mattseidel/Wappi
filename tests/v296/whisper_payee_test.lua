@@ -1,6 +1,6 @@
 -- 2.9.6, the driver's whispers to a rider: they name who is paid: "me" when the speaker is, else the summoner or the driver, in every
 -- language. In a text the driver wrote, "any of us" is right while everybody of the crew takes fares (a Warlock, the driver's own
--- windows); as soon as somebody only clicks the portal, the name goes in there too. (3.0.0: Wuber's own words name them in every crew,
+-- windows); as soon as somebody only clicks the portal, the name goes in there too. (3.0.0: Wappi's own words name them in every crew,
 -- from the cast on; before it, while any Warlock may still summon, they name nobody: tests/v300/who_is_paid_test.lua)
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "296 whisper payee"
 local T = ...
@@ -29,7 +29,7 @@ local function scene(opts)
 		for _, n in ipairs(opts.own) do char.bookOwn[key(n)] = true end
 	end
 	local a = w:addClient(me, { spot = "Undercity", class = opts.class or "WARLOCK", locale = opts.locale, languageOn = opts.locale and true or nil,
-		saved = { Wuber = { chars = { [key(me)] = char } } } })
+		saved = { Wappi = { chars = { [key(me)] = char } } } })
 	if #names > 1 then w:group(names) end
 	w:advance(3)
 	eq(a.W.Locale.Code(), opts.locale or "enUS", "setup: the client's language")
@@ -98,7 +98,7 @@ test("296 whisper payee: a text the driver wrote with the old words names who is
 	T.clean(w)
 end)
 
-test("296 whisper payee: every language: Wuber's own words and a text written from them name who is paid", function()
+test("296 whisper payee: every language: Wappi's own words and a text written from them name who is paid", function()
 	for _, loc in ipairs(LANGS) do
 		local w, a, DR = scene({ locale = loc, crew = { { BEA, "ROGUE" }, { DEE, "WARLOCK" } } })
 		local L = a.W.L
@@ -113,7 +113,7 @@ test("296 whisper payee: every language: Wuber's own words and a text written fr
 				ok(not text:find(any, 1, true) and not text:find(ANY, 1, true), loc .. ": " .. text)
 			end
 			ok(dee:find("Dee Ward", 1, true), loc .. ": " .. dee)
-			-- the driver's own text, made from Wuber's words: sent by a client of that language, and by an English one
+			-- the driver's own text, made from Wappi's words: sent by a client of that language, and by an English one
 			DR.char() DR.db.templates[kind] = own[kind]
 			local mine = DR.Text(kind, row(DEE))
 			ok(mine:find("Dee Ward", 1, true) or #mine >= DR.TEXT_MAX - 3, loc .. ", own text: " .. mine)
@@ -137,7 +137,7 @@ test("296 whisper payee: a German driver: German words, English with the switch,
 	DR.opts().writeEnglish = true
 	eq(DR.Text("pay", row(ANA)), "Thanks for riding Ana Smith! Please open a trade with me and type 50s.", "written in English")
 	DR.db.templates.pay = "Hallo {name}, handel bitte mit einem von uns ({price}). Danke, keinem von uns eilt es!"
-	eq(DR.Text("pay", row(ANA)), "Hallo Dan, handel bitte mit Ana Smith (50s). Danke, keinem von uns eilt es!", "a German text, though Wuber writes English")
+	eq(DR.Text("pay", row(ANA)), "Hallo Dan, handel bitte mit Ana Smith (50s). Danke, keinem von uns eilt es!", "a German text, though Wappi writes English")
 	DR.opts().writeEnglish = nil
 	eq(DR.Text("pay", row(ANA)), "Hallo Dan, handel bitte mit mir (50s). Danke, keinem von uns eilt es!", "and in German")
 	DR.db.templates.pay = "Hi {name}, trade any of us {price}"
@@ -167,7 +167,7 @@ test("296 whisper payee: hide names: the whisper keeps the real name, and the ed
 	T.clean(w)
 end)
 
-test("296 whisper payee: the greeting that goes out to a rider without Wuber says me", function()
+test("296 whisper payee: the greeting that goes out to a rider without Wappi says me", function()
 	local w, a, DR = scene({ crew = CLICKER })
 	ok(DR.SetOpen(true), "setup: open")
 	w:advance(2)

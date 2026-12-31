@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, BOB = T.TESTCHAR, "Bob Helper"
 
--- guards Wuber/Net/Transport.lua:86 (mutation run 2765, mutant 10296: cmp <->>=)
+-- guards Wappi/Net/Transport.lua:86 (mutation run 2765, mutant 10296: cmp <->>=)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation net: one or two refused sends do not make the account listen-only; the third does", function()
 	local w = T.newWorld()
@@ -12,15 +12,15 @@ test("mutation net: one or two refused sends do not make the account listen-only
 	w:addBot(BOB, { spot = "Orgrimmar" })
 	r.addonFails = true -- the fake game refuses every addon message
 	r.W.SendTo(BOB, "C", "try1")
-	ok(not r.W.net.cantSend, "after one refusal Wuber still sends")
+	ok(not r.W.net.cantSend, "after one refusal Wappi still sends")
 	r.W.SendTo(BOB, "C", "try2")
-	ok(not r.W.net.cantSend, "after two refusals Wuber still sends")
+	ok(not r.W.net.cantSend, "after two refusals Wappi still sends")
 	r.W.SendTo(BOB, "C", "try3")
 	eq(r.W.net.cantSend, true, "three refusals and none ever sent: listen-only")
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Bounty.lua:123 (mutation run 2765, mutant 22749: cmp ==->~=)
+-- guards Wappi/Net/Bounty.lua:123 (mutation run 2765, mutant 22749: cmp ==->~=)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation net: a bounty whose copies were all refused is offered again at the next tick, not held back as sent", function()
 	local w = T.newWorld()
@@ -42,14 +42,14 @@ test("mutation net: a bounty whose copies were all refused is offered again at t
 	local went = 0
 	for i = mark + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBER" and e.from == TESTCHAR and e.chatType == "WHISPER" and tostring(e.text):match("^W~") then went = went + 1 end
+		if e.prefix == "WAPPI" and e.from == TESTCHAR and e.chatType == "WHISPER" and tostring(e.text):match("^W~") then went = went + 1 end
 	end
 	ok(went >= 1, "the bounty reached the driver at the next tick, not five minutes later")
 	eq(r.W.Bounty.Mine().sends, 1, "and now it counts as sent")
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Rides.lua:754 (mutation run 2765, mutant 22769: return -> nil)
+-- guards Wappi/Net/Rides.lua:754 (mutation run 2765, mutant 22769: return -> nil)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation net: paying with a trade whose partner is unknown and no driver in the group is refused with the reason", function()
 	local w = T.newWorld()
@@ -63,7 +63,7 @@ test("mutation net: paying with a trade whose partner is unknown and no driver i
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:578 (mutation run 2765, mutant 24733: return -> nil)
+-- guards Wappi/Net/Transport.lua:578 (mutation run 2765, mutant 24733: return -> nil)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation net: when the game cannot answer the whisper check, the message is still queued and SendTo says so", function()
 	local w = T.newWorld({ whisperCheck = { delay = 0.2 } })
@@ -77,13 +77,13 @@ test("mutation net: when the game cannot answer the whisper check, the message i
 	w:advance(5)
 	local got = 0
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBER" and e.chatType == "WHISPER" and e.from == TESTCHAR and tostring(e.text):find("hello", 1, true) then got = got + 1 end
+		if e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.from == TESTCHAR and tostring(e.text):find("hello", 1, true) then got = got + 1 end
 	end
 	eq(got, 1, "the message went out")
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:627 (mutation run 2765, mutant 16760: cmp ~=->==)
+-- guards Wappi/Net/Transport.lua:627 (mutation run 2765, mutant 16760: cmp ~=->==)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation net: leaving the group uses the game's own LeaveParty call, and the older global when that is missing", function()
 	local w = T.newWorld()

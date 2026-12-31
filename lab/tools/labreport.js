@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Wuber Lab report (developer only). Reads every account's WuberLab SavedVariables
-// (WTF\Account\*\SavedVariables\WuberLab.lua), merges all characters' timelines by time and
+// Wappi Lab report (developer only). Reads every account's WappiLab SavedVariables
+// (WTF\Account\*\SavedVariables\WappiLab.lua), merges all characters' timelines by time and
 // writes report\lab-YYYYMMDD-HHMM.html and report\lab-latest.txt. The test run's results (the
 // self-marking checks of "Start test run" and the login checks) come first, in plain English,
 // and are printed to the console as well.
@@ -16,7 +16,7 @@ const path = require('path');
 
 const DEFAULT_WTF = 'C:\\Program Files (x86)\\World of Warcraft\\_forever_\\WTF';
 const RED_KINDS = new Set(['err', 'werr', 'block', 'laberr']);
-// (r53) W.RetryBlocked() in Wuber fires BLOCKED with no cap and no func after "Retry blocked actions" forgets the refusals: the
+// (r53) W.RetryBlocked() in Wappi fires BLOCKED with no cap and no func after "Retry blocked actions" forgets the refusals: the
 // Lab logs it as "W BLOCKED cap=nil func=nil". It is not a blocked action. A BLOCKED with a cap or a func still counts.
 const CLEARED_RE = /\bW BLOCKED cap=nil func=nil\s*$/;
 function isCleared(l) { return !!l && (l.kind === 'block' || l.kind === 'blocked') && CLEARED_RE.test(String(l.text || l.why || '')); }
@@ -269,7 +269,7 @@ function findFiles(wtf) {
   const acc = path.join(wtf, 'Account');
   const out = [];
   for (const name of fs.readdirSync(acc).sort()) {
-    const f = path.join(acc, name, 'SavedVariables', 'WuberLab.lua');
+    const f = path.join(acc, name, 'SavedVariables', 'WappiLab.lua');
     if (fs.existsSync(f)) out.push({ account: name, file: f });
   }
   return out;
@@ -297,14 +297,14 @@ function load(files) {
   const runs = {};
   const login = {};
   let photoTour = null;
-  let autoCheck = null;        // (job 105c) the newest Auto check run (WuberLabDB.autoCheck)
-  const taxi = {};             // flight map facts per character (WuberLabDB.taxi, TaxiFacts.lua)
-  const stow = {};             // Stowaways facts per character (WuberLabDB.stow, StowFacts.lua), with their account
-  const look = {};             // the 2.7.0 look: WuberLabDB.look270[character][check] = the newest result (Auto270.lua)
-  const facts = {};            // (job 129) Game facts: id -> every entry of every account (WuberLabDB.facts)
+  let autoCheck = null;        // (job 105c) the newest Auto check run (WappiLabDB.autoCheck)
+  const taxi = {};             // flight map facts per character (WappiLabDB.taxi, TaxiFacts.lua)
+  const stow = {};             // Stowaways facts per character (WappiLabDB.stow, StowFacts.lua), with their account
+  const look = {};             // the 2.7.0 look: WappiLabDB.look270[character][check] = the newest result (Auto270.lua)
+  const facts = {};            // (job 129) Game facts: id -> every entry of every account (WappiLabDB.facts)
   const passive = { on: [], sessions: [], release: {} };
   const trail = [];            // the usage trail (Trail.lua): "trail" and "huh" lines
-  const trailSeen = new Set(); // their raw text: the timeline and WuberLabDB.trail keep the same lines
+  const trailSeen = new Set(); // their raw text: the timeline and WappiLabDB.trail keep the same lines
   const trailKept = [];
   let seq = 0;
   for (const { account, file } of files) {
@@ -315,9 +315,9 @@ function load(files) {
       problems.push(`${file}: could not read (${e.message})`);
       continue;
     }
-    const db = g.WuberLabDB;
+    const db = g.WappiLabDB;
     if (!db || typeof db !== 'object' || !db.chars || typeof db.chars !== 'object') {
-      problems.push(`${file}: no WuberLabDB.chars`);
+      problems.push(`${file}: no WappiLabDB.chars`);
       continue;
     }
     // the test plan: shared by the four characters, last write wins
@@ -376,7 +376,7 @@ function load(files) {
     const lg = db.login && typeof db.login === 'object' && !Array.isArray(db.login) ? db.login : {};
     for (const [name, rec] of Object.entries(lg)) {
       if (!rec || typeof rec !== 'object') continue;
-      const one = { name, account, at: Number(rec.at) || 0, wuber: rec.wuber, lab: rec.lab, checks: [] };
+      const one = { name, account, at: Number(rec.at) || 0, wappi: rec.wappi, lab: rec.lab, checks: [] };
       for (const raw of asArray(rec.lines)) {
         if (typeof raw !== 'string') continue;
         const f = raw.split('|');
@@ -435,9 +435,9 @@ function load(files) {
 }
 
 // ---------------------------------------------------------------------------
-// Passive play (WuberLab/Passive.lua): WuberLabDB.passive = { on, sessions = { { char, started,
-// ended, wuber, lab, taint, lines = { "kind|subject|result|reason|epoch|took" }, pass, fail, skip,
-// look, more } }, release = { [kind] = { n, pass = { at, why, wuber, subject, char }, fail = {...} } } }
+// Passive play (WappiLab/Passive.lua): WappiLabDB.passive = { on, sessions = { { char, started,
+// ended, wappi, lab, taint, lines = { "kind|subject|result|reason|epoch|took" }, pass, fail, skip,
+// look, more } }, release = { [kind] = { n, pass = { at, why, wappi, subject, char }, fail = {...} } } }
 // ---------------------------------------------------------------------------
 
 function readPassive(pv, account, out) {
@@ -445,7 +445,7 @@ function readPassive(pv, account, out) {
   if (pv.on === true) out.on.push(account);
   for (const s of asArray(pv.sessions)) {
     if (!s || typeof s !== 'object') continue;
-    const one = { char: s.char || '?', account, started: Number(s.started) || 0, ended: Number(s.ended) || 0, wuber: s.wuber || '?',
+    const one = { char: s.char || '?', account, started: Number(s.started) || 0, ended: Number(s.ended) || 0, wappi: s.wappi || '?',
       lab: s.lab || '?', taint: s.taint === undefined ? '?' : String(s.taint), more: Number(s.more) || 0, lines: [] };
     for (const raw of asArray(s.lines)) {
       if (typeof raw !== 'string') continue;
@@ -466,18 +466,18 @@ function readPassive(pv, account, out) {
       const got = rec[w];
       if (!got || typeof got !== 'object') continue;
       if (w === 'fail' && kind === 'blocked' && CLEARED_RE.test(String(got.why || ''))) continue; // (r53) Retry, not a block
-      const one = { at: Number(got.at) || 0, why: got.why || '', wuber: got.wuber || '?', subject: got.subject || '', char: got.char || '?', account };
+      const one = { at: Number(got.at) || 0, why: got.why || '', wappi: got.wappi || '?', subject: got.subject || '', char: got.char || '?', account };
       if (!mine[w] || one.at > mine[w].at) mine[w] = one;
     }
   }
 }
 
-// The release checklist (tools/checklist.lua in Wuber's repo) as far as passive play proved it
+// The release checklist (tools/checklist.lua in Wappi's repo) as far as passive play proved it
 const PASSIVE_ITEMS = [
   ['blocked', 'No "blocked" popup across a session'],
-  ['trade', 'A real trade (Wuber counted the gold)'],
+  ['trade', 'A real trade (Wappi counted the gold)'],
   ['summon', 'A real summon click (the big button cast)'],
-  ['portal', 'A real portal click (Wuber counted a helper\'s click)'],
+  ['portal', 'A real portal click (Wappi counted a helper\'s click)'],
   ['ride', 'A real ride ended as done (the rider\'s window)'],
   ['customer', 'A real rider arrived (the driver\'s window)'],
   ['crew', 'Crew sync (a crew window said hello)'],
@@ -495,10 +495,10 @@ function passiveItems(data) {
     let text = 'not seen yet';
     if (f && (!p || f.at >= p.at)) {
       mark = '!';
-      text = `FAILED last: ${f.why} (${f.char}, ${day(f.at)} ${clock(f.at).slice(0, 5)}, Wuber ${f.wuber})${p ? `; passed before at ${day(p.at)} ${clock(p.at).slice(0, 5)}` : ''}`;
+      text = `FAILED last: ${f.why} (${f.char}, ${day(f.at)} ${clock(f.at).slice(0, 5)}, Wappi ${f.wappi})${p ? `; passed before at ${day(p.at)} ${clock(p.at).slice(0, 5)}` : ''}`;
     } else if (p) {
       mark = 'x';
-      text = `${p.why} (${p.char}, ${day(p.at)} ${clock(p.at).slice(0, 5)}, Wuber ${p.wuber})${f ? `; failed before at ${day(f.at)} ${clock(f.at).slice(0, 5)}` : ''}`;
+      text = `${p.why} (${p.char}, ${day(p.at)} ${clock(p.at).slice(0, 5)}, Wappi ${p.wappi})${f ? `; failed before at ${day(f.at)} ${clock(f.at).slice(0, 5)}` : ''}`;
     }
     return { kind, title, mark, text };
   });
@@ -517,7 +517,7 @@ function passiveText(data) {
   for (const it of passiveItems(data)) out.push(`  [${it.mark}] ${it.title}: ${it.text}`);
   out.push('Sessions (newest first):');
   for (const s of pv.sessions.slice().reverse().slice(0, 8)) {
-    out.push(`  ${s.char} ${day(s.started)} ${clock(s.started).slice(0, 5)}${s.ended ? '-' + clock(s.ended).slice(0, 5) : ' (not ended)'}, Wuber ${s.wuber}, ` +
+    out.push(`  ${s.char} ${day(s.started)} ${clock(s.started).slice(0, 5)}${s.ended ? '-' + clock(s.ended).slice(0, 5) : ' (not ended)'}, Wappi ${s.wappi}, ` +
       `taint log ${s.taint}: ${s.pass} passed, ${s.fail ? s.fail + ' FAILED' : '0 failed'}, ${s.skip} skipped, ${s.look} to look at${s.more ? ` (+${s.more} not listed)` : ''}`);
     for (const l of s.lines) {
       if (l.r === 'fail' || l.r === 'look') out.push(`    ${l.r === 'fail' ? 'FAIL' : 'look'} ${l.kind} ${l.subject}: ${l.why} (${clock(l.at)})`);
@@ -533,8 +533,8 @@ function passiveText(data) {
 // ---------------------------------------------------------------------------
 // Blocked actions: the game's own Logs\taint.log (read only; turn it on in game with /console taintLog 1,
 // then /reload). A block looks like:
-//   11/19 10:12:03.957  An action was blocked because of taint from Wuber -
-//   11/19 10:12:03.957      Interface/AddOns/Wuber/Drive/Danger.lua:165 listen()
+//   11/19 10:12:03.957  An action was blocked because of taint from Wappi -
+//   11/19 10:12:03.957      Interface/AddOns/Wappi/Drive/Danger.lua:165 listen()
 // Listed per addon file and line (the first frame of the addon's own files), newest last, with a count.
 // ---------------------------------------------------------------------------
 
@@ -595,7 +595,7 @@ function passiveHtml(data) {
   }
   h.push('</table>');
   for (const s of pv.sessions.slice().reverse().slice(0, 8)) {
-    h.push(`<h3>${esc(s.char)} <span class="muted">${esc(day(s.started))} ${clock(s.started)} &middot; Wuber ${esc(s.wuber)} &middot; ${s.pass} passed, ${s.fail} failed, ${s.skip} skipped, ${s.look} to look at</span></h3><table>`);
+    h.push(`<h3>${esc(s.char)} <span class="muted">${esc(day(s.started))} ${clock(s.started)} &middot; Wappi ${esc(s.wappi)} &middot; ${s.pass} passed, ${s.fail} failed, ${s.skip} skipped, ${s.look} to look at</span></h3><table>`);
     for (const l of s.lines) {
       h.push(`<tr${l.r === 'fail' ? ' class="bad"' : ''}><td>${esc(l.r)}</td><td>${esc(l.kind)}</td><td>${esc(l.subject)}</td><td class="muted">${esc(l.why)}</td><td class="t">${clock(l.at)}</td></tr>`);
     }
@@ -615,7 +615,7 @@ function readRun(r, account) {
   }
   const count = (w) => checks.filter((c) => c.r === w).length;
   return { sid: String(r.sid), by: r.by || '?', started: Number(r.started) || 0, ended: Number(r.ended) || 0, why: r.why || '',
-    sim: !!r.sim, wuber: r.wuber || '?', lab: r.lab || '?', scene: r.scene || null, later: Number(r.later) || 0, account, checks,
+    sim: !!r.sim, wappi: r.wappi || '?', lab: r.lab || '?', scene: r.scene || null, later: Number(r.later) || 0, account, checks,
     pass: count('pass'), fail: count('fail'), look: count('look'), skip: count('skip'), todo: count('todo') };
 }
 
@@ -625,10 +625,10 @@ function readRun(r, account) {
 
 const RESULT_WORD = { pass: 'passed', fail: 'FAILED', look: 'to look at', skip: 'skipped', todo: 'not reached' };
 
-// first names, but "Wuber Rocks" in full (plain "Wuber" reads as the addon)
+// first names, but "Wappi Rocks" in full (plain "Wappi" reads as the addon)
 function firstName(n) {
   const first = String(n || '?').split(' ')[0];
-  return first === 'Wuber' ? String(n) : first;
+  return first === 'Wappi' ? String(n) : first;
 }
 
 function checkName(c) { return c.title ? `${c.title} (${c.id})` : c.id; }
@@ -643,7 +643,7 @@ function runText(data) {
     const r = runs[runs.length - 1];
     const what = r.scene === 'pretend' ? 'pretend-rider run' : r.scene ? `"${r.scene}" run` : 'test run';
     out.push(`== Test run (the newest ${what}: ${day(r.started)} ${clock(r.started).slice(0, 5)}, started by ${r.by}` +
-      `${r.sim ? ', test mode (no shards)' : ''}, Wuber ${r.wuber}, lab ${r.lab})`);
+      `${r.sim ? ', test mode (no shards)' : ''}, Wappi ${r.wappi}, lab ${r.lab})`);
     const total = r.checks.length;
     const ended = r.ended ? (r.why === 'done' ? `It ran to the end at ${clock(r.ended).slice(0, 8)}` : `It was stopped (${r.why}) at ${clock(r.ended).slice(0, 8)}`)
       : 'It had not ended when the game last saved (still going, or the game closed mid-run)';
@@ -678,7 +678,7 @@ function runText(data) {
     const bad = l.checks.filter((c) => c.r === 'fail');
     const skip = l.checks.filter((c) => c.r === 'skip');
     const passed = l.checks.filter((c) => c.r === 'pass').length;
-    out.push(`${n} (login ${day(l.at)} ${clock(l.at).slice(0, 5)}, Wuber ${l.wuber || '?'}): ` +
+    out.push(`${n} (login ${day(l.at)} ${clock(l.at).slice(0, 5)}, Wappi ${l.wappi || '?'}): ` +
       (bad.length ? `${bad.length} of ${l.checks.length} FAILED` : `all ${passed} passed`) + (skip.length ? `, ${skip.length} skipped` : ''));
     for (const c of bad) out.push(`  FAIL ${c.id}: ${c.why}`);
     for (const c of skip) out.push(`  skip ${c.id}: ${c.why}`);
@@ -693,7 +693,7 @@ function runText(data) {
 const SHOT_RE = /^WoWScrnShot_(\d\d)(\d\d)(\d\d)_(\d\d)(\d\d)(\d\d)\.(jpg|tga|png)$/i;
 const SHOT_SLACK = 2;
 
-// The last tour: WuberLabDB.photoTour (newest saved), else the "photo" timeline lines after the last "tour start".
+// The last tour: WappiLabDB.photoTour (newest saved), else the "photo" timeline lines after the last "tour start".
 function findTour(db, lines) {
   const pt = db.photoTour;
   const shots = pt && typeof pt === 'object' ? asArray(pt.shots) : [];
@@ -772,8 +772,8 @@ function tourText(data) {
 }
 
 // ---------------------------------------------------------------------------
-// (job 105c) Auto check: WuberLabDB.autoCheck, written by /lab auto (the Lab bar's "Auto check" button).
-// The game looked over Wuber's screens itself: per screen the looks that passed, every result that needs a look,
+// (job 105c) Auto check: WappiLabDB.autoCheck, written by /lab auto (the Lab bar's "Auto check" button).
+// The game looked over Wappi's screens itself: per screen the looks that passed, every result that needs a look,
 // the manual steps (STEPS-*.md ids) it stood in for, and each screen's screenshot.
 // ---------------------------------------------------------------------------
 
@@ -785,7 +785,7 @@ function readAuto(a, account) {
   const steps = a.steps && typeof a.steps === 'object' && !Array.isArray(a.steps) ? a.steps : {};
   return {
     account, v: Number(a.v) || 0, started: Number(a.started) || 0, ended: Number(a.ended) || 0, char: String(a.char || '?'),
-    wuber: String(a.wuber || '?'), lab: String(a.lab || '?'), stepsFile: a.stepsFile ? String(a.stepsFile) : '', reason: a.reason ? String(a.reason) : '',
+    wappi: String(a.wappi || '?'), lab: String(a.lab || '?'), stepsFile: a.stepsFile ? String(a.stepsFile) : '', reason: a.reason ? String(a.reason) : '',
     planned: Number(a.planned) || 0, done: Number(a.done) || 0, minutes: Number(a.minutes) || 0, screen: String(a.screen || ''), window: String(a.window || ''),
     api: String(a.api || ''), noTruncated: !!a.noTruncated, subset: a.subset ? String(a.subset) : '',
     mode: a.mode ? String(a.mode) : '', verdict: a.verdict ? String(a.verdict) : '', summaryLine: a.summaryLine ? String(a.summaryLine) : '',
@@ -820,10 +820,10 @@ function stepSort(a, b) { return a.localeCompare(b, 'en', { numeric: true }); }
 
 // job 2603: hand steps the Auto check now answers; the report names them (the step ids are hidden in the steps files)
 const STEP_NAMES = {
-  'GL-01': 'Options > AddOns > Wuber > "Open Wuber settings" shows Wuber\'s settings above the game\'s Options',
+  'GL-01': 'Options > AddOns > Wappi > "Open Wappi settings" shows Wappi\'s settings above the game\'s Options',
   'GL-02': 'the back arrow in Settings goes back to the page before, nothing left on top',
   'GL-03': 'the Ride page\'s portal turns smoothly, anticlockwise (was "Portal turn")',
-  'GL-04': 'the Key Bindings entry "Open or close Wuber" is listed and opens and closes Wuber',
+  'GL-04': 'the Key Bindings entry "Open or close Wappi" is listed and opens and closes Wappi',
 };
 function stepLabel(id) { return STEP_NAMES[id] ? id + ' (' + STEP_NAMES[id] + ')' : id; }
 
@@ -839,8 +839,8 @@ function autoGroups(results) {
   return [...groups.values()];
 }
 
-// (speed job 2749) The Auto check's timing pass (WuberLabDB.autoCheck.speed, lab/WuberLab/AutoSpeed.lua): per screen change the Lua ms of the call,
-// the worst frame in the next second and Wuber's memory change; plus Wuber's total memory.
+// (speed job 2749) The Auto check's timing pass (WappiLabDB.autoCheck.speed, lab/WappiLab/AutoSpeed.lua): per screen change the Lua ms of the call,
+// the worst frame in the next second and Wappi's memory change; plus Wappi's total memory.
 function readSpeed(s) {
   if (!s || typeof s !== 'object' || Array.isArray(s)) return null;
   const n = (x) => (typeof x === 'number' && isFinite(x) ? x : null);
@@ -854,18 +854,18 @@ const f1 = (x) => (x === null || x === undefined ? '?' : x.toFixed(1));
 const kbSigned = (x) => (x === null || x === undefined ? '?' : (x >= 0 ? '+' : '') + x.toFixed(0));
 
 function speedText(data) {
-  const out = ['== Speed (the Auto check\'s timing pass: each screen change\'s own Lua time, the worst frame in the next second, Wuber\'s memory change)'];
+  const out = ['== Speed (the Auto check\'s timing pass: each screen change\'s own Lua time, the worst frame in the next second, Wappi\'s memory change)'];
   const sp = data.autoCheck && data.autoCheck.speed;
   if (!sp) { out.push('No timing pass in the last Auto check (press Auto check on the Lab bar; the pass is one of its screens, a_speed).'); return out; }
   if (sp.stopped) out.push('STOPPED EARLY (' + sp.stopped + '): the changes after that were not timed.');
-  out.push('Change | what | ms (the call) | worst frame ms (next 1 s) | Wuber memory KB (1 s after the change minus just before)');
+  out.push('Change | what | ms (the call) | worst frame ms (next 1 s) | Wappi memory KB (1 s after the change minus just before)');
   for (const r of sp.rows) {
     out.push('  ' + r.id + ' | ' + (r.label || '-') + ' | ' + f1(r.ms) + ' ms | worst frame ' + f1(r.frame) + ' ms | ' + kbSigned(r.kb) + ' KB' + (r.note ? ' | ' + r.note : ''));
     // (12 Dec 2026) where the call's time went, when the pass timed its parts
     if (r.parts) out.push('      where the call went (ms): ' + r.parts);
   }
-  if (sp.texts !== null && sp.texts !== undefined) out.push('Strings of text Wuber had made when the pass began: ' + sp.texts + ' (an open and a close cost more the more there are).');
-  out.push('Wuber\'s total memory: ' + (sp.startKB === null ? '?' : sp.startKB.toFixed(0)) + ' KB at the start, ' + (sp.endKB === null ? '?' : sp.endKB.toFixed(0)) + ' KB at the end' +
+  if (sp.texts !== null && sp.texts !== undefined) out.push('Strings of text Wappi had made when the pass began: ' + sp.texts + ' (an open and a close cost more the more there are).');
+  out.push('Wappi\'s total memory: ' + (sp.startKB === null ? '?' : sp.startKB.toFixed(0)) + ' KB at the start, ' + (sp.endKB === null ? '?' : sp.endKB.toFixed(0)) + ' KB at the end' +
     (sp.startKB !== null && sp.endKB !== null ? ' (' + kbSigned(sp.endKB - sp.startKB) + ' KB over the pass)' : '') + '.');
   return out;
 }
@@ -879,11 +879,11 @@ function speedHtml(data) {
   for (const r of sp.rows) {
     h.push('<tr><td>' + esc(r.id) + '</td><td>' + esc(r.label) + '</td><td>' + f1(r.ms) + '</td><td>' + f1(r.frame) + '</td><td>' + kbSigned(r.kb) + '</td><td class="muted">' + esc(r.parts || '') + '</td></tr>');
   }
-  h.push('</table><p>Wuber\'s total memory: ' + (sp.startKB === null ? '?' : sp.startKB.toFixed(0)) + ' KB at the start, ' + (sp.endKB === null ? '?' : sp.endKB.toFixed(0)) + ' KB at the end</p>');
+  h.push('</table><p>Wappi\'s total memory: ' + (sp.startKB === null ? '?' : sp.startKB.toFixed(0)) + ' KB at the start, ' + (sp.endKB === null ? '?' : sp.endKB.toFixed(0)) + ' KB at the end</p>');
   return h.join('');
 }
 
-// Flight map facts (lab/WuberLab/TaxiFacts.lua): WuberLabDB.taxi[character] = { opens, paths, speed, closed }
+// Flight map facts (lab/WappiLab/TaxiFacts.lua): WappiLabDB.taxi[character] = { opens, paths, speed, closed }
 function taxiText(data) {
   const out = ['== Flight map facts (read by itself at every flight map; a_taxi_closed in the Auto check)'];
   const names = Object.keys((data && data.taxi) || {}).sort();
@@ -914,7 +914,7 @@ function taxiText(data) {
       if (c) {
         const bad = [['not saved', c.missing], ['not matched to a flight master', c.unmatched], ['saved ids outside W.TAXI', c.outside]]
           .map(([what, v]) => [what, asArray(v)]).filter(([, v]) => v.length).map(([what, v]) => what + ': ' + v.join('; '));
-        out.push('    Wuber saved ' + c.known + ' of the ' + c.can + ' you can fly to' + (bad.length ? ' | ' + bad.join(' | ') : ' | all there, nothing extra'));
+        out.push('    Wappi saved ' + c.known + ' of the ' + c.can + ' you can fly to' + (bad.length ? ' | ' + bad.join(' | ') : ' | all there, nothing extra'));
       }
       if (newest.get(o.map) !== o) continue;
       for (const s of slots) out.push('    slot ' + s.slot + ' | ' + (s.name || '?') + ' | ' + (s.type || '?') + ' | cost ' + (s.cost === undefined ? '?' : s.cost) + ' | id ' + (s.id === undefined ? '-' : s.id));
@@ -930,13 +930,13 @@ function taxiHtml(data) {
   return '<h2>Flight map facts</h2><pre>' + esc(taxiText(data).slice(1).join('\n')) + '</pre>';
 }
 
-// Stowaways facts (lab/WuberLab/StowFacts.lua): WuberLabDB.stow[character] = { clock, faction, stage, here, cursor, hold },
+// Stowaways facts (lab/WappiLab/StowFacts.lua): WappiLabDB.stow[character] = { clock, faction, stage, here, cursor, hold },
 // each the last 20 records of that check
 function stowText(data) {
   const out = ['== Stowaways facts (a_stow_* in the Auto check; where, cursor and hold watched by themselves)'];
   const stow = (data && data.stow) || {};
   if (!Object.keys(stow).length) {
-    out.push('Nothing saved yet: run Auto check with the Stowaways build, move the mouse over Wuber, play Give it a lift.');
+    out.push('Nothing saved yet: run Auto check with the Stowaways build, move the mouse over Wappi, play Give it a lift.');
     return out;
   }
   const at = (t) => (typeof t === 'number' ? day(t) + ' ' + clock(t) : '?');
@@ -1011,7 +1011,7 @@ function stowText(data) {
     const last = cursor[cursor.length - 1];
     out.push('    newest: cursor ' + n0(last.x) + ',' + n0(last.y) + '; UIParent scale ' + last.ui + '; window scale ' + last.scale +
       '; rect ' + [last.left, last.bottom, last.width, last.height].map(n0).join(' '));
-  } else out.push('  Cursor: nothing yet (needs the Stow files and the mouse over Wuber).');
+  } else out.push('  Cursor: nothing yet (needs the Stow files and the mouse over Wappi).');
 
   // how a held mouse button behaved
   const hold = rows('hold').filter((r) => num(r.held));
@@ -1036,7 +1036,7 @@ function stowHtml(data) {
   return '<h2>Stowaways facts</h2><pre>' + esc(stowText(data).slice(1).join('\n')) + '</pre>';
 }
 
-// The 2.7.0 look (lab/WuberLab/Auto270.lua): one line per check per character, the newest result. Fails first.
+// The 2.7.0 look (lab/WappiLab/Auto270.lua): one line per check per character, the newest result. Fails first.
 function lookText(data) {
   const out = ['== 2.7.0 look (what the Lab checked itself: PASS, FAIL or not run, with the value it saw)'];
   const look = (data && data.look) || {};
@@ -1062,7 +1062,7 @@ function lookHtml(data) {
 }
 
 function autoText(data) {
-  const out = ['== Auto check (the game looked over Wuber\'s screens itself: the Lab bar\'s Auto check button, /lab auto)'];
+  const out = ['== Auto check (the game looked over Wappi\'s screens itself: the Lab bar\'s Auto check button, /lab auto)'];
   const a = data.autoCheck;
   if (!a) { out.push('No Auto check saved yet (press Auto check on the Lab bar, wait for "Auto check: N passed", then Reload).'); return out; }
   if (a.summaryLine) out.push(a.summaryLine);
@@ -1070,8 +1070,8 @@ function autoText(data) {
   if (a.loginClean) out.push(`  Login clean: ${a.loginClean.ok ? 'PASS' : 'FAIL'} (${a.loginClean.detail || (a.loginClean.count + ' Lua error(s)')})`);
   if (a.windowCheck) out.push(`  Main window: ${a.windowCheck.ok ? 'PASS' : 'FAIL'} (${a.windowCheck.detail || ('opened=' + a.windowCheck.opened + ', closed=' + a.windowCheck.closed)})`);
   const shots = autoShots(a, data.shotsDir);
-  out.push(`The last run: ${day(a.started)} ${clock(a.started).slice(0, 8)}, ${a.char}, Wuber ${a.wuber}, lab ${a.lab}${a.subset ? ', only: ' + a.subset : ''}; ` +
-    `${a.done} of ${a.planned} screens in ${a.minutes} min; game window ${a.screen}; Wuber window ${a.window}.`);
+  out.push(`The last run: ${day(a.started)} ${clock(a.started).slice(0, 8)}, ${a.char}, Wappi ${a.wappi}, lab ${a.lab}${a.subset ? ', only: ' + a.subset : ''}; ` +
+    `${a.done} of ${a.planned} screens in ${a.minutes} min; game window ${a.screen}; Wappi window ${a.window}.`);
   if (a.reason) out.push(`STOPPED EARLY (${a.reason}): the screens after that were not looked at. Press Auto check again.`);
   out.push(`Result: ${a.counts.pass} passed, ${a.counts.look} need a look, ${a.counts.skip} skipped, ${a.counts.info} notes.`);
   if (a.noTruncated) out.push('Note: this game has no FontString:IsTruncated; cut text was judged by width only (one-line texts).');
@@ -1124,7 +1124,7 @@ function autoHtml(data) {
     if (a.windowCheck) h.push(`<p class="muted">Main window: <span class="${a.windowCheck.ok ? 'green' : 'red'}">${a.windowCheck.ok ? 'PASS' : 'FAIL'}</span> (${esc(a.windowCheck.detail || ('opened=' + a.windowCheck.opened + ', closed=' + a.windowCheck.closed))})</p>`);
   }
   const shots = autoShots(a, data.shotsDir);
-  h.push(`<p class="muted">${esc(day(a.started))} ${esc(clock(a.started))} &middot; ${esc(a.char)} &middot; Wuber ${esc(a.wuber)} &middot; ${a.done} of ${a.planned} screens in ${a.minutes} min` +
+  h.push(`<p class="muted">${esc(day(a.started))} ${esc(clock(a.started))} &middot; ${esc(a.char)} &middot; Wappi ${esc(a.wappi)} &middot; ${a.done} of ${a.planned} screens in ${a.minutes} min` +
     `${a.reason ? ' &middot; <span class="red">stopped early: ' + esc(a.reason) + '</span>' : ''} &middot; ${esc(a.screen)} &middot; window ${esc(a.window)}</p>`);
   h.push(`<p><span class="green">${a.counts.pass} passed</span>, <span class="${a.counts.look ? 'red' : 'muted'}">${a.counts.look} need a look</span>, ${a.counts.skip} skipped, ${a.counts.info} notes</p>`);
   const stepIds = Object.keys(a.steps).sort(stepSort);
@@ -1152,19 +1152,19 @@ function autoHtml(data) {
 }
 
 // ---------------------------------------------------------------------------
-// (job 129) Game facts: WuberLabDB.facts, written by GameFacts.lua (the Lab bar's "Game facts" button, /lab facts).
+// (job 129) Game facts: WappiLabDB.facts, written by GameFacts.lua (the Lab bar's "Game facts" button, /lab facts).
 // What the real game answered to the open "does it do X?" questions: one line per check with its newest answer.
 // ---------------------------------------------------------------------------
 
 // id, title, kind (passive = starts by itself, instant = one press and the end of an Auto check, moment = a press at the right moment)
 const FACT_IDS = [
   ['L7', 'Spellbook after login', 'passive'], ['L6', 'Summoner name', 'passive'], ['L1', 'Summon state', 'passive'],
-  ['L1.table', 'C_IncomingSummon', 'passive'], ['L3.read', 'Chat lock (reading)', 'passive'], ['L5', 'Wuber channel', 'passive'],
+  ['L1.table', 'C_IncomingSummon', 'passive'], ['L3.read', 'Chat lock (reading)', 'passive'], ['L5', 'Wappi channel', 'passive'],
   ['L5.notice', 'Channel notices', 'passive'], ['L12.self', 'Player name shapes', 'passive'], ['L12.whisper', 'Whisper name and GUID', 'passive'],
-  ['L13.style', 'Input style', 'passive'], ['L13.blocked', 'Blocked actions', 'passive'], ['L15.wuber', 'Chat font after Wuber\'s window', 'passive'],
+  ['L13.style', 'Input style', 'passive'], ['L13.blocked', 'Blocked actions', 'passive'], ['L15.wappi', 'Chat font after Wappi\'s window', 'passive'],
   ['L10', 'Send result codes', 'instant'], ['L15', 'Chat font', 'instant'], ['L16', 'Realm facts', 'instant'], ['LBL', 'Blank or cut labels', 'instant'],
   ['L4', 'Right after loading', 'moment'], ['L3.send', 'Chat lock send', 'moment'], ['L8', 'Mounted click', 'moment'],
-  ['L14.wuber', 'Map opened by Wuber', 'moment'], ['L14.safe', 'Map opened the safe way', 'moment'], ['B18', 'Can I remove?', 'moment'],
+  ['L14.wappi', 'Map opened by Wappi', 'moment'], ['L14.safe', 'Map opened the safe way', 'moment'], ['B18', 'Can I remove?', 'moment'],
   ['B16', 'Flight map facts', 'moment'], ['LINE', 'Test lines sent', 'moment'], ['LINE.reply', 'Reply whisper shape', 'moment'],
   ['PHASE', 'Layer check (UnitPhaseReason)', 'moment'], ['WHO', 'Who probe (SendWho)', 'moment'],
   ['EATS', 'Eats facts (food, water, spells)', 'moment'],
@@ -1183,7 +1183,7 @@ const FACT_IDS = [
   ['GROUP123', 'Group summon 123 (party chat events)', 'moment'],
   ['GROUPCAST', 'Group summon cast (spell 698 open world)', 'moment'],
   ['DUNGEONCAST', 'Group summon cast (spell 698 in dungeon)', 'moment'],
-  ['RELOADDATA', 'Helper file test (WuberHelperData reload)', 'moment'],
+  ['RELOADDATA', 'Helper file test (WappiHelperData reload)', 'moment'],
   ['MAPPIN', 'Map pin (C_Map.GetUserWaypoint)', 'moment'],
   ['TOMTOM', 'TomTom arrow (RegisterCallback / SetCrazyArrow)', 'moment'],
   ['SPFJOURNEY', 'Shortest Path Forever (API.Journey)', 'moment'],
@@ -1251,7 +1251,7 @@ function factsHtml(data) {
 }
 
 // ---------------------------------------------------------------------------
-// (job 135) Slide check: WuberLabDB.facts.slide, written by SlideCheck.lua (the Lab bar's "Slide check" button, /lab slide).
+// (job 135) Slide check: WappiLabDB.facts.slide, written by SlideCheck.lua (the Lab bar's "Slide check" button, /lab slide).
 // Does the game cut a child frame off at a SetClipsChildren(true) parent's edge when a Translation ANIMATION moves it?
 // ---------------------------------------------------------------------------
 function slideEntries(data) {
@@ -1458,7 +1458,7 @@ function resultWord(rec) {
 // ---------------------------------------------------------------------------
 
 // ---------------------------------------------------------------------------
-// The usage trail (WuberLab/Trail.lua): Struggles, and a plain timeline to line up with a voice
+// The usage trail (WappiLab/Trail.lua): Struggles, and a plain timeline to line up with a voice
 // recording. A trail line: "HH:MM:SS <action>[ @ <screen>]"; a huh line: "HH:MM:SS <words> -- last
 // 30 s: <summary>". The clock is the game's own (the PC's), so it matches the voice file's.
 // ---------------------------------------------------------------------------
@@ -1470,7 +1470,7 @@ const STRUGGLE = {
   backSecs: 60,                  // a setting changed and changed back within 60 s
   reopen: 3, reopenSecs: 120,    // the same screen opened 3+ times within 2 minutes
   hoverMax: 20,                  // a hover longer than this is the cursor left over a background window, not hunting
-  causeSecs: 3,                  // Wuber's own bars count as opened by the player only after a click this near
+  causeSecs: 3,                  // Wappi's own bars count as opened by the player only after a click this near
   pause: 45,                     // 45 s+ on one screen, window open, no action
   shotNear: 300,                 // a screenshot further than this from an item is not "nearest"
 };
@@ -1588,7 +1588,7 @@ function trailStruggles(events) {
       }
     });
     // reopening: the same screen opened 3+ times within 2 minutes
-    // (Wuber's own bars - mini bar, floating button, drive window, bell, crew offer - show and hide by themselves:
+    // (Wappi's own bars - mini bar, floating button, drive window, bell, crew offer - show and hide by themselves:
     // they count only when the player clicked something just before)
     const OWN = new Set(['mini bar', 'floating button', 'drive window', 'bell', 'crew offer', 'bug report']);
     const caused = (e) => evs.some((c) => (c.verb === 'click' || c.verb === 'type' || c.verb === 'tab') && c.t <= e.t && e.t - c.t <= S.causeSecs);
@@ -1726,7 +1726,7 @@ function trailHtml(data) {
 function textReport(data, rides, files, when) {
   const { chars, lines, problems } = data;
   const out = [];
-  out.push(`Wuber Lab report - ${when.toISOString()}`);
+  out.push(`Wappi Lab report - ${when.toISOString()}`);
   out.push(`Files: ${files.length} (${files.map((f) => f.account).join(', ')})`);
   if (lines.length) out.push(`Span: ${day(lines[0].t)} ${clock(lines[0].t)} .. ${day(lines[lines.length - 1].t)} ${clock(lines[lines.length - 1].t)}, ${lines.length} lines`);
   for (const p of problems) out.push(`PROBLEM: ${p}`);
@@ -1891,8 +1891,8 @@ function htmlReport(data, rides, files, when) {
   const { chars, lines, problems } = data;
   const names = Object.keys(chars);
   const h = [];
-  h.push(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wuber Lab report ${esc(stamp(when))}</title><style>${CSS}</style></head><body>`);
-  h.push(`<header><h1>Wuber Lab report</h1><div class="muted">${esc(when.toString())} &middot; ${files.length} file(s) &middot; ${lines.length} lines` +
+  h.push(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wappi Lab report ${esc(stamp(when))}</title><style>${CSS}</style></head><body>`);
+  h.push(`<header><h1>Wappi Lab report</h1><div class="muted">${esc(when.toString())} &middot; ${files.length} file(s) &middot; ${lines.length} lines` +
     (lines.length ? ` &middot; ${esc(day(lines[0].t))} ${clock(lines[0].t)} to ${clock(lines[lines.length - 1].t)}` : '') + `</div></header><main>`);
   for (const p of problems) h.push(`<p class="red">${esc(p)}</p>`);
 
@@ -2048,7 +2048,7 @@ function main(argv) {
   }
   const wtf = resolveWTF(wtfArg);
   const files = findFiles(wtf);
-  if (!files.length) throw new Error(`No WuberLab.lua under ${path.join(wtf, 'Account', '*', 'SavedVariables')}. Log out or /reload in game first.`);
+  if (!files.length) throw new Error(`No WappiLab.lua under ${path.join(wtf, 'Account', '*', 'SavedVariables')}. Log out or /reload in game first.`);
   const data = load(files);
   data.taintLog = readTaintLog(taintArg || taintLogPath(wtf));
   data.shotsDir = shotsArg || path.join(wtf, '..', 'Screenshots');

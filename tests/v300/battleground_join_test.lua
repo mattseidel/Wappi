@@ -1,10 +1,10 @@
--- 3.0.0: inside a battleground the game refuses to let an addon join a channel and shows an error: Wuber waits and joins when the match is left.
+-- 3.0.0: inside a battleground the game refuses to let an addon join a channel and shows an error: Wappi waits and joins when the match is left.
 -- And a name of one Chinese or Korean sign ("First Surname" with a surname of one) is a name.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-test("v300 battleground: no channel is joined inside, and Wuber's is joined soon after the match", function()
+test("v300 battleground: no channel is joined inside, and Wappi's is joined soon after the match", function()
 	local w = T.newWorld({ seed = 1 })
 	local inside, asked = true, 0
 	local add = w.addClient

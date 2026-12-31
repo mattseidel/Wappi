@@ -351,9 +351,9 @@ test("r37 b: two whole rides make the average; the rider hears it and the card u
 	T.settle(w) T.goOnline(d) w:advance(5)
 	seed(d, { { 40, 20 } })
 	doneRide(w, d, g, TESTCHAR)
-	eq(g.W.ride and g.W.ride.state, "done", "control: Wuber's ride is done")
+	eq(g.W.ride and g.W.ride.state, "done", "control: Wappi's ride is done")
 	local s = samples(d)
-	eq(#s, 2, "Wuber's ride gave a sample")
+	eq(#s, 2, "Wappi's ride gave a sample")
 	local first = s[2]
 	ok(first and first.total >= first.cast and first.cast > 0 and first.total < 60,
 		"request to arrival " .. tostring(first and first.total) .. " s, cast to arrival " .. tostring(first and first.cast) .. " s")
@@ -366,7 +366,7 @@ test("r37 b: two whole rides make the average; the rider hears it and the card u
 	ok(avg and avg >= 20, "three rides: an average")
 	w:advance(70) -- the next beacons
 	local heard = g.W.drivers["anita lift"]
-	eq(heard and heard.avgSummon, avg, "Wuber hears the average")
+	eq(heard and heard.avgSummon, avg, "Wappi hears the average")
 	local Booking = g.W.Mod("UI.Rider.Booking")
 	local real = g.W.TravelSaved
 	g.W.TravelSaved = function() return 600, "same continent", true end

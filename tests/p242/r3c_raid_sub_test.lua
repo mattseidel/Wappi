@@ -39,7 +39,7 @@ for _, step in ipairs({ 1, 5 }) do
 				T.ok(H.visible(e), "control: the empty card shows")
 				for _, fs in ipairs({ e.text, e.sub }) do
 					if H.visible(R.cue) then
-						T.ok(not meets(R.cue, fs), "the pill lies over " .. tostring(fs.wuberText))
+						T.ok(not meets(R.cue, fs), "the pill lies over " .. tostring(fs.wappiText))
 					end
 				end
 				T.clean(w)

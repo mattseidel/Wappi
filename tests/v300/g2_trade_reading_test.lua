@@ -163,7 +163,7 @@ end)
 test("v300 trade: summoned, here, and paid before this window noted the landing: the ride is paid and counted", function()
 	local w, d, DR, b = scene({ DAN })
 	local c = P.row(d, DAN)
-	c.state, c.caster, c.wuberVer = "joined", nil, "3.0.0" -- (as after a /reload in the middle of the summon)
+	c.state, c.caster, c.wappiVer = "joined", nil, "3.0.0" -- (as after a /reload in the middle of the summon)
 	local rides = DR.session.rides
 	c.paid = 10000
 	DR.Settle(c)

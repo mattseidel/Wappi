@@ -8,7 +8,7 @@ local function german(w, on)
 	return w:addClient("Lockale", { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = "deDE",
 		languageOff = not on and "deDE" or nil,
 		allowMissing = not T.HAVE_UI,
-		saved = on and { Wuber = { languageTest = true } } or nil,
+		saved = on and { Wappi = { languageTest = true } } or nil,
 		prepare = function(env) env.GetLocale = function() return "deDE" end end })
 end
 
@@ -72,18 +72,18 @@ local function statusWith(locale)
 	return w, c
 end
 
-test("locale k4 coreui: the /wuber status ride line shows the client's zone name, the ride keeps the English one", function()
+test("locale k4 coreui: the /wappi status ride line shows the client's zone name, the ride keeps the English one", function()
 	local w, c = statusWith("deDE")
 	local W = c.W
 	W.ride = { state = "summoning", dest = "Thousand Needles", driver = "Dan" }
-	c:slash("/wuber status")
+	c:slash("/wappi status")
 	ok(chatHas(c, "Tausend Nadeln"), "German zone name on the line: " .. table.concat(c.chatLines or {}, " | "))
 	ok(not chatHas(c, "Thousand Needles"), "no English zone name on the line")
 	eq(W.ride.dest, "Thousand Needles", "the ride still holds the English name (what is sent and saved)")
 	T.clean(w)
 	local w2, c2 = statusWith(nil)
 	c2.W.ride = { state = "summoning", dest = "Thousand Needles", driver = "Dan" }
-	c2:slash("/wuber status")
+	c2:slash("/wappi status")
 	ok(chatHas(c2, "Thousand Needles"), "English client: the English name")
 	T.clean(w2)
 end)

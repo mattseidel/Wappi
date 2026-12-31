@@ -1,6 +1,6 @@
 -- In-game run 1, group a: Settings drawn over a leftover page (screenshot WoWScrnShot_112226_164940: the Trips page
--- over the Settings rows and its back chevron), the Options > AddOns > Wuber "Open Wuber settings" button (it opened
--- Wuber on the Ride screen under the game's Options, and settingsOpen said true while nothing showed), and the
+-- over the Settings rows and its back chevron), the Options > AddOns > Wappi "Open Wappi settings" button (it opened
+-- Wappi on the Ride screen under the game's Options, and settingsOpen said true while nothing showed), and the
 -- back chevron that must return to the screen Settings came from. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -70,7 +70,7 @@ end)
 
 local function withOptions(env, client) T.H.fakeOptionsList(env, client, "new") end
 
-test("run1 a: Open Wuber settings (Options > AddOns) opens Wuber on Settings, above the game's Options", function()
+test("run1 a: Open Wappi settings (Options > AddOns) opens Wappi on Settings, above the game's Options", function()
 	local w, r, UI, st = login(withOptions)
 	local ui = UI.state
 	-- the player was on Trips last time, then shut the window
@@ -110,7 +110,7 @@ test("run1 a: Open Wuber settings (Options > AddOns) opens Wuber on Settings, ab
 	T.clean(w)
 end)
 
-test("run1 a: Open Wuber settings while the window is still zooming shut: Settings shows, the window stays", function()
+test("run1 a: Open Wappi settings while the window is still zooming shut: Settings shows, the window stays", function()
 	local w, r, UI, st = login(withOptions)
 	local ui = UI.state
 	UI.Toggle(true)
@@ -163,7 +163,7 @@ test("run1 a: wide (unfolded) window: the Ride page is hidden under Settings and
 	T.clean(w)
 end)
 
-test("run1 a: E1-01: clicking the top-right X on Settings (opened from Options) closes Settings back to the page, keeping Wuber and Options open", function()
+test("run1 a: E1-01: clicking the top-right X on Settings (opened from Options) closes Settings back to the page, keeping Wappi and Options open", function()
 	local w, r, UI, st = login(withOptions)
 	local ui = UI.state
 	UI.Toggle(true)
@@ -176,18 +176,18 @@ test("run1 a: E1-01: clicking the top-right X on Settings (opened from Options) 
 	f:Show()
 	f.openBtn:Click()
 	w:advance(1)
-	ok(UI.IsShown() and UI.SettingsShown(), "Wuber opened on Settings")
+	ok(UI.IsShown() and UI.SettingsShown(), "Wappi opened on Settings")
 	eq(r:clickOn(ui.close), ui.close, "top-right X takes the click")
 	w:advance(2)
-	ok(UI.IsShown(), "Wuber window stays open")
+	ok(UI.IsShown(), "Wappi window stays open")
 	ok(not UI.SettingsShown(), "Settings closes")
 	eq(ui.settingsOpen, false, "settingsOpen is false")
 	ok(H.visible(UI.GetTab("Trips")), "back on Trips")
 	eq(ui.win:GetFrameStrata(), "FULLSCREEN_DIALOG", "still above Options")
 	eq(r.gameOptionsClosed or 0, 0, "the game's Options stays open")
-	-- clicking the top-right X again (now on Trips) closes Wuber
+	-- clicking the top-right X again (now on Trips) closes Wappi
 	eq(r:clickOn(ui.close), ui.close, "top-right X on Trips takes the click")
 	w:advance(2)
-	ok(not UI.IsShown(), "Wuber closes on the second X click")
+	ok(not UI.IsShown(), "Wappi closes on the second X click")
 	T.clean(w)
 end)

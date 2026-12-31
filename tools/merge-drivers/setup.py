@@ -7,7 +7,7 @@
 git reads a merge driver's COMMAND only from git config, never from the repository, and reads attributes from the
 branch being merged, which for a branch made before the drivers existed has no merge= lines and no driver scripts.
 So this puts all three into the clone's own git folder, which every worktree of the clone shares:
-  - a copy of run.sh and merge_driver.py in <git common dir>/wuber-merge-drivers/ (refreshed on every run)
+  - a copy of run.sh and merge_driver.py in <git common dir>/wappi-merge-drivers/ (refreshed on every run)
   - git config --local merge.<driver>.name/.driver, pointing at that copy
   - the merge= lines in <git common dir>/info/attributes (the same lines as .gitattributes)
 Running it once in the main checkout covers all worktrees and every branch, old or new. Without it git merges these
@@ -21,11 +21,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 DRIVERS = [
-    ("wuber-test-times", "test-times", "tests/fixtures/test-times.txt",
+    ("wappi-test-times", "test-times", "tests/fixtures/test-times.txt",
      "test plan times: three-way by test name, the fresher refresh's times"),
-    ("wuber-fit-known", "fit-known", "tests/locale/fit_known.lua",
+    ("wappi-fit-known", "fit-known", "tests/locale/fit_known.lua",
      "text fit known list: three-way by entry, the list only shrinks"),
-    ("wuber-fit-coverage", "fit-coverage", "tests/locale/fit_coverage.txt",
+    ("wappi-fit-coverage", "fit-coverage", "tests/locale/fit_coverage.txt",
      "text fit coverage ratchet: drawn keys three-way, the count never raised"),
 ]
 FILES = ["run.sh", "merge_driver.py"]
@@ -39,7 +39,7 @@ def common_dir(repo):
 
 
 def install_dir(repo):
-    return os.path.join(common_dir(repo), "wuber-merge-drivers").replace("\\", "/")
+    return os.path.join(common_dir(repo), "wappi-merge-drivers").replace("\\", "/")
 
 
 def wanted(repo):

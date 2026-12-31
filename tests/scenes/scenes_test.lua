@@ -1,8 +1,8 @@
 -- tests/scenes/scenes_test.lua: scene counts with budgets (A4 of the testing review).
--- Each scene plays one situation in the fake game and counts what Wuber does in it: chat lines, sounds, alerts,
+-- Each scene plays one situation in the fake game and counts what Wappi does in it: chat lines, sounds, alerts,
 -- raid-warning lines, automatic actions (tests/lib/scenecount.lua). The counts are held to tests/fixtures/scene-budgets.lua.
--- Time is measured and only warns (WUBER_TIME_BUDGETS=warn|fail; never fails on CI). A scene that does not run fails.
--- WUBER_SCENES_PRINT=1 prints the measured figures as a fixture table.
+-- Time is measured and only warns (WAPPI_TIME_BUDGETS=warn|fail; never fails on CI). A scene that does not run fails.
+-- WAPPI_SCENES_PRINT=1 prints the measured figures as a fixture table.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 -- the counter lives in tests/lib: where it is missing (an old fake game), every test here fails, naming the file
@@ -18,7 +18,7 @@ local function loadFixture(name)
 	local env = {}
 	setfenv(f, env)
 	f()
-	return env.WuberDB
+	return env.WappiDB
 end
 
 local ALL_OFF = {
@@ -44,7 +44,7 @@ local function login(extra, file, class)
 	return function(ctx)
 		local w = T.newWorld()
 		local o = extra or {}
-		if file then o = { saved = { Wuber = loadFixture(file) }, class = class } end
+		if file then o = { saved = { Wappi = loadFixture(file) }, class = class } end
 		ctx.fromStart, ctx.measureKB = true, true
 		-- a first login loads and caches the addon's files; the figure is the second, so it does not depend on test order
 		do local w0 = T.newWorld() client(w0, T.TESTCHAR, o) w0:advance(20) end
@@ -54,9 +54,9 @@ local function login(extra, file, class)
 	end
 end
 scene("login", login())
-scene("login_everything_off", login({ saved = { Wuber = ALL_OFF } }))
-scene("upgrade_rider_22", login(nil, "wuber_22_rider.lua", "MAGE"))
-scene("upgrade_driver_231", login(nil, "wuber_231_driver.lua", "WARLOCK"))
+scene("login_everything_off", login({ saved = { Wappi = ALL_OFF } }))
+scene("upgrade_rider_22", login(nil, "wappi_22_rider.lua", "MAGE"))
+scene("upgrade_driver_231", login(nil, "wappi_231_driver.lua", "WARLOCK"))
 
 scene("busy_capital", function()
 	local w = T.newWorld()
@@ -78,7 +78,7 @@ scene("busy_capital_driver", function()
 	local w = T.newWorld()
 	local speakers = {}
 	for i = 1, 8 do speakers[i] = "Trader" .. string.char(96 + i) .. " Test" w:addBot(speakers[i], { spot = "Orgrimmar" }) end
-	local c = client(w, T.TESTCHAR, { class = "WARLOCK", saved = { Wuber = loadFixture("wuber_231_driver.lua") } })
+	local c = client(w, T.TESTCHAR, { class = "WARLOCK", saved = { Wappi = loadFixture("wappi_231_driver.lua") } })
 	w:advance(20)
 	return w, c, function()
 		local say = { "LFG summon to Undercity please", "anyone have a summon to Orgrimmar", "WTS [Linen Cloth] x20 cheap", "need a warlock summon, paying 5g", "WTB Mageweave" }
@@ -142,7 +142,7 @@ for _, id in ipairs(ORDER) do
 		local r = result(id)
 		local line = ("scene %-22s chat %3d sound %2d alert %2d raid %2d auto %2d  %6.1f ms"):format(id,
 			r.n.chat, r.n.sound, r.n.alert, r.n.raid, r.n.auto, r.ms)
-		if os.getenv("WUBER_SCENES_PRINT") then print(line) end
+		if os.getenv("WAPPI_SCENES_PRINT") then print(line) end
 		eq(r.errors, 0, id .. ": no Lua error (" .. tostring(r.first) .. ")")
 		local b = BUDGETS.scenes[id]
 		ok(b, "no budget for " .. id)
@@ -177,18 +177,18 @@ test("scenes: the login stays inside its memory budget", function()
 	table.sort(readings)
 	local r = { kb = readings[3] }
 	local m = BUDGETS.memory
-	if os.getenv("WUBER_SCENES_PRINT") then print(("login KB %.0f (readings %.0f %.0f %.0f %.0f %.0f)"):format(r.kb, readings[1], readings[2], readings[3], readings[4], readings[5])) end
-	local passed, warn, msg = checkLoginMemory(r.kb, m, os.getenv("WUBER_LOGIN_MEM_WARN") == "1")
+	if os.getenv("WAPPI_SCENES_PRINT") then print(("login KB %.0f (readings %.0f %.0f %.0f %.0f %.0f)"):format(r.kb, readings[1], readings[2], readings[3], readings[4], readings[5])) end
+	local passed, warn, msg = checkLoginMemory(r.kb, m, os.getenv("WAPPI_LOGIN_MEM_WARN") == "1")
 	if warn then print(warn) end
 	ok(passed, msg)
 end)
 
-test("scenes: login memory warns when WUBER_LOGIN_MEM_WARN=1 and fails otherwise", function()
+test("scenes: login memory warns when WAPPI_LOGIN_MEM_WARN=1 and fails otherwise", function()
 	local m = { login_kb = 1000, frozen_at = "test" }
 	local okIn, warnIn = checkLoginMemory(1000, m, false)
 	ok(okIn and warnIn == nil, "within budget passes without warning")
 	local okWarn, warnMsg = checkLoginMemory(1100, m, true)
-	ok(okWarn, "over-budget passes when WUBER_LOGIN_MEM_WARN=1")
+	ok(okWarn, "over-budget passes when WAPPI_LOGIN_MEM_WARN=1")
 	ok(warnMsg and warnMsg:find("1100", 1, true) and warnMsg:find("1000", 1, true) and warnMsg:find("1030", 1, true),
 		"warning includes reading, frozen budget, and limit: " .. tostring(warnMsg))
 	local okFail, warnFail = checkLoginMemory(1100, m, false)
@@ -204,6 +204,6 @@ test("scenes: the checker names a count above its ceiling and passes one at it",
 	ok(SC.memoryLimit(1000) > 1029.9 and SC.memoryLimit(1000) < 1030.1, "memory allows 3 percent")
 end)
 
-test("scenes: time only fails when WUBER_TIME_BUDGETS=fail and not on CI", function()
+test("scenes: time only fails when WAPPI_TIME_BUDGETS=fail and not on CI", function()
 	ok(SC.mode() == "warn" or SC.mode() == "fail", "mode is warn or fail")
 end)

@@ -1,16 +1,16 @@
 -- r51 N (REL-4): old and new together. 2.3.2 players and 2.4.2 players share the channel from the first hour of the
 -- release, so a 2.3.2 rider books a 2.4.2 driver, and a 2.4.2 rider a 2.3.2 driver, through to paid, with no Lua error on
 -- either side (W.PROTO is 1 on both; fields were only added at the end, Net/Base.lua). 2.3.2's code is read from env
--- WUBER_232_DIR (no default). No such folder (a fresh clone on another PC): pending with that
+-- WAPPI_232_DIR (no default). No such folder (a fresh clone on another PC): pending with that
 -- reason, never a silent pass. The unchanged neighbouring path (two 2.4.2 clients) is the whole suite, and the third
 -- test here. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local ANITA, TESTCHAR = T.ANITA or "Anita Lift", T.TESTCHAR or "Wuber TestCharacter"
-local OLD_DIR = (os.getenv("WUBER_232_DIR") or "rel232/Wuber"):gsub("\\", "/"):gsub("/$", "")
-local HAVE_OLD = H.exists(OLD_DIR .. "/Wuber.toc")
-local OLD = { Wuber = OLD_DIR }
+local ANITA, TESTCHAR = T.ANITA or "Anita Lift", T.TESTCHAR or "Wappi TestCharacter"
+local OLD_DIR = (os.getenv("WAPPI_232_DIR") or "rel232/Wappi"):gsub("\\", "/"):gsub("/$", "")
+local HAVE_OLD = H.exists(OLD_DIR .. "/Wappi.toc")
+local OLD = { Wappi = OLD_DIR }
 
 local function stages(w, from)
 	local out = {}
@@ -20,9 +20,9 @@ end
 
 -- one client's version, and nothing skipped while it loaded
 local function loaded(c, want)
-	ok(c.W, c.player.name .. ": Wuber loaded")
+	ok(c.W, c.player.name .. ": Wappi loaded")
 	ok(not c.skipped or #c.skipped == 0, c.player.name .. ": files skipped while loading: " .. table.concat(c.skipped or {}, ", "))
-	if want then eq(c.W.VERSION, want, c.player.name .. "'s Wuber version") end
+	if want then eq(c.W.VERSION, want, c.player.name .. "'s Wappi version") end
 end
 
 -- a whole ride: book, invite, summon, land, trade the fare; the rider ends done and the driver sends S paid
@@ -67,9 +67,9 @@ end
 
 if not HAVE_OLD then
 	T.pending("r51 n: a 2.3.2 rider books a 2.4.2 driver through to paid",
-		"no 2.3.2 code at " .. OLD_DIR .. " (set WUBER_232_DIR to an unpacked Wuber 2.3.2 folder)")
+		"no 2.3.2 code at " .. OLD_DIR .. " (set WAPPI_232_DIR to an unpacked Wappi 2.3.2 folder)")
 	T.pending("r51 n: a 2.4.2 rider books a 2.3.2 driver through to paid",
-		"no 2.3.2 code at " .. OLD_DIR .. " (set WUBER_232_DIR to an unpacked Wuber 2.3.2 folder)")
+		"no 2.3.2 code at " .. OLD_DIR .. " (set WAPPI_232_DIR to an unpacked Wappi 2.3.2 folder)")
 else
 	-- guard: release path, 2.3.2 riders meet 2.4.2 drivers from the first hour
 	test("r51 n: a 2.3.2 rider books a 2.4.2 driver through to paid", function()

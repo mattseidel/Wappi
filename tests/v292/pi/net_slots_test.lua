@@ -1,4 +1,4 @@
--- 20261220-110338-H-Wuber-Net-Slots-lua
+-- 20261220-110338-H-Wappi-Net-Slots-lua
 local T = ...
 local test, eq = T.test, T.eq
 
@@ -10,11 +10,11 @@ local function listOf(names)
 	return function() return unpack(out) end
 end
 
-test("pitrickle FreeChannelSlots counts a player channel starting with Wuber as used", function()
+test("pitrickle FreeChannelSlots counts a player channel starting with Wappi as used", function()
 	local w = T.newWorld()
 	local r = T.rider(w, "Testchar", { spot = "Orgrimmar", channels = 0 })
-	local names = { "General - Orgrimmar", "Trade - City", "WuberFans" }
+	local names = { "General - Orgrimmar", "Trade - City", "WappiFans" }
 	r.env.GetChannelList = listOf(names)
-	eq(r.W.FreeChannelSlots(), 17, "WuberFans is not Wuber's own channel, so 3 of 20 slots are used")
+	eq(r.W.FreeChannelSlots(), 17, "WappiFans is not Wappi's own channel, so 3 of 20 slots are used")
 	T.clean(w)
 end)

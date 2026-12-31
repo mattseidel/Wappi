@@ -1,4 +1,4 @@
--- Wuber Eats next (#1052 item 3): Waive the 30s cancel wait when a Mage stops responding mid-delivery
+-- Wappi Eats next (#1052 item 3): Waive the 30s cancel wait when a Mage stops responding mid-delivery
 -- (courier beacon expired past COURIER_TTL or pin hit PIN_HIDE), and return the buyer to the Mage list.
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "eats silent cancel"
 local T = ...

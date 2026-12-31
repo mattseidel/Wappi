@@ -21,9 +21,9 @@ test("fr d: ING-05 every place chip draws its name at the same text size, none s
 	for _, h in ipairs(s.hits) do
 		if h:IsShown() then
 			n = n + 1
-			size = size or h.label.wuberPx
-			eq(h.label.wuberPx, h.label.wuberBase, h.place .. " is drawn at its normal size")
-			eq(h.label.wuberPx, size, h.place .. " is the same size as the first chip")
+			size = size or h.label.wappiPx
+			eq(h.label.wappiPx, h.label.wappiBase, h.place .. " is drawn at its normal size")
+			eq(h.label.wappiPx, size, h.place .. " is the same size as the first chip")
 			ok(h.label:IsTruncated() ~= true, h.place .. " is not cut")
 		end
 	end

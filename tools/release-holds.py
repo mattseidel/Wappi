@@ -9,7 +9,7 @@ release/2.7.4. Both were written down; nothing read them.
 What counts as open:
   * a review that says hold: a .md file directly in a hold folder, or in this repository's release/ folder, that names the version
     ("2.7.4", or "274" as a word of its file name) and has a line "Verdict: hold ..." (bold or not) among its first 40 lines.
-    Hold folders: --dir, else WUBER_HOLD_DIR, else git config wuber.holdDir (several: separated by ";"). None set: it says so.
+    Hold folders: --dir, else WAPPI_HOLD_DIR, else git config wappi.holdDir (several: separated by ";"). None set: it says so.
     The hold is closed by a line in the SAME file that starts with "Hold lifted:" and says why. A later report that says "ready" does
     not close it: the job that builds a release must not be the one that clears it by accident.
   * an open pull request (a draft too) with base release/<x.y.z>.
@@ -21,7 +21,7 @@ LIFTED = re.compile(r"^[\s>#*_-]*hold lifted\s*[*_]*\s*:\s*[*_]*\s*\S", re.I)
 
 
 def configured():
-    r = subprocess.run(["git", "config", "--get", "wuber.holdDir"], capture_output=True, text=True, encoding="utf-8", errors="replace",
+    r = subprocess.run(["git", "config", "--get", "wappi.holdDir"], capture_output=True, text=True, encoding="utf-8", errors="replace",
                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     return r.stdout.strip()
 
@@ -62,10 +62,10 @@ def main(argv=None):
     a = ap.parse_args(argv)
     dirs = [d for d in a.dir if d]
     if not dirs:
-        conf = os.environ.get("WUBER_HOLD_DIR") or configured()
+        conf = os.environ.get("WAPPI_HOLD_DIR") or configured()
         dirs = [d.strip() for d in conf.split(";") if d.strip()]
     if not dirs:
-        print("note: no hold folder is set (WUBER_HOLD_DIR or git config wuber.holdDir): only this repository and GitHub were read")
+        print("note: no hold folder is set (WAPPI_HOLD_DIR or git config wappi.holdDir): only this repository and GitHub were read")
     bad = []
     for d in dirs:
         if not os.path.isdir(d):

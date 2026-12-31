@@ -1,4 +1,4 @@
--- Round 46 f: REV-r28-4, the /wuber why lines for "Your usual". (REV-r28-3, the lines for the login tip, went with that tip in 3.0.0.)
+-- Round 46 f: REV-r28-4, the /wappi why lines for "Your usual". (REV-r28-3, the lines for the login tip, went with that tip in 3.0.0.)
 local T = ...
 local test, eq = T.test, T.eq
 

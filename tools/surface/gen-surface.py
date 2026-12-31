@@ -9,7 +9,7 @@ function Blizzard itself uses is not a false alarm).
 Regenerate on EVERY client patch (the build number is in the header of the output, so a patch shows up as a diff):
   python tools/surface/gen-surface.py --fetch <empty folder outside the repo>      clone / update the source in a container, then generate
   python tools/surface/gen-surface.py --ui <folder holding Interface/ and version.txt>   generate from a checkout you already have
-Then run the suite once with WUBER_SURFACE=1 (tests/surface/README.md) and commit the new tests/surface/apisurface.lua.
+Then run the suite once with WAPPI_SURFACE=1 (tests/surface/README.md) and commit the new tests/surface/apisurface.lua.
 
 --fetch runs git in the alpine/git container (docker): the container only reads the public repository and writes the clone into the
 folder you name; nothing from the clone is executed, only read as text. Without docker it falls back to the local git.

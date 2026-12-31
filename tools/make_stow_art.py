@@ -185,7 +185,7 @@ def main(argv=None):
     ap.add_argument("folder", help="the art folder (the PNG sheets, or a folder with sheets/)")
     ap.add_argument("--cell", type=int, default=128, help="output cell size in pixels")
     ap.add_argument("--manifest", help="also write the cell map and measurements as JSON")
-    ap.add_argument("--out", default=os.path.join(ROOT, "Wuber", "Media", "stow"), help="output folder")
+    ap.add_argument("--out", default=os.path.join(ROOT, "Wappi", "Media", "stow"), help="output folder")
     args = ap.parse_args(argv)
     if args.cell < 1:
         ap.error("--cell must be positive")

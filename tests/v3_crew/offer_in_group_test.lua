@@ -26,7 +26,7 @@ local function losing(w)
 end
 
 -- Ana drives, her Crew page is open. o.group: who stands with her; o.crew: who is on her list from an evening before; o.classes;
--- o.wuber: Bob has Wuber, and his window is heard in the group
+-- o.wappi: Bob has Wappi, and his window is heard in the group
 local function world(o)
 	local w = T.newWorld()
 	losing(w)
@@ -35,7 +35,7 @@ local function world(o)
 	local names = { ANA }
 	for _, n in ipairs(o.group or {}) do
 		local at = { spot = SPOT, class = (o.classes or {})[n] or "MAGE" }
-		if o.wuber and n == BOB then w:addClient(n, at) else w:addBot(n, at) end
+		if o.wappi and n == BOB then w:addClient(n, at) else w:addBot(n, at) end
 		names[#names + 1] = n
 	end
 	if #names > 1 then w:group(names) end
@@ -86,11 +86,11 @@ local function isIn(c, name, role)
 end
 
 for _, typed in ipairs({ BOB, BOB .. "-Elsewhere", "Bob-Helper" }) do
-	for _, wuber in ipairs({ false, true }) do
-		test("crew offer in my group: the game finds nobody called " .. typed .. ": Add anyway at once, one press takes them in" .. (wuber and " (their Wuber is heard)" or ""), function()
-			local w, ana, D = world({ group = { BOB, CAM }, wuber = wuber })
+	for _, wappi in ipairs({ false, true }) do
+		test("crew offer in my group: the game finds nobody called " .. typed .. ": Add anyway at once, one press takes them in" .. (wappi and " (their Wappi is heard)" or ""), function()
+			local w, ana, D = world({ group = { BOB, CAM }, wappi = wappi })
 			local k = ana.W.Key(BOB)
-			if wuber then
+			if wappi then
 				D.apps[k] = D.apps[k] or { name = BOB, version = "3.0.0", at = ana.env.GetTime() }
 			end
 			w.lost[k] = true
@@ -107,7 +107,7 @@ for _, typed in ipairs({ BOB, BOB .. "-Elsewhere", "Bob-Helper" }) do
 			isIn(ana, BOB)
 			w:advance(90)
 			isIn(ana, BOB)
-			ok(not ana:said(GONE), "nor does an ask that Wuber sends by itself")
+			ok(not ana:said(GONE), "nor does an ask that Wappi sends by itself")
 			T.clean(w)
 		end)
 	end

@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Moments (Wuber/UI/Moments.lua).
+-- Bug hunt wave 4 promises for UI.Moments (Wappi/UI/Moments.lua).
 -- Prefix: b11moments.
 return function(Hunt)
 	local function inCombat(ctx) return ctx.me.player.combat and true or false end
@@ -8,7 +8,7 @@ return function(Hunt)
 		id = "b11moments.milestone_icon_maps_tiers_and_fallbacks",
 		area = "Moments",
 		text = "UI.MilestoneIcon returns the level's medal for tiers, each milestone's own glyph for known ids, and star fallback.",
-		source = "Wuber/UI/Moments.lua:89-107",
+		source = "Wappi/UI/Moments.lua:89-107",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -25,7 +25,7 @@ return function(Hunt)
 		id = "b11moments.milestone_info_returns_table_or_nil",
 		area = "Moments",
 		text = "UI.MilestoneInfo returns a milestone info table for known ids and nil for unknown ids.",
-		source = "Wuber/UI/Moments.lua:109-120",
+		source = "Wappi/UI/Moments.lua:109-120",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -44,7 +44,7 @@ return function(Hunt)
 		id = "b11moments.celebrate_shows_pop_card_when_free",
 		area = "Moments",
 		text = "UI.Celebrate shows the milestone pop card when not in combat, ride, or blocked.",
-		source = "Wuber/UI/Moments.lua:193-260",
+		source = "Wappi/UI/Moments.lua:193-260",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -64,8 +64,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b11moments.clicking_pop_card_opens_trips_tab",
 		area = "Moments",
-		text = "Clicking the milestone pop card opens Wuber on the Trips tab.",
-		source = "Wuber/UI/Moments.lua:164-174",
+		text = "Clicking the milestone pop card opens Wappi on the Trips tab.",
+		source = "Wappi/UI/Moments.lua:164-174",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -79,7 +79,7 @@ return function(Hunt)
 			ctx.me:clickOn(pop)
 			ctx:advance(0.5)
 			if not (ctx.W.UI.IsShown and ctx.W.UI.IsShown()) or ctx.W.UI.state.tab ~= "Trips" then
-				ctx:fail("Clicking pop card did not open Wuber on Trips tab.", "tab=" .. tostring(ctx.W.UI.state.tab))
+				ctx:fail("Clicking pop card did not open Wappi on Trips tab.", "tab=" .. tostring(ctx.W.UI.state.tab))
 			end
 		end,
 	}
@@ -88,7 +88,7 @@ return function(Hunt)
 		id = "b11moments.pop_card_waits_out_combat",
 		area = "Moments",
 		text = "A milestone pop card held during combat appears once combat ends.",
-		source = "Wuber/UI/Moments.lua:181-205",
+		source = "Wappi/UI/Moments.lua:181-205",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -116,7 +116,7 @@ return function(Hunt)
 		id = "b11moments.pop_card_waits_for_world_map",
 		area = "Moments",
 		text = "A milestone pop card waits while WorldMapFrame is open and shows after closing it.",
-		source = "Wuber/UI/Moments.lua:185-205",
+		source = "Wappi/UI/Moments.lua:185-205",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -145,7 +145,7 @@ return function(Hunt)
 		id = "b11moments.pop_card_sits_over_bird_card_in_tooltip_strata",
 		area = "Moments",
 		text = "The milestone pop card sits in TOOLTIP strata at level 900 above a bird card.",
-		source = "Wuber/UI/Moments.lua:128-129",
+		source = "Wappi/UI/Moments.lua:128-129",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -166,7 +166,7 @@ return function(Hunt)
 		id = "b11moments.celebrate_queues_multiple_milestones_one_at_a_time",
 		area = "Moments",
 		text = "Multiple milestones queued via UI.Celebrate show one at a time.",
-		source = "Wuber/UI/Moments.lua:193-260",
+		source = "Wappi/UI/Moments.lua:193-260",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -190,7 +190,7 @@ return function(Hunt)
 		id = "b11moments.ride_accepted_shows_toast",
 		area = "Moments",
 		text = "Moving a ride to accepted shows a toast with the driver and destination.",
-		source = "Wuber/UI/Moments.lua:43-81",
+		source = "Wappi/UI/Moments.lua:43-81",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,

@@ -129,7 +129,7 @@ test("stow stage: leaving the page stops it, and going back to the shelf drops t
 	local s, frame = L.stage(w, c, S, "s1")
 	c.W.UI.Toggle(false)
 	w:advance(1)
-	eq(frame:GetScript("OnUpdate"), nil, "nothing runs while Wuber is shut")
+	eq(frame:GetScript("OnUpdate"), nil, "nothing runs while Wappi is shut")
 	eq(s.game.paused, true, "paused")
 	c.W.UI.Toggle(true)
 	w:advance(1)
@@ -188,7 +188,7 @@ test("stow stage: a demo creature is never saved", function()
 		local frame = S.ShowDemo(kind)
 		ok(frame, kind .. ": the demo stage")
 		w:advance(1.5)
-		local s = frame.wuberStage
+		local s = frame.wappiStage
 		eq(s.game.kind, kind, "its game")
 		if kind == "address" then
 			ok(listen(w, s), "listens")
@@ -202,6 +202,6 @@ test("stow stage: a demo creature is never saved", function()
 	end
 	local n = S.Count()
 	eq(n, 0, "nothing on the list")
-	eq(c.env.WuberDB.stow, nil, "nothing saved")
+	eq(c.env.WappiDB.stow, nil, "nothing saved")
 	T.clean(w)
 end)

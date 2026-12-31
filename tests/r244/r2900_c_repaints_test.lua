@@ -1,6 +1,6 @@
 -- tests/r244/r2900_c_repaints_test.lua (job 2900 group C, perf audit 26 Nov 2026 items 2 and 3): the scroll bar of a
 -- list does its work when something changed, not on every frame. (The floating console half was dropped: a
--- repaint skipped on an unchanged signature left a stale Invite to Wuber pill, tests/r28/r28_o_why_test.lua:230.)
+-- repaint skipped on an unchanged signature left a stale Invite to Wappi pill, tests/r28/r28_o_why_test.lua:230.)
 -- Nothing a player sees changes: the same bar and the same rows, painted when their inputs moved.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -42,7 +42,7 @@ local function console()
 	DR.Button.Floating = function() return true end
 	DR.Button.docked = nil
 	DR.Button.MiniRows = nil
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	DR.button:SetWidth(300)
 	-- the world's own ticks put the button back as it likes: the stubs are set again before each update

@@ -10,7 +10,7 @@
 -- found 'Waiting for Mia to open tra...', 'Top window: 17:00-20:...', '50s to Orgrim...' and more):
 -- the harness models truncation (H.truncation: wider than its width with word wrap off, or more
 -- lines than SetMaxLines). Intended ellipses are listed in ALLOW (a short list, each with its why),
--- or a label says so itself with fs.wuberEllipsis = "<why>".
+-- or a label says so itself with fs.wappiEllipsis = "<why>".
 --
 --   local check = dofile(dir .. "/lib/listfade.lua")(H)
 --   local bad = check(client, "page name") -- { "<page>: <viewport> bottom edge ...: <part> cut 12 px", ... }
@@ -20,12 +20,12 @@ return function(H)
 	local DECOR = { "shadow", "glow", "halo", "shimmer", "spark" }
 	-- how much of the picture is empty at each edge (measured in the file; a few hundredths less, for its soft rim): the ring round a portal
 	local EMPTY = { runes_180 = 0.15, runes_362 = 0.15, runes_724 = 0.15 }
-	-- intended ellipses: { text pattern, why } (keep it short; prefer fs.wuberEllipsis on the label)
+	-- intended ellipses: { text pattern, why } (keep it short; prefer fs.wappiEllipsis on the label)
 	local ALLOW = {
 	}
 
 	local function allowed(fs, text)
-		if rawget(fs, "wuberEllipsis") then return true end
+		if rawget(fs, "wappiEllipsis") then return true end
 		for _, a in ipairs(ALLOW) do if text:find(a[1]) then return true end end
 		return false
 	end

@@ -40,7 +40,7 @@ local function hoverBody(c, region)
 	return text
 end
 
--- guards Wuber/UI/Rider/Home.lua:192 (return -> nil: Your usual tooltip body missing)
+-- guards Wappi/UI/Rider/Home.lua:192 (return -> nil: Your usual tooltip body missing)
 test("mutation b5 ui rider home: Your usual card tooltip shows its description", function()
 	local w, c, W, UI, s = openHome({ withDriver = true })
 	W.Usual = function() return { dest = "Gadgetzan", driverKey = "dan driver", count = 3 } end
@@ -52,8 +52,8 @@ test("mutation b5 ui rider home: Your usual card tooltip shows its description",
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Home.lua:469 (cmp ==->~=: clicking own pill fails to open Drive tab)
--- guards Wuber/UI/Rider/Home.lua:482 (return -> nil: own pill/chip tooltip missing)
+-- guards Wappi/UI/Rider/Home.lua:469 (cmp ==->~=: clicking own pill fails to open Drive tab)
+-- guards Wappi/UI/Rider/Home.lua:482 (return -> nil: own pill/chip tooltip missing)
 test("mutation b5 ui rider home: own driver pill opens Drive tab and shows tooltip", function()
 	local w, c, W, UI, s = openHome()
 	local switchedTo
@@ -74,8 +74,8 @@ test("mutation b5 ui rider home: own driver pill opens Drive tab and shows toolt
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Home.lua:622 (drop statement: bountyGo icon not anchored)
--- guards Wuber/UI/Rider/Home.lua:633 (return -> nil: bountyGo tooltip missing)
+-- guards Wappi/UI/Rider/Home.lua:622 (drop statement: bountyGo icon not anchored)
+-- guards Wappi/UI/Rider/Home.lua:633 (return -> nil: bountyGo tooltip missing)
 test("mutation b5 ui rider home: empty watch and bountyGo pills anchor cleanly and bountyGo tooltip describes bounty", function()
 	local w, c, W, UI, s = openHome()
 	c:clickOn(s.parts.more.link)
@@ -87,7 +87,7 @@ test("mutation b5 ui rider home: empty watch and bountyGo pills anchor cleanly a
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Home.lua:750 (return -> nil: place chip tooltip body missing)
+-- guards Wappi/UI/Rider/Home.lua:750 (return -> nil: place chip tooltip body missing)
 test("mutation b5 ui rider home: place chip tag does not intercept mouse and chip tooltip names destination", function()
 	local w, c, W, UI, s = openHome({ withDriver = true })
 	UI.Refresh(true)
@@ -100,8 +100,8 @@ test("mutation b5 ui rider home: place chip tag does not intercept mouse and chi
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Home.lua:874 (swap or->and: mousewheel scroll delta ignored)
--- guards Wuber/UI/Rider/Home.lua:875 (drop statement: mousewheel scrollTarget not clamped)
+-- guards Wappi/UI/Rider/Home.lua:874 (swap or->and: mousewheel scroll delta ignored)
+-- guards Wappi/UI/Rider/Home.lua:875 (drop statement: mousewheel scrollTarget not clamped)
 test("mutation b5 ui rider home: mousewheel scrolls and clamps scrollTarget", function()
 	local w, c, W, UI, s = openHome()
 	W.SetAdvanced(true)
@@ -126,7 +126,7 @@ test("mutation b5 ui rider home: mousewheel scrolls and clamps scrollTarget", fu
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Home.lua:932 (drop statement: s.main Ride again button not created)
+-- guards Wappi/UI/Rider/Home.lua:932 (drop statement: s.main Ride again button not created)
 test("mutation b5 ui rider home: Why can't I see anyone? opens help, no OpenMap hint, and main Ride again button exists", function()
 	local w, c, W, UI, s = openHome({ withDriver = true })
 	ok(s.main ~= nil, "s.main Ride again button is created")

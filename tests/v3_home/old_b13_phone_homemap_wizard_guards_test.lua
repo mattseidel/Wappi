@@ -6,13 +6,13 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function has(text, part) return type(text) == "string" and text:find(part, 1, true) ~= nil end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Rider/HomeMap.lua guards
+-- Wappi/UI/Rider/HomeMap.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Rider/HomeMap.lua:418 (if cond negated: m.ride shows queue position before summoning)
--- guards Wuber/UI/Rider/HomeMap.lua:419 (swap and->or: m.ride says 'You're next' at position 1 and ordinal at 2+)
--- guards Wuber/UI/Rider/HomeMap.lua:421 (drop statement: m.ride shows 'Your ride' when summoning)
--- guards Wuber/UI/Rider/HomeMap.lua:431 (drop statement: m.net chip shows when network is offline)
+-- guards Wappi/UI/Rider/HomeMap.lua:418 (if cond negated: m.ride shows queue position before summoning)
+-- guards Wappi/UI/Rider/HomeMap.lua:419 (swap and->or: m.ride says 'You're next' at position 1 and ordinal at 2+)
+-- guards Wappi/UI/Rider/HomeMap.lua:421 (drop statement: m.ride shows 'Your ride' when summoning)
+-- guards Wappi/UI/Rider/HomeMap.lua:431 (drop statement: m.net chip shows when network is offline)
 -- (3.0.0) the way back to the ride is a button of the page, over the list, and the map stands only in the wide window
 test("mutation b13 phone HomeMap ride banner shows queue position and net chip reflects offline state", function()
 	local w = T.newWorld()
@@ -54,8 +54,8 @@ test("mutation b13 phone HomeMap ride banner shows queue position and net chip r
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/HomeMap.lua:236 (cmp ==->~=: clicking ownPin switches to Drive tab)
--- guards Wuber/UI/Rider/HomeMap.lua:239 (drop statement: ownPin saved on m.ownPin)
+-- guards Wappi/UI/Rider/HomeMap.lua:236 (cmp ==->~=: clicking ownPin switches to Drive tab)
+-- guards Wappi/UI/Rider/HomeMap.lua:239 (drop statement: ownPin saved on m.ownPin)
 test("mutation b13 phone HomeMap ownPin appears for active driver beacon and click opens Drive tab", function()
 	local w = T.newWorld()
 	local d = T.driver(w)
@@ -90,11 +90,11 @@ test("mutation b13 phone HomeMap ownPin appears for active driver beacon and cli
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/HomeMap.lua:396 (drop statement: RouteOnMap clears route when no dest)
--- guards Wuber/UI/Rider/HomeMap.lua:398 (cmp ~=->==: RouteOnMap sets m.routed to false when cleared)
--- guards Wuber/UI/Rider/HomeMap.lua:406 (drop statement: RouteOnMap hides destPin when no route)
--- guards Wuber/UI/Rider/HomeMap.lua:437 (drop statement: updateMap hides hero when map art exists)
--- guards Wuber/UI/Rider/HomeMap.lua:521 (drop statement: updateMap hides canvas when map art is nil)
+-- guards Wappi/UI/Rider/HomeMap.lua:396 (drop statement: RouteOnMap clears route when no dest)
+-- guards Wappi/UI/Rider/HomeMap.lua:398 (cmp ~=->==: RouteOnMap sets m.routed to false when cleared)
+-- guards Wappi/UI/Rider/HomeMap.lua:406 (drop statement: RouteOnMap hides destPin when no route)
+-- guards Wappi/UI/Rider/HomeMap.lua:437 (drop statement: updateMap hides hero when map art exists)
+-- guards Wappi/UI/Rider/HomeMap.lua:521 (drop statement: updateMap hides canvas when map art is nil)
 test("mutation b13 phone HomeMap RouteOnMap clears route/destPin and updateMap toggles hero vs canvas", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

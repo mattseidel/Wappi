@@ -6,8 +6,8 @@ local T = ...
 local test, ok = T.test, T.ok
 
 local LIST = {
-	{ "r48/r48_e1_01_x_closes_settings_test.lua", "e1 merged 01: the X with Settings opened by the cog (not from Options) still hides Wuber" },
-	{ "r48/r48_e1_01_x_closes_settings_test.lua", "e1 merged 01: the back arrow over Options still closes Settings back to the page, Wuber and the Options stay" },
+	{ "r48/r48_e1_01_x_closes_settings_test.lua", "e1 merged 01: the X with Settings opened by the cog (not from Options) still hides Wappi" },
+	{ "r48/r48_e1_01_x_closes_settings_test.lua", "e1 merged 01: the back arrow over Options still closes Settings back to the page, Wappi and the Options stay" },
 	{ "v24/e3b11c_layout_allow_test.lua", "e3b-11c: hunt allow-list covers splash (F033) and finding radar corner (F037-F042, F049) without masking regressions" },
 	{ "r48/r48_e3b12_determinism_test.lua", "e3b-12: Hunt.init does not leak H.textMetrics and Hunt.runPromise applies/restores it on every run" },
 	{ "r48/e3b_h_earnings_title_test.lua", "e3b-h: guard: the Earnings page keeps its scroll top under the title when it sets the scroll area again" },

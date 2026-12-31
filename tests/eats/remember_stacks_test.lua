@@ -1,5 +1,5 @@
--- Wuber Eats next (#1052 item 2): Remember buyer's last stack counts on the order sheet
--- (counts only in WuberDB, no names/positions; clamped to EATS.MAX_STACKS and what the chosen Mage offers).
+-- Wappi Eats next (#1052 item 2): Remember buyer's last stack counts on the order sheet
+-- (counts only in WappiDB, no names/positions; clamped to EATS.MAX_STACKS and what the chosen Mage offers).
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "eats remember stacks"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -10,7 +10,7 @@ local function setupWorld(saved)
 	local w = T.newWorld()
 	local m1 = E.mage(w, MAGE1, { level = 60, spells = { 5504, 587 } })
 	local m2 = E.mage(w, MAGE2, { level = 60, spells = { 5504 } })
-	local b = T.rider(w, BUYER, { class = "PRIEST", saved = saved and { Wuber = saved } or nil })
+	local b = T.rider(w, BUYER, { class = "PRIEST", saved = saved and { Wappi = saved } or nil })
 	T.settle(w)
 	b.W.db.helperNudgeOff = true -- (the card about the Helper comes after a while and would lie over the card of Eats)
 	m1:setBag(5350, 40)
@@ -57,8 +57,8 @@ test("eats remember stacks: order sheet pre-fills last ordered counts (counts on
 	ok(b.W.Eats.MyOrder() ~= nil, "order placed")
 
 	-- SavedVariables stores counts only (no names or positions)
-	local saved = b.env.WuberDB and b.env.WuberDB.eatsLastStacks
-	ok(type(saved) == "table", "WuberDB.eatsLastStacks saved")
+	local saved = b.env.WappiDB and b.env.WappiDB.eatsLastStacks
+	ok(type(saved) == "table", "WappiDB.eatsLastStacks saved")
 	eq(saved.waterStacks, 2, "saved waterStacks = 2")
 	eq(saved.foodStacks, 1, "saved foodStacks = 1")
 	local nKeys = 0
@@ -99,7 +99,7 @@ test("eats remember stacks: corrupted or over-cap saved counts are clamped safel
 
 	b:clickOn(card.back) -- (2.8.0, the V4 design: Back is the small one at the top of the card)
 	w:advance(0.1)
-	b.env.WuberDB.eatsLastStacks = { waterStacks = -4, foodStacks = "bad" }
+	b.env.WappiDB.eatsLastStacks = { waterStacks = -4, foodStacks = "bad" }
 	local sh2 = openSheetFor(w, b, card, b.W.Key(MAGE1))
 	eq(sh2.st.water, 1, "negative water is nothing saved: the one stack every sheet starts with")
 	eq(sh2.st.food, 0, "non-numeric food clamped to 0")

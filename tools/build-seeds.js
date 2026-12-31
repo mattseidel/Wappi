@@ -1,17 +1,17 @@
 #!/usr/bin/env node
-// build-seeds.js: rewrites the starter list (W.SEEDS in Wuber/Core/Base.lua, between the
+// build-seeds.js: rewrites the starter list (W.SEEDS in Wappi/Core/Base.lua, between the
 // "-- BEGIN SEEDS" and "-- END SEEDS" lines) from the author's saved variables.
 //
 //   node tools/build-seeds.js [WTF folder] [--core path/to/Core/Base.lua] [--never file] [--ask file] [--now epoch] [--days 14] [--max 30] [--dry-run]
 //
-// Reads WTF/Account/<account>/SavedVariables/Wuber.lua for every account: the founder
-// directory (WuberDB.directory[key] = { name, lastSeen, dest, ruleset }) and the drivers each
-// client heard (WuberDB.seenDrivers[key] = { name, at, ruleset, unlisted }). Keeps drivers
+// Reads WTF/Account/<account>/SavedVariables/Wappi.lua for every account: the founder
+// directory (WappiDB.directory[key] = { name, lastSeen, dest, ruleset }) and the drivers each
+// client heard (WappiDB.seenDrivers[key] = { name, at, ruleset, unlisted }). Keeps drivers
 // seen in the last 14 days, never the founders (always in on their own ruleset, added by
-// Core/Base.lua itself), never anyone who opted out ("List me in Wuber's starter list" off: the
+// Core/Base.lua itself), never anyone who opted out ("List me in Wappi's starter list" off: the
 // newest record says unlisted), and writes one list per ruleset ("EU-PvE", "US-PvP"...),
 // the latest seen first, 30 at most each. Records without a ruleset take the account's
-// WuberDB.ruleset (the ruleset at its last login); if that is unknown too, they are skipped.
+// WappiDB.ruleset (the ruleset at its last login); if that is unknown too, they are skipped.
 // No npm packages; the Lua files are read by a small parser (never run).
 
 'use strict';
@@ -19,10 +19,10 @@ const fs = require('fs');
 const path = require('path');
 
 const DEFAULT_WTF = 'C:\\Program Files (x86)\\World of Warcraft\\_forever_\\WTF';
-const DEFAULT_CORE = path.join(__dirname, '..', 'Wuber', 'Core', 'Base.lua');
+const DEFAULT_CORE = path.join(__dirname, '..', 'Wappi', 'Core', 'Base.lua');
 const BEGIN = '-- BEGIN SEEDS (tools/build-seeds.js)';
 const END = '-- END SEEDS';
-const FOUNDERS = new Set(['anita lift', 'farra way', 'hayley cab', 'wuber rocks']);
+const FOUNDERS = new Set(['anita lift', 'farra way', 'hayley cab', 'wappi rocks']);
 const NAME = /^[\p{L}][\p{L}'-]* [\p{L}][\p{L}'-]*$/u;
 
 class LuaParseError extends Error {}
@@ -254,7 +254,7 @@ function keyOf(name) {
   return String(name).toLowerCase().replace(/[\s-]+/g, ' ').trim();
 }
 
-// WTF folder -> the Wuber.lua files under Account/*/SavedVariables (also a file given directly)
+// WTF folder -> the Wappi.lua files under Account/*/SavedVariables (also a file given directly)
 function findFiles(wtf) {
   if (fs.existsSync(wtf) && fs.statSync(wtf).isFile()) return [wtf];
   const tries = [wtf, path.join(wtf, 'WTF'), path.join(wtf, '_forever_', 'WTF')];
@@ -262,13 +262,13 @@ function findFiles(wtf) {
   if (!base) throw new Error('No WTF\\Account folder found. Tried:\n  ' + tries.join('\n  '));
   const out = [];
   for (const acc of fs.readdirSync(path.join(base, 'Account'))) {
-    const f = path.join(base, 'Account', acc, 'SavedVariables', 'Wuber.lua');
+    const f = path.join(base, 'Account', acc, 'SavedVariables', 'Wappi.lua');
     if (fs.existsSync(f)) out.push(f);
   }
   return out;
 }
 
-// every record { key, name, at, ruleset, unlisted } from one WuberDB
+// every record { key, name, at, ruleset, unlisted } from one WappiDB
 function records(db) {
   const out = [];
   if (!db || typeof db !== 'object') return out;
@@ -321,7 +321,7 @@ function collectDetailed(files, opts) {
       console.warn('skipped ' + f + ': ' + err.message);
       continue;
     }
-    for (const r of records(globals.WuberDB)) {
+    for (const r of records(globals.WappiDB)) {
       const old = newest.get(r.key);
       if (!old || r.at > old.at || (r.at === old.at && r.unlisted)) newest.set(r.key, r);
     }
@@ -420,8 +420,8 @@ function main(argv) {
     else opts.wtf = a;
   }
   const wtf = opts.wtf || DEFAULT_WTF;
-  if (opts.never == null) opts.never = process.env.WUBER_SEEDS_NEVER || path.join(wtf, 'starter-never.txt');
-  if (opts.ask == null) opts.ask = process.env.WUBER_SEEDS_ASK || path.join(wtf, 'starter-ask.txt');
+  if (opts.never == null) opts.never = process.env.WAPPI_SEEDS_NEVER || path.join(wtf, 'starter-never.txt');
+  if (opts.ask == null) opts.ask = process.env.WAPPI_SEEDS_ASK || path.join(wtf, 'starter-ask.txt');
   const files = findFiles(wtf);
   const { lists, neverRemoved, askAdded } = collectDetailed(files, opts);
   const core = fs.readFileSync(opts.core, 'utf8');

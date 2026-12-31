@@ -1,6 +1,6 @@
 local T = ...
 
--- 20261220-111405-H-Wuber-Net-Transport-lua
+-- 20261220-111405-H-Wappi-Net-Transport-lua
 do
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -23,7 +23,7 @@ test("pitrickle transmit does not call done when a whispered message fails to se
 end)
 end
 
--- 20261219-083612-H-Wuber-Net-Transport-lua
+-- 20261219-083612-H-Wappi-Net-Transport-lua
 do
 local test, eq, ok = T.test, T.eq, T.ok
 

@@ -16,7 +16,7 @@ local function setup()
 	w:advance(2)
 	W.UI.SelectTab("Drive")
 	w:advance(2)
-	return w, d, W, d.env.WuberDriveButton
+	return w, d, W, d.env.WappiDriveButton
 end
 
 -- the accent textures of the button that show
@@ -38,7 +38,7 @@ end)
 
 test("Drive.Button S3: no accent stroke while closed; a clean full-width bottom line while a click is due", function()
 	local w, d, W, b = setup()
-	ok(b, "WuberDriveButton exists")
+	ok(b, "WappiDriveButton exists")
 	local DR = W.Drive
 	DR.Button.Refresh()
 	w:advance(1)
@@ -84,7 +84,7 @@ test("Drive.Button S1: the floating button and its console stay on screen and cl
 	w:advance(1)
 	DR.Button.Place()
 	ok(b:IsShown() and DR.Button.Floating(), "the button floats")
-	local win = d.env.WuberFrame
+	local win = d.env.WappiFrame
 	ok(win and win:IsShown(), "the window is open")
 	local function box(f)
 		local k = f:GetEffectiveScale() / d.env.UIParent:GetEffectiveScale()
@@ -109,7 +109,7 @@ test("Drive.Button S1: the handset's bezel and status bar count; a button left o
 	DR.Button.Dock(nil)
 	w:advance(1)
 	DR.Button.Place()
-	local win = d.env.WuberFrame
+	local win = d.env.WappiFrame
 	local k = win:GetEffectiveScale() / d.env.UIParent:GetEffectiveScale()
 	local pr = (win:GetRight() + W.UI.PHONE.bezel) * k
 	local pl = (win:GetLeft() - W.UI.PHONE.bezel) * k
@@ -240,20 +240,20 @@ local function planTexts()
 			texts[field][#texts[field] + 1] = t
 		end
 	end
-	for _, a in ipairs(assignments("Wuber/Drive/Plan.lua")) do
+	for _, a in ipairs(assignments("Wappi/Drive/Plan.lua")) do
 		local got, made = evaluate(a.code)
 		if made == 0 then bad[#bad + 1] = "Plan.lua:" .. a.line end
 		for _, r in ipairs(got) do add(r[1], r[2]) end
 	end
 	-- the button's own plans (the fight's "Paused during combat")
-	local f = assert(io.open("Wuber/Drive/Button.lua", "r"))
+	local f = assert(io.open("Wappi/Drive/Button.lua", "r"))
 	local src = f:read("*a")
 	f:close()
 	for t, s in src:gmatch('title = "([^"]+)", sub = "([^"]+)"') do add("title", t) add("sub", s) end
 	-- (localisation) the same plan with its words through W.L["..."]
 	for t, s in src:gmatch('title = W%.L%["([^"]+)"%], sub = W%.L%["([^"]+)"%]') do add("title", t) add("sub", s) end
 	-- (3.0.0) "Closed" and "Paused" open and resume at a click: their small words go in through turnsOn
-	f = assert(io.open("Wuber/Drive/Plan.lua", "r"))
+	f = assert(io.open("Wappi/Drive/Plan.lua", "r"))
 	for s in f:read("*a"):gmatch('turnsOn%(plan, "%a+", W%.L%["([^"]+)"%]%)') do add("sub", s) end
 	f:close()
 	return texts, bad
@@ -337,13 +337,13 @@ test("Drive.Button BRIEF18: words set at login before the font loaded are set ag
 	W.Driver.SetOnline(true)
 	W.Driver.SetPaused(true)
 	w:advance(1)
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	ok(b:IsShown() and W.Drive.Button.Floating(), "the button floats")
 	eq(b.sub:GetText(), "Click here to take riders again", "Paused")
 	local before = H.truncation(b.sub)
 	ok(before and before.stale, "set before the font: laid out with the wrong widths (the fake game models it)")
 	w:advance(w.fontReadyAt - w.time + 3)
-	ok(not (env.WuberFrame and env.WuberFrame:IsShown()), "the window was never opened")
+	ok(not (env.WappiFrame and env.WappiFrame:IsShown()), "the window was never opened")
 	local bad, n = {}, 0
 	for fs in pairs(W.Theme.allText) do
 		local p = cut(fs, "'" .. tostring(fs:GetText()) .. "'", (fs == b.sub) and 2 or nil)
@@ -357,7 +357,7 @@ end)
 
 ---------------------------------------------------------------------------
 -- closed or stopped, the floating button's words point at the Open /
--- Start pill of its console right under it ("click Open below"), not at Wuber's Drive tab; alone (no
+-- Start pill of its console right under it ("click Open below"), not at Wappi's Drive tab; alone (no
 -- room for its console beside the open phone, B.Solo) they still say where Open is: the Drive tab.
 ---------------------------------------------------------------------------
 
@@ -382,14 +382,14 @@ end
 test("Drive.Button BRIEF20 B5: closed, the floating button says tap Open below (its console is there); docked, the Drive tab's words", function()
 	local w, d, W = sizedDriver()
 	local DR, env = W.Drive, d.env
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	DR.Button.KeepClosed(true)
 	W.Driver.SetOnline(false)
 	w:advance(2)
 	ok(not DR.IsOpen(), "closed")
 	ok(b:IsShown() and DR.Button.Floating(), "the button floats (window shut)")
 	ok(not DR.Button.Solo(), "with its console")
-	local m = env.WuberDriveMini
+	local m = env.WappiDriveMini
 	ok(m and m:IsVisible(), "its console shows under it")
 	eq(m.close.label:GetText(), "Open", "the console's Open pill")
 	eq(b.title:GetText(), "Closed", "title")
@@ -420,7 +420,7 @@ end)
 test("Drive.Button BRIEF20 B5: the button alone (no room for its console beside the unfolded phone) opens too", function()
 	local w, d, W = sizedDriver(SQUARE)
 	local DR, env = W.Drive, d.env
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	DR.Button.KeepClosed(true)
 	W.Driver.SetOnline(false)
 	-- (round 31) at size 1 a shorter console now fits under the phone (B.MiniRows); at 1.5 not even that
@@ -435,13 +435,13 @@ test("Drive.Button BRIEF20 B5: the button alone (no room for its console beside 
 	ok(W.UI.Fold.IsUnfolded(), "the Customers page unfolds")
 	ok(DR.Button.Floating(), "the button floats")
 	ok(DR.Button.Solo(), "alone: no room for its console")
-	ok(not (env.WuberDriveMini and env.WuberDriveMini:IsVisible()), "no console under it")
+	ok(not (env.WappiDriveMini and env.WappiDriveMini:IsVisible()), "no console under it")
 	eq(b.sub:GetText(), "Click here to start taking riders", "no Open pill is needed")
 	T.clean(w)
 end)
 
 ---------------------------------------------------------------------------
--- (BRIEF22 L3-L5, the layout checker at Wuber sizes 1.5 and 2.2) on a 1920x1080 screen (1365 x 768 units) and the
+-- (BRIEF22 L3-L5, the layout checker at Wappi sizes 1.5 and 2.2) on a 1920x1080 screen (1365 x 768 units) and the
 -- square one: the floating big button stays on the screen (its top was 112 above it at 2.2), keeps off the open
 -- phone (a smaller button beside it when the chosen size has no room there), and off the minimap and its button.
 ---------------------------------------------------------------------------
@@ -473,14 +473,14 @@ test("Drive.Button BRIEF22 L4 L5: at size 2.2 the floating button is on the scre
 		W.Driver.SetOnline(true)
 		W.Driver.SetPaused(true)
 		w:advance(4)
-		local b = env.WuberDriveButton
+		local b = env.WappiDriveButton
 		ok(b:IsShown() and DR.Button.Floating(), "the button floats")
 		local r = rectK(env, b)
 		local tag = size[3] .. "x" .. size[4] .. ": "
 		ok(r.t <= size[2] + 0.5 and r.b >= -0.5 and r.l >= -0.5 and r.r <= size[1] + 0.5,
 			tag .. ("the button on the screen (%.0f..%.0f x %.0f..%.0f)"):format(r.l, r.r, r.b, r.t))
-		local mm = rectK(env, env.WuberMinimapButton)
-		local mini = rectK(env, env.WuberDriveMini)
+		local mm = rectK(env, env.WappiMinimapButton)
+		local mini = rectK(env, env.WappiDriveMini)
 		ok(mm, tag .. "the minimap button shows")
 		ok(not meets(r, mm), tag .. "the button is off the minimap button")
 		ok(not meets(mini, mm), tag .. "its console is off the minimap button")
@@ -508,24 +508,24 @@ test("Drive.Button BRIEF22 L3: at sizes 1.5 and 2.2 the floating button and its 
 			w:advance(2)
 			local tag = size[3] .. "x" .. size[4] .. " at " .. n .. ": "
 			ok(DR.Button.Floating(), tag .. "the button floats")
-			local win = env.WuberFrame
+			local win = env.WappiFrame
 			local k = win:GetEffectiveScale() / env.UIParent:GetEffectiveScale()
 			local bz = W.UI.PHONE.bezel
 			local ph = { l = (win:GetLeft() - bz) * k, r = (win:GetRight() + bz) * k, b = (win:GetBottom() - bz) * k, t = (win:GetTop() + bz) * k }
-			local r, mini = rectK(env, env.WuberDriveButton), rectK(env, env.WuberDriveMini)
+			local r, mini = rectK(env, env.WappiDriveButton), rectK(env, env.WappiDriveMini)
 			ok(r and not meets(r, ph), tag .. ("the button (%.0f..%.0f) off the phone (%.0f..%.0f)"):format(r and r.l or -1, r and r.r or -1, ph.l, ph.r))
 			ok(not meets(mini, ph), tag .. "its console off the phone")
 			ok(r.l >= -0.5 and r.r <= size[1] + 0.5 and r.b >= -0.5 and r.t <= size[2] + 0.5, tag .. "the button on the screen")
 			-- the window shut: the chosen size again
 			W.UI.Toggle(false)
 			w:advance(2)
-			eq(math.floor(env.WuberDriveButton:GetScale() * 100 + 0.5), math.floor(n * 100 + 0.5), tag .. "window shut: the chosen size again")
+			eq(math.floor(env.WappiDriveButton:GetScale() * 100 + 0.5), math.floor(n * 100 + 0.5), tag .. "window shut: the chosen size again")
 			T.clean(w)
 		end
 	end
 end)
 
--- (text fit group 6, review of the pull request) the big button's words had a 6% spare typed in (wuberSpare 1.06); the kit's margin
+-- (text fit group 6, review of the pull request) the big button's words had a 6% spare typed in (wappiSpare 1.06); the kit's margin
 -- and the game's own IsTruncated answer replaced it. In English at body size, every plan state's title and sub is whole on the
 -- floating button at the two sizes the author checks (1920x1080 and 2662x2089 game windows) at button size 1 and 2.2.
 test("Drive.Button F6: without the typed spare every plan state's words stay whole on the floating button at 1920x1080 and 2662x2089, size 1 and 2.2", function()
@@ -539,7 +539,7 @@ test("Drive.Button F6: without the typed spare every plan state's words stay who
 		local DR = W.Drive
 		W.Driver.SetOnline(true)
 		w:advance(2)
-		local b = d.env.WuberDriveButton
+		local b = d.env.WappiDriveButton
 		for _, scale in ipairs({ 1, 2.2 }) do
 			sized(W, scale)
 			DR.Button.Dock(nil)
@@ -581,7 +581,7 @@ test("Drive.Button: opening the world map re-places the floating button (Kit.Ove
 	ok(placed > 0, "the open map places the button again")
 end)
 
-test("Drive.Button #1238: docked slim button lies exactly over console.slot, stays above WuberFrame, and clicks execute the summon macro", function()
+test("Drive.Button #1238: docked slim button lies exactly over console.slot, stays above WappiFrame, and clicks execute the summon macro", function()
 	local STRATA_RANK = { BACKGROUND = 1, LOW = 2, MEDIUM = 3, HIGH = 4, DIALOG = 5, FULLSCREEN = 6, FULLSCREEN_DIALOG = 7, TOOLTIP = 8 }
 	local ANA, BEA, CAL, DAN = "Ana Smith", "Bea Jones", "Cal Brown", "Dan Miller"
 	local function crewSaved(me, names)
@@ -593,9 +593,9 @@ test("Drive.Button #1238: docked slim button lies exactly over console.slot, sta
 	end
 	local w = H.NewWorld({ restricted = true })
 	local names = { ANA, BEA, CAL }
-	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, names) } })
-	w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(BEA, names) } })
-	w:addClient(CAL, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = crewSaved(CAL, names) } })
+	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = crewSaved(ANA, names) } })
+	w:addClient(BEA, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = crewSaved(BEA, names) } })
+	w:addClient(CAL, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = crewSaved(CAL, names) } })
 	w:group(names)
 	w:advance(1)
 	local W = ana.W
@@ -611,20 +611,20 @@ test("Drive.Button #1238: docked slim button lies exactly over console.slot, sta
 	w:botWhisper(DAN, ana, "summon pls")
 	w:advance(3.5)
 
-	local b = ana.env.WuberDriveButton
-	local win = ana.env.WuberFrame
+	local b = ana.env.WappiDriveButton
+	local win = ana.env.WappiFrame
 	local slot = W.Driver.Slot()
 	ok(b and win and slot, "button, window, and console slot exist")
 	ok(W.Drive.Button.Docked(), "button is docked in the Drive tab")
-	ok(b:IsShown() and H.visible(b), "WuberDriveButton is shown and visible")
-	ok(b:IsMouseEnabled(), "WuberDriveButton is mouse-enabled")
+	ok(b:IsShown() and H.visible(b), "WappiDriveButton is shown and visible")
+	ok(b:IsMouseEnabled(), "WappiDriveButton is mouse-enabled")
 	ok(slot:GetHeight() == 72, "console slot height stays slim at 72 (got " .. tostring(slot:GetHeight()) .. ")")
 
-	-- Strata/level must be strictly above WuberFrame so clicks never fall through to the window/slot.
+	-- Strata/level must be strictly above WappiFrame so clicks never fall through to the window/slot.
 	local bs = STRATA_RANK[b:GetFrameStrata()] or 0
 	local ws = STRATA_RANK[win:GetFrameStrata()] or 0
 	ok(bs > ws or (bs == ws and b:GetFrameLevel() > win:GetFrameLevel()),
-		("WuberDriveButton (%s:%d) must sit strictly above WuberFrame (%s:%d)"):format(
+		("WappiDriveButton (%s:%d) must sit strictly above WappiFrame (%s:%d)"):format(
 			tostring(b:GetFrameStrata()), b:GetFrameLevel(), tostring(win:GetFrameStrata()), win:GetFrameLevel()))
 
 	-- Clickable geometry in UIParent coordinates must match console.slot within 0.5px.
@@ -636,13 +636,13 @@ test("Drive.Button #1238: docked slim button lies exactly over console.slot, sta
 			("edge %s matches slot within 0.5px (button %.2f, slot %.2f)"):format(edge, br[edge], sr[edge]))
 	end
 
-	-- Clicking WuberDriveButton executes the secure summon macro.
+	-- Clicking WappiDriveButton executes the secure summon macro.
 	eq(b:GetAttribute("type"), "macro", "button holds a secure macro")
 	ok((b:GetAttribute("macrotext") or ""):find("/cast ", 1, true), "macro casts the summon spell")
 	eq(b.title:GetText(), "Summon Dan", "ready to summon Dan")
 	ana:clickOn(b)
 	w:advance(1.5)
-	eq(b.title:GetText(), "Summoning Dan", "clicking WuberDriveButton executed the summon macro")
+	eq(b.title:GetText(), "Summoning Dan", "clicking WappiDriveButton executed the summon macro")
 	T.clean(w)
 end)
 
@@ -654,7 +654,7 @@ test("Drive.Button #1238: slim docked 1-line heading, full tooltip, combat-safe 
 	local realPlan = DR.Plan
 	local realTip = W.Theme.TipShow
 	local realCombat = d.env.InCombatLockdown
-	local longTitle = "Thank Elm, Wuber tip for Birch, Remove Elm, Summon Bartholomewz"
+	local longTitle = "Thank Elm, Wappi tip for Birch, Remove Elm, Summon Bartholomewz"
 	local longSub = "Open needs 2 others in your group to click the portal: invite them from Crew right now please."
 	local longHere = "Click Open below after inviting 2 others in your group from Crew to click the portal."
 	-- stub: real DR.Plan builds a state table from live queue/group; fake game cannot inject arbitrary over-long titles/subs
@@ -662,10 +662,10 @@ test("Drive.Button #1238: slim docked 1-line heading, full tooltip, combat-safe 
 		return { marks = {}, color = "wait", title = longTitle, titleSize = "heading", sub = longSub, here = longHere, doing = {}, says = {}, lines = 0 }
 	end
 	DR.Button.Refresh()
-	eq(b.title.wuberBase, 17, "heading base preserved")
-	ok(b.title.wuberPx and b.title.wuberPx <= 17, "title font <= 17px")
-	eq(b.title.wuberLines, nil, "slim docked heading title stays on one line (wuberLines == nil)")
-	ok(not b.title.wuberWrapped, "slim docked heading title is not wrapped")
+	eq(b.title.wappiBase, 17, "heading base preserved")
+	ok(b.title.wappiPx and b.title.wappiPx <= 17, "title font <= 17px")
+	eq(b.title.wappiLines, nil, "slim docked heading title stays on one line (wappiLines == nil)")
+	ok(not b.title.wappiWrapped, "slim docked heading title is not wrapped")
 
 	-- Tooltip carries both full title and full docked subtitle.
 	-- stub: real W.Theme.TipShow renders GameTooltip frames; capture the passed title and lines directly
@@ -706,8 +706,8 @@ test("Drive.Button #1238: slim docked 1-line heading, full tooltip, combat-safe 
 	DR.Button.Refresh()
 	ok(DR.Button.Floating(), "button floats")
 	eq(b:GetHeight(), W.Mod("Drive.Cast").HEIGHT, "floating button keeps full height")
-	eq(b.title.wuberLines, 2, "floating long title still wraps to 2 lines")
-	eq(b.sub.wuberLines, 3, "floating sub allows 3 lines again")
+	eq(b.title.wappiLines, 2, "floating long title still wraps to 2 lines")
+	eq(b.sub.wappiLines, 3, "floating sub allows 3 lines again")
 	DR.Plan = realPlan
 	T.clean(w)
 end)

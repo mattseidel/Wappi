@@ -1,7 +1,7 @@
 -- Promises about the phone's screens on the 2.4 code (tests/promises/v24_design.lua; job 097, design rounds 2 to 4).
 -- What CHANGELOG-2.4.0 ("A phone that moves", design round 2; "The portal, tooltips and maps", round 4) and REPORT-design-3/4
 -- promise: the tab bar, the cog, the back arrow, the one main button, the black pill, sheets, Reduce motion, a fight, the tabs
--- that hide during a live ride and come back, Wuber's own tooltip card, the Earnings key. Each looks for what is LEFT BEHIND:
+-- that hide during a live ride and come back, Wappi's own tooltip card, the Earnings key. Each looks for what is LEFT BEHIND:
 -- a sheet or a dim layer after closing, a back arrow that leads nowhere, tabs that never return.
 return function(Hunt)
 	local function ui(ctx) local K = ctx:mod("UI.Kit") return K and K.ui or {} end
@@ -36,7 +36,7 @@ return function(Hunt)
 		end
 	end
 	local function ensureOpen(ctx)
-		if not shown(ctx) then slash(ctx, "/wuber", 0.4) end
+		if not shown(ctx) then slash(ctx, "/wappi", 0.4) end
 		ctx:advance(2.5)
 		if not shown(ctx) then ctx:cannot("the phone would not open") end
 	end
@@ -56,7 +56,7 @@ return function(Hunt)
 		local out = {}
 		for _, obj in ipairs(ctx.me.widgets) do
 			local s = S(ctx)[obj]
-			if s and s.kind == "frame" and obj.wuberTip and obj.wuberTip.title == "Back" and ctx:visible(obj) then out[#out + 1] = obj end
+			if s and s.kind == "frame" and obj.wappiTip and obj.wappiTip.title == "Back" and ctx:visible(obj) then out[#out + 1] = obj end
 		end
 		return out
 	end
@@ -233,7 +233,7 @@ return function(Hunt)
 			if after == before and ctx.sit.phone ~= "drive_wizard" then
 				ctx:fail("You press the back arrow on " .. tostring(ctx.sit.phone) .. " and nothing on the screen changes.", before)
 			end
-			if not shown(ctx) then ctx:fail("You press the back arrow and Wuber closes instead of going back one page.") end
+			if not shown(ctx) then ctx:fail("You press the back arrow and Wappi closes instead of going back one page.") end
 		end,
 	}
 
@@ -326,7 +326,7 @@ return function(Hunt)
 			ensureOpen(ctx)
 			clearCards(ctx)
 			if ui(ctx).screen ~= "found" then ctx:na("the ride page is not what opens (" .. tostring(ui(ctx).screen) .. ")") end
-			if not goHome(ctx) then ctx:fail("On the ride page there is no back arrow to the rest of Wuber.", onScreen(ctx)) end
+			if not goHome(ctx) then ctx:fail("On the ride page there is no back arrow to the rest of Wappi.", onScreen(ctx)) end
 			local starts = { "Home", "Trips", "Drive", "Settings" }
 			for _, from in ipairs(starts) do
 				if from == "Settings" then
@@ -404,7 +404,7 @@ return function(Hunt)
 			if not rideState(ctx) then ctx:na("the ride did not survive the reload") end
 			ensureOpen(ctx)
 			clearCards(ctx)
-			if ui(ctx).screen ~= "found" then ctx:fail("After a /reload mid-ride, opening Wuber does not show your ride (it shows '" .. tostring(ui(ctx).screen) .. "').", onScreen(ctx)) end
+			if ui(ctx).screen ~= "found" then ctx:fail("After a /reload mid-ride, opening Wappi does not show your ride (it shows '" .. tostring(ui(ctx).screen) .. "').", onScreen(ctx)) end
 			if not ctx.W.UI.TabsHidden() then ctx:fail("After a /reload mid-ride the ride page shows with the tab bar under it.", onScreen(ctx)) end
 			if not goHome(ctx) then ctx:fail("After a /reload the ride page has no back arrow.", onScreen(ctx)) end
 			if ctx.W.UI.TabsHidden() or not (ui(ctx).tabbar and ctx:visible(ui(ctx).tabbar)) then
@@ -431,9 +431,9 @@ return function(Hunt)
 			clearCards(ctx)
 			local n0, d0 = sheetReport(ctx)
 			-- the bug sheet, closed with its x
-			slash(ctx, "/wuber bug", 1.2)
+			slash(ctx, "/wappi bug", 1.2)
 			local bugUp = ctx.W.UI.Bug and ctx.W.UI.Bug.Shown and ctx.W.UI.Bug.Shown()
-			if not bugUp then ctx:fail("You type /wuber bug and no Report a bug sheet shows.", onScreen(ctx)) end
+			if not bugUp then ctx:fail("You type /wappi bug and no Report a bug sheet shows.", onScreen(ctx)) end
 			local sheets = visibleSheets(ctx)
 			local top
 			for _, sh in ipairs(sheets) do if sh.close and ctx:visible(sh.close) then top = sh end end
@@ -444,26 +444,26 @@ return function(Hunt)
 				ctx:fail("You close Report a bug with its x and a sheet or dim layer is still over the page (" .. n1 .. " sheets, " .. d1 .. " dims).", onScreen(ctx))
 			end
 			-- again, closed by Escape, then the phone closed and reopened
-			slash(ctx, "/wuber bug", 1.2)
+			slash(ctx, "/wappi bug", 1.2)
 			ctx.me:pressEscape() ctx:advance(1) ctx:note("press Escape (bug sheet open)")
 			if shown(ctx) then ctx.me:pressEscape() ctx:advance(1) ctx:note("press Escape again") end
-			slash(ctx, "/wuber", 1.5)
-			if not shown(ctx) then slash(ctx, "/wuber", 1.5) end
+			slash(ctx, "/wappi", 1.5)
+			if not shown(ctx) then slash(ctx, "/wappi", 1.5) end
 			clearCards(ctx)
 			local bugNow = ctx.W.UI.Bug.Shown()
 			local n2, d2 = sheetReport(ctx)
 			if not bugNow and (n2 > n0 or d2 > d0) then
-				ctx:fail("After closing Wuber with Escape over Report a bug and opening it again, no sheet is up yet the page is still dimmed (" .. n2 .. " sheets, " .. d2 .. " dims).", onScreen(ctx))
+				ctx:fail("After closing Wappi with Escape over Report a bug and opening it again, no sheet is up yet the page is still dimmed (" .. n2 .. " sheets, " .. d2 .. " dims).", onScreen(ctx))
 			end
-			if bugNow and #visibleSheets(ctx) == 0 then ctx:fail("Wuber says the bug report is open after reopening, but no sheet shows.", onScreen(ctx)) end
+			if bugNow and #visibleSheets(ctx) == 0 then ctx:fail("Wappi says the bug report is open after reopening, but no sheet shows.", onScreen(ctx)) end
 			if bugNow then
 				local top2
 				for _, sh in ipairs(visibleSheets(ctx)) do if sh.close and ctx:visible(sh.close) then top2 = sh end end
 				if top2 then press(ctx, top2.close) ctx:advance(1) end
 			end
 			-- a tip now, closed with its link, the phone closed and reopened
-			slash(ctx, "/wuber tips", 1.2)
-			local card = rawget(_G, "WuberTipCard") or ctx.me.env.WuberTipCard
+			slash(ctx, "/wappi tips", 1.2)
+			local card = rawget(_G, "WappiTipCard") or ctx.me.env.WappiTipCard
 			if card and ctx:visible(card) then
 				local dont = card.never -- (the tip card's own link)
 				if dont and ctx:visible(dont) then press(ctx, dont) ctx:advance(1) ctx:note("Don't show again") end
@@ -519,7 +519,7 @@ return function(Hunt)
 				ctx:fail("With Reduce motion on, a driver's page still slides in (its arrow is " .. math.floor(math.abs(early - late)) .. " from its place just after you open it).")
 			end
 			-- a sheet
-			slash(ctx, "/wuber bug", 0.03)
+			slash(ctx, "/wappi bug", 0.03)
 			local sh
 			for _, s in ipairs(visibleSheets(ctx)) do sh = s end
 			if sh and sh.card then
@@ -572,12 +572,12 @@ return function(Hunt)
 	}
 
 	---------------------------------------------------------------------------
-	-- Wuber's own tooltip card
+	-- Wappi's own tooltip card
 	---------------------------------------------------------------------------
 	promise{
 		id = "design.tip_card_hides",
-		text = "Hovering a tab shows Wuber's own small tooltip card (not the game's), it goes when the mouse leaves, and it goes when the phone closes.",
-		source = "CHANGELOG 2.4.0 (design round 4): 'Wuber's tooltips are its own small cards now, beside the thing they explain'; Widgets.lua WuberTip",
+		text = "Hovering a tab shows Wappi's own small tooltip card (not the game's), it goes when the mouse leaves, and it goes when the phone closes.",
+		source = "CHANGELOG 2.4.0 (design round 4): 'Wappi's tooltips are its own small cards now, beside the thing they explain'; Widgets.lua WappiTip",
 		needs = { combat = "no", phone = "closed", ride = "none" },
 		check = function(ctx)
 			noFight(ctx)
@@ -591,10 +591,10 @@ return function(Hunt)
 			local gtBefore = gt and S(ctx)[gt] and S(ctx)[gt].shown
 			pcall(Hh.runScript, btn, "OnEnter")
 			ctx:advance(0.6)
-			local card = env.WuberTip
-			if not (card and ctx:visible(card)) then ctx:fail("You hover a tab and Wuber's tooltip card does not show.") end
-			if gt and S(ctx)[gt] and S(ctx)[gt].shown and not gtBefore and S(ctx)[gt].wuberMirror == nil then -- (the fake game mirrors the card into its state: only a tooltip with no mirror counts)
-				 ctx:fail("You hover a tab and the game's own tooltip shows as well as Wuber's card.") end
+			local card = env.WappiTip
+			if not (card and ctx:visible(card)) then ctx:fail("You hover a tab and Wappi's tooltip card does not show.") end
+			if gt and S(ctx)[gt] and S(ctx)[gt].shown and not gtBefore and S(ctx)[gt].wappiMirror == nil then -- (the fake game mirrors the card into its state: only a tooltip with no mirror counts)
+				 ctx:fail("You hover a tab and the game's own tooltip shows as well as Wappi's card.") end
 			pcall(Hh.runScript, btn, "OnLeave")
 			ctx:advance(0.6)
 			if card and ctx:visible(card) then ctx:fail("The mouse leaves a tab and its tooltip card stays on the screen.") end
@@ -602,7 +602,7 @@ return function(Hunt)
 			ctx:advance(0.6)
 			ctx.me:pressEscape() ctx:advance(1) ctx:note("press Escape with a tip up")
 			if shown(ctx) then ctx:na("Escape did not close the phone") end
-			if card and ctx:visible(card) then ctx:fail("You close Wuber while a tooltip card is up and the card stays on the screen.") end
+			if card and ctx:visible(card) then ctx:fail("You close Wappi while a tooltip card is up and the card stays on the screen.") end
 		end,
 	}
 

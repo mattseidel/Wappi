@@ -8,7 +8,7 @@
 --   one fades in; PopPage without an old page hides; a second Push in the same clip ends the first move first;
 --   a Push ends with the pages back in their own places.
 -- Why it matters to a player: a page that never finishes sliding, a page left half-hidden, or a tween that touches a
---   secure button in combat leaves the Wuber window stuck, see-through or blocked by the game.
+--   secure button in combat leaves the Wappi window stuck, see-through or blocked by the game.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -140,7 +140,7 @@ test("theme.anim: the helpers take nil; FadeOut of a hidden frame calls onDone a
 	A.Stop(nil)
 	A.Stop(new) -- (no animation yet: nothing to stop)
 	eq(A.Tap(new), nil, "Tap makes no animation")
-	eq(new.wuberAnims, nil, "no animation group was made")
+	eq(new.wappiAnims, nil, "no animation group was made")
 	local got
 	eq(A.FadeOut(new, 0.2, function(f) got = f end), nil, "nothing to fade")
 	eq(got, new, "onDone at once with the frame")

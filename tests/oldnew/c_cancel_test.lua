@@ -75,7 +75,7 @@ X.same("the rider cancels in the group, during the cast, at the portal", functio
 	w:cancelRitual(P.DRIVER)
 	P.over(w, d, r)
 	eq(r.player.money, 500000, "nothing was paid")
-end, "R 3, C 3, A 3, S:invited 3, S:summoning, WUBERT.CAST, WUBERT.END")
+end, "R 3, C 3, A 3, S:invited 3, S:summoning, WAPPIT.CAST, WAPPIT.END")
 
 X.same("the rider wants out with the summon box up", function(w)
 	local d, r = open(w)
@@ -85,7 +85,7 @@ X.same("the rider wants out with the summon box up", function(w)
 	P.wait(w, 20, "the summon box", function() return r.player.pendingSummon end)
 	-- (3.0.0) with the box up there is no Cancel on the page: taken after a cancel the summon would end with no pay page and a fare owed. The way
 	-- out is Decline in the box: at the same moment the driver hears the same C, with an "n" for the no (allowed.lua)
-	if r.addonDirs and r.addonDirs.Wuber == T.H.ADDONS.WuberBefore then
+	if r.addonDirs and r.addonDirs.Wappi == T.H.ADDONS.WappiBefore then
 		-- (what its button does, without the whisper "Sorry, I have to cancel" that went with the click: Decline is the game's own button and carries none)
 		if not r.W.UI.IsShown() then r.W.UI.Toggle(true) end
 		w:advance(1)
@@ -103,4 +103,4 @@ X.same("the rider wants out with the summon box up", function(w)
 	end
 	P.over(w, d, r)
 	eq(r.player.money, 500000, "nothing was paid")
-end, "R, C, A, S:invited, S:summoning, S:portal, WUBERT.CAST, WUBERT.END")
+end, "R, C, A, S:invited, S:summoning, S:portal, WAPPIT.CAST, WAPPIT.END")

@@ -1,4 +1,4 @@
--- Tests of the Wuber Eats order screen on Ride home at the window's normal size (2.8.0 release fix): the maintainer pressed
+-- Tests of the Wappi Eats order screen on Ride home at the window's normal size (2.8.0 release fix): the maintainer pressed
 -- "Order water" on the gnome card with three drivers open in the list, and the order screen opened with its gold Order
 -- button below the list's fold (cut off by the list's edge): an order screen with no way to send it. The layout scenes
 -- drew the card alone on the screen, never inside Ride home's scrolling list, so nothing saw the cut. Here the card is
@@ -30,7 +30,7 @@ local function button(f, text)
 	return found
 end
 
--- the page of Wuber Eats of a client (inside the window)
+-- the page of Wappi Eats of a client (inside the window)
 local homeCard = E.home
 
 -- a buyer (level 60 Priest) at Ride home, normal size, three drivers open in the list, and a level 60 Mage delivering
@@ -48,7 +48,7 @@ local function world(opts)
 	if okc and type(Coach) == "table" and type(Coach.stopCoachForNow) == "function" then Coach.stopCoachForNow() end
 	local d = b.W.Char()
 	d.eatsOffer = d.eatsOffer or {}
-	d.eatsOffer.bought = true -- (no "Wuber Eats is here" card over the window)
+	d.eatsOffer.bought = true -- (no "Wappi Eats is here" card over the window)
 	m:setBag(8079, 40) -- (the Mage carries stronger water and food: Stronger / Weaker have a choice)
 	m:setBag(8076, 20)
 	m.W.Eats.SignUp()
@@ -80,14 +80,14 @@ local function orderWaterOpens(locale, screen)
 	for k, v in pairs(screen or {}) do o[k] = v end
 	local w, m, b, home = world(o)
 	local L = b.W.L
-	b:clickOn(E.tab(b)) -- (24 Dec: the way to Wuber Eats is its tab; before it was a card with Order water in the list)
+	b:clickOn(E.tab(b)) -- (24 Dec: the way to Wappi Eats is its tab; before it was a card with Order water in the list)
 	w:advance(1)
 	ok(not home.wide, "normal size")
 	b:clickText("Ana Smith")
 	w:advance(2)
 	local card
 	card = homeCard(b)
-	ok(card and card.page and H.visible(card), "the page of Wuber Eats is open")
+	ok(card and card.page and H.visible(card), "the page of Wappi Eats is open")
 	local sh = card.shop
 	eq(sh and sh.st.mode, "sheet", "a press on the Mage opened the order screen")
 	local order = sh and sh.order and H.visible(sh.order) and sh.order or nil

@@ -51,7 +51,7 @@ test("breakit Drive.Places: driver ignores a summon request to the word 'if' (30
 				if m ~= n then crew[#crew + 1] = { name = m, role = C[3], app = true } end
 			end
 			local ch = { crew = crew, captain = (i == 1) and C[4] or T.ANA, wizard = true }
-			cs[i] = w:addClient(n, { spot = C[5], class = C[6], saved = { Wuber = { chars = { [key(n)] = ch } } } })
+			cs[i] = w:addClient(n, { spot = C[5], class = C[6], saved = { Wappi = { chars = { [key(n)] = ch } } } })
 		end
 		w:group(names)
 		w:advance(5)
@@ -95,7 +95,7 @@ test("breakit Drive.Places: one-letter typo of Orgrim still gets an invite (5 ca
 				if m ~= n then crew[#crew + 1] = { name = m, role = C[3], app = true } end
 			end
 			local ch = { crew = crew, captain = (i == 1) and C[4] or T.ANA, wizard = true }
-			cs[i] = w:addClient(n, { spot = C[5], class = C[6], saved = { Wuber = { chars = { [key(n)] = ch } } } })
+			cs[i] = w:addClient(n, { spot = C[5], class = C[6], saved = { Wappi = { chars = { [key(n)] = ch } } } })
 		end
 		w:group(names)
 		w:advance(5)
@@ -137,7 +137,7 @@ test("breakit Drive.Places: driver invites a buyer whose (3 cases)", function()
 				if m ~= n then crew[#crew + 1] = { name = m, role = 'lock', app = true } end
 			end
 			local ch = { crew = crew, captain = (i == 1) and '' or T.ANA, wizard = true }
-			cs[i] = w:addClient(n, { spot = 'Undercity', class = 'WARLOCK', saved = { Wuber = { chars = { [key(n)] = ch } } } })
+			cs[i] = w:addClient(n, { spot = 'Undercity', class = 'WARLOCK', saved = { Wappi = { chars = { [key(n)] = ch } } } })
 		end
 		w:group(names)
 		w:advance(5)
@@ -206,7 +206,7 @@ test("breakit Drive.Places: buyer naming the driver's custom 'to' word is invite
 		local w = T.newWorld()
 		local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 		local ana = w:addClient(T.ANA, { spot = "Undercity", class = "WARLOCK",
-			saved = { Wuber = { chars = { [key(T.ANA)] = { wizard = true, captain = "", runner = true, destWords = C[1] } } } } })
+			saved = { Wappi = { chars = { [key(T.ANA)] = { wizard = true, captain = "", runner = true, destWords = C[1] } } } } })
 		w:advance(10)
 		local DR = ana.W.Drive
 		ok(DR.SetOpen(true), "driver opens")
@@ -226,10 +226,10 @@ test("breakit Drive.Places: buyer naming the driver's custom 'to' word is invite
 end)
 
 -- from tests/winners/drive_places_test.lua: line 1550; line 1832; line 1860
-test("breakit Drive.Places: a rider asking for a place Wuber cannot find is not invited (3 cases)", function()
+test("breakit Drive.Places: a rider asking for a place Wappi cannot find is not invited (3 cases)", function()
 	local failed = {}
 	local cases = {
-		{ "breakit Drive.Places: a rider asking for a place Wuber cannot find is not invited", "lf summon to zzq pls", "rider for a place Wuber cannot find is not invited" },
+		{ "breakit Drive.Places: a rider asking for a place Wappi cannot find is not invited", "lf summon to zzq pls", "rider for a place Wappi cannot find is not invited" },
 		{ "breakit Drive.Places: a rider asking for an unknown place is not invited when they mention our city", "summon uc to zqzz", "rider for an unknown place is not invited" },
 		{ "breakit Drive.Places: a rider asking for a place no station serves is not invited", "any summon to qzx pls?", "rider for a place no station serves is not invited" },
 	}
@@ -246,7 +246,7 @@ test("breakit Drive.Places: a rider asking for a place Wuber cannot find is not 
 				if m ~= n then crew[#crew + 1] = { name = m, role = "lock", app = true } end
 			end
 			local ch = { crew = crew, captain = (i == 1) and "" or T.ANA, wizard = true }
-			cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = { chars = { [key(n)] = ch } } } })
+			cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = { chars = { [key(n)] = ch } } } })
 		end
 		w:group(names)
 		w:advance(5)
@@ -312,7 +312,7 @@ test("breakit Drive.Places: a rider naming Undercity and coming from Thunder Blu
 				if m ~= n then crew[#crew + 1] = { name = m, role = "lock", app = true } end
 			end
 			local ch = { crew = crew, captain = (i == 1) and "" or T.ANA, wizard = true }
-			cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { Wuber = { chars = { [key(n)] = ch } } } })
+			cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", saved = { Wappi = { chars = { [key(n)] = ch } } } })
 		end
 		w:group(names)
 		w:advance(5)

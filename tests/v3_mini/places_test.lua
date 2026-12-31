@@ -16,7 +16,7 @@ for _, locale in ipairs({ "enUS", "deDE", "zhCN" }) do
 		W.Drive.Selling = function() return true end
 		W.Drive.GlowInfo = function() return { tier = 2, bars = 5, left = 2460 } end
 		w:advance(5)
-		local m = d.env.WuberDriveMini
+		local m = d.env.WappiDriveMini
 		m.dirty = true
 		W.Driver.UpdateMini()
 		ok(H.visible(m.gripTip) and H.visible(m.grip) and H.visible(m.reply) and H.visible(m.glow), "control: all of them are there")
@@ -63,18 +63,18 @@ test("mini places: the crew offer beside the card of the week lies on no part of
 	local w = T.newWorld()
 	local d = w:addClient(T.ANITA, { spot = "Orgrimmar", class = "WARRIOR" })
 	w:advance(15)
-	local W, icon = d.W, d.env.WuberMinimapButton
-	-- (something of Wuber's in the middle of the screen, so that the offer has to stand at the side the minimap is on)
+	local W, icon = d.W, d.env.WappiMinimapButton
+	-- (something of Wappi's in the middle of the screen, so that the offer has to stand at the side the minimap is on)
 	local week = d.env.CreateFrame("Frame", nil, d.env.UIParent)
 	week:SetSize(380, 700)
 	week:SetPoint("TOPRIGHT", d.env.UIParent, "TOP", 60, 0)
-	d.env.WuberWeeklyCard = week
+	d.env.WappiWeeklyCard = week
 	-- (and the icon where the offer would go)
 	icon:ClearAllPoints()
 	icon:SetPoint("CENTER", d.env.UIParent, "TOP", 60 + 330, -130)
 	ok(W.UI.CrewOffer("Mia Runner", "Mia's Magic Taxi"), "the offer shows")
 	w:advance(1)
-	local a, b, c = H.rect(d.env.WuberCrewOffer), H.rect(icon), H.rect(week)
+	local a, b, c = H.rect(d.env.WappiCrewOffer), H.rect(icon), H.rect(week)
 	local function meet(p, q) return p.l < q.l + q.w and q.l < p.l + p.w and p.b < q.b + q.h and q.b < p.b + p.h end
 	ok(icon:IsVisible(), "control: the icon is there")
 	ok(not meet(a, b), "clear of the icon")

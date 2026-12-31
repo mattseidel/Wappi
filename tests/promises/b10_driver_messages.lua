@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Driver.Messages (Wuber/UI/Driver/Messages.lua).
+-- Bug hunt wave 4 promises for UI.Driver.Messages (Wappi/UI/Driver/Messages.lua).
 -- Prefix: b10messages.
 return function(Hunt)
 	local function D(ctx) return ctx.W.Driver end
@@ -69,7 +69,7 @@ return function(Hunt)
 		id = "b10messages.list_shows_all_templates_folded",
 		area = "DriverMessages",
 		text = "Opening Messages in folded mode lists all 17 whisper templates and hides the editor.",
-		source = "Wuber/UI/Driver/Messages.lua:60,342-394,495-509",
+		source = "Wappi/UI/Driver/Messages.lua:60,342-394,495-509",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -94,7 +94,7 @@ return function(Hunt)
 		id = "b10messages.row_click_opens_editor",
 		area = "DriverMessages",
 		text = "Clicking a message row in folded mode opens its editor with the preview bubble, meter, Reset, and Save.",
-		source = "Wuber/UI/Driver/Messages.lua:385,456-494",
+		source = "Wappi/UI/Driver/Messages.lua:385,456-494",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -120,7 +120,7 @@ return function(Hunt)
 		id = "b10messages.back_from_editor_returns_to_list_in_advanced",
 		area = "DriverMessages",
 		text = "In Advanced mode, clicking Back while editing a message in folded mode returns to the Messages list.",
-		source = "Wuber/UI/Driver/Messages.lua:533-540",
+		source = "Wappi/UI/Driver/Messages.lua:533-540",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -148,7 +148,7 @@ return function(Hunt)
 		id = "b10messages.typing_updates_preview_and_meter",
 		area = "DriverMessages",
 		text = "Typing a new message updates the live preview bubble and character meter.",
-		source = "Wuber/UI/Driver/Messages.lua:203-209,397-410",
+		source = "Wappi/UI/Driver/Messages.lua:203-209,397-410",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -173,7 +173,7 @@ return function(Hunt)
 		id = "b10messages.chip_click_inserts_placeholder",
 		area = "DriverMessages",
 		text = "Clicking a placeholder chip inserts its tag into the message and updates the preview.",
-		source = "Wuber/UI/Driver/Messages.lua:250-256",
+		source = "Wappi/UI/Driver/Messages.lua:250-256",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -199,7 +199,7 @@ return function(Hunt)
 		id = "b10messages.save_stores_template",
 		area = "DriverMessages",
 		text = "Clicking Save stores the edited message template so DR.Template returns the new wording.",
-		source = "Wuber/UI/Driver/Messages.lua:317-337",
+		source = "Wappi/UI/Driver/Messages.lua:317-337",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -224,8 +224,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b10messages.reset_restores_default_template",
 		area = "DriverMessages",
-		text = "Clicking Reset to default restores Wuber's default wording for that message.",
-		source = "Wuber/UI/Driver/Messages.lua:304-313",
+		text = "Clicking Reset to default restores Wappi's default wording for that message.",
+		source = "Wappi/UI/Driver/Messages.lua:304-313",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -250,8 +250,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b10messages.advert_shows_tip_others_hide_it",
 		area = "DriverMessages",
-		text = "Editing the advert line shows the [Wuber] advert tip, while editing other messages hides it.",
-		source = "Wuber/UI/Driver/Messages.lua:426-433",
+		text = "Editing the advert line shows the [Wappi] advert tip, while editing other messages hides it.",
+		source = "Wappi/UI/Driver/Messages.lua:426-433",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -272,7 +272,7 @@ return function(Hunt)
 		id = "b10messages.auto_toggle_only_for_auto_kinds",
 		area = "DriverMessages",
 		text = "The auto-send toggle appears for Greeting, Welcome please pay, and You're next, and is hidden for other messages.",
-		source = "Wuber/UI/Driver/Messages.lua:65-72,435-449",
+		source = "Wappi/UI/Driver/Messages.lua:65-72,435-449",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -306,8 +306,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b10messages.unfold_moves_editor_to_side_pane_keeping_draft",
 		area = "DriverMessages",
-		text = "Unfolding Wuber while editing a message keeps the list on the left and moves the unsaved draft into the side pane.",
-		source = "Wuber/UI/Driver/Messages.lua:512-528,552-563",
+		text = "Unfolding Wappi while editing a message keeps the list on the left and moves the unsaved draft into the side pane.",
+		source = "Wappi/UI/Driver/Messages.lua:512-528,552-563",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -319,7 +319,7 @@ return function(Hunt)
 			local F = ctx.W.UI.Fold
 			if not (F and F.Toggle) then ctx:na("no UI.Fold") end
 			F.Toggle()
-			ctx:note("unfold Wuber on Messages")
+			ctx:note("unfold Wappi on Messages")
 			ctx:advance(0.6)
 			if not s.isWide() then ctx:na("did not unfold") end
 			if not (s.rows[1] and s.rows[1]:IsShown() and s.cards:IsShown()) then
@@ -335,7 +335,7 @@ return function(Hunt)
 		id = "b10messages.blocked_empty_shows_nobody_blocked",
 		area = "DriverMessages",
 		text = "Opening Blocked when nobody is blocked shows 'Nobody blocked' and the auto-block note.",
-		source = "Wuber/UI/Driver/Messages.lua:569-646",
+		source = "Wappi/UI/Driver/Messages.lua:569-646",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,
@@ -356,7 +356,7 @@ return function(Hunt)
 		id = "b10messages.blocked_unblock_removes_player",
 		area = "DriverMessages",
 		text = "Clicking Unblock on a blocked rider removes them from the Blocked list and updates the header count.",
-		source = "Wuber/UI/Driver/Messages.lua:604-644",
+		source = "Wappi/UI/Driver/Messages.lua:604-644",
 		kind = "scenario",
 		needs = { role = "warlock", phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" and sit.group ~= "raid" end,

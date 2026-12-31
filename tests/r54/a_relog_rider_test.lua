@@ -3,7 +3,7 @@
 -- Orgrimmar; for the first moments after a login the game placed the player on the continent's map ("Kalimdor", no
 -- zone text yet), the place sweep took that for the place the driver serves, gave the restored rider (whose saved row
 -- had no booked place) "Kalimdor" as his place, then dropped him as "moved" once Orgrimmar came back: the Riders list
--- said "Waiting for riders" while the big button offered "Say sorry to Wuber", then "Remove Wuber".
+-- said "Waiting for riders" while the big button offered "Say sorry to Wappi", then "Remove Wappi".
 -- Promise: the rider is back on the list with the same step and the big button offers the normal next step (never a
 -- sorry or a remove); a "moved" sorry only when the serving place really changed since the rider booked.
 local T = ...
@@ -40,7 +40,7 @@ local function sorryTo(w, name)
 end
 
 local function buttonTitle(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	return b and b.title and b.title:GetText() or ""
 end
 

@@ -17,7 +17,7 @@ danger words: on a card with a long name the shield and its word overlap neither
 danger words: the booking sheet's danger card is amber for enemies seen, red for a fight, with no PvP
 danger words: the booking sheet's danger card is amber for enemies seen, red for a fight, with no PvP (as drawn)
 danger words: the driver card says Danger beside the shield, amber then red, and its tooltip has no PvP
-lab photo: the tour shoots every screen, folded and unfolded (720 wide), nothing sent, WuberDB byte-identical, the shot list logged
+lab photo: the tour shoots every screen, folded and unfolded (720 wide), nothing sent, WappiDB byte-identical, the shot list logged
 mutation b5 ui driver draw: console shows Fix pill, closed said once, and PvP level 2 tooltip
 mutation b5 ui rider cards: DangerOf parses string 'level:secs' and returns level and seconds
 r30 F HUNT-05: the queue line and the PvP warning card are one under the other, not on top of each other

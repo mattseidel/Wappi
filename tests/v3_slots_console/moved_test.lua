@@ -52,7 +52,7 @@ test("v3 console moved: a scroll warning comes and pushes the riders down under 
 	s:redraw(2)
 	local rows = {}
 	for _, f in ipairs(s.d.widgets) do
-		if f.wuberShown and f.wuberShown.does and H.visible(f) and type(f.Fit) == "function" and f.more then rows[#rows + 1] = f end
+		if f.wappiShown and f.wappiShown.does and H.visible(f) and type(f.Fit) == "function" and f.more then rows[#rows + 1] = f end
 	end
 	table.sort(rows, function(a, b) return H.rect(a).b > H.rect(b).b end)
 	local function states()
@@ -62,7 +62,7 @@ test("v3 console moved: a scroll warning comes and pushes the riders down under 
 		return table.concat(t, ", ")
 	end
 	local before = states()
-	eq(rows[2].wuberShown.name, "Eve Long", "control")
+	eq(rows[2].wappiShown.name, "Eve Long", "control")
 	local e = H.rect(rows[2])
 	local x, y = e.l + 60, e.b + 14
 	s:warn("hopped", "Cora Frost")

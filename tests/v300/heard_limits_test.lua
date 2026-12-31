@@ -14,7 +14,7 @@ test("v300 heard limits: a name counts once in a crew's hello, so my other drive
 	local own = { key(T.CAL), "one ash", "two ash", "three ash" }
 	bell.team, bell.mine = {}, {}
 	for i, k in ipairs(own) do bell.team[i], bell.mine[k] = k, true end
-	a:fire("CHAT_MSG_ADDON", "WUBERT", "BH~1~Rides~" .. key(T.CAL) .. ",bea ash,bea ash,bea ash,bea ash,bea ash~Cal~3.0.0", "WHISPER", T.CAL)
+	a:fire("CHAT_MSG_ADDON", "WAPPIT", "BH~1~Rides~" .. key(T.CAL) .. ",bea ash,bea ash,bea ash,bea ash,bea ash~Cal~3.0.0", "WHISPER", T.CAL)
 	w:advance(1)
 	local n = 0
 	for _, k in ipairs(bell.team) do if k == "bea ash" then n = n + 1 end end

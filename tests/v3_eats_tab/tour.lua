@@ -2,8 +2,8 @@
 -- itself and says what an entry looks like. `at` is the place in the tour: a shot finds the game as the shot before left it.
 local TOUR = {}
 
--- (2.6.0 taxi ideas) the Best chip and the price sheet's market line: their own file, only with WUBER_LAYOUT_TAXI260=1 (like the
+-- (2.6.0 taxi ideas) the Best chip and the price sheet's market line: their own file, only with WAPPI_LAYOUT_TAXI260=1 (like the
 -- driver list scenes, out of the standing sweep)
-TOUR[#TOUR + 1] = { at = 550, file = "taxi260_screens.lua", only = "WUBER_LAYOUT_TAXI260" }
+TOUR[#TOUR + 1] = { at = 550, file = "taxi260_screens.lua", only = "WAPPI_LAYOUT_TAXI260" }
 
 return TOUR

@@ -11,10 +11,10 @@ local function makeRider()
 end
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Bird.lua
+-- Wappi/UI/Bird.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Bird.lua:86 (cmp >=-> <: Pick requires summon to save at least 60s)
+-- guards Wappi/UI/Bird.lua:86 (cmp >=-> <: Pick requires summon to save at least 60s)
 test("mutation b16 bird Pick skips drivers when summon saves under 60 seconds", function()
 	local w, c, W, UI = makeRider()
 	local Bird = W.Mod("UI.Bird")
@@ -37,7 +37,7 @@ test("mutation b16 bird Pick skips drivers when summon saves under 60 seconds", 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bird.lua:89 (cmp <-> >=: Pick chooses cheaper driver when prominence is equal)
+-- guards Wappi/UI/Bird.lua:89 (cmp <-> >=: Pick chooses cheaper driver when prominence is equal)
 test("mutation b16 bird Pick chooses cheaper driver among equal prominence", function()
 	local w, c, W, UI = makeRider()
 	local Bird = W.Mod("UI.Bird")
@@ -57,7 +57,7 @@ test("mutation b16 bird Pick chooses cheaper driver among equal prominence", fun
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bird.lua:293 (cmp >-> <=: Message distinguishes price > cost, == cost, and < cost)
+-- guards Wappi/UI/Bird.lua:293 (cmp >-> <=: Message distinguishes price > cost, == cost, and < cost)
 test("mutation b16 bird Message formats price above, equal to, and below flight cost", function()
 	local w, c, W, UI = makeRider()
 	local Bird = W.Mod("UI.Bird")
@@ -71,7 +71,7 @@ test("mutation b16 bird Message formats price above, equal to, and below flight 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bird.lua:348 (cmp ==-> ~=: Why reports off when birdTip is false)
+-- guards Wappi/UI/Bird.lua:348 (cmp ==-> ~=: Why reports off when birdTip is false)
 test("mutation b16 bird Why reports off when Flight offers setting is disabled", function()
 	local w, c, W, UI = makeRider()
 	local Bird = W.Mod("UI.Bird")

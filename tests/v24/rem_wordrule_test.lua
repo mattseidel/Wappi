@@ -6,7 +6,7 @@ local root = T.root or H.root
 local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 local Words = assert(loadfile(root .. "/tests/layout/words.lua"))()
 
--- a client with no addon and one Wuber-tagged window holding the given texts, each on its own line
+-- a client with no addon and one Wappi-tagged window holding the given texts, each on its own line
 local function shot(texts)
 	local w = T.newWorld()
 	local c = w:addClient("Word Count", { spot = "Orgrimmar", class = "MAGE", addons = {}, allowMissing = true, screenW = 1000, screenH = 800 })
@@ -14,7 +14,7 @@ local function shot(texts)
 	local win = env.CreateFrame("Frame", nil, env.UIParent)
 	win:SetPoint("BOTTOMLEFT", env.UIParent, "BOTTOMLEFT", 100, 100)
 	win:SetSize(600, 600)
-	S[win].lcTag = "Wuber"
+	S[win].lcTag = "Wappi"
 	for i, s in ipairs(texts) do
 		local fs = win:CreateFontString(nil, "OVERLAY")
 		fs:SetFont("Fonts\\FRIZQT__.TTF", 12)

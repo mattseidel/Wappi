@@ -4,10 +4,10 @@ return function(T)
 	local L = {}
 	local H = T.H
 
-	-- a rider at Ratchet with Wuber settled, in a world that draws a frame every 0.02 s
+	-- a rider at Ratchet with Wappi settled, in a world that draws a frame every 0.02 s
 	function L.load(saved)
 		local w = T.newWorld({ frameStep = 0.02 })
-		local c = T.rider(w, T.TESTCHAR, { spot = "Ratchet", saved = saved and { Wuber = saved } or nil })
+		local c = T.rider(w, T.TESTCHAR, { spot = "Ratchet", saved = saved and { Wappi = saved } or nil })
 		T.settle(w)
 		return w, c, c.W.Stow
 	end
@@ -41,9 +41,9 @@ return function(T)
 		end
 		assert(shown, "not on screen: " .. words)
 		local f = c:hoverOn(shown)
-		while f and not f.wuberTip do f = f:GetParent() end
+		while f and not f.wappiTip do f = f:GetParent() end
 		assert(f, "no tooltip at " .. words)
-		local tip = f.wuberTip
+		local tip = f.wappiTip
 		local function say(v) if type(v) == "function" then return v(f) end return v end
 		local out = tostring(say(tip.title)) .. "\n" .. tostring(say(tip.text))
 		c:moveMouse(1, 1)
@@ -61,7 +61,7 @@ return function(T)
 		local spot = { id = "c1", creature = creature, rarity = rarity or "common", place = "The Barrens", kind = "zone" }
 		local frame = S.OpenStage(spot, day)
 		w:advance(1.5)
-		return frame and frame.wuberStage, frame, spot, day
+		return frame and frame.wappiStage, frame, spot, day
 	end
 
 	return L

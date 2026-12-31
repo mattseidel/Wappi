@@ -79,7 +79,7 @@ test("r50 c R49-7 guard: the Report a bug holder is still above the window", fun
 	T.clean(w)
 end)
 
--- Promise (H24-11): a name Wuber knows only from the rank count is left out of the report
+-- Promise (H24-11): a name Wappi knows only from the rank count is left out of the report
 test("r50 c H24-11: a rider known only from the rank count is hidden in the report", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)

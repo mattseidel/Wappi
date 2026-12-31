@@ -18,7 +18,7 @@ local function setup()
 	return w, d, W
 end
 
-test("r34 j: with Wuber closed a toast goes to the top centre, not beside the window that is not there", function()
+test("r34 j: with Wappi closed a toast goes to the top centre, not beside the window that is not there", function()
 	local w, d, W = setup()
 	W.UI.Toggle(true) w:advance(1.5)
 	W.UI.Toggle(false) w:advance(1.5)
@@ -28,11 +28,11 @@ test("r34 j: with Wuber closed a toast goes to the top centre, not beside the wi
 	T.clean(w)
 end)
 
-test("r34 j: a toast that came up with Wuber closed moves clear of the window when it is opened", function()
+test("r34 j: a toast that came up with Wappi closed moves clear of the window when it is opened", function()
 	local w, d, W = setup()
 	if W.UI.IsShown() then W.UI.Toggle(false) end
 	w:advance(1.5)
-	local toast = W.UI.Toast("Wuber 9.9.9 is out", "info")
+	local toast = W.UI.Toast("Wappi 9.9.9 is out", "info")
 	w:advance(0.3)
 	local ph = W.UI.state.phone or W.UI.state.win
 	W.UI.Toggle(true) w:advance(1.5)

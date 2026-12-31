@@ -21,7 +21,7 @@ local function whole(w)
 	eq(r.player.money, 490000, "the rider paid 1g")
 	P.idle(w, 30)
 end
-local WHOLE = "D, Q, R, A, G 3, S:invited, S:summoning, S:portal, Y, L, S:arrived, S:paid, WUBERT.CAST, WUBERT.END, WUBERT.PAID"
+local WHOLE = "D, Q, R, A, G 3, S:invited, S:summoning, S:portal, Y, L, S:arrived, S:paid, WAPPIT.CAST, WAPPIT.END, WAPPIT.PAID"
 X.same("one driver asked by the Request click, invited, summoned, paid, rated", whole, WHOLE, nil, {
 	{ "the invisible button lies 90 px above the drawn one", "UI/Secure.lua", "bt - oy / pe)", "bt - oy / pe + 90)" },
 	{ "between two players with 3.0.0 the yes is another message", "Net/Requests.lua", 'if not W.SendTo(to, "A", acceptArgs(id, price, eta, sendRec)) then return false end',

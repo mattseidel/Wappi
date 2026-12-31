@@ -5,7 +5,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- Anita drives in Ratchet; Wuber has booked and is in the group. window: Wuber plays in a window of the harness (r), else
+-- Anita drives in Ratchet; Wappi has booked and is in the group. window: Wappi plays in a window of the harness (r), else
 -- the messages of their app are written here, one by one.
 local FIRST = "abcdeA"
 local function setup(window)
@@ -28,11 +28,11 @@ local function setup(window)
 	local DR = d.W.Drive
 	local key = d.W.Key(T.TESTCHAR)
 	local c = DR.customers[key]
-	ok(c and c.state == "joined", "setup: Wuber is in the group, " .. tostring(c and c.state))
+	ok(c and c.state == "joined", "setup: Wappi is in the group, " .. tostring(c and c.state))
 	return w, d, DR, key, c, r
 end
 
-local function summon(w, DR) -- (all in one moment: a second later the driver's Wuber looks for the real cast of the game)
+local function summon(w, DR) -- (all in one moment: a second later the driver's Wappi looks for the real cast of the game)
 	DR.Do("CAST", T.TESTCHAR)
 	w:advance(0.1)
 	DR.Do("END", T.TESTCHAR, 1)
@@ -85,7 +85,7 @@ test("297 ask again: before landing it is a resummon: the row takes the new ride
 		ok(DR.customers[key] == c, how .. ": the same row")
 		ok(answer(w, "A", "abcdeF"), how .. ": taken")
 		eq(answer(w, "N", "abcdeF"), nil, how .. ": not refused")
-		eq(c.wuberRide, "abcdeF", how .. ": the new ride")
+		eq(c.wappiRide, "abcdeF", how .. ": the new ride")
 		eq(c.state, "joined", how .. ": ready to summon again")
 		ok(c.tries >= 1, how .. ": and summoned before")
 		-- the summon that was out brings them after all
@@ -109,7 +109,7 @@ test("297 ask again: the rider's own window: cancel while the summon is out, boo
 	w:advance(4)
 	ok(r.W.ride and r.W.ride.state ~= "declined", "taken: " .. tostring(r.W.ride and r.W.ride.state) .. " " .. tostring(r.W.ride and r.W.ride.reason))
 	ok(DR.customers[key] == c, "the same row")
-	eq(c.wuberRide, r.W.ride.id, "with the new ride")
+	eq(c.wappiRide, r.W.ride.id, "with the new ride")
 	summon(w, DR)
 	eq(c.state, "waiting", "summoned again")
 	land(w, DR, key)
@@ -136,6 +136,6 @@ test("297 ask again: a cancel before any summon, and a new ride after paying, st
 	local c3 = DR.customers[key]
 	ok(c3 and c3 ~= c2, "a fresh row after paying")
 	eq(c3.paid, 0, "with its own fare")
-	eq(c3.wuberRide, "abcdeG", "and its own ride")
+	eq(c3.wappiRide, "abcdeG", "and its own ride")
 	T.clean(w)
 end)

@@ -1,4 +1,4 @@
-"""Wuber Arcane FX Pack — Item 5: Wisp Swarm (Round 2, 16-frame seamless ADD loop).
+"""Wappi Arcane FX Pack — Item 5: Wisp Swarm (Round 2, 16-frame seamless ADD loop).
 
 A lively 3D swarm of 7 distinct glowing arcane spirits of varied sizes, colours,
 and orbital speeds (swooping inward into a bright swirl then scattering outward
@@ -6,7 +6,7 @@ in a 100% periodic 16-frame loop):
 - Big luminous blazing spherical core heads + plush multi-layer soft spherical halos
 - Short-to-medium, plush, wide-to-dust tapering comet tails (bright near head,
   dissolving smoothly into luminous stardust — zero tangled wire loops!)
-- Rich Wuber colour variety across arcane teal, royal violet/orchid, warm gold,
+- Rich Wappi colour variety across arcane teal, royal violet/orchid, warm gold,
   and vivid fel-emerald highlights
 - 76 fading sparkling stardust motes trailing seamlessly behind the spirits
 
@@ -76,7 +76,7 @@ def smoothstep(e0, e1, x):
 
 # ---------------------------------------------------------------------------
 # 7 Distinct Glowing Spirit Wisps (varied sizes, colours & integer harmonic speeds)
-# Rich Wuber palette: arcane teal, warm gold, royal violet/orchid, fel-emerald accents!
+# Rich Wappi palette: arcane teal, warm gold, royal violet/orchid, fel-emerald accents!
 # ---------------------------------------------------------------------------
 WISP_SPECS = [
     # 1. Hero Arcane Teal spirit (large plush head, graceful wide comet tail)
@@ -523,7 +523,7 @@ def main():
     # Crisp 3D framing with delicate depth of field so spirits pop at 80x80 with generous margin!
     A.setup_camera((0.0, -5.25, 0.30), (0.0, 0.0, 0.0), lens=80.0, dof_dist=5.25, fstop=2.2)
 
-    # Four rich Wuber spirit colour palettes (arcane teal, warm gold, royal orchid, fel emerald)
+    # Four rich Wappi spirit colour palettes (arcane teal, warm gold, royal orchid, fel emerald)
     THEMES = dict(
         teal=dict(
             core=((0.90, 1.00, 1.00), (0.02, 0.94, 0.98)),

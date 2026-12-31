@@ -1,4 +1,4 @@
--- Wuber Eats E5, positions both ways (Wuber/Eats/Track.lua), two windows: nothing before the accept; after it the buyer
+-- Wappi Eats E5, positions both ways (Wappi/Eats/Track.lua), two windows: nothing before the accept; after it the buyer
 -- sends w and the Mage m to the order's other party only, at most every EATS.POSITION_EVERY (15 s) and only when the
 -- position changed (an unchanged one is said again at most every Eats.TUNE.trackRepeat, so the other side knows it is
 -- fresh), at most EATS.POSITIONS_PER_ORDER (40) per order; they stop at once on cancel, delivery, timeout and Eats off;
@@ -228,7 +228,7 @@ test("eats track: a w or m from a third player is ignored", function()
 	T.clean(w)
 end)
 
--- no key in WuberDB that holds a position (a table with x and y, or a key naming a track or a pin)
+-- no key in WappiDB that holds a position (a table with x and y, or a key naming a track or a pin)
 local function noPosition(db, who)
 	local bad = {}
 	local seen = {}
@@ -242,7 +242,7 @@ local function noPosition(db, who)
 			if type(v) == "table" then walk(v, p) end
 		end
 	end
-	if type(db) == "table" then walk(db, "WuberDB") end
+	if type(db) == "table" then walk(db, "WappiDB") end
 	eq(#bad, 0, who .. ": no position saved (" .. table.concat(bad, ", ") .. ")")
 end
 
@@ -281,7 +281,7 @@ local function fallback(how)
 	eq(b.W.Eats.Distance(id), nil, how .. ": no distance")
 	eq((b.W.Eats.Order(id) or {}).state, "accepted", how .. ": the order still works")
 	if how == "error" then
-		-- (the raise the test made is also met by Wuber code outside Eats, which logs it under "UI": not an Eats error)
+		-- (the raise the test made is also met by Wappi code outside Eats, which logs it under "UI": not an Eats error)
 		b:probeFail("C_Map.GetPlayerMapPosition", nil)
 		ok(not tostring(b.W.lastError or ""):find("^eats"), "no Eats error: " .. tostring(b.W.lastError))
 		if tostring(b.W.lastError or ""):find("probeFail", 1, true) then b.W.lastError = nil end

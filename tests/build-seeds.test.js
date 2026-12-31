@@ -6,14 +6,14 @@ const os = require('os');
 const path = require('path');
 const B = require('../tools/build-seeds.js');
 
-delete process.env.WUBER_SEEDS_NEVER;
-delete process.env.WUBER_SEEDS_ASK;
+delete process.env.WAPPI_SEEDS_NEVER;
+delete process.env.WAPPI_SEEDS_ASK;
 
 const WTF = path.join(__dirname, 'fixtures', 'seeds', 'wtf-root');
 const NOW = 1763420000; // the sample's clock (time()); Old Timer is 39 days older
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wuber-seeds-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'wappi-seeds-'));
 const core = path.join(tmp, 'Core.lua');
-fs.copyFileSync(path.join(__dirname, '..', 'Wuber', 'Core', 'Base.lua'), core);
+fs.copyFileSync(path.join(__dirname, '..', 'Wappi', 'Core', 'Base.lua'), core);
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('PASS  ' + name); };
 
@@ -35,7 +35,7 @@ t('Core.lua rewritten between the markers, the rest unchanged', () => {
   assert.ok(text.includes('\t["EU-PvP"] = { "Pvp Lock" },'));
   assert.ok(text.includes('\t["US-HC"] = {},'), 'rulesets already listed stay, empty');
   for (const rs of ['EU-RPPvP', 'US-RPPvP']) assert.ok(text.includes('\t["' + rs + '"] = {},'), rs + ' stays: its Helper list is read only with a row here');
-  const orig = fs.readFileSync(path.join(__dirname, '..', 'Wuber', 'Core', 'Base.lua'), 'utf8');
+  const orig = fs.readFileSync(path.join(__dirname, '..', 'Wappi', 'Core', 'Base.lua'), 'utf8');
   assert.strictEqual(text.slice(0, text.indexOf(B.BEGIN)), orig.slice(0, orig.indexOf(B.BEGIN)));
   assert.strictEqual(text.slice(text.indexOf(B.END)), orig.slice(orig.indexOf(B.END)));
 });
@@ -45,7 +45,7 @@ t('running it again changes nothing', () => {
 });
 t('the opt-out wins when it is the newest record, and only then', () => {
   const f = path.join(tmp, 'Opt.lua');
-  fs.writeFileSync(f, 'WuberDB = { ["seenDrivers"] = { ["x y"] = { ["name"] = "X Y", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE", ["unlisted"] = true } },'
+  fs.writeFileSync(f, 'WappiDB = { ["seenDrivers"] = { ["x y"] = { ["name"] = "X Y", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE", ["unlisted"] = true } },'
     + ' ["directory"] = { ["x y"] = { ["name"] = "X Y", ["lastSeen"] = ' + (NOW - 100) + ', ["ruleset"] = "EU-PvE" }, ["z q"] = { ["name"] = "Z Q", ["lastSeen"] = ' + (NOW - 5) + ', ["ruleset"] = "EU-PvE" } } }');
   assert.deepStrictEqual(B.collect([f], { now: NOW }), { 'EU-PvE': ['Z Q'] });
 });
@@ -122,7 +122,7 @@ t('custom WTF folder uses its own starter-never.txt and starter-ask.txt when --n
   assert.ok(res.lists['EU-PvE'].includes('Dan Driver'));
   assert.ok(res.lists['EU-PvE'].includes('Custom Ask'));
 });
-t('WUBER_SEEDS_NEVER and WUBER_SEEDS_ASK env vars apply when flags are omitted and are overridden by flags', () => {
+t('WAPPI_SEEDS_NEVER and WAPPI_SEEDS_ASK env vars apply when flags are omitted and are overridden by flags', () => {
   const envNever = path.join(tmp, 'env-never.txt');
   const envAsk = path.join(tmp, 'env-ask.txt');
   const flagNever = path.join(tmp, 'flag-never.txt');
@@ -131,8 +131,8 @@ t('WUBER_SEEDS_NEVER and WUBER_SEEDS_ASK env vars apply when flags are omitted a
   fs.writeFileSync(envAsk, 'Env Ask | EU-PvE\n');
   fs.writeFileSync(flagNever, '');
   fs.writeFileSync(flagAsk, 'Flag Ask | EU-PvE\n');
-  process.env.WUBER_SEEDS_NEVER = envNever;
-  process.env.WUBER_SEEDS_ASK = envAsk;
+  process.env.WAPPI_SEEDS_NEVER = envNever;
+  process.env.WAPPI_SEEDS_ASK = envAsk;
   try {
     const fromEnv = B.main([WTF, '--core', core, '--now', String(NOW), '--dry-run']);
     assert.ok(!fromEnv.lists['EU-PvE'].includes('Bob Stone'));
@@ -142,15 +142,15 @@ t('WUBER_SEEDS_NEVER and WUBER_SEEDS_ASK env vars apply when flags are omitted a
     assert.ok(!fromFlags.lists['EU-PvE'].includes('Env Ask'));
     assert.ok(fromFlags.lists['EU-PvE'].includes('Flag Ask'));
   } finally {
-    delete process.env.WUBER_SEEDS_NEVER;
-    delete process.env.WUBER_SEEDS_ASK;
+    delete process.env.WAPPI_SEEDS_NEVER;
+    delete process.env.WAPPI_SEEDS_ASK;
   }
 });
 t('an entry carrying hours, hoursAt, and hoursFade gives the same output as without', () => {
   const withoutFile = path.join(tmp, 'no-hours.lua');
   const withFile = path.join(tmp, 'with-hours.lua');
-  fs.writeFileSync(withoutFile, 'WuberDB = { ["seenDrivers"] = { ["h d"] = { ["name"] = "H D", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE" } } }');
-  fs.writeFileSync(withFile, 'WuberDB = { ["seenDrivers"] = { ["h d"] = { ["name"] = "H D", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE", ["hours"] = "000000000000000000005000", ["hoursAt"] = "2025111720", ["hoursFade"] = 20400 } } }');
+  fs.writeFileSync(withoutFile, 'WappiDB = { ["seenDrivers"] = { ["h d"] = { ["name"] = "H D", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE" } } }');
+  fs.writeFileSync(withFile, 'WappiDB = { ["seenDrivers"] = { ["h d"] = { ["name"] = "H D", ["at"] = ' + (NOW - 10) + ', ["ruleset"] = "EU-PvE", ["hours"] = "000000000000000000005000", ["hoursAt"] = "2025111720", ["hoursFade"] = 20400 } } }');
   assert.deepStrictEqual(B.collect([withFile], { now: NOW }), B.collect([withoutFile], { now: NOW }));
 });
 console.log(`\n${n} passed, 0 failed`);

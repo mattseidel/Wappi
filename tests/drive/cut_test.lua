@@ -21,7 +21,7 @@ local function team(extra, ver)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 		cs[i].W.VERSION = ver or "2.3.0" -- (the shift log is dormant before the release's version bump)
 	end
 	local all = { ANA, BEA, CAL }
@@ -130,7 +130,7 @@ test("drive.cut: a 3-window crew, 5 summons: casts, clicks and gold the same in 
 	-- off their own share. Both rules: tests/v296/crew_share_test.lua
 	local function ride(rider, id, ...)
 		if not cal.W.Drive.customers[key(rider)] then ana.W.Drive.Do("ADD", rider) w:advance(1) end
-		for _, c in ipairs({ ana, bea, cal }) do c.W.Drive.customers[key(rider)].wuberRide = id end
+		for _, c in ipairs({ ana, bea, cal }) do c.W.Drive.customers[key(rider)].wappiRide = id end
 		summon(w, rider, ...)
 	end
 	ride("Dan Miller", "rideAa", ana, { bea, cal })
@@ -224,7 +224,7 @@ test("drive.cut: HELP outside a summon, twice in one summon, or from the caster 
 	T.clean(w)
 end)
 
-test("drive.cut: a helper without Wuber: the caster's window names them (HELP field 2), every window counts them", function()
+test("drive.cut: a helper without Wappi: the caster's window names them (HELP field 2), every window counts them", function()
 	local w, ana, bea, cal = team({ "Dan Miller", "Bob Helper" })
 	local dr = ana.W.Drive
 	-- a rider in the group is summoned: Ana's own click casts
@@ -235,7 +235,7 @@ test("drive.cut: a helper without Wuber: the caster's window names them (HELP fi
 	w:advance(1)
 	eq(dr.customers[key("Dan Miller")].state, "summoning")
 	ok(dr.cast and dr.cast.channel, "Ana channels")
-	-- Bob (no Wuber) clicks: Ana's window sees his party unit channel and holds 2 s
+	-- Bob (no Wappi) clicks: Ana's window sees his party unit channel and holds 2 s
 	local bob = w:player("Bob Helper")
 	w:unitEvent(bob, "UNIT_SPELLCAST_CHANNEL_START", "Help-Bob", 698)
 	w:advance(2.5)
@@ -243,7 +243,7 @@ test("drive.cut: a helper without Wuber: the caster's window names them (HELP fi
 	w:advance(1)
 	local help
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.from == ANA and e.text:match("^HELP~") then help = e.text end
+		if e.prefix == "WAPPIT" and e.from == ANA and e.text:match("^HELP~") then help = e.text end
 	end
 	eq(help, "HELP~1~Dan Miller~Bob Helper", "HELP names the helper")
 	ok(#help <= 60, "HELP <= 60 bytes")

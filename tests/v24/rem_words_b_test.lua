@@ -1,4 +1,4 @@
--- Wuber 2.4, the word rule on three rider screens: nobody online, waiting for the portal, ride ended unpaid. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, the word rule on three rider screens: nobody online, waiting for the portal, ride ended unpaid. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local parts = assert(loadfile(H.root .. "/tests/v3_home/parts.lua"))(H) -- (3.0.0: Home's parts by their old names)
@@ -26,7 +26,7 @@ end
 
 -- what a tooltip on a frame says: its title and its body (as the game would show them)
 local function tipOf(f)
-	local tip = f and f.wuberTip
+	local tip = f and f.wappiTip
 	if not tip then return nil, nil end
 	local title, body = tip.title, tip.text
 	if type(title) == "function" then title = title(f) end
@@ -38,7 +38,7 @@ local function any(r, text)
 	return #r:findText(text, false, true) > 0
 end
 
--- (3.0.0) "Searching..." until Wuber has listened for a while; only then is it said that nobody is there
+-- (3.0.0) "Searching..." until Wappi has listened for a while; only then is it said that nobody is there
 local function untilListened(w, r)
 	for _ = 1, 60 do if not r.W.NotListenedYet() then return end w:advance(1) end
 	error("still searching after a minute")
@@ -165,7 +165,7 @@ test("v24 words b: 5 the passphrase, and under it on the page what it is for (3.
 	w:advance(1)
 	local hits = r:findText("Passphrase: ", false, true)
 	ok(#hits > 0, "the line shows: " .. T.list(r:visibleTexts()):sub(1, 400))
-	local line = hits[1].wuberText
+	local line = hits[1].wappiText
 	eq((line:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")), "Passphrase: Violet Otter\nYour driver sees the same words.", "the words, and what they are for")
 	ok(not line:find(" - your driver sees", 1, true) and not any(r, "your driver sees"), "no long tail")
 	local pass = r.W.UI.state.screens.found.pass
@@ -194,12 +194,12 @@ test("v24 words b: 6 ride ended unpaid: the two short sentences, and the mail li
 	ok(T.H.visible(scr.unpaidText), "the unpaid card's words show")
 	ok(any(r, "Not paid, so no level progress."), "the first sentence: " .. T.list(r:visibleTexts()):sub(1, 400))
 	ok(any(r, "Drivers can block riders who don't pay."), "the second sentence")
-	ok(not any(r, "Not paid through Wuber"), "the old sentence is gone")
+	ok(not any(r, "Not paid through Wappi"), "the old sentence is gone")
 	ok(not any(r, "leave without paying"), "and the old warning")
 	local text = scr.unpaidText:GetText() or ""
 	local a = text:find("Not paid, so no level progress.", 1, true)
 	local b = text:find("Drivers can block riders who don't pay.", 1, true)
-	local c = text:find("Still owe the fare? Send 5g to Mia Runner by mail, subject Wuber.", 1, true)
+	local c = text:find("Still owe the fare? Send 5g to Mia Runner by mail, subject Wappi.", 1, true)
 	ok(a and b and c and a < b and b < c, "the mail line follows the two sentences: " .. text)
 	r.W.ride = ride({ unpaid = true, price = 0 })
 	r.W.Fire("RIDE")

@@ -1,5 +1,5 @@
 -- The minimap button and a minimap-button collector addon (decision: leave a collected button to the collector).
--- A collector re-parents the button into its own clipped strip. Wuber must then stop placing it, but while the
+-- A collector re-parents the button into its own clipped strip. Wappi must then stop placing it, but while the
 -- button is still on the minimap it must sit on the ring, follow a drag, keep the saved angle and step away
 -- from the big Drive button.
 local T = ...
@@ -9,9 +9,9 @@ local function nm(f) return f and f.GetName and (f:GetName() or "?") or tostring
 
 local function newClient()
 	local w = T.newWorld()
-	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wuber" } })
+	local a = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", addons = { "Wappi" } })
 	w:advance(2)
-	return w, a, a.env, a.env.WuberMinimapButton
+	return w, a, a.env, a.env.WappiMinimapButton
 end
 
 local function adopt(env, b)
@@ -38,7 +38,7 @@ local function coverButton(env, b)
 	return f
 end
 
-test("minimap collector: a collector's re-parenting of the button survives every Wuber refresh", function()
+test("minimap collector: a collector's re-parenting of the button survives every Wappi refresh", function()
 	local w, a, env, b = newClient()
 	local cell = adopt(env, b)
 	a.W.Drive.SetOpen(true)
@@ -73,7 +73,7 @@ test("minimap collector: on the minimap the button steps away from the big Drive
 	local w, a, env, b = newClient()
 	local before = H.rect(b)
 	local blocker = coverButton(env, b)
-	rawset(env, "WuberDriveButton", blocker)
+	rawset(env, "WappiDriveButton", blocker)
 	a.W.Mod("UI.Minimap").placeMinimap(b)
 	local after = H.rect(b)
 	ok(after.l ~= before.l or after.b ~= before.b, "the button moved off the covered spot")
@@ -85,7 +85,7 @@ test("minimap collector: once a collector has the button it no longer steps away
 	local w, a, env, b = newClient()
 	local blocker = coverButton(env, b)
 	local cell = adopt(env, b)
-	rawset(env, "WuberDriveButton", blocker)
+	rawset(env, "WappiDriveButton", blocker)
 	local before = H.rect(b)
 	a.W.Mod("UI.Minimap").placeMinimap(b)
 	w:advance(12)

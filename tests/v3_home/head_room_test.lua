@@ -7,7 +7,7 @@ for _, locale in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"
 	test("v3 home: the title keeps clear of the Wide button that was away for a moment, " .. locale, function()
 		local w = T.newWorld()
 		local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "PRIEST", screenW = 1920, screenH = 1080, locale = locale, languageOn = locale ~= "enUS",
-			saved = { Wuber = { coach = true, advanced = true, suggestions = false, tipsOn = false } } })
+			saved = { Wappi = { coach = true, advanced = true, suggestions = false, tipsOn = false } } })
 		T.settle(w)
 		w:advance(20)
 		local W = r.W

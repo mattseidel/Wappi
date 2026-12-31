@@ -1,4 +1,4 @@
--- Tests of FX.RiderGold in Wuber/FX/Moments.lua.
+-- Tests of FX.RiderGold in Wappi/FX/Moments.lua.
 local T = ...
 local test, eq = T.test, T.eq
 

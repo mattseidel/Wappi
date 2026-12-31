@@ -1,4 +1,4 @@
--- 2.9.6: a driver's own Wuber does not take a summon count typed into the saved file (Drive/Rank.lua, settle): the count is
+-- 2.9.6: a driver's own Wappi does not take a summon count typed into the saved file (Drive/Rank.lua, settle): the count is
 -- saved with a small seal over it; one that differs stays when an honest driver can have reached it and is put back when not.
 -- The fake game's date is before the count existed: world() moves the server's clock to 22 December.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "rank seal"
@@ -7,7 +7,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, KEY = T.ANITA, "anita lift"
 local DAY = 86400
 
-local function saved(rank, key) return { Wuber = { chars = { [key or KEY] = { rank = rank } } } } end
+local function saved(rank, key) return { Wappi = { chars = { [key or KEY] = { rank = rank } } } } end
 
 local function world()
 	local w = T.newWorld()
@@ -32,7 +32,7 @@ local function land(d)
 	landed = landed + 1
 	local name = "Rider Number" .. landed
 	local key, list = d.W.Key(name), d.W.Drive.customers
-	list[key] = { key = key, name = name, wuberRide = "r" .. landed, tries = 1, state = "arrived" }
+	list[key] = { key = key, name = name, wappiRide = "r" .. landed, tries = 1, state = "arrived" }
 	local counted = d.W.Mod("Drive.Rank").heard(name, name, key, { "r" .. landed })
 	list[key] = nil
 	return counted
@@ -114,7 +114,7 @@ test("rank seal: a real landing always counts and is sealed, also after a relog"
 	local w = world()
 	local d = driver(w)
 	eq(count(d), 0, "a new character")
-	for i = 1, 60 do ok(land(d)) eq(count(d), i) end -- (faster than any limit: a landing this Wuber saw is never doubted)
+	for i = 1, 60 do ok(land(d)) eq(count(d), i) end -- (faster than any limit: a landing this Wappi saw is never doubted)
 	d = w:reload(d)
 	w:advance(3)
 	eq(count(d), 60)
@@ -168,13 +168,13 @@ test("rank seal: several characters and accounts, a renamed one and one row move
 	local d = driver(w, { n = 500, seen = {} })
 	ok(land(d))
 	local db = w:logout(d)
-	db.Wuber.chars["bob stone"] = { rank = { n = 90, seen = {} } }
+	db.Wappi.chars["bob stone"] = { rank = { n = 90, seen = {} } }
 	local b = T.driver(w, T.BOB, { saved = db })
 	w:advance(3)
 	eq(count(b), 90, "the second character of the account")
 	ok(land(b))
 	db = w:logout(b)
-	db.Wuber.chars["cal newname"] = db.Wuber.chars[KEY] -- (the player moves the row to the new name)
+	db.Wappi.chars["cal newname"] = db.Wappi.chars[KEY] -- (the player moves the row to the new name)
 	local c = T.driver(w, "Cal Newname", { saved = db })
 	w:advance(3)
 	eq(count(c), 501, "the renamed character's row")

@@ -363,7 +363,7 @@ test("look: the showcase of the effects has a real close mark and a real button,
 	local c = T.rider(w)
 	T.settle(w)
 	c.W.UI.ThemePicker.RunTest() w:advance(1)
-	local f = c.env.WuberThemeTestFrame
+	local f = c.env.WappiThemeTestFrame
 	ok(f and f:IsVisible(), "it runs")
 	for _, s in ipairs(c:visibleTexts()) do ok(s ~= "X", "a mark, not the letter X") end
 	ok(f.cta.fill and f.cta.label, "the button is a button of the window, with a word on it")

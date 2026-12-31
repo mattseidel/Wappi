@@ -1,7 +1,7 @@
--- "Guild rides on the house" (Settings, Driving): "Guildies who book you with Wuber ride free. Everyone else pays your
--- normal price." (3.0.0) Only a ride booked through Wuber is on the house. A guild member who whispers, answers in chat, is
+-- "Guild rides on the house" (Settings, Driving): "Guildies who book you with Wappi ride free. Everyone else pays your
+-- normal price." (3.0.0) Only a ride booked through Wappi is on the house. A guild member who whispers, answers in chat, is
 -- added by hand or is simply in the group is a customer like any other: the fare, the trade, the reminder. Their row says
--- that they would ride free with a booking, a booking while they are on the list makes it so at once, and Wuber never
+-- that they would ride free with a booking, a booking while they are on the list makes it so at once, and Wappi never
 -- blocks them by itself for leaving unpaid: the driver has the row with the button.
 -- Here: every way in, every way out, for a guild member and for a stranger (as ever).
 -- Loaded by tests/run.lua with its helper table T.
@@ -16,14 +16,14 @@ local FARE = 10000
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 -- o.guild: the rider's guild (false: none; default: the driver's); o.set: the setting (default on); o.roster: "empty" (the
--- game has not loaded it) or "stale" (it still lists the rider as offline); o.wuber: the rider runs Wuber
+-- game has not loaded it) or "stale" (it still lists the rider as offline); o.wappi: the rider runs Wappi
 local function scene(o)
 	local w = H.NewWorld({})
 	local d = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, version = "3.0.0" }) -- (riders are promised it from 3.0.0 on)
 	d.W.Char().frontDoor = true
 	w:player(LOCK).guild = OURS
 	local r
-	if o.wuber then
+	if o.wappi then
 		r = w:addClient(DAN, { spot = FAR, class = "MAGE", money = 1000000, version = "3.0.0" })
 		r.W.Char().frontDoor = true
 	else
@@ -64,7 +64,7 @@ local WAYS = {
 	end },
 	{ "added by hand", function(s) s.DR.Request(DAN, "manual") end },
 	{ "in the group, never asked", function(s) s.w:group({ LOCK, DAN }) end },
-	{ "a Wuber booking", function(s) ok(s.r.W.RequestRide(key(LOCK)), "requested") end, wuber = true },
+	{ "a Wappi booking", function(s) ok(s.r.W.RequestRide(key(LOCK)), "requested") end, wappi = true },
 }
 
 local function join(s, how)
@@ -127,7 +127,7 @@ local function onTheHouse(s, what)
 	eq(#s.DR.LeftEarlyList(), 0, what .. ": no \"left before the summon\" row")
 end
 
--- a member of my guild who did not book left owing: the driver's to decide, nobody is blocked by Wuber
+-- a member of my guild who did not book left owing: the driver's to decide, nobody is blocked by Wappi
 local function mineToDecide(s, what)
 	eq(blocked(s), nil, what .. ": not blocked by itself")
 	local list = s.DR.LeftUnpaidList()
@@ -137,7 +137,7 @@ local function mineToDecide(s, what)
 	ok(blocked(s), what .. ": blocks them, by the driver's click")
 end
 
-local HINT = "Guildie: free with Wuber"
+local HINT = "Guildie: free with Wappi"
 
 local function wasBlocked(s, what)
 	local b = blocked(s)
@@ -149,8 +149,8 @@ end
 ---------------------------------------------------------------------------
 
 for _, how in ipairs(WAYS) do
-	if how.wuber then test("guild rides: " .. how[1] .. ": a guild member rides for nothing and may leave", function()
-		local s = scene({ wuber = how.wuber })
+	if how.wappi then test("guild rides: " .. how[1] .. ": a guild member rides for nothing and may leave", function()
+		local s = scene({ wappi = how.wappi })
 		local c = join(s, how)
 		eq(s.DR.Due(c), 0, "nothing due")
 		eq(s.DR.GuildHouseHint(c), nil, "booked: no hint on the row")
@@ -187,7 +187,7 @@ for _, how in ipairs(WAYS) do
 	end) end
 
 	test("guild rides: " .. how[1] .. ": a stranger pays as ever, and leaving without paying is still blocked", function()
-		local s = scene({ wuber = how.wuber, guild = OTHER })
+		local s = scene({ wappi = how.wappi, guild = OTHER })
 		local c = join(s, how)
 		eq(s.DR.Due(c), FARE, "the fare is due")
 		cast(s)
@@ -204,7 +204,7 @@ end
 
 test("guild rides: with the setting off a guild member pays as any rider, booked or not", function()
 	for _, how in ipairs({ WAYS[1], WAYS[6] }) do
-	local s = scene({ set = false, wuber = how.wuber })
+	local s = scene({ set = false, wappi = how.wappi })
 	local c = join(s, how)
 	eq(s.DR.GuildHouseHint(c), nil, "no hint")
 	eq(s.DR.Due(c), FARE, "the fare is due")
@@ -222,7 +222,7 @@ end)
 ---------------------------------------------------------------------------
 
 test("guild rides: a guild member who leaves before the summon is not held against", function()
-	local s = scene({ wuber = true })
+	local s = scene({ wappi = true })
 	join(s, WAYS[6])
 	leave(s)
 	onTheHouse(s, "left before the summon")
@@ -233,13 +233,13 @@ test("guild rides: a guild member who leaves before the summon is not held again
 end)
 
 test("guild rides: a guild member who leaves with the summon window open, or straight after landing, is not marked", function()
-	local s = scene({ wuber = true })
+	local s = scene({ wappi = true })
 	join(s, WAYS[6])
 	cast(s)
 	leave(s)
 	onTheHouse(s, "left after the summon")
 	T.clean(s.w)
-	s = scene({ wuber = true })
+	s = scene({ wappi = true })
 	join(s, WAYS[6])
 	cast(s)
 	land(s, 1.2)
@@ -250,7 +250,7 @@ test("guild rides: a guild member who leaves with the summon window open, or str
 end)
 
 test("guild rides: after the driver's /reload the guild member may still leave", function()
-	local s = scene({ wuber = true })
+	local s = scene({ wappi = true })
 	join(s, WAYS[6])
 	cast(s)
 	land(s)
@@ -272,7 +272,7 @@ end)
 
 for _, roster in ipairs({ "empty", "stale" }) do
 	for _, how in ipairs({ WAYS[1], WAYS[6] }) do
-		if not how.wuber then test("guild rides: the guild roster is " .. roster .. ", " .. how[1] .. ": known as a guild member later, they still pay", function()
+		if not how.wappi then test("guild rides: the guild roster is " .. roster .. ", " .. how[1] .. ": known as a guild member later, they still pay", function()
 			local s = scene({ roster = roster })
 			local c = join(s, how)
 			eq(s.DR.Due(c), FARE, "the fare")
@@ -285,7 +285,7 @@ for _, roster in ipairs({ "empty", "stale" }) do
 			mineToDecide(s, "after leaving")
 			T.clean(s.w)
 		end) else test("guild rides: the guild roster is " .. roster .. ", " .. how[1] .. ": the game knows them once they land", function()
-			local s = scene({ roster = roster, wuber = how.wuber })
+			local s = scene({ roster = roster, wappi = how.wappi })
 			local c = join(s, how)
 			eq(s.DR.Due(c), FARE, "control: not known as a guild member yet")
 			cast(s)
@@ -294,7 +294,7 @@ for _, roster in ipairs({ "empty", "stale" }) do
 			eq(s.DR.Due(c), 0, "nothing due")
 			onTheHouse(s, "landed")
 			if s.r then
-				eq(s.r.W.ride.guildRide, true, "the rider's Wuber is told it is a guild ride")
+				eq(s.r.W.ride.guildRide, true, "the rider's Wappi is told it is a guild ride")
 				eq(s.r.W.ride.price, 0, "with nothing to pay")
 			end
 			leave(s)
@@ -306,7 +306,7 @@ for _, roster in ipairs({ "empty", "stale" }) do
 end
 
 test("guild rides: the roster that arrives in the middle of a ride ends the asking", function()
-	local s = scene({ roster = "empty", wuber = true })
+	local s = scene({ roster = "empty", wappi = true })
 	s.d.env.GetGuildInfo = function(unit) if unit == "player" then return OURS, "Member", 2 end end -- stub: the game never tells the rider's guild
 	local c = join(s, WAYS[6])
 	cast(s)
@@ -334,14 +334,14 @@ local function roster(s, c, load)
 end
 
 for _, state in ipairs({ "empty", "stale" }) do
-	test("guild rides: the guild roster is " .. state .. ": Wuber asks the game for it, and the fare is gone before the summon", function()
-		local s = scene({ roster = state, wuber = true })
+	test("guild rides: the guild roster is " .. state .. ": Wappi asks the game for it, and the fare is gone before the summon", function()
+		local s = scene({ roster = state, wappi = true })
 		roster(s, s.d, function() s.rosterLoads(true) end)
 		local c = join(s, WAYS[6])
 		eq(s.asked, 1, "asked for once")
 		eq(s.DR.Due(c), 0, "nothing due")
 		eq(c.guildHouse, true, "a guild ride")
-		eq(s.r.W.ride.guildRide, true, "the rider's Wuber is told")
+		eq(s.r.W.ride.guildRide, true, "the rider's Wappi is told")
 		cast(s)
 		land(s)
 		s.w:advance(30)
@@ -354,7 +354,7 @@ for _, state in ipairs({ "empty", "stale" }) do
 end
 
 test("guild rides: a loaded roster is not asked for again, and an empty one at most every 15 seconds", function()
-	local s = scene({ guild = OTHER, wuber = true })
+	local s = scene({ guild = OTHER, wappi = true })
 	roster(s, s.d, function() end)
 	join(s, WAYS[6])
 	cast(s)
@@ -373,7 +373,7 @@ test("guild rides: a loaded roster is not asked for again, and an empty one at m
 end)
 
 test("guild rides: the rider's own list says \"On the house (guild)\" once the roster it asked for is here", function()
-	local s = scene({ wuber = true })
+	local s = scene({ wappi = true })
 	local W, env = s.r.W, s.r.env
 	local n = env.GetNumGuildMembers
 	env.GetNumGuildMembers = function() return 0, 0, 0 end -- stub: not loaded yet
@@ -395,7 +395,7 @@ end)
 ---------------------------------------------------------------------------
 
 test("guild rides: switched on after the trade came up, the ride is on the house from then on", function()
-	local s = scene({ set = false, wuber = true })
+	local s = scene({ set = false, wappi = true })
 	local c = join(s, WAYS[6])
 	cast(s)
 	land(s)
@@ -413,7 +413,7 @@ test("guild rides: switched on after the trade came up, the ride is on the house
 end)
 
 test("guild rides: switched off in the middle of a ride, the ride stays on the house", function()
-	local s = scene({ wuber = true })
+	local s = scene({ wappi = true })
 	local c = join(s, WAYS[6])
 	s.DR.SetOpt("guildHouse", false)
 	cast(s)
@@ -441,7 +441,7 @@ local function pay(s, copper)
 end
 
 test("guild rides: a guild member who booked and tips: all of it a tip, one ride", function()
-	local s = scene({ wuber = true })
+	local s = scene({ wappi = true })
 	join(s, WAYS[6])
 	cast(s)
 	land(s)
@@ -459,7 +459,7 @@ test("guild rides: a guild member who booked and tips: all of it a tip, one ride
 end)
 
 test("guild rides: part of the fare paid before the guild was known: the rest is let go, the gold stays counted", function()
-	local s = scene({ set = false, wuber = true })
+	local s = scene({ set = false, wappi = true })
 	local c = join(s, WAYS[6])
 	cast(s)
 	land(s)
@@ -483,7 +483,7 @@ end)
 
 test("guild rides: saying \"I'm in your guild\" is worth nothing, nor is a guild of that name on another realm", function()
 	for _, guild in ipairs({ false, OURS }) do
-		local s = scene({ guild = guild, roster = guild and "empty" or nil, wuber = true })
+		local s = scene({ guild = guild, roster = guild and "empty" or nil, wappi = true })
 		if guild then
 			local real = s.d.env.GetGuildInfo
 			s.d.env.GetGuildInfo = function(unit) -- stub: the game names another realm for the rider's guild
@@ -505,7 +505,7 @@ test("guild rides: saying \"I'm in your guild\" is worth nothing, nor is a guild
 end)
 
 test("guild rides: a rider who has left the guild pays for the next ride", function()
-	local s = scene({ wuber = true })
+	local s = scene({ wappi = true })
 	local c = join(s, WAYS[6])
 	cast(s)
 	land(s)
@@ -525,7 +525,7 @@ end)
 local function crew(whoTicks, danGuild, whisper)
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } },
+		return { Wappi = { chars = { [key(me)] = { crew = { { name = other, role = "lock", app = true } },
 			captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true } } } }
 	end
 	local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA) })

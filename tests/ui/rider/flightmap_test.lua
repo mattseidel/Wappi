@@ -21,7 +21,7 @@ local function open(w, r, known)
 	w:advance(2)
 end
 
--- The flight map a character of this side would see on a continent, made from Wuber's flight master table (the only
+-- The flight map a character of this side would see on a continent, made from Wappi's flight master table (the only
 -- recorded maps are a Horde character's, H.realTaxi): `all` marks every flight path known, else only `here`.
 local function sideMap(W, side, cont, here, all)
 	local ids = {}
@@ -140,11 +140,11 @@ test("ui.rider.flightmap: the page lists drivers and nobody, names no Mage, send
 	ok(has(page, "No driver right now"))
 	local names = W.UI.state.screens.flightmap.names
 	ok(names.n > 0)
-	ok(names.cells[1].wuberTip.text(names.cells[1]):find("Nobody summons there right now", 1, true))
+	ok(names.cells[1].wappiTip.text(names.cells[1]):find("Nobody summons there right now", 1, true))
 	ok(has(page, name))
 	ok(not has(page, "Mage"), "no Mage row")
 	ok(not has(page, "Portal"), "no portal row")
-	for i = 1, names.n do page[#page + 1] = names.cells[i].wuberTip.text(names.cells[i]) end
+	for i = 1, names.n do page[#page + 1] = names.cells[i].wappiTip.text(names.cells[i]) end
 	local floors = 0
 	for _, t in ipairs(page) do
 		if t:find("your nearest flight path", 1, true) then floors = floors + 1 end
@@ -273,7 +273,7 @@ end)
 test("ui.rider.flightmap: the switch Explore says what is so, also to whoever had the tips off; Off takes the row away, On brings it back, neither opens anything", function()
 	for _, seen in ipairs({ false, true }) do
 		local w = T.newWorld()
-		local r = T.rider(w, nil, { spot = "Thunder Bluff", saved = { Wuber = { coach = true, sizeAsked = true, popupsOff = true, tipsOn = false, stowOff = true,
+		local r = T.rider(w, nil, { spot = "Thunder Bluff", saved = { Wappi = { coach = true, sizeAsked = true, popupsOff = true, tipsOn = false, stowOff = true,
 			hints = { flightPaths = seen or nil } } } })
 		T.settle(w)
 		w:advance(30)
@@ -357,18 +357,18 @@ test("ui.rider.flightmap: the layout check's row shows on an Alliance character"
 	T.clean(w)
 end)
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if H.exists(LAB_DIR .. "/AutoLayout2.lua") then
 	test("ui.rider.flightmap: the Lab's Auto check passes the row and the page on an Alliance character", function()
-		local had = H.ADDONS.WuberLab
-		H.ADDONS.WuberLab = LAB_DIR
+		local had = H.ADDONS.WappiLab
+		H.ADDONS.WappiLab = LAB_DIR
 		local passed, err = pcall(function()
 			local w = T.newWorld()
 			local c = w:addClient("Watcher", { spot = "Stormwind", faction = "Alliance", class = "WARLOCK", money = 100000,
-				addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
+				addons = { "Wappi", "WappiLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 			T.settle(w)
 			c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
-			local L = c.ns.WuberLab
+			local L = c.ns.WappiLab
 			ok(L.AutoStart({ words = { "flightmap_row", "flightmap_one" } }), "started")
 			for _ = 1, 1800 do
 				if not L.AutoRunning() then break end
@@ -385,7 +385,7 @@ if H.exists(LAB_DIR .. "/AutoLayout2.lua") then
 			eq(counts.skip or 0, 0, "skipped")
 			ok((counts.pass or 0) >= 2, "both rows ran")
 		end)
-		H.ADDONS.WuberLab = had
+		H.ADDONS.WappiLab = had
 		if not passed then error(err, 0) end
 	end)
 end

@@ -1,4 +1,4 @@
-"""Wuber summoning circle: a flat, many-ringed ground sigil with engraved runes, rendered in
+"""Wappi summoning circle: a flat, many-ringed ground sigil with engraved runes, rendered in
 Cycles as light (ADD). It draws itself ring by ring (a hot pen of light runs round each ring),
 ignites in a flash that lights a thin haze above it and sends a column of light motes rising from the
 centre, then breathes: the rune rings counter-rotate (each by one repeat of its pattern per loop, so

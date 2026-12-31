@@ -34,7 +34,7 @@ return {
 		-- (one long page that scrolls: what stands at an edge of the view is cut there, in one language or another)
 		{ kind = "clipped", state = "effects", words = { "Driver sounds", "All", "Fares only", "Off" }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "effects,effects_on", words = { "Coin chime and rising notes on every fare." }, reason = "it crosses an edge of the page, which scrolls" },
-		{ kind = "clipped", state = "effects,effects_on", words = { "Sounds", "Heard with the game's Sound Effects off.", "Play Wuber sounds on the Master channel" }, reason = "it crosses an edge of the page, which scrolls" },
+		{ kind = "clipped", state = "effects,effects_on", words = { "Sounds", "Heard with the game's Sound Effects off.", "Play Wappi sounds on the Master channel" }, reason = "it crosses an edge of the page, which scrolls" },
 		{ kind = "clipped", state = "sounds", words = { "Badges over heads", "Crowns and badges over nameplates.", "Full", "Reduce motion" }, reason = "it crosses an edge of the page, which scrolls" },
 	},
 }

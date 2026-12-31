@@ -1,4 +1,4 @@
--- Localisation of the driver's and the network's words (Wuber/Drive/*.lua, Wuber/Net/*.lua): with a German
+-- Localisation of the driver's and the network's words (Wappi/Drive/*.lua, Wappi/Net/*.lua): with a German
 -- language pack the driving commands, the big button's plan, the Ready checklist, the pay answers and the network status read the
 -- German, and switching back to English gives the English byte for byte. Loaded by tests/run.lua (tests/locale
 -- is found by folder) with its helper table T.
@@ -57,12 +57,12 @@ end)
 local READY = {
 	{ name = "a Warlock runner whose old addon is on", choose = true, lock = "rr", warlock = true, role = "driver", crew = true, short = true,
 		known = true, shards = false, leader = true, chat = "macro", keys = {
-			"Your old summoning addon is still on: it drives until you switch it off.", "Hearing Wuber from all of them.", "Invite my crew",
+			"Your old summoning addon is still on: it drives until you switch it off.", "Hearing Wappi from all of them.", "Invite my crew",
 			"Knows the summoning spell.", "The Soul Shard count can't be read.", "Whoever clicks first summons.", "I summon",
 			"You lead the group: this window invites riders.", "Whispers go out when you click the big button." } },
 	{ name = "a Warlock runner with no crew, another addon driving", lock = "provider", warlock = true, role = "driver",
 		known = false, shards = 0, leader = false, chat = "box", keys = {
-			"Another addon drives for Wuber now.", "Crew not set up yet: who summons with you?", "Set up my crew",
+			"Another addon drives for Wappi now.", "Crew not set up yet: who summons with you?", "Set up my crew",
 			"The summoning spell isn't known yet: a Warlock trainer teaches it at level 20.",
 			"No Soul Shards: Drain Soul a mob as it dies to make one.", "Another window leads and invites; this one helps.",
 			"Whispers go in the chat box: Enter sends each one." } },
@@ -152,7 +152,7 @@ test("locale drive: the Ready checklist's sentences and fix labels read the lang
 end)
 
 test("locale drive: the line that says another addon took over the driving reads the language pack", function()
-	local KEY = "Another addon now drives for Wuber: your driving is closed."
+	local KEY = "Another addon now drives for Wappi: your driving is closed."
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Undercity" })
 	w:advance(15)

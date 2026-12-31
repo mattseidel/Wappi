@@ -1,5 +1,5 @@
 -- Pause driving when I am away, in an instance or on a flight: while the driver is AFK, inside an instance or on a
--- flight path, Wuber invites and whispers nobody by itself (a runtime pause, never saved); it carries on when the
+-- flight path, Wappi invites and whispers nobody by itself (a runtime pause, never saved); it carries on when the
 -- driver is back. The setting "Pause driving when I am away, in an instance or on a flight" is on by default.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -129,11 +129,11 @@ end)
 
 test("driver pause 6: saved data without the key gets on, a saved off stays off", function()
 	local w = T.newWorld()
-	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { drive = { opts = { autoReply = true } } } } })
+	local a = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wappi = { drive = { opts = { autoReply = true } } } } })
 	T.settle(w)
 	eq(a.W.Drive.OPT_DEFAULTS.autoPause, true, "default on")
 	eq(a.W.Drive.opts().autoPause, true, "an old db without the key gets on")
-	local b = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wuber = { drive = { opts = { autoPause = false } } } } })
+	local b = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wappi = { drive = { opts = { autoPause = false } } } } })
 	T.settle(w)
 	eq(b.W.Drive.opts().autoPause, false, "a saved off stays off")
 	T.clean(w)
@@ -177,10 +177,10 @@ end)
 
 test("driver pause 9: a helper that is away passes nothing to the crew leader", function()
 	local w = T.newWorld()
-	local lead = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wuber = { chars = {
+	local lead = T.driver(w, T.ANITA, { spot = "Undercity", saved = { Wappi = { chars = {
 		[key(T.ANITA)] = { crew = { { name = T.BOB, role = "lock", app = true } }, captain = "", wizard = true },
 	} } } })
-	local helper = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wuber = { chars = {
+	local helper = T.driver(w, T.BOB, { spot = "Undercity", saved = { Wappi = { chars = {
 		[key(T.BOB)] = { crew = { { name = T.ANITA, role = "lock", app = true } }, captain = T.ANITA, wizard = true },
 	} } } })
 	w:group({ T.ANITA, T.BOB })

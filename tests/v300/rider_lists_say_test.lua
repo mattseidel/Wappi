@@ -28,7 +28,7 @@ end)
 
 test("v300 rider lists: the tooltip of a Whisper button says what it sends and what was written", function()
 	local w = T.newWorld()
-	local r = T.rider(w, nil, { spot = "Orgrimmar", saved = { Wuber = { heardSellers = true } } })
+	local r = T.rider(w, nil, { spot = "Orgrimmar", saved = { Wappi = { heardSellers = true } } })
 	T.settle(w)
 	local W = r.W
 	W.db.heardSellers = true
@@ -41,7 +41,7 @@ test("v300 rider lists: the tooltip of a Whisper button says what it sends and w
 	local row
 	for _, x in ipairs(W.UI.state.screens.home.heardPool or {}) do if x.heardKey and x:IsShown() then row = x end end
 	ok(row, "control: the seller has a row")
-	local tip = row.button.wuberTip
+	local tip = row.button.wappiTip
 	eq(W.Heard.CapLeft(), nil, "control: a whisper may go now")
 	eq(tip.title(), "Whisper Dan Seller")
 	ok(tip.text():find("WTB summon to Undercity for 2g", 1, true), "what is sent: " .. tip.text())

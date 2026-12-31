@@ -54,7 +54,7 @@ test("fx.effects: Hash is a small stable number from a name or a number", functi
 	eq(FX.Hash("a"), 97, "one letter is its byte") -- Effects.lua:126-133
 	eq(FX.Hash("ab"), 114, "(97 * 31 + 98) mod 997")
 	eq(FX.Hash("Mia Runner"), FX.Hash("Mia Runner"), "stable")
-	for _, name in ipairs({ "Anita Lift", "Wuber TestCharacter-Kazzak", "A very long driver name that goes on and on and on", "x" }) do
+	for _, name in ipairs({ "Anita Lift", "Wappi TestCharacter-Kazzak", "A very long driver name that goes on and on and on", "x" }) do
 		local h = FX.Hash(name)
 		ok(h >= 0 and h <= 996 and h == math.floor(h), "in 0..996: " .. name .. " -> " .. h)
 	end

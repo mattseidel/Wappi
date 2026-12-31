@@ -1,4 +1,4 @@
--- Wuber 3.0.0: Ctrl-click marks a rider as paid; on a grey row (somebody who was never invited) it does nothing. Loaded by tests/run.lua.
+-- Wappi 3.0.0: Ctrl-click marks a rider as paid; on a grey row (somebody who was never invited) it does nothing. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local EVE = "Eve Stone"

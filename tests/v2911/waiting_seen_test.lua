@@ -5,7 +5,7 @@
 --   nobody is told, nothing is sent, the words on the screens and the order by price stay ("Open now" shows who is free; 3.0.0: the
 --   list's own order, who can summon now first, goes by it too, as it goes by the riders a row names)
 --   in doubt the row counts as it is: every honest course below leaves everything as it was
--- WUBER_WAIT_SAY=1 prints what was heard. Loaded by tests/run.lua with its helper table T; lua tests/run.lua "2911 waiting"
+-- WAPPI_WAIT_SAY=1 prints what was heard. Loaded by tests/run.lua with its helper table T; lua tests/run.lua "2911 waiting"
 local T = ...
 local Old = dofile(T.dir .. "/lib/old_ways.lua")
 local test, eq, ok = T.test, T.eq, T.ok
@@ -23,7 +23,7 @@ end
 
 -- Ana drives at SPOT with two clickers; Dee drives there too, a little dearer, and nobody rides with her. o.row(b, a): what Ana's
 -- D says instead of what she counts. o.auto: Ana invites by herself (else riders wait in her queue). o.next false: she has a
--- Wuber older than 3.0.0 that takes one rider after the other.
+-- Wappi older than 3.0.0 that takes one rider after the other.
 local function scene(o)
 	o = o or {}
 	local w = T.newWorld({ seed = o.seed or 1 })
@@ -105,7 +105,7 @@ local function order(r, how)
 	for _, d in ipairs(r.W.DriverList.Sorted(how)) do if d.key == key(ANA) or d.key == key(DEE) then out[#out + 1] = d.name end end
 	return table.concat(out, ",")
 end
-local function say(...) if os.getenv("WUBER_WAIT_SAY") then print("  ", ...) end end
+local function say(...) if os.getenv("WAPPI_WAIT_SAY") then print("  ", ...) end end
 
 ---------------------------------------------------------------------------
 -- A row that says less than the rider sees
@@ -347,7 +347,7 @@ local COURSES = {
 		s.w:advance(40)
 		s.a.player.online = true
 		-- (what the game had in memory was never saved)
-		saved.Wuber.chars[key(ANA)].queue = nil
+		saved.Wappi.chars[key(ANA)].queue = nil
 		s.a = s.w:addClient(ANA, { saved = saved, class = "WARLOCK", spot = SPOT, shards = 20 })
 		s.w:rosterChanged(s.r[1].player.group)
 		s.w:advance(120)
@@ -495,12 +495,12 @@ end)
 -- Side by side
 ---------------------------------------------------------------------------
 
--- Honest drivers at their own prices, and riders who ask Wuber for the best driver again and again: every request, every ride and
+-- Honest drivers at their own prices, and riders who ask Wappi for the best driver again and again: every request, every ride and
 -- every message is the same with the look at the rows switched off. (2.9.11 held this against 2.9.10 too; version 3 has a lowest fare of
 -- 1g and other lists, so its messages are not that one's: tests/oldnew/ compares the two.)
--- WUBER_WAIT_LONG=1: 40 minutes, with one more driver and rider.
+-- WAPPI_WAIT_LONG=1: 40 minutes, with one more driver and rider.
 test("2911 waiting: side by side, every honest driver gets the same riders as before", function()
-	local LONG = os.getenv("WUBER_WAIT_LONG") == "1"
+	local LONG = os.getenv("WAPPI_WAIT_LONG") == "1"
 	local RIDE = { R = true, C = true, A = true, N = true, S = true, P = true, B = true, L = true, G = true, T = true }
 	local DRIVERS = { { ANA, 20000 }, { DEE, 20500 }, { "Fay Hill", 21000 }, { "Gil Hart", 24000 } }
 	local GO = { "Bea Jones", "Cal Stone", "Dan Reed", "Eve Moss", "Hal West" }

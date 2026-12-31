@@ -38,9 +38,9 @@ local function add(r, W, o)
 	W.UI.UpdateTrips()
 end
 
-local function words(fs) return fs.wuberText or fs:GetText() or "" end
+local function words(fs) return fs.wappiText or fs:GetText() or "" end
 local function tip(frame)
-	local t = frame.wuberTip
+	local t = frame.wappiTip
 	local function say(v) if type(v) == "function" then return v(frame) end return v end
 	return say(t.title), say(t.text)
 end
@@ -368,7 +368,7 @@ test("v3 trips page: an icon that fills its square stays inside its medal", func
 	local plain = 0
 	for _, cell in ipairs(tr.cells) do
 		local m, medal = cell.m, cell.medal
-		if m and (m.icon:find("^ms_wuberhour") or not m.icon:find("^ms_")) then
+		if m and (m.icon:find("^ms_wappihour") or not m.icon:find("^ms_")) then
 			plain = plain + 1
 			ok(medal.glyph:GetWidth() <= medal:GetWidth() * 0.65, m.icon .. ": " .. medal.glyph:GetWidth())
 		end
@@ -379,7 +379,7 @@ end)
 
 -- how strong a picture is drawn now
 local function strength(t) return math.min(t:GetAlpha(), (select(4, t:GetVertexColor())) or 1) end
-test("v3 trips page: Wuber opens on Trips: the circle in a trip's row is faint, so its letter or sign can be seen", function()
+test("v3 trips page: Wappi opens on Trips: the circle in a trip's row is faint, so its letter or sign can be seen", function()
 	local w, r, W = rider(6)
 	W.UI.Toggle(false)
 	w:advance(1)

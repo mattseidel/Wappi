@@ -1,4 +1,4 @@
--- 20261220-055905-H-Wuber-Net-Bounty-lua
+-- 20261220-055905-H-Wappi-Net-Bounty-lua
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

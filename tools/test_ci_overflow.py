@@ -89,11 +89,11 @@ class Identical(unittest.TestCase):
         self.assertIn("      part: overflow\n", again)
         self.assertIn("      part: overflow\n", away)
         self.assertEqual(with_keys(again), with_keys(home))
-        self.assertRegex(away, r"uses: WuberAddon/wuber/\.github/workflows/checks-heavy\.yml@main\n")
+        self.assertRegex(away, r"uses: mattseidel/Wappi/\.github/workflows/checks-heavy\.yml@main\n")
         declared = sorted(re.findall(r"^      ([a-z_]+):\n        description", HEAVY, re.M))
         self.assertEqual(with_keys(home), declared)
         self.assertEqual(with_keys(away), declared)
-        self.assertIn("repository: WuberAddon/wuber\n", away)
+        self.assertIn("repository: mattseidel/Wappi\n", away)
         self.assertEqual(common.heavy_ref(MIRROR), "main")
 
     def test_heavy_reads_no_github_event_facts(self):
@@ -130,7 +130,7 @@ class Identical(unittest.TestCase):
         # quick is done before the heavy jobs start: the parts and all 33 heavy jobs fit the 40 jobs of one release run
         self.assertLessEqual(len(release) + common.HEAVY_JOBS, 38)
         self.assertIn("fail-fast: false", block)
-        self.assertIn("WUBER_QUICK_PART: " + E + " matrix.part }}", block)
+        self.assertIn("WAPPI_QUICK_PART: " + E + " matrix.part }}", block)
         self.assertEqual(block.count("startsWith(matrix.part, '1/')"), 4)  # the scope check, the safety list, the /reload proof's packs and list, and the stub report, once a run
         self.assertNotIn("continue-on-error", block.split("- name: Test stubs")[0])
 
@@ -270,7 +270,7 @@ class ReleasePath(unittest.TestCase):
             self.assertNotEqual(decide.problems(env), [], env)
 
 
-BASE = {"CI_OVERFLOW": "on", "EVENT": "pull_request", "REPO": "WuberAddon/wuber", "HEAD_REPO": "WuberAddon/wuber",
+BASE = {"CI_OVERFLOW": "on", "EVENT": "pull_request", "REPO": "mattseidel/Wappi", "HEAD_REPO": "mattseidel/Wappi",
         "HEAD_REF": "claude/x", "BASE_REF": "main", "REF": "refs/pull/1/merge", "OVERFLOW_TOKEN": "t"}
 
 
@@ -279,7 +279,7 @@ class Route(unittest.TestCase):
         self.assertIsNone(route.static_reason(BASE))
         self.assertIsNone(route.static_reason(dict(BASE, CI_OVERFLOW="always")))
         for kv in ({"CI_OVERFLOW": ""}, {"CI_OVERFLOW": "off"}, {"CI_OVERFLOW": "yes"},
-                   {"HEAD_REPO": "someone/wuber"}, {"OVERFLOW_TOKEN": ""}, {"HEAD_REF": "release/2.7.0"}, {"BASE_REF": "release/2.7.0"},
+                   {"HEAD_REPO": "someone/wappi"}, {"OVERFLOW_TOKEN": ""}, {"HEAD_REF": "release/2.7.0"}, {"BASE_REF": "release/2.7.0"},
                    {"EVENT": "schedule"}, {"EVENT": "workflow_dispatch"},
                    {"EVENT": "push", "REF": "refs/heads/claude/look-260"}):
             self.assertIsNotNone(route.static_reason(dict(BASE, **kv)), kv)
@@ -289,7 +289,7 @@ class Route(unittest.TestCase):
         for name in common.long_branches():
             env = dict(BASE, BASE_REF=name)
             self.assertIsNone(route.static_reason(env))
-            for kv in ({"HEAD_REPO": "someone/wuber"}, {"OVERFLOW_TOKEN": ""}, {"HEAD_REF": "release/3.0.0"}, {"CI_OVERFLOW": "off"},
+            for kv in ({"HEAD_REPO": "someone/wappi"}, {"OVERFLOW_TOKEN": ""}, {"HEAD_REF": "release/3.0.0"}, {"CI_OVERFLOW": "off"},
                        {"EVENT": "push", "REF": "refs/heads/" + name}, {"EVENT": "workflow_dispatch"}):
                 self.assertIsNotNone(route.static_reason(dict(env, **kv)), kv)
         for name in ("", "claude/300", "claude/300-base2", "release/3.0.0", "# Long branches"):
@@ -322,7 +322,7 @@ class Route(unittest.TestCase):
                 return MIRROR if raw else {"sha": "b1"}
             if path.endswith("/actions/runs/1"):
                 return {"run_started_at": "2026-12-14T19:00:00Z"}
-            self.assertNotIn("repos/WuberAddon/wuber/actions/runs?", path)  # nothing is decided from run status
+            self.assertNotIn("repos/mattseidel/Wappi/actions/runs?", path)  # nothing is decided from run status
             return {"workflow_runs": []}
 
         for beat, where in (("1797274790", "garage"), ("1797274000", "home")):
@@ -411,7 +411,7 @@ class Wait(unittest.TestCase):
 
         out = tempfile.NamedTemporaryFile("w", delete=False)
         out.close()
-        env = dict(BASE, REPO="WuberAddon/wuber", RUN_ID="1", RUN_ATTEMPT="1", SHA="a" * 40, GITHUB_OUTPUT=out.name)
+        env = dict(BASE, REPO="mattseidel/Wappi", RUN_ID="1", RUN_ATTEMPT="1", SHA="a" * 40, GITHUB_OUTPUT=out.name)
         try:
             with mock.patch.object(common, "api", api), mock.patch.object(common, "local_blob", return_value="b1"), \
                     mock.patch.object(common, "find_run", return_value=run):
@@ -438,11 +438,11 @@ class Wait(unittest.TestCase):
 
     def test_inputs_match_the_overflow_workflow(self):
         declared = sorted(re.findall(r"^      ([a-z_]+):\n", MIRROR.split("inputs:", 1)[1].split("permissions:", 1)[0], re.M))
-        env = dict(BASE, REPO="WuberAddon/wuber", RUN_ID="1", RUN_ATTEMPT="1", SHA="a" * 40, PR_HEAD="b" * 40)
+        env = dict(BASE, REPO="mattseidel/Wappi", RUN_ID="1", RUN_ATTEMPT="1", SHA="a" * 40, PR_HEAD="b" * 40)
         self.assertEqual(sorted(route.dispatch_inputs(env)), declared)
 
     def test_title(self):
-        self.assertEqual(common.title("WuberAddon/wuber", 5, 2, "abc"), "WuberAddon/wuber run 5.2 abc")
+        self.assertEqual(common.title("mattseidel/Wappi", 5, 2, "abc"), "mattseidel/Wappi run 5.2 abc")
 
 
 if __name__ == "__main__":

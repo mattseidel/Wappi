@@ -2,11 +2,11 @@
 -- languages (deDE frFR esES esMX ptBR ruRU koKR zhCN zhTW), each on a client of that language with that language's font model
 -- (tests/lib/locale_fonts.lua: Inter on the Latin languages, ARIALN on ruRU, the client's own font on koKR zhCN zhTW).
 -- One world per language: the Lab's photo tour of the six screens the questions look at (home_search, console_open, crew,
--- wizard_notlock, messages, messages_edit, folded and unfolded), then Settings' "Show Wuber in English" row, then the English
+-- wizard_notlock, messages, messages_edit, folded and unfolded), then Settings' "Show Wappi in English" row, then the English
 -- switch and back (a saved choice, a log-out and a log-in as a /reload does).
 --   LNG-1  the list bar "Sort: Best" is  in the language, whole       LNG-8   "Reset to default" whole inside its button
---   LNG-2  the "Tell me ..." line is whole                             LNG-9   Settings' "Show Wuber in English" row whole
---   LNG-3  a zone name is the client's own (tests/lib/locales data)    LNG-10  after the English switch Wuber reads English
+--   LNG-2  the "Tell me ..." line is whole                             LNG-9   Settings' "Show Wappi in English" row whole
+--   LNG-3  a zone name is the client's own (tests/lib/locales data)    LNG-10  after the English switch Wappi reads English
 --   LNG-4  the Drive tabs are whole with a gap between their words     LNG-11  after switching back it reads the language again
 --   LNG-5  the setup says "You need a Warlock" (no Warlock)           LNG-12  "Run the setup again" whole inside its button
 --   LNG-6  the Skip pill: word inside the pill, pill inside the card   LNG-13  the Crew title is drawn, no empty boxes
@@ -16,13 +16,13 @@
 -- (PROVEN offline, or PARTLY with what is missing); what needs the real client is in CANNOT. A question that FAILS in the game and
 -- whose answer here fails too is a KNOWN failure in KNOWN (it turns red when it starts to pass: take its line off). A question that
 -- failed in the game and passes here is in GAME_ONLY (pinned: the simulation does not reproduce it; red when that changes).
--- WUBER_LNG_REPORT=<file>: also write one line per language and question (the offline answer and its detail) for the report.
+-- WAPPI_LNG_REPORT=<file>: also write one line per language and question (the offline answer and its detail) for the report.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local S = H.state
 local root = H.root
 -- the Lab's folder, as tests/lab.lua registers it (this file must not depend on which test file ran before it)
-H.ADDONS.WuberLab = H.ADDONS.WuberLab or os.getenv("WUBER_LAB_DIR") or (root .. "/lab/WuberLab")
+H.ADDONS.WappiLab = H.ADDONS.WappiLab or os.getenv("WAPPI_LAB_DIR") or (root .. "/lab/WappiLab")
 local LF = dofile(root .. "/tests/lib/locale_fonts.lua")
 
 local LOCALES = { "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
@@ -70,10 +70,10 @@ local CANNOT = {
 local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
 -- E.scan sees only widgets tagged with the addon that made them: tests/layout/run.lua installs the tagger when it loads, but this
 -- file must not depend on another test file having loaded first (it ran alone in a gate shard and found nothing on screen)
-E.tag({ Wuber = H.ADDONS.Wuber, WuberLab = H.ADDONS.WuberLab })
+E.tag({ Wappi = H.ADDONS.Wappi, WappiLab = H.ADDONS.WappiLab })
 local SCREENS = { "home_search", "home_empty", "console_open", "crew", "wizard_notlock", "messages", "messages_edit" }
 local SLOP = 1
-local SKIP_LANG = os.getenv("WUBER_LNG_ONLY") -- (debugging) one language
+local SKIP_LANG = os.getenv("WAPPI_LNG_ONLY") -- (debugging) one language
 
 local function box(r) return { l = r.l, r = r.l + r.w, b = r.b, t = r.b + r.h } end
 local function inside(a, b, margin)
@@ -105,7 +105,7 @@ end
 
 local function say(W, key) return W.L[key] end
 
--- "a Wuber text in the language, whole (and inside its button)": { status, detail }, and the text found
+-- "a Wappi text in the language, whole (and inside its button)": { status, detail }, and the text found
 local function whole(W, snap, key, holder)
 	local own = say(W, key)
 	local english = own == key
@@ -182,7 +182,7 @@ local function newClient(loc, name, spot)
 	local unitH = 768
 	local unitW = 1920 / 1080 * unitH
 	local c = w:addClient(name or "Anita Lift", { spot = spot or "Undercity", class = "WARLOCK", money = 100000, locale = loc, languageOn = true,
-		addons = { "Wuber", "WuberLab" }, screenW = unitW, screenH = unitH, physW = 1920, physH = 1080 })
+		addons = { "Wappi", "WappiLab" }, screenW = unitW, screenH = unitH, physW = 1920, physH = 1080 })
 	local chat = c.env.DEFAULT_CHAT_FRAME
 	if chat then
 		chat:ClearAllPoints()
@@ -200,7 +200,7 @@ local function zones(W, loc)
 		if type(p) == "table" and p.kind == "zone" and p.mapID then
 			local shown = W.PlaceLabel(p.name)
 			local want = mapName(loc, p.mapID, p.name)
-			-- (the fake's map layer knows only the maps in H.MAPS: a zone it has no map for is English there, not a fault of Wuber's)
+			-- (the fake's map layer knows only the maps in H.MAPS: a zone it has no map for is English there, not a fault of Wappi's)
 			if H.MAPS[p.mapID] and shown ~= want then wrong[#wrong + 1] = p.name .. ": shows " .. tostring(shown) .. ", the client says " .. tostring(want) end
 			if #named + #same < 4 then
 				if shown ~= p.name then named[#named + 1] = p.name .. " = " .. shown else same[#same + 1] = p.name end
@@ -235,8 +235,8 @@ local function answers(loc, opts)
 		W.db.fx = W.db.fx or "full"
 		W.db.scale = 1
 		if W.UI and type(W.UI.ApplyScale) == "function" then pcall(W.UI.ApplyScale) end
-		local L = c.ns.WuberLab
-		assert(L and L.TourStart and L.PHOTO_SCREENS, "Wuber Lab has no photo tour")
+		local L = c.ns.WappiLab
+		assert(L and L.TourStart and L.PHOTO_SCREENS, "Wappi Lab has no photo tour")
 		-- the flight map the tour's "bird" shot needs is not asked for: only the six screens
 		local shots = {}
 		c.env.Screenshot = function()
@@ -253,7 +253,7 @@ local function answers(loc, opts)
 			w:advance(0.5)
 		end
 		assert(not L.Touring(), "the tour was still running after 33 game minutes")
-		local pt = c.env.WuberLabDB and c.env.WuberLabDB.photoTour or {}
+		local pt = c.env.WappiLabDB and c.env.WappiLabDB.photoTour or {}
 		local seen = {}
 		for k, snap in ipairs(shots) do
 			local r = (pt.shots or {})[k] or {}
@@ -277,14 +277,14 @@ local function answers(loc, opts)
 		-- the client's own name is in the shown label, or it is the English word itself (a cognate): a miss is only a zone whose client name differs
 		res["LNG-3"] = { status = (#named > 0 and #wrong == 0) and "pass" or "look", detail = d3 }
 		res.sameAsEnglish = same
-		-- LNG-9: Settings, This window: the "Show Wuber in English" row
+		-- LNG-9: Settings, This window: the "Show Wappi in English" row
 		W.UI.Toggle(true)
 		w:advance(2)
 		if type(W.Char) == "function" then W.Char().wizard = true end
 		W.UI.OpenSettings()
 		w:advance(1)
 		local okP, Panel = pcall(W.Mod, "UI.Settings.Panel")
-		local own = say(W, "Show Wuber in English")
+		local own = say(W, "Show Wappi in English")
 		if okP and type(Panel) == "table" and Panel.search then
 			Panel.search(own:lower())
 			local f = W.UI.settings and W.UI.settings.find
@@ -297,36 +297,36 @@ local function answers(loc, opts)
 		local row = ctl and ctl.row
 		local sn = snapshot(c)
 		local rowBox = row and H.rect(row) and box(H.rect(row))
-		res["LNG-9"] = (whole(W, sn, "Show Wuber in English", rowBox and function() return rowBox end or function(t) return t.grand end))
-		-- LNG-10 / LNG-11: Show Wuber in English (saved, then a log-out and a log-in as a /reload does), and back
+		res["LNG-9"] = (whole(W, sn, "Show Wappi in English", rowBox and function() return rowBox end or function(t) return t.grand end))
+		-- LNG-10 / LNG-11: Show Wappi in English (saved, then a log-out and a log-in as a /reload does), and back
 		W.UI.Toggle(false)
-		local probeKey = "Show Wuber in English"
+		local probeKey = "Show Wappi in English"
 		local want = say(W, probeKey)
-		c:slash("/wuber language off")
+		c:slash("/wappi language off")
 		w:advance(1)
 		local saved = w:logout(c)
-		local c2 = w:addClient("Anita Lift", { locale = loc, languageOn = true, saved = saved, addons = { "Wuber", "WuberLab" }, allowMissing = true })
+		local c2 = w:addClient("Anita Lift", { locale = loc, languageOn = true, saved = saved, addons = { "Wappi", "WappiLab" }, allowMissing = true })
 		w:advance(5)
 		local W2 = c2.W
 		local code2, row2 = W2.Locale.Code(), W2.L[probeKey]
 		local bad10 = {}
-		if code2 ~= "enUS" then bad10[#bad10 + 1] = "Wuber shows " .. tostring(code2) end
+		if code2 ~= "enUS" then bad10[#bad10 + 1] = "Wappi shows " .. tostring(code2) end
 		if row2 ~= probeKey then bad10[#bad10 + 1] = ('the row reads "%s"'):format(tostring(row2)) end
 		local f2 = c2.W.Theme and c2.W.Theme.FONT
-		res["LNG-10"] = { status = #bad10 == 0 and "pass" or "look", detail = #bad10 == 0 and ("after the reload Wuber shows enUS; the row reads \"%s\"; theme font %s"):format(row2, tostring(f2 and f2:match("[^\\/]+$")))
+		res["LNG-10"] = { status = #bad10 == 0 and "pass" or "look", detail = #bad10 == 0 and ("after the reload Wappi shows enUS; the row reads \"%s\"; theme font %s"):format(row2, tostring(f2 and f2:match("[^\\/]+$")))
 			or table.concat(bad10, ", ") }
-		c2:slash("/wuber language on")
+		c2:slash("/wappi language on")
 		w:advance(1)
 		local saved2 = w:logout(c2)
-		local c3 = w:addClient("Anita Lift", { locale = loc, languageOn = true, saved = saved2, addons = { "Wuber", "WuberLab" }, allowMissing = true })
+		local c3 = w:addClient("Anita Lift", { locale = loc, languageOn = true, saved = saved2, addons = { "Wappi", "WappiLab" }, allowMissing = true })
 		w:advance(5)
 		local W3 = c3.W
 		local code3, row3 = W3.Locale.Code(), W3.L[probeKey]
 		local bad11 = {}
-		if code3 ~= loc then bad11[#bad11 + 1] = "Wuber shows " .. tostring(code3) .. ", wanted " .. loc end
+		if code3 ~= loc then bad11[#bad11 + 1] = "Wappi shows " .. tostring(code3) .. ", wanted " .. loc end
 		if row3 == probeKey then bad11[#bad11 + 1] = "the row is still the English key" end
 		if row3 ~= want then bad11[#bad11 + 1] = ('the row reads "%s", it read "%s" before'):format(tostring(row3), tostring(want)) end
-		res["LNG-11"] = { status = #bad11 == 0 and "pass" or "look", detail = #bad11 == 0 and ('after the second reload Wuber shows %s again; the row reads "%s"'):format(code3, tostring(row3)) or table.concat(bad11, ", ") }
+		res["LNG-11"] = { status = #bad11 == 0 and "pass" or "look", detail = #bad11 == 0 and ('after the second reload Wappi shows %s again; the row reads "%s"'):format(code3, tostring(row3)) or table.concat(bad11, ", ") }
 		for _, e in ipairs(w.errors or {}) do res.errors = (res.errors or 0) + 1 end
 	end)
 	TL.LF.removeCaseModel()
@@ -429,7 +429,7 @@ test("language round offline: the CJK width model matters (zhCN's Drive tabs sit
 end)
 
 test("language round offline: report", function()
-	local path = os.getenv("WUBER_LNG_REPORT")
+	local path = os.getenv("WAPPI_LNG_REPORT")
 	if not path then return end
 	local f = assert(io.open(path, "w"))
 	for _, l in ipairs(lines) do f:write(l, "\n") end

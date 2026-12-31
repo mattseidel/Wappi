@@ -73,7 +73,7 @@ local build = Hunt.build
 -- the real fault: the big button never offers Remove
 Hunt.build = function(...)
 	local ctx = build(...)
-	if ctx.W.Drive.trade then ctx.me.env.CloseTrade() end -- (Wuber asks for the trade a second after landing; an open one holds the offer back)
+	if ctx.W.Drive.trade then ctx.me.env.CloseTrade() end -- (Wappi asks for the trade a second after landing; an open one holds the offer back)
 	ctx.W.Drive.Plan = function() return { title = "Open - waiting for riders" } end
 	return ctx
 end
@@ -90,9 +90,9 @@ local function scratch(rel, pattern, replacement)
 	-- one folder per broken file: shards run these tests at the same time (a shared folder let one copy mend another's break)
 	local dir = root .. "/tests/out/scratch101/" .. rel:gsub("[^%w]", "_")
 	local isWin = package.config:sub(1, 1) == "\\"
-	if isWin then shell(("xcopy /E /I /Y /Q \"%s\\Wuber\" \"%s\\Wuber\""):format(root:gsub("/", "\\"), dir:gsub("/", "\\")))
-	else shell(("mkdir -p '%s/Wuber' && cp -R '%s/Wuber/.' '%s/Wuber/'"):format(dir, root, dir)) end
-	local path = dir .. "/Wuber/" .. rel
+	if isWin then shell(("xcopy /E /I /Y /Q \"%s\\Wappi\" \"%s\\Wappi\""):format(root:gsub("/", "\\"), dir:gsub("/", "\\")))
+	else shell(("mkdir -p '%s/Wappi' && cp -R '%s/Wappi/.' '%s/Wappi/'"):format(dir, root, dir)) end
+	local path = dir .. "/Wappi/" .. rel
 	local f = io.open(path, "rb")
 	ok(f, "the scratch copy has " .. rel)
 	local src = f:read("*a") f:close()
@@ -100,7 +100,7 @@ local function scratch(rel, pattern, replacement)
 	src, n = src:gsub(pattern, replacement)
 	ok(n == 1, "the line to break was found once in the scratch copy of " .. rel)
 	f = io.open(path, "wb") f:write(src) f:close()
-	return dir .. "/Wuber"
+	return dir .. "/Wappi"
 end
 
 -- Shards of one suite run the tests below at the same time. Each broken copy must have its own folder: a copy made for one

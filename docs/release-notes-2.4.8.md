@@ -4,13 +4,13 @@ Paste everything below the line into the CurseForge changelog box for version 2.
 
 ---
 
-# Wuber 2.4.8
+# Wappi 2.4.8
 
-This update covers everything since Wuber 2.4.7.
+This update covers everything since Wappi 2.4.7.
 
 ### Important
 
-* **Full game restart needed:** this update adds new addon files (`Wuber/Media/fx/arcane_tether.tga`, `Wuber/Media/fx/constellation.tga`, `Wuber/Media/fx/dimensional_rift.tga`, `Wuber/Media/fx/hourglass.tga`, `Wuber/Media/fx/portal_key.tga`, `Wuber/Media/fx/soulshard.tga`, `Wuber/Media/fx/summon.tga`, `Wuber/Media/fx/title_emblems.tga` and `Wuber/Media/fx/wisp_swarm.tga`), so exit the game completely and start it again. A `/reload` is not enough.
+* **Full game restart needed:** this update adds new addon files (`Wappi/Media/fx/arcane_tether.tga`, `Wappi/Media/fx/constellation.tga`, `Wappi/Media/fx/dimensional_rift.tga`, `Wappi/Media/fx/hourglass.tga`, `Wappi/Media/fx/portal_key.tga`, `Wappi/Media/fx/soulshard.tga`, `Wappi/Media/fx/summon.tga`, `Wappi/Media/fx/title_emblems.tga` and `Wappi/Media/fx/wisp_swarm.tga`), so exit the game completely and start it again. A `/reload` is not enough.
 * **Drivers need 2 helpers to open (selling only):** a summon needs two more players to click the portal, so a driver now needs 2 helpers in their own group (riders do not count) before they can open. Until then "Open" is greyed out and says "Open needs 2 others in your group to click the portal: invite them from Crew." If the crew drops while open, the Drive screen says "Paused: crew not complete" and you leave the list; a ride already going on finishes. You open again by yourself when the crew is back. Raid summons is unchanged.
 
 ### New

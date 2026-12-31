@@ -7,10 +7,10 @@ import time
 import urllib.error
 import urllib.request
 
-OVERFLOW_REPO = "wuber-garage/wuber-overflow"
+OVERFLOW_REPO = "wappi-garage/wappi-overflow"
 OVERFLOW_FILE = ".github/workflows/split.yml"
 HEAVY_FILE = ".github/workflows/checks-heavy.yml"
-HEAVY_USES = "WuberAddon/wuber/" + HEAVY_FILE
+HEAVY_USES = "mattseidel/Wappi/" + HEAVY_FILE
 HEAVY_JOBS = 33  # suite x18, layout x9, layout-extra, layout-languages x5
 OVERFLOW_JOBS = 20  # of those, the overflow's share (checks-heavy.yml input part=overflow): suite x11, layout x5, extra, languages x3
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -32,7 +32,7 @@ def long_branches(path=LONG_BRANCHES):
 
 
 def title(repo, run_id, attempt, sha):
-    """The overflow run's name: how Wuber's run and the dispatcher find each other."""
+    """The overflow run's name: how Wappi's run and the dispatcher find each other."""
     return "%s run %s.%s %s" % (repo, run_id, attempt, sha)
 
 
@@ -58,7 +58,7 @@ def api(path, raw=False, tries=3, method="GET", data=None):
     """https://api.github.com/<path>; returns parsed JSON (or text when raw; "" for an empty answer). None on 404."""
     url = path if path.startswith("http") else "https://api.github.com/" + path.lstrip("/")
     headers = {"Accept": "application/vnd.github.raw" if raw else "application/vnd.github+json",
-               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "wuber-ci-overflow"}
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "wappi-ci-overflow"}
     token = token_for(path)
     if token:
         headers["Authorization"] = "Bearer " + token

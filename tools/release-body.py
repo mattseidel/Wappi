@@ -7,7 +7,7 @@
 
 The notes file starts with instructions for the CurseForge changelog box ("Paste everything below the line ..."), then a line "---",
 then the text players read. Only the part after the first "---" line goes on the GitHub release (and so to the Discord post); a file
-with no such line is printed whole. The output always ends with the link to Wuber's CurseForge page. Exit 0: printed; exit 1: the file is missing or the player part is empty; exit 2: bad usage.
+with no such line is printed whole. The output always ends with the link to Wappi's CurseForge page. Exit 0: printed; exit 1: the file is missing or the player part is empty; exit 2: bad usage.
 """
 import os
 import re
@@ -15,8 +15,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RULE = re.compile(r"^\s{0,3}---+\s*$")
-DOWNLOAD_URL = "https://www.curseforge.com/wow/addons/wuber"
-DOWNLOAD_LINE = "[Get Wuber on CurseForge](%s)" % DOWNLOAD_URL
+DOWNLOAD_URL = "github.com/mattseidel/Wappi/releases"
+DOWNLOAD_LINE = "[Get Wappi on CurseForge](%s)" % DOWNLOAD_URL
 
 
 def player_part(text):

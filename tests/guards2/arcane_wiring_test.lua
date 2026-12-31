@@ -10,7 +10,7 @@ end
 
 local function findRankCard(c)
 	for _, fr in ipairs(c.frames or {}) do
-		local tip = type(fr) == "table" and rawget(fr, "wuberTip")
+		local tip = type(fr) == "table" and rawget(fr, "wappiTip")
 		if tip and tip.title == "Your title" and rawget(fr, "bar") and rawget(fr, "text") then
 			return fr
 		end
@@ -18,7 +18,7 @@ local function findRankCard(c)
 	return nil
 end
 
--- guards Wuber/UI/Driver/Console.lua:34, Wuber/UI/Driver/Console.lua:51
+-- guards Wappi/UI/Driver/Console.lua:34, Wappi/UI/Driver/Console.lua:51
 test("guards2 b20 fx 1: Console rank card reserves RANK_EMBLEM_ROOM, shows founder crest, updates rung and hides on nil rung", function()
 	-- 1. Founder driver gets title_founder on unfolded console rank card
 	local wf = T.newWorld({ realm = T.H.FOUNDER_REALM })
@@ -68,7 +68,7 @@ test("guards2 b20 fx 1: Console rank card reserves RANK_EMBLEM_ROOM, shows found
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Draw.lua:148, Wuber/UI/Driver/Draw.lua:169, Wuber/UI/Driver/Draw.lua:633, Wuber/UI/Driver/Draw.lua:645
+-- guards Wappi/UI/Driver/Draw.lua:148, Wappi/UI/Driver/Draw.lua:169, Wappi/UI/Driver/Draw.lua:633, Wappi/UI/Driver/Draw.lua:645
 test("guards2 b20 fx 2: Console status wisps follow open/ropen and queue hourglass follows queued/invited/joined", function()
 	local w = T.newWorld()
 	local a = T.driver(w, ANITA, { spot = "Undercity", shards = 10 })
@@ -108,8 +108,8 @@ test("guards2 b20 fx 2: Console status wisps follow open/ropen and queue hourgla
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Rows.lua:747, Wuber/UI/Driver/Rows.lua:806, Wuber/UI/Driver/Rows.lua:814,
--- Wuber/UI/Driver/Rows.lua:835, Wuber/UI/Driver/Rows.lua:847, Wuber/UI/Driver/Rows.lua:867
+-- guards Wappi/UI/Driver/Rows.lua:747, Wappi/UI/Driver/Rows.lua:806, Wappi/UI/Driver/Rows.lua:814,
+-- Wappi/UI/Driver/Rows.lua:835, Wappi/UI/Driver/Rows.lua:847, Wappi/UI/Driver/Rows.lua:867
 test("guards2 b20 fx 3: RowArcane clears on raid rows, shows the portal on Light, skips walked/combat/stale landings and hides key after 2.6s", function()
 	local w = T.newWorld()
 	local a = T.driver(w, ANITA, { spot = "Undercity" })
@@ -168,10 +168,10 @@ test("guards2 b20 fx 3: RowArcane clears on raid rows, shows the portal on Light
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Confirm.lua:291, Wuber/UI/Rider/Confirm.lua:292, Wuber/UI/Rider/Confirm.lua:774,
--- Wuber/UI/Rider/Ride.lua:317, Wuber/UI/Rider/Ride.lua:318, Wuber/UI/Rider/Ride.lua:344, Wuber/UI/Rider/Ride.lua:355,
--- Wuber/UI/Rider/Ride.lua:364, Wuber/UI/Rider/Ride.lua:367, Wuber/UI/Rider/Ride.lua:370, Wuber/UI/Rider/Ride.lua:383,
--- Wuber/UI/Rider/Ride.lua:392, Wuber/UI/Rider/Ride.lua:403, Wuber/UI/Rider/Ride.lua:414
+-- guards Wappi/UI/Rider/Confirm.lua:291, Wappi/UI/Rider/Confirm.lua:292, Wappi/UI/Rider/Confirm.lua:774,
+-- Wappi/UI/Rider/Ride.lua:317, Wappi/UI/Rider/Ride.lua:318, Wappi/UI/Rider/Ride.lua:344, Wappi/UI/Rider/Ride.lua:355,
+-- Wappi/UI/Rider/Ride.lua:364, Wappi/UI/Rider/Ride.lua:367, Wappi/UI/Rider/Ride.lua:370, Wappi/UI/Rider/Ride.lua:383,
+-- Wappi/UI/Rider/Ride.lua:392, Wappi/UI/Rider/Ride.lua:403, Wappi/UI/Rider/Ride.lua:414
 test("guards2 b20 fx 4: Confirm shard", function()
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Undercity" })
@@ -188,7 +188,7 @@ test("guards2 b20 fx 4: Confirm shard", function()
 	local conf = c.W.UI.state.screens.confirm
 	ok(conf and conf.card and conf.card.disc and conf.card.glyph, "the driver's disc and its picture are there")
 	eq(conf.card.glyph:GetObjectType(), "Texture", "the picture is a plain texture, not a flipbook")
-	ok(rawget(conf.card.glyph, "wuberFX") == nil, "and nothing turns it")
+	ok(rawget(conf.card.glyph, "wappiFX") == nil, "and nothing turns it")
 	ok(conf.card.glyph:IsShown(), "it shows")
 	ok(conf.portal, "the page has the portal")
 	T.clean(w)

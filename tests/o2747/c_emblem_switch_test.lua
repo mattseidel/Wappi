@@ -1,5 +1,5 @@
 -- Job 2747 #12: the merged "Badges over heads" switch shows ON only when what it controls
--- (plates and emblems) is all on, in every order of /wuber emblem off|on and switch clicks.
+-- (plates and emblems) is all on, in every order of /wappi emblem off|on and switch clicks.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -41,7 +41,7 @@ test("o2747 #12: Badges over heads shows on only when badges and emblems are bot
 	sw:Click()
 	eq(sw.on, true, "a click from the half state turns both on")
 	eq(r.W.db.emblems ~= false and r.W.db.plates ~= false, true)
-	-- Moved from r34 c3 (HUNT-73): /wuber emblem mine off|on moves the open Settings switch at once
+	-- Moved from r34 c3 (HUNT-73): /wappi emblem mine off|on moves the open Settings switch at once
 	local myEmblem = r.W.UI.settings.controls.myEmblem
 	ok(myEmblem, "mine row exists")
 	eq(myEmblem.on, true, "mine switch starts on")

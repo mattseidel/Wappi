@@ -9,7 +9,7 @@ local function home(spot)
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	T.goOnline(d)
 	w:advance(5)
-	local r = T.rider(w, T.TESTCHAR, { spot = spot, screenW = 1365, screenH = 768, saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { spot = spot, screenW = 1365, screenH = 768, saved = { Wappi = { coach = false } } })
 	w:advance(15)
 	local W = r.W
 	local MIA = T.ANITA

@@ -31,7 +31,7 @@ return {
 	data = function(g)
 		local d, W = g.data or {}, g.W
 		W.SetAdvanced(d.advanced == true)
-		-- (the Simple view shows this page to a Warlock with a crew, else "Sell summons with Wuber")
+		-- (the Simple view shows this page to a Warlock with a crew, else "Sell summons with Wappi")
 		W.Char().crew = { { name = "Mia Runner", role = "helper", app = false }, { name = "Nia Walker", role = "helper", app = false } }
 		W.Bounty.Demand = function() return d.demand or {} end
 		W.BusyZones.Summary = function() return d.asked end

@@ -3,7 +3,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local DRIVER, RIDER = "Ana Smith", "Wuber TestCharacter"
+local DRIVER, RIDER = "Ana Smith", "Wappi TestCharacter"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local function scene()
@@ -17,7 +17,7 @@ local function scene()
 	w:advance(9)
 	local DR = d.W.Drive
 	local c = DR.customers[key(RIDER)]
-	ok(c and c.wuberRide, "the driver took the Wuber ride")
+	ok(c and c.wappiRide, "the driver took the Wappi ride")
 	local toasts = {}
 	local toast = r.W.UI.Toast
 	r.W.UI.Toast = function(text, ...)
@@ -90,7 +90,7 @@ test("gift ride: the big button's Skip reads Gift ride once the ride is under wa
 	d.W.db.advanced = true
 	d.W.Fire("SETTINGS", "advanced")
 	w:advance(2)
-	local function mini() return d.env.WuberDriveMini end
+	local function mini() return d.env.WappiDriveMini end
 	ok(mini() and mini():IsShown(), "the small console is up")
 	eq(Dr.PillKind(), "skip", "not under way yet: Skip")
 	ok(mini().skip:IsShown(), "the driving bar has Skip")
@@ -106,7 +106,7 @@ test("gift ride: the big button's Skip reads Gift ride once the ride is under wa
 	local con = Dr.ui.console
 	ok(con.skip:IsVisible(), "the window's pill")
 	eq(con.skip.label:GetText(), "Gift ride", "the window's word")
-	d.env.WuberFrame:Hide()
+	d.env.WappiFrame:Hide()
 	w:advance(2)
 	d:clickOn(mini().gift)
 	w:advance(2)
@@ -142,7 +142,7 @@ test("gift ride: gifted before the summon, the rider is told and no trade is eve
 	ok(DR.GiftRide(s.c), "gifted")
 	w:advance(3)
 	local ride = r.W.ride
-	eq(ride.gifted, true, "the rider's Wuber got the mark")
+	eq(ride.gifted, true, "the rider's Wappi got the mark")
 	eq(ride.price, 0, "nothing to pay")
 	ok(told(s), "the rider is told")
 	summoning(s)
@@ -189,7 +189,7 @@ test("gift ride: gifted after arriving, the rider's ride ends with no reminder",
 	T.clean(w)
 end)
 
-test("gift ride: the driver's Wuber whispers nothing of its own for a gift", function()
+test("gift ride: the driver's Wappi whispers nothing of its own for a gift", function()
 	local s = scene()
 	local w, DR = s.w, s.DR
 	local function chats() return #w:whispersTo(RIDER) end

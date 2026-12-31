@@ -1,4 +1,4 @@
--- The minimap icon dodges the floating big button (WuberDriveButton) the moment the button is placed. The icon sits
+-- The minimap icon dodges the floating big button (WappiDriveButton) the moment the button is placed. The icon sits
 -- in the same layer as the button and may be drawn over it, so where the two meet the
 -- icon covers part of the button's face: at size 2.2 on a 1920x1080 game window the floating button reaches the
 -- minimap's rim. The icon looked for a clear place only on the DRIVE and FOLD events and 0.6 s after them, so for a
@@ -30,7 +30,7 @@ test("minimap icon: dodges the big button as soon as it floats over the icon's p
 	w:advance(1)
 	W.UI.SelectTab("Drive")
 	w:advance(1)
-	local mm, btn = env.WuberMinimapButton, env.WuberDriveButton
+	local mm, btn = env.WappiMinimapButton, env.WappiDriveButton
 	ok(mm and mm:IsVisible(), "the minimap icon shows")
 	-- the floating button's saved place: the top right, its right end on the icon's usual place (215 degrees)
 	W.db.drive.button.pos = { "TOPRIGHT", "TOPRIGHT", -60, 0 }
@@ -50,7 +50,7 @@ test("minimap icon: dodges the big button as soon as it floats over the icon's p
 	local mb = rect(mm)
 	ok(meet(bb, { 1748, 1780, 928, 960 }), "the test's set-up: the button covers the icon's usual place (button " .. fmt(bb) .. ")")
 	ok(not meet(mb, bb), "the icon " .. fmt(mb) .. " is clear of the floating button " .. fmt(bb))
-	local mini = env.WuberDriveMini
+	local mini = env.WappiDriveMini
 	if mini and mini:IsVisible() then
 		local nb = rect(mini)
 		ok(not meet(mb, nb), "the icon " .. fmt(mb) .. " is clear of the button's console " .. fmt(nb))

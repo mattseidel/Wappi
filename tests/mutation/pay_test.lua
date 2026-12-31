@@ -41,7 +41,7 @@ local function refused(DR, who, reason)
 	eq(why, reason, "the reason the driver sees")
 end
 
--- guards Wuber/Drive/AutoReply.lua:256 (mutation run 2765, mutant 1622: return -> nil)
+-- guards Wappi/Drive/AutoReply.lua:256 (mutation run 2765, mutant 1622: return -> nil)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation pay: no auto-reply while the game refuses addon invites, and the reason says so", function()
 	local w, a, DR = openOrgDriver()
@@ -55,7 +55,7 @@ test("mutation pay: no auto-reply while the game refuses addon invites, and the 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:285 (mutation run 2765, mutant 16162: return -> nil)
+-- guards Wappi/Drive/AutoReply.lua:285 (mutation run 2765, mutant 16162: return -> nil)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation pay: no auto-reply when the group is already full, and the reason says so", function()
 	local w, a, DR = openOrgDriver()
@@ -66,7 +66,7 @@ test("mutation pay: no auto-reply when the group is already full, and the reason
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:280 (mutation run 2765, mutant 18984: return -> nil)
+-- guards Wappi/Drive/AutoReply.lua:280 (mutation run 2765, mutant 18984: return -> nil)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation pay: no auto-reply while invites are paused, and the reason says so", function()
 	local w, a, DR = openOrgDriver()
@@ -79,7 +79,7 @@ test("mutation pay: no auto-reply while invites are paused, and the reason says 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:308 (mutation run 2765, mutant 13939: return -> nil)
+-- guards Wappi/Drive/AutoReply.lua:308 (mutation run 2765, mutant 13939: return -> nil)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation pay: a blocked player is never whispered, and the reason says so", function()
 	local w, a, DR = openOrgDriver()
@@ -91,7 +91,7 @@ test("mutation pay: a blocked player is never whispered, and the reason says so"
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:321 (mutation run 2765, mutant 4222: return -> nil)
+-- guards Wappi/Drive/AutoReply.lua:321 (mutation run 2765, mutant 4222: return -> nil)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation pay: someone already whispered back is not whispered again within the hour", function()
 	local w, a, DR = openOrgDriver()
@@ -107,7 +107,7 @@ test("mutation pay: someone already whispered back is not whispered again within
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/AutoReply.lua:225 (mutation run 2765, mutant 9931: return -> nil)
+-- guards Wappi/Drive/AutoReply.lua:225 (mutation run 2765, mutant 9931: return -> nil)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation pay: no auto-reply once the hourly whisper limit is reached, and the reason says so", function()
 	local w, a, DR = openOrgDriver()
@@ -121,7 +121,7 @@ test("mutation pay: no auto-reply once the hourly whisper limit is reached, and 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Trade.lua:180 (mutation run 2765, mutant 8402: swap or->and)
+-- guards Wappi/Drive/Trade.lua:180 (mutation run 2765, mutant 8402: swap or->and)
 -- guard: passes on main by design; proven to fail with the line broken
 test("mutation pay: a stranger's gold in a trade is booked under their name, or ? when the name is unknown", function()
 	local w, a, DR = openOrgDriver()
@@ -137,9 +137,9 @@ test("mutation pay: a stranger's gold in a trade is booked under their name, or 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:326 (mutation run 2765, mutant 9994: cmp >-><=)
+-- guards Wappi/Drive/Commands.lua:326 (mutation run 2765, mutant 9994: cmp >-><=)
 -- guard: passes on main by design; proven to fail with the line broken
-test("mutation pay: /wuber drive paid books what is still owed, else the rider's own price", function()
+test("mutation pay: /wappi drive paid books what is still owed, else the rider's own price", function()
 	local w, a, DR = openOrgDriver()
 	local seen, owed = {}, 0
 	local c = { name = "Dan Miller", key = key("Dan Miller"), price = 12345 }

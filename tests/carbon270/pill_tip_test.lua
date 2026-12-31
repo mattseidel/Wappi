@@ -4,20 +4,20 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local Daylight = dofile(T.dir .. "/lib/fakes_daylight.lua")
 
-local DRIVER, RIDER = "Ana Smith", "Wuber TestCharacter"
+local DRIVER, RIDER = "Ana Smith", "Wappi TestCharacter"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local SKIP = {
 	"Skip this rider",
-	"Takes Wuber off your list.",
-	"No whisper, no charge. If they use Wuber, they see you can't take the ride. They can ask again.",
+	"Takes Wappi off your list.",
+	"No whisper, no charge. If they use Wappi, they see you can't take the ride. They can ask again.",
 	"Shift-click: skip and block them.",
 }
 local GIFT = {
 	"Gift this ride",
-	"Wuber pays no fare for this ride.",
-	"No pay reminder, nobody is blocked. If they use Wuber, they're told you gifted it.",
-	"Adds no earnings. If they use Wuber, it can still count toward your rank.",
+	"Wappi pays no fare for this ride.",
+	"No pay reminder, nobody is blocked. If they use Wappi, they're told you gifted it.",
+	"Adds no earnings. If they use Wappi, it can still count toward your rank.",
 }
 
 local TL = dofile(T.dir .. "/../tools/preview/textlayout.lua")
@@ -38,7 +38,7 @@ local function scene(scale)
 	w:advance(2)
 	local DR = d.W.Drive
 	local c = DR.customers[key(RIDER)]
-	ok(c and c.wuberRide, "the driver took the Wuber ride")
+	ok(c and c.wappiRide, "the driver took the Wappi ride")
 	H.textMetrics = TL -- the shipped fonts' widths, so the card wraps as in game (put back by done)
 	return { w = w, d = d, r = r, DR = DR, c = c }
 end
@@ -49,7 +49,7 @@ local function hover(s, pill)
 	s.w:advance(1)
 	eq(s.d:hoverOn(pill), pill, "nothing covers the pill")
 	s.w:advance(1)
-	local card = s.d.env.WuberTip
+	local card = s.d.env.WappiTip
 	ok(card and card:IsShown() and s.d.W.Theme.TipOwner() == pill, "its card is up")
 	local out = {}
 	for _, fs in ipairs(card.shown) do out[#out + 1] = fs:GetText() end
@@ -78,9 +78,9 @@ end
 
 local function both(s, want, label, where, miniField)
 	local d, Dr = s.d, s.d.W.Driver
-	d.env.WuberFrame:Hide()
+	d.env.WappiFrame:Hide()
 	s.w:advance(2)
-	local mini = d.env.WuberDriveMini
+	local mini = d.env.WappiDriveMini
 	local mbtn = mini[miniField or "skip"]
 	ok(mbtn and mbtn:IsShown(), where .. ": driving bar icon button is shown")
 	local got, card = hover(s, mbtn)
@@ -114,7 +114,7 @@ for _, scale in ipairs({ 1.0, 2.2 }) do
 	end)
 end
 
-test("pill tip: a gifted ride adds no earnings and no ride count, and a Wuber rider's arrival counts for the rank", function()
+test("pill tip: a gifted ride adds no earnings and no ride count, and a Wappi rider's arrival counts for the rank", function()
 	local s = scene(1)
 	local n = s.d.W.Drive.RankCount()
 	s.DR.SetState(s.c, "summoning")

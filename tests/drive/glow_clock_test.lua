@@ -270,7 +270,7 @@ test("glow clock: Drive.Net's existing 5 s clock drives the road clock (no timer
 	end
 	local used = d.W.GLOW.NOVA_SECS - g(d).nova
 	ok(used >= 20 and used <= 30, "about 30 s of road time from the existing clock (" .. tostring(used) .. ")")
-	local src = io.open("Wuber/Drive/Glow.lua"):read("*a")
+	local src = io.open("Wappi/Drive/Glow.lua"):read("*a")
 	ok(not src:find("OnUpdate", 1, true), "no OnUpdate in Drive/Glow.lua")
 	ok(not src:find("W.Every", 1, true) and not src:find("C_Timer", 1, true) and not src:find("W.After", 1, true), "no timer of its own")
 	T.clean(w)

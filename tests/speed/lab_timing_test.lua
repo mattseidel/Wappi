@@ -1,12 +1,12 @@
--- tests/speed/lab_timing_test.lua (job 2749, step 4): Wuber Lab's Auto check has a TIMING PASS (lab/WuberLab/AutoSpeed.lua).
--- For each screen change it saves the Lua ms of the call, the worst frame in the next second and Wuber's memory before/after
--- in WuberLabDB.autoCheck.speed; tools/labreport.js prints them (lab/tools/test/labreport.test.js). It sends nothing and leaves WuberDB as it was.
+-- tests/speed/lab_timing_test.lua (job 2749, step 4): Wappi Lab's Auto check has a TIMING PASS (lab/WappiLab/AutoSpeed.lua).
+-- For each screen change it saves the Lua ms of the call, the worst frame in the next second and Wappi's memory before/after
+-- in WappiLabDB.autoCheck.speed; tools/labreport.js prints them (lab/tools/test/labreport.test.js). It sends nothing and leaves WappiDB as it was.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-if not H.exists(LAB_DIR .. "/WuberLab.toc") then
-	test("speed lab: Wuber Lab not found (skipped)", function() end)
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+if not H.exists(LAB_DIR .. "/WappiLab.toc") then
+	test("speed lab: Wappi Lab not found (skipped)", function() end)
 	return
 end
 
@@ -41,7 +41,7 @@ local function sentBy(w, name)
 end
 
 local function labClient(w)
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wuber", "WuberLab" },
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", money = 100000, addons = { "Wappi", "WappiLab" },
 		screenW = 1920, screenH = 1080 })
 	T.settle(w)
 	-- the tour's camera: a shot is a quiet call, the game says it was saved a moment later
@@ -50,21 +50,21 @@ local function labClient(w)
 end
 
 local function withLab(fn)
-	local before = H.ADDONS.WuberLab
-	H.ADDONS.WuberLab = LAB_DIR
+	local before = H.ADDONS.WappiLab
+	H.ADDONS.WappiLab = LAB_DIR
 	local good, err = pcall(fn)
-	H.ADDONS.WuberLab = before
+	H.ADDONS.WappiLab = before
 	if not good then error(err, 0) end
 end
 
-test("speed lab: the Auto check's timing pass saves a row per screen change (ms, worst frame, memory), sends nothing, leaves WuberDB as it was", function()
+test("speed lab: the Auto check's timing pass saves a row per screen change (ms, worst frame, memory), sends nothing, leaves WappiDB as it was", function()
 	withLab(function()
 		local w = T.newWorld()
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 		local c = labClient(w)
-		local L = c.ns.WuberLab
+		local L = c.ns.WappiLab
 		local out = {}
-		serialize(c.env.WuberDB, out)
+		serialize(c.env.WappiDB, out)
 		local dbBefore = table.concat(out)
 		local sent = sentBy(w, "Anita Lift")
 		local started, why = L.AutoStart({ words = { "a_speed" } })
@@ -74,7 +74,7 @@ test("speed lab: the Auto check's timing pass saves a row per screen change (ms,
 			w:advance(1)
 		end
 		ok(not L.AutoRunning(), "the Auto check ended")
-		local saved = c.env.WuberLabDB.autoCheck
+		local saved = c.env.WappiLabDB.autoCheck
 		ok(saved and saved.speed, "the run saved a speed table")
 		local rows, byId = saved.speed.rows, {}
 		for _, r in ipairs(rows) do byId[r.id] = r end
@@ -100,24 +100,24 @@ test("speed lab: the Auto check's timing pass saves a row per screen change (ms,
 		ok(st("unfold").fits, "control: the window has room to unfold here")
 		eq(st("unfold").unfolded, true, "unfold (the fold button): the window is unfolded")
 		eq(st("fold").unfolded, false, "fold (the fold button again): the window is folded")
-		ok(type(saved.speed.startKB) == "number" and saved.speed.startKB >= 0, "Wuber's memory at the start")
-		ok(type(saved.speed.endKB) == "number" and saved.speed.endKB >= 0, "Wuber's memory at the end")
+		ok(type(saved.speed.startKB) == "number" and saved.speed.startKB >= 0, "Wappi's memory at the start")
+		ok(type(saved.speed.endKB) == "number" and saved.speed.endKB >= 0, "Wappi's memory at the end")
 		eq(sentBy(w, "Anita Lift") - sent, 0, "nothing sent: no chat, no addon message")
 		out = {}
-		serialize(c.env.WuberDB, out)
-		eq(table.concat(out), dbBefore, "WuberDB after the timing pass")
+		serialize(c.env.WappiDB, out)
+		eq(table.concat(out), dbBefore, "WappiDB after the timing pass")
 		T.clean(w)
 	end)
 end)
 
 -- (12 Dec 2026) an open of the tour's window took 4 s in one script in the real game and nothing said where: the pass now
--- times Wuber's own calls inside each change
-test("speed lab: the timing pass says where each change's time went (its parts), counts Wuber's strings and leaves no function wrapped", function()
+-- times Wappi's own calls inside each change
+test("speed lab: the timing pass says where each change's time went (its parts), counts Wappi's strings and leaves no function wrapped", function()
 	withLab(function()
 		local w = T.newWorld()
 		w:addClient("Mia Runner", { spot = "Undercity", class = "WARLOCK" })
 		local c = labClient(w)
-		local L, W = c.ns.WuberLab, c.W
+		local L, W = c.ns.WappiLab, c.W
 		-- the fake's profile clock stands still inside one script: here every reading is a quarter of a millisecond on
 		local tick = 0
 		c.env.debugprofilestop = function() tick = tick + 0.25 return tick end
@@ -129,7 +129,7 @@ test("speed lab: the timing pass says where each change's time went (its parts),
 			w:advance(1)
 		end
 		ok(not L.AutoRunning(), "the Auto check ended")
-		local speed = c.env.WuberLabDB.autoCheck and c.env.WuberLabDB.autoCheck.speed
+		local speed = c.env.WappiLabDB.autoCheck and c.env.WappiLabDB.autoCheck.speed
 		ok(speed, "the run saved a speed table")
 		local byId = {}
 		for _, r in ipairs(speed.rows) do byId[r.id] = r end
@@ -140,9 +140,9 @@ test("speed lab: the timing pass says where each change's time went (its parts),
 			"open1 names the zoom and the redraw among its parts: " .. tostring(open1.parts))
 		ok(type(close1.parts) == "string" and close1.parts:find("ZoomOut %d"), "close1 names the zoom out: " .. tostring(close1.parts))
 		ok(not tostring(close1.parts):find("ZoomIn"), "close1 has no zoom in")
-		ok(type(speed.texts) == "number" and speed.texts > 100, "Wuber's strings are counted: " .. tostring(speed.texts))
+		ok(type(speed.texts) == "number" and speed.texts > 100, "Wappi's strings are counted: " .. tostring(speed.texts))
 		local after = { W.UI.RefreshNow, W.Theme.Animate.ZoomIn, W.Theme.Animate.ZoomOut, W.Sound, W.Fire, W.UI.Fold.Apply, W.Theme.RefreshTextUnder }
-		for i = 1, #before do ok(after[i] == before[i], "function " .. i .. " of Wuber's is the one it was before the pass") end
+		for i = 1, #before do ok(after[i] == before[i], "function " .. i .. " of Wappi's is the one it was before the pass") end
 		T.clean(w)
 	end)
 end)
@@ -152,7 +152,7 @@ test("speed lab: the timing pass is an Auto check screen only (the photo tour an
 	withLab(function()
 		local w = T.newWorld()
 		local c = labClient(w)
-		local L = c.ns.WuberLab
+		local L = c.ns.WappiLab
 		for _, s in ipairs(L.PHOTO_SCREENS) do ok(s.id ~= "a_speed", "the photo tour does not list a_speed") end
 		local listed = false
 		for _, s in ipairs(L.AutoScreens()) do if s.id == "a_speed" then listed = true end end
@@ -163,7 +163,7 @@ test("speed lab: the timing pass is an Auto check screen only (the photo tour an
 			w:advance(1)
 		end
 		eq(L.speedRows, nil, "a plain tour times nothing")
-		eq(c.env.WuberLabDB.autoCheck, nil, "a plain tour saves no Auto check")
+		eq(c.env.WappiLabDB.autoCheck, nil, "a plain tour saves no Auto check")
 		T.clean(w)
 	end)
 end)

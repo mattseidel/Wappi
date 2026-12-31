@@ -1,4 +1,4 @@
--- Wuber Eats E3, the order limits (EATS in Wuber/Eats/Net.lua, used by Wuber/Eats/Order.lua): one live order per buyer,
+-- Wappi Eats E3, the order limits (EATS in Wappi/Eats/Net.lua, used by Wappi/Eats/Order.lua): one live order per buyer,
 -- EATS.CANCEL_WAIT after the buyer's own cancel, at most EATS.ORDERS_PER_10MIN orders in 10 minutes, at most
 -- EATS.WAITING_PER_MAGE orders waiting on one Mage (the next one is told "busy"), and after orders to EATS.SILENT_MAGES
 -- different Mages with no answer: "Orders aren't getting through on this client", with nothing ever resent.

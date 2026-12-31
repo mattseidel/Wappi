@@ -15,7 +15,7 @@ local PROBES = {
 		get = function(W) return W.db.thankSellers ~= false end },
 	{ key = "acceptSeller", sec = "riding", adv = true, kind = "toggle", -- OFF by default
 		get = function(W) return W.db.acceptSeller == true end },
-	{ key = "eatsOff", sec = "riding", adv = false, kind = "toggle", -- (2.6.0) Wuber Eats: on/off, on by default
+	{ key = "eatsOff", sec = "riding", adv = false, kind = "toggle", -- (2.6.0) Wappi Eats: on/off, on by default
 		get = function(W) return W.db.eatsOff ~= true end },
 	{ key = "eatsMark", sec = "riding", adv = false, kind = "toggle", onlyChanged = true, -- (2.7.7) Show when Mages are delivering, on by default (not for Mages)
 		prep = function(W) W.db.eatsMark = false end,
@@ -102,8 +102,8 @@ local PROBES = {
 	{ key = "drive.takeTurns", sec = "driving", adv = true, kind = "toggle",
 		prep = function(W) W.Drive.SetOpt("chooseCaster", true) end, -- (the row is there only while the captain chooses who summons)
 		get = function(W) return W.Drive.Opt("takeTurns") == true end },
-	{ key = "drive.wuberHourAuto", sec = "driving", adv = true, kind = "toggle",
-		get = function(W) local ch = W.Char(); return (ch and ch.wuberHourAuto == true) or W.Drive.WuberHourOptedIn() == true end },
+	{ key = "drive.wappiHourAuto", sec = "driving", adv = true, kind = "toggle",
+		get = function(W) local ch = W.Char(); return (ch and ch.wappiHourAuto == true) or W.Drive.WappiHourOptedIn() == true end },
 	{ key = "drive.autoReply", sec = "driving", adv = true, kind = "toggle",
 		get = function(W) return W.Drive.opts().autoReply == true end },
 	{ key = "drive.answerPortals", sec = "driving", adv = true, kind = "toggle",
@@ -176,7 +176,7 @@ local PROBES = {
 		end },
 	{ key = "drive.busyWhisper", sec = "driving", adv = true, kind = "segmented", alt = "none",
 		get = function(W) return W.Drive.WhisperChoice("busyWhisper") end },
-	{ key = "drive.mailWhisper", sec = "driving", adv = true, kind = "segmented", alt = "wuber",
+	{ key = "drive.mailWhisper", sec = "driving", adv = true, kind = "segmented", alt = "wappi",
 		get = function(W) return W.Drive.WhisperChoice("mailWhisper") end },
 	{ key = "drive.lowShards", sec = "driving", adv = true, kind = "slider", alt = 6,
 		get = function(W) return W.Drive.opts().lowShards or 3 end,
@@ -208,7 +208,7 @@ local PROBES = {
 	{ key = "drive.onScreen", sec = "driving", adv = true, kind = "segmented", alt = "always",
 		get = function(W)
 			local b = W.db.drive.button
-			if b.shown == false then return "wuber" end
+			if b.shown == false then return "wappi" end
 			return b.keepClosed == true and "always" or "waiting"
 		end },
 	{ key = "drive.bell", sec = "driving", adv = true,
@@ -287,7 +287,7 @@ local PROBES = {
 		prep = function(W) W.db.glowOthers = false end,
 		get = function(W) return W.db.glowOthers ~= false end },
 	{ key = "nameplates", sec = "sound", adv = false,
-		skip = "game CVar button: turns on WoW friendly nameplates CVar, not a Wuber saved setting" },
+		skip = "game CVar button: turns on WoW friendly nameplates CVar, not a Wappi saved setting" },
 
 	-- This window (Simple)
 	{ key = "advanced", sec = "window", adv = false, kind = "toggle",
@@ -375,7 +375,7 @@ end
 -- (3.0.0) a row that stands only while it is changed: put back, it is gone the next time Settings opens
 local function gone(p, ctl)
 	if not p.onlyChanged then return false end
-	ok(not (ctl and ctl:IsVisible()), p.key .. ": (d) back at what Wuber does by itself, its row is gone")
+	ok(not (ctl and ctl:IsVisible()), p.key .. ": (d) back at what Wappi does by itself, its row is gone")
 	return true
 end
 

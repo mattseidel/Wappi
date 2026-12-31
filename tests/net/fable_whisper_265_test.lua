@@ -44,7 +44,7 @@ local function sentTo(w, from, target, kind, since)
 	local n = 0
 	for i = (since or 0) + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == from and e.prefix == "WUBER" and e.chatType == "WHISPER" and e.result == 0 and e.target == target
+		if e.from == from and e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.result == 0 and e.target == target
 			and (e.text == kind or e.text:find("^" .. kind .. "~")) then
 			n = n + 1
 		end
@@ -81,7 +81,7 @@ test("fable M5: a returning rider whose saved drivers are online but not driving
 	local helpers = { "Helo Driver", "Helt Driver", "Heth Driver" }
 	for _, n in ipairs(helpers) do w:addBot(n, { spot = SPOT }) end
 	T.settle(w)
-	r.env.WuberHelperData = helperData(r, helpers)
+	r.env.WappiHelperData = helperData(r, helpers)
 	r.W.Mod("Net.Discovery").loadHelperList()
 	local isHelper = {}
 	for _, n in ipairs(helpers) do isHelper[n] = true end
@@ -265,7 +265,7 @@ test("fable M12: one 'driver' whose tables name 40 drivers nobody else has heard
 	local r = tRider(w, { "Lia Teller" })
 	T.settle(w)
 	T.goOnline(lia)
-	-- (her table names forty "drivers": real players who run no Wuber never bounce, so nothing ever catches them)
+	-- (her table names forty "drivers": real players who run no Wappi never bounce, so nothing ever catches them)
 	local fakes = {}
 	for i = 1, 40 do
 		fakes[i] = "Fak" .. string.char(97 + (i % 26)) .. string.char(97 + math.floor(i / 26)) .. " Name"

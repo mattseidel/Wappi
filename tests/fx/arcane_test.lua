@@ -5,7 +5,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local MEDIA = T.dir .. "/../Wuber/Media/fx/"
+local MEDIA = T.dir .. "/../Wappi/Media/fx/"
 local GUTTER = 2
 
 -- name = { w, h, cell width, cell height, columns, frames }
@@ -133,7 +133,7 @@ test("arcane fx: soul shard and summon circle stay modest (under 7 MB of TGA)", 
 	ok(total < 7 * 1024 * 1024, "arcane sheets total " .. total .. " bytes")
 end)
 
-test("arcane fx: the fake game finds every sheet as Wuber media (and flags a wrong name)", function()
+test("arcane fx: the fake game finds every sheet as Wappi media (and flags a wrong name)", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w)
@@ -142,11 +142,11 @@ test("arcane fx: the fake game finds every sheet as Wuber media (and flags a wro
 	local names = {}
 	for _, n in ipairs(ORDER) do names[#names + 1] = n end
 	for _, n in ipairs(names) do
-		local p = "Interface\\AddOns\\Wuber\\Media\\fx\\" .. n
+		local p = "Interface\\AddOns\\Wappi\\Media\\fx\\" .. n
 		eq(tex:SetTexture(p), true, n .. " loads")
 		eq(w.missingFiles[p], nil, n .. " not missing")
 	end
-	local bad = "Interface\\AddOns\\Wuber\\Media\\fx\\no_such_arcane_sheet"
+	local bad = "Interface\\AddOns\\Wappi\\Media\\fx\\no_such_arcane_sheet"
 	eq(tex:SetTexture(bad), false, "a wrong name does not load")
 	w.missingFiles[bad] = nil
 	T.clean(w)

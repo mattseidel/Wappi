@@ -9,11 +9,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 node_modules/
-.wuber-status.txt
+.wappi-status.txt
 lab/out/
 _site/
 # added to the Streamer Kit zip from brand/ (tools/build-streamer-kit.py); never a second copy in the repository
-streamer-kit/overlay/wuber-logo.png
+streamer-kit/overlay/wappi-logo.png
 # written by streamer-kit/advanced/obs/set-kit-folder.ps1 on the streamer's own PC
 streamer-kit/advanced/obs/*-READY.json
 # saved by the masks editor on the streamer's own PC

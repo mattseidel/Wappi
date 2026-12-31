@@ -1,5 +1,5 @@
 -- docs/translations-270/check.lua
--- Validates all 9 Wuber 2.7.0 translation files in Lua 5.1:
+-- Validates all 9 Wappi 2.7.0 translation files in Lua 5.1:
 --   1. Clean load via dofile() returning a table
 --   2. Exact English key coverage (WORDS-270.md + STOWAWAYS-WORLD-270.md sec 1)
 --   3. Exact placeholder order (%s, %d, %%, |cXXXXXXXX, |r, |T...|t)
@@ -16,7 +16,7 @@ local EXPECTED_KEYS = {
   { key = "Fill my flight map", src = "WORDS-270 #6" },
   { key = "All %d flight paths. Nice one!", src = "WORDS-270 #7" },
   { key = "Flight map %d of %d · %d Stowaways out today", src = "WORDS-270 #8" },
-  { key = "Open any flight map and Wuber starts counting", src = "WORDS-270 #9" },
+  { key = "Open any flight map and Wappi starts counting", src = "WORDS-270 #9" },
   { key = "Explore", src = "WORDS-270 #10" },
   { key = "Flight map", src = "WORDS-270 #11" },
   { key = "%s: counted", src = "WORDS-270 #12" },
@@ -28,7 +28,7 @@ local EXPECTED_KEYS = {
   { key = "Nobody summons there right now", src = "WORDS-270 #18" },
   { key = "Get me there", src = "WORDS-270 #19" },
   { key = "Pin a bounty", src = "WORDS-270 #20" },
-  { key = "Wuber counts your flight paths when you open a flight map. Nothing is sent.", src = "WORDS-270 #21" },
+  { key = "Wappi counts your flight paths when you open a flight map. Nothing is sent.", src = "WORDS-270 #21" },
   { key = "Got one of these already? Open the flight map there and it's ticked off.", src = "WORDS-270 #22" },
   { key = "%s: a flight path and %s, %s. One trip, two wins.", src = "WORDS-270 #23" },
   { key = "On your own", src = "WORDS-270 #24" },
@@ -49,7 +49,7 @@ local EXPECTED_KEYS = {
   { key = "On your own: fly to %s, about %s, then ride at least %s.", src = "WORDS-270 #39" },
   { key = "By summon: %s, usually about %s.", src = "WORDS-270 #40" },
   { key = "My time is worth", src = "WORDS-270 #41" },
-  { key = "What an hour of your time is worth, in gold. Wuber uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like.", src = "WORDS-270 #42" },
+  { key = "What an hour of your time is worth, in gold. Wappi uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like.", src = "WORDS-270 #42" },
   { key = "Flight map card", src = "WORDS-270 #43" },
   { key = "Shows the flight paths you're missing and who can summon you there. Nothing is sent.", src = "WORDS-270 #44" },
   { key = "Stowaways", src = "WORDS-270 #45" },
@@ -109,8 +109,8 @@ local EXPECTED_KEYS = {
   { key = "\"Scenic route it is.\"", src = "WORDS-270 #100" },
   { key = "\"Five more minutes.\"", src = "WORDS-270 #101" },
   { key = "\"What day is it?\"", src = "WORDS-270 #102" },
-  { key = "Know where you're going? Type /wuber tanaris or /ride booty bay.", src = "WORDS-270 #103" },
-  { key = "What's new in Wuber 2.7", src = "WORDS-270 #105" },
+  { key = "Know where you're going? Type /wappi tanaris or /ride booty bay.", src = "WORDS-270 #103" },
+  { key = "What's new in Wappi 2.7", src = "WORDS-270 #105" },
   { key = "Explore: see the flight paths you're missing, who can summon you there, and whether the fare is worth your time.", src = "WORDS-270 #106" },
   { key = "Stowaways: little portal creatures turn up around the world each day. Find one, win its game, add it to your Passenger list.", src = "WORDS-270 #107" },
   { key = "Exit the game completely and start it again once: this update adds new files.", src = "WORDS-270 #108" },

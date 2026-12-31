@@ -1,4 +1,4 @@
--- Mutation guard tests for Wuber/UI/Driver/Raid.lua (Batch 4).
+-- Mutation guard tests for Wappi/UI/Driver/Raid.lua (Batch 4).
 -- Each test guards one or more unprotected lines against player-visible promises.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -58,8 +58,8 @@ local function setupRaidUI(opts)
 	return w, a, W, DR, function() return sidePane end
 end
 
--- guards Wuber/UI/Driver/Raid.lua:105 (local name = nil: + button loses target name and fails to queue)
--- guards Wuber/UI/Driver/Raid.lua:112 (drop statement: + button queues without confirming toast)
+-- guards Wappi/UI/Driver/Raid.lua:105 (local name = nil: + button loses target name and fails to queue)
+-- guards Wappi/UI/Driver/Raid.lua:112 (drop statement: + button queues without confirming toast)
 test("mutation b4 ui driver raid: clicking + on a Not here row queues that raider and toasts confirmation", function()
 	local w, a, W, DR = setupRaidUI({
 		queue = 0,
@@ -90,7 +90,7 @@ test("mutation b4 ui driver raid: clicking + on a Not here row queues that raide
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:109 (cmp ==->~=: failed RaidAdd shows success toast instead of warning)
+-- guards Wappi/UI/Driver/Raid.lua:109 (cmp ==->~=: failed RaidAdd shows success toast instead of warning)
 test("mutation b4 ui driver raid: clicking + when RaidAdd rejects shows the warning reason", function()
 	local w, a, W, DR = setupRaidUI({
 		queue = 0,
@@ -117,7 +117,7 @@ test("mutation b4 ui driver raid: clicking + when RaidAdd rejects shows the warn
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:110 (swap or->and: failed RaidAdd without reason drops fallback text)
+-- guards Wappi/UI/Driver/Raid.lua:110 (swap or->and: failed RaidAdd without reason drops fallback text)
 test("mutation b4 ui driver raid: clicking + when RaidAdd rejects without reason falls back to Couldn't add", function()
 	local w, a, W, DR = setupRaidUI({
 		queue = 0,
@@ -142,7 +142,7 @@ test("mutation b4 ui driver raid: clicking + when RaidAdd rejects without reason
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:45 (swap and->or: malformed RaidWarlocks entry crashes RaidSummoners)
+-- guards Wappi/UI/Driver/Raid.lua:45 (swap and->or: malformed RaidWarlocks entry crashes RaidSummoners)
 test("mutation b4 ui driver raid: RaidSummoners ignores malformed RaidWarlocks entries", function()
 	local w, a, W, DR = setupRaidUI({ queue = 0 })
 	DR.RaidWarlocks = function()
@@ -159,7 +159,7 @@ test("mutation b4 ui driver raid: RaidSummoners ignores malformed RaidWarlocks e
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Driver/Raid.lua:53 (if cond negated: Summoners list skips valid keys or crashes on nil)
+-- guards Wappi/UI/Driver/Raid.lua:53 (if cond negated: Summoners list skips valid keys or crashes on nil)
 test("mutation b4 ui driver raid: RaidSummoners skips blank entries and returns chosen summoners", function()
 	local w, a, W, DR = setupRaidUI({ queue = 0 })
 	DR.RaidWarlocks = function() return { { key = "cal lock", name = "Cal Lock", shards = 4 } } end

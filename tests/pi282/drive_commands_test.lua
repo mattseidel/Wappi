@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-test("pi282 Drive.Commands: /wuber drive ad none does not try to post an advert", function()
+test("pi282 Drive.Commands: /wappi drive ad none does not try to post an advert", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)
@@ -20,7 +20,7 @@ test("pi282 Drive.Commands: /wuber drive ad none does not try to post an advert"
 		end
 	end
 
-	d:slash("/wuber drive ad none")
+	d:slash("/wappi drive ad none")
 	ok(d:said("Timed adverts are off."), "chat confirms timed adverts are off")
 	eq(advertTried, false, "turning timed adverts off should not try to post an advert")
 

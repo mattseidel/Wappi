@@ -4,7 +4,7 @@
 -- got_it_is_final in tests/hunt/known-elsewhere.tsv) is known and marked "whole promise, line not checked".
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local LUA = os.getenv("WUBER_LUA") or "lua5.1"
+local LUA = os.getenv("WAPPI_LUA") or "lua5.1"
 local base = T.dir .. "/out/sweep-known"
 
 local function slurp(path)

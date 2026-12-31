@@ -134,7 +134,7 @@ test('the three licences add up: payments summed, open time not tripled, a buyer
 	// the whole run: report and CSV written
 	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-'));
 	execFileSync(process.execPath, [path.join(__dirname, '..', 'tools', 'heatmap.js'), '--wtf', wtf, '--out', out, '--no-open']);
-	const html = fs.readFileSync(path.join(out, 'wuber-report.html'), 'utf8').replace(/\r\n/g, '\n'); // a CRLF checkout of the template
+	const html = fs.readFileSync(path.join(out, 'wappi-report.html'), 'utf8').replace(/\r\n/g, '\n'); // a CRLF checkout of the template
 	assert.ok(!html.includes('/*DATA*/null'), 'data embedded');
 	const json = JSON.parse(html.match(/const DATA = (\{.*?\});\n/)[1]);
 	assert.strictEqual(json.rides.length, 3);
@@ -143,7 +143,7 @@ test('the three licences add up: payments summed, open time not tripled, a buyer
 	assert.ok(csv[1].startsWith('2026-11-17,19:10,Tue,5.00,0.00,Dan Miller,Undercity,traded,'), csv[1]);
 });
 
-test('Wuber: requests are summed over the licences, rival drivers are the most any window saw', () => {
+test('Wappi: requests are summed over the licences, rival drivers are the most any window saw', () => {
 	const wtf = fs.mkdtempSync(path.join(os.tmpdir(), 'wtf-'));
 	const write = (lic, text) => {
 		const dir = path.join(wtf, 'Account', lic, 'SavedVariables');
@@ -158,7 +158,7 @@ test('Wuber: requests are summed over the licences, rival drivers are the most a
 		open: { '2026111719': 40 }, seen: { '2026111719': 60 },
 		wreq: { '2026111719': 2 }, rivals: { '2026111719': 5 },
 	}));
-	write('ACCOUNT#2', saved({ open: { '2026111719': 30 }, seen: { '2026111719': 60 } })); // a 1.4.0 log: no Wuber counts
+	write('ACCOUNT#2', saved({ open: { '2026111719': 30 }, seen: { '2026111719': 60 } })); // a 1.4.0 log: no Wappi counts
 	const m = H.merge(H.readLicences(wtf));
 	const h19 = m.hours.find((h) => h.key === '2026111719');
 	assert.strictEqual(h19.wreq, 6, 'each request reached one window: 4 + 2');
@@ -170,8 +170,8 @@ test('Wuber: requests are summed over the licences, rival drivers are the most a
 
 	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-'));
 	execFileSync(process.execPath, [path.join(__dirname, '..', 'tools', 'heatmap.js'), '--wtf', wtf, '--out', out, '--no-open']);
-	const html = fs.readFileSync(path.join(out, 'wuber-report.html'), 'utf8').replace(/\r\n/g, '\n'); // a CRLF checkout of the template
-	assert.ok(html.includes('id="wuber"') && html.includes('Wuber requests, by weekday and hour'), 'the Wuber requests heatmap');
+	const html = fs.readFileSync(path.join(out, 'wappi-report.html'), 'utf8').replace(/\r\n/g, '\n'); // a CRLF checkout of the template
+	assert.ok(html.includes('id="wappi"') && html.includes('Wappi requests, by weekday and hour'), 'the Wappi requests heatmap');
 	assert.ok(html.includes('id="rivals"') && html.includes('Rival drivers online, by weekday and hour'), 'the rival drivers heatmap');
 	const json = JSON.parse(html.match(/const DATA = (\{.*?\});\n/)[1]);
 	assert.strictEqual(json.hours.find((h) => h.key === '2026111719').wreq, 6);
@@ -183,7 +183,7 @@ test('the report page script is valid JavaScript, with real and demo data', () =
 	const script = template.match(/<script>([\s\S]*)<\/script>/)[1];
 	new vm.Script(script.replace('/*DATA*/null', JSON.stringify({ ...H.demo(), licences: [], generated: new Date().toISOString() })));
 	const d = H.demo();
-	assert.ok(d.hours.every((h) => h.wreq >= 0 && h.wdec <= h.wreq && h.rivals >= 0), 'demo hours carry Wuber counts');
+	assert.ok(d.hours.every((h) => h.wreq >= 0 && h.wdec <= h.wreq && h.rivals >= 0), 'demo hours carry Wappi counts');
 });
 
 test('a missing WTF folder says how to fix it', () => {
@@ -197,15 +197,15 @@ test('demo data makes a report', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Wuber 2.0: WuberDB.drive.log, with the old log beside it
+// Wappi 2.0: WappiDB.drive.log, with the old log beside it
 // ---------------------------------------------------------------------------
 
-// WuberDB the way the game writes it (only the parts the tool reads, plus noise)
-function wuberSaved(log, extra) {
+// WappiDB the way the game writes it (only the parts the tool reads, plus noise)
+function wappiSaved(log, extra) {
 	const lines = (list) => list.map((s, i) => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}", -- [${i + 1}]`).join('\n');
 	const map = (m) => Object.entries(m).map(([k, v]) => `["${k}"] = ${v},`).join('\n');
 	return `
-WuberDB = {
+WappiDB = {
 ["rides"] = {
 {
 ["dest"] = "Ratchet",
@@ -263,7 +263,7 @@ function account(wtf, name, files) {
 	for (const [file, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, file), text);
 }
 
-test('Wuber 2.0: reads WuberDB.drive.log and RitualRidesDB.log of every account without double counting', () => {
+test('Wappi 2.0: reads WappiDB.drive.log and RitualRidesDB.log of every account without double counting', () => {
 	const wtf = fs.mkdtempSync(path.join(os.tmpdir(), 'wtf-'));
 	const t1 = T(2026, 11, 17, 19, 10);
 	const t2 = T(2026, 11, 18, 20, 5);
@@ -273,7 +273,7 @@ test('Wuber 2.0: reads WuberDB.drive.log and RitualRidesDB.log of every account 
 	// Anita's account: imported (the same lines in both), then a ride after the import (6 fields) and one
 	// the old addon took before it was switched off (only in its log)
 	account(wtf, 'TESTACCT2K', {
-		'Wuber.lua': wuberSaved({
+		'Wappi.lua': wappiSaved({
 			rides: [old1, `${t3},60000,Eve Long,Undercity,t,50000`],
 			team: [`${t3},50000,Fay Reed,Undercity,farra way`],
 			asks: [ask1],
@@ -287,19 +287,19 @@ test('Wuber 2.0: reads WuberDB.drive.log and RitualRidesDB.log of every account 
 			wreq: { '2026111719': 2 }, rivals: { '2026111719': 3 },
 		}),
 	});
-	// Farra's account: Wuber only (took Fay's 5g)
+	// Farra's account: Wappi only (took Fay's 5g)
 	account(wtf, 'ACCOUNT#1', {
-		'Wuber.lua': wuberSaved({
+		'Wappi.lua': wappiSaved({
 			rides: [`${t3},50000,Fay Reed,Undercity,t,50000`],
 			open: { '2026111921': 45 }, seen: { '2026111921': 60 }, wreq: { '2026111921': 1 },
 		}),
 	});
-	// a rider's account: Wuber without a driver's log - not listed
-	account(wtf, 'ACCOUNT#2', { 'Wuber.lua': wuberSaved(null) });
+	// a rider's account: Wappi without a driver's log - not listed
+	account(wtf, 'ACCOUNT#2', { 'Wappi.lua': wappiSaved(null) });
 	const acc = H.readLicences(wtf);
 	assert.deepStrictEqual(acc.map((a) => a.licence).sort(), ['ACCOUNT#1', 'TESTACCT2K']);
 	const anita = acc.find((a) => a.licence === 'TESTACCT2K');
-	assert.deepStrictEqual(anita.from, ['Wuber', 'old log']);
+	assert.deepStrictEqual(anita.from, ['Wappi', 'old log']);
 	assert.strictEqual(anita.rides.length, 3, 'the copied line once, plus one from each log');
 	assert.strictEqual(anita.asks.length, 1, 'the copied ask once');
 	assert.strictEqual(anita.open['2026111719'], 50, 'the same window: not 50 + 50');
@@ -320,9 +320,9 @@ test('Wuber 2.0: reads WuberDB.drive.log and RitualRidesDB.log of every account 
 
 	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-'));
 	const said = execFileSync(process.execPath, [path.join(__dirname, '..', 'tools', 'heatmap.js'), '--wtf', wtf, '--out', out, '--no-open']).toString();
-	assert.ok(/TESTACCT2K: 3 rides.*\(Wuber \+ old log\)/.test(said), said);
-	const html = fs.readFileSync(path.join(out, 'wuber-report.html'), 'utf8').replace(/\r\n/g, '\n'); // a CRLF checkout of the template
-	assert.ok(html.includes('<title>Wuber earnings</title>'), 'title');
+	assert.ok(/TESTACCT2K: 3 rides.*\(Wappi \+ old log\)/.test(said), said);
+	const html = fs.readFileSync(path.join(out, 'wappi-report.html'), 'utf8').replace(/\r\n/g, '\n'); // a CRLF checkout of the template
+	assert.ok(html.includes('<title>Wappi earnings</title>'), 'title');
 	assert.ok(!/ritual rides|three warlocks/i.test(html), 'no Ritual Rides wording in the report');
 	const json = JSON.parse(html.match(/const DATA = (\{.*?\});\n/)[1]);
 	assert.strictEqual(json.rides.length, 4);
@@ -331,9 +331,9 @@ test('Wuber 2.0: reads WuberDB.drive.log and RitualRidesDB.log of every account 
 	assert.ok(csv.some((l) => l.includes(',6.00,1.00,Eve Long,')), 'the tip column');
 });
 
-test('Wuber 2.0: no driver log anywhere says what to do', () => {
+test('Wappi 2.0: no driver log anywhere says what to do', () => {
 	const wtf = fs.mkdtempSync(path.join(os.tmpdir(), 'wtf-'));
-	account(wtf, 'RIDER', { 'Wuber.lua': wuberSaved(null) });
+	account(wtf, 'RIDER', { 'Wappi.lua': wappiSaved(null) });
 	const out = fs.mkdtempSync(path.join(os.tmpdir(), 'out-'));
 	let err = '';
 	try {
@@ -342,17 +342,17 @@ test('Wuber 2.0: no driver log anywhere says what to do', () => {
 	assert.ok(/No driver's log found/.test(err), err);
 });
 
-test('Wuber 2.0: heatmap.cmd checks for Node and runs the tool', () => {
+test('Wappi 2.0: heatmap.cmd checks for Node and runs the tool', () => {
 	const cmd = fs.readFileSync(path.join(__dirname, '..', 'tools', 'heatmap.cmd'), 'utf8');
 	assert.ok(/where node >nul 2>nul/.test(cmd), 'where node, quietly');
 	assert.ok(cmd.includes('node "%~dp0heatmap.js" %*'));
 	assert.ok(!/ritual/i.test(cmd));
 });
 
-test('Wuber 2.2: run from inside the game folder it finds the game\'s WTF (no hard-coded C: path)', () => {
+test('Wappi 2.2: run from inside the game folder it finds the game\'s WTF (no hard-coded C: path)', () => {
 	const game = fs.mkdtempSync(path.join(os.tmpdir(), 'game-'));
 	try {
-		const tools = path.join(game, '_forever_', 'Interface', 'AddOns', 'Wuber', 'tools');
+		const tools = path.join(game, '_forever_', 'Interface', 'AddOns', 'Wappi', 'tools');
 		fs.mkdirSync(tools, { recursive: true });
 		fs.mkdirSync(path.join(game, '_forever_', 'WTF', 'Account'), { recursive: true });
 		assert.strictEqual(H.findWtf(tools), path.join(game, '_forever_', 'WTF'));

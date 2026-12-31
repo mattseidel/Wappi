@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- 20261219-121750-H-Wuber-UI-Driver-Mini-lua.lua
+-- 20261219-121750-H-Wappi-UI-Driver-Mini-lua.lua
 test("v292 pi UI.Driver.Mini: newer DRIVE_OFFER during MAYOPEN_CLOSED delay is not overwritten by older offer", function()
 	local w = T.newWorld()
 	local c = w:addClient("Testchar", { spot = "Orgrimmar", class = "WARLOCK" })
@@ -9,7 +9,7 @@ test("v292 pi UI.Driver.Mini: newer DRIVE_OFFER during MAYOPEN_CLOSED delay is n
 
 	c.W.UI.CrewOffer("Anita Lift", "Stormwind")
 	w:advance(0.25)
-	local offer = c.env.WuberCrewOffer
+	local offer = c.env.WappiCrewOffer
 	T.ok(offer and offer:IsShown(), "initial crew offer is shown")
 	T.eq(offer.from, "Anita Lift", "initial offer is from Anita Lift")
 

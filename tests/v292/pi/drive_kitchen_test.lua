@@ -14,7 +14,7 @@ test("pi292 Drive.Kitchen: respects 1.5s gap after immediate f while timer is pe
 		sent[#sent + 1] = { ride = ride, buyer = buyer, phase = phase, tapped = tapped }
 	end
 
-	local c = { wuberRide = "ride1", wuberBuyer = "Testchar", wuberVer = "2.5.2", helps = { a = true } }
+	local c = { wappiRide = "ride1", wappiBuyer = "Testchar", wappiVer = "2.5.2", helps = { a = true } }
 
 	eq(DR.KitchenSend(c, "q"), true, "initial q sent at t=0")
 	w:advance(0.2)

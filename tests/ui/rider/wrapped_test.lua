@@ -51,7 +51,7 @@ test("ui.rider.wrapped: the card once, only days 1-10, only 3+ rides; then the c
 	openTrips(w, r)
 	local tr = W.UI.trips
 	ok(tr.wrapCard and H.visible(tr.wrapCard), "the card on the first visit")
-	eq(tr.wrapCard.title.wuberText, "Your October in Azeroth is ready", "its words")
+	eq(tr.wrapCard.title.wappiText, "Your October in Azeroth is ready", "its words")
 	eq(W.db.wrapped.seen, "2026-10", "seen")
 	-- the next visit: the chip instead
 	W.UI.SelectTab("Ride")
@@ -78,7 +78,7 @@ test("ui.rider.wrapped: round 9 C9 - reaching the summary docks the secure share
 	W.InGroup = function() return true end
 	ok(Mod.Open(2026, 10), "opens")
 	local st = Mod.Story()
-	local b = r.env.WuberShareButton
+	local b = r.env.WappiShareButton
 	for _ = 1, #st.slides - 1 do Mod.Next() end
 	ok(st.slides[st.index].summary, "on the summary")
 	ok(H.visible(st.share), "the Share pill")
@@ -98,10 +98,10 @@ test("ui.rider.wrapped: the story (slides, tap, 6 s, paused on hover, no scale) 
 	eq(#st.slides, 5, "five slides (no driving that month)")
 	eq(st.index, 1, "the first slide")
 	-- (3.0.0) the number stands large, what it counts under it
-	eq(st.slide.big.wuberText .. " " .. st.slide.unit.wuberText, "5 summons", "rides")
+	eq(st.slide.big.wappiText .. " " .. st.slide.unit.wappiText, "5 summons", "rides")
 	w:advance(6.5)
 	eq(st.index, 2, "6 s: the next slide")
-	eq(st.slide.big.wuberText, "about 50 min", "time saved, an estimate")
+	eq(st.slide.big.wappiText, "about 50 min", "time saved, an estimate")
 	-- hover pauses
 	st.right:GetScript("OnEnter")(st.right)
 	w:advance(10)
@@ -119,12 +119,12 @@ test("ui.rider.wrapped: the story (slides, tap, 6 s, paused on hover, no scale) 
 	end
 	-- the share line
 	local line = Mod.ShareText(W.Mod("Core.Wrapped").Month(2026, 10))
-	eq(line, "My October on Wuber: 5 summons, about 50 min saved, favourite driver Mia.", "share text")
+	eq(line, "My October on Wappi: 5 summons, about 50 min saved, favourite driver Mia.", "share text")
 	ok(#line <= 240, "<= 240")
 	eq(W.SpamReason(line), nil, "passes SpamReason")
 	-- (round 9, C1) hours: "3 h 20 min" has short words on purpose; the line is still shared
 	local long = Mod.ShareText({ name = "October", rides = 5, saved = 12000, topDriver = "Mia" })
-	eq(long, "My October on Wuber: 5 summons, 3 h 20 min saved, favourite driver Mia.", "hours: still a share line")
+	eq(long, "My October on Wappi: 5 summons, 3 h 20 min saved, favourite driver Mia.", "hours: still a share line")
 	eq(Mod.ShareText({ name = "October", rides = 5, saved = 480, topDriver = "Cheap Gold" }), nil, "a spam word in a name: no line")
 	-- a driving month adds the driver's slide
 	W.db.drive = W.db.drive or {}
@@ -252,7 +252,7 @@ test("ui.rider.wrapped: R5/R6 Russian plural for new places and translated Share
 	local line = Mod.ShareText({ name = "Октябрь", rides = 5, saved = 3000, about = true, topDriver = "Mia" })
 	ok(type(line) == "string" and line ~= "", "ShareText returns a string")
 	ok(not line:find("My ", 1, true), "R6: ShareText is translated (no 'My '): " .. tostring(line))
-	ok(not line:find(" on Wuber: ", 1, true), "R6: ShareText is translated (no ' on Wuber: '): " .. tostring(line))
+	ok(not line:find(" on Wappi: ", 1, true), "R6: ShareText is translated (no ' on Wappi: '): " .. tostring(line))
 	ok(not line:find(" summons", 1, true), "R6: ShareText is translated (no ' summons'): " .. tostring(line))
 	T.clean(w)
 end)

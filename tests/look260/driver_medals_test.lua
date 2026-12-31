@@ -207,7 +207,7 @@ test("driver medals 8: first-load backfill awards existing log medals quietly af
 			},
 		},
 	}
-	local d = T.driver(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = pre } })
+	local d = T.driver(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = pre } })
 	local events = 0
 	d.W.Listen("MILESTONE", function() events = events + 1 end)
 	T.settle(w)
@@ -222,7 +222,7 @@ test("driver medals 8: first-load backfill awards existing log medals quietly af
 	for _, g in ipairs(d.W.UI.ShelfGroups()) do
 		if g.id == "driving" then
 			foundDriving = true
-			eq(#g.items, 13, "13 driving medals in Driving group (2.9.1: + WUBER HOUR)")
+			eq(#g.items, 13, "13 driving medals in Driving group (2.9.1: + WAPPI HOUR)")
 		end
 	end
 	ok(foundDriving, "ShelfGroups includes driving")
@@ -336,7 +336,7 @@ test("driver medals 14: non-silent CheckMilestones in 1s login window backfills 
 			},
 		},
 	}
-	local d = T.driver(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wuber = pre } })
+	local d = T.driver(w, T.TESTCHAR, { screenW = 1365, screenH = 768, saved = { Wappi = pre } })
 	local events = 0
 	d.W.Listen("MILESTONE", function() events = events + 1 end)
 	-- Call non-silent CheckMilestones before the 1s After timer fires

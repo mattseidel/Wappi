@@ -4,7 +4,7 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, clean = T.newWorld, T.clean
 
-local OUTDATED_LINE = "Your Wuber Helper is out of date: wuber.io/helper"
+local OUTDATED_LINE = "Your Wappi Helper is out of date: github.com/mattseidel/Wappi"
 
 local function helperClient(w, name, opts)
 	opts = opts or {}
@@ -14,13 +14,13 @@ local function helperClient(w, name, opts)
 		faction = opts.faction or "Horde",
 		realm = opts.realm or "CAMWOW US4 Realm 1 PvE",
 		allowMissing = true,
-		saved = opts.db and { Wuber = opts.db } or nil,
+		saved = opts.db and { Wappi = opts.db } or nil,
 	})
 	if opts.isMac then
 		c.env.IsMacClient = function() return true end
 	end
 	if opts.helperData ~= nil then
-		c.env.WuberHelperData = opts.helperData
+		c.env.WappiHelperData = opts.helperData
 		c.W.Mod("Net.Discovery").loadHelperList()
 	end
 	return c

@@ -55,7 +55,7 @@ return function(Hunt)
 
 	promise{
 		id = "v241.autoreply.off_sends_nothing",
-		text = "With How whispers leave set to Off, a buyer asking in Trade for your place is not whispered by Wuber, however long you wait.",
+		text = "With How whispers leave set to Off, a buyer asking in Trade for your place is not whispered by Wappi, however long you wait.",
 		source = "H24-10 (AutoReply.lua CanReply)",
 		check = function(ctx)
 			local DR, place = setup(ctx, "off")
@@ -63,13 +63,13 @@ return function(Hunt)
 			ask(ctx, who, place)
 			ctx:advance(30)
 			local n = #replies(ctx, who)
-			if n ~= 0 then ctx:fail("You set How whispers leave to Off, a buyer asked for " .. place .. " in Trade and Wuber whispered them anyway (" .. n .. " whisper).") end
+			if n ~= 0 then ctx:fail("You set How whispers leave to Off, a buyer asked for " .. place .. " in Trade and Wappi whispered them anyway (" .. n .. " whisper).") end
 		end,
 	}
 
 	promise{
 		id = "v241.autoreply.box_sends_nothing",
-		text = "With How whispers leave set to Chat box, Wuber never whispers a Trade buyer by itself (only your own Enter sends).",
+		text = "With How whispers leave set to Chat box, Wappi never whispers a Trade buyer by itself (only your own Enter sends).",
 		source = "H24-10 (AutoReply.lua CanReply)",
 		check = function(ctx)
 			local DR, place = setup(ctx, "box")
@@ -77,7 +77,7 @@ return function(Hunt)
 			ask(ctx, who, place)
 			ctx:advance(30)
 			local n = #replies(ctx, who)
-			if n ~= 0 then ctx:fail("You set How whispers leave to Chat box, a buyer asked for " .. place .. " in Trade and Wuber whispered them without your Enter (" .. n .. " whisper).") end
+			if n ~= 0 then ctx:fail("You set How whispers leave to Chat box, a buyer asked for " .. place .. " in Trade and Wappi whispered them without your Enter (" .. n .. " whisper).") end
 		end,
 	}
 
@@ -123,7 +123,7 @@ return function(Hunt)
 			local DR, c, who = boxed(ctx)
 			ctx:advance(5)
 			ctx.me:fire("CHAT_MSG_WHISPER_INFORM", "ok one sec", who)
-			if c.reminded then ctx:fail("You opened the pay reminder in the chat box, whispered the rider something else, and Wuber counted the reminder as sent.") end
+			if c.reminded then ctx:fail("You opened the pay reminder in the chat box, whispered the rider something else, and Wappi counted the reminder as sent.") end
 		end,
 	}
 
@@ -135,7 +135,7 @@ return function(Hunt)
 			local DR, c, who = boxed(ctx)
 			ctx:advance(80)
 			ctx.me:fire("CHAT_MSG_WHISPER_INFORM", DR.Text("pay", c), who)
-			if not c.reminded then ctx:fail("You pressed Enter on the pay reminder 80 seconds after it went into the chat box and Wuber still counts it as unsent, so it is offered again.") end
+			if not c.reminded then ctx:fail("You pressed Enter on the pay reminder 80 seconds after it went into the chat box and Wappi still counts it as unsent, so it is offered again.") end
 		end,
 	}
 
@@ -147,7 +147,7 @@ return function(Hunt)
 			local DR, c, who = boxed(ctx)
 			ctx:advance(3)
 			ctx.me:fire("CHAT_MSG_WHISPER_INFORM", DR.Text("pay", c), who)
-			if not c.reminded then ctx:fail("You pressed Enter on the pay reminder in the chat box and Wuber does not count it as sent.") end
+			if not c.reminded then ctx:fail("You pressed Enter on the pay reminder in the chat box and Wappi does not count it as sent.") end
 		end,
 	}
 end

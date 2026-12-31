@@ -64,7 +64,7 @@ local function realm(seed, count, held, with)
 			quiet[c] = true
 		end
 		w.sendAddon = function(self, c, prefix, text, ...) -- (they say their own open sign and name no other driver to anybody)
-			if quiet[c] and prefix == "WUBER" and not tostring(text):find("^D~") then return 0 end
+			if quiet[c] and prefix == "WAPPI" and not tostring(text):find("^D~") then return 0 end
 			return send(self, c, prefix, text, ...)
 		end
 		w:advance(30)
@@ -183,11 +183,11 @@ test("296 first name: a quiet realm: three short questions a round, on names nob
 		eq(r.W.CHANNEL:lower(), chan(r).Name(1):lower(), "and she is on the first name")
 		T.clean(w)
 	end
-	ok(asks[2] - asks[1] <= 4, "three questions, and one more as she is back on WuberNet, not " .. (asks[2] - asks[1]))
+	ok(asks[2] - asks[1] <= 4, "three questions, and one more as she is back on WappiNet, not " .. (asks[2] - asks[1]))
 	ok(joins[2] - joins[1] <= 4, "and four joins, not " .. (joins[2] - joins[1]))
 end)
 
-test("296 first name: no look round on a ride, nor with room for one Wuber name only", function()
+test("296 first name: no look round on a ride, nor with room for one Wappi name only", function()
 	local w, drivers = realm(5, 1, 0)
 	local r = newRider(w)
 	ok(until_(w, 12, function() return lists(r, drivers) == 1 end), "setup: her driver is listed")

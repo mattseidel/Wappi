@@ -12,7 +12,7 @@ local function open(o)
 	P.open(w, d)
 	return w, d, d.W.Drive
 end
--- a rider without Wuber asks and is in the group
+-- a rider without Wappi asks and is in the group
 local function joined(w, d)
 	w:addBot(P.RIDER, { spot = "Undercity", class = "ROGUE", money = 500000 })
 	w:botWhisper(P.RIDER, d, "summon pls")
@@ -85,7 +85,7 @@ test("v300 riders: the summon was sent, the connection went for a minute, and th
 	T.clean(w)
 end)
 
-test("v300 riders: with Wuber too: the ride goes on for both sides", function()
+test("v300 riders: with Wappi too: the ride goes on for both sides", function()
 	local w, d = open()
 	local r = P.rider(w)
 	P.knows(w, r, P.DRIVER)

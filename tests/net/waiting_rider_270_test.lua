@@ -11,7 +11,7 @@ local function slots(c) return c.W.Mod("Net.ChannelSlots") end
 local function names(c)
 	local out = {}
 	for _, ch in ipairs(c.player.channels) do
-		if chan(c).isName(ch.name) or ch.name:lower() == "wubernet" then out[#out + 1] = ch.index .. "." .. ch.name .. (ch.pending and "?" or "") end
+		if chan(c).isName(ch.name) or ch.name:lower() == "wappinet" then out[#out + 1] = ch.index .. "." .. ch.name .. (ch.pending and "?" or "") end
 	end
 	return table.concat(out, " ")
 end
@@ -61,7 +61,7 @@ test("waiting rider 2.7.0: 10 minutes alone on an empty realm: on place 1 throug
 		if r.W.CHANNEL ~= chan(r).Name(1) then away = away + 1 end
 	end
 	local x = slots(r).status().stats
-	-- (before the walk: 10 cold asks, 0 leaves; the look ahead adds 3 questions, and leaving WuberNet and the 3 names)
+	-- (before the walk: 10 cold asks, 0 leaves; the look ahead adds 3 questions, and leaving WappiNet and the 3 names)
 	ok(away == 0, "seconds off place 1: " .. away .. " (rider in: " .. names(r) .. ")")
 	ok((x.coldAsks or 0) + (x.lookAsks or 0) <= 13 and (x.lookAsks or 0) <= 3 and (x.leaves or 0) <= 4,
 		stats(r) .. " lookAsks " .. tostring(x.lookAsks) .. " in 600 s (rider in: " .. names(r) .. ")")

@@ -8,7 +8,7 @@ local X = dofile(T.dir .. "/lib/twin.lua")(T)
 local CAP, LOCK, ONE, TWO = P.SECOND, P.DRIVER, P.CLICK1, P.CLICK2
 local TOWN, CREW = "Orgrimmar", "Ratchet"
 
--- the captain is no Warlock. o: spot (theirs), plain (the Warlock has no Wuber), hand (the place set by hand), second (another
+-- the captain is no Warlock. o: spot (theirs), plain (the Warlock has no Wappi), hand (the place set by hand), second (another
 -- Warlock in that town), unseen (the captain's game shows no casts from another town)
 local function crew(w, o)
 	o = o or {}
@@ -18,13 +18,13 @@ local function crew(w, o)
 		list[#list + 1] = { name = P.THIRD, role = "lock", app = false }
 		summoners[2] = P.key(P.THIRD)
 	end
-	local cap = w:addClient(CAP, { spot = o.spot or TOWN, class = "MAGE", saved = { Wuber = { chars = { [P.key(CAP)] = {
+	local cap = w:addClient(CAP, { spot = o.spot or TOWN, class = "MAGE", saved = { Wappi = { chars = { [P.key(CAP)] = {
 		captain = "", crew = list, summoners = summoners, dest = o.hand, wizard = true, price = 10000 } } } } })
 	local lock
 	if o.plain then
 		w:addBot(LOCK, { spot = CREW, class = "WARLOCK", shards = 20 })
 	else
-		lock = w:addClient(LOCK, { spot = CREW, class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [P.key(LOCK)] = {
+		lock = w:addClient(LOCK, { spot = CREW, class = "WARLOCK", shards = 20, saved = { Wappi = { chars = { [P.key(LOCK)] = {
 			captain = CAP, crew = { { name = CAP, role = "helper", app = true }, list[2], list[3] }, wizard = true, price = 10000 } } } } })
 	end
 	w:addBot(ONE, { spot = CREW, class = "WARRIOR" })
@@ -63,12 +63,12 @@ end
 
 local function told(w, stage)
 	local n = 0
-	for _, e in ipairs(X.sent(w, CAP, "WUBER", "S")) do if e.text:find("~" .. stage, 1, true) then n = n + 1 end end
+	for _, e in ipairs(X.sent(w, CAP, "WAPPI", "S")) do if e.text:find("~" .. stage, 1, true) then n = n + 1 end end
 	return n
 end
 
 local function plainCast(w, cap)
-	ok(cap.W.Drive.Plan().title:find("^Ask .+ to summon Wuber$"), "the captain's button: " .. cap.W.Drive.Plan().title)
+	ok(cap.W.Drive.Plan().title:find("^Ask .+ to summon Wappi$"), "the captain's button: " .. cap.W.Drive.Plan().title)
 	P.press(cap)
 	w:advance(1)
 	w:botCast(LOCK, P.RIDER)
@@ -103,7 +103,7 @@ for _, hand in ipairs({ false, CREW }) do
 end
 
 for _, unseen in ipairs({ false, true }) do
-	test("v300 captain elsewhere: a Warlock without Wuber is asked for the summon, and the ride goes on" .. (unseen and " (their cast is not seen from the other town)" or ""), function()
+	test("v300 captain elsewhere: a Warlock without Wappi is asked for the summon, and the ride goes on" .. (unseen and " (their cast is not seen from the other town)" or ""), function()
 		local w = T.newWorld()
 		local cap = crew(w, { plain = true, unseen = unseen })
 		local r = book(w, cap)
@@ -120,7 +120,7 @@ for _, unseen in ipairs({ false, true }) do
 	end)
 end
 
-test("v300 captain elsewhere: a rider without Wuber is not landed either, and one who stands at the crew is", function()
+test("v300 captain elsewhere: a rider without Wappi is not landed either, and one who stands at the crew is", function()
 	for _, spot in ipairs({ TOWN, CREW }) do
 		for _, at in ipairs({ TOWN, CREW }) do
 			local w = T.newWorld()
@@ -241,8 +241,8 @@ end)
 ---------------------------------------------------------------------------
 
 for name, plain in pairs({
-	["captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wuber"] = false,
-	["captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Wuber"] = true,
+	["captain elsewhere: a captain without the spell who stands with the crew, the Warlock with Wappi"] = false,
+	["captain elsewhere: a captain without the spell who stands with the crew, the Warlock without Wappi"] = true,
 }) do
 	X.same(name, function(w)
 		local cap, lock = crew(w, { spot = CREW, plain = plain })
@@ -294,4 +294,4 @@ X.same("captain elsewhere: a crew member in town takes the fare early, then the 
 	P.wait(w, 30, "the ride is over", function() return P.state(r) == "done" end)
 	P.idle(w, 20)
 	eq(town.W.Drive.session.rides, 1, "one ride in the books")
-end, "R, A, S:invited, S:summoning, S:paid, WUBERT.PAID")
+end, "R, A, S:invited, S:summoning, S:paid, WAPPIT.PAID")

@@ -1,4 +1,4 @@
--- tests/lib/oldcommit.lua: a commit or a release tag of this repository, for a test that plays an old Wuber.
+-- tests/lib/oldcommit.lua: a commit or a release tag of this repository, for a test that plays an old Wappi.
 --
 --   local rev = dofile(T.dir .. "/lib/oldcommit.lua")(repo, "v2.6.3")      a tag, or a commit's full 40 characters
 --
@@ -17,14 +17,14 @@ return function(repo, name)
 		return (out:gsub("%s+$", ""))
 	end
 	local function have()
-		local rev = git('rev-parse --verify --quiet "' .. (isTag and "refs/tags/" .. name or name) .. '^{commit}"')
+		local rev = git('rev-parse --verify --quiet "' .. (isTag and "refs/tags/wappi/" .. name or name) .. '^{commit}"')
 		-- (a full id is echoed whether the commit is there or not: ask for its files)
-		return #rev == 40 and rev:match("^%x+$") and git('cat-file -t "' .. rev .. ':Wuber"') == "tree" and rev or nil
+		return #rev == 40 and rev:match("^%x+$") and git('cat-file -t "' .. rev .. ':Wappi"') == "tree" and rev or nil
 	end
 	local rev = have()
 	if rev then return rev end
 	local depth = git("rev-parse --is-shallow-repository") == "true" and "--depth=1 " or "" -- (a full clone never becomes shallow)
-	local what = isTag and "refs/tags/" .. name .. ":refs/tags/" .. name or name
+	local what = isTag and "refs/tags/wappi/" .. name .. ":refs/tags/wappi/" .. name or name
 	local said, other = "", 0
 	-- several test processes may want it at once, and git lets one at a time write a shallow clone's list: a try that loses waits
 	for _ = 1, 60 do
@@ -35,5 +35,5 @@ return function(repo, name)
 		if other >= 3 then break end
 		os.execute(package.config:sub(1, 1) == "\\" and "ping -n 2 127.0.0.1 >nul" or "sleep 1")
 	end
-	error("the old Wuber " .. name .. " is not in this clone and could not be fetched from origin: " .. said, 0)
+	error("the old Wappi " .. name .. " is not in this clone and could not be fetched from origin: " .. said, 0)
 end

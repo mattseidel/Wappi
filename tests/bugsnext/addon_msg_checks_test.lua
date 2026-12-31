@@ -1,4 +1,4 @@
--- Incoming whispers and addon messages: every honest ride request older Wuber versions, other realms and names in any
+-- Incoming whispers and addon messages: every honest ride request older Wappi versions, other realms and names in any
 -- alphabet can send is still taken; saved and shared text loses the game's codes and Battle.net tags; the session's
 -- memory of senders stays small.
 local T = ...
@@ -143,8 +143,8 @@ test("addon msg checks: an alert character that never touched the alert window s
 		T.settle(w)
 		local DR, key = r.W.Drive, r.W.Key(n[1])
 		eq(DR.AlertWindow(), false, "control: the setting is off")
-		w:inject(n[1], "BH~1~Fast Rides~" .. key .. "~Dan~2.3.1", "WHISPER", r, "WUBERT")
-		w:inject(n[1], "BE~1~Dan~Dan: summon pls", "WHISPER", r, "WUBERT")
+		w:inject(n[1], "BH~1~Fast Rides~" .. key .. "~Dan~2.3.1", "WHISPER", r, "WAPPIT")
+		w:inject(n[1], "BE~1~Dan~Dan: summon pls", "WHISPER", r, "WAPPIT")
 		w:advance(1)
 		eq(r.W.db.drive.bell.team[1], key, n[2] .. ": learned from an older version's hello")
 		eq(DR.bell.heard, 1, n[2] .. ": its alert is heard")
@@ -163,7 +163,7 @@ test("addon msg checks: no alert character, no timer per whisper", function()
 	end
 	r:fire("CHAT_MSG_WHISPER", "hello there", "Bea Jones")
 	local none = waits
-	ok(r.W.Drive.BellSet("Wuber Rocks"), "control: an alert character")
+	ok(r.W.Drive.BellSet("Wappi Rocks"), "control: an alert character")
 	waits = 0
 	r:fire("CHAT_MSG_WHISPER", "hello there", "Bea Jones")
 	r.W.After = real
@@ -176,7 +176,7 @@ test("addon msg checks: the hint about a stranger is remembered for the last 64 
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar" })
 	T.settle(w)
 	local function hello(who)
-		w:inject(who, "BH~1~Svc~" .. who:lower() .. "~" .. who .. "~2.9.0", "WHISPER", r, "WUBERT")
+		w:inject(who, "BH~1~Svc~" .. who:lower() .. "~" .. who .. "~2.9.0", "WHISPER", r, "WAPPIT")
 	end
 	hello("Crewmate")
 	eq(#r.W.db.drive.bell.team, 1, "setup: a crew is known")

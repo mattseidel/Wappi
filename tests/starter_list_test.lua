@@ -50,7 +50,7 @@ test("starter list: 30 EU-PvE seeds + favs + heard -> favs & heard before seeds,
 	local idx = indexMap(kd)
 
 	-- 4 founders first
-	for i, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
+	for i, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wappi rocks" }) do
 		eq(kd[i].key, fk, "founder " .. fk .. " at slot " .. i)
 		eq(kd[i].founder, true, fk .. " marked founder")
 	end
@@ -95,7 +95,7 @@ test("starter list: 30 EU-PvE seeds + favs + heard -> favs & heard before seeds,
 		allowMissing = true,
 		seeds = { ["EU-PvE"] = thirty },
 	})
-	for _, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
+	for _, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wappi rocks" }) do
 		r2.W.fallback.offlineUntil[fk] = r2.env.time() + 1800
 	end
 	r2.W.db.favs["fav01 lock"] = true
@@ -140,7 +140,7 @@ test("starter list: no seeds -> exact order (founders, favourites, heard)", func
 	local keys = {}
 	for i, e in ipairs(kd) do keys[i] = e.key end
 	local expected = {
-		"anita lift", "farra way", "hayley cab", "wuber rocks",
+		"anita lift", "farra way", "hayley cab", "wappi rocks",
 		"fav a", "fav b",
 		"heard new", "heard old",
 	}
@@ -192,7 +192,7 @@ test("starter list: founders rank first on EU-PvE and are excluded off founder r
 		seeds = { ["EU-PvE"] = thirty },
 	})
 	local kdEu = eu.W.KnownDrivers()
-	for i, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
+	for i, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wappi rocks" }) do
 		eq(kdEu[i].key, fk, "EU-PvE founder " .. fk .. " at " .. i)
 	end
 
@@ -221,7 +221,7 @@ test("starter list: WhisperRound core skips pure seeds, full whispers every kept
 		allowMissing = true,
 		seeds = { ["EU-PvE"] = thirty },
 	})
-	for _, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
+	for _, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wappi rocks" }) do
 		r.W.fallback.offlineUntil[fk] = r.env.time() + 1800
 	end
 	r.W.db.favs["fav01 lock"] = true
@@ -262,7 +262,7 @@ test("starter list (spec A10): once the rider lists anybody, a full round asks 2
 		allowMissing = true,
 		seeds = { ["EU-PvE"] = makeSeeds(30) },
 	})
-	for _, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wuber rocks" }) do
+	for _, fk in ipairs({ "anita lift", "farra way", "hayley cab", "wappi rocks" }) do
 		r.W.fallback.offlineUntil[fk] = r.env.time() + 1800
 	end
 	-- she lists one driver (not a seed)

@@ -27,7 +27,7 @@ end
 
 for _, m in ipairs(B.MAPS) do
 	local function body()
-		local S = C.BUTTONS.WuberRequestButton[1][2]({})
+		local S = C.BUTTONS.WappiRequestButton[1][2]({})
 		local w, c = S.w, S.c
 		if m[2] then B.openMap(c, m, true) w:advance(1.2) end
 		local r = H.rect(c.W.UI.state.win)

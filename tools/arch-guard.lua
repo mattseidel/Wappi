@@ -8,7 +8,7 @@
 --   --root <dir>   the repository (default: the current folder)
 -- Exit 0 and "arch-guard: PASS ..." when ARCHITECTURE.md is untouched, or when there is nothing to compare with (no such ref:
 -- prints "SKIPPED"); exit 1 and "arch-guard: FAIL ..." when it is touched. The maintainer regenerating the file after the last
--- merge sets WUBER_ARCH_REGEN=1 (the check then passes and says so). A branch whose ONLY change to the file is exactly what
+-- merge sets WAPPI_ARCH_REGEN=1 (the check then passes and says so). A branch whose ONLY change to the file is exactly what
 -- tools/map.lua --write produces also passes: the guard reruns "lua5.1 tools/map.lua --check" in --root, so a fresh
 -- regeneration is accepted and any hand edit or stale copy still fails. Run by tools/quick-check.sh.
 local base, root = "origin/main", "."
@@ -56,11 +56,11 @@ if not touched then
 	print("arch-guard: PASS (ARCHITECTURE.md is the same as in " .. base .. ")")
 	os.exit(0)
 end
-if os.getenv("WUBER_ARCH_REGEN") == "1" then
-	print("arch-guard: PASS (ARCHITECTURE.md changed; WUBER_ARCH_REGEN=1: the maintainer's regeneration after the last merge)")
+if os.getenv("WAPPI_ARCH_REGEN") == "1" then
+	print("arch-guard: PASS (ARCHITECTURE.md changed; WAPPI_ARCH_REGEN=1: the maintainer's regeneration after the last merge)")
 	os.exit(0)
 end
-local lua = os.getenv("WUBER_LUA")
+local lua = os.getenv("WAPPI_LUA")
 if not lua or lua == "" then lua = "lua5.1" end
 local mapScript = root .. "/tools/map.lua"
 local mf = io.open(mapScript, "rb")

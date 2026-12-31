@@ -1,4 +1,4 @@
--- Round 25 T2: /wuber tips. Since 3.0.0 a tip comes only when it is asked for: "Login tips" is no switch any more, so the command only shows
+-- Round 25 T2: /wappi tips. Since 3.0.0 a tip comes only when it is asked for: "Login tips" is no switch any more, so the command only shows
 -- one, and Settings has no such row.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -15,7 +15,7 @@ local function setup()
 	return w, r, W, calls
 end
 
-test("r25 B: /wuber tips shows one, whatever stands after it, and writes no switch", function()
+test("r25 B: /wappi tips shows one, whatever stands after it, and writes no switch", function()
 	local _, _, W, calls = setup()
 	local before = W.db.tipsOn
 	W.SlashCommand("tips")
@@ -25,7 +25,7 @@ test("r25 B: /wuber tips shows one, whatever stands after it, and writes no swit
 	eq(W.db.tipsOn, before, "nothing is turned off")
 end)
 
-test("r25 B: /wuber tips says why none comes, and without UI.Tips it does nothing", function()
+test("r25 B: /wappi tips says why none comes, and without UI.Tips it does nothing", function()
 	local w, r, W = setup()
 	local m = W.Mod("UI.Tips")
 	m.ShowAgain = function() return false, "combat" end
@@ -41,7 +41,7 @@ end)
 
 test("r25 B: Settings has no Login tips switch, nor its search words; Help has Replay", function()
 	local w, r = setup()
-	r.env.SlashCmdList.WUBER("settings")
+	r.env.SlashCmdList.WAPPI("settings")
 	w:advance(1)
 	local st = r.W.UI.settings
 	eq(st.controls.tips, nil, "no switch")

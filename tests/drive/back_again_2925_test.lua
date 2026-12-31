@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, RIDER, KEY = T.ANITA, "Dana Miller", "dana miller"
 local ONE, TWO, FAR = "Hayley Clicks", "Farra Clicks", "Perry Faraway"
 
--- a rider without Wuber who was summoned, paid 2g and is still in the group
+-- a rider without Wappi who was summoned, paid 2g and is still in the group
 local function paid(kick)
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })

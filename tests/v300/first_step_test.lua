@@ -6,7 +6,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local function start(simple, group)
 	local w = T.newWorld()
 	local d = w:addClient(T.ANITA, { spot = "Ratchet", class = "WARLOCK", shards = 5, simple = simple, crewRule = true,
-		saved = { Wuber = { advanced = not simple } } })
+		saved = { Wappi = { advanced = not simple } } })
 	if group then
 		for _, n in ipairs({ "Annika Axe", "Borisa Oak" }) do w:addBot(n, { spot = "Ratchet", class = "MAGE" }) end
 		w:group({ T.ANITA, "Annika Axe", "Borisa Oak" })
@@ -29,7 +29,7 @@ local function small(w, d)
 	d.W.Drive.Button.KeepClosed(true)
 	d.W.UI.Toggle(false)
 	w:advance(2)
-	local m = d.env.WuberDriveMini
+	local m = d.env.WappiDriveMini
 	ok(m and m:IsVisible(), "control: the small window shows")
 	return m
 end
@@ -44,7 +44,7 @@ for _, simple in ipairs({ true, false }) do
 		ok(H.visible(b) and not b.inactive, "the big window's button is live")
 		ok(not openPill(d), "no grey Open beside it")
 		local m = small(w, d)
-		eq(m.close.label.wuberText, "Crew", "the small window: the same step")
+		eq(m.close.label.wappiText, "Crew", "the small window: the same step")
 		ok(not m.close.inactive, "and live")
 		d:clickOn(m.close)
 		w:advance(1)
@@ -60,7 +60,7 @@ for _, simple in ipairs({ true, false }) do
 		ok(H.visible(b) and not b.inactive, "the big window's button is live")
 		ok(not openPill(d), "no grey Open beside it")
 		local m = small(w, d)
-		eq(m.close.label.wuberText, "Add to crew", "the small window: the same two")
+		eq(m.close.label.wappiText, "Add to crew", "the small window: the same two")
 		ok(not m.close.inactive, "and live")
 		d:clickOn(m.close)
 		w:advance(1)

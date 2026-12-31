@@ -17,7 +17,7 @@ local AGAIN = {
 	pause = function(d) ok(d.W.Drive.SetPaused(false), "control: goes on") end,
 	shards = function(d) d.player.shards = 5 d:fire("BAG_UPDATE_DELAYED") end,
 }
-local function dir(version) return version and { Wuber = assert(release("v" .. version)) } or nil end
+local function dir(version) return version and { Wappi = assert(release("v" .. version)) } or nil end
 
 -- A driver, and a rider who has asked them by whisper and hears nothing of their channel from then on
 local function pair(o)
@@ -206,7 +206,7 @@ test("paused 303: a crew that is grouped: Close, Pause or no Soul Shards in one 
 				local w, cl = T.H.NewWorld({}), {}
 				for _, n in ipairs({ ANA, BEA }) do
 					local mate = n == ANA and BEA or ANA
-					cl[n] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [n:lower()] = {
+					cl[n] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [n:lower()] = {
 						crew = { { name = mate, role = "lock", app = true } }, captain = n == ANA and "" or ANA, wizard = true, price = 50000 } } } } })
 					cl[n].W.Drive.opts().autoInvite = true
 				end

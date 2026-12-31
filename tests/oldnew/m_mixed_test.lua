@@ -1,4 +1,4 @@
--- Mixed players: the Wuber of the last main commit (tests/lib/baseline.lua) and this tree's in one ride, each window as it
+-- Mixed players: the Wappi of the last main commit (tests/lib/baseline.lua) and this tree's in one ride, each window as it
 -- was built, its own version said. An old rider with a new driver, a new rider with an old driver, and crews with one of
 -- each, every ride from the click on Request to the stars: asked, invited, summoned by the driver's button, landed, paid by
 -- trade, thanked, rated, and what each side was told on the way. Loaded by tests/run.lua with its table T.
@@ -11,7 +11,7 @@ local test, ok, eq = T.test, T.ok, T.eq
 local function heardAll(w, driver, rider, id)
 	local function count(from, to, kind, word)
 		local n = 0
-		for _, e in ipairs(X.sent(w, from, "WUBER", kind)) do
+		for _, e in ipairs(X.sent(w, from, "WAPPI", kind)) do
 			local f = T.fields(e)
 			if e.target and P.key(e.target) == P.key(to) and f[3] == id and (not word or f[4] == word) then n = n + 1 end
 		end
@@ -34,7 +34,7 @@ local function ride(w, d, r, caster, click, crew)
 	P.request(w, r, d.player.name)
 	local id = r.W.ride.id
 	P.reach(w, r, "ingroup")
-	eq(P.row(d, r.player.name).wuberVer, r.W.VERSION:match("^[%d%.]+"), "the driver reads the rider's version")
+	eq(P.row(d, r.player.name).wappiVer, r.W.VERSION:match("^[%d%.]+"), "the driver reads the rider's version")
 	P.cast(w, caster, r.player.name)
 	P.wait(w, 5, "the rider sees the summon begin", function() return P.state(r) == "summoning" or P.state(r) == "portal" end)
 	for _, c in ipairs(crew or {}) do eq(P.rowState(c, r.player.name), "summoning", c.player.name .. " (" .. c.side .. ") sees the cast") end
@@ -72,11 +72,11 @@ local function solo(driverSide, riderSide, version)
 	end)
 end
 
-test("mixed players: a rider with main's Wuber and a driver with this tree's, one whole paid ride", function() solo("new", "old") end)
-test("mixed players: a rider with this tree's Wuber and a driver with main's, one whole paid ride", function() solo("old", "new") end)
+test("mixed players: a rider with main's Wappi and a driver with this tree's, one whole paid ride", function() solo("new", "old") end)
+test("mixed players: a rider with this tree's Wappi and a driver with main's, one whole paid ride", function() solo("old", "new") end)
 
--- a test build of this tree says "3.0.0-rc1": main's Wuber must read that as a version it can deal with
-test("mixed players: this tree as a test build (3.0.0-rc1), as the driver and as the rider of main's Wuber", function()
+-- a test build of this tree says "3.0.0-rc1": main's Wappi must read that as a version it can deal with
+test("mixed players: this tree as a test build (3.0.0-rc1), as the driver and as the rider of main's Wappi", function()
 	solo("new", "old", { old = "own", new = "3.0.0-rc1" })
 	solo("old", "new", { old = "own", new = "3.0.0-rc1" })
 end)
@@ -99,7 +99,7 @@ local function cancelAndPlace(first, second, riderSide)
 		w:advance(1)
 		P.cancel(w, r)
 		w:advance(3)
-		eq(#X.sent(w, P.RIDER, "WUBER", "C"), 1, "the cancel is sent once")
+		eq(#X.sent(w, P.RIDER, "WAPPI", "C"), 1, "the cancel is sent once")
 		eq(P.rowState(d1, P.RIDER), nil, "and the driver heard it")
 		P.over(w, d1, r)
 		-- the place: the first driver says no, the second drives
@@ -119,7 +119,7 @@ end
 test("mixed players: two test builds of this tree, one whole paid ride", function() solo("new", "new", RC) end)
 test("mixed players: a cancel and a place with a second driver, between test builds of this tree only", function() cancelAndPlace("new", "new", "new") end)
 test("mixed players: a cancel and a place with a second driver, a test build rides, one of each drives", function() cancelAndPlace("old", "new", "new") end)
-test("mixed players: a cancel and a place with a second driver, main's Wuber rides, one of each drives", function() cancelAndPlace("new", "old", "old") end)
+test("mixed players: a cancel and a place with a second driver, main's Wappi rides, one of each drives", function() cancelAndPlace("new", "old", "old") end)
 
 -- a crew of two Warlocks and two clickers, one old and one new of each; the captain is asked, the Warlock at `by` casts
 local function crewRide(sides, riderSide, by)
@@ -141,11 +141,11 @@ local function crewRide(sides, riderSide, by)
 	end)
 end
 
-test("mixed players: a crew led by this tree's Wuber, main's Warlock casts and is paid by main's rider", function() crewRide({ "new", "old", "old", "new" }, "old", 2) end)
-test("mixed players: a crew led by main's Wuber, this tree's Warlock casts and is paid by this tree's rider", function() crewRide({ "old", "new", "new", "old" }, "new", 2) end)
-test("mixed players: a crew led by main's Wuber casts itself, the rider and one of each beside it", function() crewRide({ "old", "new", "old", "new" }, "new", 1) end)
+test("mixed players: a crew led by this tree's Wappi, main's Warlock casts and is paid by main's rider", function() crewRide({ "new", "old", "old", "new" }, "old", 2) end)
+test("mixed players: a crew led by main's Wappi, this tree's Warlock casts and is paid by this tree's rider", function() crewRide({ "old", "new", "new", "old" }, "new", 2) end)
+test("mixed players: a crew led by main's Wappi casts itself, the rider and one of each beside it", function() crewRide({ "old", "new", "old", "new" }, "new", 1) end)
 
--- Both Wubers have the board of clickers (kind H; version 3 keeps no tab for it). A main Warlock whose crew is short asks on it, a main player
+-- Both Wappis have the board of clickers (kind H; version 3 keeps no tab for it). A main Warlock whose crew is short asks on it, a main player
 -- offers and says they can click. This tree's player beside them hears both, says nothing by itself, sees nothing open or pop up, and still
 -- gets the whole ride from that Warlock.
 test("mixed players: main's Warlock asks for clickers on its board, this tree's player hears it and says nothing, and then rides with that Warlock", function()

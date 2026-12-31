@@ -2,7 +2,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local DRIVER, RIDER = "Ana Smith", "Wuber TestCharacter"
+local DRIVER, RIDER = "Ana Smith", "Wappi TestCharacter"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 local function scene()

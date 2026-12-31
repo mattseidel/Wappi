@@ -1,5 +1,5 @@
--- 2.9.0: the Wuber Helper's Data.lua is there and well-formed, but holds no list (the Helper runs with no character
--- ticked, or has not fetched a list yet). Wuber 2.8.2 said "not installed" then; now the signal bars say the truth:
+-- 2.9.0: the Wappi Helper's Data.lua is there and well-formed, but holds no list (the Helper runs with no character
+-- ticked, or has not fetched a list yet). Wappi 2.8.2 said "not installed" then; now the signal bars say the truth:
 -- installed, no character ticked in it, and what to do. Staleness does not apply: a Helper with nothing
 -- ticked rewrites the file only now and then.
 -- Loaded by tests/run.lua with its helper table T.
@@ -17,7 +17,7 @@ end
 
 local function client(w, data)
 	local c = w:addClient("Rider Nolist", { spot = "Orgrimmar", class = "MAGE", faction = "Horde", realm = PVP, allowMissing = true })
-	c.env.WuberHelperData = type(data) == "function" and data(c.env.time()) or data
+	c.env.WappiHelperData = type(data) == "function" and data(c.env.time()) or data
 	c.W.Mod("Net.Discovery").loadHelperList()
 	return c
 end
@@ -26,7 +26,7 @@ local function tipOf(c)
 	c.W.UI.Toggle(true)
 	c.W.UI.UpdateStatusBar()
 	local sig = c.W.UI.state.phone.signal
-	local body = sig.wuberTip and sig.wuberTip.text
+	local body = sig.wappiTip and sig.wappiTip.text
 	if type(body) == "function" then return body(sig) end
 	return body or ""
 end
@@ -41,7 +41,7 @@ test("helper nolist 290: a file with no list -> 'nolist', the tip says no charac
 	eq(c.W.HelperElsewhere(), nil, "not a list for another realm type or side")
 	local tip = tipOf(c)
 	ok(not tip:find("not installed", 1, true), "never says not installed: " .. tip)
-	ok(tip:find("Wuber Helper is installed, but no character is ticked in it.", 1, true), "says what is true: " .. tip)
+	ok(tip:find("Wappi Helper is installed, but no character is ticked in it.", 1, true), "says what is true: " .. tip)
 	ok(tip:find("Open the Helper from its icon by your clock, tick this character, then type /reload.", 1, true), "says what to do: " .. tip)
 	local r, g, b = c.W.UI.state.phone.signal.lit:GetVertexColor()
 	local er, eg, eb = c.W.Theme.RGB("helperAmber")
@@ -65,14 +65,14 @@ test("helper nolist 290: a file with only the feedbackSent line is 'nolist'", fu
 	T.clean(w)
 end)
 
-test("helper nolist 290: no file, or a file Wuber cannot read, is still 'none'", function()
+test("helper nolist 290: no file, or a file Wappi cannot read, is still 'none'", function()
 	local w = T.newWorld({ realm = PVP })
 	local c = client(w, nil)
-	eq(c.W.HelperStatus(), "none", "no WuberHelperData at all")
-	c.env.WuberHelperData = { v = 2, made = 0 }
+	eq(c.W.HelperStatus(), "none", "no WappiHelperData at all")
+	c.env.WappiHelperData = { v = 2, made = 0 }
 	c.W.Mod("Net.Discovery").loadHelperList()
 	eq(c.W.HelperStatus(), "none", "an unknown file version")
-	c.env.WuberHelperData = { v = 1, made = "x" }
+	c.env.WappiHelperData = { v = 1, made = "x" }
 	c.W.Mod("Net.Discovery").loadHelperList()
 	eq(c.W.HelperStatus(), "none", "a broken file")
 	T.clean(w)
@@ -83,7 +83,7 @@ test("helper nolist 290: a list arriving later turns 'nolist' into 'ok'", functi
 	local c = client(w, function(now) return emptyFile(now) end)
 	eq(c.W.HelperStatus(), "nolist")
 	local now = c.env.time()
-	c.env.WuberHelperData = { v = 1, made = now - 60, checked = now - 60, helper = "1.1.4", ["EU-PvP"] = { H = { "Moxie Gearspark|d|0|0" } } }
+	c.env.WappiHelperData = { v = 1, made = now - 60, checked = now - 60, helper = "1.1.4", ["EU-PvP"] = { H = { "Moxie Gearspark|d|0|0" } } }
 	c.W.Mod("Net.Discovery").loadHelperList()
 	eq(c.W.HelperStatus(), "ok", "the ticked character's list is used")
 	T.clean(w)

@@ -95,7 +95,7 @@ test("v3 riding data half: plain values, and nothing changes when they are read"
 		for k, v in pairs(c.W.ride) do eq(v, before.ride[k], id .. ": reading changed ride." .. tostring(k)) end
 		eq(c.W.db.tipPct, before.tip)
 		eq(#w.addonLog, before.sent, id .. ": reading sent something")
-		-- (at the landing Wuber opens by itself)
+		-- (at the landing Wappi opens by itself)
 		if not d.pay then eq(c.W.UI.state.screens.found, nil, id .. ": the page itself was not needed") end
 		T.H.release()
 	end

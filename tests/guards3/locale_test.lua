@@ -9,7 +9,7 @@ local function client(locale)
 	return c.W, w
 end
 
--- guards Wuber/Core/Locale.lua:64, :72, :86, :96, :197, :198
+-- guards Wappi/Core/Locale.lua:64, :72, :86, :96, :197, :198
 test("guards3 238 locale 1: a text that cannot be filled falls back to the English or the key, and at most 20 are noted", function()
 	local W, w = client(nil)
 	eq(W.Format("%2$s and %1$s", "a"), "%2$s and %1$s", "a numbered place with no argument: the text as it is")
@@ -28,7 +28,7 @@ test("guards3 238 locale 1: a text that cannot be filled falls back to the Engli
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Locale.lua:168, :178, :191
+-- guards Wappi/Core/Locale.lua:168, :178, :191
 test("guards3 238 locale 2: plural forms and decimals: French 1 is singular, Russian few reads the many line, English keeps the point", function()
 	local W, w = client(nil)
 	eq(W.Locale.Decimal("1.7"), "1.7", "English keeps the point")
@@ -41,7 +41,7 @@ test("guards3 238 locale 2: plural forms and decimals: French 1 is singular, Rus
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Locale.lua:114, :136, :147, :311, :333, :348
+-- guards Wappi/Core/Locale.lua:114, :136, :147, :311, :333, :348
 test("guards3 238 locale 3: the language gate: enGB is English, an English client offers nothing, the saved English choice", function()
 	local W, w = client("enGB")
 	eq(W.Locale.Client(), "enUS", "an enGB client is an English client")
@@ -53,9 +53,9 @@ test("guards3 238 locale 3: the language gate: enGB is English, an English clien
 	W, w = client("deDE")
 	eq(W.Locale.Wanted({ showEnglish = false }), "deDE", "showEnglish false is not the English choice")
 	W.Locale.Command("off")
-	eq(W.db.showEnglish, true, "/wuber language off saves the English choice")
+	eq(W.db.showEnglish, true, "/wappi language off saves the English choice")
 	W.Locale.Command("on")
-	eq(W.db.showEnglish, nil, "/wuber language on takes it away")
+	eq(W.db.showEnglish, nil, "/wappi language on takes it away")
 	W.Locale.Saved({ showEnglish = true })
 	eq(W.Locale.Code(), "enUS", "the English choice shows English")
 	W.Locale.Saved({})
@@ -63,7 +63,7 @@ test("guards3 238 locale 3: the language gate: enGB is English, an English clien
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Locale.lua:290, :301
+-- guards Wappi/Core/Locale.lua:290, :301
 test("guards3 238 locale 4: fonts: a Korean preview on another client takes the font file; Russian still draws Hangul", function()
 	local W, w = client("deDE")
 	W.Locale.Use("koKR", function() end)

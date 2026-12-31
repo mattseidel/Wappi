@@ -2,7 +2,7 @@
 """Make the phone pictures in site/assets/img from the offline preview renderer's screens.
 
 Each screen is a PNG plus a JSON file from the renderer (the window rectangle "win", the pixel scale "px" and the
-screen size). The renderer draws Wuber's phone over a grey checkerboard with a drop shadow. This script:
+screen size). The renderer draws Wappi's phone over a grey checkerboard with a drop shadow. This script:
 
 1. crops the phone with a margin and removes the checkerboard that touches the crop's edge (as the first build did,
    so the pictures keep their sizes and the page layout does not move);
@@ -13,7 +13,7 @@ screen size). The renderer draws Wuber's phone over a grey checkerboard with a d
 
     python tools/site-images.py --screens <renderer output folder> [--out site/assets/img] [--only ride-list]
     python tools/site-images.py --check [--out site/assets/img]   # corners: alpha 0 outside, 255 inside
-    python tools/site-images.py --portal [--out site/assets/img]  # the hero portal from Wuber/Media/portal_still.tga
+    python tools/site-images.py --portal [--out site/assets/img]  # the hero portal from Wappi/Media/portal_still.tga
 
 Needs Pillow, numpy and scipy. Nothing here goes into the addon.
 """
@@ -207,7 +207,7 @@ def check_image(path):
     return problems
 
 
-PORTAL_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Wuber", "Media", "portal_still.tga")
+PORTAL_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "Wappi", "Media", "portal_still.tga")
 PORTAL_WIDTHS = (256, 512)
 
 
@@ -246,7 +246,7 @@ def main(argv=None):
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "assets", "img"))
     ap.add_argument("--only", action="append", help="one picture name (repeatable)")
     ap.add_argument("--check", action="store_true", help="only check the corners of the pictures in --out")
-    ap.add_argument("--portal", action="store_true", help="only make the hero portal from Wuber/Media/portal_still.tga")
+    ap.add_argument("--portal", action="store_true", help="only make the hero portal from Wappi/Media/portal_still.tga")
     args = ap.parse_args(argv)
     out = os.path.normpath(args.out)
     if args.portal:

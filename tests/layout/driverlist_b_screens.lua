@@ -1,7 +1,7 @@
 -- Layout scenes for the rider's driver list bar on Home (driver list, Build B). Installed by tests/layout/extra_screens.lua at
--- its end (X.install calls this file's install) ONLY while WUBER_LAYOUT_DRIVERLIST=1 is set (the Lab's Auto check and the
+-- its end (X.install calls this file's install) ONLY while WAPPI_LAYOUT_DRIVERLIST=1 is set (the Lab's Auto check and the
 -- button probe gate list every extra scene, so these stay out of the standing sweep):
---   WUBER_LAYOUT_DRIVERLIST=1 lua5.1 tools/layout-check.lua --screen home_list
+--   WAPPI_LAYOUT_DRIVERLIST=1 lua5.1 tools/layout-check.lua --screen home_list
 --   home_list_notes    every driver's second line carries a note of 32 bytes; the list is sorted Ready now
 --   home_list_free     Open now is on and some drivers are busy: "N busy drivers hidden · Show" under the list
 --   home_list_stale    one driver was last heard 131 s ago: "heard 2 min ago" ends its second line

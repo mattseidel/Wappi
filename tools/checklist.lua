@@ -8,7 +8,7 @@
 --   e.g. lua5.1 tools/checklist.lua 1c0fa02 HEAD --out RELEASE-CHECKLIST-2.3.2.md
 --
 -- Run it from the repo root (it runs git diff --name-status there). Without --out it prints the
--- markdown. A module is its file path with dots (Wuber/UI/Rider/Confirm.lua = UI.Rider.Confirm, as in
+-- markdown. A module is its file path with dots (Wappi/UI/Rider/Confirm.lua = UI.Rider.Confirm, as in
 -- ARCHITECTURE.md); RULES below maps modules to the quick looks: add a rule when a new screen needs one.
 -- Tests: tests/tools/checklist_test.lua (loadfile(...)("--lib") gives the API). Read-only apart from --out.
 
@@ -21,7 +21,7 @@ C.ALWAYS = {
 		.. " in the repo run `lua5.1 tools/taint.lua \"C:\\Program Files (x86)\\World of Warcraft\\_forever_\\Logs\\taint.log\"`:"
 		.. " it must find no blocked action (the game starts that file again at each start: copy it first).",
 	"Passive lab: `/lab passive on` before selling, `/lab passive status` after: no fails.",
-	"A real trade: a rider opens the trade and types the gold themselves; Wuber sees the payment and the ride is paid.",
+	"A real trade: a rider opens the trade and types the gold themselves; Wappi sees the payment and the ride is paid.",
 	"A real portal click: summon a rider; they click the portal and arrive; the ride ends as done for both.",
 	"Photo tour: lab Tools -> Start photo tour (or `/lab tour`); look through every shot.",
 }
@@ -29,7 +29,7 @@ C.ALWAYS = {
 -- per change: { modules (Lua patterns on the module name, or on the path for non-Lua files), item }
 -- in priority order (when there are too many, the last ones join one "also changed" line)
 C.RULES = {
-	{ { "^FX%.Nameplates$", "Emblem", "Pioneer" }, "Nameplates on (Ctrl+V): look at a Wuber user's nameplate,"
+	{ { "^FX%.Nameplates$", "Emblem", "Pioneer" }, "Nameplates on (Ctrl+V): look at a Wappi user's nameplate,"
 		.. " and a Pioneer's when the list has names; then in a dungeon: no error, nothing drawn." },
 	{ { "^UI%.Rider%.Confirm$" }, "Open Confirm folded and unfolded: the driver card, the map and the verdict all readable." },
 	{ { "^UI%.Fold$", "^UI%.Window$" }, "Fold and unfold the window twice: only its width changes (scale stays 1.00)." },
@@ -40,7 +40,7 @@ C.RULES = {
 	{ { "^UI%.Map%.", "^UI%.Rider%.WorldMap$", "^UI%.Rider%.HomeMap$" },
 		"Open the world map and the Ride map: pins, the route and their tooltips show." },
 	{ { "^UI%.Rider%.Home$", "^UI%.Rider%.Cards$", "^UI%.Rider%.Booking$", "^UI%.Rider%.Ride$" },
-		"As a rider: Home lists only [Wuber] drivers; book one; the Ride screen follows them." },
+		"As a rider: Home lists only [Wappi] drivers; book one; the Ride screen follows them." },
 	{ { "^UI%.Driver%.", "^Drive%.Core$", "^Drive%.Queue$", "^Drive%.Service$", "^Drive%.Ready$", "^Drive%.Team$" },
 		"Driver console: go online, take a rider from the queue, read the row tooltip, go offline." },
 	{ { "^Drive%.Chat$", "^Drive%.Places$" }, "A chat buyer: someone whispers \"summon to <place>\": they join the queue." },
@@ -53,16 +53,16 @@ C.RULES = {
 	{ { "^Net%.Base$", "^Net%.Transport$", "^Net%.Beacons$", "^Net%.Discovery$", "^Net%.Requests$", "^Net%.Rides$",
 		"^Net%.Inbox$", "^Net%.Provider$", "^Net%.Update$", "^Net%.Favourites$" },
 		"Two accounts: each sees the other within a minute; a request reaches the driver." },
-	{ { "^UI%.Commands$", "^Drive%.Commands$" }, "Type `/wuber help`: the commands answer in chat." },
-	{ { "^UI%.Minimap$" }, "Minimap button: drag it, hover it (tooltip), click it (Wuber opens)." },
+	{ { "^UI%.Commands$", "^Drive%.Commands$" }, "Type `/wappi help`: the commands answer in chat." },
+	{ { "^UI%.Minimap$" }, "Minimap button: drag it, hover it (tooltip), click it (Wappi opens)." },
 	{ { "^UI%.Phone$", "^UI%.Toasts$", "^UI%.Coach$", "^UI%.Bird$", "^UI%.Share$" }, "Open the phone and see one toast and one tip." },
 	{ { "^Core%.Runtime$", "^Core%.Registry$" }, "Log in, then /reload: no Lua error, nothing new in chat." },
-	{ { "^Wuber/Media/" }, "New art: look at the changed images in game (no green squares)." },
+	{ { "^Wappi/Media/" }, "New art: look at the changed images in game (no green squares)." },
 }
 
--- Wuber/UI/Rider/Confirm.lua -> UI.Rider.Confirm (nil for anything that is not a Wuber Lua file)
+-- Wappi/UI/Rider/Confirm.lua -> UI.Rider.Confirm (nil for anything that is not a Wappi Lua file)
 function C.modOf(path)
-	local rel = path:gsub("\\", "/"):match("^Wuber/(.+)%.lua$")
+	local rel = path:gsub("\\", "/"):match("^Wappi/(.+)%.lua$")
 	return rel and (rel:gsub("/", ".")) or nil
 end
 
@@ -73,9 +73,9 @@ function C.build(changes, opts)
 	local items, used, restart, names, other = {}, {}, false, {}, {}
 	for _, ch in ipairs(changes) do
 		local path = ch.path:gsub("\\", "/")
-		if path:match("^Wuber/") and (ch.status == "A" or ch.status == "D") then restart = true end
+		if path:match("^Wappi/") and (ch.status == "A" or ch.status == "D") then restart = true end
 		local m = C.modOf(path)
-		if m then names[#names + 1] = m elseif path:match("^Wuber/") then names[#names + 1] = path end
+		if m then names[#names + 1] = m elseif path:match("^Wappi/") then names[#names + 1] = path end
 	end
 	-- the quick looks, in rule order; a module no rule names is left to the tour and the passive lab
 	local looks, matched = {}, {}
@@ -112,7 +112,7 @@ function C.build(changes, opts)
 		items[#items + 1] = "Also changed, a quick look if time allows: " .. table.concat(extra, ", ") .. "."
 	end
 	local out = {}
-	out[#out + 1] = ("# Release checklist: Wuber %s (%s..%s)"):format(opts.version or "?", opts.from or "?", opts.to or "HEAD")
+	out[#out + 1] = ("# Release checklist: Wappi %s (%s..%s)"):format(opts.version or "?", opts.from or "?", opts.to or "HEAD")
 	out[#out + 1] = ""
 	out[#out + 1] = "In game, about " .. ((opts.max or C.MAX) <= 8 and "5" or "10") .. " minutes: only what the test suite cannot prove. Made by `tools/checklist.lua`"
 		.. " from the files that changed; tick each one."
@@ -120,7 +120,7 @@ function C.build(changes, opts)
 	for _, it in ipairs(items) do out[#out + 1] = "- [ ] " .. it end
 	out[#out + 1] = ""
 	table.sort(other)
-	out[#out + 1] = ("Changed in Wuber: %d file%s%s."):format(#names, #names == 1 and "" or "s",
+	out[#out + 1] = ("Changed in Wappi: %d file%s%s."):format(#names, #names == 1 and "" or "s",
 		#other > 0 and ("; covered by the tour and the passive lab only: " .. table.concat(other, ", ")) or "")
 	return table.concat(out, "\n") .. "\n", items
 end
@@ -164,7 +164,7 @@ local status = sh("git diff --name-status --no-renames " .. from .. " " .. to)
 if not status then print("tools/checklist.lua: git did not run") os.exit(2) end
 local short = (sh("git rev-parse --short " .. to) or to):gsub("%s+", "")
 local fromShort = (sh("git rev-parse --short " .. from) or from):gsub("%s+", "")
-local toc = sh("git show " .. to .. ":Wuber/Wuber.toc") or ""
+local toc = sh("git show " .. to .. ":Wappi/Wappi.toc") or ""
 local version = toc:match("## Version:%s*([^\r\n]+)")
 local text = C.build(C.parseStatus(status), { version = version, from = fromShort, to = short ~= "" and short or to, max = maxItems })
 if outPath then

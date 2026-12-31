@@ -27,7 +27,7 @@ local function dx(f, of) return f:GetLeft() - (of or f:GetParent()):GetLeft() en
 
 -- the fill shows, is a texture of the clip frame that fills it, solid, in the window's colour; 'gone' is hidden
 local function lies(r, clip, gone, what)
-	local b = clip.wuberPageBacking
+	local b = clip.wappiPageBacking
 	ok(b and b:IsShown(), what .. ": the fill shows while the page travels")
 	eq(b:GetParent(), clip, what .. ": it is a texture of the clip frame itself")
 	eq(b:GetObjectType(), "Texture", what .. ": a texture, not a frame with a level")
@@ -39,7 +39,7 @@ local function lies(r, clip, gone, what)
 	local wr, wg, wb = r.W.Theme.RGB("black")
 	ok(cr and math.abs(cr - wr) < 0.01 and math.abs(cg - wg) < 0.01 and math.abs(cb - wb) < 0.01 and ca == 1, what .. ": the window's colour, solid")
 	ok(not gone:IsShown(), what .. ": the other page is hidden, only one page is on screen")
-	ok(not (clip.wuberPageCover and clip.wuberPageCover:IsShown()), what .. ": no cover")
+	ok(not (clip.wappiPageCover and clip.wappiPageCover:IsShown()), what .. ": no cover")
 	return b
 end
 
@@ -102,7 +102,7 @@ test("d2 ta: a Settings section, and a driver's page over the console, travel al
 	r.W.Mod("UI.Settings.Panel").openSection("window")
 	lies(r, st.pages, home, "section")
 	w:advance(0.6)
-	ok(not st.pages.wuberPageBacking:IsShown(), "gone when the section is in place")
+	ok(not st.pages.wappiPageBacking:IsShown(), "gone when the section is in place")
 	T.openDrive(d)
 	w:advance(2)
 	local D = d.W.Driver
@@ -110,7 +110,7 @@ test("d2 ta: a Settings section, and a driver's page over the console, travel al
 	D.ShowScreen("crew")
 	lies(d, D.ui.parent, base, "driver's page")
 	w:advance(0.6)
-	ok(not D.ui.parent.wuberPageBacking:IsShown(), "gone when the page is in place")
+	ok(not D.ui.parent.wappiPageBacking:IsShown(), "gone when the page is in place")
 	T.clean(w)
 end)
 
@@ -121,8 +121,8 @@ test("d2 ta: Settings over the tab keeps the push with the cover: the panel trav
 	local st = UI.settings
 	ok(st.panel.slices and st.panel.slices.mid, "the panel's own wall, cut in three: this handset has no glass")
 	local c = st.pages
-	ok(c.wuberPageCover and c.wuberPageCover:IsShown(), "the cover dims the tab")
-	ok(not (c.wuberPageBacking and c.wuberPageBacking:IsShown()), "no fill: the panel has its own")
+	ok(c.wappiPageCover and c.wappiPageCover:IsShown(), "the cover dims the tab")
+	ok(not (c.wappiPageBacking and c.wappiPageBacking:IsShown()), "no fill: the panel has its own")
 	ok(UI.GetTab("Ride"):IsShown() and ui.screens.home.frame:IsShown(), "the tab under it stays on screen")
 	T.clean(w)
 end)
@@ -157,13 +157,13 @@ test("d2 tf: no frame level changes during or after a push and a pop: Home to Co
 	before = levels(ui.win)
 	Panel.openSection("sound")
 	w:advance(0.08)
-	ok(st.pages.wuberPageBacking:IsShown(), "the section is half-way")
+	ok(st.pages.wappiPageBacking:IsShown(), "the section is half-way")
 	same(ui.win, before, "section pushed, half-way")
 	w:advance(0.6)
 	same(ui.win, before, "section pushed, after")
 	r:click(st.back)
 	w:advance(0.08)
-	ok(st.pages.wuberPageBacking:IsShown(), "the section is half-way back")
+	ok(st.pages.wappiPageBacking:IsShown(), "the section is half-way back")
 	same(ui.win, before, "section popped, half-way")
 	w:advance(0.6)
 	same(ui.win, before, "section popped, after")
@@ -195,12 +195,12 @@ test("d2 ta: Reduce motion and combat lay no fill (nothing travels)", function()
 	local body = UI.GetTab("Ride")
 	r.W.db.reduceMotion = true
 	UI.Show("confirm", key)
-	ok(not (body.wuberPageBacking and body.wuberPageBacking:IsShown()), "Reduce motion: a fade in place, no fill")
+	ok(not (body.wappiPageBacking and body.wappiPageBacking:IsShown()), "Reduce motion: a fade in place, no fill")
 	w:advance(1)
 	r.W.db.reduceMotion = false
 	w:enterCombat(r)
 	w:advance(1)
 	UI.Show("home")
-	ok(not (body.wuberPageBacking and body.wuberPageBacking:IsShown()), "combat: a swap at once, no fill")
+	ok(not (body.wappiPageBacking and body.wappiPageBacking:IsShown()), "combat: a swap at once, no fill")
 	T.clean(w)
 end)

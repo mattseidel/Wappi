@@ -145,12 +145,12 @@ end)
 test("request alert: relayed ASK with lower fare shows relayed fare in toast, not leader default", function()
 	local w = T.newWorld()
 	local a = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, shards = 10,
-		saved = { Wuber = { chars = { ["anita lift"] = {
+		saved = { Wappi = { chars = { ["anita lift"] = {
 			crew = { { name = "Bea Lock", role = "lock", app = true } },
 			captain = "", wizard = true, price = 10000, autoPublic = true,
 		} } } } })
 	local b = w:addClient("Bea Lock", { spot = "Orgrimmar", class = "WARLOCK", level = 60, shards = 10,
-		saved = { Wuber = { chars = { ["bea lock"] = {
+		saved = { Wappi = { chars = { ["bea lock"] = {
 			crew = { { name = "Anita Lift", role = "lock", app = true } },
 			captain = "Anita Lift", wizard = true, price = 10000,
 		} } } } })

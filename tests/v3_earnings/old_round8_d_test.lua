@@ -68,9 +68,9 @@ test("r8 driver: earnings - (2.3.2, S4) the headline gold-per-hour figure is nev
 	for _, per in ipairs({ 9999, 99999, 12340000, 123450000 }) do
 		DR.LogTotals = function() return { copper = per, tips = 0, rides = 3, asks = 0, match = 0, open = 60, wreq = 0, wdec = 0, rivals = 0 } end
 		s.update()
-		local what = s.per.wuberText .. " (" .. per .. "c/h)"
+		local what = s.per.wappiText .. " (" .. per .. "c/h)"
 		ok(not T.H.truncation(s.per), what .. " is not cut short")
-		local need = W.Theme.MeasureText(s.per.wuberText, s.per.wuberPx or 40, "bold")
+		local need = W.Theme.MeasureText(s.per.wappiText, s.per.wappiPx or 40, "bold")
 		ok(need <= s.per:GetWidth(), what .. " needs " .. need .. ", the label has " .. s.per:GetWidth())
 		ok(s.per:GetTop() <= math.min(s.seg:GetBottom(), s.who:IsShown() and s.who:GetBottom() or 1e9) + 0.5, what .. " runs under a choice")
 	end
@@ -88,19 +88,19 @@ test("r8 driver: fold - Earnings unfolded: numbers left, the heatmap and the shi
 	ok(UI.Fold.IsUnfolded(), "unfolded")
 	local s = W.UI.drive.screens.earnings
 	ok(s.side, "its side pane")
-	ok(T.H.visible(s.heat) and s.heat.wuberIn == s.side, "the heatmap is on the right")
+	ok(T.H.visible(s.heat) and s.heat.wappiIn == s.side, "the heatmap is on the right")
 	eq(s.heat:GetWidth(), 324, "324 wide (18 px padding)")
 	local pane = UI.Fold.Pane()
 	eq(math.floor(s.heat:GetLeft() - pane:GetLeft() + 0.5), 18, "18 from the pane's left")
-	ok(T.H.visible(s.cut) and s.cut.wuberIn == s.side, "the shift's split on the right (any view)")
+	ok(T.H.visible(s.cut) and s.cut.wappiIn == s.side, "the shift's split on the right (any view)")
 	ok(math.abs(pane:GetRight() - s.cut:GetRight() - 18) < 0.5, "18 from the pane's right")
 	ok(W.Theme.GlassWindow() and not s.frame.bgMid, "the glass lies behind both panes: the page has no background of its own, so no divider")
 	UI.Fold.Toggle()
 	w:advance(1)
 	s.update()
-	ok(T.H.visible(s.heat) and s.heat.wuberIn == s.column, "folded: the heatmap is back under the numbers")
+	ok(T.H.visible(s.heat) and s.heat.wappiIn == s.column, "folded: the heatmap is back under the numbers")
 	-- (2.3.2, S4) folded, the Me view shows the fair split too (in the one column, not the side pane)
-	ok(s.cut:IsShown() and s.cut.wuberIn == s.column, "folded, Me view: the fair split card, in the column")
+	ok(s.cut:IsShown() and s.cut.wappiIn == s.column, "folded, Me view: the fair split card, in the column")
 	clean(w)
 end)
 
@@ -126,7 +126,7 @@ local function crewWorld(shards)
 	local cs = {}
 	for i, name in ipairs(names) do
 		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", shards = shards[i],
-			saved = { Wuber = crewSaved(name, names, ANA) } })
+			saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	r.W.VERSION = "2.3.0"

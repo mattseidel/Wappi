@@ -200,7 +200,7 @@ test("speed: (wins 2) the driver console reads its rows a few times a minute whe
 	local reads, getTop = 0, sc.content.GetTop
 	local FIRST_LINE = {}
 	local n = 0
-	for line in io.lines(T.dir .. "/../Wuber/Theme/Forms.lua") do
+	for line in io.lines(T.dir .. "/../Wappi/Theme/Forms.lua") do
 		n = n + 1
 		if line:match("^local function collectRows%(") then FIRST_LINE[n] = true end
 	end

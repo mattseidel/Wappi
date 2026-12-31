@@ -8,7 +8,7 @@ package.path = root .. "/tests/?.lua;" .. package.path
 arg = { [0] = root .. "/tests/run.lua" }
 local H = require("harness")
 local E = assert(loadfile(root .. "/tests/layout/engine.lua"))(H)
-E.tag({ Wuber = H.ADDONS.Wuber })
+E.tag({ Wappi = H.ADDONS.Wappi })
 local Scene = assert(loadfile(root .. "/tests/gallery/scene.lua"))(H, E)
 
 local KINDS = { "plain", "raised", "alert", "warn", "gold", "vig", "founder", "sheet", "float" }
@@ -21,7 +21,7 @@ local n = 0
 for _, screen in ipairs(SCREENS) do
 	local w = H.NewWorld({})
 	w.oneKeyboard = true -- (tests/gallery/scene.lua)
-	local c = w:addClient("Pip Rider", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" }, screenW = screen[1] / screen[2] * 768, screenH = 768, physW = screen[1], physH = screen[2] })
+	local c = w:addClient("Pip Rider", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" }, screenW = screen[1] / screen[2] * 768, screenH = 768, physW = screen[1], physH = screen[2] })
 	w:advance(5)
 	local T, px = c.W.Theme, screen[2] / 768
 	assert(T.HasArt(), "the new pictures are there")

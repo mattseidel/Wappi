@@ -15,7 +15,7 @@ local function dirOf(p) return (p:gsub("/[^/]*$", "")) end
 local HERE = (debug.getinfo(1, "S").source or ""):gsub("^@", ""):gsub("\\", "/")
 local TESTS = dirOf(dirOf(HERE))
 
--- 2.3.2's file list (git show release-2.3.2:Wuber/Wuber.toc, comments dropped): tests/r51/l_toc232.txt
+-- 2.3.2's file list (git show release-2.3.2:Wappi/Wappi.toc, comments dropped): tests/r51/l_toc232.txt
 local function oldList()
 	local set = {}
 	for line in (slurp(dirOf(HERE) .. "/l_toc232.txt") or ""):gmatch("[^\r\n]+") do
@@ -28,14 +28,14 @@ end
 -- a client option: the files the game would load from an old list; every other file is an empty chunk
 local function onlyFiles(set)
 	return function(addon, file, text)
-		if addon == "Wuber" and file:match("%.lua$") and not set[file] then return "" end
+		if addon == "Wappi" and file:match("%.lua$") and not set[file] then return "" end
 		return text
 	end
 end
 
 local function without(name)
 	return function(addon, file, text)
-		if addon == "Wuber" and file == name then return "" end
+		if addon == "Wappi" and file == name then return "" end
 		return text
 	end
 end
@@ -49,7 +49,7 @@ end
 -- the player's four first steps: boot (done), a service name, a first open, hearing a driver
 local function useIt(w, r, d)
 	local W = r.W
-	local good = pcall(W.CleanService, "Fast Cabs", "Wuber")
+	local good = pcall(W.CleanService, "Fast Cabs", "Wappi")
 	ok(good, "saving a service name does not throw")
 	ok(pcall(W.SpamReason, "Fast Cabs"), "the spam check does not throw")
 	ok(pcall(W.SentenceSpam, "Cheap gold here"), "the sentence check does not throw")
@@ -75,7 +75,7 @@ for _, spec in ipairs({
 		r.W.UI.Toast = keep
 		ok(#r.W.MissingParts() > 0, "something is named as missing")
 		if spec[3] then ok(listed(r.W):find("Core_Words"), "Core.Words is named: " .. listed(r.W)) end
-		ok(said and said:find("Restart the game to finish updating Wuber.", 1, true), "restart notice: " .. tostring(said))
+		ok(said and said:find("Restart the game to finish updating Wappi.", 1, true), "restart notice: " .. tostring(said))
 		useIt(w, r, d)
 		-- the module loader's own "needs X, which is not loaded" and "no module named X" lines are the expected records; nothing else
 		for _, c in ipairs({ r, d }) do
@@ -110,12 +110,12 @@ test("r51 L REL-2: a first install opens in Simple, books a heard driver, shows 
 	T.goOnline(d)
 	w:advance(30)
 	ok(r.W.Advanced() == false, "Simple mode on a first install")
-	local c = rawget(r.env, "WuberWeeklyCard")
+	local c = rawget(r.env, "WappiWeeklyCard")
 	ok(not (c and H.visible(c)), "no weekly recap card on a first install")
 	local ride = r.W.RequestRide("anita lift")
 	ok(ride and ride.id, "a heard driver can be booked")
 	w:advance(3)
-	c = rawget(r.env, "WuberWeeklyCard")
+	c = rawget(r.env, "WappiWeeklyCard")
 	ok(not (c and H.visible(c)), "still no weekly recap card")
 	T.clean(w)
 end)
@@ -123,7 +123,7 @@ end)
 -- guard: release path, a saved install keeps the page it had (the neighbouring path of REL-2)
 test("r51 L REL-2: an install with saved data keeps its mode", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { simple = true, saved = { Wuber = { coach = true, advanced = true } } })
+	local r = T.rider(w, T.TESTCHAR, { simple = true, saved = { Wappi = { coach = true, advanced = true } } })
 	T.settle(w)
 	ok(r.W.Advanced() == true, "stays Advanced")
 	T.clean(w)
@@ -136,8 +136,8 @@ local FILES = {
 	{ "acct2", TESTS .. "/hunt/fixtures/saved/acct2.lua" },
 	{ "acct3", TESTS .. "/hunt/fixtures/saved/acct3.lua" },
 	{ "acct4", TESTS .. "/hunt/fixtures/saved/acct4.lua" },
-	{ "ACCOUNT1", TESTS .. "/fixtures/seeds/wtf-root/Account/ACCOUNT1/SavedVariables/Wuber.lua" },
-	{ "ACCOUNT2", TESTS .. "/fixtures/seeds/wtf-root/Account/ACCOUNT2/SavedVariables/Wuber.lua" },
+	{ "ACCOUNT1", TESTS .. "/fixtures/seeds/wtf-root/Account/ACCOUNT1/SavedVariables/Wappi.lua" },
+	{ "ACCOUNT2", TESTS .. "/fixtures/seeds/wtf-root/Account/ACCOUNT2/SavedVariables/Wappi.lua" },
 }
 local function loadSaved(path)
 	local text = assert(slurp(path), "no file " .. path)
@@ -145,7 +145,7 @@ local function loadSaved(path)
 	local env = {}
 	setfenv(fn, env)
 	local ret = fn()
-	return ret or env.WuberDB or env.Wuber, text
+	return ret or env.WappiDB or env.Wappi, text
 end
 
 for _, f in ipairs(FILES) do
@@ -159,7 +159,7 @@ for _, f in ipairs(FILES) do
 			if (t == "boolean" or t == "string" or t == "number") and k ~= "advanced" and k ~= "timeValue" and k ~= "fx" and k ~= "ruleset" then want[k] = v end
 		end
 		local w = T.newWorld()
-		local r = T.rider(w, T.TESTCHAR, { simple = true, saved = { Wuber = saved } })
+		local r = T.rider(w, T.TESTCHAR, { simple = true, saved = { Wappi = saved } })
 		T.settle(w)
 		w:advance(20)
 		for k, v in pairs(want) do

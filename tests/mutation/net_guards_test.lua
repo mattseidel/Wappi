@@ -7,11 +7,11 @@ local BOB, ANITA = "Bob Stone", "Anita Lift"
 local COMM = "Community:77:1"
 local EU5 = "CAMWOW EU5 Realm 5 PvE" -- the founders' ruleset
 
--- a world with the Wuber community (id 77) and Bob, a member, in it; opts.streams, opts.members
+-- a world with the Wappi community (id 77) and Bob, a member, in it; opts.streams, opts.members
 local function world(opts)
 	opts = opts or {}
 	local w = T.newWorld({ clubs = true })
-	w:addClub({ id = 77, name = "Wuber", members = opts.members or { [BOB] = 4 }, streams = opts.streams })
+	w:addClub({ id = 77, name = "Wappi", members = opts.members or { [BOB] = 4 }, streams = opts.streams })
 	local c = w:addClient(BOB, { spot = "Ratchet", class = "WARLOCK", realm = EU5, allowMissing = not T.HAVE_UI })
 	T.settle(w, 25)
 	return w, c
@@ -34,27 +34,27 @@ local function pick(c, streams)
 	return c.W.community.streamId, c.W.community.name
 end
 
--- guards Wuber/Net/Community.lua:105 (mutation run, mutant 17176: local value -> nil)
--- guards Wuber/Net/Community.lua:106 (mutation run, mutant 7040: local value -> nil)
--- guards Wuber/Net/Community.lua:109 (mutation run, mutant 8921: swap and->or)
-test("mutation net: a guild called Wuber, or a club with no id, is not the Wuber community", function()
+-- guards Wappi/Net/Community.lua:105 (mutation run, mutant 17176: local value -> nil)
+-- guards Wappi/Net/Community.lua:106 (mutation run, mutant 7040: local value -> nil)
+-- guards Wappi/Net/Community.lua:109 (mutation run, mutant 8921: swap and->or)
+test("mutation net: a guild called Wappi, or a club with no id, is not the Wappi community", function()
 	local w, c = world()
 	ok(c.W.CommunityMember(), "control: the real community is found")
-	c.env.C_Club.GetSubscribedClubs = function() return { { clubId = 5, name = "Wuber", clubType = 2 } } end
-	ok(not c.W.CommunityMember(), "a guild named Wuber is not the community")
-	c.env.C_Club.GetSubscribedClubs = function() return { { clubId = "", name = "Wuber", clubType = 1 } } end
+	c.env.C_Club.GetSubscribedClubs = function() return { { clubId = 5, name = "Wappi", clubType = 2 } } end
+	ok(not c.W.CommunityMember(), "a guild named Wappi is not the community")
+	c.env.C_Club.GetSubscribedClubs = function() return { { clubId = "", name = "Wappi", clubType = 1 } } end
 	ok(not c.W.CommunityMember(), "a club whose id is empty is not usable")
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:125 (mutation run, mutant 31941: local value -> nil)
--- guards Wuber/Net/Community.lua:129 (mutation run, mutant 20136: local value -> nil)
--- guards Wuber/Net/Community.lua:130 (mutation run, mutant 15677: cmp ~=->==)
--- guards Wuber/Net/Community.lua:131 (mutation run, mutant 25803: cmp ==->~=)
--- guards Wuber/Net/Community.lua:229 (mutation run, mutant 17471: drop statement)
+-- guards Wappi/Net/Community.lua:125 (mutation run, mutant 31941: local value -> nil)
+-- guards Wappi/Net/Community.lua:129 (mutation run, mutant 20136: local value -> nil)
+-- guards Wappi/Net/Community.lua:130 (mutation run, mutant 15677: cmp ~=->==)
+-- guards Wappi/Net/Community.lua:131 (mutation run, mutant 25803: cmp ==->~=)
+-- guards Wappi/Net/Community.lua:229 (mutation run, mutant 17471: drop statement)
 test("mutation net: the General stream is chosen by its type, ahead of an earlier open stream", function()
 	local w, c = world()
-	local id, name = pick(c, { { streamId = 2, name = "Wuber", streamType = 3, leadersAndModeratorsOnly = false },
+	local id, name = pick(c, { { streamId = 2, name = "Wappi", streamType = 3, leadersAndModeratorsOnly = false },
 		{ streamId = 1, name = "Chat", streamType = 0 } })
 	eq(id, 1, "the General-type stream")
 	eq(c.W.community.streamId, 1, "kept in the community record")
@@ -62,18 +62,18 @@ test("mutation net: the General stream is chosen by its type, ahead of an earlie
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:124 (mutation run, mutant 19249: local value -> nil)
+-- guards Wappi/Net/Community.lua:124 (mutation run, mutant 19249: local value -> nil)
 test("mutation net: the General type is read from the game's own stream-type table", function()
 	local w, c = world()
 	c.env.Enum.ClubStreamType.General = 5
-	local id = pick(c, { { streamId = 2, name = "Wuber", streamType = 3 }, { streamId = 3, name = "Chat", streamType = 5 } })
+	local id = pick(c, { { streamId = 2, name = "Wappi", streamType = 3 }, { streamId = 3, name = "Chat", streamType = 5 } })
 	eq(id, 3, "the stream of the game's General type")
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:128 (mutation run, mutant 28718: if cond negated)
--- guards Wuber/Net/Community.lua:132 (mutation run, mutant 8160: swap and->or)
--- guards Wuber/Net/Community.lua:136 (mutation run, mutant 21778: return -> nil)
+-- guards Wappi/Net/Community.lua:128 (mutation run, mutant 28718: if cond negated)
+-- guards Wappi/Net/Community.lua:132 (mutation run, mutant 8160: swap and->or)
+-- guards Wappi/Net/Community.lua:136 (mutation run, mutant 21778: return -> nil)
 test("mutation net: with no General stream, the first stream members may post in is used", function()
 	local w, c = world()
 	eq((pick(c, { 42, { streamId = 4, name = "A", streamType = 3 }, { streamId = 5, name = "B", streamType = 3 } })), 4, "the first open one, not the last; a stray entry is ignored")
@@ -82,8 +82,8 @@ test("mutation net: with no General stream, the first stream members may post in
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:123 (mutation run, mutant 6230: swap or->and)
--- guards Wuber/Net/Community.lua:230 (mutation run, mutant 1918: cmp ~=->==)
+-- guards Wappi/Net/Community.lua:123 (mutation run, mutant 6230: swap or->and)
+-- guards Wappi/Net/Community.lua:230 (mutation run, mutant 1918: cmp ~=->==)
 test("mutation net: a game that gives no list of streams leaves the community without a channel name", function()
 	local w, c = world()
 	local id, name = pick(c, nil)
@@ -93,9 +93,9 @@ test("mutation net: a game that gives no list of streams leaves the community wi
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:144 (mutation run, mutant 11151: local value -> nil)
--- guards Wuber/Net/Community.lua:145 (mutation run, mutant 10090: cmp ==->~=)
--- guards Wuber/Net/Community.lua:148 (mutation run, mutant 23806: swap and->or)
+-- guards Wappi/Net/Community.lua:144 (mutation run, mutant 11151: local value -> nil)
+-- guards Wappi/Net/Community.lua:145 (mutation run, mutant 10090: cmp ==->~=)
+-- guards Wappi/Net/Community.lua:148 (mutation run, mutant 23806: swap and->or)
 test("mutation net: the channel name comes from the first game function that gives a real name", function()
 	local w, c = world()
 	c.env.Chat_GetCommunitiesChannelName = function() return "" end
@@ -105,9 +105,9 @@ test("mutation net: the channel name comes from the first game function that giv
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:141 (mutation run, mutant 30892: cmp ==->~=)
--- guards Wuber/Net/Community.lua:142 (mutation run, mutant 19899: swap and->or)
--- guards Wuber/Net/Community.lua:151 (mutation run, mutant 8208: return -> nil)
+-- guards Wappi/Net/Community.lua:141 (mutation run, mutant 30892: cmp ==->~=)
+-- guards Wappi/Net/Community.lua:142 (mutation run, mutant 19899: swap and->or)
+-- guards Wappi/Net/Community.lua:151 (mutation run, mutant 8208: return -> nil)
 test("mutation net: the channel name falls back to ChatFrameUtil and then to Community:club:stream", function()
 	local w, c = world()
 	c.api.Chat_GetCommunitiesChannelName = nil
@@ -121,10 +121,10 @@ test("mutation net: the channel name falls back to ChatFrameUtil and then to Com
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:155 (mutation run, mutant 7432: cmp ~=->==)
--- guards Wuber/Net/Community.lua:158 (mutation run, mutant 8105: swap and->or)
--- guards Wuber/Net/Community.lua:231 (mutation run, mutant 24981: local value -> nil)
--- guards Wuber/Net/Community.lua:232 (mutation run, mutant 13797: drop statement)
+-- guards Wappi/Net/Community.lua:155 (mutation run, mutant 7432: cmp ~=->==)
+-- guards Wappi/Net/Community.lua:158 (mutation run, mutant 8105: swap and->or)
+-- guards Wappi/Net/Community.lua:231 (mutation run, mutant 24981: local value -> nil)
+-- guards Wappi/Net/Community.lua:232 (mutation run, mutant 13797: drop statement)
 test("mutation net: the community channel's number is read when it is joined and absent when it is not", function()
 	local w, c = world()
 	local comm = c.W.community
@@ -141,7 +141,7 @@ test("mutation net: the community channel's number is read when it is joined and
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:157 (mutation run, mutant 10201: drop statement)
+-- guards Wappi/Net/Community.lua:157 (mutation run, mutant 10201: drop statement)
 test("mutation net: a channel number that is not a number is never used", function()
 	local w, c = world()
 	c.env.GetChannelName = function() return "7" end
@@ -151,11 +151,11 @@ test("mutation net: a channel number that is not a number is never used", functi
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:165 (mutation run, mutant 1406: cmp ~=->==)
--- guards Wuber/Net/Community.lua:166 (mutation run, mutant 27119: local value -> nil)
--- guards Wuber/Net/Community.lua:167 (mutation run, mutant 28492: drop statement)
--- guards Wuber/Net/Community.lua:168 (mutation run, mutant 32203: return -> nil)
--- guards Wuber/Net/Community.lua:307 (mutation run, mutant 12582: local value -> nil)
+-- guards Wappi/Net/Community.lua:165 (mutation run, mutant 1406: cmp ~=->==)
+-- guards Wappi/Net/Community.lua:166 (mutation run, mutant 27119: local value -> nil)
+-- guards Wappi/Net/Community.lua:167 (mutation run, mutant 28492: drop statement)
+-- guards Wappi/Net/Community.lua:168 (mutation run, mutant 32203: return -> nil)
+-- guards Wappi/Net/Community.lua:307 (mutation run, mutant 12582: local value -> nil)
 test("mutation net: when the community channel can carry messages its number is read again", function()
 	local w, c = world()
 	local CX, comm = CXof(c), c.W.community
@@ -172,10 +172,10 @@ test("mutation net: when the community channel can carry messages its number is 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:175 (mutation run, mutant 30688: local value -> nil)
--- guards Wuber/Net/Community.lua:176 (mutation run, mutant 17775: cmp ==->~=)
--- guards Wuber/Net/Community.lua:177 (mutation run, mutant 17364: local value -> nil)
--- guards Wuber/Net/Community.lua:178 (mutation run, mutant 2810: swap and->or)
+-- guards Wappi/Net/Community.lua:175 (mutation run, mutant 30688: local value -> nil)
+-- guards Wappi/Net/Community.lua:176 (mutation run, mutant 17775: cmp ==->~=)
+-- guards Wappi/Net/Community.lua:177 (mutation run, mutant 17364: local value -> nil)
+-- guards Wappi/Net/Community.lua:178 (mutation run, mutant 2810: swap and->or)
 test("mutation net: a channel message counts as the community's by its number or by its name, never otherwise", function()
 	local w, c = world()
 	local comm = c.W.community
@@ -187,14 +187,14 @@ test("mutation net: a channel message counts as the community's by its number or
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:201 (mutation run, mutant 15974: local value -> nil)
--- guards Wuber/Net/Community.lua:205 (mutation run, mutant 31782: drop statement)
--- guards Wuber/Net/Community.lua:207 (mutation run, mutant 12806: drop statement)
--- guards Wuber/Net/Community.lua:224 (mutation run, mutant 14649: cmp ~=->==)
--- guards Wuber/Net/Community.lua:233 (mutation run, mutant 3966: cmp >=-><)
--- guards Wuber/Net/Community.lua:234 (mutation run, mutant 27679: cmp <->>=)
--- guards Wuber/Net/Community.lua:237 (mutation run, mutant 19339: drop statement)
--- guards Wuber/Net/Community.lua:238 (mutation run, mutant 26985: drop statement)
+-- guards Wappi/Net/Community.lua:201 (mutation run, mutant 15974: local value -> nil)
+-- guards Wappi/Net/Community.lua:205 (mutation run, mutant 31782: drop statement)
+-- guards Wappi/Net/Community.lua:207 (mutation run, mutant 12806: drop statement)
+-- guards Wappi/Net/Community.lua:224 (mutation run, mutant 14649: cmp ~=->==)
+-- guards Wappi/Net/Community.lua:233 (mutation run, mutant 3966: cmp >=-><)
+-- guards Wappi/Net/Community.lua:234 (mutation run, mutant 27679: cmp <->>=)
+-- guards Wappi/Net/Community.lua:237 (mutation run, mutant 19339: drop statement)
+-- guards Wappi/Net/Community.lua:238 (mutation run, mutant 26985: drop statement)
 test("mutation net: the channel is asked for only after the start time, at most three times, hiding its notices once", function()
 	local w, c = world()
 	w.noClubChannels = true -- the game never gives the channel a number
@@ -225,15 +225,15 @@ test("mutation net: the channel is asked for only after the start time, at most 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:187 (mutation run, mutant 13511: swap or->and)
--- guards Wuber/Net/Community.lua:188 (mutation run, mutant 15320: local value -> nil)
--- guards Wuber/Net/Community.lua:189 (mutation run, mutant 28960: cmp ==->~=)
--- guards Wuber/Net/Community.lua:190 (mutation run, mutant 27695: local value -> nil)
--- guards Wuber/Net/Community.lua:191 (mutation run, mutant 26331: cmp ==->~=)
--- guards Wuber/Net/Community.lua:192 (mutation run, mutant 26725: local value -> nil)
--- guards Wuber/Net/Community.lua:193 (mutation run, mutant 32014: swap and->or)
--- guards Wuber/Net/Community.lua:195 (mutation run, mutant 14286: return -> nil)
-test("mutation net: only the join notice of the channel Wuber added itself is hidden", function()
+-- guards Wappi/Net/Community.lua:187 (mutation run, mutant 13511: swap or->and)
+-- guards Wappi/Net/Community.lua:188 (mutation run, mutant 15320: local value -> nil)
+-- guards Wappi/Net/Community.lua:189 (mutation run, mutant 28960: cmp ==->~=)
+-- guards Wappi/Net/Community.lua:190 (mutation run, mutant 27695: local value -> nil)
+-- guards Wappi/Net/Community.lua:191 (mutation run, mutant 26331: cmp ==->~=)
+-- guards Wappi/Net/Community.lua:192 (mutation run, mutant 26725: local value -> nil)
+-- guards Wappi/Net/Community.lua:193 (mutation run, mutant 32014: swap and->or)
+-- guards Wappi/Net/Community.lua:195 (mutation run, mutant 14286: return -> nil)
+test("mutation net: only the join notice of the channel Wappi added itself is hidden", function()
 	local w, c = world()
 	local CX, comm = CXof(c), c.W.community
 	CX.TRANSPORT = true
@@ -244,7 +244,7 @@ test("mutation net: only the join notice of the channel Wuber added itself is hi
 	local list = c.chatFilters["CHAT_MSG_CHANNEL_NOTICE"]
 	local f = list[#list]
 	local n = c.env.GetChannelName(COMM)
-	ok(n > 0 and comm.added, "control: Wuber added the channel")
+	ok(n > 0 and comm.added, "control: Wappi added the channel")
 	local function hides(idx, base, str) return f(nil, nil, nil, nil, nil, str, nil, nil, nil, idx, base) end
 	eq(hides(n), true, "by the channel number")
 	eq(hides(99, COMM:upper()), true, "by the channel's base name")
@@ -256,7 +256,7 @@ test("mutation net: only the join notice of the channel Wuber added itself is hi
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Community.lua:227 (mutation run, mutant 29242: swap and->or)
+-- guards Wappi/Net/Community.lua:227 (mutation run, mutant 29242: swap and->or)
 test("mutation net: our role in the community is read from the game's record of us, and absent when there is none", function()
 	local w, c = world()
 	eq(c.W.community.role, 4, "a member's role")
@@ -267,13 +267,13 @@ test("mutation net: our role in the community is read from the game's record of 
 end)
 
 -- (2.9.22) the Join card is gone, and with it everything that read or took an invitation
-test("mutation net: an invitation to the club named Wuber is neither read nor taken, by a member or by anybody else", function()
+test("mutation net: an invitation to the club named Wappi is neither read nor taken, by a member or by anybody else", function()
 	for _, members in ipairs({ { [BOB] = 4 }, { [ANITA] = 1 } }) do
 		local w, c = world({ members = members })
 		local read, taken = 0, 0
 		c.env.C_Club.GetInvitationsForSelf = function()
 			read = read + 1
-			return { { club = { clubId = 77, name = "Wuber" }, inviter = { name = ANITA } } }
+			return { { club = { clubId = 77, name = "Wappi" }, inviter = { name = ANITA } } }
 		end
 		c.env.C_Club.AcceptInvitation = function() taken = taken + 1 return true end
 		c:fire("CLUB_INVITATION_ADDED_FOR_SELF")
@@ -294,9 +294,9 @@ test("mutation net: an invitation to the club named Wuber is neither read nor ta
 	end
 end)
 
--- guards Wuber/Net/Community.lua:315 (mutation run, mutant 1776: if cond negated)
--- guards Wuber/Net/Community.lua:317 (mutation run, mutant 26814: drop statement)
--- guards Wuber/Net/Community.lua:321 (mutation run, mutant 4294: drop statement)
+-- guards Wappi/Net/Community.lua:315 (mutation run, mutant 1776: if cond negated)
+-- guards Wappi/Net/Community.lua:317 (mutation run, mutant 26814: drop statement)
+-- guards Wappi/Net/Community.lua:321 (mutation run, mutant 4294: drop statement)
 test("mutation net: two failed sends switch the community transport off with one note each", function()
 	local w, c = world()
 	local CX, comm = CXof(c), c.W.community

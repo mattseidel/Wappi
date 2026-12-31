@@ -1,4 +1,4 @@
--- Wave 3, group driver2 (Wuber/Drive, Wuber/Net, Wuber/UI/Driver/{Build,Rows,State,Draw,Mini,Raid,Demand}.lua):
+-- Wave 3, group driver2 (Wappi/Drive, Wappi/Net, Wappi/UI/Driver/{Build,Rows,State,Draw,Mini,Raid,Demand}.lua):
 --   1. words a file keeps from load time (W.LWords): a client that loaded in English (the gate shut) and then got German
 --      from the saved test switch shows German in them, and goes back to English;
 --   2. keys with two meanings: the Open button and the Open state have their own keys;
@@ -35,10 +35,10 @@ end
 local function client(w, name, saved)
 	return w:addClient(name, { spot = "Orgrimmar", class = "WARLOCK", money = 100000, shards = 20, locale = "deDE", languageOff = "deDE",
 		allowMissing = not T.HAVE_UI,
-		saved = saved and { Wuber = { languageTest = true } } or nil,
+		saved = saved and { Wappi = { languageTest = true } } or nil,
 		prepare = function(env) env.GetLocale = function() return "deDE" end end,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
 			return nil
 		end })
 end
@@ -49,7 +49,7 @@ local function wordsList(W)
 		{ "Group Finder words (Net/GroupFinder.lua)", function() return W.GroupFinder.DRAFT_WORDS.listButton end, "List me in the Group Finder" },
 		{ "crew line (Drive/Service.lua)", function() return W.Drive.CREW_LINE end, "Open needs 2 others in your group to click the portal: invite them from Crew." },
 		{ "public warning (Drive/Core.lua)", function() return W.Drive.PUBLIC_WARNING end,
-			"Wuber reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages, so set your place and stations correctly first, and expect the odd wrong invite. Turn it on?" },
+			"Wappi reads public chat channels (Trade, LookingForGroup, Services, World, General) and invites players who seem to want your place. It can misread messages, so set your place and stations correctly first, and expect the odd wrong invite. Turn it on?" },
 		{ "toggle words (Drive/Commands.lua)", function() return W.Drive.COMMAND_TOGGLES.kick.text end, "Removing riders after their ride" },
 		{ "why Open said no (UI/Driver/State.lua)", function() return W.Driver.OPEN_WHY.lead end, "You need lead or assist in your raid" },
 		{ "why no advert (UI/Driver/State.lua)", function() return W.Driver.AdvertWhy("combat") end, "Not in combat" },

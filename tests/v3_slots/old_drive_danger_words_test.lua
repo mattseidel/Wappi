@@ -39,9 +39,9 @@ test("danger words: the booking sheet's danger card is amber for enemies seen, r
 	r.W.UI.Show("confirm", "mia runner")
 	w:advance(1.5)
 	local s = r.W.UI.state.screens.confirm
-	local tip = s.danger.wuberTip
+	local tip = s.danger.wappiTip
 	ok(H.visible(s.danger), "the danger card")
-	eq(s.danger.head.wuberText, HEAD, "head")
+	eq(s.danger.head.wappiText, HEAD, "head")
 	eq(tip.title(), HEAD, "its tooltip's head")
 	noPvP(tip.title() .. tostring(tip.text()), "the card's tooltip")
 	ok(colourOf(r, s.danger.head, "amber") and colourOf(r, s.danger.mark, "amber"), "amber at level 1")
@@ -49,7 +49,7 @@ test("danger words: the booking sheet's danger card is amber for enemies seen, r
 	r.W.UI.Refresh(true)
 	w:advance(1)
 	ok(colourOf(r, s.danger.head, "red") and colourOf(r, s.danger.mark, "red"), "red at level 2")
-	noPvP(s.danger.head.wuberText, "head")
-	noPvP(s.danger.body.wuberText, "body")
+	noPvP(s.danger.head.wappiText, "head")
+	noPvP(s.danger.body.wappiText, "body")
 	clean(w)
 end)

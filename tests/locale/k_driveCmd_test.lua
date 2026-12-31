@@ -1,4 +1,4 @@
--- Localisation of the driving commands and the big button's plan (Wuber/Drive/Commands.lua, Wuber/Drive/Plan.lua):
+-- Localisation of the driving commands and the big button's plan (Wappi/Drive/Commands.lua, Wappi/Drive/Plan.lua):
 -- with a made-up German pack each sentence is ONE key with the typed words and the values as places, and an English
 -- client reads the exact old text. Loaded by tests/run.lua (tests/locale is found by folder) with its helper table T.
 local T = ...
@@ -45,9 +45,9 @@ test("locale k driveCmd: typed commands answer in one sentence per key, English 
 		{ "lowshards 3", "Warning at 3 Soul Shards." },
 		{ "adevery 15", "Advert reminder every 15 minutes while open." },
 		{ "max 10", "Largest group: 10." },
-		{ "bogus", "Unknown: bogus. " .. Y .. "/wuber drive help" .. R .. " lists the commands." },
+		{ "bogus", "Unknown: bogus. " .. Y .. "/wappi drive help" .. R .. " lists the commands." },
 		{ "scale 1.5", "Big button size: 150%." },
-		{ "hide", "The big button is hidden. " .. Y .. "/wuber drive show" .. R .. " brings it back." },
+		{ "hide", "The big button is hidden. " .. Y .. "/wappi drive show" .. R .. " brings it back." },
 		{ "kick on", "Removing riders after their ride: on." },
 		{ "kick off", "Removing riders after their ride: off." },
 	}
@@ -73,9 +73,9 @@ test("locale k driveCmd: typed commands answer in one sentence per key, English 
 		if c[1] == "price 1g" then
 			ok(got:find("DE:Price: ", 1, true) == 1, "German price line: " .. tostring(got))
 		elseif c[1] == "bogus" then
-			eq(got, "DE:Unknown: bogus. " .. Y .. "/wuber drive help" .. R .. " lists the commands.", "German unknown line")
+			eq(got, "DE:Unknown: bogus. " .. Y .. "/wappi drive help" .. R .. " lists the commands.", "German unknown line")
 		elseif c[1] == "hide" then
-			eq(got, "DE:The big button is hidden. " .. Y .. "/wuber drive show" .. R .. " brings it back.", "German hide line")
+			eq(got, "DE:The big button is hidden. " .. Y .. "/wappi drive show" .. R .. " brings it back.", "German hide line")
 		elseif c[1] == "scale 1.5" then
 			eq(got, "DE:Big button size: 150%.", "German scale line")
 		elseif c[1] == "kick on" then

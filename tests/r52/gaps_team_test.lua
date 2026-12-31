@@ -1,6 +1,6 @@
 -- Final home: tests/drive/team_test.lua; add it to the per-module list in tests/run.lua.
 -- Pins:
---   the crew offer (TO / TY / TN whispers on WUBERT): one card per captain a minute, a blocked captain shows none,
+--   the crew offer (TO / TY / TN whispers on WAPPIT): one card per captain a minute, a blocked captain shows none,
 --   a Yes after 5 minutes or from someone never asked is not believed, a "No player named" answer drops a waiting offer;
 --   CRW and TL count only from my own captain; CRW keeps 8 at most, never me, never a name twice, never a bad role;
 --   group facts count only from my group, protocol 1, 255 bytes, PARTY/RAID; CFG from the captain is believed;
@@ -14,11 +14,11 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- every WUBERT (crew prefix) message that left a window (w:messages reads only the WUBER prefix)
+-- every WAPPIT (crew prefix) message that left a window (w:messages reads only the WAPPI prefix)
 local function team(w, kind, from, chatType)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.result == 0 and not e.dropped and (not from or e.from == from)
+		if e.prefix == "WAPPIT" and e.result == 0 and not e.dropped and (not from or e.from == from)
 			and (not chatType or e.chatType == chatType) and (not kind or e.text:match("^([^~]*)") == kind) then
 			out[#out + 1] = e
 		end
@@ -66,7 +66,7 @@ test("drive.team: contract (registered, no deps, header, public names); the crew
 		["DR.ValidName"] = "function",
 	})
 	ok(Mod, "W.Mod(\"Drive.Team\")")
-	eq(W.Drive.TPREFIX, "WUBERT", "the crew's own addon prefix")
+	eq(W.Drive.TPREFIX, "WAPPIT", "the crew's own addon prefix")
 	eq(W.Drive.TPROTO, 1, "protocol 1")
 	T.clean(w)
 end)
@@ -192,7 +192,7 @@ end)
 test("drive.team: a Yes from someone never asked, or after 5 minutes, is not believed by the captain", function()
 	local w, ana, bea = apart()
 	local A, B = ana.W.Drive, bea.W.Drive
-	A.OnTeamAddon("WUBERT", "TY~1~L", "WHISPER", T.CAL)
+	A.OnTeamAddon("WAPPIT", "TY~1~L", "WHISPER", T.CAL)
 	eq(A.CrewEntry(key(T.CAL)), nil, "a TY with no offer adds nobody")
 	eq(#A.char().crew, 0, "the crew is still empty")
 	ok(A.OfferCrew(T.BEA), "the offer went")
@@ -236,18 +236,18 @@ end)
 test("drive.team: CRW counts only from my captain: never me, never a name twice, never a bad role, 8 at most", function()
 	local w, ana, bea = crew()
 	local B = bea.W.Drive
-	B.OnTeamAddon("WUBERT", "CRW~1~Ana Smith:L,Mal Ory:H", "WHISPER", T.CAL)
+	B.OnTeamAddon("WAPPIT", "CRW~1~Ana Smith:L,Mal Ory:H", "WHISPER", T.CAL)
 	eq(B.CrewEntry(key("Mal Ory")), nil, "a CRW from someone not my captain changes nothing")
-	B.OnTeamAddon("WUBERT", "CRW~1~Ana Smith:L,Bea Jones:L,Cal Brown:H,Cal Brown:L,Zed Pop:X,Wick Lock:S", "WHISPER", T.ANA)
+	B.OnTeamAddon("WAPPIT", "CRW~1~Ana Smith:L,Bea Jones:L,Cal Brown:H,Cal Brown:L,Zed Pop:X,Wick Lock:S", "WHISPER", T.ANA)
 	eq(#B.char().crew, 3, "Ana, Cal and Wick")
 	eq(B.CrewEntry(key(T.CAL)).role, "helper", "the first entry for a name counts")
 	eq(B.CrewEntry(key("Zed Pop")), nil, "an unknown role is skipped")
 	local wick = B.CrewEntry(key("Wick Lock"))
-	ok(wick, "S is a summoner without Wuber")
+	ok(wick, "S is a summoner without Wappi")
 	eq(wick.role, "lock") eq(wick.app, false)
 	local names = { "Ana Smith:L" }
 	for i = 1, 11 do names[#names + 1] = "Helper H" .. string.char(96 + i) .. ":H" end
-	B.OnTeamAddon("WUBERT", "CRW~1~" .. table.concat(names, ","), "WHISPER", T.ANA)
+	B.OnTeamAddon("WAPPIT", "CRW~1~" .. table.concat(names, ","), "WHISPER", T.ANA)
 	eq(#B.char().crew, 8, "8 at most")
 	T.clean(w)
 end)
@@ -256,9 +256,9 @@ end)
 test("drive.team: a TL from a stranger keeps me in my crew; my captain's TL takes me out and says so", function()
 	local w, ana, bea = crew()
 	local B = bea.W.Drive
-	B.OnTeamAddon("WUBERT", "TL~1", "WHISPER", T.CAL)
+	B.OnTeamAddon("WAPPIT", "TL~1", "WHISPER", T.CAL)
 	ok(B.char().captain ~= "", "still in Ana's crew")
-	B.OnTeamAddon("WUBERT", "TL~1", "WHISPER", T.ANA)
+	B.OnTeamAddon("WAPPIT", "TL~1", "WHISPER", T.ANA)
 	eq(B.char().captain, "", "out of the crew")
 	eq(#B.char().crew, 0, "no crew list")
 	eq(bea.W.Char().crewOwn, nil, "her own settings are back")
@@ -279,17 +279,17 @@ test("drive.team: a group fact counts only from my group, protocol 1, at most 25
 	local f = T.fields(sent[#sent])
 	f[4] = "44444" -- CFG field 2: the price (Team.lua SendConfig)
 	local forged = table.concat(f, "~")
-	B.OnTeamAddon("WUBERT", forged, "PARTY", "Mal Ory")
+	B.OnTeamAddon("WAPPIT", forged, "PARTY", "Mal Ory")
 	eq(bea.W.Char().price, 20000, "a sender outside my group is not believed")
-	B.OnTeamAddon("WUBERT", (forged:gsub("^CFG~1~", "CFG~2~")), "PARTY", T.ANA)
+	B.OnTeamAddon("WAPPIT", (forged:gsub("^CFG~1~", "CFG~2~")), "PARTY", T.ANA)
 	eq(bea.W.Char().price, 20000, "a newer protocol is not read")
-	B.OnTeamAddon("WUBERT", forged .. "~" .. string.rep("x", 260), "PARTY", T.ANA)
+	B.OnTeamAddon("WAPPIT", forged .. "~" .. string.rep("x", 260), "PARTY", T.ANA)
 	eq(bea.W.Char().price, 20000, "over 255 bytes is not read")
-	B.OnTeamAddon("WUBERT", forged, "GUILD", T.ANA)
+	B.OnTeamAddon("WAPPIT", forged, "GUILD", T.ANA)
 	eq(bea.W.Char().price, 20000, "a group fact on another channel is not read")
-	B.OnTeamAddon("WUBER", forged, "PARTY", T.ANA)
+	B.OnTeamAddon("WAPPI", forged, "PARTY", T.ANA)
 	eq(bea.W.Char().price, 20000, "another prefix is not the crew's")
-	B.OnTeamAddon("WUBERT", forged, "PARTY", T.ANA)
+	B.OnTeamAddon("WAPPIT", forged, "PARTY", T.ANA)
 	eq(bea.W.Char().price, 44444, "control: the same CFG from the captain is believed")
 	T.clean(w)
 end)
@@ -395,14 +395,14 @@ test("drive.team: own settings put back from damaged saved values are clamped (p
 end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
-test("drive.team: the crew list on the wire: the captain first, then L, H, P (helper without Wuber), S; 9 pairs at most", function()
+test("drive.team: the crew list on the wire: the captain first, then L, H, P (helper without Wappi), S; 9 pairs at most", function()
 	local w = T.newWorld()
 	local crewList = {
 		{ name = T.BEA, role = "lock", app = true }, { name = T.CAL, role = "helper", app = true },
 		{ name = "Dru Oak", role = "helper", app = false }, { name = "Wick Lock", role = "lock", app = false },
 	}
 	local ana = w:addClient(T.ANA, { spot = "Orgrimmar", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(T.ANA)] = { crew = crewList, captain = "", wizard = true } } } } })
+		saved = { Wappi = { chars = { [key(T.ANA)] = { crew = crewList, captain = "", wizard = true } } } } })
 	T.settle(w)
 	local A = ana.W.Drive
 	eq(A.CrewList(), "Ana Smith:L,Bea Jones:L,Cal Brown:H,Dru Oak:P,Wick Lock:S", "the wire")

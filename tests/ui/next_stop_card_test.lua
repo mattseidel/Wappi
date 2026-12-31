@@ -90,7 +90,7 @@ local function addOpenDriver(r, key, name, dest, price, avgSummon)
 end
 
 -- Helper to set up a rider with Polestar loaded before login, standing in The Barrens (1413),
--- with an open driver in Gadgetzan (1446) and Wuber window closed.
+-- with an open driver in Gadgetzan (1446) and Wappi window closed.
 local function setupPolestar(opts)
 	opts = opts or {}
 	local state = { target = opts.initialTarget }
@@ -123,7 +123,7 @@ local function stepTo(w, state, calls, target)
 	w:advance(0.1)
 end
 
--- what of Wuber's stands on the game's own screen
+-- what of Wappi's stands on the game's own screen
 local function onScreen(r)
 	local out = {}
 	for _, kid in ipairs({ r.env.UIParent:GetChildren() }) do
@@ -157,7 +157,7 @@ test("ui.bird.next_stop: a guide's steps to far places, with an open driver ther
 end)
 
 test("ui.bird.next_stop: UI.Bird follows no guide: it never touches W.Heading, Polestar, TomTom, SPF, RXP, Guidelime or C_Map", function()
-	local src = T.readFile("Wuber/UI/Bird.lua")
+	local src = T.readFile("Wappi/UI/Bird.lua")
 	for _, name in ipairs({ "W%.Heading", "Polestar", "TomTom", "ShortestPathForever", "RXP", "Guidelime", "C_Map" }) do
 		eq(src:find(name), nil, "Bird.lua never references " .. name)
 	end
@@ -167,7 +167,7 @@ test("ui.bird.next_stop setting: one switch; whoever had Next stop rides or Sugg
 	for _, saved in ipairs({ { suggestions = false, nextStop = true }, { suggestions = true, nextStop = false }, { suggestions = true, nextStop = true } }) do
 	local off = saved.suggestions == false or saved.nextStop == false
 	local w = T.newWorld()
-	local r = T.rider(w, "Rida", { prepare = function(env) env.WuberDB = saved end })
+	local r = T.rider(w, "Rida", { prepare = function(env) env.WappiDB = saved end })
 	w:advance(4)
 	eq(r.W.db.suggestions, not off)
 	eq(r.W.db.nextStop, true, "taken over once: a later click on Suggestions counts")

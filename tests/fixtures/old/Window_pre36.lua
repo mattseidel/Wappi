@@ -47,7 +47,7 @@
 --   pops through MomentsMod.popCount()
 -- Standalone: no
 -- Test: tests/ui/window_test.lua
--- From: UI.lua 908-1079, 4040-4121, 4808-4961, 5096-5294 (Wuber 2.2.1)
+-- From: UI.lua 908-1079, 4040-4121, 4808-4961, 5096-5294 (Wappi 2.2.1)
 --
 local _, W = ...
 local Mod = W.Module("UI.Window", { "UI.Kit", "UI.Secure" })
@@ -136,7 +136,7 @@ function UI.MigrateScale()
 end
 
 -- Above the world map while it is open (a map pin opens Confirm), or above the game's Options window while it
--- was opened from there (Options > AddOns > Wuber, ui.overOptions: until the window shuts), else the usual layer.
+-- was opened from there (Options > AddOns > Wappi, ui.overOptions: until the window shuts), else the usual layer.
 local function raise()
 	local win = ui.win
 	if not win then return end
@@ -260,7 +260,7 @@ end
 
 -- (r49, E1-07) lifts the header's buttons (fold, cog, x, and the back chevron of a pushed page) over a modal sheet's dim, or
 -- puts them back (see the top of this file). Only while a sheet is up: a button left in that strata would also draw over the
--- game's own dialogs that lie over Wuber.
+-- game's own dialogs that lie over Wappi.
 -- the round "back" chevrons of the pushed pages (UI.HeadPush's frames): Button children with a glyph texture "back", looked
 -- for down to four levels (each page makes its own; none has a name to look up)
 local function backButtons(list)
@@ -290,13 +290,13 @@ function UI.HeadAbove(on, who)
 	backButtons(list)
 	for _, b in ipairs(list) do
 		if b and b.SetFrameStrata then
-			if on and not b.wuberHeadWas then
-				b.wuberHeadWas = { b:GetFrameStrata(), b:GetFrameLevel() }
+			if on and not b.wappiHeadWas then
+				b.wappiHeadWas = { b:GetFrameStrata(), b:GetFrameLevel() }
 				b:SetFrameStrata("FULLSCREEN_DIALOG")
 				b:SetFrameLevel(HEAD.above)
-			elseif not on and b.wuberHeadWas then
-				local was = b.wuberHeadWas
-				b.wuberHeadWas = nil
+			elseif not on and b.wappiHeadWas then
+				local was = b.wappiHeadWas
+				b.wappiHeadWas = nil
 				-- the window's strata now (UI.Raise may have moved it while the sheet was up), not the one saved
 				local now = ui.win and ui.win.GetFrameStrata and ui.win:GetFrameStrata() or was[1]
 				b:SetFrameStrata(now or was[1])
@@ -351,7 +351,7 @@ end
 -- change, never an alpha or a texture shown or hidden (in the game a texture keeps the alpha it had
 -- when the tab changed while the window was shut), on every change and at open.
 local function paintTab(b)
-	local c = b.tabName == ui.tab and "accent" or ((b.hover or b.wuberPressed) and "white" or "offText")
+	local c = b.tabName == ui.tab and "accent" or ((b.hover or b.wappiPressed) and "white" or "offText")
 	b.glyph:SetVertexColor(T.RGB(c))
 	b.label:SetTextColor(T.RGB(c))
 end
@@ -711,13 +711,13 @@ local function maybeSimpleNote()
 	if KitMod.inCombat() then return end
 	db.simpleNote = nil
 	if type(UI.Toast) == "function" then
-		UI.Toast("Wuber is simpler now. Everything else is in Settings: Advanced mode.", "info")
+		UI.Toast("Wappi is simpler now. Everything else is in Settings: Advanced mode.", "info")
 	end
 end
 
 local function buildWindow()
 	if ui.win then return ui.win end
-	local win = CreateFrame("Frame", "WuberFrame", UIParent)
+	local win = CreateFrame("Frame", "WappiFrame", UIParent)
 	ui.win = win
 	-- labels built while hidden (before the addon font was loaded) are redrawn the first times the
 	-- window shows, then once more a moment later
@@ -738,7 +738,7 @@ local function buildWindow()
 	win:SetClampedToScreen(true)
 	win:SetMovable(true)
 	win:EnableMouse(true)
-	win.wuberNoTip = true -- the app's own background: its parts have tips
+	win.wappiNoTip = true -- the app's own background: its parts have tips
 	win:Hide()
 	-- the night-sky background (gradient, rounded, edged) is one texture, plus a shadow
 	win.bg = T.Tex(win, "winbg", "BACKGROUND", -4)
@@ -748,8 +748,8 @@ local function buildWindow()
 	PhoneMod.buildPhone(win)
 	if type(UISpecialFrames) == "table" then
 		local there = false
-		for _, n in ipairs(UISpecialFrames) do if n == "WuberFrame" then there = true end end
-		if not there then table.insert(UISpecialFrames, "WuberFrame") end
+		for _, n in ipairs(UISpecialFrames) do if n == "WappiFrame" then there = true end end
+		if not there then table.insert(UISpecialFrames, "WappiFrame") end
 	end
 
 	-- (design 2, C) the top: no bar, no fill, no logo. An invisible strip is the handle the window is dragged by; it
@@ -768,16 +768,16 @@ local function buildWindow()
 	close:SetPoint("RIGHT", top, "RIGHT", -HEAD.edge, 0)
 	ui.close = close
 	safeScript(close, "OnClick", function()
-		-- (E1-01) Settings was opened over the game's Options ("Open Wuber settings") and is on screen: the X puts
-		-- Settings away, back to the page it came from, like the back arrow. Wuber stays up and the game's Options is
-		-- left as it is; the next press of the X (no Settings) hides Wuber as everywhere else.
+		-- (E1-01) Settings was opened over the game's Options ("Open Wappi settings") and is on screen: the X puts
+		-- Settings away, back to the page it came from, like the back arrow. Wappi stays up and the game's Options is
+		-- left as it is; the next press of the X (no Settings) hides Wappi as everywhere else.
 		if ui.overOptions and ui.settingsOpen and UI.SettingsShown and UI.SettingsShown() and UI.CloseSettings then
 			W.Safe("settings", UI.CloseSettings)
 			return
 		end
 		UI.Toggle(false)
 	end)
-	T.Tip(close, "Close", "Hide Wuber. Your ride carries on; type /wuber to open it again.", "ANCHOR_BOTTOM")
+	T.Tip(close, "Close", "Hide Wappi. Your ride carries on; type /wappi to open it again.", "ANCHOR_BOTTOM")
 	-- the tab bar: 56 high at the bottom of the screen, above the home strip; the sheet's flat colour, a line on top
 	-- (design 4, C) it lives in a strip of its own size that cuts it off: on its way out (a ride) it drops out of
 	-- sight there and never over the handset's foot
@@ -794,7 +794,7 @@ local function buildWindow()
 	bar:SetHeight(HEAD.bar)
 	bar:SetFrameLevel(win:GetFrameLevel() + 30)
 	bar:EnableMouse(true)
-	bar.wuberNoTip = true
+	bar.wappiNoTip = true
 	bar.fill = T.Line(bar, "panel", 1, "BACKGROUND")
 	bar.fill:SetAllPoints(bar)
 	bar.line = T.Line(bar, "line", 1, "BORDER")
@@ -823,7 +823,7 @@ local function buildWindow()
 		end
 	end)
 	T.Tip(gear, "Settings", function()
-		if UI.state and UI.state.tab == "Drive" then return "Every driving option, in plain words, and the rest of Wuber's settings." end
+		if UI.state and UI.state.tab == "Drive" then return "Every driving option, in plain words, and the rest of Wappi's settings." end
 		return "Sounds, effects, the map, your time's worth, and a check of your game."
 	end, "ANCHOR_BOTTOM")
 	ui.gear = gear
@@ -1041,7 +1041,7 @@ end
 function UI.Show(screen, arg)
 	screen = S(screen) or "home"
 	local shut = not UI.IsShown() -- (design 2, N) a window that was shut opens on the settled page: nothing slides
-	-- Settings ("/wuber help", "/wuber settings")
+	-- Settings ("/wappi help", "/wappi settings")
 	local low = screen:lower()
 	if low == "settings" or low == "options" or low == "help" then
 		UI.Toggle(true)
@@ -1068,7 +1068,7 @@ function UI.Show(screen, arg)
 			if type(tips) == "table" and type(tips.NoteDriveAsked) == "function" then call(tips.NoteDriveAsked) end
 		end
 		UI.Toggle(true)
-		if not target then return false end -- (as before) a name Wuber does not know still opens the window
+		if not target then return false end -- (as before) a name Wappi does not know still opens the window
 		return UI.SelectTab(target)
 	end
 	if ui.settingsOpen and UI.CloseSettings then UI.CloseSettings(true) end

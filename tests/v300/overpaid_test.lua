@@ -1,19 +1,19 @@
 -- A rider who pays more than the fare has paid: on both sides, at once, and nobody is reminded, thanked twice or asked for more, with the
--- pay reminders on and off, and whether the rider has Wuber or not.
+-- pay reminders on and off, and whether the rider has Wappi or not.
 -- lua5.1 tests/run.lua --files=v300/overpaid_test
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local FARE, GAVE = 16900, 20000
 
-for _, wuber in ipairs({ true, false }) do
+for _, wappi in ipairs({ true, false }) do
 	for _, remind in ipairs({ true, false }) do
-		test(("v300 overpaid: 1g69s asked, 2g given, reminders %s, the rider %s Wuber: paid, and no reminder"):format(remind and "on" or "off",
-			wuber and "with" or "without"), function()
+		test(("v300 overpaid: 1g69s asked, 2g given, reminders %s, the rider %s Wappi: paid, and no reminder"):format(remind and "on" or "off",
+			wappi and "with" or "without"), function()
 			local w = T.newWorld({ tradeOrder = "real" })
 			local d = P.driver(w, nil, { price = FARE })
-			local r = wuber and P.rider(w) or nil
-			local bot = not wuber and w:addBot(P.RIDER, { spot = "Orgrimmar", class = "WARRIOR", acceptsInvites = true, money = 500000 })
+			local r = wappi and P.rider(w) or nil
+			local bot = not wappi and w:addBot(P.RIDER, { spot = "Orgrimmar", class = "WARRIOR", acceptsInvites = true, money = 500000 })
 			T.settle(w)
 			P.open(w, d)
 			d.W.Drive.SetOpt("remindPay", remind)
@@ -46,7 +46,7 @@ for _, wuber in ipairs({ true, false }) do
 			-- four minutes, the driver clicks whatever the button offers
 			local from = #w.whispers
 			for _ = 1, 48 do
-				if d.env.WuberDriveButton:IsShown() then P.press(d) end
+				if d.env.WappiDriveButton:IsShown() then P.press(d) end
 				w:advance(5)
 			end
 			local thanks = 0

@@ -10,7 +10,7 @@ run1 f: OnShow then TAXIMAP_OPENED learns once (no double open)	guards the new O
 run1 i: taken off the list, asked again while still in the group: a rider again	RUN1 item 8 branch that already worked on 8b847998; the failing branch is covered elsewhere (bs4/seq drop_leave_ask) (lead)
 run1 i: taken off the list, left, asked again: the button offers the summon	RUN1 group i was to prove or refute the item 8 hypothesis; this path already worked in the fake game on 8b847998 (lead)
 run1 j7: still in the group, a paying ride waits	guards the other side of the item 7 fix: a grouped paying rider must keep waiting (lead)
-run1 k: UnitFullName gives no realm Wuber can read (empty, a bare 'Forever'): the ruleset stays unknown, nothing assumed	guards the REC-02/03 fallback against assuming a ruleset (lead)
+run1 k: UnitFullName gives no realm Wappi can read (empty, a bare 'Forever'): the ruleset stays unknown, nothing assumed	guards the REC-02/03 fallback against assuming a ruleset (lead)
 run1 m: a cancelled trade ends with PLAYER_TRADE_MONEY and UI_INFO_MESSAGE ERR_TRADE_CANCELLED	tests the fake game (tests/harness.lua), not the addon: passes on any addon (lead)
 run1 m: a trade opens with PLAYER_TRADE_MONEY, TRADE_SHOW, 3 more, then 14 TRADE_TARGET_ITEM_CHANGED	tests the fake game, not the addon (lead)
 run1 m: leaving a group fires GROUP_LEFT(1, <->), CHANNEL_UI_UPDATE, GROUP_ROSTER_UPDATE	tests the fake game, not the addon (lead)

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Cuts the crest (the gold shield and the portal, no wordmark) out of the Wuber logo as a round game texture.
+"""Cuts the crest (the gold shield and the portal, no wordmark) out of the Wappi logo as a round game texture.
 
     python tools/art/crest.py <in.png> <size> <out.tga> [--box x:y:w]
-    python tools/art/crest.py brand/Wuberlogo-square-512.png 128 Wuber/Media/crest.tga
+    python tools/art/crest.py brand/Wappilogo-square-512.png 128 Wappi/Media/crest.tga
 
 --box is the square taken from the picture: its top-left corner (x, y) and its width w, in the picture's pixels
-(default DEFAULT_BOX, picked from the previews for brand/Wuberlogo-square-512.png). The square is resized to
+(default DEFAULT_BOX, picked from the previews for brand/Wappilogo-square-512.png). The square is resized to
 size x size; alpha comes from a circle mask with a 2 px soft edge, so the corners are clear and the logo's own dark
 sky inside the circle stays opaque (drawn with the normal BLEND; not through still.py, which would make the dark
 parts see-through). Beside the TGA it writes three preview pngs at 62, 74 and 132 px (<out>-62.png ...) over a

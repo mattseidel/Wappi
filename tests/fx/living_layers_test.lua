@@ -395,7 +395,7 @@ test("LivingLayers.GlassStack: moving layers sit above screen fill and below car
 	local win = W.UI.state.win
 	local ride = W.UI.GetTab("Ride")
 	local home = W.UI.state.screens and W.UI.state.screens.home
-	local art = win and win.wuberPhoneArt
+	local art = win and win.wappiPhoneArt
 	ok(art ~= nil and art.glassFrame ~= nil, "arcane_plasma + Glass 20: glassFrame created")
 	local gf = art and art.glassFrame
 	ok(gf ~= nil and shown(gf), "glassFrame is visible")
@@ -427,7 +427,7 @@ test("LivingLayers.GlassStack: moving layers sit above screen fill and below car
 		local lt = art.glassLayers[k]
 		ok(lt ~= nil and shown(lt), "glassFrame layer " .. k .. " shown")
 		ok(sublevelOf(lt) > (screenFillSub or -4), "glassFrame layer " .. k .. " sublevel above screen fill")
-		eq(lt.wuberWrap, "REPEAT", "glassFrame layer " .. k .. " REPEAT wrap")
+		eq(lt.wappiWrap, "REPEAT", "glassFrame layer " .. k .. " REPEAT wrap")
 		gfBefore[k] = coordStr(lt)
 	end
 
@@ -453,7 +453,7 @@ test("LivingLayers.GlassStack: moving layers sit above screen fill and below car
 	w:advance(0.3)
 	local sheetBgM = sheet.bg and sheet.bg.parts and sheet.bg.parts.M
 	local sheetBgSub = sheetBgM and sublevelOf(sheetBgM) or -4
-	local sheetGlass = sheet.wuberGlassBed
+	local sheetGlass = sheet.wappiGlassBed
 	ok(sheetGlass ~= nil and type(sheetGlass.layers) == "table" and #sheetGlass.layers == 3, "Ride Home sheet has 3 drifting glass layers")
 	local shBefore = {}
 	if sheetGlass and sheetGlass.layers then
@@ -461,7 +461,7 @@ test("LivingLayers.GlassStack: moving layers sit above screen fill and below car
 			local lt = sheetGlass.layers[k]
 			ok(shown(lt), "sheet glass layer " .. k .. " is visible")
 			ok(sublevelOf(lt) > sheetBgSub, ("sheet glass layer %d sublevel (%d) > sheet.bg (%d)"):format(k, sublevelOf(lt), sheetBgSub))
-			eq(lt.wuberWrap, "REPEAT", "sheet glass layer " .. k .. " REPEAT wrap")
+			eq(lt.wappiWrap, "REPEAT", "sheet glass layer " .. k .. " REPEAT wrap")
 			local lr = H.rect(lt)
 			if lr and clipr then
 				ok(lr.l <= clipr.l + 1 and lr.l + lr.w >= clipr.l + clipr.w - 1 and lr.b <= clipr.b + 1 and lr.b + lr.h >= clipr.b + clipr.h - 1,
@@ -609,9 +609,9 @@ test("LivingLayers.GlassStack: moving layers sit above screen fill and below car
 	T.clean(w)
 end)
 
--- Optional Glass 0/20/40 shot writer (when WUBER_GLASS_SHOTS_DIR is set) for tools/living-shots.py.
+-- Optional Glass 0/20/40 shot writer (when WAPPI_GLASS_SHOTS_DIR is set) for tools/living-shots.py.
 test("LivingLayers.GlassShots: write 2 skins (arcane_plasma, daylight_deluxe) at Glass 0/20/40", function()
-	local dir = os.getenv("WUBER_GLASS_SHOTS_DIR")
+	local dir = os.getenv("WAPPI_GLASS_SHOTS_DIR")
 	if not dir or dir == "" then return end
 	local E = assert(loadfile(T.dir .. "/layout/engine.lua"))(H)
 	local STRATA = { WORLD = 0, BACKGROUND = 1, LOW = 2, MEDIUM = 3, HIGH = 4, DIALOG = 5, FULLSCREEN = 6, FULLSCREEN_DIALOG = 7, TOOLTIP = 8, BLIZZARD = 9 }

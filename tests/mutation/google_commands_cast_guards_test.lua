@@ -1,4 +1,4 @@
--- Mutation guard tests for Wuber/Drive/Commands.lua and Wuber/Drive/Cast.lua.
+-- Mutation guard tests for Wappi/Drive/Commands.lua and Wappi/Drive/Cast.lua.
 -- Each test guards one line from commit 1d24ac7 (mapped to current line numbers)
 -- that no other test noticed when broken. Loaded by tests/run.lua with helper table T.
 local T = ...
@@ -25,10 +25,10 @@ local function addonEntries(w, prefix)
 end
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/Commands.lua guards
+-- Wappi/Drive/Commands.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Commands.lua:196 (and -> or in team clear)
+-- guards Wappi/Drive/Commands.lua:196 (and -> or in team clear)
 test("mutation commands: clearing the crew as captain removes helpers without whispering team-leave to self", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -43,7 +43,7 @@ test("mutation commands: clearing the crew as captain removes helpers without wh
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:209 (~= -> == in C.ad)
+-- guards Wappi/Drive/Commands.lua:209 (~= -> == in C.ad)
 test("mutation commands: ad command saves channel when given and keeps it when run with no argument", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -57,7 +57,7 @@ test("mutation commands: ad command saves channel when given and keeps it when r
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:322 (== -> ~= in C.paid)
+-- guards Wappi/Drive/Commands.lua:322 (== -> ~= in C.paid)
 test("mutation commands: paid command marks the rider paid via MarkPaid with zero recorded copper", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -76,7 +76,7 @@ test("mutation commands: paid command marks the rider paid via MarkPaid with zer
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:533 (and -> or in keyOf RaidWarlocks)
+-- guards Wappi/Drive/Commands.lua:533 (and -> or in keyOf RaidWarlocks)
 test("mutation commands: summoners command in raid resolves a first name to the matching raid warlock, not another", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -94,7 +94,7 @@ test("mutation commands: summoners command in raid resolves a first name to the 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Commands.lua:536 (== -> ~= in keyOf DR.units)
+-- guards Wappi/Drive/Commands.lua:536 (== -> ~= in keyOf DR.units)
 test("mutation commands: summoners command resolves a first name to the matching group member's full key", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -113,10 +113,10 @@ test("mutation commands: summoners command resolves a first name to the matching
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Drive/Cast.lua guards
+-- Wappi/Drive/Cast.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Drive/Cast.lua:139 (~= -> == in myStation / DR.ButtonStation)
+-- guards Wappi/Drive/Cast.lua:139 (~= -> == in myStation / DR.ButtonStation)
 test("mutation cast: ButtonStation returns the driver's station when two or more stations are active", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -139,7 +139,7 @@ test("mutation cast: ButtonStation returns the driver's station when two or more
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:490 (was 454, and -> or in isRitual hidden spell fallback)
+-- guards Wappi/Drive/Cast.lua:490 (was 454, and -> or in isRitual hidden spell fallback)
 test("mutation cast: hidden spellcast without recent castIntent does not start a summon cast", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -157,7 +157,7 @@ test("mutation cast: hidden spellcast without recent castIntent does not start a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:512 (was 476, and -> or in castTarget)
+-- guards Wappi/Drive/Cast.lua:512 (was 476, and -> or in castTarget)
 test("mutation cast: in sell mode, targeting an unlisted player during Ritual of Summoning does not emit CAST for them", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -173,8 +173,8 @@ test("mutation cast: in sell mode, targeting an unlisted player during Ritual of
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:577 (was 541, == -> ~= in holdStart crew role check)
-test("mutation cast: an add-anyway crew helper without Wuber who holds the portal 2s is reported via HELP", function()
+-- guards Wappi/Drive/Cast.lua:577 (was 541, == -> ~= in holdStart crew role check)
+test("mutation cast: an add-anyway crew helper without Wappi who holds the portal 2s is reported via HELP", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	local helper = "Dan Helper"
@@ -205,7 +205,7 @@ test("mutation cast: an add-anyway crew helper without Wuber who holds the porta
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:581 (was 545, and -> or in holdStart old.stop and not old.told)
+-- guards Wappi/Drive/Cast.lua:581 (was 545, and -> or in holdStart old.stop and not old.told)
 test("mutation cast: a duplicate channel-start while a helper is already holding does not reset their 2s hold timer", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -240,7 +240,7 @@ test("mutation cast: a duplicate channel-start while a helper is already holding
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:683 (was 647, and -> or in plainTarget)
+-- guards Wappi/Drive/Cast.lua:683 (was 647, and -> or in plainTarget)
 test("mutation cast: runner sees a plain summoner channel on a listed rider they targeted without a prior call", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -267,7 +267,7 @@ test("mutation cast: runner sees a plain summoner channel on a listed rider they
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:688 (was 652, == -> ~= in plainTarget)
+-- guards Wappi/Drive/Cast.lua:688 (was 652, == -> ~= in plainTarget)
 test("mutation cast: runner in sell mode ignores a plain summoner channeling on an unlisted target", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
@@ -291,7 +291,7 @@ test("mutation cast: runner in sell mode ignores a plain summoner channeling on 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Cast.lua:707 (was 671, and -> or in plainStart raid claimed check)
+-- guards Wappi/Drive/Cast.lua:707 (was 671, and -> or in plainStart raid claimed check)
 test("mutation cast: runner in raid mode sends CAST when a plain summoner channels on an unclaimed raider", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })

@@ -164,7 +164,7 @@ local function stripIn(locale, spot, today)
 end
 local function whole(fs)
 	return ("%q w=%s sw=%s px=%s base=%s cut=%s"):format(tostring(fs:GetText()), tostring(fs:GetWidth()), tostring(fs:GetStringWidth()),
-		tostring(fs.wuberPx), tostring(fs.wuberBase), tostring(fs:IsTruncated()))
+		tostring(fs.wappiPx), tostring(fs.wappiBase), tostring(fs:IsTruncated()))
 end
 
 test("Theme flow: the Drive strip in German: the fare, the take and the ride count are whole (measured as drawn)", function()

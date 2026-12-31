@@ -23,7 +23,7 @@ local function run(step, simpleStart, overlap)
 	W.UI.SelectTab(overlap == "ride" and "Ride" or (overlap == "closed" and "Ride" or "Drive"))
 	if overlap == "closed" then W.UI.Toggle(false) end
 	w:advance(3 * step > 3 and 3 * step or 3)
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	local before = pt(b)
 	w:enterCombat(d)
 	w:advance(step)
@@ -80,7 +80,7 @@ local function dockedWorld(step)
 	W.UI.Toggle(true)
 	W.UI.SelectTab("Drive")
 	for _ = 1, math.ceil(3 / step) do w:advance(step) end
-	return w, d, W, d.env.WuberDriveButton
+	return w, d, W, d.env.WappiDriveButton
 end
 
 for _, step in ipairs({ 1, 5 }) do

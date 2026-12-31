@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""tools/discord-info-update.py: after a release, bring the Wuber Discord's info posts up to date (used by
+"""tools/discord-info-update.py: after a release, bring the Wappi Discord's info posts up to date (used by
 .github/workflows/discord-info.yml, which .github/workflows/discord-release.yml calls after the release post).
 
     python tools/discord-info-update.py <release.json> [--dry-run] [--token-file <file>] [--guild <id>]
         release.json: the output of gh release view <tag> --json name,tagName,body,url,isPrerelease,isDraft
         --dry-run:    print the before and after text of every post it would change, and send nothing (GET requests only)
         --token-file: read the bot token from a file; otherwise from the environment variable DISCORD_BOT_TOKEN
-        --guild:      only the Wuber server is allowed; any other id is refused (exit 2) before anything is read
+        --guild:      only the Wappi server is allowed; any other id is refused (exit 2) before anything is read
 
 What it changes, and nothing else:
-  (a) every one of the bot's own posts in a text or announcement channel that says "The current version is Wuber x.y.z"
+  (a) every one of the bot's own posts in a text or announcement channel that says "The current version is Wappi x.y.z"
       (bold or not) gets the new version;
   (b) the bot's post in the roadmap channel: its "Out now" section becomes the release's summary line and the lead-ins of its
       New, Fixed and Changed points (player part only: the same parsing as tools/discord-release-message.py), unless its heading
@@ -31,16 +31,16 @@ import time
 import urllib.error
 import urllib.request
 
-GUILD = "1578569449244594228"          # the Wuber Discord; the only server this tool may touch
+GUILD = "1578569449244594228"          # the Wappi Discord; the only server this tool may touch
 API = "https://discord.com/api/v10"
-USER_AGENT = "DiscordBot (https://github.com/WuberAddon/wuber, 1.0)"
+USER_AGENT = "DiscordBot (https://github.com/mattseidel/Wappi, 1.0)"
 TEXT_CHANNEL_TYPES = (0, 5)            # text and announcement channels
 TEXT, MEDIA_TYPES = 10, (11, 12, 13)   # text display; thumbnail, media gallery, file
 TEXT_LIMIT = 4000                      # Discord's limit for all the text of a components-v2 message
 MAX_BULLETS = 8
 SECTIONS = ("new", "fixed", "changed")
 VER_PART = r"\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?"
-VERSION_RE = re.compile(r"(The current version is (?:\*\*|__)?Wuber )(%s)" % VER_PART)
+VERSION_RE = re.compile(r"(The current version is (?:\*\*|__)?Wappi )(%s)" % VER_PART)
 HEADING_LINE = re.compile(r"^\s{0,3}#{1,6}\s")
 OUT_NOW = re.compile(r"^\s{0,3}#{1,6}\s*Out now\b(?:\s*:\s*(%s))?" % VER_PART, re.I)
 PLANNED = re.compile(r"^\s{0,3}#{1,6}\s*Planned\b", re.I)
@@ -172,7 +172,7 @@ def for_players(line):
 # ---------------------------------------------------------------- text edits (pure)
 
 def set_version(text, version):
-    """text with every "The current version is Wuber x.y.z" set to version; never moves a version backwards."""
+    """text with every "The current version is Wappi x.y.z" set to version; never moves a version backwards."""
     def repl(m):
         return m.group(1) + (version if vtuple(version) >= vtuple(m.group(2)) else m.group(2))
     return VERSION_RE.sub(repl, text)
@@ -277,7 +277,7 @@ def base_name(name):
 class Updater:
     def __init__(self, http, out=print, guild=GUILD):
         if str(guild) != GUILD:
-            raise Refused("refused: guild %s is not the Wuber Discord" % guild)
+            raise Refused("refused: guild %s is not the Wappi Discord" % guild)
         self.http = http
         self.out = out
         self.guild = GUILD
@@ -363,7 +363,7 @@ def main(argv, http_factory=Http, out=print):
             rel_path = a
         i += 1
     if str(guild) != GUILD:
-        out("discord-info-update: refused: guild %s is not the Wuber Discord" % guild)
+        out("discord-info-update: refused: guild %s is not the Wappi Discord" % guild)
         return 2
     if not rel_path:
         out("discord-info-update: give <release.json> (--help)")

@@ -1,9 +1,9 @@
--- Guard tests for Wuber/Net/Transport.lua unprotected lines.
+-- Guard tests for Wappi/Net/Transport.lua unprotected lines.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, BOB, CAL = T.TESTCHAR, "Bob Helper", "Cal Stone"
 
--- guards Wuber/Net/Transport.lua:638 (drop statement name = address(name): control-only name is passed to InviteUnit instead of returning false)
+-- guards Wappi/Net/Transport.lua:638 (drop statement name = address(name): control-only name is passed to InviteUnit instead of returning false)
 test("mutation b4 transport: W.Invite rejects blank or control-only names without calling InviteUnit", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -20,7 +20,7 @@ test("mutation b4 transport: W.Invite rejects blank or control-only names withou
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:499 (drop statement ask.pendingTest[key] = nil: stale pendingTest flag triggers another test timer on a later online whisper and sets gaveUp)
+-- guards Wappi/Net/Transport.lua:499 (drop statement ask.pendingTest[key] = nil: stale pendingTest flag triggers another test timer on a later online whisper and sets gaveUp)
 test("mutation b4 transport: noteTest clears pendingTest so a later online whisper does not arm a false gaveUp timer", function()
 	local w = T.newWorld({ whisperCheck = { delay = 0.2 } })
 	local r = T.rider(w, TESTCHAR)
@@ -45,7 +45,7 @@ test("mutation b4 transport: noteTest clears pendingTest so a later online whisp
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:468 (cmp ==->~= on ERR_CHAT_PLAYER_NOT_FOUND_S: custom format string ignored when proving offline whisper)
+-- guards Wappi/Net/Transport.lua:468 (cmp ==->~= on ERR_CHAT_PLAYER_NOT_FOUND_S: custom format string ignored when proving offline whisper)
 test("mutation b4 transport: suppressed offline whisper formats ERR_CHAT_PLAYER_NOT_FOUND_S for system handlers", function()
 	local w = T.newWorld({ whisperCheck = { delay = 0.2 } })
 	local r = T.rider(w, TESTCHAR)
@@ -65,7 +65,7 @@ test("mutation b4 transport: suppressed offline whisper formats ERR_CHAT_PLAYER_
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:472 (swap and->or in tellNotFound: malformed format error string is fired to CHAT_MSG_SYSTEM handlers)
+-- guards Wappi/Net/Transport.lua:472 (swap and->or in tellNotFound: malformed format error string is fired to CHAT_MSG_SYSTEM handlers)
 test("mutation b4 transport: tellNotFound does not fire CHAT_MSG_SYSTEM when ERR_CHAT_PLAYER_NOT_FOUND_S fails formatting", function()
 	local w = T.newWorld({ whisperCheck = { delay = 0.2 } })
 	local r = T.rider(w, TESTCHAR)
@@ -85,7 +85,7 @@ test("mutation b4 transport: tellNotFound does not fire CHAT_MSG_SYSTEM when ERR
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:156 (drop statement holdUntil = now() + 2: CHAT_LOCKED whisper retries immediately instead of holding 2s)
+-- guards Wappi/Net/Transport.lua:156 (drop statement holdUntil = now() + 2: CHAT_LOCKED whisper retries immediately instead of holding 2s)
 test("mutation b4 transport: chat-locked normal send holds the queue for 2 seconds", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -111,7 +111,7 @@ test("mutation b4 transport: chat-locked normal send holds the queue for 2 secon
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:279 (drop statement holdUntil = 0 on ENCOUNTER_END: queue stays held after encounter ends)
+-- guards Wappi/Net/Transport.lua:279 (drop statement holdUntil = 0 on ENCOUNTER_END: queue stays held after encounter ends)
 test("mutation b4 transport: ENCOUNTER_END clears holdUntil so FlushQueue sends immediately", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -133,7 +133,7 @@ test("mutation b4 transport: ENCOUNTER_END clears holdUntil so FlushQueue sends 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:280 (drop statement W.FlushQueue() on ENCOUNTER_END: held messages wait for timer instead of flushing at encounter end)
+-- guards Wappi/Net/Transport.lua:280 (drop statement W.FlushQueue() on ENCOUNTER_END: held messages wait for timer instead of flushing at encounter end)
 test("mutation b4 transport: ENCOUNTER_END flushes held messages without waiting for timer", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -150,8 +150,8 @@ test("mutation b4 transport: ENCOUNTER_END flushes held messages without waiting
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:162 (drop statement W.net.failed = W.net.failed + 1: 10th throttle drops item without counting failure)
--- guards Wuber/Net/Transport.lua:163 (return -> nil on 10th throttle: item stays stuck in queue instead of being removed)
+-- guards Wappi/Net/Transport.lua:162 (drop statement W.net.failed = W.net.failed + 1: 10th throttle drops item without counting failure)
+-- guards Wappi/Net/Transport.lua:163 (return -> nil on 10th throttle: item stays stuck in queue instead of being removed)
 test("mutation b4 transport: normal send throttled 10 times counts failed and leaves queue", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -167,8 +167,8 @@ test("mutation b4 transport: normal send throttled 10 times counts failed and le
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:145 (drop statement W.net.failed = W.net.failed + 1 on SendAddonMessage error)
--- guards Wuber/Net/Transport.lua:147 (return -> nil on SendAddonMessage error: item stays stuck in queue)
+-- guards Wappi/Net/Transport.lua:145 (drop statement W.net.failed = W.net.failed + 1 on SendAddonMessage error)
+-- guards Wappi/Net/Transport.lua:147 (return -> nil on SendAddonMessage error: item stays stuck in queue)
 test("mutation b4 transport: erroring SendAddonMessage counts failed and removes item from queue", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -183,8 +183,8 @@ test("mutation b4 transport: erroring SendAddonMessage counts failed and removes
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:146 (drop statement noteHardFail(): 3 SendAddonMessage errors never set W.net.cantSend)
--- guards Wuber/Net/Transport.lua:89 (drop statement W.Fire("NETWORK", W.OnNetwork()) in noteHardFail: listeners not notified on cantSend)
+-- guards Wappi/Net/Transport.lua:146 (drop statement noteHardFail(): 3 SendAddonMessage errors never set W.net.cantSend)
+-- guards Wappi/Net/Transport.lua:89 (drop statement W.Fire("NETWORK", W.OnNetwork()) in noteHardFail: listeners not notified on cantSend)
 test("mutation b4 transport: 3 SendAddonMessage errors set cantSend and fire NETWORK", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -204,7 +204,7 @@ test("mutation b4 transport: 3 SendAddonMessage errors set cantSend and fire NET
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:333 (drop statement W.net.probeAt = now() + NETK.CANT_SEND_PROBE: second message after probe also probes instead of dropping)
+-- guards Wappi/Net/Transport.lua:333 (drop statement W.net.probeAt = now() + NETK.CANT_SEND_PROBE: second message after probe also probes instead of dropping)
 test("mutation b4 transport: cantSend probe advances probeAt so an immediate second message is dropped", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -221,7 +221,7 @@ test("mutation b4 transport: cantSend probe advances probeAt so an immediate sec
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:178 (drop statement W.Fire("NETWORK", W.OnNetwork()) on cantSend recovery)
+-- guards Wappi/Net/Transport.lua:178 (drop statement W.Fire("NETWORK", W.OnNetwork()) on cantSend recovery)
 test("mutation b4 transport: successful send while cantSend clears cantSend and fires NETWORK", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -238,8 +238,8 @@ test("mutation b4 transport: successful send while cantSend clears cantSend and 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:139 (drop statement W.net.dropped = W.net.dropped + 1 when ChannelIndex is nil at transmit)
--- guards Wuber/Net/Transport.lua:140 (return true->false when ChannelIndex is nil at transmit)
+-- guards Wappi/Net/Transport.lua:139 (drop statement W.net.dropped = W.net.dropped + 1 when ChannelIndex is nil at transmit)
+-- guards Wappi/Net/Transport.lua:140 (return true->false when ChannelIndex is nil at transmit)
 test("mutation b4 transport: queued channel message drops and leaves queue if ChannelIndex disappears", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -256,7 +256,7 @@ test("mutation b4 transport: queued channel message drops and leaves queue if Ch
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:317 (swap and->or in urgent coalesce: non-urgent prio-4 F coalesce hits FLY_QUEUED cap and drops instead of updating in place)
+-- guards Wappi/Net/Transport.lua:317 (swap and->or in urgent coalesce: non-urgent prio-4 F coalesce hits FLY_QUEUED cap and drops instead of updating in place)
 test("mutation b4 transport: non-urgent prio-4 coalesce updates in place even when FLY_QUEUED is full", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -275,8 +275,8 @@ test("mutation b4 transport: non-urgent prio-4 coalesce updates in place even wh
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:318 (drop statement stale = item: urgent beacon leaves old non-urgent beacon in queue)
--- guards Wuber/Net/Transport.lua:373 (cmp ==->~= in stale removal: urgent beacon removes wrong item or leaves stale beacon)
+-- guards Wappi/Net/Transport.lua:318 (drop statement stale = item: urgent beacon leaves old non-urgent beacon in queue)
+-- guards Wappi/Net/Transport.lua:373 (cmp ==->~= in stale removal: urgent beacon removes wrong item or leaves stale beacon)
 test("mutation b4 transport: urgent beacon replaces waiting non-urgent beacon without dropping other queued items", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -303,7 +303,7 @@ test("mutation b4 transport: urgent beacon replaces waiting non-urgent beacon wi
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:340 (drop statement W.net.dropped = W.net.dropped + 1 when FLY_QUEUED cap reached)
+-- guards Wappi/Net/Transport.lua:340 (drop statement W.net.dropped = W.net.dropped + 1 when FLY_QUEUED cap reached)
 test("mutation b4 transport: queueing a 4th F message drops it and increments W.net.dropped", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -321,7 +321,7 @@ test("mutation b4 transport: queueing a 4th F message drops it and increments W.
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:106 (drop statement target = W.CommunityIndex(): sends to CX.TARGET sentinel instead of channel index)
+-- guards Wappi/Net/Transport.lua:106 (drop statement target = W.CommunityIndex(): sends to CX.TARGET sentinel instead of channel index)
 test("mutation b4 transport: community send passes CommunityIndex to SendAddonMessage", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -337,8 +337,8 @@ test("mutation b4 transport: community send passes CommunityIndex to SendAddonMe
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:108 (drop statement comm.dropped = comm.dropped + 1 when CommunityIndex becomes nil)
--- guards Wuber/Net/Transport.lua:109 (return true->false when CommunityIndex becomes nil)
+-- guards Wappi/Net/Transport.lua:108 (drop statement comm.dropped = comm.dropped + 1 when CommunityIndex becomes nil)
+-- guards Wappi/Net/Transport.lua:109 (return true->false when CommunityIndex becomes nil)
 test("mutation b4 transport: queued community message drops and leaves queue if CommunityIndex disappears", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -355,7 +355,7 @@ test("mutation b4 transport: queued community message drops and leaves queue if 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:123 (drop statement comm.dropped = comm.dropped + 1 on 10th community throttle)
+-- guards Wappi/Net/Transport.lua:123 (drop statement comm.dropped = comm.dropped + 1 on 10th community throttle)
 test("mutation b4 transport: community send throttled 10 times increments comm.dropped", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -369,7 +369,7 @@ test("mutation b4 transport: community send throttled 10 times increments comm.d
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:127 (drop statement comm.fails = 0 on community send success)
+-- guards Wappi/Net/Transport.lua:127 (drop statement comm.fails = 0 on community send success)
 test("mutation b4 transport: successful community send resets comm.fails to 0", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -385,7 +385,7 @@ test("mutation b4 transport: successful community send resets comm.fails to 0", 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Transport.lua:416 (local value -> nil on coalesce in CX.send: duplicate community Qs are not coalesced)
+-- guards Wappi/Net/Transport.lua:416 (local value -> nil on coalesce in CX.send: duplicate community Qs are not coalesced)
 test("mutation b4 transport: CX.send coalesces duplicate queued community Q messages", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)

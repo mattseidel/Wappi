@@ -80,7 +80,7 @@ test("v3 look values: no two of the four looks are the same in any part: window,
 					-- (thin things: one difference is all there can be)
 					if part == "lines between rows" or part == "island" then d = d * 2 end
 					n = n + 1
-					if os.getenv("WUBER_LOOK_PAIRS") and d < 3 then print(d, theme, looks[i], looks[j], part) end
+					if os.getenv("WAPPI_LOOK_PAIRS") and d < 3 then print(d, theme, looks[i], looks[j], part) end
 					if d < low then low, where = d, ("%s: %s and %s, %s"):format(theme, looks[i], looks[j], part) end
 				end
 			end

@@ -8,7 +8,7 @@ local X = dofile(T.dir .. "/lib/twin.lua")(T)
 -- how often this rider was told that a summon failed
 local function failed(w, rider)
 	local n = 0
-	for _, e in ipairs(X.sent(w, nil, "WUBER", "S")) do
+	for _, e in ipairs(X.sent(w, nil, "WAPPI", "S")) do
 		if P.key(e.target) == P.key(rider or P.RIDER) and e.text:find("~failed", 1, true) then n = n + 1 end
 	end
 	return n
@@ -260,7 +260,7 @@ test("v300 reload in a summon: the game's answer comes 5 s after the window, the
 	T.clean(w)
 end)
 
-test("v300 reload in a summon: a crew's rider without Wuber is next again though the game keeps an old answer about their summon", function()
+test("v300 reload in a summon: a crew's rider without Wappi is next again though the game keeps an old answer about their summon", function()
 	local w = T.newWorld()
 	local d = P.crew(w, { P.DRIVER, P.SECOND }, { P.CLICK1, P.CLICK2 }, { extra = { caster = "-" } })[1]
 	local DAN = "Dan Miller"
@@ -284,7 +284,7 @@ test("v300 reload in a summon: a crew's rider without Wuber is next again though
 	T.clean(w)
 end)
 
-test("v300 reload in a summon: a crew whose captain (an older Wuber) takes one rider at a time: the summon is gone, they are next again", function()
+test("v300 reload in a summon: a crew whose captain (an older Wappi) takes one rider at a time: the summon is gone, they are next again", function()
 	local w = T.newWorld()
 	local cap, second = two(w)
 	dofile(T.dir .. "/lib/old_ways.lua").switch(cap, false)

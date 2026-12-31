@@ -2,7 +2,7 @@
 -- without any mark and once with three real marks and three false ones among the drivers. The marks may add what their own
 -- limits allow and nothing else, a false one causes no lasting traffic, and no rider waits longer for the first driver.
 --   lua5.1 tests/run.lua --files=v296/busy_world_test
---   WUBER_BUSY_SEEDS=1,2,3 WUBER_BUSY_MINUTES=30 WUBER_BUSY_SAY=1 ... (other worlds, longer, and the numbers)
+--   WAPPI_BUSY_SEEDS=1,2,3 WAPPI_BUSY_MINUTES=30 WAPPI_BUSY_SAY=1 ... (other worlds, longer, and the numbers)
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -12,7 +12,7 @@ local V = dofile(T.dir .. "/lib/vig.lua")
 local REAL = { "Vig Lock", "Pop Lock", "Bob Stone" }
 local FALSE = { "Cy Plain", "Dee Plain", "Eve Plain" } -- the flag alone; somebody else's proof; a proof cut short
 local OTHERS = { "Fay Plain", "Gus Plain", "Hal Plain", "Ida Plain", "Jon Plain", "Kay Plain" }
-local MINUTES, RIDERS = tonumber(os.getenv("WUBER_BUSY_MINUTES")) or 22, 8
+local MINUTES, RIDERS = tonumber(os.getenv("WAPPI_BUSY_MINUTES")) or 22, 8
 local LATE = 4 * 60 -- the end of the run, when every question has been asked or given up
 
 local function fields(text)
@@ -93,11 +93,11 @@ local function mean(list)
 	return sum / RIDERS, most
 end
 
-for seed in (os.getenv("WUBER_BUSY_SEEDS") or "1"):gmatch("%d+") do
+for seed in (os.getenv("WAPPI_BUSY_SEEDS") or "1"):gmatch("%d+") do
 	test("296 busy world: three real marks and three false ones cost no more than their limits, and no rider waits (world " .. seed .. ")", function()
 		local plain, marked = busy(tonumber(seed), false), busy(tonumber(seed), true)
 		local K = marked.drivers[1].W.Mod("Net.Base").NETK
-		if os.getenv("WUBER_BUSY_SAY") then
+		if os.getenv("WAPPI_BUSY_SAY") then
 			for i, o in ipairs({ plain, marked }) do
 				local list = {}
 				for k, n in pairs(o.kinds) do list[#list + 1] = k .. " " .. n end

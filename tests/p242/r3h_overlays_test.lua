@@ -1,9 +1,9 @@
--- prep-242 round 3, group H: two placement faults of Wuber's top-level secure frames (the hunt's universal.layout).
--- (1) The secure share overlay (WuberShareButton, UI.Secure) docked over the shift card's "Post to party" pill
+-- prep-242 round 3, group H: two placement faults of Wappi's top-level secure frames (the hunt's universal.layout).
+-- (1) The secure share overlay (WappiShareButton, UI.Secure) docked over the shift card's "Post to party" pill
 --     while the card's sheet was still rising and stayed there (off the screen's foot) until the next 1 s refresh.
 --     Promise: once the pill holds still the overlay lies exactly over it, at any step size, folded and unfolded.
--- (2) The floating big button (WuberDriveButton, Drive.Button) that has no clear place beside the opened-out phone
---     goes above the window, but the report sheet (WuberBug, a FULLSCREEN_DIALOG layer of the window at 400) lay
+-- (2) The floating big button (WappiDriveButton, Drive.Button) that has no clear place beside the opened-out phone
+--     goes above the window, but the report sheet (WappiBug, a FULLSCREEN_DIALOG layer of the window at 400) lay
 --     over its foot. Promise: a floating button that lies over the window lies over every layer of it.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -50,7 +50,7 @@ test("r3h: the share overlay lies over the shift card's Post to party pill once 
 			while t < 0.7 - 1e-6 do w:advance(step) t = t + step end
 			local s = W.UI.drive.screens.shift
 			local p = s.split and s.split.post
-			local b = env.WuberShareButton
+			local b = env.WappiShareButton
 			local where = (wide and "unfolded" or "folded") .. ", step " .. step
 			ok(p and p:IsVisible(), "control: the pill shows in a group (" .. where .. ")")
 			ok(b:IsShown(), "control: the overlay is up (" .. where .. ")")
@@ -73,11 +73,11 @@ test("r3h guard: in combat the share overlay stays hidden; after combat it docks
 	w:advance(1)
 	ok(W.Driver.ShowSheet("shift"), "the card opens in combat")
 	w:advance(1)
-	ok(not env.WuberShareButton:IsShown(), "hidden in combat")
+	ok(not env.WappiShareButton:IsShown(), "hidden in combat")
 	w:leaveCombat(a)
 	w:advance(1.2)
 	local p = W.UI.drive.screens.shift.split.post
-	local b = env.WuberShareButton
+	local b = env.WappiShareButton
 	ok(b:IsShown(), "up after combat")
 	local pr, br = rectOf(env, p), rectOf(env, b)
 	ok(near(pr.l, br.l) and near(pr.b, br.b), "over its pill after combat")
@@ -119,16 +119,16 @@ local function above(env, root, b)
 	return out
 end
 
--- guard: none (fails on base 44d6e2c6: WuberBug at FULLSCREEN_DIALOG 400 over the button at 101)
+-- guard: none (fails on base 44d6e2c6: WappiBug at FULLSCREEN_DIALOG 400 over the button at 101)
 test("r3h: the floating big button over the opened-out phone lies over the report sheet too (window at each corner)", function()
 	for _, pos in ipairs({ { "BOTTOMRIGHT", "BOTTOMRIGHT", -20, 20 }, { "TOPLEFT", "TOPLEFT", 20, -20 }, { "BOTTOMLEFT", "BOTTOMLEFT", 20, 20 } }) do
 		local w, d, W = squareDriver()
 		local DR, env = W.Drive, d.env
-		local b = env.WuberDriveButton
+		local b = env.WappiDriveButton
 		DR.Button.KeepClosed(true)
 		W.Driver.SetOnline(false)
 		DR.SetScale(1.5)
-		W.db.scale, W.db.scaleV = 1.5, 2 -- Wuber's size 1.5 (the layout check's square window at 1.5)
+		W.db.scale, W.db.scaleV = 1.5, 2 -- Wappi's size 1.5 (the layout check's square window at 1.5)
 		W.db.pos = pos
 		W.UI.Toggle(true)
 		w:advance(2)
@@ -138,10 +138,10 @@ test("r3h: the floating big button over the opened-out phone lies over the repor
 		w:advance(2)
 		ok(W.UI.Bug.Shown(), "control: the report shows")
 		ok(b:IsShown() and DR.Button.Floating(), "control: the button floats")
-		local wr, br = rectOf(env, env.WuberFrame), rectOf(env, b)
+		local wr, br = rectOf(env, env.WappiFrame), rectOf(env, b)
 		local meets = br.l < wr.r and br.r > wr.l and br.b < wr.t and br.t > wr.b
 		if meets then
-			local hi = above(env, env.WuberFrame, b)
+			local hi = above(env, env.WappiFrame, b)
 			eq(#hi, 0, pos[1] .. ": layers of the window over the button:\n  " .. table.concat(hi, "\n  "))
 		end
 		T.clean(w)
@@ -156,7 +156,7 @@ test("r3h guard: the docked big button keeps its level under the window's sheets
 	w:advance(2)
 	W.UI.SelectTab("Drive")
 	w:advance(2)
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	if W.Drive.Button.Docked() then
 		ok(b:GetFrameLevel() < 400, "docked level " .. b:GetFrameLevel() .. " stays under the sheet holders")
 	end

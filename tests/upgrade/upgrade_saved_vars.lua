@@ -1,4 +1,4 @@
--- Upgrade tests (F2): saved variables written by OLDER Wuber versions are loaded into the fake game, the
+-- Upgrade tests (F2): saved variables written by OLDER Wappi versions are loaded into the fake game, the
 -- player logs in, and the promise is checked: no Lua error, every setting the player had is still set (each one
 -- named), new fields get their defaults, and a second login (the upgrade run twice) changes and breaks nothing.
 -- The fixtures (tests/fixtures/upgrade/*.lua) are hand-built from those versions' shapes, with neutral names
@@ -11,7 +11,7 @@ local function fixture(name)
 	local env = {}
 	setfenv(f, env)
 	f()
-	return env.WuberDB
+	return env.WappiDB
 end
 
 local function copy(v)
@@ -22,7 +22,7 @@ local function copy(v)
 end
 
 -- every path where two saved tables differ (empty = identical). Left out: findLog, log (3.0: both write each login down), tipsPending, and the session clock
--- WuberDB.keepFreeSince (Net/Base.lua: the game's time at logout, for a /reload only; a fresh login throws it away)
+-- WappiDB.keepFreeSince (Net/Base.lua: the game's time at logout, for a /reload only; a fresh login throws it away)
 local SKIP = { findLog = true, log = true, tipsPending = true, keepFreeSince = true }
 local function diff(a, b, path, out)
 	out = out or {}
@@ -35,14 +35,14 @@ local function diff(a, b, path, out)
 	return out
 end
 
--- one login: the old data goes in, Wuber runs for a while, the player logs out; returns the world, the saved
+-- one login: the old data goes in, Wappi runs for a while, the player logs out; returns the world, the saved
 -- data as it is after that, and what the addon exposes
 local function session(w, saved, class)
-	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = class or "MAGE", saved = { Wuber = saved }, simple = true, allowMissing = true })
+	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = class or "MAGE", saved = { Wappi = saved }, simple = true, allowMissing = true })
 	w:advance(20)
 	local W = c.W
 	local seen = { db = W.db, scale = W.db and W.db.scale }
-	local out = w:logout(c).Wuber
+	local out = w:logout(c).Wappi
 	return out, seen
 end
 
@@ -59,13 +59,13 @@ local function twice(name, class)
 	local snap = copy(first)
 	local second = session(w, first, class)
 	noErrors(w, name .. " second login")
-	local d = diff(snap, second, "WuberDB")
+	local d = diff(snap, second, "WappiDB")
 	eq(#d, 0, name .. ": a second login changes nothing (" .. table.concat(d, "; ", 1, math.min(#d, 4)) .. ")")
 	return first, old
 end
 
-test("upgrade: Wuber 2.2 rider data keeps every setting the player had, and fills the new ones", function()
-	local s, old = twice("wuber_22_rider.lua", "MAGE")
+test("upgrade: Wappi 2.2 rider data keeps every setting the player had, and fills the new ones", function()
+	local s, old = twice("wappi_22_rider.lua", "MAGE")
 	-- the player's own settings, by name
 	eq(s.minimapAngle, 90, "minimapAngle")
 	eq(s.minimapHidden, true, "minimapHidden")
@@ -89,10 +89,10 @@ test("upgrade: Wuber 2.2 rider data keeps every setting the player had, and fill
 	eq(s.tipsSeen.welcome, true, "tip already seen")
 	eq(#s.rides, 3, "all three saved trips")
 	eq(s.rides[2].dest, "Thunder Bluff", "trip history intact")
-	eq(s.chars["wuber testcharacter"].price, 10000, "driver price of the character: 75s, raised to the lowest fare of 3.0, 1g")
-	eq(s.chars["wuber testcharacter"].service, "Riderone Rides", "service name of the character")
-	eq(s.chars["wuber testcharacter"].dest, "Undercity", "driver place of the character")
-	eq(s.chars["wuber testcharacter"].paused, true, "paused of the character")
+	eq(s.chars["wappi testcharacter"].price, 10000, "driver price of the character: 75s, raised to the lowest fare of 3.0, 1g")
+	eq(s.chars["wappi testcharacter"].service, "Riderone Rides", "service name of the character")
+	eq(s.chars["wappi testcharacter"].dest, "Undercity", "driver place of the character")
+	eq(s.chars["wappi testcharacter"].paused, true, "paused of the character")
 	eq(s.drive.opts.adEvery, 30, "driver option adEvery")
 	eq(s.drive.opts.lowShards, 6, "driver option lowShards")
 	eq(s.drive.opts.whisperMode, "macro", "driver option whisperMode")
@@ -121,8 +121,8 @@ test("upgrade: Wuber 2.2 rider data keeps every setting the player had, and fill
 	eq(old.advanced, nil, "(fixture really lacks the new field)")
 end)
 
-test("upgrade: Wuber 2.3.1 driver data keeps every option the driver had, and new options get defaults", function()
-	local s = twice("wuber_231_driver.lua", "WARLOCK")
+test("upgrade: Wappi 2.3.1 driver data keeps every option the driver had, and new options get defaults", function()
+	local s = twice("wappi_231_driver.lua", "WARLOCK")
 	eq(s.advanced, true, "Advanced mode kept")
 	eq(s.simpleNote, nil, "no 'now Simple' note for a player who chose")
 	eq(s.scale, 1.4, "scale (not 1.0, so untouched)")
@@ -133,7 +133,7 @@ test("upgrade: Wuber 2.3.1 driver data keeps every option the driver had, and ne
 	eq(s.totals.rides, 1, "totals kept, not rebuilt twice")
 	eq(s.totals.spent, 9000, "totals spent")
 	eq(s.flights["H|orgrimmar|ratchet"].t, 250, "flight time")
-	local ch = s.chars["wuber testcharacter"]
+	local ch = s.chars["wappi testcharacter"]
 	eq(ch.price, 12000, "character price")
 	eq(ch.service, "Driverone Lifts", "character service")
 	eq(ch.dest, "Stormwind", "character place")
@@ -161,7 +161,7 @@ end)
 
 -- guard: the one-time reset must not take away a choice the player made after the warning
 test("upgrade: a player who chose public invites after the warning keeps them through the upgrade", function()
-	local old = fixture("wuber_231_driver.lua")
+	local old = fixture("wappi_231_driver.lua")
 	old.drive.publicChosen = true
 	local w = T.newWorld()
 	local first = session(w, old, "WARLOCK")
@@ -180,7 +180,7 @@ test("upgrade: an empty or half-broken saved table starts cleanly and twice", fu
 		local snap = copy(first)
 		local second = session(w, first, "MAGE")
 		noErrors(w, "broken data again")
-		eq(#diff(snap, second, "WuberDB"), 0, "broken data: second login changes nothing")
+		eq(#diff(snap, second, "WappiDB"), 0, "broken data: second login changes nothing")
 		eq(first.fx, "full", "fx back to the default")
 		eq(type(first.rides), "table", "rides is a table")
 	end

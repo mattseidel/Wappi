@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Analyze Wuber Lab layer probe runs from SavedVariables (WuberLab.lua).
+"""Analyze Wappi Lab layer probe runs from SavedVariables (WappiLab.lua).
 
 Stdlib only. Uses a safe recursive-descent Lua table parser (never eval/exec).
-Accepts either a WuberLab.lua file path or a WTF directory containing
-Account/*/SavedVariables/WuberLab.lua.
+Accepts either a WappiLab.lua file path or a WTF directory containing
+Account/*/SavedVariables/WappiLab.lua.
 """
 
 from __future__ import annotations
@@ -289,21 +289,21 @@ def parse_lua(src: str) -> Dict[str, Any]:
 
 
 def find_saved_files(target: str | pathlib.Path) -> List[pathlib.Path]:
-    """Return WuberLab.lua file(s) from a file path or a WTF/game directory."""
+    """Return WappiLab.lua file(s) from a file path or a WTF/game directory."""
     p = pathlib.Path(target)
     if p.is_file():
         return [p]
     if not p.is_dir():
         return []
     found: List[pathlib.Path] = []
-    for direct in (p / "WuberLab.lua", p / "SavedVariables" / "WuberLab.lua"):
+    for direct in (p / "WappiLab.lua", p / "SavedVariables" / "WappiLab.lua"):
         if direct.is_file():
             found.append(direct)
     for pat in (
-        "Account/*/SavedVariables/WuberLab.lua",
-        "WTF/Account/*/SavedVariables/WuberLab.lua",
-        "_forever_/WTF/Account/*/SavedVariables/WuberLab.lua",
-        "*/SavedVariables/WuberLab.lua",
+        "Account/*/SavedVariables/WappiLab.lua",
+        "WTF/Account/*/SavedVariables/WappiLab.lua",
+        "_forever_/WTF/Account/*/SavedVariables/WappiLab.lua",
+        "*/SavedVariables/WappiLab.lua",
     ):
         found.extend(sorted(p.glob(pat)))
     # Deduplicate preserving order
@@ -373,12 +373,12 @@ def _spot_label(key: Tuple[str, str, str]) -> str:
 
 
 def load_runs(files: Sequence[pathlib.Path]) -> List[Dict[str, Any]]:
-    """Load and sort all WuberLabDB.layerProbes runs from SavedVariables files."""
+    """Load and sort all WappiLabDB.layerProbes runs from SavedVariables files."""
     runs: List[Dict[str, Any]] = []
     for file_path in files:
         text = file_path.read_text(encoding="utf-8", errors="replace")
         data = parse_lua(text)
-        db = data.get("WuberLabDB")
+        db = data.get("WappiLabDB")
         if not isinstance(db, dict):
             continue
         raw_probes = _as_list(db.get("layerProbes"))
@@ -566,7 +566,7 @@ def format_report(runs: Sequence[Dict[str, Any]], analysis: Dict[str, Any]) -> s
     """Format a plain-text report with per-run table and 5-part proof summary."""
     lines: List[str] = []
     if not runs:
-        lines.append("No layer probe runs found in WuberLabDB.layerProbes.")
+        lines.append("No layer probe runs found in WappiLabDB.layerProbes.")
         return "\n".join(lines)
 
     lines.append("== Layer probe runs ==")
@@ -619,11 +619,11 @@ def format_report(runs: Sequence[Dict[str, Any]], analysis: Dict[str, Any]) -> s
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
     if len(args) != 1 or args[0] in ("-h", "--help"):
-        print("Usage: python lab/tools/layer_probe_analyze.py <WuberLab.lua | WTF directory>")
+        print("Usage: python lab/tools/layer_probe_analyze.py <WappiLab.lua | WTF directory>")
         return 0 if args and args[0] in ("-h", "--help") else 2
     files = find_saved_files(args[0])
     if not files:
-        print(f"No WuberLab.lua files found under: {args[0]}")
+        print(f"No WappiLab.lua files found under: {args[0]}")
         return 1
     runs = load_runs(files)
     analysis = analyze_runs(runs)

@@ -54,7 +54,7 @@ test("r13 c: I21 - world map: a busy driver's pin shows (above a bounty coin the
 		ok((p:GetFrameLevel() or 0) > (coin:GetFrameLevel() or 0), "pins above coins")
 	end
 	local legend = {}
-	for _, fs in ipairs(wm.legend) do legend[#legend + 1] = fs.wuberText end
+	for _, fs in ipairs(wm.legend) do legend[#legend + 1] = fs.wappiText end
 	eq(table.concat(legend, ", "), "Flight, Boat or zeppelin, Driver, Wanted", "the legend (Horde)")
 	local last = R(wm.legend[#wm.legend])
 	ok(last.l + last.w <= R(wm.view).l + R(wm.view).w, "the legend inside the pane")

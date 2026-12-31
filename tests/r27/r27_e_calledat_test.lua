@@ -9,8 +9,8 @@ local function customer(c, name) return c.W.Drive.customers[key(name)] end
 local function state(c, name) local x = customer(c, name) return x and x.state or nil end
 local function plan(c) return c.W.Drive.Plan() end
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, "no WuberDriveButton") ok(H.visible(b), "the big button is hidden")
+	local b = c.env.WappiDriveButton
+	ok(b, "no WappiDriveButton") ok(H.visible(b), "the big button is hidden")
 	return c:click(b)
 end
 local function saved(me, names, extra, roles, apps)
@@ -26,7 +26,7 @@ end
 test("r27 AUD-07: after a plain Warlock's summon fails, the runner's button does not ask her again at once", function()
 	local w = T.newWorld()
 	local mia = w:addClient(MIA, { spot = SPOT, class = "MAGE",
-		saved = { Wuber = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
+		saved = { Wappi = saved(MIA, { MIA, BEA }, { runner = true, summoners = { BEA } }, { [BEA] = "lock" }, { [BEA] = false }) } })
 	w:addBot(BEA, { spot = SPOT, class = "WARLOCK", shards = 10 })
 	w:addBot(PAT, { spot = SPOT, class = "PRIEST" })
 	w:group({ MIA, BEA, PAT })

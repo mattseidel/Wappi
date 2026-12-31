@@ -129,7 +129,7 @@ test("one_place_a1: non-PLACES map name with optional 'the' prefix keeps chosen 
 	w:advance(2)
 	-- (3.0.0) this map is Durotar's by its number, whatever its zone is called in the client's language: that is the standing place
 	eq(DR.NetBeacon().dest, "Durotar", "different non-PLACES name falls back to standing place")
-	-- on a map Wuber does not know, the name the game gives is all there is
+	-- on a map Wappi does not know, the name the game gives is all there is
 	w:placePlayer(w:player(ANA), { mapID = 9411, x = 0.5, y = 0.5, zone = "Meadow Inn", sub = "Meadow Inn" })
 	DR.SetDest("Somewhere Else")
 	w:advance(2)
@@ -140,7 +140,7 @@ test("one_place_a1: non-PLACES map name with optional 'the' prefix keeps chosen 
 end)
 
 test("one_place_a1: Sheets Choose tooltip states it is only listed while standing there", function()
-	local src = assert(T.readFile(T.dir .. "/../Wuber/UI/Driver/Sheets.lua"))
+	local src = assert(T.readFile(T.dir .. "/../Wappi/UI/Driver/Sheets.lua"))
 	ok(src:find("Pick a place by name: only listed while you stand there.", 1, true) ~= nil, "updated tooltip text present")
 	eq(src:find("it stays the same wherever you stand.", 1, true), nil, "old misleading tooltip text removed")
 end)
@@ -169,12 +169,12 @@ test("one_place_a1: Unknown or wide map returns nil beacon unless rideGoing() is
 		ok(b.dest ~= "Ratchet", "Unknown spot with " .. st .. " ride never claims Ratchet")
 	end
 
-	-- Queued Wuber ride also counts as rideGoing() and preserves booked rider's real place on paused beacon
+	-- Queued Wappi ride also counts as rideGoing() and preserves booked rider's real place on paused beacon
 	DR.customers = { [key(RIDER)] = { name = RIDER, key = key(RIDER), state = "queued", forPlace = "Orgrimmar" } }
 	DR.net.rides[key(RIDER)] = { id = "r1", buyer = RIDER, stage = 0, price = 10000, at = W.Now() }
 	local bq = DR.NetBeacon()
-	ok(bq ~= nil, "Unknown spot with queued Wuber ride keeps beacon non-nil")
-	eq(bq.state, "paused", "Unknown spot with queued Wuber ride is paused")
+	ok(bq ~= nil, "Unknown spot with queued Wappi ride keeps beacon non-nil")
+	eq(bq.state, "paused", "Unknown spot with queued Wappi ride is paused")
 	eq(bq.dest, "Orgrimmar", "paused beacon keeps booked rider's real place, never far chosen place")
 	DR.net.rides[key(RIDER)] = nil
 
@@ -223,7 +223,7 @@ test("one_place_a1: Drive screen shows notice when Choose differs from standing 
 	DR.SetDest("Ratchet")
 	D.RefreshNow()
 	ok(v.chosenNote and v.chosenNote:IsShown(), "notice shown when choosing Ratchet from Orgrimmar")
-	eq(v.chosenNote.wuberText, "You're listed where you stand: go to Ratchet to be listed there", "exact notice text")
+	eq(v.chosenNote.wappiText, "You're listed where you stand: go to Ratchet to be listed there", "exact notice text")
 
 	-- Same zone (Durotar for Orgrimmar): notice hidden
 	DR.SetDest("Orgrimmar")
@@ -260,10 +260,10 @@ end)
 test("one_place_a1: non-Warlock runner lists where its own summoner stands, not a far chosen place", function()
 	local w = T.newWorld()
 	local SUMMONER = "Locky Summon"
-	local runner = w:addClient(ANA, { spot = "Ratchet", class = "WARRIOR", saved = { Wuber = { chars = {
+	local runner = w:addClient(ANA, { spot = "Ratchet", class = "WARRIOR", saved = { Wappi = { chars = {
 		[key(ANA)] = { captain = "", wizard = true, crew = { { name = SUMMONER, role = "lock", app = true } }, summoners = { SUMMONER } },
 	} } } })
-	local lock = w:addClient(SUMMONER, { spot = "Orgrimmar", class = "WARLOCK", shards = 10, saved = { Wuber = { chars = {
+	local lock = w:addClient(SUMMONER, { spot = "Orgrimmar", class = "WARLOCK", shards = 10, saved = { Wappi = { chars = {
 		[key(SUMMONER)] = { captain = ANA, wizard = true, crew = {} },
 	} } } })
 	T.settle(w)

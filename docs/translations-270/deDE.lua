@@ -1,8 +1,8 @@
--- Wuber 2.7.0 translations ahead: deDE
+-- Wappi 2.7.0 translations ahead: deDE
 -- Terms: Fahrer, Fahrgast/Fahrgäste, Beschwören/Beschwörung, Portal, Crew, Schicht, Fahrpreis, Trinkgeld,
 --        Flugkarte, Flugroute, Flugmeister, Kopfgeld, Einstellungen, Kampf, Blinder Passagier / Blinde Passagiere, Passagierliste.
 -- Creature names (Fizzle, Hitch, Shortcut, Backseat, Roundabout, Detour, Layover, Jetlag) stay in English.
--- Towns/commands in /wuber tanaris and /ride booty bay stay in English per WORDS-270.md #104.
+-- Towns/commands in /wappi tanaris and /ride booty bay stay in English per WORDS-270.md #104.
 
 return {
   -- A. Ride page: the Explore card (WORDS-270 #1-#9)
@@ -15,7 +15,7 @@ return {
   ["All %d flight paths. Nice one!"] = "Alle %d Flugrouten. Gut gemacht!",
   ["Flight map %d of %d · %d Stowaways out today"] = "Flugkarte %d von %d · %d Blinde Passagiere heute",
   ["Flight map %d of %d · 1 Stowaway out today"] = "Flugkarte %d von %d · 1 Blinder Passagier heute",
-  ["Open any flight map and Wuber starts counting"] = "Öffne eine Flugkarte und Wuber zählt mit",
+  ["Open any flight map and Wappi starts counting"] = "Öffne eine Flugkarte und Wappi zählt mit",
 
   -- B. Explore page: the flight map (WORDS-270 #10-#23)
   ["Explore"] = "Erkunden",
@@ -29,7 +29,7 @@ return {
   ["Nobody summons there right now"] = "Gerade beschwört niemand dorthin",
   ["Get me there"] = "Bring mich hin",
   ["Pin a bounty"] = "Kopfgeld anheften", -- LEN>1.4x (17/12 = 1.42x)
-  ["Wuber counts your flight paths when you open a flight map. Nothing is sent."] = "Wuber zählt deine Flugrouten, wenn du eine Flugkarte öffnest. Nichts wird gesendet.",
+  ["Wappi counts your flight paths when you open a flight map. Nothing is sent."] = "Wappi zählt deine Flugrouten, wenn du eine Flugkarte öffnest. Nichts wird gesendet.",
   ["Got one of these already? Open the flight map there and it's ticked off."] = "Schon eine davon gelernt? Öffne dort die Flugkarte, dann wird sie abgehakt.",
   ["%s: a flight path and %s, %s. One trip, two wins."] = "%s: eine Flugroute und %s, %s. Eine Fahrt, zwei Treffer.",
 
@@ -55,7 +55,7 @@ return {
 
   -- D. Settings (WORDS-270 #41-#48)
   ["My time is worth"] = "Wert meiner Zeit",
-  ["What an hour of your time is worth, in gold. Wuber uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "Was dir eine Stunde deiner Zeit in Gold wert ist. Wuber zeigt dir damit vor der Buchung, ob sich ein Fahrpreis lohnt. Dein Wert: stelle ihn ein, wie du magst.",
+  ["What an hour of your time is worth, in gold. Wappi uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "Was dir eine Stunde deiner Zeit in Gold wert ist. Wappi zeigt dir damit vor der Buchung, ob sich ein Fahrpreis lohnt. Dein Wert: stelle ihn ein, wie du magst.",
   ["Flight map card"] = "Flugkarten-Karte",
   ["Shows the flight paths you're missing and who can summon you there. Nothing is sent."] = "Zeigt fehlende Flugrouten und wer dich dorthin beschwören kann. Nichts wird gesendet.",
   ["Stowaways"] = "Blinde Passagiere", -- LEN>1.4x (17/9 = 1.89x)
@@ -123,10 +123,10 @@ return {
   ["\"Five more minutes.\""] = "„Noch fünf Minuten.“",
   ["\"What day is it?\""] = "„Welcher Tag ist heute?“", -- LEN>1.4x (24/17 = 1.41x)
 
-  -- H & I. /wuber <place> & What's new card (WORDS-270 #103, #105-#108)
-  -- Slash commands and town names (/wuber tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
-  ["Know where you're going? Type /wuber tanaris or /ride booty bay."] = "Du weißt schon, wohin? Tippe /wuber tanaris oder /ride booty bay.",
-  ["What's new in Wuber 2.7"] = "Neu in Wuber 2.7",
+  -- H & I. /wappi <place> & What's new card (WORDS-270 #103, #105-#108)
+  -- Slash commands and town names (/wappi tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
+  ["Know where you're going? Type /wappi tanaris or /ride booty bay."] = "Du weißt schon, wohin? Tippe /wappi tanaris oder /ride booty bay.",
+  ["What's new in Wappi 2.7"] = "Neu in Wappi 2.7",
   ["Explore: see the flight paths you're missing, who can summon you there, and whether the fare is worth your time."] = "Erkunden: Sieh fehlende Flugrouten, wer dich dorthin beschwören kann und ob sich der Fahrpreis für deine Zeit lohnt.",
   ["Stowaways: little portal creatures turn up around the world each day. Find one, win its game, add it to your Passenger list."] = "Blinde Passagiere: Kleine Portalwesen tauchen jeden Tag weltweit auf. Finde eines, gewinne sein Spiel und nimm es in deine Passagierliste auf.",
   ["Exit the game completely and start it again once: this update adds new files."] = "Beende das Spiel vollständig und starte es einmal neu: Dieses Update bringt neue Dateien.",

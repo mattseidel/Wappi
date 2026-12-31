@@ -3,7 +3,7 @@ local PAGE = "2. Paste it at %s"
 
 -- the words of a report are fixed English and hold the clock: the picture gets the same few lines each time
 local function some(g)
-	local lines = { "Wuber bug report", "Wuber 3.0.0", "Verdict:", "- invites are paused: the game refused one 20 s ago (InviteUnit); tried again in 40 s", "" }
+	local lines = { "Wappi bug report", "Wappi 3.0.0", "Verdict:", "- invites are paused: the game refused one 20 s ago (InviteUnit); tried again in 40 s", "" }
 	for i = 1, 60 do lines[#lines + 1] = ("19:%02d:15 invite.held paused rider%d"):format(60 - i, i) end
 	g.UI.Bug.Report = function() return table.concat(lines, "\n") end
 end
@@ -20,7 +20,7 @@ return {
 		if g.data.mode == "feedback" then B.OpenFeedback()
 		elseif g.data.mode == "claim" then
 			g.W.Drive.ClaimText = function()
-				return "Wuber Pioneer claim 1\nName: Rowan Vale\nRealm type: EU-PvE\nServer: 4184\nConfirmed summons: 421\nFirst driving day: 2026-11-20\nDays driven: 31\nPaid rides: 380\nWuber: 3.0.0"
+				return "Wappi Pioneer claim 1\nName: Rowan Vale\nRealm type: EU-PvE\nServer: 4184\nConfirmed summons: 421\nFirst driving day: 2026-11-20\nDays driven: 31\nPaid rides: 380\nWappi: 3.0.0"
 			end
 			B.OpenClaim()
 		else some(g) if g.data.mac then g.env.IsMacClient = function() return true end end B.Open() end
@@ -38,10 +38,10 @@ return {
 			end },
 		{ id = "bug_mac", title = "bug report on a Mac", data = { mode = "bug", mac = true }, shows = { "1. Press Cmd+C", PAGE } },
 		{ id = "claim", title = "the Pioneer Driver claim", data = { mode = "claim" }, shows = { "Pioneer Driver", "1. Press Ctrl+C", PAGE, "Done" } },
-		{ id = "feedback", title = "feedback, nothing typed", data = { mode = "feedback" }, shows = { "Send feedback", "What would make Wuber better?", "Send" } },
+		{ id = "feedback", title = "feedback, nothing typed", data = { mode = "feedback" }, shows = { "Send feedback", "What would make Wappi better?", "Send" } },
 		{ id = "feedback_typed", title = "feedback, typed", data = { mode = "feedback" }, shows = { "Send feedback", "Send" },
 			after = function(g) g.c:type(g.UI.Bug.feedbackFrame.note.edit, "A sound when a driver is near.", false) end },
-		{ id = "feedback_sent", title = "feedback, sent", data = { mode = "feedback" }, shows = { "Send feedback", "Send", "Sent next time the Wuber Helper runs." },
+		{ id = "feedback_sent", title = "feedback, sent", data = { mode = "feedback" }, shows = { "Send feedback", "Send", "Sent next time the Wappi Helper runs." },
 			after = function(g)
 				local f = g.UI.Bug.feedbackFrame
 				g.c:type(f.note.edit, "A sound when a driver is near.", false)

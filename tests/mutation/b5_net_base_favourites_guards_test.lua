@@ -1,10 +1,10 @@
--- Guard tests for Wuber/Net/Base.lua and Wuber/Net/Favourites.lua.
+-- Guard tests for Wappi/Net/Base.lua and Wappi/Net/Favourites.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, ANITA, BOB = T.TESTCHAR, T.ANITA, "Bob Helper"
 
--- guards Wuber/Net/Base.lua:214 (return -> nil: myKey falls back to UnitName("player") when W.myKey is "?")
+-- guards Wappi/Net/Base.lua:214 (return -> nil: myKey falls back to UnitName("player") when W.myKey is "?")
 test("mutation b5 base: RequestRide still refuses self-request when W.myKey is placeholder", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -18,8 +18,8 @@ test("mutation b5 base: RequestRide still refuses self-request when W.myKey is p
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Base.lua:296 (cmp <=-> >: Encode truncates to MAX_BYTES only after shrinking field limit to 0)
--- Skipped Wuber/Net/Base.lua:297 (drop statement: limit = math.max(0, limit - 8) causes an infinite loop in W.Encode)
+-- guards Wappi/Net/Base.lua:296 (cmp <=-> >: Encode truncates to MAX_BYTES only after shrinking field limit to 0)
+-- Skipped Wappi/Net/Base.lua:297 (drop statement: limit = math.max(0, limit - 8) causes an infinite loop in W.Encode)
 test("mutation b5 base: Encode shrinks field limits before truncating at MAX_BYTES", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -34,7 +34,7 @@ test("mutation b5 base: Encode shrinks field limits before truncating at MAX_BYT
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Base.lua:360 (return -> nil: W.Faction returns "" for unknown/neutral faction)
+-- guards Wappi/Net/Base.lua:360 (return -> nil: W.Faction returns "" for unknown/neutral faction)
 test("mutation b5 base: Faction returns empty string when player faction is unknown", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -44,7 +44,7 @@ test("mutation b5 base: Faction returns empty string when player faction is unkn
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Base.lua:390 (drop statement: pcall(ChatFrameUtil.RemoveChannel, f, W.CHANNEL))
+-- guards Wappi/Net/Base.lua:390 (drop statement: pcall(ChatFrameUtil.RemoveChannel, f, W.CHANNEL))
 test("mutation b5 base: HideChannel uses ChatFrameUtil.RemoveChannel when legacy global is absent", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -62,9 +62,9 @@ test("mutation b5 base: HideChannel uses ChatFrameUtil.RemoveChannel when legacy
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Base.lua:487 (swap and->or: pruneSeen tie-breaker compares key only when at == oldAt)
--- guards Wuber/Net/Base.lua:489 (drop statement: list[oldKey] = nil)
--- Skipped Wuber/Net/Base.lua:490 (drop statement: n = n - 1 causes an infinite loop in pruneSeen)
+-- guards Wappi/Net/Base.lua:487 (swap and->or: pruneSeen tie-breaker compares key only when at == oldAt)
+-- guards Wappi/Net/Base.lua:489 (drop statement: list[oldKey] = nil)
+-- Skipped Wappi/Net/Base.lua:490 (drop statement: n = n - 1 causes an infinite loop in pruneSeen)
 test("mutation b5 base: seenDrivers prunes oldest entry and caps at 60", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -87,7 +87,7 @@ test("mutation b5 base: seenDrivers prunes oldest entry and caps at 60", functio
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Base.lua:559 (drop statement: clearLater = true)
+-- guards Wappi/Net/Base.lua:559 (drop statement: clearLater = true)
 test("mutation b5 base: repeated PASSWORD_CHANGED notices within 30s queue only one retry clear", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -104,10 +104,10 @@ test("mutation b5 base: repeated PASSWORD_CHANGED notices within 30s queue only 
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Base.lua:568 (swap and->or: if W.net.warned and not W.net.lockedSaid then)
--- guards Wuber/Net/Base.lua:569 (drop statement: W.net.lockedSaid = true)
--- guards Wuber/Net/Base.lua:570 (drop statement: W.Print(LOCKED_LINE))
--- guards Wuber/Net/Base.lua:612 (drop statement: W.net.lockedSaid = true)
+-- guards Wappi/Net/Base.lua:568 (swap and->or: if W.net.warned and not W.net.lockedSaid then)
+-- guards Wappi/Net/Base.lua:569 (drop statement: W.net.lockedSaid = true)
+-- guards Wappi/Net/Base.lua:570 (drop statement: W.Print(LOCKED_LINE))
+-- guards Wappi/Net/Base.lua:612 (drop statement: W.net.lockedSaid = true)
 test("mutation b5 base: password-locked channel prints notice once after warned", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)
@@ -145,8 +145,8 @@ test("mutation b5 base: password-locked channel prints notice once after warned"
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Favourites.lua:46 (cmp ~=->==: byPrice sorts different prices cheapest first)
--- guards Wuber/Net/Favourites.lua:47 (return -> nil: byPrice breaks price ties alphabetically by key)
+-- guards Wappi/Net/Favourites.lua:46 (cmp ~=->==: byPrice sorts different prices cheapest first)
+-- guards Wappi/Net/Favourites.lua:47 (return -> nil: byPrice breaks price ties alphabetically by key)
 test("mutation b5 favs: FAV_ONLINE picks cheapest favourite driver and breaks ties by key", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -189,8 +189,8 @@ test("mutation b5 favs: FAV_ONLINE picks cheapest favourite driver and breaks ti
 	T.clean(w)
 end)
 
--- Skipped Wuber/Net/Favourites.lua:59 (drop statement: duplicate AfterCombat flushToasts is a no-op because the first flush clears pendingFav/pendingWatch)
--- guards Wuber/Net/Favourites.lua:61 (drop statement: toastCombat = false)
+-- Skipped Wappi/Net/Favourites.lua:59 (drop statement: duplicate AfterCombat flushToasts is a no-op because the first flush clears pendingFav/pendingWatch)
+-- guards Wappi/Net/Favourites.lua:61 (drop statement: toastCombat = false)
 test("mutation b5 favs: combat defers favourite toast once and resets after combat ends", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -230,10 +230,10 @@ test("mutation b5 favs: combat defers favourite toast once and resets after comb
 	T.clean(w)
 end)
 
--- guards Wuber/Net/Favourites.lua:195 (drop statement: W.Fire("SETTINGS", "hidden"))
--- guards Wuber/Net/Favourites.lua:196 (drop statement: W.Fire("DRIVERS"))
--- guards Wuber/Net/Favourites.lua:204 (drop statement: n = n + 1)
--- guards Wuber/Net/Favourites.lua:207 (return -> nil: return n)
+-- guards Wappi/Net/Favourites.lua:195 (drop statement: W.Fire("SETTINGS", "hidden"))
+-- guards Wappi/Net/Favourites.lua:196 (drop statement: W.Fire("DRIVERS"))
+-- guards Wappi/Net/Favourites.lua:204 (drop statement: n = n + 1)
+-- guards Wappi/Net/Favourites.lua:207 (return -> nil: return n)
 test("mutation b5 favs: HideDriver fires SETTINGS and DRIVERS and ShowAllDrivers returns hidden count", function()
 	local w = T.newWorld()
 	local r = T.rider(w, TESTCHAR)

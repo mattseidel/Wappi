@@ -4,11 +4,11 @@ local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 ---------------------------------------------------------------------------
--- Wuber/UI/Rider/Booking.lua guards
+-- Wappi/UI/Rider/Booking.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/UI/Rider/Booking.lua: Score weighs the time with RATE, 100000 copper an hour
--- guards Wuber/UI/Rider/Booking.lua:64 (cmp <->>=: Score clamps p to 0..1)
+-- guards Wappi/UI/Rider/Booking.lua: Score weighs the time with RATE, 100000 copper an hour
+-- guards Wappi/UI/Rider/Booking.lua:64 (cmp <->>=: Score clamps p to 0..1)
 test("mutation b14 booking Booking Score weighs with 10g an hour whatever is saved, and clamps knob position", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -16,7 +16,7 @@ test("mutation b14 booking Booking Score weighs with 10g an hour whatever is sav
 	local W = r.W
 	local Booking = W.Mod("UI.Rider.Booking")
 
-	-- (3.0.0) "My time is worth" is gone: 10g an hour for everybody, never what an older Wuber saved
+	-- (3.0.0) "My time is worth" is gone: 10g an hour for everybody, never what an older Wappi saved
 	local _, benSaved = Booking.Score({ timeSaved = 3600, fare = 0, flightCost = 0 })
 	eq(benSaved, 100000, "an hour is 10g")
 	W.db.timeValue, W.db.timeValueSet = 360000, true
@@ -30,10 +30,10 @@ test("mutation b14 booking Booking Score weighs with 10g an hour whatever is sav
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Booking.lua:72 (swap or->and: Verdict returns About the same when |benefit| < 1000)
--- guards Wuber/UI/Rider/Booking.lua:74 (cmp >=-><: Verdict includes duration when saved >= 60)
--- guards Wuber/UI/Rider/Booking.lua:80 (if cond negated: Verdict names free crossing when cost <= 0 and fare > 0)
--- guards Wuber/UI/Rider/Booking.lua:83 (if cond negated: Verdict says cheaper when fare > cost > 0)
+-- guards Wappi/UI/Rider/Booking.lua:72 (swap or->and: Verdict returns About the same when |benefit| < 1000)
+-- guards Wappi/UI/Rider/Booking.lua:74 (cmp >=-><: Verdict includes duration when saved >= 60)
+-- guards Wappi/UI/Rider/Booking.lua:80 (if cond negated: Verdict names free crossing when cost <= 0 and fare > 0)
+-- guards Wappi/UI/Rider/Booking.lua:83 (if cond negated: Verdict says cheaper when fare > cost > 0)
 test("mutation b14 booking Booking Verdict formats same, summon win, free crossing, and cheaper flight", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -48,8 +48,8 @@ test("mutation b14 booking Booking Verdict formats same, summon win, free crossi
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Booking.lua:124 (if cond negated: CrossWord detects crossing or same-continent zeppelin towers)
--- guards Wuber/UI/Rider/Booking.lua:152 (swap and->or: Via falls back to zeppelin for Horde start node)
+-- guards Wappi/UI/Rider/Booking.lua:124 (if cond negated: CrossWord detects crossing or same-continent zeppelin towers)
+-- guards Wappi/UI/Rider/Booking.lua:152 (swap and->or: Via falls back to zeppelin for Horde start node)
 test("mutation b14 booking Booking CrossWord and Via identify zeppelin and boat crossings", function()
 	local w = T.newWorld()
 	local r = T.rider(w, nil, { spot = "Undercity" })
@@ -90,8 +90,8 @@ test("mutation b14 booking Booking CrossWord and Via identify zeppelin and boat 
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Booking.lua:168 (local value -> nil: DialInfo sets flyAbout=false only for measured non-est time)
--- guards Wuber/UI/Rider/Booking.lua:181 (cmp ~=->==: DialInfo zeroes flightCost on crossing unless via == boat)
+-- guards Wappi/UI/Rider/Booking.lua:168 (local value -> nil: DialInfo sets flyAbout=false only for measured non-est time)
+-- guards Wappi/UI/Rider/Booking.lua:181 (cmp ~=->==: DialInfo zeroes flightCost on crossing unless via == boat)
 test("mutation b14 booking Booking DialInfo computes flyAbout and zeroes non-boat crossing cost", function()
 	local w = T.newWorld()
 	local r = T.rider(w, nil, { spot = "Undercity" })
@@ -124,7 +124,7 @@ test("mutation b14 booking Booking DialInfo computes flyAbout and zeroes non-boa
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Booking.lua:359 (cmp >-><=: Dial Set shows net difference when fare > flightCost)
+-- guards Wappi/UI/Rider/Booking.lua:359 (cmp >-><=: Dial Set shows net difference when fare > flightCost)
 test("mutation b14 booking Booking Dial Set shows net cost when fare exceeds flightCost", function()
 	local w = T.newWorld()
 	local r = T.rider(w, nil, { screenW = 1365, screenH = 768 })
@@ -144,8 +144,8 @@ test("mutation b14 booking Booking Dial Set shows net cost when fare exceeds fli
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Booking.lua:413 (swap and->or: RouteFrom skips zone-kind DestHere and Unknown ZoneHere)
--- guards Wuber/UI/Rider/Booking.lua:481 (local value -> nil: RouteHeader drops via tag below on narrow width)
+-- guards Wappi/UI/Rider/Booking.lua:413 (swap and->or: RouteFrom skips zone-kind DestHere and Unknown ZoneHere)
+-- guards Wappi/UI/Rider/Booking.lua:481 (local value -> nil: RouteHeader drops via tag below on narrow width)
 test("mutation b14 booking Booking RouteFrom and RouteHeader handle zone fallback and narrow via drop", function()
 	local w = T.newWorld()
 	local r = T.rider(w, nil, { spot = "Undercity" })

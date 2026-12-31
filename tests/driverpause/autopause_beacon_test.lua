@@ -1,4 +1,4 @@
--- A driver whom Wuber has paused by itself (away, on a flight path, inside an instance: "Pause driving when I am
+-- A driver whom Wappi has paused by itself (away, on a flight path, inside an instance: "Pause driving when I am
 -- away, in an instance or on a flight", on by default) invites and whispers nobody, and the Drive screen says
 -- "Paused: ...". Riders must hear the same: the driver's beacon says "paused", so the rider's list and map show the
 -- driver muted and the rider's Request is refused at once ("paused"). Before, the beacon still said "open": riders

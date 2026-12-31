@@ -17,7 +17,7 @@ FAST = "pr-checks: PASS (fast gate)"
 FULL = "pr-checks: PASS (full gate)"
 SMALL = "pr-checks: PASS (small change: scrub only)"
 TESTS_ONLY = ["tests/ui/new_test.lua"]
-ADDON = ["Wuber/UI/Driver/Draw.lua", "tests/ui/new_test.lua"]
+ADDON = ["Wappi/UI/Driver/Draw.lua", "tests/ui/new_test.lua"]
 
 
 def ok(body, files, labels=(), actor="someone"):
@@ -31,7 +31,7 @@ class Line(unittest.TestCase):
         self.assertTrue(why.startswith("ok:"), why)
         good_addon, why_addon = G.check("What changed: a thing.", [], "someone", ADDON)
         self.assertTrue(good_addon, why_addon)
-        self.assertIn("Wuber/ changed", why_addon)
+        self.assertIn("Wappi/ changed", why_addon)
         good_small, why_small = G.check("What changed: a thing.", [], "someone", ["docs/a.md"])
         self.assertTrue(good_small, why_small)
         self.assertIn("small change", why_small)
@@ -82,15 +82,15 @@ class Light(unittest.TestCase):
 
 
 class Scope(unittest.TestCase):
-    # the faster release workflow (the maintainer, 4 Dec 2026): the fast gate line is enough for a change under Wuber/;
+    # the faster release workflow (the maintainer, 4 Dec 2026): the fast gate line is enough for a change under Wappi/;
     # the whole suite runs once per release on the release commit
     def test_fast_line_with_addon_change_passes(self):
         good, why = G.check(FAST, [], "someone", ADDON)
         self.assertTrue(good, why)
-        self.assertIn("Wuber/ changed", why)
+        self.assertIn("Wappi/ changed", why)
 
     def test_fast_line_alone_passes_a_version_bump(self):
-        self.assertTrue(ok(FAST, ["Wuber/Core/Base.lua", "Wuber/Wuber.toc"]))
+        self.assertTrue(ok(FAST, ["Wappi/Core/Base.lua", "Wappi/Wappi.toc"]))
 
     def test_full_line_beside_fast_line_passes_addon_change(self):
         self.assertTrue(ok(FAST + "\n" + FULL, ADDON))
@@ -110,7 +110,7 @@ class Release(unittest.TestCase):
     def test_running_line_on_another_branch_recomputes_scope(self):
         good, why = G.check(self.RUNNING, [], "someone", ADDON, head="claude/x")
         self.assertTrue(good, why)
-        self.assertIn("Wuber/ changed", why)
+        self.assertIn("Wappi/ changed", why)
 
     def test_release_branch_with_the_pass_line_is_judged_as_usual(self):
         self.assertTrue(G.check(FULL + "\nrelease-gate: PASS on 0123456", [], "s", ADDON, head="release/2.5.3")[0])
@@ -122,16 +122,16 @@ class Release(unittest.TestCase):
             os.environ.pop("PR_HEAD", None)
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
-                rc = G.main(["--files", "Wuber/Core/Base.lua"])
+                rc = G.main(["--files", "Wappi/Core/Base.lua"])
             self.assertEqual(rc, 0)
             self.assertIn("release pull request", buf.getvalue())
             os.environ["GITHUB_HEAD_REF"] = "claude/x"
             buf2 = io.StringIO()
             with contextlib.redirect_stdout(buf2):
-                rc2 = G.main(["--files", "Wuber/Core/Base.lua"])
+                rc2 = G.main(["--files", "Wappi/Core/Base.lua"])
             self.assertEqual(rc2, 0)
             self.assertNotIn("release pull request", buf2.getvalue())
-            self.assertIn("Wuber/ changed", buf2.getvalue())
+            self.assertIn("Wappi/ changed", buf2.getvalue())
         finally:
             os.environ.clear()
             os.environ.update(old)
@@ -145,12 +145,12 @@ class Small(unittest.TestCase):
         return G.check(body, [], "someone", [p for _, p in changes], changes, self.FOLDERS, self.NOT_AUTO)
 
     def test_small_line_passes_for_small_files(self):
-        good, why = self.small_ok([("M", "docs/a.md"), ("A", "tests/mutation/n_test.lua"), ("M", "lab/WuberLab/Lab.lua"),
+        good, why = self.small_ok([("M", "docs/a.md"), ("A", "tests/mutation/n_test.lua"), ("M", "lab/WappiLab/Lab.lua"),
                                    ("M", "release/CHANGELOG-2.5.0.md"), ("M", "tools/make_release_zip.py")])
         self.assertTrue(good, why)
 
     def test_small_line_fails_when_any_file_is_not_small(self):
-        for st, p in (("M", "Wuber/Core/Base.lua"), ("M", "tools/pr-checks.sh"), ("M", ".github/workflows/ci.yml"), ("M", "AGENTS.md"),
+        for st, p in (("M", "Wappi/Core/Base.lua"), ("M", "tools/pr-checks.sh"), ("M", ".github/workflows/ci.yml"), ("M", "AGENTS.md"),
                       ("M", "tests/mutation/old_test.lua"), ("A", "tests/ui/n_test.lua"), ("A", "tests/new/n_test.lua"),
                       ("D", "docs/a.md"), ("M", "tests/harness.lua"), ("M", "tools/globals-baseline.txt"), ("M", "scrub-check.py")):
             good, why = self.small_ok([("M", "docs/a.md"), (st, p)])
@@ -162,7 +162,7 @@ class Small(unittest.TestCase):
         self.assertTrue(ok(SMALL, ["docs/a.md", "README.md"]))
 
     def test_full_line_beside_small_line_is_judged_as_full(self):
-        self.assertTrue(ok(SMALL + "\n" + FULL, ["Wuber/a.lua"]))
+        self.assertTrue(ok(SMALL + "\n" + FULL, ["Wappi/a.lua"]))
 
     def test_small_line_must_stand_alone_and_be_exact(self):
         # inline or mistyped small line is ignored and scope is recomputed
@@ -174,16 +174,16 @@ class Small(unittest.TestCase):
         self.assertTrue(ok(FULL, ADDON))
 
 
-LUA = shutil.which("lua5.1") or os.environ.get("WUBER_LUA") or os.environ.get("LUA")
+LUA = shutil.which("lua5.1") or os.environ.get("WAPPI_LUA") or os.environ.get("LUA")
 
 
 @unittest.skipUnless(LUA and shutil.which(LUA), "needs lua5.1")
 class SameRuleAsPrScope(unittest.TestCase):
     """small() here and P.small in tools/pr-scope.lua must agree path by path."""
     CASES = [("M", "docs/a.md"), ("A", "docs/img/x.png"), ("M", "docs/x.lua"), ("M", "README.md"), ("M", "AGENTS.md"), ("M", "CLAUDE.md"),
-             ("M", "lab/WuberLab/Lab.lua"), ("M", "release/CHANGELOG.md"), ("M", "release/x.py"), ("M", "release/page.html"),
+             ("M", "lab/WappiLab/Lab.lua"), ("M", "release/CHANGELOG.md"), ("M", "release/x.py"), ("M", "release/page.html"),
              ("A", "tests/mutation/n_test.lua"), ("A", "tests/ui/n_test.lua"), ("A", "tests/zzz/n_test.lua"), ("M", "tests/mutation/o_test.lua"),
-             ("M", "tests/harness.lua"), ("A", "tests/lib/x.lua"), ("M", "tests/run.lua"), ("M", "Wuber/a.lua"), ("M", ".github/x.yml"),
+             ("M", "tests/harness.lua"), ("A", "tests/lib/x.lua"), ("M", "tests/run.lua"), ("M", "Wappi/a.lua"), ("M", ".github/x.yml"),
              ("M", "scrub-check.py"), ("D", "docs/a.md"), ("M", ".gitignore"), ("M", "LICENSE")] + \
             [("M", "tools/" + n) for n in ("pr-checks.sh", "quick-check.sh", "quick-check.ps1", "ci-shard.sh", "suite-par.sh", "suite-guard.sh",
                                           "suite.sh", "cpu-friendly.sh", "check.lua", "forbidden.lua", "taint.lua", "pr-scope.lua",
@@ -225,11 +225,11 @@ class Cli(unittest.TestCase):
                               capture_output=True, text=True, env=env)
 
     def test_exit_codes(self):
-        self.assertEqual(self.run_cli(FULL, ["Wuber/a.lua"]).returncode, 0)
-        r = self.run_cli("nothing", ["Wuber/a.lua"])
+        self.assertEqual(self.run_cli(FULL, ["Wappi/a.lua"]).returncode, 0)
+        r = self.run_cli("nothing", ["Wappi/a.lua"])
         self.assertEqual(r.returncode, 0)
         self.assertIn("ok:", r.stdout)
-        r_bad_small = self.run_cli(SMALL, ["Wuber/a.lua"])
+        r_bad_small = self.run_cli(SMALL, ["Wappi/a.lua"])
         self.assertEqual(r_bad_small.returncode, 1)
         self.assertIn("small change", r_bad_small.stdout)
 

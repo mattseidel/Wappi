@@ -44,7 +44,7 @@ for _, locale in ipairs({ false, "deDE" }) do
 			local g = v.status.fuel
 			local words = W.Plural(n, "%d shard", "%d shards")
 			ok(words:find("%d"), name .. ": setup: the count words carry the number (" .. words .. ")")
-			eq(g.num.wuberText, tostring(n), name .. ", " .. n .. " shards: the strip says the number alone")
+			eq(g.num.wappiText, tostring(n), name .. ", " .. n .. " shards: the strip says the number alone")
 			ok(pictureShown(g), name .. ", " .. n .. " shards: the picture shows")
 			local path = g.crystal.GetTextureFilePath and g.crystal:GetTextureFilePath()
 			local base = type(path) == "string" and (path:match("([^\\/]+)$") or path) or nil
@@ -76,7 +76,7 @@ for _, locale in ipairs({ false, "deDE" }) do
 		local w, c, v = strip(locale, 12)
 		local W = c.W
 		local g = v.status.fuel
-		local tip = g.wuberTip
+		local tip = g.wappiTip
 		ok(type(tip) == "table", name .. ": the gauge has a tooltip")
 		local words = W.Plural(12, "%d shard", "%d shards")
 		eq(value(tip.title, g), words, name .. ": its title is the count in words, the same translated words as before")
@@ -94,7 +94,7 @@ for _, locale in ipairs({ false, "deDE" }) do
 		eq(value(tip.title, g), W.L["Soul Shards"], name .. ": an unknown count has the heading")
 		D.FuelInfo = real
 		D.PaintFuel(g)
-		eq(g.wuberTip, tip, name .. ": still the one tooltip")
+		eq(g.wappiTip, tip, name .. ": still the one tooltip")
 		-- the gauge is not secure: no secure template, mouse over it works in a fight too
 		eq(g:GetObjectType(), "Frame", name .. ": a plain frame")
 		w:enterCombat(c)
@@ -114,7 +114,7 @@ for _, locale in ipairs({ false, "deDE" }) do
 		local W = c.W
 		local g = v.status.fuel
 		eq(g.crystalOn, false, name .. ": the picture could not be made")
-		eq(g.num.wuberText, W.Plural(12, "%d shard", "%d shards"), name .. ": the words are on the strip")
+		eq(g.num.wappiText, W.Plural(12, "%d shard", "%d shards"), name .. ": the words are on the strip")
 		ok(not pictureShown(g), name .. ": no picture")
 		eq(g.w, g.textW, name .. ": the gauge is as wide as the words")
 		ok(v.fare.text:IsTruncated() ~= true and v.status.gold:IsTruncated() ~= true, name .. ": the rest of the strip is whole")
@@ -134,7 +134,7 @@ for _, locale in ipairs({ false, "deDE" }) do
 					D.RefreshNow()
 					local what = name .. ": " .. place .. ", price " .. price .. ", take " .. take[2]
 					ok(pictureShown(g) and g.crystalOn, what .. ": the picture is there")
-					eq(g.num.wuberText, "12", what .. ": and the number")
+					eq(g.num.wappiText, "12", what .. ": and the number")
 					eq(g.w, w0, what .. ": the gauge keeps its width")
 					ok(g.crystal:GetRight() <= g:GetRight() + 0.01, what .. ": the picture inside the gauge")
 					ok(v.fare.text:IsTruncated() ~= true and v.status.gold:IsTruncated() ~= true, what .. ": the fare and the take are whole")
@@ -149,7 +149,7 @@ for _, locale in ipairs({ false, "deDE" }) do
 		-- in a fight as well
 		w:enterCombat(c)
 		D.RefreshNow()
-		ok(pictureShown(g) and g.num.wuberText == "12", name .. ": in a fight")
+		ok(pictureShown(g) and g.num.wappiText == "12", name .. ": in a fight")
 		w:leaveCombat(c)
 		eq(#w.errors, 0, name .. ": no Lua errors")
 		T.clean(w)
@@ -161,7 +161,7 @@ for _, locale in ipairs({ false, "deDE" }) do
 		local w, c, v = strip(locale, 2)
 		local R = c.W.Theme.RGB
 		local g = v.status.fuel
-		eq(g.num.wuberText, "2", name .. ": the number")
+		eq(g.num.wappiText, "2", name .. ": the number")
 		ok(same(rgb(g.num), { R("red") }), name .. ": 2 shards (at or below the warning): the number is red")
 		eq(g.colour, "red", name .. ": the gauge says it warns")
 		ok(pictureShown(g), name .. ": the picture shows with it")

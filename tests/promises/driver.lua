@@ -103,7 +103,7 @@ return function(Hunt)
 		return ok, err
 	end
 
-	-- a stranger without Wuber whispers the driver
+	-- a stranger without Wappi whispers the driver
 	local function strangerWhisper(ctx, name, text)
 		local w = ctx.w
 		if not w:player(name) then w:addBot(name, {}) end
@@ -139,9 +139,9 @@ return function(Hunt)
 
 	local function confirmClose(ctx)
 		local env = ctx.me and ctx.me.env
-		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then
-			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-			env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+		if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS") then
+			local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+			env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 			local yes = dlg and (dlg.OnAlt or dlg.OnAccept)
 			if yes then yes() end
 			ctx:advance(1)
@@ -177,7 +177,7 @@ return function(Hunt)
 			need(ctx)
 			openDrive(ctx)
 			closeShop(ctx)
-			if DR(ctx).IsOpen() then ctx:fail("You tap Stop driving on the Drive tab and Wuber still thinks you are open.") end
+			if DR(ctx).IsOpen() then ctx:fail("You tap Stop driving on the Drive tab and Wappi still thinks you are open.") end
 			local ok = press(ctx, "^Open$")
 			if not ok then ctx:fail("You are closed on the Drive tab and there is no Open button to tap.", allText(ctx)) end
 			if not DR(ctx).IsOpen() then
@@ -231,7 +231,7 @@ return function(Hunt)
 			if not DR(ctx).IsOpen() then ctx:na("not open") end
 			if DR(ctx).IsPaused() then ctx:na("paused to begin with") end
 			if not press(ctx, "^Pause$") then ctx:fail("You are open on the Drive tab and there is no Pause button.", allText(ctx)) end
-			if not DR(ctx).IsPaused() then ctx:fail("You tap Pause and Wuber is not paused.", allText(ctx)) end
+			if not DR(ctx).IsPaused() then ctx:fail("You tap Pause and Wappi is not paused.", allText(ctx)) end
 			if not has(ctx, "^Resume$") then ctx:fail("You tap Pause and the button does not turn into Resume.", allText(ctx)) end
 			strangerWhisper(ctx, "Zed Quick", "summon pls")
 			local p = ctx.w:player("Zed Quick")
@@ -281,8 +281,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "driver.price_floor",
 		area = "Driver",
-		text = "Wuber's lowest fare is 50s: a smaller price you type becomes 50s, and the sheet says so.",
-		source = "the Price and place sheet's own words (Wuber's lowest fare is 50s: it'll be 50s)",
+		text = "Wappi's lowest fare is 50s: a smaller price you type becomes 50s, and the sheet says so.",
+		source = "the Price and place sheet's own words (Wappi's lowest fare is 50s: it'll be 50s)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = canDrive,
@@ -303,7 +303,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "driver.low_shards_warning",
 		area = "Driver",
-		text = "With 'Warn me at this many shards' at 3 (the default), Wuber warns you when your Soul Shards fall to 3, and not before.",
+		text = "With 'Warn me at this many shards' at 3 (the default), Wappi warns you when your Soul Shards fall to 3, and not before.",
 		source = "Settings tooltip (Warn me at this many shards: A warning when your Soul Shards drop to this many)",
 		kind = "scenario",
 		needs = { role = "warlock", opt_lowShards = "default" },
@@ -319,9 +319,9 @@ return function(Hunt)
 			end
 			local function warned() return has(ctx, "[Ss]hard.*[Ll]ow") or has(ctx, "[Ll]ow.*[Ss]hard") or has(ctx, "[Rr]unning low") or has(ctx, "only %d+ [Ss]hard") or has(ctx, "[Ss]hards? left") end
 			shards(6)
-			if warned() then ctx:fail("You have 6 Soul Shards and Wuber already warns that you are low.", allText(ctx)) end
+			if warned() then ctx:fail("You have 6 Soul Shards and Wappi already warns that you are low.", allText(ctx)) end
 			shards(3)
-			if not warned() then ctx:fail("Your Soul Shards fall to 3 and Wuber gives no warning, though the setting says it warns at 3.", allText(ctx)) end
+			if not warned() then ctx:fail("Your Soul Shards fall to 3 and Wappi gives no warning, though the setting says it warns at 3.", allText(ctx)) end
 		end,
 	}
 
@@ -374,10 +374,10 @@ return function(Hunt)
 			end
 			return false
 		end
-		-- Simple mode hides the Messages row by design (Draw.lua showMessages); the player turns Advanced on (/wuber advanced)
+		-- Simple mode hides the Messages row by design (Draw.lua showMessages); the player turns Advanced on (/wappi advanced)
 		if ctx.W.Advanced and ctx.W.Advanced() ~= true then
-			ctx.me:slash("/wuber advanced")
-			ctx:note("Messages is not listed in Simple mode: turn Advanced on (/wuber advanced)")
+			ctx.me:slash("/wappi advanced")
+			ctx:note("Messages is not listed in Simple mode: turn Advanced on (/wappi advanced)")
 			ctx:advance(2)
 			if ctx.W.Advanced() ~= true then ctx:na("Messages is only listed in Advanced mode and it would not turn on") end
 			openDrive(ctx)
@@ -413,7 +413,7 @@ return function(Hunt)
 		id = "driver.messages_preview_clean",
 		area = "Driver",
 		text = "Open a message in Messages and the preview shows the whisper as the rider reads it: no curly-bracket words left unfilled.",
-		source = "tooltip (Preview: Exactly what Wuber whispers, here for a made-up rider called Dan)",
+		source = "tooltip (Preview: Exactly what Wappi whispers, here for a made-up rider called Dan)",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = canDrive,
@@ -453,7 +453,7 @@ return function(Hunt)
 			ctx.W.UI.ShowDrive("console")
 			ctx:advance(1)
 			strangerWhisper(ctx, "Zed Quick", "summon pls")
-			local b = ctx.me.env.WuberDriveButton
+			local b = ctx.me.env.WappiDriveButton
 			if not (b and ctx:visible(b)) then ctx:na("no big button on screen") end
 			for _ = 1, 3 do
 				ctx.me:click(b)
@@ -485,7 +485,7 @@ return function(Hunt)
 			if ctx.w:player("Zed Quick") then ctx:na("the name is taken") end
 			openDrive(ctx)
 			strangerWhisper(ctx, "Zed Quick", "summon pls")
-			local b = ctx.me.env.WuberDriveButton
+			local b = ctx.me.env.WappiDriveButton
 			if not (b and ctx:visible(b)) then ctx:na("no big button on screen") end
 			local before = #myWhispers(ctx, "Zed Quick")
 			ctx.me:click(b)
@@ -509,7 +509,7 @@ return function(Hunt)
 			if ctx.w:player("Zed Quick") then ctx:na("the name is taken") end
 			openDrive(ctx)
 			strangerWhisper(ctx, "Zed Quick", "summon pls")
-			local b = ctx.me.env.WuberDriveButton
+			local b = ctx.me.env.WappiDriveButton
 			if not (b and ctx:visible(b)) then ctx:na("no big button on screen") end
 			for _ = 1, 3 do ctx.me:click(b) ctx:advance(1.5) end
 			local sent = myWhispers(ctx, "Zed Quick")
@@ -522,29 +522,29 @@ return function(Hunt)
 	Hunt.promise{
 		id = "driver.slash_drive",
 		area = "Driver",
-		text = "/wuber drive opens the Drive tab and leaves it there; /wuber drive close closes you, /wuber drive open opens you again.",
-		source = "/wuber drive help",
+		text = "/wappi drive opens the Drive tab and leaves it there; /wappi drive close closes you, /wappi drive open opens you again.",
+		source = "/wappi drive help",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = canDrive,
 		check = function(ctx)
 			need(ctx)
-			ctx.me:slash("/wuber drive")
-			ctx:note("/wuber drive")
+			ctx.me:slash("/wappi drive")
+			ctx:note("/wappi drive")
 			ctx:advance(1)
-			if not has(ctx, "^Riders$") then ctx:fail("You type /wuber drive and the Drive tab does not open.", allText(ctx)) end
+			if not has(ctx, "^Riders$") then ctx:fail("You type /wappi drive and the Drive tab does not open.", allText(ctx)) end
 			ctx:advance(6)
 			if not has(ctx, "^Riders$") then
-				ctx:fail("You type /wuber drive, the Drive tab opens, and a few seconds later Wuber moves you off it to another tab.", allText(ctx))
+				ctx:fail("You type /wappi drive, the Drive tab opens, and a few seconds later Wappi moves you off it to another tab.", allText(ctx))
 			end
-			ctx.me:slash("/wuber drive close")
-			ctx:note("/wuber drive close")
+			ctx.me:slash("/wappi drive close")
+			ctx:note("/wappi drive close")
 			ctx:advance(1)
-			if DR(ctx).IsOpen() then ctx:fail("You type /wuber drive close and you are still open.") end
-			ctx.me:slash("/wuber drive open")
-			ctx:note("/wuber drive open")
+			if DR(ctx).IsOpen() then ctx:fail("You type /wappi drive close and you are still open.") end
+			ctx.me:slash("/wappi drive open")
+			ctx:note("/wappi drive open")
 			ctx:advance(1)
-			if not DR(ctx).IsOpen() then ctx:fail("You type /wuber drive open and you are still closed.") end
+			if not DR(ctx).IsOpen() then ctx:fail("You type /wappi drive open and you are still closed.") end
 		end,
 	}
 
@@ -564,7 +564,7 @@ return function(Hunt)
 			ctx:advance(2)
 			local okSet, why = DR(ctx).BellSet("Bell Ringer")
 			ctx:note("Alert character set to Bell Ringer")
-			if okSet == false then ctx:fail("You set a character on another account as your alert character and Wuber refuses: " .. tostring(why)) end
+			if okSet == false then ctx:fail("You set a character on another account as your alert character and Wappi refuses: " .. tostring(why)) end
 			ctx:advance(3)
 			strangerWhisper(ctx, "Zed Quick", "summon pls")
 			ctx:advance(3)

@@ -11,8 +11,8 @@ local function until_(w, limit, fn)
 	return nil
 end
 
--- WUBER_COLD_SEED: the seed of the channel scenes (default 1); the hosted runs draw other numbers, so sweep 1 to 12 before a push
-local SEED = tonumber(os.getenv("WUBER_COLD_SEED") or "") or 1
+-- WAPPI_COLD_SEED: the seed of the channel scenes (default 1); the hosted runs draw other numbers, so sweep 1 to 12 before a push
+local SEED = tonumber(os.getenv("WAPPI_COLD_SEED") or "") or 1
 
 local function slotWorld(seed)
 	local w = T.newWorld({ seed = SEED or seed })
@@ -75,7 +75,7 @@ test("coldAsk: returns false when rider already lists a driver", function()
 end)
 
 -- (2.9.17) A rider listens for a second before the first question, so that they hear another's. (3.0.0) The second counts from when
--- they are in the channel, not from Wuber's first look at it: one who has been there for longer asks at the first look.
+-- they are in the channel, not from Wappi's first look at it: one who has been there for longer asks at the first look.
 test("coldAsk: the second a rider listens counts from when they are in the channel", function()
 	local function asksAfter(been)
 		local w = slotWorld(1)

@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 4. Wuber/UI/FlightPins.lua
+-- 4. Wappi/UI/FlightPins.lua
 ---------------------------------------------------------------------------
 
 test("buttons b12 FlightPins: clicking flight price tag opens confirm screen for driver", function()

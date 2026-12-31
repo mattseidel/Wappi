@@ -19,11 +19,11 @@ end
 local function has(c, part, why) ok(texts(c):find(part, 1, true), (why or "") .. " '" .. part .. "' in: " .. texts(c):sub(1, 1500)) end
 local function hasNot(c, part, why) ok(not texts(c):find(part, 1, true), (why or "") .. " no '" .. part .. "'") end
 local function card(c)
-	local f = rawget(c.env, "WuberCrewOffer")
+	local f = rawget(c.env, "WappiCrewOffer")
 	return f and f:IsVisible() and (f:GetAlpha() or 1) > 0.5 and f or nil
 end
 
--- The windows of one player (o.names; the first one asks and leads the group), two clickers without Wuber (o.alone: none).
+-- The windows of one player (o.names; the first one asks and leads the group), two clickers without Wappi (o.alone: none).
 -- o.chars[n]: what a window saved before; o.advanced
 local function windows(o)
 	o = o or {}
@@ -32,7 +32,7 @@ local function windows(o)
 	local cs, group = {}, {}
 	for i, n in ipairs(o.names or { A, B, C }) do
 		local s = { coach = true, advanced = o.advanced == true, chars = { [key(n)] = o.chars and o.chars[n] or { wizard = true, price = 10000 } } }
-		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wuber = s } })
+		cs[i] = w:addClient(n, { spot = "Undercity", class = "WARLOCK", shards = 20, crewRule = true, youDecide = true, saved = { Wappi = s } })
 		group[i] = n
 	end
 	for _, n in ipairs(o.alone and {} or PAT) do w:addBot(n, { spot = "Undercity", class = "ROGUE" }) group[#group + 1] = n end
@@ -189,7 +189,7 @@ test("crew link: in an old crew whose captain is not here the Drive page says wh
 		local w = H.NewWorld({ latency = 0.1 })
 		w.helperEvents = false
 		local b = w:addClient(B, { spot = "Undercity", class = class, shards = class == "WARLOCK" and 20 or nil, crewRule = true,
-			saved = { Wuber = { coach = true, chars = { [key(B)] = { wizard = true, price = 10000, captain = OLD, crew = { lock(OLD) } } } } } })
+			saved = { Wappi = { coach = true, chars = { [key(B)] = { wizard = true, price = 10000, captain = OLD, crew = { lock(OLD) } } } } } })
 		w:addBot(PAT[1], { spot = "Undercity", class = "ROGUE" })
 		w:group({ B, PAT[1] })
 		w:advance(5)
@@ -247,7 +247,7 @@ for _, s in ipairs(BEFORE) do
 			eq(captain(x), A, x.player.name)
 			eq(unlinked(a, x.player.name), false, x.player.name .. " is linked")
 			local m = a.W.Drive.CrewEntry(key(x.player.name))
-			ok(m and m.app ~= false, x.player.name .. " is on the list, with Wuber")
+			ok(m and m.app ~= false, x.player.name .. " is on the list, with Wappi")
 		end
 		eq(captain(a), "")
 		eq(a.W.Drive.IsOpen(), true, "and the same click opened")
@@ -298,12 +298,12 @@ for _, s in ipairs(KNOWN) do
 		local cs, group = {}, {}
 		local function add(n, class, ch, mates)
 			local c = w:addClient(n, { spot = "Undercity", class = class, shards = class == "WARLOCK" and 20 or nil, crewRule = true, youDecide = true,
-				saved = { Wuber = { coach = true, drive = mates and { mates = mates } or nil, chars = { [key(n)] = ch or { wizard = true, price = 10000 } } } } })
+				saved = { Wappi = { coach = true, drive = mates and { mates = mates } or nil, chars = { [key(n)] = ch or { wizard = true, price = 10000 } } } } })
 			cs[#cs + 1] = c
 			return c
 		end
 		local a = add(A, "WARLOCK", s[2][A], s.mates)
-		-- (the strangers first: two of them are Warlocks with Wuber, one of them plays another class with it)
+		-- (the strangers first: two of them are Warlocks with Wappi, one of them plays another class with it)
 		for i, word in ipairs(WORDS) do
 			local n, class = "Alf " .. word, (i == 6 or i == 12) and "WARLOCK" or i % 2 == 0 and "MAGE" or "ROGUE"
 			if i == 3 or i == 6 or i == 12 then add(n, class) else w:addBot(n, { spot = i == 17 and "Orgrimmar" or "Undercity", class = class }) end

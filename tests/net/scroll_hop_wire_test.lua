@@ -1,6 +1,6 @@
 -- Tests of ScrollHop wire protocol (kind J):
--- Wuber-to-Wuber handshake, immediate BookScrollHop on ask, Mage-side accept/decline state & events,
--- eligibility checks (class, resting, scroll item & cooldown), rate limiting, non-Wuber rejection,
+-- Wappi-to-Wappi handshake, immediate BookScrollHop on ask, Mage-side accept/decline state & events,
+-- eligibility checks (class, resting, scroll item & cooldown), rate limiting, non-Wappi rejection,
 -- stale hop expiry, and 2.6.0 client safety.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -27,7 +27,7 @@ local function readyDriver(w, name, spot)
 	return d
 end
 
-test("net.scrollhop: Wuber-to-Wuber handshake books immediately on ask and updates Mage accept state", function()
+test("net.scrollhop: Wappi-to-Wappi handshake books immediately on ask and updates Mage accept state", function()
 	local w = T.newWorld()
 	local d = readyDriver(w, "Keldorn", "Orgrimmar")
 	local m = readyMage(w, "Jaina", "Stormwind")
@@ -43,7 +43,7 @@ test("net.scrollhop: Wuber-to-Wuber handshake books immediately on ask and updat
 		driverEvents[#driverEvents + 1] = { who = who, ev = ev, fee = fee, id = id, state = cur and cur.state }
 	end)
 
-	-- Mage sends hop ask over Wuber addon wire (kind J)
+	-- Mage sends hop ask over Wappi addon wire (kind J)
 	local sent, rideId = m.W.RequestScrollHop("Keldorn", 5000)
 	eq(sent, true, "Mage sent J hop ask")
 	ok(type(rideId) == "string" and rideId ~= "", "returned rideId")
@@ -53,9 +53,9 @@ test("net.scrollhop: Wuber-to-Wuber handshake books immediately on ask and updat
 
 	-- Driver immediately booked Jaina via BookScrollHop before replying J|accept
 	local hopReq = d.W.Drive.hops and d.W.Drive.hops["jaina"]
-	ok(hopReq, "Driver received Wuber-to-Wuber hop ask")
+	ok(hopReq, "Driver received Wappi-to-Wappi hop ask")
 	eq(hopReq.fee, 5000, "agreed fee carried")
-	eq(hopReq.wuberVerified, true, "verified Wuber-to-Wuber via addon wire")
+	eq(hopReq.wappiVerified, true, "verified Wappi-to-Wappi via addon wire")
 	eq(hopReq.booked, true, "hop immediately booked on ask")
 	local c = d.W.Drive.customers["jaina"]
 	ok(c, "BookScrollHop created customer immediately on ask")
@@ -338,7 +338,7 @@ test("net.scrollhop: driver readiness (paused/raid/CanInvite) and Mage accept fe
 	T.clean(w)
 end)
 
-test("net.scrollhop: non-Wuber customers cannot use the hop route", function()
+test("net.scrollhop: non-Wappi customers cannot use the hop route", function()
 	local w = T.newWorld()
 	local d = readyDriver(w, "Keldorn", "Orgrimmar")
 	w:advance(1)

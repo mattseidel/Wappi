@@ -1,5 +1,5 @@
 -- tests/v3_engine/asked_first_test.lua: riders who asked you themselves come first.
---   the line      in Wuber, by whisper and in a chat this window reads come before riders only another window of the crew has heard;
+--   the line      in Wappi, by whisper and in a chat this window reads come before riders only another window of the crew has heard;
 --                 among themselves each keeps the order they came in. The place a rider is told, and the riders a new booking waits for,
 --                 go by the same order (Drive/Queue.lua DR.AskOrder)
 --   both ways     one row, counted as asked themselves, whichever came first
@@ -27,7 +27,7 @@ local function crew(o)
 		for _, n in ipairs({ ANA, BEA, CAL }) do
 			if n ~= me then list[#list + 1] = { name = n, role = class[n] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
-		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { Wuber = { chars = { [key(me)] = {
+		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { Wappi = { chars = { [key(me)] = {
 			crew = list, captain = me == ANA and "" or ANA, wizard = true, price = PRICE,
 			bookOwn = o.own and me == ANA and { [key(BEA)] = true, [key(CAL)] = o.own == "all" or nil } or nil } } } } })
 	end
@@ -72,7 +72,7 @@ local function invites(w, who)
 end
 local function invited(w) local out = {} for i, v in ipairs(w.invites) do out[i] = v.to:match("^%S+") end return table.concat(out, " ") end
 
-test("asked first: who asked in Wuber, by whisper or in a chat you read comes before riders only the crew heard, in the line and for the invite", function()
+test("asked first: who asked in Wappi, by whisper or in a chat you read comes before riders only the crew heard, in the line and for the invite", function()
 	local w, A, c = crew()
 	full(A, true)
 	chat(c[BEA], DAN) w:advance(1)

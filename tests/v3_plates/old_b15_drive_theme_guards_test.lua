@@ -4,10 +4,10 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 ---------------------------------------------------------------------------
--- Wuber/FX/Nameplates.lua
+-- Wappi/FX/Nameplates.lua
 ---------------------------------------------------------------------------
 
--- guards Wuber/FX/Nameplates.lua:75 (cmp ==-> ~=: db.plates=false fails to disable nameplate overlays)
+-- guards Wappi/FX/Nameplates.lua:75 (cmp ==-> ~=: db.plates=false fails to disable nameplate overlays)
 test("mutation b15 nameplates db.plates false disables nameplate overlays", function()
 	local w = T.newWorld()
 	local r = T.rider(w, "Dan Miller", { zone = "Undercity" })
@@ -30,7 +30,7 @@ test("mutation b15 nameplates db.plates false disables nameplate overlays", func
 	T.clean(w)
 end)
 
--- guards Wuber/FX/Nameplates.lua:223 (cmp >=-> <: Plates exceeds MAX_FRAMES cap of 10)
+-- guards Wappi/FX/Nameplates.lua:223 (cmp >=-> <: Plates exceeds MAX_FRAMES cap of 10)
 test("mutation b15 nameplates caps active overlays at MAX_FRAMES", function()
 	local w = T.newWorld()
 	local r = T.rider(w, "Dan Miller", { zone = "Undercity" })

@@ -107,11 +107,11 @@ function X.install(L, W)
 		local cards = w.UI.state and w.UI.state.cards or {}
 		local c = cards["mia runner"]
 		if not (c and c:IsVisible()) then return "mia runner row does not show" end
-		if c.title.wuberColor ~= "gold" then return "top-rank driver name is not gold" end
+		if c.title.wappiColor ~= "gold" then return "top-rank driver name is not gold" end
 		if not (c.medal and c.medal:IsVisible() and c.medal.titleId == "owns_fleet") then return "owns_fleet badge does not show on row" end
 		local ivy = cards["ivy moss"]
 		if ivy and ivy:IsVisible() then
-			if ivy.title.wuberColor ~= "white" then return "rung 8 (4,000) driver name should stay white, not gold" end
+			if ivy.title.wappiColor ~= "white" then return "rung 8 (4,000) driver name should stay white, not gold" end
 		end
 		return true
 	end

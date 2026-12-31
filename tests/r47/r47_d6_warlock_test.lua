@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
-test("r47 d6: C56r-2 the setup's big button saves a Warlock without Wuber as a helper, so 'Who summons?' cannot list him", function()
+test("r47 d6: C56r-2 the setup's big button saves a Warlock without Wappi as a helper, so 'Who summons?' cannot list him", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Ratchet" })
 	w:addBot("Wanda Lock", { spot = "Ratchet", class = "WARLOCK" })
@@ -20,11 +20,11 @@ test("r47 d6: C56r-2 the setup's big button saves a Warlock without Wuber as a h
 	DR.SetOpt("chooseCaster", true)
 	d.W.Driver.ShowScreen("wizard", 3) w:advance(1)
 	ok(#d:findText("Who summons%?") > 0, "control: Who summons? is open")
-	ok(#d:findText("no Wuber") > 0, "it lists Wanda as a summoner without Wuber: " .. T.list(d:visibleTexts()):sub(-250))
+	ok(#d:findText("no Wappi") > 0, "it lists Wanda as a summoner without Wappi: " .. T.list(d:visibleTexts()):sub(-250))
 	T.clean(w)
 end)
 
-test("r47 d6: C56r-3 Crew screen 'Add' on a Warlock without Wuber saves a helper, so she cannot be a summoner", function()
+test("r47 d6: C56r-3 Crew screen 'Add' on a Warlock without Wappi saves a helper, so she cannot be a summoner", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA, { spot = "Ratchet" })
 	w:addBot("Wanda Lock", { spot = "Ratchet", class = "WARLOCK" })

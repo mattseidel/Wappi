@@ -1,7 +1,7 @@
 -- tests/v3_slots_request/price_read_test.lua: a dearer price that was drawn a moment before the click is never booked. A place's Request
 -- button ("Where to?" and the place's page) asks at most what it has said for two seconds; a click before that asks nobody, says so
 -- once, and the next one is for the price then on the button. The same out of a fight, in one with the invisible button left where it
--- was, and in one where Wuber could take it away. One rule: KitMod.ReadPrice in UI/Secure.lua (placePrice). (An order of food: tests/v3_slots_eats/order_test.lua.)
+-- was, and in one where Wappi could take it away. One rule: KitMod.ReadPrice in UI/Secure.lua (placePrice). (An order of food: tests/v3_slots_eats/order_test.lua.)
 -- Run through tests/run.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

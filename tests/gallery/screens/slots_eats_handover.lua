@@ -1,4 +1,4 @@
--- Wuber Eats: the handover, both sides (UI/Eats/Handover.lua), one scene for each state of the inventory. The states and their made-up data are in
+-- Wappi Eats: the handover, both sides (UI/Eats/Handover.lua), one scene for each state of the inventory. The states and their made-up data are in
 -- tests/v3_slots_eats/states.lua; what Ride home's card itself shows is in the screen "eats".
 local Made = assert(loadfile("tests/v3_slots_eats/states.lua"))()
 
@@ -9,7 +9,7 @@ for _, s in ipairs(Made.handover) do if not GONE[s.id] then states[#states + 1] 
 
 return {
 	id = "slots_eats_handover",
-	title = "Wuber Eats: the handover, both sides",
+	title = "Wappi Eats: the handover, both sides",
 	side = "rider",
 	name = "Pip Rider",
 	class = "PRIEST",

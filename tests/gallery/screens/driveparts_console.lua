@@ -3,7 +3,7 @@
 local function console(d, D, DR, W)
 	W.SetAdvanced(d.simple ~= true)
 	local ch = W.Char()
-	-- (closed, the page is shown to a driver with a crew, else "Sell summons with Wuber")
+	-- (closed, the page is shown to a driver with a crew, else "Sell summons with Wappi")
 	ch.crew = { { name = "Mia Runner", role = "helper", app = false }, { name = "Nia Walker", role = "helper", app = false } }
 	ch.wizard, ch.welcomed, ch.youDecide = true, true, D.SETUP_VERSION
 	DR.Shards = function() return d.shards or not d.uncounted and 12 or nil end

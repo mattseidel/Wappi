@@ -40,7 +40,7 @@ test("v3 drivers kept: the mouse on the founder's sign says what it is, and a cl
 	local tip = r.env.GameTooltip
 	ok(tip:IsShown(), "the mouse on the sign opens a tooltip")
 	local says = table.concat(T.S[tip].tipLines or {}, "\n")
-	ok(says:find("A Wuber founder", 1, true), "which says what the sign means: " .. says)
+	ok(says:find("A Wappi founder", 1, true), "which says what the sign means: " .. says)
 	local did = {}
 	W.UI.Act = function(_, what) did[#did + 1] = tostring(what) return true end -- stub: only what is asked for counts here, not the page behind it
 	eq(r:clickOn(row.tag), row, "the row itself is under the sign")
@@ -62,7 +62,7 @@ end
 
 local PLAIN = { name = "Mia Runner", service = "Mia's Rides", badge = "bolt" }
 local SPECIAL = { name = "Vig Gold", service = "Gold Express", badge = "star", rank = 35, vig = true }
-local HOUR = { name = "Vig Rush", service = "Golden Hour", dest = "Booty Bay", price = 6700, badge = "flame", vig = true, wuberHour = true }
+local HOUR = { name = "Vig Rush", service = "Golden Hour", dest = "Booty Bay", price = 6700, badge = "flame", vig = true, wappiHour = true }
 local LONG = { name = "Vig Gold", service = "A Very Long Service Name That Wraps Onto Multiple Lines", rank = 35, vig = true, creator = true }
 local PARTS = { "avatar", "title", "medal", "glow", "shield", "tag", "price", "ride", "sub" }
 

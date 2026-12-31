@@ -1,4 +1,4 @@
--- 2.9.6, Wuber Eats: while the buyer's Mage is on the way, a trade window with somebody else says so (whom to pay, and no "Type 50s"
+-- 2.9.6, Wappi Eats: while the buyer's Mage is on the way, a trade window with somebody else says so (whom to pay, and no "Type 50s"
 -- under it). The Mage's own trade, a trade the game does not name and people the buyer has other business with: no word.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "296 other trade"
 local T = ...

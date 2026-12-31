@@ -1,8 +1,8 @@
 -- Promises about the driver's TEAM: the crew offer, the crew's windows staying in step, who casts, the clicker cut and
 -- the fair split, raid summons and the hot-drop shield. (owner crewearn). Written from what the driver is told:
--- the Crew screen ("Sends them a crew offer. They tap Yes in their Wuber", "Takes them out of your crew. They're told"),
+-- the Crew screen ("Sends them a crew offer. They tap Yes in their Wappi", "Takes them out of your crew. They're told"),
 -- the wizard, "Fair split, this shift" ("Every crew window counts the same way, so you all see the same numbers",
--- "any silver left goes to the runner", "Wuber never moves gold"), the Raid screens ("Raiders type 123 in raid chat"),
+-- "any silver left goes to the runner", "Wappi never moves gold"), the Raid screens ("Raiders type 123 in raid chat"),
 -- and the PvP chip ("Riders booking you see a warning ... It clears after 5 quiet minutes").
 return function(Hunt)
 
@@ -36,10 +36,10 @@ end
 -- broken check: "attempt to call global 'answerClose'"); restored as job 097 wrote it: answer Yes when the question shows
 local function answerClose(ctx)
 	local env = ctx.me.env
-	local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS")
-	local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
+	local shown = env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS")
+	local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
 	if shown and dlg and (dlg.OnAlt or dlg.OnAccept) then
-		env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+		env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 		;(dlg.OnAlt or dlg.OnAccept)()
 		ctx:advance(1)
 		return true
@@ -57,8 +57,8 @@ local function closeAnswering(ctx, act)
 	local okm, mode = pcall(function() return W.Drive.Mode and W.Drive.Mode() end)
 	local sells = W.Driver and W.Driver.Role and W.Driver.Role() == "driver" and not (okm and mode == "raid")
 	act()
-	if env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then
-		ctx:fail("You tap Stop with " .. n .. " rider(s) listed and Wuber asks a question first.")
+	if env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS") then
+		ctx:fail("You tap Stop with " .. n .. " rider(s) listed and Wappi asks a question first.")
 	elseif sells and W.Drive.IsOpen and W.Drive.IsOpen() then
 		ctx:fail("You tap Stop with " .. n .. " rider(s) listed and you are still open.")
 	end
@@ -92,7 +92,7 @@ end
 		return table.concat(out, ",")
 	end
 
-	-- a new Warlock with Wuber, standing where I stand, who is in nobody's crew
+	-- a new Warlock with Wappi, standing where I stand, who is in nobody's crew
 	local function newWarlock(ctx, name)
 		if ctx.w:player(name) then ctx:cannot("name taken") end
 		local c = ctx.w:addClient(name, { spot = ctx.me.player.mapID and { mapID = ctx.me.player.mapID, x = ctx.me.player.x, y = ctx.me.player.y, zone = ctx.me.player.zone, sub = ctx.me.player.subZone } or "Ratchet", class = "WARLOCK", shards = 10, money = 100000 })
@@ -115,7 +115,7 @@ end
 		id = "crew.offer_card",
 		area = "Crew",
 		text = "When you add a player by name on the Crew screen, they get a card asking to join your crew with Yes and No thanks, and you are told the offer went.",
-		source = "tooltip (Add by name: Sends a crew offer to this player. They tap Yes in their Wuber); Crew screen",
+		source = "tooltip (Add by name: Sends a crew offer to this player. They tap Yes in their Wappi); Crew screen",
 		kind = "scenario",
 		needs = { phone = "drive_crew", role = "warlock" },
 		check = function(ctx)
@@ -143,7 +143,7 @@ end
 		id = "crew.yes_joins",
 		area = "Crew",
 		text = "When the player you invited taps Yes, they are in your crew on both windows and on your Crew screen, and no longer a Just you.",
-		source = "Crew screen; tooltip (Add: Sends them a crew offer. They tap Yes in their Wuber)",
+		source = "Crew screen; tooltip (Add: Sends them a crew offer. They tap Yes in their Wappi)",
 		kind = "scenario",
 		needs = { phone = "drive_crew", role = "warlock" },
 		check = function(ctx)
@@ -288,7 +288,7 @@ end
 		when = function(sit) return sit.role == "friend" or sit.role == "crew" end,
 		check = function(ctx)
 			if ctx.me.player.class == "WARLOCK" then ctx:na("a Warlock") end
-			local b = ctx.me.env.WuberDriveButton
+			local b = ctx.me.env.WappiDriveButton
 			if not b then ctx:na("no big button on this window") end
 			local macro = tostring(b:GetAttribute("macrotext") or "") .. tostring(b:GetAttribute("macrotext1") or "") .. tostring(b:GetAttribute("spell") or "")
 			if macro:find("Ritual of Summoning", 1, true) then
@@ -309,7 +309,7 @@ end
 	Hunt.promise{
 		id = "cut.ledger_counts",
 		area = "Cut",
-		gap = "bots that click the portal send the caster's window no channel event, so a friend without Wuber is never named and never counted",
+		gap = "bots that click the portal send the caster's window no channel event, so a friend without Wappi is never named and never counted",
 		text = "After one summon the fair split counts one cast for the Warlock who cast and one click for each friend who clicked the portal.",
 		source = "tooltip (This shift: Who cast and who clicked the portal since you opened); Drive.Cut header",
 		kind = "scenario",
@@ -331,8 +331,8 @@ end
 					if cc and pc and cc ~= pc then ctx:na("the clicking window (" .. n .. ") is on another continent from the caster") end
 				end
 			end
-			-- (FAKE-GAME GAP: a friend without Wuber who clicks the portal is a bot: the caster's window gets no
-			-- channel event for it, so only the friends who are Wuber windows can be counted here)
+			-- (FAKE-GAME GAP: a friend without Wappi who clicks the portal is a bot: the caster's window gets no
+			-- channel event for it, so only the friends who are Wappi windows can be counted here)
 			local wantClicks = 0
 			for _, n in ipairs(team.clickers or {}) do
 				local cl = ctx.w:clientOf(n)
@@ -424,7 +424,7 @@ end
 				if r.casts > 0 then casters = casters + r.share end
 				if r.clicks > 0 then anyClick = true end
 			end
-			if not anyClick then ctx:na("nobody clicked (a friend without Wuber cannot be seen by the fake game)") end
+			if not anyClick then ctx:na("nobody clicked (a friend without Wappi cannot be seen by the fake game)") end
 			local anyCast = false
 			for _, r in ipairs(rows) do if r.casts > 0 then anyCast = true end end
 			if not anyCast then ctx:na("this window counted no cast (cut.ledger_counts reports that)") end
@@ -479,7 +479,7 @@ end
 			ctx:advance(5)
 			if dr(ctx).IsOpen and dr(ctx).IsOpen() then ctx:na("the shop would not close") end
 			ctx:note("close the shop")
-			if ctx:visible(ctx.me.env.WuberFrame) then pcall(ctx.me.clickText, ctx.me, "^Nice$", { pattern = true }) end
+			if ctx:visible(ctx.me.env.WappiFrame) then pcall(ctx.me.clickText, ctx.me, "^Nice$", { pattern = true }) end
 			D.SetOnline(true)
 			ctx:advance(5)
 			ctx:note("open the shop again")
@@ -513,9 +513,9 @@ end
 			ctx:advance(2)
 			ctx:note("click Close")
 			local env = ctx.me and ctx.me.env
-			if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WUBER_CLOSE_RIDERS") then
-				local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WUBER_CLOSE_RIDERS
-				env.StaticPopup_Hide("WUBER_CLOSE_RIDERS")
+			if env and env.StaticPopup_FindVisible and env.StaticPopup_FindVisible("WAPPI_CLOSE_RIDERS") then
+				local dlg = env.StaticPopupDialogs and env.StaticPopupDialogs.WAPPI_CLOSE_RIDERS
+				env.StaticPopup_Hide("WAPPI_CLOSE_RIDERS")
 				local yes = dlg and (dlg.OnAlt or dlg.OnAccept)
 				if yes then yes() end
 				ctx:advance(1)
@@ -765,7 +765,7 @@ end
 	Hunt.promise{
 		id = "danger.closed_no_warning",
 		area = "Danger",
-		text = "When you are closed, Wuber watches nothing for PvP: no warning on your console and no hot-drop level for riders.",
+		text = "When you are closed, Wappi watches nothing for PvP: no warning on your console and no hot-drop level for riders.",
 		source = "Drive.Danger header (Only while open (selling): closed, nothing is listened to and my level is 0)",
 		kind = "scenario",
 		needs = { phone = "drive", role = "warlock", enemies = "near" },

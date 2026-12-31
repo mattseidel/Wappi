@@ -123,7 +123,7 @@ test("297 share: some stops take no message at all: they are left, and nobody ta
 	local w = world(5)
 	local first = T.driver(w, "Zed Quiet")
 	for i = 1, 18 do w.channels[chan(first).Name(i):lower()] = { name = chan(first).Name(i), members = {}, password = "x" } end
-	w.channels["wubernet"] = { name = "WuberNet", members = {}, password = "x" }
+	w.channels["wappinet"] = { name = "WappiNet", members = {}, password = "x" }
 	local r = T.rider(w, RIDER)
 	local CI, n, seen = r.env.C_ChatInfo, 0, {}
 	local real = CI.SendAddonMessage
@@ -176,7 +176,7 @@ test("297 share: a password is asked for while she is in a fight: that name is a
 	T.clean(w)
 end)
 
--- She asks a driver she heard herself, whose Wuber never hears of it: no answer.
+-- She asks a driver she heard herself, whose Wappi never hears of it: no answer.
 local function letDown(w, r, ds)
 	for _, d in ipairs(ds) do
 		local fire = d.fire

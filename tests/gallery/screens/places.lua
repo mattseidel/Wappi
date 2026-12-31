@@ -31,7 +31,7 @@ local function with(...)
 	return out
 end
 
-local FOOT = "Shows places your Wuber heard right now and in the last hour. Prices are what other open drivers list — your price is always yours."
+local FOOT = "Shows places your Wappi heard right now and in the last hour. Prices are what other open drivers list — your price is always yours."
 
 return {
 	id = "places",
@@ -52,7 +52,7 @@ return {
 	end,
 	frame = function(g) return g.UI.drive.screens.places.frame end,
 	states = {
-		{ id = "empty", title = "nothing heard", shows = with("No busy places heard in the last hour. Leave Wuber open while you play and active spots will show here.") },
+		{ id = "empty", title = "nothing heard", shows = with("No busy places heard in the last hour. Leave Wappi open while you play and active spots will show here.") },
 		{ id = "mixed", title = "one of each kind", data = { wanted(), busy(), here(), asked(), crowded() }, shows = with("Gadgetzan", "Thunder Bluff", "No driver", "Busy", "Open", "Go there", "Serve it") },
 		{ id = "mine", title = "I summon here", data = { here(true) }, shows = with({ "Undercity", part = true }, "Open") },
 		{ id = "waiting", title = "most waiting", data = { wanted(), busy(), here(), asked(), crowded() }, after = pick("Most waiting"), shows = with("Thunder Bluff", "Go there") },
@@ -61,7 +61,7 @@ return {
 		{ id = "travel", title = "the travel note", data = { wanted(), busy() }, after = function(g)
 			g.click(g.UI.drive.screens.places.rows[1].serve)
 			g.wait(1)
-		end, shows = with("Gadgetzan", "Go there", { "Travel to %s first. Wuber summons riders to where you stand.", part = true }) },
+		end, shows = with("Gadgetzan", "Go there", { "Travel to %s first. Wappi summons riders to where you stand.", part = true }) },
 		{ id = "many", title = "more than twelve", data = many(), shows = with("Gadgetzan", "Go there") },
 	},
 	allow = {

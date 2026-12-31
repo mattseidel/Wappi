@@ -1,12 +1,12 @@
--- The one calm line the window shows while Wuber cannot get on its own channel (W.ChannelNote, Net.Slots): the chat list is
--- full, or Wuber is kept off it longer than the normal wait. Every test reads the screen, as a rider and as a driver.
+-- The one calm line the window shows while Wappi cannot get on its own channel (W.ChannelNote, Net.Slots): the chat list is
+-- full, or Wappi is kept off it longer than the normal wait. Every test reads the screen, as a rider and as a driver.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, TESTCHAR = T.ANITA, T.TESTCHAR
 
-local FULL = "Too many chat channels for Wuber. Leave one: type /leave and its number."
-local KEPT = "Wuber isn't on its channel. It keeps trying; whispers still work."
+local FULL = "Too many chat channels for Wappi. Leave one: type /leave and its number."
+local KEPT = "Wappi isn't on its channel. It keeps trying; whispers still work."
 local GAME = { General = true, Trade = true, LocalDefense = true, LookingForGroup = true, Services = true }
 
 -- Forever's world: the name walk, the slot plan, 20 channels a character
@@ -22,7 +22,7 @@ local function list(c)
 	return table.concat(parts, " ")
 end
 
--- n channels, none of them Wuber's: General and Trade (unless noGame), then the player's own
+-- n channels, none of them Wappi's: General and Trade (unless noGame), then the player's own
 local function fill(c, n, noGame)
 	c.player.channels = {}
 	for i = 1, n do
@@ -51,7 +51,7 @@ end
 local function onlyOurs(c, s)
 	local B = c.W.Mod("Net.Base")
 	for what, names in pairs(s) do
-		for _, n in ipairs(names) do ok(B.isOurChannel(n), "Wuber " .. what .. " a channel that is not its own: " .. n) end
+		for _, n in ipairs(names) do ok(B.isOurChannel(n), "Wappi " .. what .. " a channel that is not its own: " .. n) end
 	end
 end
 
@@ -97,7 +97,7 @@ for _, who in ipairs({ "rider", "driver" }) do
 		for _ = 1, 4 do table.remove(c.player.channels) end
 		w:advance(3)
 		eq(times(c, FULL) + times(c, KEPT), 0, "gone as soon as there is room")
-		quiet(w, c, 88, "quiet while Wuber joins")
+		quiet(w, c, 88, "quiet while Wappi joins")
 		ok(c.W.OnNetwork(), "on the channel by itself (" .. list(c) .. ")")
 		onlyOurs(c, s)
 		T.clean(w)
@@ -121,7 +121,7 @@ for _, who in ipairs({ "rider", "driver" }) do
 		T.clean(w)
 	end)
 
-	test("channel note: " .. who .. " without General and Trade: no line, and Wuber does not join them", function()
+	test("channel note: " .. who .. " without General and Trade: no line, and Wappi does not join them", function()
 		local w = world()
 		local c = WHO[who](w, { channels = 0 })
 		c.player.channels = {}
@@ -200,9 +200,9 @@ test("channel note: the signal bars' tooltip no longer says all is well while th
 	open(w, c, "rider")
 	w:advance(110)
 	local sig = c.W.UI.state.phone.signal
-	local tip = sig.wuberTip.text
+	local tip = sig.wappiTip.text
 	tip = type(tip) == "function" and tip(sig) or tostring(tip)
 	ok(tip:find(FULL, 1, true), "the tooltip says it: " .. tip)
-	ok(not tip:find("On Wuber's network", 1, true), "and not that all is well: " .. tip)
+	ok(not tip:find("On Wappi's network", 1, true), "and not that all is well: " .. tip)
 	T.clean(w)
 end)

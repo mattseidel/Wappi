@@ -133,7 +133,7 @@ test("ui.driver.demand line: I9 folded with three riders, the demand line sits a
 	local v = W.Driver.ui.console
 	ok(not W.Driver.Wide("console"), "folded")
 	ok(v.demand and T.H.visible(v.demand), "the line shows: " .. texts(a))
-	eq(v.demand.text.wuberText, "3 riders want Gadgetzan · +1 more", "its words")
+	eq(v.demand.text.wappiText, "3 riders want Gadgetzan · +1 more", "its words")
 	ok(v.demand:GetBottom() >= v.qhead:GetTop(), "above the Riders heading")
 	ok(inView(v.demand, v.scroll), "inside the scroll's view, no scrolling needed")
 	T.clean(w)
@@ -154,7 +154,7 @@ test("ui.driver.demand card: I9 unfolded, Wanted nearby is in the side pane (r18
 	for i, r in ipairs(card and card.rows or {}) do
 		if r:IsShown() then
 			if not inView(r, side) then a:wheelOn(side, -1) w:advance(1) end
-			ok(inView(r, side), "place " .. i .. " (" .. tostring(r.place.wuberText) .. ") not cut by the window's edge")
+			ok(inView(r, side), "place " .. i .. " (" .. tostring(r.place.wappiText) .. ") not cut by the window's edge")
 		end
 	end
 	ok(card and card.rows[2] and card.rows[2]:IsShown(), "Booty Bay is listed")
@@ -169,7 +169,7 @@ local function crewOf3()
 	return { { name = "Vex Shade", key = "vex shade", role = "lock", app = true, here = true, shards = 14 },
 		{ name = "Nyla Dusk", key = "nyla dusk", role = "lock", app = true, here = true, shards = 9 },
 		{ name = "Bea Jones", key = "bea jones", role = "helper", app = true, here = true },
-		-- not here, or no Wuber (nobody sees their shards): not counted
+		-- not here, or no Wappi (nobody sees their shards): not counted
 		{ name = "Ivy Moss", key = "ivy moss", role = "lock", app = true, here = false, shards = 20 },
 		{ name = "Kai Ash", key = "kai ash", role = "lock", app = false, here = true } }
 end
@@ -245,7 +245,7 @@ test("ui.driver.draw: r18 unfolded layout - riders right under the buttons, crew
 	local D = W.Driver
 	ok(D.Wide("console"), "unfolded")
 	local v = D.ui.console
-	local frame = a.env.WuberFrame
+	local frame = a.env.WappiFrame
 	-- no gap: the first rider's top is within 60 px of where the scroll (right under the buttons) starts
 	local first = v.rows[1]
 	ok(first and first:IsShown(), "the first rider is listed on the left")
@@ -340,7 +340,7 @@ test("d1 lead: a row keeps its longest words beside the Options button; when the
 	ok(has(a, "asks the price · whisper"), "the price asker's row still says where they asked: " .. texts(a))
 	local row
 	for _, r in ipairs(v.rows) do
-		if r:IsShown() and plain(r.what.wuberText or ""):find("asks the price", 1, true) then row = r end
+		if r:IsShown() and plain(r.what.wappiText or ""):find("asks the price", 1, true) then row = r end
 	end
 	ok(row, "the row is there")
 	ok(T.H.visible(row.more), "its Options button shows")

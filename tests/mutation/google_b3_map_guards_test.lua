@@ -1,7 +1,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- guards Wuber/UI/Map/Map.lua:322 (BookPlace resolves canonical place via W.ExactPlace)
+-- guards Wappi/UI/Map/Map.lua:322 (BookPlace resolves canonical place via W.ExactPlace)
 test("mutation b3 map BookPlace resolves alias via W.ExactPlace", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)
@@ -19,7 +19,7 @@ test("mutation b3 map BookPlace resolves alias via W.ExactPlace", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Map/Map.lua:330 (BookPlace in combat shows Leave combat first toast)
+-- guards Wappi/UI/Map/Map.lua:330 (BookPlace in combat shows Leave combat first toast)
 test("mutation b3 map BookPlace in combat shows Leave combat first toast", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR)

@@ -1,8 +1,8 @@
--- Wuber Eats 2.6.1 quick wins (C1, C2, C3, C4, C6):
+-- Wappi Eats 2.6.1 quick wins (C1, C2, C3, C4, C6):
 --   C1: an order arriving raises one toast and the bell on the Mage's side; with Sound off, no bell.
 --   C2: accept, decline and no answer each raise one toast on the buyer's side (existing status lines).
---   C3: /wuber eats on prints "Wuber Eats is on." once.
---   C4: Settings "Wuber Eats: on/off" has its description; tapping the "Wuber Eats is off (Settings)" card opens
+--   C3: /wappi eats on prints "Wappi Eats is on." once.
+--   C4: Settings "Wappi Eats: on/off" has its description; tapping the "Wappi Eats is off (Settings)" card opens
 --       Settings at the Eats row.
 --   C6: Settings, Riding has "Deliver as a Mage" for Mage characters only (even with empty bags), never for another
 --       class, and never makes a Mage a driver (never in W.drivers, map or counts).
@@ -47,7 +47,7 @@ test("eats quick C1: order arriving raises one toast and the bell; with Sound of
 	w:advance(1)
 	ok(type(id) == "string", "order sent")
 	eq(#toasts, 1, "one toast on the Mage's side")
-	eq(toasts[1] and toasts[1].text, m.W.Lf("%s ordered. Open Wuber to answer.", BUYER), "toast wording")
+	eq(toasts[1] and toasts[1].text, m.W.Lf("%s ordered. Open Wappi to answer.", BUYER), "toast wording")
 	ok(#m.sounds == 1, "one bell sound played with Sound on (got " .. #m.sounds .. ")")
 	-- clean up first order and test with Sound off
 	m.W.Eats.DeclineOrder(id)
@@ -96,24 +96,24 @@ test("eats quick C2: accept, decline and no answer each raise one toast on the b
 	T.clean(w)
 end)
 
-test("eats quick C3: /wuber eats on prints Wuber Eats is on. once", function()
+test("eats quick C3: /wappi eats on prints Wappi Eats is on. once", function()
 	local w = T.newWorld()
-	local c = E.mage(w, T.TESTCHAR, { saved = { Wuber = { eatsOff = true } } })
+	local c = E.mage(w, T.TESTCHAR, { saved = { Wappi = { eatsOff = true } } })
 	T.settle(w)
 	c.chatLines = {}
-	c:slash("/wuber eats on")
+	c:slash("/wappi eats on")
 	local hits = 0
 	for _, line in ipairs(c.chatLines) do
-		if tostring(line):find(c.W.L["Wuber Eats is on."], 1, true) then hits = hits + 1 end
+		if tostring(line):find(c.W.L["Wappi Eats is on."], 1, true) then hits = hits + 1 end
 	end
-	eq(hits, 1, "/wuber eats on prints 'Wuber Eats is on.' once")
+	eq(hits, 1, "/wappi eats on prints 'Wappi Eats is on.' once")
 	T.clean(w)
 end)
 
 test("eats quick C4: Eats setting has description and off card is hidden", function()
 	if not T.HAVE_UI then return end
 	local w = T.newWorld()
-	local c = E.mage(w, T.TESTCHAR, { saved = { Wuber = { eatsOff = true } } })
+	local c = E.mage(w, T.TESTCHAR, { saved = { Wappi = { eatsOff = true } } })
 	T.settle(w)
 	local card = E.card(c, 320)
 	ok(card and not H.visible(card), "off card is hidden")
@@ -146,8 +146,8 @@ test("eats quick C6: Deliver as a Mage row in Settings Riding for Mage only, nev
 	if mCtl then m:clickOn(mCtl) end
 	w:advance(0.5)
 	ok(not (m.W.UI.state and m.W.UI.state.settingsOpen), "clicking Deliver as a Mage closes Settings")
-	local homeCard = E.home(m) -- (3.0.0: the page of Wuber Eats)
-	ok(homeCard and H.visible(homeCard), "the page of Wuber Eats shows for Mage with empty bags")
+	local homeCard = E.home(m) -- (3.0.0: the page of Wappi Eats)
+	ok(homeCard and H.visible(homeCard), "the page of Wappi Eats shows for Mage with empty bags")
 	ok(homeCard and homeCard.mageOpen == true, "Mage console is open on it")
 	ok(homeCard and homeCard.conHolder and H.visible(homeCard.conHolder), "Mage console holder is visible")
 	-- (2.8.0, the V4 design) the console is the card's screen once open: no Deliver as a Mage toggle on the card

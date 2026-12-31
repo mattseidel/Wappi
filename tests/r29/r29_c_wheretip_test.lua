@@ -15,7 +15,7 @@ end
 local function runnerSaved(me, crew, extra)
 	local ch = { crew = crew, captain = "", wizard = true }
 	for k, v in pairs(extra or {}) do ch[k] = v end
-	return { Wuber = { chars = { [key(me)] = ch } } }
+	return { Wappi = { chars = { [key(me)] = ch } } }
 end
 
 -- a member of `captain`'s crew; all = every crew name { name, role }
@@ -24,17 +24,17 @@ local function memberSaved(me, captain, all)
 	for _, m in ipairs(all) do
 		if m.name ~= me then crew[#crew + 1] = { name = m.name, role = m.role, app = m.app ~= false } end
 	end
-	return { Wuber = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
+	return { Wappi = { chars = { [key(me)] = { crew = crew, captain = captain, wizard = true } } } }
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, c.player.name .. ": no WuberDriveButton")
+	local b = c.env.WappiDriveButton
+	ok(b, c.player.name .. ": no WappiDriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:click(b)
 end
 
--- WUBERT messages of a kind (from a player)
+-- WAPPIT messages of a kind (from a player)
 
 local UCH1, UCH2, OGH1, OGH2 = "Una Helper", "Uli Helper", "Ola Helper", "Oto Helper"
 local function twoStations()

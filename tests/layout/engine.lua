@@ -1,7 +1,7 @@
 -- The layout checker's engine (tools/layout-check.lua). Loaded with the harness H:
 --   local E = dofile("tests/layout/engine.lua")(H)
--- E.tag(dirs)            tags every widget made from now on with the addon whose code made it (Wuber / WuberLab)
--- E.scan(c, shot)        the drawn Wuber regions of client c now: texts, solid boxes, controls, clip views
+-- E.tag(dirs)            tags every widget made from now on with the addon whose code made it (Wappi / WappiLab)
+-- E.scan(c, shot)        the drawn Wappi regions of client c now: texts, solid boxes, controls, clip views
 -- E.check(c, shot)       the layout problems on screen now: a list of { kind, what, detail, key } (then the scan, and the
 --                        number of words showing: the word rule, E.countWords, tests/layout/words.lua); a problem of a text
 --                        also has the whole text (h.text) and, for two texts, the other one (h.other)
@@ -64,12 +64,12 @@ function E.tag(dirs)
 	-- so r49-f failed in its shard after e3b_11b and the word-rule test but passed alone. While one is in, a repeat for the same
 	-- folders adds nothing; its restore does nothing either (the first caller's restore removes the tagger).
 	local on = H.tagActive
-	if on and on.Wuber == dirs.Wuber and on.WuberLab == dirs.WuberLab then return function() end end
+	if on and on.Wappi == dirs.Wappi and on.WappiLab == dirs.WappiLab then return function() end end
 	local orig = H.newWidget
 	H.tagActive = dirs
 	H.newWidget = function(client, otype, name, parent, kind)
 		local obj = orig(client, otype, name, parent, kind)
-		-- the first Wuber code on the stack makes it Wuber's; it is named by the first caller outside the
+		-- the first Wappi code on the stack makes it Wappi's; it is named by the first caller outside the
 		-- shared widget kit (Theme/, FX/Effects), e.g. "Trips.lua:211" rather than "Widgets.lua:635"
 		local s = S[obj]
 		-- a tagger under this one (for other folders: with the Lab or without it) has named it already: naming it again would write
@@ -79,17 +79,17 @@ function E.tag(dirs)
 			local info = debug.getinfo(level, "Sl")
 			if not info then break end
 			local src = info.source or ""
-			local at = src:find(dirs.Wuber, 1, true)
+			local at = src:find(dirs.Wappi, 1, true)
 			if at then
-				local f = src:sub(at + #dirs.Wuber + 1)
+				local f = src:sub(at + #dirs.Wappi + 1)
 				local here = f:gsub("^.*/", "") .. ":" .. tostring(info.currentline)
-				if not s.lcTag then s.lcTag, s.lcSrc = "Wuber", here end
+				if not s.lcTag then s.lcTag, s.lcSrc = "Wappi", here end
 				if not (f:find("Theme/", 1, true) or f:find("FX/Effects", 1, true)) then
 					if s.lcSrc ~= here then s.lcSrc = here .. "(" .. s.lcSrc:gsub(":%d+$", "") .. ")" end
 					break
 				end
-			elseif dirs.WuberLab and src:find(dirs.WuberLab, 1, true) then
-				if not s.lcTag then s.lcTag = "WuberLab" end
+			elseif dirs.WappiLab and src:find(dirs.WappiLab, 1, true) then
+				if not s.lcTag then s.lcTag = "WappiLab" end
 				break
 			end
 		end
@@ -270,7 +270,7 @@ end
 ---------------------------------------------------------------------------
 
 -- texts: { obj, rect, ink, z, root, clip, text }; boxes: { frame, rect, z } (a frame filled by its own
--- texture: a card, a pill, a bar); views: clip boxes. Only Wuber's (E.tagOf), only drawn.
+-- texture: a card, a pill, a bar); views: clip boxes. Only Wappi's (E.tagOf), only drawn.
 function E.scan(c)
 	local order = {}
 	for i, o in ipairs(c.widgets) do order[o] = i end
@@ -282,7 +282,7 @@ function E.scan(c)
 		local ot = s.otype
 		if (ot == "FontString" or ot == "Texture" or ot == "Button" or ot == "CheckButton" or ot == "EditBox") and s.shown then
 			local tag = tagOf(obj)
-			if tag == "Wuber" and H.visible(obj) and not worldly(obj) then
+			if tag == "Wappi" and H.visible(obj) and not worldly(obj) then
 				local a = effAlpha(obj)
 				-- (a text in a see-through colour is as invisible as one at alpha 0)
 				if ot == "FontString" and s.textColor then a = a * (tonumber(s.textColor[4]) or 1) end
@@ -369,7 +369,7 @@ end
 -- Names
 ---------------------------------------------------------------------------
 
--- a widget's name: its global name, else "<the Wuber file:line that made it> <the field that holds it, or its type>"
+-- a widget's name: its global name, else "<the Wappi file:line that made it> <the field that holds it, or its type>"
 local function keyIn(parent, obj)
 	if not parent then return nil end
 	for k, v in pairs(parent) do
@@ -417,10 +417,10 @@ function E.tooltip(c, TL)
 	local tt = c.env.GameTooltip
 	local s = tt and S[tt]
 	if not (s and s.shown and s.owner and #(s.tipLines or {}) > 0) then return nil end
-	if s.wuberMirror then return nil end -- Wuber's own tip card: a real frame (E.tipCard), nothing to work out
-	if tagOf(s.owner) ~= "Wuber" then return nil end
+	if s.wappiMirror then return nil end -- Wappi's own tip card: a real frame (E.tipCard), nothing to work out
+	if tagOf(s.owner) ~= "Wappi" then return nil end
 	local P = E.TIP
-	-- placed by points of its own (Wuber moves a tip back on): the harness's own rect when it has a size
+	-- placed by points of its own (Wappi moves a tip back on): the harness's own rect when it has a size
 	local orr = H.rect(s.owner)
 	if not orr then return nil end
 	local maxW, hgt = 0, 0
@@ -444,7 +444,7 @@ function E.tooltip(c, TL)
 	local kind, ax, ay = a[1], (a[2] or 0) * e, (a[3] or 0) * e
 	local l, b
 	if #(s.points or {}) > 0 and kind ~= "ANCHOR_NONE" then
-		-- SetOwner then points: the points win (Wuber's move back on)
+		-- SetOwner then points: the points win (Wappi's move back on)
 		local r = H.rect(tt)
 		if r then l, b = r.l, r.b + r.h - Hh end
 	end
@@ -463,11 +463,11 @@ function E.tooltip(c, TL)
 	return { l = l, b = b, r = l + W, t = b + Hh, owner = s.owner, anchor = kind, title = s.tipLines[1] }
 end
 
--- (design 4) Wuber's own tip card, the frame WuberTip: it must lie wholly on the screen and never on the control it
+-- (design 4) Wappi's own tip card, the frame WappiTip: it must lie wholly on the screen and never on the control it
 -- explains (its owner). Returns a list of { what, detail, key } (empty: fine, or no tip shows).
 function E.tipCard(c)
 	local out = {}
-	local card = c.env.WuberTip
+	local card = c.env.WappiTip
 	if not (card and H.visible(card)) then return out end
 	local r = H.rect(card)
 	local up = H.rect(c.env.UIParent)
@@ -534,7 +534,7 @@ local function clipTo(a, clip)
 end
 E.clipTo = clipTo
 
--- two of Wuber's windows on top of each other (the big button on the phone): one problem per pair a shot
+-- two of Wappi's windows on top of each other (the big button on the phone): one problem per pair a shot
 local function windows(out, hiRoot, loRoot, w, h, how)
 	local a, b = E.nameOf(hiRoot), E.nameOf(loRoot)
 	add(out, "windows", a, ("over the window %s (%s, %.0f x %.0f)"):format(b, how, w, h), a .. " over " .. b)
@@ -546,9 +546,9 @@ function E.check(c, opts)
 	local sc = E.scan(c)
 	local out = {}
 	local scr = sc.screen
-	-- (design 4) Wuber's own tip card (WuberTip) lies over other things by nature: it is no window on a window,
+	-- (design 4) Wappi's own tip card (WappiTip) lies over other things by nature: it is no window on a window,
 	-- and what is under it is not "partly under" a box. Its own rule is below (E.tipCard).
-	local tipRoot = c.env.WuberTip
+	local tipRoot = c.env.WappiTip
 	if tipRoot and not H.visible(tipRoot) then tipRoot = nil end
 	-- what really shows of each: its box cut to its scroll view
 	local texts, boxes = {}, {}
@@ -644,7 +644,7 @@ function E.check(c, opts)
 		end
 	end
 	-- a text drawn over the edge of a box that is not its own (a pill, a card): half on it, half off,
-	-- as the bird card's "Don't show again" over the "Open Wuber" pill. Kind "straddle"; only a Button's box
+	-- as the bird card's "Don't show again" over the "Open Wappi" pill. Kind "straddle"; only a Button's box
 	-- counts (a pill): a text on a map strip, a heatmap or a card is often meant to lie across it.
 	for _, t in ipairs(shown) do
 		for _, b in ipairs(boxes) do
@@ -667,8 +667,8 @@ function E.check(c, opts)
 		local tr = H.truncation and H.truncation(fs)
 		if tr and tr.stale then
 			add(out, "cut", textName(t), "laid out before its font loaded: drawn cut short", name .. " stale")
-		elseif okT and isT and not rawget(fs, "wuberEllipsis") then
-			-- (fs.wuberEllipsis: Wuber's own mark for a string cut on purpose, with its reason)
+		elseif okT and isT and not rawget(fs, "wappiEllipsis") then
+			-- (fs.wappiEllipsis: Wappi's own mark for a string cut on purpose, with its reason)
 			add(out, "cut", textName(t), "cut short (\"...\")", name .. " cut")
 		end
 		-- off the screen
@@ -832,7 +832,7 @@ function E.check(c, opts)
 	end
 	for _, h in ipairs(E.world(c)) do out[#out + 1] = h end
 	-- (design 2, C) chrome: the window's own furniture that page content keeps clear of, whatever is drawn on top:
-	-- the header's round buttons and the tab bar (opts.chrome, else E.chromeOf(c): Wuber's own). A text or a box
+	-- the header's round buttons and the tab bar (opts.chrome, else E.chromeOf(c): Wappi's own). A text or a box
 	-- inside the window that is not part of them and shares more than 2 x 2 with one is a problem; a box that holds
 	-- a whole button is what the button lies on (a map, a bar, a page) and is fine. A problem the rules above
 	-- already named for the same thing is not named twice.
@@ -901,7 +901,7 @@ function E.sheets(c, ch)
 	for _, sh in ipairs(c.widgets) do
 		local ss = S[sh]
 		local dim = ss and ss.kind == "frame" and type(sh) == "table" and rawget(sh, "dim") or nil
-		if dim and S[dim] and type(rawget(sh, "card")) == "table" and tagOf(sh) == "Wuber" and H.visible(sh)
+		if dim and S[dim] and type(rawget(sh, "card")) == "table" and tagOf(sh) == "Wappi" and H.visible(sh)
 			and effAlpha(dim) >= K.ALPHA and (not ch.win or isAncestor(ch.win, sh)) then
 			local dr = H.rect(dim)
 			if dr and dr.w > 2 and dr.h > 2 then
@@ -911,7 +911,7 @@ function E.sheets(c, ch)
 				function m.page(obj)
 					for _, f in ipairs(ch.own or {}) do if obj == f or isAncestor(f, obj) then return false end end
 					if m.mine(obj) then return false end
-					-- a secure overlay (UI.Secure: WuberRequestButton, WuberShareButton) stands over its pill inside the window: under a modal sheet it is covered on purpose, like the pill (job 253, gate edit)
+					-- a secure overlay (UI.Secure: WappiRequestButton, WappiShareButton) stands over its pill inside the window: under a modal sheet it is covered on purpose, like the pill (job 253, gate edit)
 					local pill = type(obj) == "table" and rawget(obj, "pill") or nil
 					if type(pill) == "table" and ch.win and isAncestor(ch.win, pill) then return not above(zOf(obj, order), zs) end
 					if ch.win and not isAncestor(ch.win, obj) then return false end
@@ -945,8 +945,8 @@ function E.sheetEdge(c, texts, boxes, ch)
 	return out
 end
 
--- Wuber's chrome for the rule above: the window, its header buttons (the x, the cog, the fold button) and the tab
--- bar; nil on a copy of the addon that has no tab bar (older trees), or with no Wuber at all.
+-- Wappi's chrome for the rule above: the window, its header buttons (the x, the cog, the fold button) and the tab
+-- bar; nil on a copy of the addon that has no tab bar (older trees), or with no Wappi at all.
 function E.chromeOf(c)
 	local ui = type(c) == "table" and type(c.W) == "table" and type(c.W.UI) == "table" and c.W.UI.state
 	if type(ui) ~= "table" or not (ui.win and ui.tabbar) then return nil end

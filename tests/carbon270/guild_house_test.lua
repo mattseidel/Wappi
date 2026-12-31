@@ -1,11 +1,11 @@
 -- Guild rides on the house (2.8.2): the driver's "Guild rides on the house" setting (Settings, Driving; off by
--- default). The driver's Wuber checks its live guild roster as it takes a Wuber request; a rider of its own guild
+-- default). The driver's Wappi checks its live guild roster as it takes a Wappi request; a rider of its own guild
 -- rides as a gift (no fare, no pay step), told with S "gift" plus the note "g". The rider can still tip with
 -- BALLER MODE, which counts as a tip; the driver's log keeps one 0g line per guild ride.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local DRIVER, RIDER = "Ana Smith", "Wuber TestCharacter"
+local DRIVER, RIDER = "Ana Smith", "Wappi TestCharacter"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
 -- driverGuild / riderGuild: the game's guild of each character (nil: none); on: the driver's setting
@@ -36,7 +36,7 @@ local function request(s)
 	ok(s.r.W.RequestRide(key(DRIVER)), "requested")
 	s.w:advance(9)
 	s.c = s.DR.customers[key(RIDER)]
-	ok(s.c and s.c.wuberRide, "the driver took the Wuber ride")
+	ok(s.c and s.c.wappiRide, "the driver took the Wappi ride")
 	return s.c
 end
 
@@ -66,7 +66,7 @@ end
 local function rideLines(s)
 	local out = {}
 	for _, line in ipairs(s.d.W.db.drive.log.rides or {}) do
-		if tostring(line):find(",Wuber TestCharacter,", 1, true) then out[#out + 1] = line end
+		if tostring(line):find(",Wappi TestCharacter,", 1, true) then out[#out + 1] = line end
 	end
 	return out
 end
@@ -105,7 +105,7 @@ test("guild house: on, a rider of the driver's own guild rides on the house and 
 	eq(DR.GuildHouseLabel(RIDER), "Guildie: on the house", "the driver's words for the row")
 	w:advance(3)
 	local ride = r.W.ride
-	eq(ride.gifted, true, "the rider's Wuber got the gift")
+	eq(ride.gifted, true, "the rider's Wappi got the gift")
 	eq(ride.guildRide, true, "with the guild note")
 	eq(ride.price, 0, "nothing to pay")
 	ok(toasted(s, "Ana's guild ride: on the house"), "the rider is told it is a guild ride")
@@ -170,12 +170,12 @@ end)
 
 test("guild house: an old rider who never hears the gift is still on the house on the driver's side", function()
 	local s = scene({ on = true, driverGuild = "Night Shift", riderGuild = "Night Shift" })
-	-- a rider's Wuber before 2.7.0 drops S "gift": nothing of it reaches the rider here
+	-- a rider's Wappi before 2.7.0 drops S "gift": nothing of it reaches the rider here
 	local sent = 0
 	-- stub: the gift is counted but never sent, as a rider before 2.7.0 drops S "gift" (the fake game's riders are all 2.8.2)
 	s.d.W.SendGift = function() sent = sent + 1 return true end
 	local c = request(s)
-	ok(sent > 0, "the driver's Wuber tells it as a gift")
+	ok(sent > 0, "the driver's Wappi tells it as a gift")
 	eq(c.guildHouse, true, "a guild ride")
 	summonAndLand(s)
 	s.w:advance(40)

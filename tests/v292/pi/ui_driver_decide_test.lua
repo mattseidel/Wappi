@@ -16,7 +16,7 @@ test("v292 pi atLogin clears youDecideHeld when setup is no longer due", functio
 	local a = w:addClient(NAME, {
 		spot = "Orgrimmar",
 		class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(NAME)] = char } } },
+		saved = { Wappi = { chars = { [key(NAME)] = char } } },
 	})
 	T.settle(w)
 	eq(a.W.Char().youDecideHeld, nil, "youDecideHeld should be cleared at login when setup is already done")

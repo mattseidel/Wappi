@@ -56,7 +56,7 @@ local function say(w, r, name, pass, o)
 		rows[#rows + 1] = RL.packRow({ name = n, state = o.state or "o", price = 7000 + i, age = 5, mark = 1 }, 1) .. "@" .. RL.placeWire(SPOT)
 	end
 	if #rows > 0 then f[35] = table.concat(rows, ";") end
-	w:inject(name, "D~1~" .. table.concat(f, "~"), o.chat or "CHANNEL", r, "WUBER", r.W.CHANNEL)
+	w:inject(name, "D~1~" .. table.concat(f, "~"), o.chat or "CHANNEL", r, "WAPPI", r.W.CHANNEL)
 end
 -- The same names in as many beacons as they need, each from a teller of its own (one word names five at most)
 local function tellAll(w, r, list, state)
@@ -117,7 +117,7 @@ for _, road in ipairs({
 	end)
 end
 
-test("told 2915: whoever a whisper gets to is listed within 5 s at 15, 40 and 60 (as many as Wuber keeps), whatever their Wuber answers, with one question each", function()
+test("told 2915: whoever a whisper gets to is listed within 5 s at 15, 40 and 60 (as many as Wappi keeps), whatever their Wappi answers, with one question each", function()
 	for _, n in ipairs({ 15, 40, 60 }) do
 		local w, r = rider({ wait = 4 }) -- (2.9.17: the rider listens a second before the first question, so the room it took is back a second later)
 		local near = names("Near", n)
@@ -270,7 +270,7 @@ test("told 2915: whoever is heard first-hand is asked as if there were no told o
 	T.clean(w)
 end)
 
-test("told 2915: an empty list says that Wuber is searching, never that nobody is there, until the questions are through", function()
+test("told 2915: an empty list says that Wappi is searching, never that nobody is there, until the questions are through", function()
 	local w, r = rider({ wait = 70 })
 	local sent = r.W.fallback.toldSent
 	r.W.Mod("Net.RingRider").want(SPOT)
@@ -281,7 +281,7 @@ test("told 2915: an empty list says that Wuber is searching, never that nobody i
 	-- (the teller tells and closes: nobody is left in the list; the questions wait for room)
 	for i = 1, 40 do sent[i] = r.env.GetTime() end
 	say(w, r, TELLER, { "Far Aax", "Far Abx" })
-	w:inject(TELLER, "X~1~", "CHANNEL", r, "WUBER", r.W.CHANNEL)
+	w:inject(TELLER, "X~1~", "CHANNEL", r, "WAPPI", r.W.CHANNEL)
 	w:advance(1)
 	eq(next(r.W.drivers), nil, "setup: an empty list")
 	eq(r.W.AskingDrivers(), true, "two are being asked")
@@ -321,7 +321,7 @@ test("told 2915: a driver whose own word names another server type is not listed
 	local f = {}
 	for i = 1, 32 do f[i] = "" end
 	f[1], f[2], f[5], f[7], f[11], f[29] = SPOT, "1413", "7000", "open", r.W.VERSION, "A"
-	w:inject("Far Aax", "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WUBER", r.W.CHANNEL)
+	w:inject("Far Aax", "D~1~" .. table.concat(f, "~"), "CHANNEL", r, "WAPPI", r.W.CHANNEL)
 	w:advance(1)
 	eq(row(r, "Far Aax"), nil, "setup: another type")
 	w:addBot("Far Aax", { spot = SPOT })
@@ -525,9 +525,9 @@ end)
 
 -- (Every road onto the list goes one way, so that the next one cannot forget the question. This reads the plain writes; one
 -- through another name of the table is found by rider() above, in every scene of this file.)
-test("told 2915: one place in all of Wuber puts a driver on the list", function()
+test("told 2915: one place in all of Wappi puts a driver on the list", function()
 	local found = {}
-	local files, root = R.wuberFiles()
+	local files, root = R.wappiFiles()
 	for _, path in ipairs(files) do
 		local file = assert(io.open(root .. "/" .. path, "rb"))
 		local n = 0

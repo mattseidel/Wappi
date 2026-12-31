@@ -45,7 +45,7 @@ local function inUISpecialFrames(a, name)
 	return false
 end
 
-test("17f copy name: Shift-click on a real lead row opens WuberCopyName with full name selected, focused, and no invite", function()
+test("17f copy name: Shift-click on a real lead row opens WappiCopyName with full name selected, focused, and no invite", function()
 	local w, a, W, DR, D = setupDriver()
 	local LEAD = "Dan Miller"
 	w:addBot(LEAD, { spot = "Ratchet" })
@@ -53,7 +53,7 @@ test("17f copy name: Shift-click on a real lead row opens WuberCopyName with ful
 	ok(c ~= nil, "lead added")
 	D.RefreshNow()
 
-	eq(a.env.WuberCopyName, nil, "WuberCopyName is never created at load")
+	eq(a.env.WappiCopyName, nil, "WappiCopyName is never created at load")
 
 	local row = findRow(consoleRows(D), LEAD)
 	ok(row ~= nil, "real row found for lead")
@@ -62,10 +62,10 @@ test("17f copy name: Shift-click on a real lead row opens WuberCopyName with ful
 	a:clickOn(row, "LeftButton")
 	a.mods.shift = false
 
-	local box = a.env.WuberCopyName
-	ok(box ~= nil and box:IsShown(), "WuberCopyName opens on Shift-left-click")
-	ok(not H.state[box].secure, "WuberCopyName is a plain frame, not secure")
-	ok(not inUISpecialFrames(a, "WuberCopyName"), "WuberCopyName is never added to UISpecialFrames")
+	local box = a.env.WappiCopyName
+	ok(box ~= nil and box:IsShown(), "WappiCopyName opens on Shift-left-click")
+	ok(not H.state[box].secure, "WappiCopyName is a plain frame, not secure")
+	ok(not inUISpecialFrames(a, "WappiCopyName"), "WappiCopyName is never added to UISpecialFrames")
 	ok(box.edit ~= nil, "copy box has an edit box")
 	eq(box.edit:GetText(), LEAD, "edit box holds the lead's exact full name")
 	ok(box.edit:HasFocus(), "edit box has keyboard focus")
@@ -91,8 +91,8 @@ test("17f copy name: accented letters and realm part arrive byte for byte", func
 	a:clickOn(row, "LeftButton")
 	a.mods.shift = false
 
-	local box = a.env.WuberCopyName
-	ok(box and box:IsShown(), "WuberCopyName shown")
+	local box = a.env.WappiCopyName
+	ok(box and box:IsShown(), "WappiCopyName shown")
 	eq(box.edit:GetText(), FULL, "accented name + realm arrives byte for byte")
 	ok(box.edit:HasFocus(), "edit box focused")
 	local hl = H.state[box.edit].highlight
@@ -100,7 +100,7 @@ test("17f copy name: accented letters and realm part arrive byte for byte", func
 	T.clean(w)
 end)
 
-test("17f copy name: Esc, Enter, focus loss, close button hide box; Wuber stays open; typing changes nothing; second Shift-click switches name", function()
+test("17f copy name: Esc, Enter, focus loss, close button hide box; Wappi stays open; typing changes nothing; second Shift-click switches name", function()
 	local w, a, W, DR, D = setupDriver()
 	local NAME1, NAME2 = "Dan Miller", "Eve Stone"
 	DR.Lead(NAME1, "summon uc", "public")
@@ -111,27 +111,27 @@ test("17f copy name: Esc, Enter, focus loss, close button hide box; Wuber stays 
 	local row2 = findRow(consoleRows(D), NAME2)
 	ok(row1 and row2, "both lead rows shown")
 	local win = W.UI.state and W.UI.state.win
-	ok(win and win:IsShown(), "Wuber window is open")
+	ok(win and win:IsShown(), "Wappi window is open")
 
 	-- Open on row 1
 	a.mods.shift = true
 	a:clickOn(row1, "LeftButton")
 	a.mods.shift = false
-	local box = a.env.WuberCopyName
+	local box = a.env.WappiCopyName
 	ok(box and box:IsShown(), "box opened for row 1")
 	eq(box.edit:GetText(), NAME1, "box shows row 1 name")
 
-	-- Typing in it changes nothing in Wuber and does not mutate c.name
+	-- Typing in it changes nothing in Wappi and does not mutate c.name
 	a:type(box.edit, "something else", false)
 	eq(row1.c.name, NAME1, "typing in copy box does not mutate rider name")
 	eq(box.edit:GetText(), NAME1, "typing resets to the copied name")
 
-	-- Esc hides the box and Wuber window stays open
+	-- Esc hides the box and Wappi window stays open
 	local onEsc = box.edit:GetScript("OnEscapePressed")
 	ok(type(onEsc) == "function", "edit box has OnEscapePressed handler")
 	onEsc(box.edit)
-	ok(not box:IsShown(), "Esc hides WuberCopyName")
-	ok(win:IsShown(), "Wuber window stays open after Esc")
+	ok(not box:IsShown(), "Esc hides WappiCopyName")
+	ok(win:IsShown(), "Wappi window stays open after Esc")
 
 	-- Reopen, Enter hides it
 	a.mods.shift = true
@@ -141,7 +141,7 @@ test("17f copy name: Esc, Enter, focus loss, close button hide box; Wuber stays 
 	local onEnter = box.edit:GetScript("OnEnterPressed")
 	ok(type(onEnter) == "function", "edit box has OnEnterPressed handler")
 	onEnter(box.edit)
-	ok(not box:IsShown(), "Enter hides WuberCopyName")
+	ok(not box:IsShown(), "Enter hides WappiCopyName")
 
 	-- Reopen, losing focus hides it
 	a.mods.shift = true
@@ -149,7 +149,7 @@ test("17f copy name: Esc, Enter, focus loss, close button hide box; Wuber stays 
 	a.mods.shift = false
 	ok(box:IsShown(), "box reopened before focus loss")
 	box.edit:ClearFocus()
-	ok(not box:IsShown(), "losing focus hides WuberCopyName")
+	ok(not box:IsShown(), "losing focus hides WappiCopyName")
 
 	-- Reopen, close button hides it
 	a.mods.shift = true
@@ -158,7 +158,7 @@ test("17f copy name: Esc, Enter, focus loss, close button hide box; Wuber stays 
 	ok(box:IsShown(), "box reopened before close button")
 	ok(box.close ~= nil and box.close:IsShown(), "box has a visible close button")
 	a:clickOn(box.close, "LeftButton")
-	ok(not box:IsShown(), "close button hides WuberCopyName")
+	ok(not box:IsShown(), "close button hides WappiCopyName")
 
 	-- Second Shift-click on another row shows the other name
 	a.mods.shift = true
@@ -185,7 +185,7 @@ test("17f copy name: other clicks unchanged (plain invite, right drop, shift-rig
 	ok(r1 ~= nil, "row for plain click")
 	a:clickOn(r1, "LeftButton")
 	eq(invitesTo(w, P1), 1, "plain click on a lead invites")
-	ok(not (a.env.WuberCopyName and a.env.WuberCopyName:IsShown()), "plain click does not open copy box")
+	ok(not (a.env.WappiCopyName and a.env.WappiCopyName:IsShown()), "plain click does not open copy box")
 
 	-- 2) Right-click drops
 	local P2 = "Bea Drop"
@@ -207,7 +207,7 @@ test("17f copy name: other clicks unchanged (plain invite, right drop, shift-rig
 	a:clickOn(r3, "RightButton")
 	a.mods.shift = false
 	ok(DR.BlockEntry(key(P3)) ~= nil, "Shift-right-click blocks the rider")
-	ok(not (a.env.WuberCopyName and a.env.WuberCopyName:IsShown()), "Shift-right-click does not open copy box")
+	ok(not (a.env.WappiCopyName and a.env.WappiCopyName:IsShown()), "Shift-right-click does not open copy box")
 
 	-- 4) Ctrl-click marks paid
 	-- (3.0.0) both ride along in the driver's group: a rider in no group is let go within the second, before a new row takes a click
@@ -227,7 +227,7 @@ test("17f copy name: other clicks unchanged (plain invite, right drop, shift-rig
 	a:clickOn(r4, "LeftButton")
 	a.mods.ctrl = false
 	eq(c4.state, "paid", "Ctrl-click marks paid")
-	ok(not (a.env.WuberCopyName and a.env.WuberCopyName:IsShown()), "Ctrl-click does not open copy box")
+	ok(not (a.env.WappiCopyName and a.env.WappiCopyName:IsShown()), "Ctrl-click does not open copy box")
 
 	-- 5) Ctrl+Shift-click marks paid (no box)
 	local c5 = DR.Request(P5, "manual")
@@ -245,7 +245,7 @@ test("17f copy name: other clicks unchanged (plain invite, right drop, shift-rig
 	a.mods.ctrl = false
 	a.mods.shift = false
 	eq(c5.state, "paid", "Ctrl+Shift-click marks paid")
-	ok(not (a.env.WuberCopyName and a.env.WuberCopyName:IsShown()), "Ctrl+Shift-click does not open copy box")
+	ok(not (a.env.WappiCopyName and a.env.WappiCopyName:IsShown()), "Ctrl+Shift-click does not open copy box")
 	T.clean(w)
 end)
 
@@ -259,7 +259,7 @@ test("17f copy name: Shift-click works from the small window's row", function()
 	if W.UI.state and W.UI.state.win then W.UI.state.win:Hide() end
 	DR.Button = DR.Button or {}
 	DR.Button.Floating = function() return true end
-	DR.button = DR.button or a.env.WuberDriveButton
+	DR.button = DR.button or a.env.WappiDriveButton
 	H.state[DR.button].shown = true
 	D.UpdateMini()
 	local m = W.UI.drive and W.UI.drive.mini
@@ -271,8 +271,8 @@ test("17f copy name: Shift-click works from the small window's row", function()
 	a:clickOn(row, "LeftButton")
 	a.mods.shift = false
 
-	local box = a.env.WuberCopyName
-	ok(box and box:IsShown(), "WuberCopyName opens from mini console row")
+	local box = a.env.WappiCopyName
+	ok(box and box:IsShown(), "WappiCopyName opens from mini console row")
 	eq(box.edit:GetText(), LEAD, "mini row copies exact full name")
 	ok(box.edit:HasFocus(), "mini row focuses edit box")
 	eq(invitesTo(w, LEAD), 0, "mini row Shift-click does not invite")
@@ -303,13 +303,13 @@ test("17f copy name: works in combat with zero violations, and tooltips show str
 	a:clickOn(row, "LeftButton")
 	a.mods.shift = false
 
-	local box = a.env.WuberCopyName
-	ok(box and box:IsShown(), "WuberCopyName opens in combat")
+	local box = a.env.WappiCopyName
+	ok(box and box:IsShown(), "WappiCopyName opens in combat")
 	eq(box.edit:GetText(), LEAD, "box holds exact name in combat")
 	eq(#w.violations, 0, "no forbidden call in combat")
 
 	-- Box tooltip: title = name, body = Press Ctrl+C to copy.
-	local bt = box.edit.wuberTip or box.wuberTip
+	local bt = box.edit.wappiTip or box.wappiTip
 	ok(bt ~= nil, "copy box has a T.Tip tooltip")
 	local title = type(bt.title) == "function" and bt.title(box.edit) or bt.title
 	local body = type(bt.text) == "function" and bt.text(box.edit) or bt.text

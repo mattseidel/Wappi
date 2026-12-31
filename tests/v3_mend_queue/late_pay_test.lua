@@ -1,9 +1,9 @@
--- Who left owing and pays the whole fare later is not blocked for not paying any more, however late (Wuber/Drive/Mail.lua). A part of it, or
+-- Who left owing and pays the whole fare later is not blocked for not paying any more, however late (Wappi/Drive/Mail.lua). A part of it, or
 -- a block for another reason or by the driver's own hand, changes nothing.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, TESTCHAR = T.ANITA, T.TESTCHAR
-local KEY = "wuber testcharacter"
+local KEY = "wappi testcharacter"
 
 -- the rider landed, left without paying, is blocked for it, and three minutes have gone by
 local function leftLongAgo()

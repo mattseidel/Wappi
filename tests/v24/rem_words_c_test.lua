@@ -1,4 +1,4 @@
--- Wuber 2.4, the word rule on four more screens: the shift card, Earnings, Help, one Settings tooltip. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, the word rule on four more screens: the shift card, Earnings, Help, one Settings tooltip. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -52,34 +52,34 @@ test("v24 words c: 1 the shift card with a crew says 'this shift', '<n> yours ·
 			{ key = "me", name = T.ANITA, casts = 5, clicks = 0, share = 21000 },
 			{ key = "vex shade", name = "Vex Shade", casts = 2, clicks = 1, share = 12000 },
 			{ key = "nyla dusk", name = "Nyla Dusk", casts = 0, clicks = 8, share = 8000 } } } })
-	local sub = plain(s.goldSub.wuberText)
+	local sub = plain(s.goldSub.wappiText)
 	ok(sub:find("^this shift · 2g an hour$"), "the line under the gold: " .. sub)
 	ok(not sub:find("taken this shift", 1, true), "no 'taken this shift'")
 	ok(not sub:find("your crew took", 1, true), "no 'your crew took'")
 	ok(not sub:find("crew", 1, true), "no crew word at all")
-	eq(plain(s.tiles[1].sub.wuberText), "7 yours · 2 crew", "the Rides tile")
+	eq(plain(s.tiles[1].sub.wappiText), "7 yours · 2 crew", "the Rides tile")
 	for _, gone in ipairs({ "on top of fares", "that hour", "open, not paused", "no tips this time", "your crew's", "never moves gold" }) do
 		eq(count(a, gone), 0, "no visible text with '" .. gone .. "'")
 	end
-	local rule = plain(s.split.rule.wuberText):gsub("^%+%d+ more in Earnings%. ", "")
+	local rule = plain(s.split.rule.wappiText):gsub("^%+%d+ more in Earnings%. ", "")
 	eq(rule, "Warlocks 40%, clickers 60%.", "the rule line")
-	eq(plain(s.split.note.wuberText), "Pay your clickers by trade.", "the note")
+	eq(plain(s.split.note.wappiText), "Pay your clickers by trade.", "the note")
 	local hit = s.split.headHit
-	ok(hit and hit.wuberTip, "the heading has a tooltip")
-	eq(plain(s.split.head.wuberText), "Fair split", "the heading")
-	eq(hit.wuberTip.title, "Fair split", "its title")
-	eq(part(hit.wuberTip.text, hit), LONG, "its body is the long sentence")
-	ok(part(hit.wuberTip.text, hit):find("Warlocks share 40% by summons", 1, true) == 1, "and starts as it did")
+	ok(hit and hit.wappiTip, "the heading has a tooltip")
+	eq(plain(s.split.head.wappiText), "Fair split", "the heading")
+	eq(hit.wappiTip.title, "Fair split", "its title")
+	eq(part(hit.wappiTip.text, hit), LONG, "its body is the long sentence")
+	ok(part(hit.wappiTip.text, hit):find("Warlocks share 40% by summons", 1, true) == 1, "and starts as it did")
 	T.clean(w)
 end)
 
 test("v24 words c: 2 the shift card without a crew still says rider paid or riders paid", function()
 	local w, a, W, D, s = shiftCard({ rides = 3, copper = 15000, tips = 0, open = 3600, crewRides = 0, crewCopper = 0 })
-	eq(plain(s.tiles[1].sub.wuberText), "riders paid", "three riders paid")
-	eq(plain(s.goldSub.wuberText):find("^this shift"), 1, "alone: this shift")
+	eq(plain(s.tiles[1].sub.wappiText), "riders paid", "three riders paid")
+	eq(plain(s.goldSub.wappiText):find("^this shift"), 1, "alone: this shift")
 	D.lastShift = { rides = 1, copper = 5000, tips = 0, open = 3600, crewRides = 0, crewCopper = 0, at = 2 }
 	s.update()
-	eq(plain(s.tiles[1].sub.wuberText), "rider paid", "one rider paid")
+	eq(plain(s.tiles[1].sub.wappiText), "rider paid", "one rider paid")
 	T.clean(w)
 end)
 
@@ -122,7 +122,7 @@ test("v24 words c: 4 Earnings: 'an hour' line, short stats line with its tooltip
 	ok(not stats:find("buyers asked", 1, true), "nor buyers asked")
 	ok(stats:find("^65 rides · "), "rides first: " .. stats)
 	ok(stats:find(" open$"), "ends open: " .. stats)
-	local tip = e.numbers.wuberTip
+	local tip = e.numbers.wappiTip
 	ok(tip, "the stats line has a tooltip")
 	eq(plain(part(tip.title, e.numbers)), stats, "its title is the short line")
 	local body = plain(part(tip.text, e.numbers))
@@ -131,7 +131,7 @@ test("v24 words c: 4 Earnings: 'an hour' line, short stats line with its tooltip
 	-- no tips: only the buyers
 	W.Drive.LogTotals = function() return { rides = 1, copper = 5000, tips = 0, open = 60, asks = 1 } end
 	e.update()
-	body = plain(part(e.numbers.wuberTip.text, e.numbers))
+	body = plain(part(e.numbers.wappiTip.text, e.numbers))
 	eq(body, "1 rider asked", "no tips: no tips part")
 	-- below the target
 	W.Drive.LogTotals = function() return { rides = 1, copper = 100, tips = 0, open = 600, asks = 0 } end
@@ -140,7 +140,7 @@ test("v24 words c: 4 Earnings: 'an hour' line, short stats line with its tooltip
 	eq(plain(e.perSub:GetText()):find("your target", 1, true), nil, "no 'your target'")
 	-- the legend
 	eq(plain(e.chart.title:GetText() .. " · " .. e.chart.span:GetText()), "Gold an hour, by time of day · average, today", "the legend")
-	local lt = e.chart.wuberTip
+	local lt = e.chart.wappiTip
 	ok(lt, "the legend has a tooltip")
 	eq(part(lt.title, e.chart), "Gold an hour, by time of day", "its title (the rule's, without a period)")
 	eq(part(lt.text, e.chart), "Hollow: under 30 min open", "its body")
@@ -155,9 +155,9 @@ end)
 test("v24 words c: 5 Help shows its short cards, what to do first, no title lines, no overlap", function()
 	local NEW = {
 		"Nobody there? Click Ping drivers, or Tell me when a driver opens.",
-		"You see every open driver on your realm who uses Wuber.",
+		"You see every open driver on your realm who uses Wappi.",
 		"Whispers are the backup, so a driver may show a few seconds late. A driver's price comes only from that driver's own character.",
-		"Drivers: Wuber adds the [Wuber] tag to your advert for you. Other players' Wuber reads it.",
+		"Drivers: Wappi adds the [Wappi] tag to your advert for you. Other players' Wappi reads it.",
 		"You only see drivers on your own server type.",
 		"World map: best with the free OpenMap addon.",
 	}
@@ -207,14 +207,14 @@ test("v24 words c: 6 Settings: the advert tooltip is the short one and none says
 	local st = c.W.UI.settings
 	local want = "Opening also posts one advert line in public chat. At most once every 15 minutes. Never in combat, never without your click. Change the words in Messages."
 	local r = st.controls.advertOnline
-	ok(r and r.wuberTip, "the control has a tooltip")
-	eq(r.wuberTip.text, want, "the control's tooltip body")
-	eq(r.row.wuberTip.text, want, "the row's tooltip body")
+	ok(r and r.wappiTip, "the control has a tooltip")
+	eq(r.wappiTip.text, want, "the control's tooltip body")
+	eq(r.row.wappiTip.text, want, "the row's tooltip body")
 	local seen = 0
 	local function check(f, what)
-		if type(f) == "table" and type(f.wuberTip) == "table" then
+		if type(f) == "table" and type(f.wappiTip) == "table" then
 			seen = seen + 1
-			local tx = tostring(part(f.wuberTip.text, f)) .. " " .. tostring(part(f.wuberTip.title, f))
+			local tx = tostring(part(f.wappiTip.text, f)) .. " " .. tostring(part(f.wappiTip.title, f))
 			ok(not tx:find("GO ONLINE", 1, true), what .. " says GO ONLINE")
 		end
 	end

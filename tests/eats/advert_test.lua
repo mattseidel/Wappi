@@ -1,10 +1,10 @@
--- Wuber Eats E5, the Mage's advert (Wuber/Eats/Advert.lua, the third secure overlay WuberEatsAdvertButton in
--- Wuber/UI/Secure.lua, the Eats line in Net.Outreach's heardChatLine): the line is the approved one with the Mage's fee,
+-- Wappi Eats E5, the Mage's advert (Wappi/Eats/Advert.lua, the third secure overlay WappiEatsAdvertButton in
+-- Wappi/UI/Secure.lua, the Eats line in Net.Outreach's heardChatLine): the line is the approved one with the Mage's fee,
 -- sent in English; it goes out only through the overlay's PreClick on the Mage's own left-button release; nothing on
 -- Delivering: on, on a timer or on an event; SendChatMessage is never called by Eats Lua; the 15-minute wait is shared
 -- with the driver advert; refused in combat and in the test addon's test mode; a heard Eats line counts no driver
 -- advert and starts no hidden mention Q on this version. (2.5.x clients still send one mention Q for it, inside their
--- own polite limits: "[wuber eats]" holds the word "wuber".)
+-- own polite limits: "[wappi eats]" holds the word "wappi".)
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "eats advert"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -58,9 +58,9 @@ end
 local function durotar(x, y) return { mapID = 1411, x = x, y = y, zone = "Durotar", sub = "" } end
 
 local S = H.state
-local LINE = "[Wuber Eats] Conjured food & water, up to 6 stacks for 50s. I come to you. Whisper me."
+local LINE = "[Wappi Eats] Conjured food & water, up to 6 stacks for 50s. I come to you. Whisper me."
 
--- SendChatMessage counted on a client (before Wuber loads, so any copy Wuber keeps is the spy)
+-- SendChatMessage counted on a client (before Wappi loads, so any copy Wappi keeps is the spy)
 local function spyChat(counter)
 	return function(env)
 		local real = env.SendChatMessage
@@ -119,22 +119,22 @@ test("eats advert: the line is the approved one with the fee, in English, under 
 	if not has(m, "AdvertPlan") then ok(false, "Eats.AdvertPlan is there") T.clean(w) return end
 	eq(Em.AdvertText(), LINE, "the approved line with 50s")
 	Em.SetFee(25000)
-	eq(Em.AdvertText(), "[Wuber Eats] Conjured food & water, up to 6 stacks for 2g 50s. I come to you. Whisper me.", "the Mage's own fee")
+	eq(Em.AdvertText(), "[Wappi Eats] Conjured food & water, up to 6 stacks for 2g 50s. I come to you. Whisper me.", "the Mage's own fee")
 	Em.SetFee(5000)
 	local plan = Em.AdvertPlan()
 	ok(type(plan) == "table", "a plan out of combat with Trade joined")
-	ok(plan and plan.macro:match("^/%d+ %[Wuber Eats%] ") ~= nil, "the macro: " .. tostring(plan and plan.macro))
+	ok(plan and plan.macro:match("^/%d+ %[Wappi Eats%] ") ~= nil, "the macro: " .. tostring(plan and plan.macro))
 	eq(plan and plan.text, LINE, "the plan's text")
 	ok(plan and #plan.text <= 200 and not plan.text:find("[|\r\n]"), "200 bytes at most, one line, no codes")
-	ok(plan and not plan.text:lower():find("[wuber]", 1, true), "never the driver tag")
+	ok(plan and not plan.text:lower():find("[wappi]", 1, true), "never the driver tag")
 	T.clean(w)
 end)
 
-test("eats advert: only through WuberEatsAdvertButton on the Mage's own left-button release", function()
+test("eats advert: only through WappiEatsAdvertButton on the Mage's own left-button release", function()
 	local w, m, con, chat = mage()
 	local Em = m.W.Eats
 	if not has(m, "AdvertPlan") then ok(false, "Eats.AdvertPlan is there") T.clean(w) return end
-	local b = m.env.WuberEatsAdvertButton
+	local b = m.env.WappiEatsAdvertButton
 	ok(b ~= nil, "the third overlay exists after login")
 	if not b then T.clean(w) return end
 	local s = S[b]
@@ -180,7 +180,7 @@ test("eats advert: the 15-minute wait is shared with the driver advert", functio
 	local Em = m.W.Eats
 	if not has(m, "AdvertPlan") then ok(false, "Eats.AdvertPlan is there") T.clean(w) return end
 	ok(Em.AdvertPlan(), "ready")
-	m.W.AdvertPosted({ channel = "Trade", text = "[Wuber] Selling summons, 50s" })
+	m.W.AdvertPosted({ channel = "Trade", text = "[Wappi] Selling summons, 50s" })
 	local plan, why = Em.AdvertPlan()
 	eq(plan, nil, "no Eats advert after a driver advert")
 	eq(why, "wait", "why")

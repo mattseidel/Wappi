@@ -104,7 +104,7 @@ end)
 local function queued()
 	local w = T.H.NewWorld({})
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", shards = 10,
-		saved = { Wuber = { chars = { [k2(ANA)] = { wizard = true } } } } })
+		saved = { Wappi = { chars = { [k2(ANA)] = { wizard = true } } } } })
 	local names = { ANA }
 	for i = 1, 4 do names[i + 1] = "Gu" .. ("abcd"):sub(i, i) .. " Stone" w:addBot(names[i + 1], { spot = "Undercity", class = "WARRIOR" }) end
 	w:group(names)

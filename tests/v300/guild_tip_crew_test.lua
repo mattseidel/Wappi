@@ -7,7 +7,7 @@ local DAN, ANA, BEA, HOME = G.DAN, G.LOCK, G.BEA, G.HOME
 local function crew()
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == ANA and "" or ANA, wizard = true,
+		return { Wappi = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, captain = me == ANA and "" or ANA, wizard = true,
 			frontDoor = true, price = G.FARE } } } }
 	end
 	local a = w:addClient(ANA, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(ANA, BEA), version = G.VER })

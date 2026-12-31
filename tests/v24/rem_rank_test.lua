@@ -1,4 +1,4 @@
--- Wuber 2.4, driver ranks part 1: verified summon count, titles, kind L arrival report and beacon field 22. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, driver ranks part 1: verified summon count, titles, kind L arrival report and beacon field 22. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -100,7 +100,7 @@ test("v24 ranks: chat rider invited from whisper adds nothing", function()
 	w:advance(3)
 	local c = d.W.Drive.customers and d.W.Drive.customers["bob stone"]
 	ok(c ~= nil, "chat rider queued")
-	eq(c and c.wuberRide, nil, "chat rider has no wuberRide")
+	eq(c and c.wappiRide, nil, "chat rider has no wappiRide")
 	if not d.W.InGroupWith("bob stone") then
 		w:invite(d, T.BOB)
 		w:advance(2)
@@ -124,7 +124,7 @@ test("v24 ranks: forged arrival report from third player adds nothing", function
 	T.goOnline(d)
 	T.requestVia(r, "anita lift")
 	w:advance(8)
-	if not d.W.InGroupWith("wuber testcharacter") then
+	if not d.W.InGroupWith("wappi testcharacter") then
 		w:invite(d, T.TESTCHAR)
 		w:advance(2)
 	end
@@ -154,17 +154,17 @@ test("v24 ranks: crew member ride adds nothing", function()
 	w:player(T.ANITA).target = w:player(T.TESTCHAR)
 	w:cast(d, w["ri" .. "tualName"])
 	w:advance(1)
-	local c = d.W.Drive.customers["wuber testcharacter"]
-	ok(c and c.wuberRide and (c.tries or 0) >= 1 and not c.walked, "an app row with a summon started: only the crew rule is left to stop the count")
-	-- Wuber is put in the driver's crew (saved the way the drive tests save a crew) before the rider's Wuber reports
+	local c = d.W.Drive.customers["wappi testcharacter"]
+	ok(c and c.wappiRide and (c.tries or 0) >= 1 and not c.walked, "an app row with a summon started: only the crew rule is left to stop the count")
+	-- Wappi is put in the driver's crew (saved the way the drive tests save a crew) before the rider's Wappi reports
 	local crew = d.W.Drive.char().crew
 	crew[#crew + 1] = { name = T.TESTCHAR, role = "helper", app = true }
-	ok(d.W.Drive.IsCrewKey("wuber testcharacter"), "Wuber is in Anita's crew")
+	ok(d.W.Drive.IsCrewKey("wappi testcharacter"), "Wappi is in Anita's crew")
 	w:summon(d, T.TESTCHAR)
 	w:advance(1)
 	w:move(T.TESTCHAR, "Ratchet")
 	w:advance(4)
-	eq(#w:messages("L"), 1, "the rider's Wuber did report the arrival")
+	eq(#w:messages("L"), 1, "the rider's Wappi did report the arrival")
 	eq(d.W.Drive.RankCount(), 0, "crew member adds nothing")
 	T.clean(w)
 end)
@@ -248,7 +248,7 @@ test("v24 ranks: W.RankOf titles and thresholds", function()
 	rung, title, nxt = W.RankOf(20000)
 	eq(rung, 11) eq(title, "High Mileage") eq(nxt, 30000)
 	rung, title, nxt = W.RankOf(30000)
-	eq(rung, 12) eq(title, "Epic Wuber Driver") eq(nxt, 40000)
+	eq(rung, 12) eq(title, "Epic Wappi Driver") eq(nxt, 40000)
 	rung, title, nxt = W.RankOf(40000)
 	eq(rung, 13) eq(title, "The Dispatcher") eq(nxt, 50000)
 	rung, title, nxt = W.RankOf(50000)

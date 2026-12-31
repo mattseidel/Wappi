@@ -87,7 +87,7 @@ local function worldSetup(riders)
 end
 local function coinTips(wm)
 	local out = {}
-	for _, c in ipairs(wm.coins) do if c:IsShown() and c.wuberTip then out[#out + 1] = c.wuberTip.text end end
+	for _, c in ipairs(wm.coins) do if c:IsShown() and c.wappiTip then out[#out + 1] = c.wappiTip.text end end
 	return table.concat(out, " | ")
 end
 test("dec g: a World view coin for one rider reads '1 rider wants to go here.' (FAB-07)", function()

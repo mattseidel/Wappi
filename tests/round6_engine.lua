@@ -1,4 +1,4 @@
--- Wuber 2.2 (round six, SPEC5.md) tests: agent A's part (engine + net). Loaded by run.lua with the
+-- Wappi 2.2 (round six, SPEC5.md) tests: agent A's part (engine + net). Loaded by run.lua with the
 -- same helpers as round five. Test names start "r6 engine:".
 
 local T = ...
@@ -25,7 +25,7 @@ local function customer(c, name) return c.W.Drive.customers[key(name)] end
 local function sent(w, from, pattern, prefix)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.from == from and (prefix or "WUBER") == e.prefix and e.result == 0 and e.text:find(pattern) then out[#out + 1] = e end
+		if e.from == from and (prefix or "WAPPI") == e.prefix and e.result == 0 and e.text:find(pattern) then out[#out + 1] = e end
 	end
 	return out
 end
@@ -102,13 +102,13 @@ test("r6 engine: realms (#8): a one-word rider from another node whispering with
 end)
 
 ---------------------------------------------------------------------------
--- founder (#1): an invitation to a club named Wuber is nobody's, on any ruleset (2.9.22)
+-- founder (#1): an invitation to a club named Wappi is nobody's, on any ruleset (2.9.22)
 ---------------------------------------------------------------------------
 
 test("r6 engine: founder (#1): an invitation from 'Anita Lift' is left alone on every ruleset", function()
 	for _, case in ipairs({ { realm = "CAMWOW US2 Realm 1 PvE" }, { realm = "CAMWOW EU5 Realm 5 PvP" }, { realm = "CAMWOW EU5 Realm 5 PvE" } }) do
 		local w = H.NewWorld({ clubs = true })
-		w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1 } })
+		w:addClub({ id = 77, name = "Wappi", members = { [ANITA] = 1 } })
 		local d = w:addClient(BOB, { spot = "Ratchet", class = "WARLOCK", realm = case.realm })
 		settle(w)
 		w:clubInvite(w:club(77), ANITA, BOB)
@@ -165,7 +165,7 @@ test("r6 engine: reload (#25): after the driver's /reload a paid ride's rating a
 	-- an accepted one, in the group
 	w:inject(DAN, "R~1~danrid~Undercity~10000", "WHISPER", a)
 	w:advance(6)
-	ok(customer(a, DAN) and customer(a, DAN).wuberRide == "danrid", "Dan's Wuber ride")
+	ok(customer(a, DAN) and customer(a, DAN).wappiRide == "danrid", "Dan's Wappi ride")
 	ok(a.W.Drive.Rank(customer(a, DAN).state) >= a.W.Drive.Rank("joined"), "Dan joined: " .. tostring(customer(a, DAN).state))
 	a = w:reload(a)
 	w:advance(3)
@@ -182,11 +182,11 @@ test("r6 engine: reload (#25): after the driver's /reload a paid ride's rating a
 	clean(w)
 end)
 
-test("r6 engine: reload (#25): the queue snapshot keeps wuberLabel (not the dead wuberStage), dest and station", function()
+test("r6 engine: reload (#25): the queue snapshot keeps wappiLabel (not the dead wappiStage), dest and station", function()
 	local src = H.F.read("Drive_Core") -- Drive_Core.lua, or Drive/Core.lua after the restructure
 	ok(src, "Drive_Core's code")
-	ok(not src:find('"wuberStage"', 1, true), "no wuberStage")
-	ok(src:find('"wuberLabel"', 1, true) and src:find('"station"', 1, true), "wuberLabel and station kept")
+	ok(not src:find('"wappiStage"', 1, true), "no wappiStage")
+	ok(src:find('"wappiLabel"', 1, true) and src:find('"station"', 1, true), "wappiLabel and station kept")
 end)
 
 ---------------------------------------------------------------------------
@@ -196,10 +196,10 @@ end)
 local function crewSaved(me, captain, crew, extra)
 	local ch = { crew = crew, captain = captain, wizard = true }
 	for k, v in pairs(extra or {}) do ch[k] = v end
-	return { Wuber = { chars = { [key(me)] = ch } } }
+	return { Wappi = { chars = { [key(me)] = ch } } }
 end
 
--- Ana (captain, leads) and Bea, both Warlocks with Wuber, at Undercity
+-- Ana (captain, leads) and Bea, both Warlocks with Wappi, at Undercity
 local function twoLocks(opts)
 	opts = opts or {}
 	local w = H.NewWorld({})
@@ -212,7 +212,7 @@ local function twoLocks(opts)
 	return w, a, b
 end
 
-test("r6 engine: farelock (#6): a Wuber rider at today's price keeps it when the driver raises the price before the join", function()
+test("r6 engine: farelock (#6): a Wappi rider at today's price keeps it when the driver raises the price before the join", function()
 	local w = H.NewWorld({})
 	local a = driver(w, ANITA, { spot = SPOT })
 	w:addBot(DAN, { spot = "Orgrimmar", acceptsInvites = false }) -- (away a moment: the invite waits)
@@ -223,7 +223,7 @@ test("r6 engine: farelock (#6): a Wuber rider at today's price keeps it when the
 	w:inject(DAN, "R~1~danrid~Undercity~10000", "WHISPER", a)
 	w:advance(2)
 	local c = customer(a, DAN)
-	ok(c and c.wuberRide == "danrid", "Dan's Wuber ride")
+	ok(c and c.wappiRide == "danrid", "Dan's Wappi ride")
 	eq(c.price, 10000, "the fare asked")
 	DRof(a).SetPrice(50000)
 	w:group({ ANITA, DAN })
@@ -290,10 +290,10 @@ test("r6 engine: rrsnapshot (#4): a Warlock alt that first logs in after the old
 	local a = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "tombstone",
 		saved = { RitualRides = oldDB({ service = "Giga Rides" }) } })
 	settle(w)
-	ok(DRof(a).db.imported and DRof(a).db.imported.charSeed, "the seed is kept in WuberDB")
+	ok(DRof(a).db.imported and DRof(a).db.imported.charSeed, "the seed is kept in WappiDB")
 	local saved = w:logout(a)
 	-- the old addon is switched off now: Farra logs in for the first time
-	local f = w:addClient(FARRA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = saved.Wuber } })
+	local f = w:addClient(FARRA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = saved.Wappi } })
 	settle(w)
 	eq(f.env.RitualRidesDB, nil, "the old addon's data isn't loaded")
 	eq(f.W.Char().price, 50000, "Farra's price")
@@ -302,10 +302,10 @@ test("r6 engine: rrsnapshot (#4): a Warlock alt that first logs in after the old
 	clean(w)
 end)
 
--- the TOC has no load-order tie to the old addon; Wuber reads its data at
+-- the TOC has no load-order tie to the old addon; Wappi reads its data at
 -- PLAYER_LOGIN (DR.Lock is read live before that), so the load order doesn't matter
 test("r6 engine: rrmentions (#4): no OptionalDeps on the old addon; the lock and import still work (read at login)", function()
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
+	local toc = T.readFile(T.dir .. "/../Wappi/Wappi.toc")
 	ok(not toc:lower():find("ritual"), "the TOC never names it")
 	local w = H.NewWorld({})
 	local c = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "1.4.1", saved = { RitualRides = oldDB() } })
@@ -315,12 +315,11 @@ test("r6 engine: rrmentions (#4): no OptionalDeps on the old addon; the lock and
 	clean(w)
 end)
 
-test("r6 engine: curse (#29): TOC metadata: Author Anita Lift, Category, X-Category, the live X-Curse-Project-ID (2.3.0)", function()
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
-	ok(toc:find("\n## Author: Anita Lift\n", 1, true), "author")
+test("r6 engine: curse (#29): TOC metadata: Author, Category, X-Category, no project id of Wuber", function()
+	local toc = T.readFile(T.dir .. "/../Wappi/Wappi.toc")
+	ok(toc:find("\n## Author: Anita Lift (Wuber), Matthew Seidel (Wappi fork)\n", 1, true), "author")
 	ok(toc:find("\n## Category: ", 1, true) and toc:find("\n## X-Category: ", 1, true), "categories")
-	ok(toc:find("\n## X-Curse-Project-ID: 1813140\n", 1, true), "the CurseForge project id (18 Nov)")
-	ok(not toc:find("\n# ## X-Curse-Project-ID", 1, true), "no commented placeholder left")
+	ok(not toc:find("X-Curse-Project-ID", 1, true), "Wuber's project id is gone")
 end)
 
 test("r6 engine: guild (#25): DR.Guild is no longer defined in Drive_Service (one copy, in Drive_Chat)", function()
@@ -333,7 +332,7 @@ end)
 -- paths / pending (#30)
 ---------------------------------------------------------------------------
 
-test("r6 engine: pending (#30): a Wuber rider's level reaches the driver's queue row (c.wuberLabel)", function()
+test("r6 engine: pending (#30): a Wappi rider's level reaches the driver's queue row (c.wappiLabel)", function()
 	local w = H.NewWorld({})
 	local a = driver(w, ANITA, { spot = SPOT })
 	w:addBot(DAN, { spot = "Orgrimmar" })
@@ -344,7 +343,7 @@ test("r6 engine: pending (#30): a Wuber rider's level reaches the driver's queue
 	w:advance(2)
 	local c = customer(a, DAN)
 	ok(c, "listed")
-	eq(c.wuberLabel, "Silver rider \194\183 12 rides", "the label")
+	eq(c.wappiLabel, "Silver rider \194\183 12 rides", "the label")
 	clean(w)
 end)
 
@@ -368,7 +367,7 @@ test("r6 engine: paths (#30): no /home/claude paths or Unix-only shell calls in 
 	end
 	eq(#bad, 0, list(bad))
 	ok(H.exists(H.RR_TOMBSTONE .. "/RitualRides.toc"), "the tombstone, repo-relative")
-	ok(#H.listFiles(H.ADDONS.Wuber .. "/Media", "tga") > 10, "H.listFiles lists Media")
+	ok(#H.listFiles(H.ADDONS.Wappi .. "/Media", "tga") > 10, "H.listFiles lists Media")
 	local js = T.readFile(T.dir .. "/heatmap.test.js") or ""
 	ok(js:find("rmSync(dir", 1, true), "the heatmap tests remove their temp folders")
 end)
@@ -379,7 +378,7 @@ end)
 
 test("r6 engine: community (#7): no stream channel, nothing sent there; online members (Warlocks first) are whisper seeds", function()
 	local w = H.NewWorld({ clubs = true })
-	w:addClub({ id = 77, name = "Wuber", members = { [ANITA] = 1, [BOB] = 4, [TESTCHAR] = 4, [CAL] = 4, [ANA] = 4 } })
+	w:addClub({ id = 77, name = "Wappi", members = { [ANITA] = 1, [BOB] = 4, [TESTCHAR] = 4, [CAL] = 4, [ANA] = 4 } })
 	local d = w:addClient(BOB, { spot = "Ratchet", class = "WARLOCK", realm = "CAMWOW EU4 Realm 7 PvE" })
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", channelCopy = "realm5" })
 	w:addBot(CAL, { spot = "Orgrimmar", class = "WARRIOR" }) -- online, not a Warlock
@@ -396,7 +395,7 @@ test("r6 engine: community (#7): no stream channel, nothing sent there; online m
 	local seeds = r.W.CommunitySeeds()
 	eq(#seeds, 2, "Bob and Cal: " .. list((function() local o = {} for _, e in ipairs(seeds) do o[#o + 1] = e.name end return o end)()))
 	eq(seeds[1].name, BOB, "the Warlock first")
-	-- Wuber is on another copy of WuberNet: the roster's whisper reaches Bob
+	-- Wappi is on another copy of WappiNet: the roster's whisper reaches Bob
 	r.W.WhisperRound("full", true)
 	w:advance(6)
 	local x = r.W.drivers["bob stone"]
@@ -459,7 +458,7 @@ end)
 
 test("r6 engine: stagger (#9): a rider whose ride is under way sends no whispered Qs", function()
 	local w = H.NewWorld({})
-	local r = rider(w, TESTCHAR, { saved = { Wuber = { favs = { ["bob stone"] = true } } } })
+	local r = rider(w, TESTCHAR, { saved = { Wappi = { favs = { ["bob stone"] = true } } } })
 	w:addBot(BOB, { spot = "Ratchet", class = "WARLOCK" })
 	settle(w, 20)
 	r.W.ride = { id = "abcdef", state = "accepted", driverKey = "anita lift", driver = ANITA, addr = ANITA, at = 0, changed = 0 }
@@ -470,10 +469,10 @@ test("r6 engine: stagger (#9): a rider whose ride is under way sends no whispere
 	r.W.ride = nil
 end)
 
-test("r6 engine: firstround (#13): with Wuber opened right after login the first whisper round goes at once", function()
+test("r6 engine: firstround (#13): with Wappi opened right after login the first whisper round goes at once", function()
 	local w = H.NewWorld({})
 	w:addBot(BOB, { spot = "Ratchet", class = "WARLOCK" })
-	local r = rider(w, TESTCHAR, { saved = { Wuber = { favs = { ["bob stone"] = true } } } })
+	local r = rider(w, TESTCHAR, { saved = { Wappi = { favs = { ["bob stone"] = true } } } })
 	w:advance(1)
 	ok(r.W.UI and r.W.UI.Toggle, "the UI")
 	r.W.UI.Toggle(true)
@@ -551,7 +550,7 @@ test("r6 engine: redraws (#10): a Q right after our unchanged channel beacon is 
 end)
 
 ---------------------------------------------------------------------------
--- advert (#13): Wuber's line by default; the spam check skips the guild name and prices
+-- advert (#13): Wappi's line by default; the spam check skips the guild name and prices
 ---------------------------------------------------------------------------
 
 test("r6 engine: advert (#13): the default advert is W.AdvertText; a guild with 'gold' in it or a 1000g fare is not spam", function()
@@ -559,8 +558,8 @@ test("r6 engine: advert (#13): the default advert is W.AdvertText; a guild with 
 	local a = driver(w, ANITA, { spot = SPOT })
 	settle(w)
 	DRof(a).SetPrice(10000)
-	eq(DRof(a).AdvertText(), a.W.AdvertText(SPOT, 10000), "Wuber's own line, with where to get Wuber")
-	ok(DRof(a).AdvertText():find("Wuber addon", 1, true), "mentions the addon")
+	eq(DRof(a).AdvertText(), a.W.AdvertText(SPOT, 10000), "Wappi's own line, with where to get Wappi")
+	ok(DRof(a).AdvertText():find("Wappi addon", 1, true), "mentions the addon")
 	w:player(ANITA).guild = "Gold Diggers"
 	local line, why = a.W.AdvertOwnText("<Gold Diggers> summons to Undercity for 1000g, whisper me")
 	ok(line, "a guild named Gold and a 4-digit fare pass: " .. tostring(why))
@@ -573,7 +572,7 @@ end)
 -- public (#18): buyers parsed only while driving; place lookups without allocation
 ---------------------------------------------------------------------------
 
-test("r6 engine: public (#18): a closed driver never parses buyers; [Wuber] adverts still give driver hints", function()
+test("r6 engine: public (#18): a closed driver never parses buyers; [Wappi] adverts still give driver hints", function()
 	local w = H.NewWorld({})
 	local a = driver(w, ANITA, { spot = SPOT })
 	settle(w)
@@ -583,7 +582,7 @@ test("r6 engine: public (#18): a closed driver never parses buyers; [Wuber] adve
 	local real = DR.PublicWant
 	DR.PublicWant = function(...) calls = calls + 1 return real(...) end
 	w:chatFrom("Eve Long", "wtb summon uc", "CHANNEL", "Trade")
-	w:chatFrom("Rex Rival", "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
+	w:chatFrom("Rex Rival", "[Wappi] Summons to Ratchet 50s - I'm a Wappi driver", "CHANNEL", "Trade")
 	w:advance(1)
 	eq(calls, 0, "closed: no buyer parsing")
 	ok(a.W.fallback.unconfirmed["rex rival"] or a.W.fallback.advertHeard["rex rival"], "the advert is a driver hint")
@@ -620,10 +619,10 @@ end)
 -- resume / helperpause / roles (#17)
 ---------------------------------------------------------------------------
 
-local function wubert6(w, kind, from)
+local function wappit6(w, kind, from)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.result == 0 and e.text:match("^([^~]*)") == kind and (not from or e.from == from) then
+		if e.prefix == "WAPPIT" and e.result == 0 and e.text:match("^([^~]*)") == kind and (not from or e.from == from) then
 			out[#out + 1] = e
 		end
 	end
@@ -653,7 +652,7 @@ test("r6 engine: resume (#17): a crew mate's Resume clears the away marks, invit
 	clean(w)
 end)
 
-test("r6 engine: helperpause (#17): a helper's window can't pause (mini button, minimap, /wuber drive pause all end here)", function()
+test("r6 engine: helperpause (#17): a helper's window can't pause (mini button, minimap, /wappi drive pause all end here)", function()
 	local w = H.NewWorld({})
 	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = crewSaved(ANA, "", { { name = PIA or "Pia Rose", role = "helper", app = true } }) })
 	local p = w:addClient("Pia Rose", { spot = SPOT, class = "PRIEST", saved = crewSaved("Pia Rose", ANA, { { name = ANA, role = "lock", app = true } }) })
@@ -664,7 +663,7 @@ test("r6 engine: helperpause (#17): a helper's window can't pause (mini button, 
 	eq(okP, false, "refused")
 	eq(why, "helper")
 	ok(not DRof(p).IsPaused(), "not paused")
-	eq(#wubert6(w, "PAU", "Pia Rose"), 0, "nothing sent")
+	eq(#wappit6(w, "PAU", "Pia Rose"), 0, "nothing sent")
 	clean(w)
 end)
 
@@ -691,10 +690,10 @@ test("r6 engine: roles (#17): a captain that doesn't lead never sends its pause 
 	w:group({ BEA, ANA }) -- Bea leads
 	settle(w)
 	ok(DRof(b).IsLeader() and not DRof(a).IsLeader(), "Bea leads")
-	local n0 = #wubert6(w, "PAU", ANA)
+	local n0 = #wappit6(w, "PAU", ANA)
 	DRof(a).SyncNow()
 	w:advance(5)
-	eq(#wubert6(w, "PAU", ANA), n0, "no PAU from the captain")
+	eq(#wappit6(w, "PAU", ANA), n0, "no PAU from the captain")
 	clean(w)
 end)
 
@@ -702,7 +701,7 @@ end)
 -- full / complete / tradecheck (#3), rider side
 ---------------------------------------------------------------------------
 
--- Wuber landed with Bob (a driver bot) and owes `fare`
+-- Wappi landed with Bob (a driver bot) and owes `fare`
 local function landed(fare)
 	local w = H.NewWorld({})
 	w:addBot(BOB, { spot = "Orgrimmar", class = "WARLOCK" })
@@ -806,7 +805,7 @@ test("r6 engine: flight costs: what a flight master showed, else the game's own 
 	eq(W.FlightSeen(nil, "Gadgetzan"), 2345, "what the flight master showed is kept")
 	eq(W.FlightSeen("Ratchet", "Orgrimmar"), 610)
 	eq(select(3, W.FlightCost("Ratchet", "Everlook")), "table", "a node this map can't reach: the game's list price")
-	ok(W.db.flights["H|ratchet|gadgetzan"], "account-wide in WuberDB, per faction (review 2.2 #11)")
+	ok(W.db.flights["H|ratchet|gadgetzan"], "account-wide in WappiDB, per faction (review 2.2 #11)")
 	local info = W.FlightInfo("Gadgetzan")
 	ok(info and info.cost == 840 and info.exact == 1 and info.from == "Ratchet", "W.FlightInfo")
 	-- a trip the table can't route (e.g. after a patch): the seen price
@@ -907,6 +906,6 @@ test("r6 engine: 2.1 sanity: a /reload keeps each rider's station and place (que
 	local c2 = customer(a, DAN)
 	ok(c2, "back after the /reload")
 	eq(c2.station, SPOT, "station kept")
-	eq(c2.wuberLabel, "Bronze rider \194\183 3 rides", "the rider's label kept (not the dead wuberStage)")
+	eq(c2.wappiLabel, "Bronze rider \194\183 3 rides", "the rider's label kept (not the dead wappiStage)")
 	clean(w)
 end)

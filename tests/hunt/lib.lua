@@ -2,7 +2,7 @@
 -- keeps the dial, promise and action registries, builds a situation into a world (ctx), runs promise checks,
 -- walks, shrinks failures and writes the one-file repro tests. Lua 5.1; every choice comes from a seed.
 --   local Hunt = dofile("tests/hunt/lib.lua")
---   Hunt.init({ addon = "<folder with another Wuber>" })   -- once; loads the harness, then every dial/promise/action file
+--   Hunt.init({ addon = "<folder with another Wappi>" })   -- once; loads the harness, then every dial/promise/action file
 --   local res = Hunt.runPromise("tips.first_open", { session = "reload" }, 7)
 -- Nothing here changes addon code. Not part of the normal suite.
 
@@ -34,12 +34,12 @@ Hunt.norm = norm
 
 local SRC = (debug.getinfo(1, "S").source or ""):gsub("^@", ""):gsub("\\", "/")
 -- SRCDIR: where this file is (its parts, lib/shrink.lua and situations.lua, load from there); DIR: the repo's
--- tests/hunt (dials, actions). WUBER_HUNT_ROOT=<repo> runs a copy of the core against that repo (trying a new core).
+-- tests/hunt (dials, actions). WAPPI_HUNT_ROOT=<repo> runs a copy of the core against that repo (trying a new core).
 Hunt.SRCDIR = norm(SRC:match("^(.*)/[^/]*$") or "tests/hunt")
 Hunt.DIR = Hunt.SRCDIR
 Hunt.ROOT = norm(Hunt.DIR .. "/../..")
 do
-	local over = os.getenv and os.getenv("WUBER_HUNT_ROOT")
+	local over = os.getenv and os.getenv("WAPPI_HUNT_ROOT")
 	if over and over ~= "" then
 		Hunt.ROOT = norm(over)
 		Hunt.DIR = Hunt.ROOT .. "/tests/hunt"
@@ -275,14 +275,14 @@ function Hunt.init(opts)
 		if not ok then error("the hunt could not load tests/harness.lua: " .. tostring(h), 0) end
 		H, S = h, h.state
 		Hunt.H = H
-		Hunt.defaultAddon = H.ADDONS.Wuber
+		Hunt.defaultAddon = H.ADDONS.Wappi
 	end
 	if opts.addon then
 		local dir = norm(opts.addon)
-		if not Hunt.exists(dir .. "/Wuber.toc") then error("--addon: no Wuber.toc in " .. dir, 0) end
-		H.ADDONS.Wuber = dir
+		if not Hunt.exists(dir .. "/Wappi.toc") then error("--addon: no Wappi.toc in " .. dir, 0) end
+		H.ADDONS.Wappi = dir
 	end
-	Hunt.addonDir = H.ADDONS.Wuber
+	Hunt.addonDir = H.ADDONS.Wappi
 	if not Hunt.loaded then
 		Hunt.loaded = true
 		Hunt.loadAll()
@@ -290,7 +290,7 @@ function Hunt.init(opts)
 	return Hunt
 end
 
--- the loaded Wuber's own plain version number "a.b.c" (the W.VERSION line of Core/Base.lua, "-dev" cut off), so a promise
+-- the loaded Wappi's own plain version number "a.b.c" (the W.VERSION line of Core/Base.lua, "-dev" cut off), so a promise
 -- about versions reads the code under test and not a number written into the promise ("2.3.0" went stale at every release)
 function Hunt.version()
 	local base = Hunt.readFile((Hunt.addonDir or "?") .. "/Core/Base.lua") or ""
@@ -298,19 +298,19 @@ function Hunt.version()
 	return v or "2.4.7"
 end
 
--- a version one patch newer than v ("2.4.7" -> "2.4.8"): what another player's newer Wuber says
+-- a version one patch newer than v ("2.4.7" -> "2.4.8"): what another player's newer Wappi says
 function Hunt.newerThan(v)
 	local a, b, c = tostring(v):match("^(%d+)%.(%d+)%.(%d+)")
 	if not a then return "9.9.9" end
 	return ("%d.%d.%d"):format(tonumber(a), tonumber(b), tonumber(c) + 1)
 end
 
--- what Wuber is loaded from (the --addon proof): the folder, its VERSION line and a fingerprint of its TOC
+-- what Wappi is loaded from (the --addon proof): the folder, its VERSION line and a fingerprint of its TOC
 function Hunt.addonInfo()
 	local dir = Hunt.addonDir or "?"
 	local base = Hunt.readFile(dir .. "/Core/Base.lua") or ""
 	local ver = base:match('W%.VERSION%s*=%s*"([^"]+)"') or "?"
-	local toc = Hunt.readFile(dir .. "/Wuber.toc") or ""
+	local toc = Hunt.readFile(dir .. "/Wappi.toc") or ""
 	local n = 0
 	for line in toc:gmatch("[^\r\n]+") do if line:match("%.lua%s*$") then n = n + 1 end end
 	return ("%s (W.VERSION %s, %d files in the TOC, TOC %s)"):format(norm(dir), ver, n, Hunt.hex(toc))
@@ -605,7 +605,7 @@ Hunt.Ctx = Ctx
 
 local SIGNAL = { fail = { hunt = "fail" }, cannot = { hunt = "cannot" }, na = { hunt = "na" } }
 
-Hunt.DEFAULT_NAME = "Wuber TestCharacter"
+Hunt.DEFAULT_NAME = "Wappi TestCharacter"
 Hunt.DEFAULT_CLIENT = { spot = "Orgrimmar", class = "MAGE", money = 100000 }
 
 local function newCtx(full, seed)
@@ -679,7 +679,7 @@ function Ctx:login(extra)
 	local o = copy(self.clientOpts)
 	for k, v in pairs(extra or {}) do o[k] = v end
 	o.saved = plain(self.saved) or {}
-	-- a player who updated has this value of an older Wuber saved (nothing reads it any more); not on a first run (no saved data at all)
+	-- a player who updated has this value of an older Wappi saved (nothing reads it any more); not on a first run (no saved data at all)
 	if not self.keepCards and not self.facts.firstRun then
 		o.saved.newsSeen = Hunt.version()
 	end
@@ -719,8 +719,8 @@ end
 
 local function savedOf(c)
 	local saved = {}
-	for _, addon in ipairs(c.allAddons or c.addons or { "Wuber" }) do
-		local sv = addon == "Wuber" and "WuberDB" or (addon .. "DB")
+	for _, addon in ipairs(c.allAddons or c.addons or { "Wappi" }) do
+		local sv = addon == "Wappi" and "WappiDB" or (addon .. "DB")
 		local v = rawget(c.env, sv)
 		if v == nil then v = c.saved[addon] end
 		saved[addon] = plain(v)
@@ -809,7 +809,7 @@ function Hunt.closeCards(ctx, withBug)
 		ctx:advance(0.8)
 		closed = true
 	end
-	local tip = env and rawget(env, "WuberTipCard")
+	local tip = env and rawget(env, "WappiTipCard")
 	if tip and tip.IsShown and tip:IsShown() then
 		local x = tip.close
 		if x and ctx:visible(x) then pcall(function() ctx.me:clickOn(x) end) end

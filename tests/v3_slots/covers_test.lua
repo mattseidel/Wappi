@@ -10,7 +10,7 @@ local function requestScene(opts)
 	S.b = X.button(S)
 	S.UI.Slot("request", S.b, S.offer)
 	X.settle(S)
-	S.over = S.env.WuberRequestButton
+	S.over = S.env.WappiRequestButton
 	ok(H.visible(S.over), "control: the invisible button is up")
 	return S
 end
@@ -155,7 +155,7 @@ end)
 
 test("covers: a real card (UI.Float) over a slot's button takes the slot away while it is up, and gives it back", function()
 	local S = requestScene()
-	local card = S.UI.Float("WuberTestCard", { near = "top", title = "Tip", width = 200, at = function() return 250, 280 end })
+	local card = S.UI.Float("WappiTestCard", { near = "top", title = "Tip", width = 200, at = function() return 250, 280 end })
 	ok(card:Open(true), "control: open")
 	X.settle(S)
 	ok(not H.visible(S.over), "the invisible button is away")
@@ -178,11 +178,11 @@ test("holds: Request goes on following its button; the others wait, and the hold
 	S.W.Eats.TargetMacro = function() return "/target Hungry" end
 	S.UI.Slot("eatsTarget", b, { key = "hungry", name = "Hungry" })
 	X.settle(S)
-	local target = S.env.WuberEatsTargetButton
+	local target = S.env.WappiEatsTargetButton
 	ok(H.visible(target), "control: Target is up")
 	eq(S.UI.HoldSlots("test", 5), true, "held")
 	ok(not H.visible(target), "Target waits")
-	ok(H.visible(S.env.WuberRequestButton), "Request does not")
+	ok(H.visible(S.env.WappiRequestButton), "Request does not")
 	S.w:advance(1.1)
 	ok(H.visible(target), "a second at most, by itself")
 	S.UI.HoldSlots("test", 1)
@@ -205,9 +205,9 @@ test("holds: the end of a hold gives the invisible button back by itself, also w
 	X.settle(S)
 	S.w:advance(1)
 	S.UI.HoldSlots("test", 0.5)
-	ok(not H.visible(S.env.WuberEatsTargetButton), "control: away")
+	ok(not H.visible(S.env.WappiEatsTargetButton), "control: away")
 	S.w:advance(0.6)
-	ok(H.visible(S.env.WuberEatsTargetButton), "back")
+	ok(H.visible(S.env.WappiEatsTargetButton), "back")
 	T.clean(S.w)
 end)
 
@@ -247,8 +247,8 @@ local function pair(was, is)
 	end
 	S.UI.Slot(was, S.b, shown[was])
 	X.settle(S)
-	S.stuck = S.env[({ request = "WuberRequestButton", cancel = "WuberCancelButton", go = "WuberGoButton", advert = "WuberAdvertButton",
-		eatsTarget = "WuberEatsTargetButton" })[was]]
+	S.stuck = S.env[({ request = "WappiRequestButton", cancel = "WappiCancelButton", go = "WappiGoButton", advert = "WappiAdvertButton",
+		eatsTarget = "WappiEatsTargetButton" })[was]]
 	ok(H.visible(S.stuck), "control: " .. was .. " is up")
 	C.fightStuck(S)
 	S.b:Hide()
@@ -324,7 +324,7 @@ test("double: out of a fight and on the drawn button too, the second half of a d
 		local cancel = X.button(S)
 		S.UI.Slot("cancel", cancel, {})
 		if way ~= "quiet" then S.w:advance(0.2) end
-		eq(H.visible(S.env.WuberCancelButton), way == "calm", "control: the invisible Cancel (" .. way .. ")")
+		eq(H.visible(S.env.WappiCancelButton), way == "calm", "control: the invisible Cancel (" .. way .. ")")
 		local sent, said = X.press(S, x, y)
 		ok(S.W.RideActive() and #sent.cancels == 0, way .. ": the second half does not cancel")
 		eq(#sent.whispers, 0, way .. ": and whispers nobody")
@@ -357,7 +357,7 @@ test("double: a double-click on Cancel with Request drawn there next, its invisi
 	local b = X.button(S)
 	S.UI.Slot("request", b, S.offer)
 	S.w:advance(0.2)
-	ok(H.visible(S.env.WuberRequestButton), "control: the invisible Request is up")
+	ok(H.visible(S.env.WappiRequestButton), "control: the invisible Request is up")
 	local sent, said = X.click(S, b)
 	X.asked(S, sent, 0, "the second half")
 	eq(#sent.whispers, 0, "nobody is whispered")
@@ -392,7 +392,7 @@ test("double: the click that follows Request at the same place posts and whisper
 	local b = X.button(S)
 	S.UI.Slot("eatsTarget", b, { key = "hungry", name = "Hungry" })
 	S.w:advance(0.2)
-	ok(H.visible(S.env.WuberEatsTargetButton), "control: another slot's button lies there now")
+	ok(H.visible(S.env.WappiEatsTargetButton), "control: another slot's button lies there now")
 	X.click(S, b)
 	eq(#acts, 0, "the second half")
 	S.w:advance(0.7)
@@ -432,7 +432,7 @@ test("cancel: the page changed under the mouse at that very moment: the click on
 	local a = X.button(S)
 	S.UI.Slot("cancel", a, {})
 	X.settle(S)
-	ok(H.visible(S.env.WuberCancelButton), "control: the invisible one is up")
+	ok(H.visible(S.env.WappiCancelButton), "control: the invisible one is up")
 	a:Hide()
 	local b = X.button(S)
 	S.UI.Slot("cancel", b, {})
@@ -472,7 +472,7 @@ test("lists: a button that a list cuts off has its invisible one on the part tha
 	S.W.Eats.TargetMacro = function() return "/target Hungry" end
 	S.UI.Slot("eatsTarget", b, { key = "hungry", name = "Hungry" })
 	X.settle(S)
-	local over = S.env.WuberEatsTargetButton
+	local over = S.env.WappiEatsTargetButton
 	ok(H.visible(over), "it is up")
 	local r = H.rect(over)
 	ok(math.abs(r.b - 320) < 0.5 and math.abs(r.h - 20) < 0.5, "from the list's edge up (" .. r.b .. ", " .. r.h .. " tall)")
@@ -502,7 +502,7 @@ test("lists: from the first notch of the wheel until the list stands still its i
 	S.W.Eats.TargetMacro = function() return "/target Hungry" end
 	S.UI.Slot("eatsTarget", b, { key = "hungry", name = "Hungry" })
 	X.settle(S)
-	local over = S.env.WuberEatsTargetButton
+	local over = S.env.WappiEatsTargetButton
 	ok(H.visible(over), "control: up")
 	S.r:wheelOn(list, 1)
 	ok(not H.visible(over), "away at once")
@@ -555,7 +555,7 @@ test("covers: in a fight a card that opens over the big button stands above it, 
 	T.settle(w)
 	T.goOnline(d)
 	w:advance(3)
-	local big = d.env.WuberDriveButton
+	local big = d.env.WappiDriveButton
 	ok(big and H.visible(big), "control: the big button is up")
 	local at = H.rect(big)
 	local f = d.env.CreateFrame("Frame", nil, d.env.UIParent)

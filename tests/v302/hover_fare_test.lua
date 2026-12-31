@@ -39,7 +39,7 @@ test("302 hover fare: the line over a driver's character shows a fare of 1g and 
 	eq(W.IsHidden(low), true, "setup")
 	local said = tostring(line(low))
 	ok(not said:find(W.Money(9900), 1, true), "99s is not: " .. said)
-	ok(said:find(W.L["Wuber driver"], 1, true) and said:find("Ratchet", 1, true), "still a Wuber driver, and where to: " .. said)
+	ok(said:find(W.L["Wappi driver"], 1, true) and said:find("Ratchet", 1, true), "still a Wappi driver, and where to: " .. said)
 	W.drivers[low].price = 10000
 	ok(tostring(line(low)):find(W.Money(10000), 1, true), "a fare put right is named at once")
 	T.clean(w)

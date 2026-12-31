@@ -1,9 +1,9 @@
--- 2.7.3: a joined faction channel is the one Wuber speaks on, also right after a /reload.
--- Seen live on 17 Dec 2026 (the maintainer's main window, 2.7.2): the chat list read 1.WuberRideH, 2.WuberNet, yet Wuber ran
--- on WuberNet. The Lab's log of that window: after every /reload Wuber's channel was "WuberNet" at index 2 ("NETWORK true"
--- on it) while WuberRideH sat at /1. Core starts W.CHANNEL as "WuberNet" (the 2.6.4 name); Net.Channels.sync moved it to
+-- 2.7.3: a joined faction channel is the one Wappi speaks on, also right after a /reload.
+-- Seen live on 17 Dec 2026 (the maintainer's main window, 2.7.2): the chat list read 1.WappiRideH, 2.WappiNet, yet Wappi ran
+-- on WappiNet. The Lab's log of that window: after every /reload Wappi's channel was "WappiNet" at index 2 ("NETWORK true"
+-- on it) while WappiRideH sat at /1. Core starts W.CHANNEL as "WappiNet" (the 2.6.4 name); Net.Channels.sync moved it to
 -- the faction's name only when the old name was NOT in the list, and after a /reload the game keeps the list, so the
--- bridge's WuberNet (Net.ChannelSlots) was still there and W.CHANNEL stayed on it.
+-- bridge's WappiNet (Net.ChannelSlots) was still there and W.CHANNEL stayed on it.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, TESTCHAR = T.ANITA, T.TESTCHAR
@@ -27,24 +27,24 @@ local function indexIn(c, name)
 	return nil
 end
 
--- The faction's first name (WuberRideH for a Horde character).
+-- The faction's first name (WappiRideH for a Horde character).
 local function faction(c) return c.W.Mod("Net.Channels").Name(1) end
 
--- The window before the /reload: the game's channels, the faction's name and the bridge's WuberNet both joined.
+-- The window before the /reload: the game's channels, the faction's name and the bridge's WappiNet both joined.
 local function bothJoined(w, c)
 	c.env.JoinTemporaryChannel(faction(c))
-	c.env.JoinTemporaryChannel("WuberNet")
+	c.env.JoinTemporaryChannel("WappiNet")
 	w:advance(2)
-	ok(indexIn(c, faction(c)) ~= nil and indexIn(c, "WuberNet") ~= nil, "setup: both names joined (" .. describe(c) .. ")")
+	ok(indexIn(c, faction(c)) ~= nil and indexIn(c, "WappiNet") ~= nil, "setup: both names joined (" .. describe(c) .. ")")
 end
 
--- Wuber never speaks on WuberNet: right after the /reload and every half second for secs.
+-- Wappi never speaks on WappiNet: right after the /reload and every half second for secs.
 local function neverOnOld(w, c, secs, what)
 	local bad
 	local function look()
-		if not bad and c.W.CHANNEL == "WuberNet" then bad = string.format("%s: W.CHANNEL is WuberNet at %.1f s (%s)", what, w.time, describe(c)) end
-		local i, old = c.W.ChannelIndex(), indexIn(c, "WuberNet")
-		if not bad and i and old and i == old then bad = string.format("%s: Wuber's channel number is WuberNet's /%d (%s)", what, old, describe(c)) end
+		if not bad and c.W.CHANNEL == "WappiNet" then bad = string.format("%s: W.CHANNEL is WappiNet at %.1f s (%s)", what, w.time, describe(c)) end
+		local i, old = c.W.ChannelIndex(), indexIn(c, "WappiNet")
+		if not bad and i and old and i == old then bad = string.format("%s: Wappi's channel number is WappiNet's /%d (%s)", what, old, describe(c)) end
 	end
 	look()
 	local stop = w.time + secs
@@ -56,7 +56,7 @@ local function neverOnOld(w, c, secs, what)
 end
 
 for _, who in ipairs({ "rider", "closed driver" }) do
-	test("faction channel 273: after a /reload with WuberNet still listed, a " .. who .. " is on the faction's name, never on WuberNet", function()
+	test("faction channel 273: after a /reload with WappiNet still listed, a " .. who .. " is on the faction's name, never on WappiNet", function()
 		local w = slotWorld(2)
 		local c = who == "rider" and T.rider(w, TESTCHAR) or T.driver(w, ANITA)
 		w:advance(40)
@@ -68,7 +68,7 @@ for _, who in ipairs({ "rider", "closed driver" }) do
 	end)
 end
 
-test("faction channel 273: a driver who opens after a /reload speaks on the faction's name while WuberNet is listed", function()
+test("faction channel 273: a driver who opens after a /reload speaks on the faction's name while WappiNet is listed", function()
 	local w = slotWorld(2)
 	local d = T.driver(w, ANITA)
 	w:advance(40)
@@ -78,20 +78,20 @@ test("faction channel 273: a driver who opens after a /reload speaks on the fact
 	T.goOnline(d2)
 	neverOnOld(w, d2, 60, "open driver after the /reload")
 	ok(d2.W.OnNetwork(), "on the network (" .. describe(d2) .. ")")
-	eq(d2.W.ChannelIndex(), indexIn(d2, faction(d2)), "the number Wuber speaks on is the faction name's")
+	eq(d2.W.ChannelIndex(), indexIn(d2, faction(d2)), "the number Wappi speaks on is the faction name's")
 	T.clean(w)
 end)
 
 -- The same with the game's General and Trade lost from the saved list (the maintainer's window): only the two old test
 -- channels at /7 and /8, ours brought back at /1 and /2 by the game. (Net.Base gives /1 and /2 back once, inside KEEP_FREE_WAIT.)
-test("faction channel 273: the maintainer's list (no General, no Trade, WuberRideH /1, WuberNet /2): never on WuberNet after a /reload", function()
+test("faction channel 273: the maintainer's list (no General, no Trade, WappiRideH /1, WappiNet /2): never on WappiNet after a /reload", function()
 	local w = slotWorld(2)
 	local c = T.driver(w, ANITA, { channels = 0 })
 	w:advance(40)
 	-- (as the game kept them through the /reload)
-	c.player.channels = { { index = 1, name = faction(c) }, { index = 2, name = "WuberNet" }, { index = 7, name = "WuberSlotA" },
-		{ index = 8, name = "WuberProbe8" } }
-	for _, n in ipairs({ faction(c), "WuberNet" }) do w:setChannelOwner(n, nil) end -- (the channels exist: the reload's window is in them)
+	c.player.channels = { { index = 1, name = faction(c) }, { index = 2, name = "WappiNet" }, { index = 7, name = "WappiSlotA" },
+		{ index = 8, name = "WappiProbe8" } }
+	for _, n in ipairs({ faction(c), "WappiNet" }) do w:setChannelOwner(n, nil) end -- (the channels exist: the reload's window is in them)
 	w.leaveLag = 0.5 -- (as in the game: a leave shows a moment later, so Net.Base giving /1 and /2 back is not done yet)
 	local c2 = w:reload(c)
 	eq(c2.W.CHANNEL, faction(c2), "right after the /reload")

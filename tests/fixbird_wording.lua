@@ -23,7 +23,7 @@ test("fixbird: message starts Skip the bird, names the driver and place; longest
 	local c = Mod.Card()
 	ok(c and c.text:GetText():find("^Summon ") and c.against:GetText():find("^Fly "), "card text")
 	ok(c.sub:GetText():find("Wolfgangbert", 1, true) and c.sub:GetText():find("Thunder Bluff", 1, true), "the second line names the driver and place")
-	ok(c.wuberShown.tip:find("Skip the bird: Wolfgangbert summons to Thunder Bluff for ", 1, true), "the full wording is the tooltip's second paragraph")
+	ok(c.wappiShown.tip:find("Skip the bird: Wolfgangbert summons to Thunder Bluff for ", 1, true), "the full wording is the tooltip's second paragraph")
 	-- (word rule) the card's lines may wrap: with the shipped fonts' real metrics the long second line
 	-- makes the card taller than a short one does, and the words are not cut
 	local TL = dofile("tools/preview/textlayout.lua")

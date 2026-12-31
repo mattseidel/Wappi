@@ -50,7 +50,7 @@ local function explore(mine)
 	X.up(S)
 	local row
 	for _, f in ipairs(S.r.widgets) do
-		if H.state[f].otype == "Button" and type(f.wuberShown) == "table" and f:IsVisible() and mine(f, S) then row = row or f end
+		if H.state[f].otype == "Button" and type(f.wappiShown) == "table" and f:IsVisible() and mine(f, S) then row = row or f end
 	end
 	ok(row, "control: the row is on the page")
 	local s = S.UI.state.screens.flightmap

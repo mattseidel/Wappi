@@ -1,12 +1,12 @@
--- Wuber 2.0 (round four, SPEC3.md: Ritual Rides moves into Wuber) tests.
+-- Wappi 2.0 (round four, SPEC3.md: Ritual Rides moves into Wappi) tests.
 -- Loaded by run.lua with its helpers in one table; run as part of `lua5.1 tests/run.lua`.
 --
 -- Part 1 ("drive: ..."): every Ritual Rides 1.4.1 test (its own tests/run.lua,
--- 93 of them) against Wuber's engine (W.Drive), same scenarios, names and APIs mapped:
---   RR.x -> W.Drive.x (DR), RR.db -> W.db.drive.opts / W.Char(), /rr x -> /wuber drive x,
---   RitualRidesButton -> WuberDriveButton, prices in Wuber's fares (1g), "Ritual Rides" ->
---   the driver's service name, the fake WuberAPI -> Wuber's own Net (real R/A/S/N/P/Q
---   messages), RRBELL -> WUBERT BH/BE. What SPEC3 changed is said beside the test.
+-- 93 of them) against Wappi's engine (W.Drive), same scenarios, names and APIs mapped:
+--   RR.x -> W.Drive.x (DR), RR.db -> W.db.drive.opts / W.Char(), /rr x -> /wappi drive x,
+--   RitualRidesButton -> WappiDriveButton, prices in Wappi's fares (1g), "Ritual Rides" ->
+--   the driver's service name, the fake WappiAPI -> Wappi's own Net (real R/A/S/N/P/Q
+--   messages), RRBELL -> WAPPIT BH/BE. What SPEC3 changed is said beside the test.
 -- Part 2 ("scenario N: ..."): SPEC3 5.3's scenarios.
 
 local T = ...
@@ -24,7 +24,7 @@ local FARE = 10000
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- WuberDB with this character's crew agreed (as the wizard or the import leaves it)
+-- WappiDB with this character's crew agreed (as the wizard or the import leaves it)
 local function crewSaved(me, names, captain, extra, roles)
 	local crew = {}
 	for _, n in ipairs(names) do
@@ -42,7 +42,7 @@ local function team(opts)
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, n in ipairs(names) do
-		local saved = opts.named ~= false and { Wuber = crewSaved(n, names, ANA) } or nil
+		local saved = opts.named ~= false and { Wappi = crewSaved(n, names, ANA) } or nil
 		cs[i] = w:addClient(n, { spot = opts.spot or SPOT, class = "WARLOCK", shards = (i == 1 and opts.anaShards) or nil,
 			prepare = opts.prepare, saved = saved })
 	end
@@ -62,10 +62,10 @@ end
 local function plan(c) return c.W.Drive.Plan() end
 local function nCustomers(c) return count(c.W.Drive.customers) end
 
--- One click on the big button (WuberDriveButton) where it is drawn.
+-- One click on the big button (WappiDriveButton) where it is drawn.
 local function press(c)
-	local b = c.env.WuberDriveButton
-	ok(b, c.player.name .. ": no WuberDriveButton")
+	local b = c.env.WappiDriveButton
+	ok(b, c.player.name .. ": no WappiDriveButton")
 	ok(H.visible(b), c.player.name .. ": the big button is hidden")
 	return c:click(b)
 end
@@ -125,17 +125,17 @@ local function channel(c, text, from, cname, index)
 end
 local function trade(c, text, from) channel(c, text, from, "Trade - City", 2) end
 
-local function slash(c, line) c:slash("/wuber drive " .. line) end
+local function slash(c, line) c:slash("/wappi drive " .. line) end
 
 local function stats(c) return c.W.db.drive.stats end
 local function session(c) return c.W.Drive.session end
 local function dlog(c) return c.W.db.drive.log end
 
--- WUBERT messages: { e } of a kind from a player (and to a player)
-local function wubert(w, kind, from, to)
+-- WAPPIT messages: { e } of a kind from a player (and to a player)
+local function wappit(w, kind, from, to)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.result == 0 and (not kind or e.text:match("^([^~]*)") == kind)
+		if e.prefix == "WAPPIT" and e.result == 0 and (not kind or e.text:match("^([^~]*)") == kind)
 			and (not from or e.from == from) and (not to or (e.target and key(e.target) == key(to))) then
 			out[#out + 1] = e
 		end
@@ -166,7 +166,7 @@ test("round4: Drive_Log and Drive_Bell load and answer their empty values", func
 end)
 
 ---------------------------------------------------------------------------
--- Part 1: Ritual Rides 1.4.1's tests against Wuber's engine
+-- Part 1: Ritual Rides 1.4.1's tests against Wappi's engine
 ---------------------------------------------------------------------------
 
 test("drive: names, money and text helpers", function()
@@ -199,13 +199,13 @@ test("drive: names, money and text helpers", function()
 	clean(w)
 end)
 
-test("drive: the engine adds only Wuber's own names to the game's globals", function()
+test("drive: the engine adds only Wappi's own names to the game's globals", function()
 	local w, ana = team()
 	ask(w, ana, "Dan Miller")
 	slash(ana, "status")
 	for name, at in pairs(ana.globalWrites) do
-		ok(name == "Wuber" or name == "WuberDB" or name == "WuberAPI" or name == "_G" or tostring(name):match("^SLASH_WUBER%d+$")
-			or tostring(name):match("^Wuber") or tostring(name):match("^BINDING_[%u_]+WUBER") or name == "BINDING_NAME_CLICK WuberDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Wuber/Bindings.xml
+		ok(name == "Wappi" or name == "WappiDB" or name == "WappiAPI" or name == "WuberAPI" or name == "_G" or tostring(name):match("^SLASH_WAPPI%d+$")
+			or tostring(name):match("^Wappi") or tostring(name):match("^BINDING_[%u_]+WAPPI") or name == "BINDING_NAME_CLICK WappiDriveButton:LeftButton" -- (2.4) the game's Key Bindings names: Wappi/Bindings.xml
 			or at == "harness", "a stray global: " .. tostring(name) .. " (" .. tostring(at) .. ")")
 	end
 	clean(w)
@@ -373,7 +373,7 @@ end)
 
 -- BRIEF18 00:33 (DaylightUI): another addon's group frames raise Lua errors when a member leaves (its own
 -- bug: an emptied tile asks UnitIsGroupLeader / UnitThreatSituation with no unit, on every later roster
--- or leader change). Wuber must not change the group more than a ride needs: one invite per rider, no
+-- or leader change). Wappi must not change the group more than a ride needs: one invite per rider, no
 -- raid convert, kick or leave from addon code (the thanks macro's /uninvite is the player's own click),
 -- and nothing at all from the helpers' windows.
 test("drive: two rides change the group no more than they need: one invite per rider, no convert, kick or leave by code", function()
@@ -572,7 +572,7 @@ end)
 test("drive: combat: the secure button is left alone until the fight is over", function()
 	local w, ana = team()
 	w:addBot("Dan Miller")
-	local button = ana.env.WuberDriveButton
+	local button = ana.env.WappiDriveButton
 	w:enterCombat(ana)
 	whisperFrom(w, ana, "Dan Miller", "summon pls")
 	w:advance(4)
@@ -595,7 +595,7 @@ end)
 test("drive: combat: the button is emptied, so a click repeats nothing", function()
 	local w, ana = team()
 	ask(w, ana, "Dan Miller")
-	local button = ana.env.WuberDriveButton
+	local button = ana.env.WappiDriveButton
 	eq(button:GetAttribute("type"), "macro", "ready to summon before the fight")
 	local m0, w0 = #w.macros, #w:whispersTo("Dan Miller")
 	w:enterCombat(ana)
@@ -804,7 +804,7 @@ end)
 
 test("drive: messages from a rider's client cannot move the queue", function()
 	local w, ana, bea = team()
-	local mal = w:addClient("Mal Ware", { spot = "Orgrimmar", class = "MAGE" }) -- runs Wuber too, and asks for a ride
+	local mal = w:addClient("Mal Ware", { spot = "Orgrimmar", class = "MAGE" }) -- runs Wappi too, and asks for a ride
 	whisperFrom(w, ana, "Mal Ware", "summon pls")
 	w:advance(1)
 	ok(mal.player.pendingInvite ~= nil, "Mal was invited")
@@ -813,9 +813,9 @@ test("drive: messages from a rider's client cannot move the queue", function()
 	eq(state(ana, "Mal Ware"), "joined", "Mal is a rider, not crew")
 	eq(DRof(ana).peers["mal ware"], nil, "and not heard as crew")
 	local send = mal.env.C_ChatInfo.SendAddonMessage
-	send("WUBERT", "PAID~1~Mal Ware~10000", "PARTY")
-	send("WUBERT", "CFG~1~1~1~10~1~auto~", "PARTY")
-	send("WUBERT", "DROP~1~Mal Ware", "PARTY")
+	send("WAPPIT", "PAID~1~Mal Ware~10000", "PARTY")
+	send("WAPPIT", "CFG~1~1~1~10~1~auto~", "PARTY")
+	send("WAPPIT", "DROP~1~Mal Ware", "PARTY")
 	w:advance(2)
 	eq(state(ana, "Mal Ware"), "joined", "the forged payment changed nothing")
 	eq(ana.W.Char().price, FARE, "nor did the forged price")
@@ -829,7 +829,7 @@ test("drive: no crew: a Warlock opens alone and trusts nobody else", function()
 	eq(DRof(ana).IsOpen(), true, "open alone")
 	eq(DRof(ana).IsCrewKey("bea jones"), false, "nobody is trusted")
 	eq(DRof(bea).IsOpen(), false, "Bea's window is not opened by Ana")
-	bea.env.C_ChatInfo.SendAddonMessage("WUBERT", "CFG~1~1~1000~10~1~auto~", "PARTY")
+	bea.env.C_ChatInfo.SendAddonMessage("WAPPIT", "CFG~1~1~1000~10~1~auto~", "PARTY")
 	w:advance(1)
 	eq(ana.W.Char().price, FARE, "a setting from a stranger is ignored")
 	whisperFrom(w, ana, "Dan Miller", "summon pls")
@@ -845,7 +845,7 @@ test("drive: a crew mate's invite is accepted for you, and the game's own window
 	local w = newWorld()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
-	for i, n in ipairs(names) do cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(n, names, ANA) } }) end
+	for i, n in ipairs(names) do cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(n, names, ANA) } }) end
 	local ana, bea, cal = cs[1], cs[2], cs[3]
 	w:advance(1)
 	ana.env.C_PartyInfo.InviteUnit(BEA)
@@ -1024,7 +1024,7 @@ test("drive: the chat-box advert waits for your Enter, never goes out by itself"
 	local w, ana = team()
 	local posts0 = #(w.chatPosts or {})
 	local text = DRof(ana).AdvertText()
-	ok(text:find("^%[Wuber%]") or text ~= "", "an advert line: " .. tostring(text))
+	ok(text:find("^%[Wappi%]") or text ~= "", "an advert line: " .. tostring(text))
 	DRof(ana).ChatBox("/2 " .. text)
 	w:advance(0.2)
 	eq(ana.chatBox, "/2 " .. text)
@@ -1038,7 +1038,7 @@ test("drive: values the client hides do not break anything", function()
 	local w, ana, bea, cal = team()
 	ana:fire("CHAT_MSG_WHISPER", H.SECRET, "Dan Miller")
 	ana:fire("CHAT_MSG_WHISPER", "summon", H.SECRET)
-	ana:fire("CHAT_MSG_ADDON", "WUBERT", H.SECRET, "PARTY", BEA)
+	ana:fire("CHAT_MSG_ADDON", "WAPPIT", H.SECRET, "PARTY", BEA)
 	ana:fire("CHAT_MSG_ADDON", H.SECRET, "PAID~1~x~1", "PARTY", H.SECRET)
 	ana:fire("CHAT_MSG_SYSTEM", H.SECRET)
 	ana:fire("UI_INFO_MESSAGE", 0, H.SECRET)
@@ -1062,7 +1062,7 @@ test("drive: when the game blocks a call, it is not tried again", function()
 	local w, ana = team()
 	local inv = ana.env.C_PartyInfo.InviteUnit
 	ana.env.C_PartyInfo.InviteUnit = function(...)
-		ana:fire("ADDON_ACTION_BLOCKED", "Wuber", "InviteUnit()")
+		ana:fire("ADDON_ACTION_BLOCKED", "Wappi", "InviteUnit()")
 		ana.inviteBlocked = (ana.inviteBlocked or 0) + 1
 	end
 	whisperFrom(w, ana, "Eve Stone", "summon pls")
@@ -1087,16 +1087,16 @@ test("blocked actions: each message at most once per session (even after Try aga
 		return n
 	end
 	local before = lines("blocked")
-	ana:fire("ADDON_ACTION_FORBIDDEN", "Wuber", "UNKNOWN()")
-	ana:fire("ADDON_ACTION_BLOCKED", "Wuber", "UNKNOWN()")
+	ana:fire("ADDON_ACTION_FORBIDDEN", "Wappi", "UNKNOWN()")
+	ana:fire("ADDON_ACTION_BLOCKED", "Wappi", "UNKNOWN()")
 	ana.W.RetryBlocked()
-	ana:fire("ADDON_ACTION_FORBIDDEN", "Wuber", "UNKNOWN()")
+	ana:fire("ADDON_ACTION_FORBIDDEN", "Wappi", "UNKNOWN()")
 	eq(lines("UNKNOWN"), 0, "never says UNKNOWN()")
 	eq(lines("blocked") - before, 1, "the unnamed block said once: " .. chatText(ana))
-	ok(chatText(ana):find("the game blocked one of Wuber's actions", 1, true), "in plain words: " .. chatText(ana))
-	ana:fire("ADDON_ACTION_BLOCKED", "Wuber", "SomeCall()")
+	ok(chatText(ana):find("the game blocked one of Wappi's actions", 1, true), "in plain words: " .. chatText(ana))
+	ana:fire("ADDON_ACTION_BLOCKED", "Wappi", "SomeCall()")
 	ana.W.RetryBlocked()
-	ana:fire("ADDON_ACTION_BLOCKED", "Wuber", "SomeCall()")
+	ana:fire("ADDON_ACTION_BLOCKED", "Wappi", "SomeCall()")
 	eq(lines("SomeCall()"), 1, "a named one: once per session, even after Try again")
 	ana:fire("ADDON_ACTION_BLOCKED", "OtherAddon", "UNKNOWN()")
 	eq(lines("blocked") - before, 2, "another addon's block: nothing")
@@ -1163,7 +1163,7 @@ test("drive: closed means closed", function()
 	eq(#w.invites, 0)
 	eq(next(DRof(ana).customers), nil)
 	eq(plan(ana).title, "Closed")
-	eq(ana.env.WuberDriveButton:GetAttribute("type"), nil)
+	eq(ana.env.WappiDriveButton:GetAttribute("type"), nil)
 	clean(w)
 end)
 
@@ -1225,10 +1225,10 @@ test("drive: public lines: every way of asking for a summon to Ratchet, and what
 	eq(DR.PublicWant("anyone able to summon?"), "noplace")
 	local no = {
 		"WTS summons to Ratchet, whisper me", "Summons to Ratchet 3g w me", "Selling summons to ratchet",
-		"<Wuber> summoning to Ratchet now, whisper sum", "LFM ragefire chasm", "wtb [Linen Cloth]",
+		"<Wappi> summoning to Ratchet now, whisper sum", "LFM ragefire chasm", "wtb [Linen Cloth]",
 		"what is the sum of 2 and 2", "lf healer for wc", "summer is here",
-		"[Wuber] Summons to Ratchet 50s - I'm a Wuber driver, get the free Wuber addon on CurseForge", -- the old advert, still heard
-		"[Wuber] Summons to Ratchet 50s - I'm a Wuber driver, get the Wuber addon on CurseForge",
+		"[Wappi] Summons to Ratchet 50s - I'm a Wappi driver, get the free Wappi addon on GitHub", -- the old advert, still heard
+		"[Wappi] Summons to Ratchet 50s - I'm a Wappi driver, get the Wappi addon on GitHub",
 	}
 	for _, line in ipairs(no) do eq(DR.PublicWant(line), nil, line) end
 	DR.SetDest("Orgrimmar")
@@ -1375,9 +1375,9 @@ end)
 
 test("drive: {guild} in a message is the guild's name in brackets", function()
 	local w, ana = team()
-	w:player(ANA).guild = "Wuber"
+	w:player(ANA).guild = "Wappi"
 	slash(ana, "msg greet {guild} summons to {dest} for {price}!")
-	ok(DRof(ana).Text("greet", { name = "Dan Miller", key = "dan miller", price = FARE }):find("^<Wuber> summons to "),
+	ok(DRof(ana).Text("greet", { name = "Dan Miller", key = "dan miller", price = FARE }):find("^<Wappi> summons to "),
 		DRof(ana).Text("greet", { name = "Dan Miller", key = "dan miller", price = FARE }))
 	w:player(ANA).guild = nil
 	ok(DRof(ana).Text("greet", { name = "Dan Miller", key = "dan miller", price = FARE }):find("^summons to "), "no guild: nothing")
@@ -1428,7 +1428,7 @@ end)
 test("drive: help says a player who joins while you lead becomes a rider, and add invites one", function()
 	local w = newWorld()
 	local ana = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK" })
-	ana:slash("/wuber drive help")
+	ana:slash("/wappi drive help")
 	local text = table.concat(ana.chatLines or {}, "\n")
 	ok(text:find("joins your group while you are open and leading becomes a rider", 1, true), "join line: " .. text)
 	ok(text:find("add <name>", 1, true), "add line")
@@ -1607,8 +1607,8 @@ test("drive: your request words count in public chat: uber, ride, taxi, lift (bu
 	local w = newWorld()
 	local ana = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK" })
 	local DR = ana.W.Drive
-	slash(ana, "keywords summon sum summ ride taxi uber wuber lift inv")
-	for _, line in ipairs({ "need an uber to uc", "wtb ride to undercity", "lf taxi uc", "anyone got a wuber to uc?", "need a lift to undercity pls" }) do
+	slash(ana, "keywords summon sum summ ride taxi uber wappi lift inv")
+	for _, line in ipairs({ "need an uber to uc", "wtb ride to undercity", "lf taxi uc", "anyone got a wappi to uc?", "need a lift to undercity pls" }) do
 		eq(DR.PublicWant(line), "match", line)
 	end
 	eq(DR.PublicWant("lf inv uc"), nil, "inv alone is not a summon")
@@ -1694,7 +1694,7 @@ test("drive: log: payments by the cashier's window, buyers by every window, open
 		trade(c, "LF summon to BRM, paying", "Fay Reed")
 		trade(c, "WTS summons 3g", "Gus Competitor")
 		trade(c, "selling summons, ask me", BEA)
-		trade(c, "[Wuber] Summons to Undercity 50s - I'm a Wuber driver", "Rex Rival")
+		trade(c, "[Wappi] Summons to Undercity 50s - I'm a Wappi driver", "Rex Rival")
 	end
 	local asks = dlog(ana).asks
 	eq(#asks, 2, "two buyers, no advert, no crew mate")
@@ -1730,12 +1730,12 @@ test("drive: log: payments by the cashier's window, buyers by every window, open
 end)
 
 ---------------------------------------------------------------------------
--- Wuber's own network: RR's fake WuberAPI tests, now with real riders (R/A/S/N/P/Q)
+-- Wappi's own network: RR's fake WappiAPI tests, now with real riders (R/A/S/N/P/Q)
 ---------------------------------------------------------------------------
 
-local TESTCHAR = "Wuber TestCharacter"
+local TESTCHAR = "Wappi TestCharacter"
 
--- a rider with the Wuber app (a Mage in Orgrimmar)
+-- a rider with the Wappi app (a Mage in Orgrimmar)
 local function rider(w, name, opts)
 	opts = opts or {}
 	return w:addClient(name or TESTCHAR, { spot = opts.spot or "Orgrimmar", class = opts.class or "MAGE", money = opts.money or 100000,
@@ -1762,14 +1762,14 @@ local function lastOf(w, kind, to)
 	return last
 end
 
-test("drive: Wuber: the engine is the driver; only the leader's window beacons, only while open", function()
+test("drive: Wappi: the engine is the driver; only the leader's window beacons, only while open", function()
 	local w, ana, bea, cal = team({ open = false })
 	local r = rider(w)
 	w:advance(15)
 	for _, c in ipairs({ ana, bea, cal }) do
 		ok(c.W.engine, c.player.name .. ": the engine is attached")
 		eq(c.W.Provider(), nil, "never shown as an outside provider")
-		eq(c.env.WuberAPI.Driving(), "engine")
+		eq(c.env.WappiAPI.Driving(), "engine")
 	end
 	eq(#msgs(w, "D"), 0, "closed: no beacon")
 	DRof(ana).SetOpen(true)
@@ -1800,7 +1800,7 @@ test("drive: Wuber: the engine is the driver; only the leader's window beacons, 
 	clean(w)
 end)
 
-test("drive: Wuber: a request is invited and accepted once; each step goes to the rider once, from one window", function()
+test("drive: Wappi: a request is invited and accepted once; each step goes to the rider once, from one window", function()
 	local w, ana, bea, cal = team()
 	local r = rider(w)
 	w:advance(15)
@@ -1811,7 +1811,7 @@ test("drive: Wuber: a request is invited and accepted once; each step goes to th
 	w:whisper(r, ANA, r.W.RequestWhisper("ana smith"), "macro") -- the same click's chat line
 	w:advance(1)
 	eq(nCustomers(ana), 1, "one rider")
-	eq(customer(ana, TESTCHAR).source, "wuber")
+	eq(customer(ana, TESTCHAR).source, "wappi")
 	eq(#w.invites, 1, "one invite")
 	eq(#msgs(w, "A", ANA), 1, "accepted once")
 	eq(fields(msgs(w, "A", ANA)[1])[3], ride.id)
@@ -1844,7 +1844,7 @@ test("drive: Wuber: a request is invited and accepted once; each step goes to th
 	clean(w)
 end)
 
-test("drive: Wuber: the chat line first, then the request: still one rider; a second rider waits and is told", function()
+test("drive: Wappi: the chat line first, then the request: still one rider; a second rider waits and is told", function()
 	local w, ana, bea = team()
 	local r = rider(w)
 	local r2 = rider(w, "Fay Moss")
@@ -1868,15 +1868,15 @@ test("drive: Wuber: the chat line first, then the request: still one rider; a se
 	clean(w)
 end)
 
-test("drive: Wuber: the rider's line is a request, never a price question or an advert", function()
+test("drive: Wappi: the rider's line is a request, never a price question or an advert", function()
 	local w = newWorld()
 	local ana = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK" })
 	local DR = ana.W.Drive
 	eq(DR.Classify("WTB summon to Ratchet for 50s"), "request")
 	eq(DR.Classify("WTB summon to Light's Hope Chapel for 12g 34s 56c"), "request")
 	eq(DR.Classify("WTB summon to Feralas for 1g"), "request")
-	ok(DR.WuberLine("WTB summon to Ratchet for 50s"))
-	ok(not DR.WuberLine("WTS summons to Ratchet, whisper me"))
+	ok(DR.WappiLine("WTB summon to Ratchet for 50s"))
+	ok(not DR.WappiLine("WTS summons to Ratchet, whisper me"))
 	DR.SetOpt("keywords", "taxi")
 	eq(DR.Classify("WTB summon to Ratchet for 50s"), "request", "whatever the request words")
 	eq(DR.Classify("Sorry, cancelled my summon - thanks anyway"), "cancel")
@@ -1887,13 +1887,13 @@ test("drive: Wuber: the rider's line is a request, never a price question or an 
 	clean(w)
 end)
 
-test("drive: Wuber: blocked is declined 'blocked'; closed and paused are declined 'closed'", function()
+test("drive: Wappi: blocked is declined 'blocked'; closed and paused are declined 'closed'", function()
 	local w, ana = team()
 	local r = rider(w)
 	w:addBot("Eve Long")
 	w:addBot("Gus Hart")
 	w:advance(15)
-	slash(ana, "block Wuber TestCharacter - never paid")
+	slash(ana, "block Wappi TestCharacter - never paid")
 	w:advance(1)
 	r.W.RequestRide("ana smith")
 	w:advance(2)
@@ -1921,7 +1921,7 @@ test("drive: Wuber: blocked is declined 'blocked'; closed and paused are decline
 	clean(w)
 end)
 
-test("drive: Wuber: a rider who cancels before the summon is taken off the list; once it has begun, kept", function()
+test("drive: Wappi: a rider who cancels before the summon is taken off the list; once it has begun, kept", function()
 	local w, ana, bea, cal = team()
 	local r = rider(w)
 	local r2 = rider(w, "Eve Long")
@@ -1955,7 +1955,7 @@ test("drive: Wuber: a rider who cancels before the summon is taken off the list;
 	clean(w)
 end)
 
-test("drive: Wuber: a rating is said in chat once, by the window that drove", function()
+test("drive: Wappi: a rating is said in chat once, by the window that drove", function()
 	local w, ana, bea = team()
 	local p = DRof(ana).ENGINE
 	p.onRating("abcdef", "Dan Miller", 5)
@@ -1974,7 +1974,7 @@ test("drive: Wuber: a rating is said in chat once, by the window that drove", fu
 	clean(w)
 end)
 
-test("drive: Wuber: a request at a price riders were not shown is declined 'price'; one shown in the last 150 s is honoured", function()
+test("drive: Wappi: a request at a price riders were not shown is declined 'price'; one shown in the last 150 s is honoured", function()
 	local w, ana = team()
 	local r = rider(w) -- (someone watching the beacons)
 	for _, n in ipairs({ "Dan Miller", "Eve Long", "Fay Moss" }) do w:addBot(n) end
@@ -2005,7 +2005,7 @@ test("drive: Wuber: a request at a price riders were not shown is declined 'pric
 	clean(w)
 end)
 
-test("drive: Wuber: another destination is declined 'closed'; a crew mate's request is a crew ride at no fare (2.7.0)", function()
+test("drive: Wappi: another destination is declined 'closed'; a crew mate's request is a crew ride at no fare (2.7.0)", function()
 	local w, ana = team()
 	w:addBot("Dan Miller")
 	w:advance(15)
@@ -2028,11 +2028,11 @@ test("drive: Wuber: another destination is declined 'closed'; a crew mate's requ
 	clean(w)
 end)
 
-test("drive: Wuber: not grouped, only the captain's window beacons", function()
+test("drive: Wappi: not grouped, only the captain's window beacons", function()
 	local w = newWorld()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
-	for i, n in ipairs(names) do cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(n, names, ANA) } }) end
+	for i, n in ipairs(names) do cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(n, names, ANA) } }) end
 	local r = rider(w)
 	for _, c in ipairs(cs) do c.W.Drive.SetOpen(true) end
 	w:advance(15)
@@ -2045,7 +2045,7 @@ test("drive: Wuber: not grouped, only the captain's window beacons", function()
 end)
 
 -- SPEC3 decision 8: the fare floor is 1g for all driving; the price clamps and says so
-test("drive: Wuber: a fare under 1g clamps to 1g and says so", function()
+test("drive: Wappi: a fare under 1g clamps to 1g and says so", function()
 	local w, ana = team()
 	local price, clamped = DRof(ana).SetPrice(9000)
 	eq(price, 10000)
@@ -2059,7 +2059,7 @@ test("drive: Wuber: a fare under 1g clamps to 1g and says so", function()
 	clean(w)
 end)
 
-test("drive: Wuber: Accept carries the price charged (after a cut, or an older one honoured)", function()
+test("drive: Wappi: Accept carries the price charged (after a cut, or an older one honoured)", function()
 	local w, ana = team()
 	w:addBot("Dan Miller")
 	w:addBot("Eve Long")
@@ -2085,7 +2085,7 @@ test("drive: Wuber: Accept carries the price charged (after a cut, or an older o
 	clean(w)
 end)
 
-test("drive: Wuber: a rider put back in the queue keeps their ride for 10 minutes; its steps still go out", function()
+test("drive: Wappi: a rider put back in the queue keeps their ride for 10 minutes; its steps still go out", function()
 	local w, ana, bea, cal = team()
 	local DAN = "Dan Miller"
 	w:addBot(DAN).group = { leader = "Zed Other", members = { "Zed Other", DAN } }
@@ -2097,7 +2097,7 @@ test("drive: Wuber: a rider put back in the queue keeps their ride for 10 minute
 	whisperFrom(w, ana, DAN, "summon pls")
 	w:advance(0.2)
 	ok(state(ana, DAN) == "queued" or state(ana, DAN) == "invited", "asked again: " .. tostring(state(ana, DAN)))
-	eq(customer(ana, DAN).wuberRide, "abcdef", "the ride is still theirs")
+	eq(customer(ana, DAN).wappiRide, "abcdef", "the ride is still theirs")
 	w:advance(4)
 	summon(w, ana, bea, cal)
 	local st = stagesTo(w, DAN)
@@ -2105,7 +2105,7 @@ test("drive: Wuber: a rider put back in the queue keeps their ride for 10 minute
 	clean(w)
 end)
 
-test("drive: Wuber: riders waiting are told their place and the wait, by one window, as it changes", function()
+test("drive: Wappi: riders waiting are told their place and the wait, by one window, as it changes", function()
 	local w, ana, bea, cal = team()
 	slash(ana, "max 3")
 	local rs = { rider(w, "Dan Miller"), rider(w, "Eve Long"), rider(w, "Fay Moss") }
@@ -2129,7 +2129,7 @@ test("drive: Wuber: riders waiting are told their place and the wait, by one win
 	clean(w)
 end)
 
-test("drive: Wuber: the log counts requests received and declined, and the most rival drivers seen each hour", function()
+test("drive: Wappi: the log counts requests received and declined, and the most rival drivers seen each hour", function()
 	local w, ana, bea = team()
 	w:addBot("Dan Miller")
 	w:addBot("Eve Long")
@@ -2150,17 +2150,17 @@ test("drive: Wuber: the log counts requests received and declined, and the most 
 end)
 
 ---------------------------------------------------------------------------
--- The alert character (RR's bell): a fourth window, "Wuber Rocks" (another account, not in
--- the group), hears every summon-related moment by WUBERT addon whisper (BH, BE)
+-- The alert character (RR's bell): a fourth window, "Wappi Rocks" (another account, not in
+-- the group), hears every summon-related moment by WAPPIT addon whisper (BH, BE)
 ---------------------------------------------------------------------------
 
-local WUBER = "Wuber Rocks"
+local WAPPI = "Wappi Rocks"
 
 -- (SPEC3 3.1: drive.bell is per account, so each crew window names it; RR shared it by fact)
 local function bellWorld(opts)
 	local w, ana, bea, cal = team(opts)
-	local wub = w:addClient(WUBER, { spot = "Orgrimmar", class = "MAGE" })
-	for _, c in ipairs({ ana, bea, cal }) do slash(c, "bell " .. WUBER) end
+	local wub = w:addClient(WAPPI, { spot = "Orgrimmar", class = "MAGE" })
+	for _, c in ipairs({ ana, bea, cal }) do slash(c, "bell " .. WAPPI) end
 	w:advance(3)
 	return w, ana, bea, cal, wub
 end
@@ -2169,7 +2169,7 @@ end
 local function bells(w, from, kind)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBERT" and e.chatType == "WHISPER" and e.result == 0 and (not from or e.from == from) then
+		if e.prefix == "WAPPIT" and e.chatType == "WHISPER" and e.result == 0 and (not from or e.from == from) then
 			local k = e.text:match("^(%u%u)~")
 			if (k == "BE" or k == "BH") and (not kind or k == kind) then out[#out + 1] = e end
 		end
@@ -2177,12 +2177,12 @@ local function bells(w, from, kind)
 	return out
 end
 local function beText(e) return e.text:match("^BE~1~[^~]*~(.*)$") end
-local function banner(c) return c.env.WuberBell end
-local function counter(c) return c.env.WuberBellCount end
+local function banner(c) return c.env.WappiBell end
+local function counter(c) return c.env.WappiBellCount end
 
 test("drive: alert character: each crew window names it; the alert window learns the crew from a BH", function()
 	local w, ana, bea, cal, wub = bellWorld()
-	eq(ana.W.db.drive.bell.name, WUBER)
+	eq(ana.W.db.drive.bell.name, WAPPI)
 	eq(#bells(w, ANA, "BH"), 1, "one BH from Ana's window")
 	eq(#bells(w, nil, "BE"), 0, "nothing has happened yet")
 	local team = wub.W.db.drive.bell.team
@@ -2194,7 +2194,7 @@ test("drive: alert character: each crew window names it; the alert window learns
 	local okb, why = DRof(ana).BellSet(BEA)
 	eq(okb, false, "a crew member cannot be the alert character")
 	ok(tostring(why):find("crew", 1, true), tostring(why))
-	eq(ana.W.db.drive.bell.name, WUBER, "unchanged")
+	eq(ana.W.db.drive.bell.name, WAPPI, "unchanged")
 	slash(ana, "bell off")
 	eq(ana.W.db.drive.bell.name, "", "off")
 	eq(DRof(wub).Role(), "alert", "the alert window's role")
@@ -2242,7 +2242,7 @@ test("drive: alert character: a rider's whisper rings once, from the window it r
 	wub:click(counter(wub))
 	eq(counter(wub):IsShown(), false, "a click clears the counter")
 	eq(alertCount(wub), 0)
-	eq(customer(ana, WUBER), nil, "the alert character is no rider")
+	eq(customer(ana, WAPPI), nil, "the alert character is no rider")
 	-- no Scale animation on any frame holding text (SPEC3 house rule)
 	local function noScale(f)
 		for _, g in ipairs(S[f].animGroups or {}) do
@@ -2283,25 +2283,25 @@ test("drive: alert character: a stranger's alerts are ignored", function()
 	local w, ana, bea, cal, wub = bellWorld()
 	local eve = w:addClient("Eve Stranger", { spot = "Orgrimmar", class = "MAGE" })
 	local send = eve.env.C_ChatInfo.SendAddonMessage
-	send("WUBERT", "BE~1~Eve~Free gold, click here", "WHISPER", WUBER)
+	send("WAPPIT", "BE~1~Eve~Free gold, click here", "WHISPER", WAPPI)
 	w:advance(1)
 	ok(not banner(wub) or not banner(wub):IsShown(), "no banner")
 	eq(alertCount(wub), 0)
-	send("WUBERT", "BH~1~Scam Rides~eve stranger~Eve~2.0.0", "WHISPER", WUBER)
+	send("WAPPIT", "BH~1~Scam Rides~eve stranger~Eve~2.0.0", "WHISPER", WAPPI)
 	w:advance(1)
-	send("WUBERT", "BE~1~Eve~Free gold, click here", "WHISPER", WUBER)
+	send("WAPPIT", "BE~1~Eve~Free gold, click here", "WHISPER", WAPPI)
 	w:advance(1)
 	eq(alertCount(wub), 0, "still ignored")
 	local team = wub.W.db.drive.bell.team
 	table.sort(team)
 	eq(table.concat(team, ","), "ana smith,bea jones,cal brown", "the crew is unchanged")
-	send("WUBERT", "BH~1~Ana Smith~ana smith,bea jones~Ana~2.0.0", "WHISPER", WUBER) -- a BH not naming its sender
+	send("WAPPIT", "BH~1~Ana Smith~ana smith,bea jones~Ana~2.0.0", "WHISPER", WAPPI) -- a BH not naming its sender
 	w:advance(1)
-	send("WUBERT", "BE~1~Ana~Ana: Summon Dan", "WHISPER", WUBER)
+	send("WAPPIT", "BE~1~Ana~Ana: Summon Dan", "WHISPER", WAPPI)
 	w:advance(1)
 	eq(alertCount(wub), 0, "a forged BH earns nothing")
 	ok(DRof(wub).bell.ignored >= 4)
-	bea.env.C_ChatInfo.SendAddonMessage("WUBERT", "BE~1~Ana~Bea: a real one", "WHISPER", WUBER)
+	bea.env.C_ChatInfo.SendAddonMessage("WAPPIT", "BE~1~Ana~Bea: a real one", "WHISPER", WAPPI)
 	w:advance(1)
 	eq(alertCount(wub), 1, "a crew window: heard")
 	DRof(wub).BellForget()
@@ -2319,7 +2319,7 @@ test("drive: alert character: nothing goes when it is off, while closed with nob
 	eq(#bells(w, ANA), n, "off: nothing sent")
 	ok(not DRof(ana).Ring("anything"))
 	slash(ana, "drop Dan Miller")
-	slash(ana, "bell " .. WUBER)
+	slash(ana, "bell " .. WAPPI)
 	slash(ana, "off")
 	slash(bea, "off")
 	w:advance(3)
@@ -2329,9 +2329,9 @@ test("drive: alert character: nothing goes when it is off, while closed with nob
 	whisperFrom(w, cal, "Eve Long", "summon pls")
 	w:advance(3)
 	eq(#bells(w, nil, "BE"), n, "closed: nothing sent")
-	slash(wub, "bell " .. WUBER)
+	slash(wub, "bell " .. WAPPI)
 	ok(not DRof(wub).Ring("x", true), "the alert window never rings itself")
-	eq(#bells(w, WUBER), 0)
+	eq(#bells(w, WAPPI), 0)
 	clean(w)
 end)
 
@@ -2342,8 +2342,8 @@ test("drive: alert character: /reload keeps it - the name in the crew's windows,
 	eq(alertCount(wub), 1)
 	ana = w:reload(ana)
 	w:advance(6)
-	eq(ana.W.db.drive.bell.name, WUBER, "still set")
-	-- (REC login.channels.reload) a reload keeps Wuber on its channel, so the crew's news (DRIVE_CREW) comes at once and
+	eq(ana.W.db.drive.bell.name, WAPPI, "still set")
+	-- (REC login.channels.reload) a reload keeps Wappi on its channel, so the crew's news (DRIVE_CREW) comes at once and
 	-- may add a hello: at least one more
 	ok(#bells(w, ANA, "BH") >= 2, "the crew is told again at login")
 	-- (REC login.channels.reload) and the reloaded window still has Trade, so its advert reminder rings the bell too
@@ -2355,7 +2355,7 @@ test("drive: alert character: /reload keeps it - the name in the crew's windows,
 	eq(table.concat(team, ","), "ana smith,bea jones,cal brown", "the crew is remembered")
 	ok(counter(wub) and counter(wub):IsShown(), "the counter is back")
 	eq(counter(wub).text:GetText(), n == 1 and "1 alert" or (n .. " alerts"))
-	cal.env.C_ChatInfo.SendAddonMessage("WUBERT", "BE~1~Ana~Cal: after the reload", "WHISPER", WUBER)
+	cal.env.C_ChatInfo.SendAddonMessage("WAPPIT", "BE~1~Ana~Cal: after the reload", "WHISPER", WAPPI)
 	w:advance(1)
 	ok(banner(wub) and banner(wub):IsShown())
 	eq(banner(wub).text:GetText(), "Cal: after the reload")
@@ -2368,10 +2368,10 @@ test("drive: alert character: never a rider, and its gold is not income", functi
 	w:placePlayer(wub.player, SPOT) -- beside Ana, to trade
 	w:whisper(wub, ANA, "summon pls", "user")
 	w:advance(0.5)
-	eq(customer(ana, WUBER), nil, "a whisper from the alert character is not a request")
-	trade(ana, "LF summon to Undercity pls", WUBER)
-	eq(customer(ana, WUBER), nil, "nor is its public line")
-	local wp, ap = w:player(WUBER), w:player(ANA)
+	eq(customer(ana, WAPPI), nil, "a whisper from the alert character is not a request")
+	trade(ana, "LF summon to Undercity pls", WAPPI)
+	eq(customer(ana, WAPPI), nil, "nor is its public line")
+	local wp, ap = w:player(WAPPI), w:player(ANA)
 	local a0 = ap.money
 	ok(w:openTrade(wp, ap))
 	w:typeTradeMoney(wp, 3, 0, 0)
@@ -2407,11 +2407,11 @@ test("drive: alert character: a ride rings the payment, the clicks and the porta
 	all = table.concat(texts, " / ")
 	ok(all:find("Ana Smith: Dan Miller paid 1g", 1, true), "the payment: " .. all)
 	ok(all:find("Ana Smith: Thank Dan", 1, true), "the thanks to click: " .. all)
-	w:player(WUBER).online = false
+	w:player(WAPPI).online = false
 	local n = #bells(w)
 	ok(DRof(ana).Ring("while away", true))
 	w:advance(1)
-	local line = "No player named 'Wuber Rocks' is currently playing."
+	local line = "No player named 'Wappi Rocks' is currently playing."
 	local hidden = false
 	for _, f in ipairs(ana.chatFilters.CHAT_MSG_SYSTEM or {}) do if f(nil, "CHAT_MSG_SYSTEM", line) then hidden = true end end
 	ok(hidden, "the game's line about it is kept out of chat")
@@ -2420,7 +2420,7 @@ test("drive: alert character: a ride rings the payment, the clicks and the porta
 	ok(not other, "other lines are not")
 	ok(not DRof(ana).Ring("still away", true), "quiet for a while")
 	w:advance(31)
-	w:player(WUBER).online = true
+	w:player(WAPPI).online = true
 	ok(DRof(ana).Ring("back again", true), "tries again after 30 s")
 	w:advance(3)
 	ok(#bells(w) > n)
@@ -2437,10 +2437,10 @@ end)
 do
 	local test = function(name, fn) return T.test("engine: " .. name, fn) end
 	local eq, ok, clean = T.eq, T.ok, T.clean
-	local function wuberT(w, kind, from)
+	local function wappiT(w, kind, from)
 		local out = {}
 		for _, e in ipairs(w.addonLog) do
-			if e.prefix == "WUBERT" and (not kind or e.text:match("^([^~]*)") == kind) and (not from or e.from == from) then out[#out + 1] = e end
+			if e.prefix == "WAPPIT" and (not kind or e.text:match("^([^~]*)") == kind) and (not from or e.from == from) then out[#out + 1] = e end
 		end
 		return out
 	end
@@ -2454,7 +2454,7 @@ do
 			templates = { greet = "Hello {name}, summoning you to {dest}.", advert = "cheap gold www.spam.com" },
 			blocklist = { ["dan miller"] = { reason = "never paid", at = "17 Nov" }, ["eve jones"] = "rude" },
 			log = { v = 1, rides = { "1700000000,50000,Dan,Undercity,t" }, asks = {}, open = { ["2026111719"] = 30 }, seen = {}, wreq = {}, wdec = {}, rivals = {} },
-			stats = { rides = 3, copper = 150000 }, bell = "Wuber Rocks", pos = { "CENTER", "CENTER", 10, 20 }, key = "F5",
+			stats = { rides = 3, copper = 150000 }, bell = "Wappi Rocks", pos = { "CENTER", "CENTER", 10, 20 }, key = "F5",
 		}
 		for k, v in pairs(extra or {}) do t[k] = v end
 		return t
@@ -2483,7 +2483,7 @@ do
 		eq(#DR.db.log.rides, 1, "rides")
 		eq(DR.db.log.open["2026111719"], 30, "open hours")
 		eq(DR.db.stats.rides, 3, "stats")
-		eq(DR.db.bell.name, "Wuber Rocks", "bell")
+		eq(DR.db.bell.name, "Wappi Rocks", "bell")
 		eq(DR.db.button.key, "F5", "key")
 		-- twice changes nothing
 		DR.db.imported = nil
@@ -2503,7 +2503,7 @@ do
 		ok(DR.db.imported, "imported while locked")
 		eq(DR.SetOpen(true), false, "can't open")
 		w:advance(20)
-		eq(#wuberT(w), 0, "no WUBERT")
+		eq(#wappiT(w), 0, "no WAPPIT")
 		clean(w)
 	end)
 
@@ -2704,7 +2704,7 @@ do
 		clean(w)
 	end)
 
-	test("public: wtb summon uc in Trade while in Undercity -> request; [Wuber] line ignored", function()
+	test("public: wtb summon uc in Trade while in Undercity -> request; [Wappi] line ignored", function()
 		local w = H.NewWorld()
 		local a = w:addClient(ANITA, { spot = "Undercity", class = "WARLOCK", allowMissing = true })
 		local A = a.W.Drive
@@ -2712,7 +2712,7 @@ do
 		A.SetOpen(true)
 		eq(A.PublicWant("wtb summon uc"), "match", "match")
 		eq(A.PublicWant("WTS summons to UC"), nil, "seller")
-		eq(A.PublicWant("[Wuber] Summons to Undercity 50s - I'm a Wuber driver"), nil, "advert")
+		eq(A.PublicWant("[Wappi] Summons to Undercity 50s - I'm a Wappi driver"), nil, "advert")
 		eq(A.PublicWant("lf sumon to ratcet"), "elsewhere", "typos elsewhere")
 		w:addBot("Dan Miller", { spot = "Orgrimmar" })
 		a:chatEvent("CHAT_MSG_CHANNEL", "wtb summon uc", "Dan Miller", "", "2. Trade - City", "", "", 0, 2, "Trade - City")
@@ -2812,7 +2812,7 @@ do
 		ok(t >= 9, "templates arrived: " .. t)
 		for _, c in ipairs(cs) do eq(c.throttled or 0, 0, c.player.name .. " throttled") end
 		local d = 0
-		for _, e in ipairs(w.addonLog) do if e.prefix == "WUBER" and e.text:match("^D~") then d = d + 1 end end
+		for _, e in ipairs(w.addonLog) do if e.prefix == "WAPPI" and e.text:match("^D~") then d = d + 1 end end
 		ok(d > 0, "beacons flowed")
 		clean(w)
 	end)
@@ -2914,7 +2914,7 @@ test("scenario 3: a solo Warlock with a Mage and a Priest helper: offers, portal
 	DRof(mage).AnswerOffer(ANITA, true)
 	DRof(priest).AnswerOffer(ANITA, true)
 	w:advance(3)
-	ok(#wubert(w, "CRW", ANITA) >= 1, "CRW sent")
+	ok(#wappit(w, "CRW", ANITA) >= 1, "CRW sent")
 	ok(DRof(mage).IsCrewKey("anita lift") and DRof(priest).IsCrewKey("anita lift"), "both trust the captain")
 	eq(DRof(mage).Role(), "helper")
 	DRof(lock).SetOpen(true)
@@ -2931,14 +2931,14 @@ test("scenario 3: a solo Warlock with a Mage and a Priest helper: offers, portal
 	w:clickPortal(priest)
 	w:advance(1.5)
 	eq(state(lock, "Dan Moss"), "waiting", "the helpers' HELP ended the cast as ok")
-	mage.env.C_ChatInfo.SendAddonMessage("WUBERT", "CFG~1~1~1~10~1~auto~", "PARTY")
+	mage.env.C_ChatInfo.SendAddonMessage("WAPPIT", "CFG~1~1~1~10~1~auto~", "PARTY")
 	w:advance(1)
 	eq(lock.W.Char().price, FARE, "a helper's forged CFG (1c) is ignored")
 	w:addClient("Ned Stranger", { spot = SPOT, class = "MAGE" })
 	clean(w)
 end)
 
-test("scenario 4: a helper without Wuber ('Add anyway'): held 3 s -> summon sent; let go at 1 s -> back to joined", function()
+test("scenario 4: a helper without Wappi ('Add anyway'): held 3 s -> summon sent; let go at 1 s -> back to joined", function()
 	local w = newWorld()
 	local lock = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK" })
 	w:addBot("Bob Helper", { spot = SPOT })
@@ -3023,7 +3023,7 @@ test("scenario 7: payment typed by the rider: exact, over (tip logged), under th
 	clean(w)
 end)
 
-test("scenario 8: non-payer auto-block: every crew window, refuse once in 10 min, a Wuber R gets N blocked, Undo unblocks", function()
+test("scenario 8: non-payer auto-block: every crew window, refuse once in 10 min, a Wappi R gets N blocked, Undo unblocks", function()
 	local w, ana, bea, cal = team()
 	local r = rider(w)
 	w:advance(15)
@@ -3037,7 +3037,7 @@ test("scenario 8: non-payer auto-block: every crew window, refuse once in 10 min
 	w:tradeCancel(r.player)
 	w:leave(TESTCHAR)
 	w:advance(3 + DRof(ana).OWING_GRACE) -- (REVIEW-2.0 #1: decided after the grace, by one window)
-	for _, c in ipairs({ ana, bea, cal }) do ok(DRof(c).BlockEntry("wuber testcharacter"), c.player.name .. ": blocked") end
+	for _, c in ipairs({ ana, bea, cal }) do ok(DRof(c).BlockEntry("wappi testcharacter"), c.player.name .. ": blocked") end
 	local n, args = fired(ana, "DRIVE_BLOCKED")
 	ok(n >= 1 and args[3], "a toast with Undo (auto)")
 	r.W.ride = nil
@@ -3047,13 +3047,13 @@ test("scenario 8: non-payer auto-block: every crew window, refuse once in 10 min
 	ok(nn and fields(nn)[4] == "blocked", "N blocked")
 	DRof(ana).Unblacklist(TESTCHAR)
 	w:advance(2)
-	for _, c in ipairs({ ana, bea, cal }) do eq(DRof(c).BlockEntry("wuber testcharacter"), nil, c.player.name .. ": Undo everywhere") end
+	for _, c in ipairs({ ana, bea, cal }) do eq(DRof(c).BlockEntry("wappi testcharacter"), nil, c.player.name .. ": Undo everywhere") end
 	clean(w)
 end)
 
 test("scenario 9: an old (1.0) rider rides with a 2.0 crew; the away guard pauses an idle driver", function()
 	local w, ana, bea, cal = team()
-	local old = rider(w, "Olly Old", { addonDirs = { Wuber = H.ADDONS.Wuber1 }, roundOne = true })
+	local old = rider(w, "Olly Old", { addonDirs = { Wappi = H.ADDONS.Wappi1 }, roundOne = true })
 	w:advance(20)
 	ok(old.W.drivers["ana smith"], "the 1.0 rider sees the crew")
 	ok(old.W.RequestRide("ana smith"), "and books")
@@ -3073,7 +3073,7 @@ test("scenario 9: an old (1.0) rider rides with a 2.0 crew; the away guard pause
 	clean(w)
 end)
 
-test("scenario 10: Advertise: the click posts one [Wuber] line; a second inside 15 min posts nothing; spam refused", function()
+test("scenario 10: Advertise: the click posts one [Wappi] line; a second inside 15 min posts nothing; spam refused", function()
 	local w = newWorld()
 	local d = w:addClient(ANITA, { spot = "Orgrimmar", class = "WARLOCK" })
 	w:advance(15)
@@ -3090,7 +3090,7 @@ test("scenario 10: Advertise: the click posts one [Wuber] line; a second inside 
 	local posts = {}
 	for _, p in ipairs(w.chatPosts or {}) do if p.from == ANITA then posts[#posts + 1] = p end end
 	eq(#posts, 1, "one line")
-	ok(posts[1].text:find("^%[Wuber%]"), posts[1].text)
+	ok(posts[1].text:find("^%[Wappi%]"), posts[1].text)
 	eq(posts[1].how, "macro", "by the secure click")
 	d:clickOn(adv)
 	w:advance(1)
@@ -3105,8 +3105,8 @@ end)
 
 test("scenario 12: the alert character survives a /reload and rings once per event across three windows", function()
 	local w, ana, bea, cal = team()
-	local wub = w:addClient(WUBER, { spot = "Orgrimmar", class = "MAGE" })
-	for _, c in ipairs({ ana, bea, cal }) do slash(c, "bell " .. WUBER) end
+	local wub = w:addClient(WAPPI, { spot = "Orgrimmar", class = "MAGE" })
+	for _, c in ipairs({ ana, bea, cal }) do slash(c, "bell " .. WAPPI) end
 	w:advance(3)
 	wub = w:reload(wub)
 	w:advance(2)
@@ -3114,7 +3114,7 @@ test("scenario 12: the alert character survives a /reload and rings once per eve
 	w:advance(3)
 	local n = alertCount(wub)
 	ok(n >= 1, "alerts arrive after the reload")
-	ok(wub.env.WuberBell and wub.env.WuberBell:IsShown(), "the banner")
+	ok(wub.env.WappiBell and wub.env.WappiBell:IsShown(), "the banner")
 	clean(w)
 end)
 
@@ -3166,7 +3166,7 @@ test("scenario 13: earnings: rides over two days and hours -> LogTotals, Hours, 
 	clean(w)
 end)
 
-test("scenario 13b: the heatmap tool reads WuberDB and RitualRidesDB without double counting (node tests/heatmap.test.js)", function()
+test("scenario 13b: the heatmap tool reads WappiDB and RitualRidesDB without double counting (node tests/heatmap.test.js)", function()
 	-- (no "cd &&" or "$?": node runs the file by its path; it prints RESULT: OK only
 	-- when every check passed)
 	local p = io.popen('node "' .. T.dir .. '/heatmap.test.js" 2>&1')
@@ -3181,7 +3181,7 @@ test("scenario 14: migration and lock: RR 1.4.1 drives and the engine waits; the
 	T.assertLocked(c)
 	ok(DRof(c).db.imported, "the import ran while locked")
 	eq(c.W.Char().price, 50000, "price copied")
-	ok(c.RR and c.W.provider, "RR 1.4.1 is the driver through WuberAPI")
+	ok(c.RR and c.W.provider, "RR 1.4.1 is the driver through WappiAPI")
 	c.W.Char().wizard = true
 	c.W.db.coach = true -- (the first-open tips would sit over the tab bar)
 	c.W.Driver.Toggle() -- the Drive tab (provider view + retire card)
@@ -3233,11 +3233,11 @@ test("scenario 14c: a third-party provider switches the engine off", function()
 	DRof(c).SetOpen(true)
 	w:advance(3)
 	ok(c.W.engine, "the engine drives")
-	c.env.WuberAPI.SetDriver({ name = "Other Rides", beacon = function() return nil end, onRequest = function() end })
+	c.env.WappiAPI.SetDriver({ name = "Other Rides", beacon = function() return nil end, onRequest = function() end })
 	w:advance(2)
 	eq(c.W.engine, nil, "the engine let go")
 	eq(DRof(c).Lock(), "provider")
-	eq(c.env.WuberAPI.Driving(), "provider")
+	eq(c.env.WappiAPI.Driving(), "provider")
 	clean(w)
 end)
 
@@ -3246,7 +3246,7 @@ test("scenario 15: button mechanics: macros under 255, keybind press = click, co
 		local w = H.NewWorld({ useKeyDown = keyDown })
 		local names = { ANA, BEA, CAL }
 		local cs = {}
-		for i, n in ipairs(names) do cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(n, names, ANA) } }) end
+		for i, n in ipairs(names) do cs[i] = w:addClient(n, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(n, names, ANA) } }) end
 		w:group(names)
 		w:advance(1)
 		local ana = cs[1]
@@ -3257,7 +3257,7 @@ test("scenario 15: button mechanics: macros under 255, keybind press = click, co
 		eq(ana.binding and ana.binding.key, "F5", "bound")
 		ask(w, ana, "Maximilianus Wolfeschlegel")
 		local pre = 0
-		ana.env.WuberDriveButton:HookScript("PreClick", function() pre = pre + 1 end)
+		ana.env.WappiDriveButton:HookScript("PreClick", function() pre = pre + 1 end)
 		ok(ana:pressKey("F5"), "the key clicks the button")
 		w:advance(1.5)
 		eq(state(ana, "Maximilianus Wolfeschlegel"), "summoning", "keyDown " .. tostring(keyDown) .. ": the press summoned")
@@ -3273,7 +3273,7 @@ test("scenario 15: button mechanics: macros under 255, keybind press = click, co
 	end
 end)
 
-test("scenario 17: a 40-entry blocklist and 10 templates over WUBERT never throttle WUBER beacons", function()
+test("scenario 17: a 40-entry blocklist and 10 templates over WAPPIT never throttle WAPPI beacons", function()
 	local w, ana, bea, cal = team()
 	local r = rider(w)
 	for i = 1, 40 do DRof(ana).Blacklist("Spam Er" .. string.char(96 + (i % 26) + 1) .. string.char(97 + math.floor(i / 26)), "spam") end
@@ -3281,7 +3281,7 @@ test("scenario 17: a 40-entry blocklist and 10 templates over WUBERT never throt
 	bea = w:reload(bea)
 	w:advance(90)
 	for _, c in ipairs({ ana, bea, cal }) do
-		eq((c.throttledBy or {}).WUBER or 0, 0, c.player.name .. ": WUBER never throttled")
+		eq((c.throttledBy or {}).WAPPI or 0, 0, c.player.name .. ": WAPPI never throttled")
 	end
 	ok(r.W.drivers["ana smith"], "beacons kept flowing")
 	for _, e in ipairs(w.addonLog) do ok(#e.text <= 255, "<= 255 bytes") end
@@ -3299,7 +3299,7 @@ test("scenario 18: secret values on names, money, trade money, spell ids and sen
 	ana.secrets.GetMoney = true
 	land(w)
 	ana:fire("TRADE_MONEY_CHANGED")
-	ana:fire("CHAT_MSG_ADDON", "WUBERT", "PAID~1~x~1", "PARTY", H.SECRET)
+	ana:fire("CHAT_MSG_ADDON", "WAPPIT", "PAID~1~x~1", "PARTY", H.SECRET)
 	w:advance(2)
 	clean(w)
 end)
@@ -3359,7 +3359,7 @@ test("realm names: a rider whose name arrives as Name-Realm is invited and whisp
 		r.W.RequestRide("anita lift")
 		w:advance(3)
 		last = w.invites[#w.invites].to
-		ok(last == TESTCHAR or (format == "hyphen" and last == "Wuber-TestCharacter"), format .. ": a Wuber rider's invite has no realm: " .. last)
+		ok(last == TESTCHAR or (format == "hyphen" and last == "Wappi-TestCharacter"), format .. ": a Wappi rider's invite has no realm: " .. last)
 		ok(w:player(TESTCHAR).group == w:player(ANITA).group, format .. ": the rider joined")
 		clean(w)
 	end
@@ -3430,8 +3430,8 @@ end
 -- already near that from 1.x, so they get the hard guard of 195 and are listed when over 150.)
 test("files: no function holds more than 150 locals at once; no file's top level over 195 (Lua 5.1 limit 200)", function()
 	local bad, near = {}, {}
-	for _, file in ipairs((H.tocFiles("Wuber"))) do
-		local n, where = maxLocals(H.ADDONS.Wuber .. "/" .. file)
+	for _, file in ipairs((H.tocFiles("Wappi"))) do
+		local n, where = maxLocals(H.ADDONS.Wappi .. "/" .. file)
 		local limit = where == "line 0" and 195 or 150
 		if n > limit then bad[#bad + 1] = file .. " " .. where .. ": " .. n
 		elseif n > 150 then near[#near + 1] = file .. " top level: " .. n end
@@ -3447,7 +3447,7 @@ test("files: the Ritual Rides 1.5.0 tombstone: retired, saved data only, no even
 	eq(table.concat(files, ","), "Core.lua")
 	local toc = T.readFile(H.RR_TOMBSTONE .. "/RitualRides.toc")
 	ok(toc:find("## SavedVariables: RitualRidesDB", 1, true))
-	ok(toc:find("## Title: Ritual Rides (retired - now in Wuber)", 1, true))
+	ok(toc:find("## Title: Ritual Rides (retired - now in Wappi)", 1, true))
 	ok(toc:find("## Version: 1.5.0", 1, true))
 	local w = newWorld()
 	local c = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "tombstone", saved = { RitualRides = { price = 70000 } } })
@@ -3456,7 +3456,7 @@ test("files: the Ritual Rides 1.5.0 tombstone: retired, saved data only, no even
 	for k, at in pairs(c.globalWrites) do
 		ok(not tostring(at):find("^RitualRides/") or k == "RitualRides", "the tombstone wrote " .. tostring(k))
 	end
-	eq(c.W.Char().price, 70000, "Wuber imported through it")
+	eq(c.W.Char().price, 70000, "Wappi imported through it")
 	clean(w)
 end)
 
@@ -3469,7 +3469,7 @@ do
 	-- the windows that sent a BLK naming `k`
 	local function blkSenders(w, k)
 		local out = {}
-		for _, e in ipairs(wubert(w, "BLK")) do
+		for _, e in ipairs(wappit(w, "BLK")) do
 			if fields(e)[3] == k then out[e.from] = true end
 		end
 		return out
@@ -3502,7 +3502,7 @@ do
 		-- the PAID went out ahead of the blocklist still queued
 		local paidAt, lastBlk
 		for i, e in ipairs(w.addonLog) do
-			if e.prefix == "WUBERT" and e.from == ANA then
+			if e.prefix == "WAPPIT" and e.from == ANA then
 				if e.text:find("^PAID~") and not paidAt then paidAt = i end
 				if e.text:find("^BLK~") then lastBlk = i end
 			end
@@ -3537,11 +3537,11 @@ do
 		clean(w)
 	end)
 
-	-- Ana (Warlock, the captain) and Bea (a Mage helper running Wuber) who leads the group
+	-- Ana (Warlock, the captain) and Bea (a Mage helper running Wappi) who leads the group
 	local function helperLeads()
 		local w = H.NewWorld({})
-		local savedA = { Wuber = crewSaved(ANA, { ANA, BEA }, ANA, nil, { [BEA] = "helper" }) }
-		local savedB = { Wuber = crewSaved(BEA, { ANA, BEA }, ANA) }
+		local savedA = { Wappi = crewSaved(ANA, { ANA, BEA }, ANA, nil, { [BEA] = "helper" }) }
+		local savedB = { Wappi = crewSaved(BEA, { ANA, BEA }, ANA) }
 		local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = savedA })
 		local b = w:addClient(BEA, { spot = SPOT, class = "MAGE", saved = savedB })
 		w:group({ BEA, ANA })
@@ -3571,9 +3571,9 @@ do
 		clean(w)
 	end)
 
-	test("review #2: nobody in the group can invite (a stranger leads): the beacon says paused, a Wuber R gets N busy, Readiness says why", function()
+	test("review #2: nobody in the group can invite (a stranger leads): the beacon says paused, a Wappi R gets N busy, Readiness says why", function()
 		local w = H.NewWorld({})
-		local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANA)] = { wizard = true } } } } })
+		local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = { [key(ANA)] = { wizard = true } } } } })
 		local r = rider(w)
 		w:addBot("Gus Guild", { spot = SPOT })
 		w:advance(15)
@@ -3600,15 +3600,15 @@ do
 		clean(w)
 	end)
 
-	test("review #3: the big-button key is bound only on a character where Wuber's engine runs", function()
+	test("review #3: the big-button key is bound only on a character where Wappi's engine runs", function()
 		local w = newWorld()
-		local m = w:addClient("Moe Mage", { spot = SPOT, class = "MAGE", saved = { Wuber = { drive = { button = { key = "F" } } } } })
+		local m = w:addClient("Moe Mage", { spot = SPOT, class = "MAGE", saved = { Wappi = { drive = { button = { key = "F" } } } } })
 		w:advance(2)
 		eq(DRof(m).Active(), false)
 		eq(m.binding, nil, "a Mage alt keeps its own F")
 		DRof(m).AnswerOffer(ANA, true) -- joins Ana's crew: the engine runs here now
 		w:advance(1)
-		eq(m.binding and m.binding.button, "WuberDriveButton", "a crew member: bound")
+		eq(m.binding and m.binding.button, "WappiDriveButton", "a crew member: bound")
 		DRof(m).LeaveCrew()
 		w:advance(1)
 		eq(m.binding, nil, "out of the crew: unbound again")
@@ -3616,18 +3616,18 @@ do
 		local a = w2:addClient(ANA, { spot = SPOT, class = "WARLOCK", loadRR = "1.4.1", saved = { RitualRides = { key = "F", enabled = false } } })
 		w2:advance(2)
 		eq(DRof(a).Lock(), "rr")
-		ok(not (a.binding and a.binding.button == "WuberDriveButton"), "RR 1.4.1 drives: F is not Wuber's (" .. tostring(a.binding and a.binding.button) .. ")")
+		ok(not (a.binding and a.binding.button == "WappiDriveButton"), "RR 1.4.1 drives: F is not Wappi's (" .. tostring(a.binding and a.binding.button) .. ")")
 		local w3 = newWorld()
-		local l = w3:addClient(ANITA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { drive = { button = { key = "F" } } } } })
+		local l = w3:addClient(ANITA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { drive = { button = { key = "F" } } } } })
 		w3:advance(2)
-		eq(l.binding and l.binding.button, "WuberDriveButton", "a Warlock: bound")
+		eq(l.binding and l.binding.button, "WappiDriveButton", "a Warlock: bound")
 		clean(w) clean(w2) clean(w3)
 	end)
 
 	test("review #4: 'Add anyway' and 'came with' helpers are never riders in the other crew windows", function()
 		local w = H.NewWorld({})
-		local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(ANA, { ANA, BEA }, ANA) } })
-		local b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(BEA, { ANA, BEA }, ANA) } })
+		local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(ANA, { ANA, BEA }, ANA) } })
+		local b = w:addClient(BEA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(BEA, { ANA, BEA }, ANA) } })
 		w:group({ ANA, BEA })
 		w:advance(2)
 		ok(DRof(a).SetOpen(true))
@@ -3690,7 +3690,7 @@ do
 		local d0 = c.W.db.drive
 		local rides0, copper0 = d0.stats.rides, d0.stats.copper
 		eq(#d0.log.rides, 1)
-		DRof(c).Unblacklist("Dan Miller") -- unblocked in Wuber: stays unblocked
+		DRof(c).Unblacklist("Dan Miller") -- unblocked in Wappi: stays unblocked
 		-- RR goes on driving for a while ("Later" on the retire card)
 		local rr = c.env.RitualRidesDB
 		rr.blocklist["eve long"] = { reason = "left without paying", at = "18 Nov" }
@@ -3699,17 +3699,17 @@ do
 		rr.stats.rides = rr.stats.rides + 2
 		rr.stats.copper = rr.stats.copper + 100000
 		local saved = w:logout(c)
-		local n = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "tombstone", saved = { Wuber = saved.Wuber, RitualRides = rr } })
+		local n = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "tombstone", saved = { Wappi = saved.Wappi, RitualRides = rr } })
 		local DR = DRof(n)
 		eq(DR.Lock(), nil, "retired")
 		ok(DR.BlockEntry("eve long"), "RR's new block came over")
-		eq(DR.BlockEntry("dan miller"), nil, "unblocked in Wuber stays unblocked")
+		eq(DR.BlockEntry("dan miller"), nil, "unblocked in Wappi stays unblocked")
 		eq(#n.W.db.drive.log.rides, 2, "RR's new ride line")
 		eq(n.W.db.drive.log.open["2026111820"], 45, "RR's hours")
 		eq(n.W.db.drive.stats.rides, rides0 + 2, "only the rides RR added since the import")
 		eq(n.W.db.drive.stats.copper, copper0 + 100000)
 		local saved2 = w:logout(n)
-		local n2 = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "tombstone", saved = { Wuber = saved2.Wuber, RitualRides = n.env.RitualRidesDB or rr } })
+		local n2 = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", loadRR = "tombstone", saved = { Wappi = saved2.Wappi, RitualRides = n.env.RitualRidesDB or rr } })
 		eq(n2.W.db.drive.stats.rides, rides0 + 2, "merged once")
 		eq(#n2.W.db.drive.log.rides, 2)
 		clean(w)
@@ -3753,7 +3753,7 @@ do
 
 	test("review #10: a one-part name with a node realm is one rider, invited and whispered by its name", function()
 		local w = newWorld()
-		local a = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", saved = { Wuber = { chars = { [key(ANITA)] = { wizard = true } } } } })
+		local a = w:addClient(ANITA, { spot = SPOT, class = "WARLOCK", saved = { Wappi = { chars = { [key(ANITA)] = { wizard = true } } } } })
 		eq(a.W.Key("Dan-CAMWOW EU5 Realm 5"), "dan")
 		eq(DRof(a).CleanName("Dan-CAMWOW EU5 Realm 5"), "Dan")
 		eq(a.W.Key("Ana-Smith"), "ana smith", "First-Surname is still a full name")
@@ -3778,10 +3778,10 @@ do
 		bea.env.IsSpellKnown = function(id) return id == 1120 or id == 698 end
 		bea:fire("UNIT_SPELLCAST_CHANNEL_START", "player", "Drain-1", 1120)
 		w:advance(1)
-		eq(#wubert(w, "HELP", BEA), 0, "Drain Soul is not a click on the portal")
+		eq(#wappit(w, "HELP", BEA), 0, "Drain Soul is not a click on the portal")
 		ok(w:clickPortal(bea))
 		w:advance(1)
-		eq(#wubert(w, "HELP", BEA), 1, "the portal click is")
+		eq(#wappit(w, "HELP", BEA), 1, "the portal click is")
 		ok(w:clickPortal(cal))
 		w:advance(2)
 		clean(w)

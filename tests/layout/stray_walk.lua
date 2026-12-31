@@ -7,12 +7,12 @@ local H, E, Stray, root = ...
 local Walk = {}
 
 local function client(name, class, more)
-	E.tag({ Wuber = H.ADDONS.Wuber })
+	E.tag({ Wappi = H.ADDONS.Wappi })
 	local TL = dofile(root .. "/tools/preview/textlayout.lua")
 	TL.PX, TL.SNAP, TL.SIZE_SNAP = 1080 / 768, "round", "round"
 	H.textMetrics = TL
 	local w = H.NewWorld({})
-	local c = w:addClient(name, { spot = "Orgrimmar", class = class, money = 100000, addons = { "Wuber" }, screenW = 768 / 1080 * 1920, screenH = 768, physW = 1920, physH = 1080 })
+	local c = w:addClient(name, { spot = "Orgrimmar", class = class, money = 100000, addons = { "Wappi" }, screenW = 768 / 1080 * 1920, screenH = 768, physW = 1920, physH = 1080 })
 	w:advance(15)
 	local W = c.W
 	W.db.coach, W.db.sizeAsked = true, true
@@ -89,7 +89,7 @@ function WALKS.driver()
 		{ "the Drive page", function() UI.Toggle(true) UI.SelectTab("Drive") end },
 		{ "Trips", function() UI.SelectTab("Trips") end, function() UI.SelectTab("Drive") end },
 		{ "Settings", function() UI.OpenSettings() end, function() UI.CloseSettings() end },
-		{ "a sheet", function() c:slash("/wuber bug") end, function() c.env.WuberSheet1:Close() end },
+		{ "a sheet", function() c:slash("/wappi bug") end, function() c.env.WappiSheet1:Close() end },
 		{ "the driver's window shut", function() UI.Toggle(false) end, function() UI.Toggle(true) end },
 	}
 end
@@ -114,7 +114,7 @@ function Walk.run(note, only)
 					return judge(client, drawn)
 				end
 				Stray.walk(w, c, steps, function(where, hits) note(name .. ": " .. where, hits) end)
-				if #(c.W.errorLog or {}) > 0 then error("Wuber caught an error in " .. c.W.errorLog[1].where .. ": " .. c.W.errorLog[1].text, 0) end
+				if #(c.W.errorLog or {}) > 0 then error("Wappi caught an error in " .. c.W.errorLog[1].where .. ": " .. c.W.errorLog[1].text, 0) end
 			end)
 			Stray.judge = judge
 			if not ok then wrong[#wrong + 1] = name .. " (" .. tostring(at) .. "): " .. tostring(err) end

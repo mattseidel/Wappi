@@ -41,7 +41,7 @@ return {
 		{ id = "crew_left", title = "open, a clicker left: no advert", data = { auto = "crew", advert = "crew", plan = CREW }, shows = { { "Paused: crew not complete", anywhere = true }, "Stop driving", "Pause", "Advertise" } },
 		{ id = "last", title = "last ride, five riders to go", data = { last = 5, next = DAN, plan = SUMMON, advert = "wait" }, shows = { "Last ride: %d riders to go", { "Summon %s", anywhere = true }, "Skip", "Stop driving" } },
 		{ id = "clock", title = "open for 15 minutes after a raid, 13 left", data = { left = 13 }, shows = { { "Open · waiting for riders", anywhere = true }, "Stop driving", "Pause" } },
-		{ id = "hour", title = "WUBER HOUR in the fare", data = { hour = true, price = 6700 }, shows = { { "Open · waiting for riders", anywhere = true }, { "WUBER HOUR", part = true }, "Stop driving", "Pause" } },
+		{ id = "hour", title = "WAPPI HOUR in the fare", data = { hour = true, price = 6700 }, shows = { { "Open · waiting for riders", anywhere = true }, { "WAPPI HOUR", part = true }, "Stop driving", "Pause" } },
 		{ id = "advert_due", title = "an advert is due", data = { advert = "due" }, shows = { { "Open · waiting for riders", anywhere = true }, "Advertise!", "Stop driving", "Pause" } },
 		{ id = "advert_no", title = "in no channel an advert can go to", views = FOLDED, data = { advert = "channel" }, shows = { { "Open · waiting for riders", anywhere = true }, "No channel", "Stop driving", "Pause" } },
 		{ id = "advert_spam", title = "the driver's own line was refused", views = FOLDED, data = { advert = "spam" }, shows = { { "Open · waiting for riders", anywhere = true }, "Advertise", "Stop driving", "Pause" } },

@@ -3,14 +3,14 @@
 -- whole sweep.
 --   done_unpaid_mail  the rider's Done screen of a ride that ended unpaid after arriving (the lab's done_unpaid), with the
 --                     longest line the card can get: "Still owe the fare? Send 123g 45s 67c to Wolfgangbert Longsurname by
---                     mail, subject Wuber."
+--                     mail, subject Wappi."
 --   customers_mail    the driver's Customers screen (the lab's customers): every customer's line under the name ends
 --                     with the longest note "Mail seen: 123g 45s 67c from Wolfgangbert, 21 Nov."
 -- The stubs are the tour's own shot stubs (L.PhotoKit): L.PhotoReset puts everything back before the next screen.
 -- Returns install(L, W): adds the screens, returns the ids it added.
 local X = {}
 
-X.LINE = "Still owe the fare? Send 123g 45s 67c to Wolfgangbert Longsurname by mail, subject Wuber."
+X.LINE = "Still owe the fare? Send 123g 45s 67c to Wolfgangbert Longsurname by mail, subject Wappi."
 X.NOTE = "Mail seen: 123g 45s 67c from Wolfgangbert, 21 Nov."
 
 function X.install(L, W)
@@ -21,7 +21,7 @@ function X.install(L, W)
 		return added
 	end
 	-- the longest line in the client's own words (English: X.LINE, byte for byte)
-	local LINE = W.L["Still owe the fare?"] .. " " .. W.Lf("Send %s to %s by mail, subject %s.", W.Money(1234567), "Wolfgangbert Longsurname", "Wuber")
+	local LINE = W.L["Still owe the fare?"] .. " " .. W.Lf("Send %s to %s by mail, subject %s.", W.Money(1234567), "Wolfgangbert Longsurname", "Wappi")
 	local K = L.PhotoKit
 	local function shotStub(tbl, key, value)
 		local t = K and type(K.tour) == "function" and K.tour()

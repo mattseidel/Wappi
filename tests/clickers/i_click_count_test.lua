@@ -43,7 +43,7 @@ test("click count: saved clicks of 2.9 count on: a medal they reach is marked wi
 	-- (n: the clicks for Warlocks from the board, which the medals of 2.9 read; all: every click)
 	for _, saved in ipairs({ { n = 12, via = {} }, { n = 0, all = 12, via = { ["old warlock"] = 1 } } }) do
 		local w = T.newWorld()
-		local d = w:addClient(DAN, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = { clicker = saved, milestones = {} } } })
+		local d = w:addClient(DAN, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = { clicker = saved, milestones = {} } } })
 		local told = 0
 		d.W.Listen("MILESTONE", function() told = told + 1 end)
 		T.settle(w)

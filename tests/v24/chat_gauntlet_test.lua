@@ -1,11 +1,11 @@
--- Wuber 2.4, p1 b: chat gauntlet tests proving never-invite and unclear lines are never invited by themselves, and measuring whisper recall. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, p1 b: chat gauntlet tests proving never-invite and unclear lines are never invited by themselves, and measuring whisper recall. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 -- (the lead, after the cross-marking) A label was given for the line IN ITS OWN CHANNEL. A never-invite line must
 -- never be invited anywhere. An unclear line is tried where its doubt holds: a whisper as a whisper, a public line
 -- (say, yell, trade, general, lfg, world) in public chat. An unclear line from party, guild or raid chat is unclear
--- BECAUSE of that channel ("need a summon to sw" among guild mates), and Wuber does not read those channels for
+-- BECAUSE of that channel ("need a summon to sw" among guild mates), and Wappi does not read those channels for
 -- buyers, so it is not replayed elsewhere. The author's own lines and the real lines are always tried both ways.
 local GROUP_CHAT = { party = true, guild = true, raid = true }
 -- (the maintainer, 24 Dec 2026) a WHISPER that is nothing but one of these is a clear request from version 3 on, also with a "?"
@@ -45,7 +45,7 @@ local ALL_PLACES = {
 	"Thorium Point", "Chillwind Camp", "Aerie Peak", "Revantusk Village",
 }
 
-local PR_DIET = os.getenv("WUBER_PR_DIET") == "1"
+local PR_DIET = os.getenv("WAPPI_PR_DIET") == "1"
 
 local cachedFixture
 local function loadFixture()
@@ -115,7 +115,7 @@ local function checkAndRemove(w, DR, sender, beforeInv)
 	return invited, c ~= nil
 end
 
-local reportPath = os.getenv("WUBER_GAUNTLET_REPORT")
+local reportPath = os.getenv("WAPPI_GAUNTLET_REPORT")
 local reportStarted = false
 local reportStats = { wrongWhisper = 0, wrongPublic = 0 }
 
@@ -393,7 +393,7 @@ test("v24 gauntlet: lines marked invite are invited when whispered (recall)", fu
 	writeReport(reportLines)
 	ok(total > 0, "gauntlet fixture has invite lines")
 	if PR_DIET then
-		print(string.format("[WUBER_PR_DIET=1] whisper recall %.1f%% (%d/%d); skipping full-corpus floor %.1f%%",
+		print(string.format("[WAPPI_PR_DIET=1] whisper recall %.1f%% (%d/%d); skipping full-corpus floor %.1f%%",
 			recallRounded, invited, total, RECALL_FLOOR))
 	else
 		ok(
@@ -451,7 +451,7 @@ local ORG_WORDS = { "orgrimmar", "org", "og", "orgri", "ogri", "orgrimar", "orgi
 
 -- (the lead, after the first run) The same rule as for invites (see applies above): a label belongs to a line in ITS OWN
 -- channel. An unclear line from party, guild or raid chat ("need a summon to sw" among guild mates) is unclear BECAUSE
--- of that channel. Wuber does not read those channels, so such a line can never get a reply there; said in Trade the
+-- of that channel. Wappi does not read those channels, so such a line can never get a reply there; said in Trade the
 -- same words are a plain request. So those lines are not replayed as public lines. Every never-invite line, every
 -- unclear line from a whisper or a public channel, the author's lines and the real lines are replayed, always.
 local function replayable(item)
@@ -462,7 +462,7 @@ end
 
 -- (the lead) A driver's place is where they stand: one world per city the fake game knows, so that a line asking for
 -- any of them meets a driver who serves it. words: the TEST's own list of how that place is written (whole words,
--- lower case, after every non-letter became a space), kept apart from Wuber's list on purpose. A reply to a line
+-- lower case, after every non-letter became a space), kept apart from Wappi's list on purpose. A reply to a line
 -- marked invite that this list does not know fails the test: the lead reads the line and adds the spelling only
 -- if it truly asks for that place (so far: "thunder bluf", "ironforgee", "boty bay").
 local REPLY_SPOTS = {
@@ -662,7 +662,7 @@ test("v24 gauntlet: a reply whisper goes only to lines marked invite (a driver w
 	eq(#wrong, 0, #wrong == 0 and "no wrong reply whispers" or formatWrongReply(wrong))
 	ok(total > 0, "gauntlet fixture has public invite lines")
 	if PR_DIET then
-		print(string.format("[WUBER_PR_DIET=1] reply recall %.1f%% (%d/%d); skipping full-corpus floor %.1f%%",
+		print(string.format("[WAPPI_PR_DIET=1] reply recall %.1f%% (%d/%d); skipping full-corpus floor %.1f%%",
 			recallRounded, replied, total, REPLY_RECALL_FLOOR))
 	else
 		ok(
@@ -761,7 +761,7 @@ for _, S in ipairs(REPLY_SPOTS) do
 		writeReport(reportLines)
 		eq(#wrong, 0, #wrong == 0 and ("no wrong reply whispers in " .. spot) or formatWrongReply(wrong))
 		if PR_DIET then
-			print(string.format("[WUBER_PR_DIET=1] %s: %d right replies; skipping full-corpus per-city count >= 1", spot, replied))
+			print(string.format("[WAPPI_PR_DIET=1] %s: %d right replies; skipping full-corpus per-city count >= 1", spot, replied))
 		else
 			ok(replied >= 1, "at least one line that asks for " .. spot .. " got a reply")
 		end

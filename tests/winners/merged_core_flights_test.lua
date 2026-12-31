@@ -18,7 +18,7 @@ test("breakit Core.Flights: a first flight time is saved for a new route (2 case
 	    T.settle(w)
 	    local t = r.W.FLY.SetOwnTime("H", "orgrimmar", C[1], 95)
 	    eq(t, 95, C[2])
-	    local e = r.env.WuberDB.flights[C[3]]
+	    local e = r.env.WappiDB.flights[C[3]]
 	    ok(type(e) == "table", C[4])
 	    eq(e.t, 95, "the saved time is 95 seconds")
 	    T.clean(w)

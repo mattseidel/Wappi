@@ -1,7 +1,7 @@
 -- r3 D: a flight-map price tag never lies over another flight point's ring or over another tag.
 -- The hunt's layout check named the tag "75s" under a pin's aura (Pins.lua aura frame, 38 x 38) when flight points sit close.
 -- Promise: whatever the price width ("50s", "75s", "2g 50s") and however close the points, no shown tag meets any shown
--- ring or any other shown tag, and a tag stays clear of Wuber's window (r49 D).
+-- ring or any other shown tag, and a tag stays clear of Wappi's window (r49 D).
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 

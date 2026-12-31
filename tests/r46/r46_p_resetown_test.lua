@@ -30,7 +30,7 @@ test("r46 p: HUNT-15 Reset stats says the totals here come from the hour-by-hour
 	w:advance(1)
 	local e = W.UI.drive.screens.earnings
 	local tip = tipOf(a, e.reset)
-	ok(tip:find("Sets the counters of /wuber drive stats and of this session back to zero (click twice). The totals here come from the hour-by-hour log, which stays.", 1, true), "the tooltip: " .. tip)
+	ok(tip:find("Sets the counters of /wappi drive stats and of this session back to zero (click twice). The totals here come from the hour-by-hour log, which stays.", 1, true), "the tooltip: " .. tip)
 	ok(not tip:find("ride and gold counters", 1, true), "the old words are gone")
 	local before = e.numbers.cells.gold.words:GetText()
 	-- the player scrolls down to the foot of Earnings

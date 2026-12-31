@@ -1,4 +1,4 @@
--- The same messages as main: raid summons. A raid of 20 with two Warlocks and a raider who has Wuber: asked in raid chat
+-- The same messages as main: raid summons. A raid of 20 with two Warlocks and a raider who has Wappi: asked in raid chat
 -- and by the click, moved to the top (RT), claimed, channelled (CH), arrived, cancelled, paused, back to selling.
 -- Side by side: tests/lib/twin.lua. Loaded by tests/run.lua with its table T.
 local T = ...
@@ -73,11 +73,11 @@ X.same("raid summons: asked in chat and by the click, moved to the top, two Warl
 	w:advance(3)
 	P.portal(w, "Raider Rj", "Raider Rk")
 	-- the second Warlock reloads now: the list is told again, with who is being summoned
-	local told = #X.sent(w, DRUID, "WUBERT", "RA") + #X.sent(w, T.CAL, "WUBERT", "RA")
+	local told = #X.sent(w, DRUID, "WAPPIT", "RA") + #X.sent(w, T.CAL, "WAPPIT", "RA")
 	w:reload(bea)
 	bea = w:player(T.BEA).client
 	w:advance(6)
-	ok(#X.sent(w, DRUID, "WUBERT", "RA") + #X.sent(w, T.CAL, "WUBERT", "RA") > told, "the list again")
+	ok(#X.sent(w, DRUID, "WAPPIT", "RA") + #X.sent(w, T.CAL, "WAPPIT", "RA") > told, "the list again")
 	eq(queue(bea), queue(cal), "the same list in both windows")
 	local other = castAny(bea)
 	ok(other ~= RAY and other ~= "Raider Rb", "somebody else: " .. other)
@@ -101,4 +101,4 @@ X.same("raid summons: asked in chat and by the click, moved to the top, two Warl
 	w:advance(5)
 	ok(DD.SetMode("sell"), "back to selling")
 	P.idle(w, 20)
-end, "WUBERT.HI, WUBERT.CFG 2, WUBERT.RA 3, WUBERT.RT, WUBERT.RQ, WUBERT.CAST 2, WUBERT.CH 2, WUBERT.END 2, WUBERT.RD, WUBERT.PAU 2")
+end, "WAPPIT.HI, WAPPIT.CFG 2, WAPPIT.RA 3, WAPPIT.RT, WAPPIT.RQ, WAPPIT.CAST 2, WAPPIT.CH 2, WAPPIT.END 2, WAPPIT.RD, WAPPIT.PAU 2")

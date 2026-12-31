@@ -20,7 +20,7 @@ test("v3 cards: the early bird's card and the Helper's address keep the usual ro
 	W.drivers["mia runner"] = { key = "mia runner", name = "Mia Runner", dest = "Crossroads", price = 15000, state = "open", team = 3, seats = 4, mapID = 1413, x = 0.5, y = 0.5, heard = c.env.GetTime() }
 	w:openTaxiMap(c, { { name = "Orgrimmar, Durotar", type = "CURRENT", x = 0.63, y = 0.56 }, { name = "Crossroads, The Barrens", type = "REACHABLE", cost = 60, x = 0.55, y = 0.46 } })
 	w:advance(3)
-	local bird = c.env.WuberBirdCard
+	local bird = c.env.WappiBirdCard
 	ok(bird and H.visible(bird), "control: the early bird is up")
 	near(H.rect(bird.head).b - top(H.rect(bird.book)), want, "the early bird")
 	T.clean(w)

@@ -7,13 +7,13 @@
 -- (index 1, 2, ... among those the filter keeps), and each test goes to exactly one shard:
 --   * a full run (no filter) balances by the CPU seconds each test took last time: the longest
 --     first, each to the shard with the least so far, from the COMMITTED tests/fixtures/test-times.txt
---     only (or the file --times= or WUBER_PLAN_TIMES names); never from tests/out/times.txt, a leftover of some
+--     only (or the file --times= or WAPPI_PLAN_TIMES names); never from tests/out/times.txt, a leftover of some
 --     earlier run that would give each tree its own plan. Every join still WRITES tests/out/times.txt,
 --     so a person can copy it into the fixtures on purpose; a test not in the file goes round robin
 --   * a filtered run, or no times file: round robin, the test with index i to shard (i - 1) % N + 1
 -- Every shard reads the same file and makes the same plan. A skipped test still counts for
 -- "name #2" in the transcript and drops the worlds made for it, as the serial run does.
--- One test (drive.book's "Get Wuber", about 2 minutes) is the floor of a split run's time.
+-- One test (drive.book's "Get Wappi", about 2 minutes) is the floor of a split run's time.
 --
 -- A shard writes only its own files (no two processes write the same one):
 --   tests/out/transcript.K-of-N.txt  its tests' transcript records (with a transcript flag)
@@ -75,9 +75,9 @@ local function readTimes(path)
 	return #list > 0 and list or nil
 end
 
--- the times a full run plans by: the committed fixture (or WUBER_PLAN_TIMES), never tests/out/times.txt
+-- the times a full run plans by: the committed fixture (or WAPPI_PLAN_TIMES), never tests/out/times.txt
 local function timesPath(dir)
-	local env = os.getenv("WUBER_PLAN_TIMES")
+	local env = os.getenv("WAPPI_PLAN_TIMES")
 	if env and env ~= "" then return env end
 	return dir .. "/fixtures/test-times.txt"
 end
@@ -316,7 +316,7 @@ function SH.join(self, dir, H, transcript, say)
 
 	-- the times the next full run balances by: this run's, then (a filtered run only) the older file's for
 	-- tests not run. A full run ran every test there is, so an older entry it did not run is a test that was
-	-- removed or renamed: kept, it would still get a shard to itself (the split "Get Wuber", 146 s, left
+	-- removed or renamed: kept, it would still get a shard to itself (the split "Get Wappi", 146 s, left
 	-- shard 1 empty in the speed round)
 	local old = readTimes(oldTimesPath(dir)) or {}
 	local have, lines = {}, {}

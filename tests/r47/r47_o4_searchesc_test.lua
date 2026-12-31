@@ -4,7 +4,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 test("r47 o4: AUD-204 audit C34r-3: click Settings search, press Esc without typing: the placeholder comes back", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = false } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = false } } })
 	w:advance(2)
 	local UI = c.W.UI
 	UI.Toggle(true)

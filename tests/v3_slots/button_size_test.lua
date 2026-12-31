@@ -25,7 +25,7 @@ local NAMES = { "Dan Miller", "Eve Long", "Fay Short", "Gus Brown", "Hal Green",
 
 test("button size: the console, closed (nothing over its riders), is never higher than it says for the riders it lists, and never narrower", function()
 	local w, d, W = driver()
-	local DR, D, m = W.Drive, W.Driver, d.env.WuberDriveMini
+	local DR, D, m = W.Drive, W.Driver, d.env.WappiDriveMini
 	local wide, tall, most = D.MiniSize()
 	eq(most, 4, "it lists four riders at most")
 	local realRows, realSorted, realOpen = DR.Button.MiniRows, DR.Sorted, DR.IsOpen
@@ -86,8 +86,8 @@ test("button size: without the console's file the button still stands on the scr
 	W.Driver.MiniSize = nil
 	W.Drive.Button.Dock(nil)
 	w:advance(2)
-	local r, u = H.rect(d.env.WuberDriveButton), H.rect(d.env.UIParent)
-	ok(d.env.WuberDriveButton:IsVisible() and r.l >= -1 and r.b >= -1 and r.l + r.w <= u.w + 1 and r.b + r.h <= u.h + 1, "on the screen")
+	local r, u = H.rect(d.env.WappiDriveButton), H.rect(d.env.UIParent)
+	ok(d.env.WappiDriveButton:IsVisible() and r.l >= -1 and r.b >= -1 and r.l + r.w <= u.w + 1 and r.b + r.h <= u.h + 1, "on the screen")
 	W.Driver.MiniSize = real
 	T.clean(w)
 end)

@@ -7,7 +7,7 @@ local function setup(state, birdTip)
 	w:advance(15)
 	local W = r.W
 	W.drivers = W.drivers or {}
-	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wuber", heard = r.env.GetTime() }
+	W.drivers["anita lift"] = { name = "Anita Lift", key = "anita lift", dest = "Orgrimmar", price = 5000, state = "open", team = 3, service = "Wappi", heard = r.env.GetTime() }
 	if birdTip ~= nil then W.db.birdTip = birdTip end
 	if state then W.ride = { id = "gJBrSi", state = state, driver = "anita lift", driverKey = "anita lift", dest = "Orgrimmar", price = 5000 } end
 	return w, r, W

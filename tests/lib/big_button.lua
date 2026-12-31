@@ -14,7 +14,7 @@ local MAPS = {
 	{ "the map at FULLSCREEN_DIALOG 10000", "FULLSCREEN_DIALOG", 10000 }, -- (raised to the top: seen in the game, 2.9.5)
 }
 
--- the map m, open; beside: a small map at the left edge, clear of Wuber's window (else it lies over the window, as large as the screen)
+-- the map m, open; beside: a small map at the left edge, clear of Wappi's window (else it lies over the window, as large as the screen)
 local function openMap(c, m, beside)
 	local map, up = c.env.WorldMapFrame, c.env.UIParent
 	if beside then
@@ -55,7 +55,7 @@ local function setup(m, mapFirst, beside)
 			w:advance(1.5)
 		end
 	end
-	local big, slot = d.env.WuberDriveButton, W.Driver.ui.console.slot
+	local big, slot = d.env.WappiDriveButton, W.Driver.ui.console.slot
 	local S = { w = w, d = d, W = W, big = big, slot = slot }
 	function S.tab(name) W.UI.SelectTab(name) w:advance(1.5) end
 	-- the Drive tab shows: the button is the thing under the mouse all over its slot

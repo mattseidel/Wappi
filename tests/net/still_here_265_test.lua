@@ -14,10 +14,10 @@ local function listed(r, list)
 	for _, d in ipairs(list) do if r.W.drivers[r.W.Key(d.player.name)] then n = n + 1 end end
 	return n
 end
-local function wuberNames(c)
+local function wappiNames(c)
 	local out = {}
 	-- (2.9.9: a stop, on which she asks once and goes, is no name she listens on; tests/v297/spread_test.lua counts those)
-	for _, ch in ipairs(c.player.channels) do if ch.name:match("^Wuber") and not ch.name:match("^WuberStop") and not ch.pending then out[#out + 1] = ch.name end end
+	for _, ch in ipairs(c.player.channels) do if ch.name:match("^Wappi") and not ch.name:match("^WappiStop") and not ch.pending then out[#out + 1] = ch.name end end
 	return out
 end
 local function forty(w)
@@ -41,7 +41,7 @@ end
 test("still here 265: a new rider and a reloaded kicked rider (question budget spent) both list nearly all of 40 open drivers within 60 s, all of them soon after, and keep them at 5 min", function()
 	-- (2.9.18: until then "all 40 within 60 s", which held for this seed and not for every second other one, 2.9.17 included: the last
 	-- one to three are past what one teller may tell, and the second teller comes with the next turn, about 70 s after the opening)
-	local w = slotWorld(tonumber(os.getenv("WUBER_STILL_SEED")) or 1)
+	local w = slotWorld(tonumber(os.getenv("WAPPI_STILL_SEED")) or 1)
 	local drivers = forty(w)
 	local r = T.rider(w, TESTCHAR)
 	r.W.UI.Show("home")
@@ -49,17 +49,17 @@ test("still here 265: a new rider and a reloaded kicked rider (question budget s
 	for _ = 1, 12 do
 		w:advance(5)
 		at60 = listed(r, drivers)
-		most = math.max(most, #wuberNames(r))
+		most = math.max(most, #wappiNames(r))
 	end
 	local low = 40
 	for i = 1, 48 do
 		w:advance(5)
 		if i >= 18 then low = math.min(low, listed(r, drivers)) end
-		most = math.max(most, #wuberNames(r))
+		most = math.max(most, #wappiNames(r))
 	end
 	ok(at60 >= 36, "at least 36 of 40 listed by 60 s (" .. at60 .. ")")
 	ok(low == 40, "all 40 from 150 s to 5 min (lowest " .. low .. ")")
-	ok(most <= 2, "at most 2 Wuber channels (" .. most .. ")")
+	ok(most <= 2, "at most 2 Wappi channels (" .. most .. ")")
 
 	-- Reload the rider in the same 40-driver world, spend her question budget, kick her off her name at +20 s
 	r = w:reload(r)
@@ -70,7 +70,7 @@ test("still here 265: a new rider and a reloaded kicked rider (question budget s
 	for _ = 1, r.W.Mod("Net.Base").NETK.Q_CAP do fb.qSent[#fb.qSent + 1] = now end
 	local kicked
 	w:after(20, function()
-		local name = wuberNames(r)[1]
+		local name = wappiNames(r)[1]
 		kicked = name ~= nil and w:kickFromChannel(name, r, { notice = true, by = "Squat Troll" })
 	end, nil, "kick")
 	local reloadedAt60 = 0
@@ -78,7 +78,7 @@ test("still here 265: a new rider and a reloaded kicked rider (question budget s
 		w:advance(5)
 		reloadedAt60 = listed(r, drivers)
 	end
-	ok(kicked, "she was kicked off her Wuber name")
+	ok(kicked, "she was kicked off her Wappi name")
 	ok(reloadedAt60 >= 32, "reloaded: at least 32 of 40 listed by 60 s (" .. reloadedAt60 .. ")")
 	w:advance(90)
 	ok(listed(r, drivers) == 40, "reloaded: all 40 listed by 150 s (" .. listed(r, drivers) .. ")")

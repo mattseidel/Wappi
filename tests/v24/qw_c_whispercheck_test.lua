@@ -1,4 +1,4 @@
--- Wuber 2.4 quick win C: before a hidden (addon) whisper to a player whose GUID is known, Net.Transport asks the game
+-- Wappi 2.4 quick win C: before a hidden (addon) whisper to a player whose GUID is known, Net.Transport asks the game
 -- C_ChatInfo.RequestCanLocalWhisperTarget(guid) and waits (at most ASK.WAIT seconds) for CAN_LOCAL_WHISPER_TARGET_RESPONSE.
 -- The fake game has that call by default (the real game has it: PF-062, answers 0 in about 0.2 s); a world made with
 -- whisperCheck = { delay = 0.2, silent = ?, wrong = ? } shapes the answer, whisperCheck = false is a game without the call
@@ -9,7 +9,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local TESTCHAR, BOB = T.TESTCHAR, "Bob Helper"
 local KEY, GUID = "bob helper", "Player-1-bob helper"
 
--- a rider (Wuber) and a bot (Bob Helper) Wuber knows the GUID of (a Drive customer record); wc: the world's whisperCheck switch
+-- a rider (Wappi) and a bot (Bob Helper) Wappi knows the GUID of (a Drive customer record); wc: the world's whisperCheck switch
 local function setup(wc, opts)
 	opts = opts or {}
 	local w = T.newWorld({ whisperCheck = wc })
@@ -25,7 +25,7 @@ end
 local function sentTo(w, who)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.prefix == "WUBER" and e.result == 0 and e.chatType == "WHISPER" and e.from == TESTCHAR and e.target and e.target:lower():gsub("%-", " ") == who then
+		if e.prefix == "WAPPI" and e.result == 0 and e.chatType == "WHISPER" and e.from == TESTCHAR and e.target and e.target:lower():gsub("%-", " ") == who then
 			out[#out + 1] = e.text
 		end
 	end
@@ -92,7 +92,7 @@ test("v24 qw c whispercheck: offline the first time: sent as before, the game's 
 	T.clean(w)
 end)
 
-test("v24 qw c whispercheck: offline after proof: nothing is sent, no line reaches the chat, Wuber reacts as it does to the game's line", function()
+test("v24 qw c whispercheck: offline after proof: nothing is sent, no line reaches the chat, Wappi reacts as it does to the game's line", function()
 	local w, r, TM = setup({ delay = 0.2 }, { offline = true })
 	r.W.SendTo(BOB, "C", "hello")
 	w:advance(3)

@@ -1,5 +1,5 @@
--- (3.0.0) The map look: a player who opens the world map with Wuber's pins on, and whose list is empty or old, looks for drivers once,
--- with far fewer questions than an opened Wuber window; and all the times when nothing may be sent. Loaded by tests/run.lua with its table T.
+-- (3.0.0) The map look: a player who opens the world map with Wappi's pins on, and whose list is empty or old, looks for drivers once,
+-- with far fewer questions than an opened Wappi window; and all the times when nothing may be sent. Loaded by tests/run.lua with its table T.
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
 local TESTCHAR = T.TESTCHAR
@@ -44,9 +44,9 @@ test("map look: opening the map alone finds the drivers within seconds", functio
 	T.clean(w)
 end)
 
--- what the rider sent since `from`: Qs, and whether they are in one of Wuber's channels
+-- what the rider sent since `from`: Qs, and whether they are in one of Wappi's channels
 local function inChannel(r)
-	for _, e in ipairs(r.player.channels) do if e.name:lower():find("^wuber") then return true end end
+	for _, e in ipairs(r.player.channels) do if e.name:lower():find("^wappi") then return true end end
 	return false
 end
 -- opens the map for `secs`, with an empty list, and gives back the questions sent

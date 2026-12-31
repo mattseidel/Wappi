@@ -17,7 +17,7 @@ local function openDriver(spot)
 	return w, a, DR
 end
 
--- guards Wuber/Drive/LineTest.lua:34 (cmp ~=->==: empty reason from Careful falls back to "not clear enough")
+-- guards Wappi/Drive/LineTest.lua:34 (cmp ~=->==: empty reason from Careful falls back to "not clear enough")
 test("mutation b19 gap linetest: empty Careful reason falls back to not clear enough", function()
 	local w, a, DR = openDriver()
 	local orig = DR.Careful
@@ -29,7 +29,7 @@ test("mutation b19 gap linetest: empty Careful reason falls back to not clear en
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/LineTest.lua:45 (cmp ~=->==: non-string input is ignored as nothing typed)
+-- guards Wappi/Drive/LineTest.lua:45 (cmp ~=->==: non-string input is ignored as nothing typed)
 test("mutation b19 gap linetest: non-string input is ignored as nothing typed", function()
 	local w, a, DR = openDriver()
 	local rNil = DR.WouldDo(nil, "public")
@@ -41,7 +41,7 @@ test("mutation b19 gap linetest: non-string input is ignored as nothing typed", 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/LineTest.lua:54 (negate if: game link in public chat is ignored)
+-- guards Wappi/Drive/LineTest.lua:54 (negate if: game link in public chat is ignored)
 test("mutation b19 gap linetest: game link in public chat is ignored", function()
 	local w, a, DR = openDriver()
 	local r = DR.WouldDo("|Hitem:1234:0|h[Sword]|h lf summon to uc", "public")
@@ -50,7 +50,7 @@ test("mutation b19 gap linetest: game link in public chat is ignored", function(
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/LineTest.lua:64 (cmp ==->~=: unclear whisper held as lead)
+-- guards Wappi/Drive/LineTest.lua:64 (cmp ==->~=: unclear whisper held as lead)
 test("mutation b19 gap linetest: unclear whisper is held as a lead", function()
 	local w, a, DR = openDriver()
 	local r = DR.WouldDo("hey are you around?", "whisper")
@@ -59,16 +59,16 @@ test("mutation b19 gap linetest: unclear whisper is held as a lead", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/LineTest.lua:65 (negate if: Wuber rider whisper line invites directly)
-test("mutation b19 gap linetest: Wuber rider whisper line invites as a Wuber request", function()
+-- guards Wappi/Drive/LineTest.lua:65 (negate if: Wappi rider whisper line invites directly)
+test("mutation b19 gap linetest: Wappi rider whisper line invites as a Wappi request", function()
 	local w, a, DR = openDriver()
 	local r = DR.WouldDo("WTB summon to Undercity for 1g", "whisper")
-	eq(r.action, "invite", "Wuber whisper line invites")
-	eq(r.reason, "a Wuber rider's request", "Wuber whisper reason")
+	eq(r.action, "invite", "Wappi whisper line invites")
+	eq(r.reason, "a Wappi rider's request", "Wappi whisper reason")
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/LineTest.lua:89 (cmp ~=->==: portal request not invited when answerPortals is off; invited when answerPortals is on even with autoReply off)
+-- guards Wappi/Drive/LineTest.lua:89 (cmp ~=->==: portal request not invited when answerPortals is off; invited when answerPortals is on even with autoReply off)
 test("mutation b19 gap linetest: portal request in public chat respects answerPortals and autoReply", function()
 	local w, a, DR = openDriver()
 	DR.opts().answerPortals = false
@@ -81,7 +81,7 @@ test("mutation b19 gap linetest: portal request in public chat respects answerPo
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/LineTest.lua:92 (cmp ==->~=: whisper for another place held as lead)
+-- guards Wappi/Drive/LineTest.lua:92 (cmp ==->~=: whisper for another place held as lead)
 test("mutation b19 gap linetest: whisper asking for another place is held as a lead", function()
 	local w, a, DR = openDriver("Undercity")
 	local r = DR.WouldDo("summon to orgrimmar please", "whisper")
@@ -90,7 +90,7 @@ test("mutation b19 gap linetest: whisper asking for another place is held as a l
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/LineTest.lua:106 (return nil: lead verdict from Careful returns lead result)
+-- guards Wappi/Drive/LineTest.lua:106 (return nil: lead verdict from Careful returns lead result)
 test("mutation b19 gap linetest: lead verdict from Careful returns lead action and reason", function()
 	local w, a, DR = openDriver()
 	local orig = DR.Careful
@@ -103,7 +103,7 @@ test("mutation b19 gap linetest: lead verdict from Careful returns lead action a
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Trust.lua:14 (nil local: Drive.Trust registers module with Net.Notes dependency)
+-- guards Wappi/Drive/Trust.lua:14 (nil local: Drive.Trust registers module with Net.Notes dependency)
 test("mutation b19 gap trust: Drive.Trust registers in W.modules depending on Net.Notes", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {})

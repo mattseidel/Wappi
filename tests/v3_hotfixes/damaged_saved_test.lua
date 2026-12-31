@@ -1,8 +1,8 @@
--- A damaged or half-empty saved file: Wuber starts, says no error, keeps what is still good, and leaves a file the game can read again.
+-- A damaged or half-empty saved file: Wappi starts, says no error, keeps what is still good, and leaves a file the game can read again.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 local ME = "anita lift"
 
 local function good()
@@ -39,7 +39,7 @@ end
 local NONE = {}
 local function starts(tag, db, broken)
 	local w = T.newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", shards = 20, saved = { Wuber = db }, savedAfterFiles = true, simple = true, allowMissing = true })
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", shards = 20, saved = { Wappi = db }, savedAfterFiles = true, simple = true, allowMissing = true })
 	T.settle(w)
 	local W = c.W
 	for _, k in ipairs(KEPT) do
@@ -54,7 +54,7 @@ local function starts(tag, db, broken)
 	eq(#W.errorLog, 0, tag .. ": " .. tostring(W.errorLog[1] and (W.errorLog[1].where .. ": " .. W.errorLog[1].text)))
 	local saved = w:logout(c)
 	T.clean(w)
-	return saved.Wuber
+	return saved.Wappi
 end
 
 test("damaged 300: a whole file starts and keeps everything (the measure of the others)", function() starts("whole", good(), {}) end)
@@ -103,13 +103,13 @@ end)
 
 test("saved file 300: a number the game could not read back is taken out at logout, and nothing else", function()
 	local w = T.newWorld()
-	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", shards = 20, saved = { Wuber = good() }, savedAfterFiles = true, simple = true })
+	local c = w:addClient("Anita Lift", { spot = "Undercity", class = "WARLOCK", shards = 20, saved = { Wappi = good() }, savedAfterFiles = true, simple = true })
 	T.settle(w)
 	local db, nan = c.W.db, math.huge - math.huge
 	db.rides[2].price, db.drive.stats.tips, db.chars[ME].shiftEndsAt = nan, math.huge, -math.huge
 	db.drive.log.open[math.huge] = 5
 	db.loop = db.rides -- (the same table twice is no trouble)
-	local saved = w:logout(c).Wuber
+	local saved = w:logout(c).Wappi
 	local function bad(t, seen, path)
 		if seen[t] then return end
 		seen[t] = true
@@ -118,7 +118,7 @@ test("saved file 300: a number the game could not read back is taken out at logo
 			if type(v) == "table" then bad(v, seen, path .. "." .. tostring(k)) end
 		end
 	end
-	bad(saved, {}, "WuberDB")
+	bad(saved, {}, "WappiDB")
 	eq(saved.rides[2].dest, "Ratchet", "the rest of that trip stays")
 	eq(#saved.rides, 5, "all trips stay")
 	eq(saved.drive.stats.copper, 90000, "the driver's totals stay")

@@ -4,7 +4,7 @@
 --      Box.fit/T.Fit fitted the button's words into a 1-unit room (floor size 11, wrap on), then a later
 --      fit set the font back to 14 without rewriting text, leaving an empty layout in real WoW.
 --   2. Unlaid-out T.SheetCard / T.Sheet (width 0 while hidden) collapsed T.MainButton's box.min
---      and wuberRoom, had no OnSizeChanged refit, never called T.RefreshTextUnder on Open(), and
+--      and wappiRoom, had no OnSizeChanged refit, never called T.RefreshTextUnder on Open(), and
 --      WhatsNew's 0.25s idle watch called layFoot() -> ClearAllPoints() unconditionally.
 --   3. Cold-start T.WatchFont() had no ARIALN baseline in probeWidth() (returning nil on 0-width
 --      cold fonts and bailing out as "ready" without polling) and never warmed Inter-Medium/Bold
@@ -147,7 +147,7 @@ test("login card words (2.9.1): the weekly recap card's main button keeps its wo
 			local w = T.newWorld()
 			local r = T.rider(w, T.TESTCHAR, {
 				spot = "Thunder Bluff", screenW = 1920, screenH = 1080,
-				saved = { Wuber = { coach = true, theme = look, glass = 20 } },
+				saved = { Wappi = { coach = true, theme = look, glass = 20 } },
 			})
 			T.settle(w)
 			-- Stop right after login delay (3s) + 1 frame, BEFORE the 0.16s fade finishes, to prove
@@ -188,7 +188,7 @@ test("login card words (2.9.1): Weekly, tip and guide cards keep readable button
 			local w = T.newWorld({ realm = H.FOUNDER_REALM })
 			local r = T.rider(w, T.TESTCHAR, {
 				spot = "Thunder Bluff", screenW = 1920, screenH = 1080,
-				saved = { Wuber = { coach = true, theme = look, glass = 20 } },
+				saved = { Wappi = { coach = true, theme = look, glass = 20 } },
 			})
 			local W = r.W
 			local Th = W.Theme
@@ -239,7 +239,7 @@ end)
 test("login card words (2.9.1): unlaid-out SheetCard, post-fade RefreshTextUnder (skip on abort), idle watch stability, OnSizeChanged, draw order, and toggles", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, theme = "arcane_plasma", glass = 20 } },
+		saved = { Wappi = { coach = true, theme = "arcane_plasma", glass = 20 } },
 	})
 	local W = r.W
 	local Th = W.Theme
@@ -289,12 +289,12 @@ test("login card words (2.9.1): unlaid-out SheetCard, post-fade RefreshTextUnder
 	ok(card and H.visible(card), "and stands")
 	local btn = card.got
 	local fs = btn.label
-	ok(fs.wuberBox and fs.wuberBox.min and fs.wuberBox.min > 100,
-		"MainButton box.min > 100 (got " .. tostring(fs.wuberBox and fs.wuberBox.min) .. ")")
-	ok(fs.wuberRoom and fs.wuberRoom > 100,
-		"MainButton wuberRoom > 100 (got " .. tostring(fs.wuberRoom) .. ")")
-	eq(fs.wuberPx, fs.wuberBase, "MainButton label stays at full base size")
-	ok(not fs.wuberWrapped, "MainButton label is not wrapped")
+	ok(fs.wappiBox and fs.wappiBox.min and fs.wappiBox.min > 100,
+		"MainButton box.min > 100 (got " .. tostring(fs.wappiBox and fs.wappiBox.min) .. ")")
+	ok(fs.wappiRoom and fs.wappiRoom > 100,
+		"MainButton wappiRoom > 100 (got " .. tostring(fs.wappiRoom) .. ")")
+	eq(fs.wappiPx, fs.wappiBase, "MainButton label stays at full base size")
+	ok(not fs.wappiWrapped, "MainButton label is not wrapped")
 
 	local hitOpen = false
 	for _, fr in ipairs(refreshed) do
@@ -361,13 +361,13 @@ test("login card words (2.9.1): unlaid-out SheetCard, post-fade RefreshTextUnder
 	-- Late resize via OnSizeChanged refits both a locked narrow pill and an unlocked caller-widened pill
 	local p = Th.Pill(r.env.UIParent, "Read more", "primary", 60, 46)
 	p:SetPoint("CENTER", r.env.UIParent, "CENTER")
-	p.label.wuberBox.locked = true
+	p.label.wappiBox.locked = true
 	p:SetLabel("Read more")
-	ok(p.label.wuberPx < p.label.wuberBase or p.label.wuberWrapped, "control: narrow locked pill collapses")
+	ok(p.label.wappiPx < p.label.wappiBase or p.label.wappiWrapped, "control: narrow locked pill collapses")
 	p:SetWidth(268)
-	ok(p.label.wuberRoom and p.label.wuberRoom > 100, "OnSizeChanged restores pill wuberRoom")
-	eq(p.label.wuberPx, p.label.wuberBase, "OnSizeChanged refits pill label to base size")
-	ok(not p.label.wuberWrapped, "OnSizeChanged clears spurious wrap")
+	ok(p.label.wappiRoom and p.label.wappiRoom > 100, "OnSizeChanged restores pill wappiRoom")
+	eq(p.label.wappiPx, p.label.wappiBase, "OnSizeChanged refits pill label to base size")
+	ok(not p.label.wappiWrapped, "OnSizeChanged clears spurious wrap")
 
 	local q = Th.Pill(r.env.UIParent, "OK", "dark", 80, 32)
 	q:SetPoint("CENTER", r.env.UIParent, "CENTER")
@@ -384,7 +384,7 @@ test("login card words (2.9.1): cold-start WatchFont warms all Inter weights and
 	w2.fontReadyAt = w2.time + 6
 	local warmed = {}
 	local r2 = T.rider(w2, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, theme = "arcane_plasma", glass = 20 } },
+		saved = { Wappi = { coach = true, theme = "arcane_plasma", glass = 20 } },
 		prepare = function(env)
 			local origCF = env.CreateFrame
 			env.CreateFrame = function(...)
@@ -430,7 +430,7 @@ test("login card words (2.9.1): cold-start WatchFont warms all Inter weights and
 	local w3 = T.newWorld()
 	w3.fontReadyAt = w3.time + 5
 	local r3 = T.rider(w3, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, theme = "arcane_plasma", glass = 20 } },
+		saved = { Wappi = { coach = true, theme = "arcane_plasma", glass = 20 } },
 		prepare = function(env)
 			local origCF = env.CreateFrame
 			env.CreateFrame = function(...)
@@ -461,7 +461,7 @@ end)
 test("login card words (2.9.1): T.SetFont GameFontNormal fallback preserves MainButton ink colour without poisoning ownColour", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, {
-		saved = { Wuber = { coach = true, theme = "arcane_plasma", glass = 20 } },
+		saved = { Wappi = { coach = true, theme = "arcane_plasma", glass = 20 } },
 	})
 	local W = r.W
 	local Th = W.Theme

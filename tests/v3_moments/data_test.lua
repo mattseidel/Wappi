@@ -6,7 +6,7 @@ local V = dofile(T.dir .. "/lib/vig.lua")
 
 local function settled(name)
 	local w = T.newWorld()
-	local c = T.rider(w, name or T.TESTCHAR, { saved = { Wuber = { coach = true, newsSeen = "99.0.0" } } })
+	local c = T.rider(w, name or T.TESTCHAR, { saved = { Wappi = { coach = true, newsSeen = "99.0.0" } } })
 	w:advance(15)
 	return w, c, c.W, c.W.Mod("UI.Moments")
 end
@@ -52,7 +52,7 @@ test("v3 moments data: a new title, the first fare", function()
 	eq(d.line, "First fare! \194\183 50s from Dan", "its line")
 	eq(d.share, 0.1, "how far to the next title")
 	eq(d.top, nil, "nothing left of the title")
-	ok(d.shareTip:find("first Wuber fare", 1, true), "what a click posts")
+	ok(d.shareTip:find("first Wappi fare", 1, true), "what a click posts")
 	done(w)
 end)
 

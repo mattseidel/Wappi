@@ -35,6 +35,6 @@ test("r33 AUD-70: a pay reminder cancelled with Escape is not marked sent by a c
 	a.chatBox = "/w Dan-Miller hello there"  -- the driver whispers Dan about something else
 	a:enter()
 	w:advance(1)
-	eq(c.reminded, nil, "the pay reminder was cancelled 5 minutes ago and never sent, yet Wuber now counts it as sent (reminded=" .. tostring(c.reminded) .. ")")
+	eq(c.reminded, nil, "the pay reminder was cancelled 5 minutes ago and never sent, yet Wappi now counts it as sent (reminded=" .. tostring(c.reminded) .. ")")
 	T.clean(w)
 end)

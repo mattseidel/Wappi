@@ -2,7 +2,7 @@
 -- a public line becomes a rider (invite, or "lead" = held for the driver's click, the ask) only when it asks
 -- for a place the driver serves. A line with no place ("no place named"), two places with nothing to tell
 -- them apart ("unclear destination"), only another place ("another place"), or a mage's portal with no
--- place ("asks for a mage's portal") is ignored; sellers, [Wuber] adverts and game links are ignored too.
+-- place ("asks for a mage's portal") is ignored; sellers, [Wappi] adverts and game links are ignored too.
 -- The demand log still counts a buyer for another place, no place or an unclear place, never a mage's
 -- ask, a seller or a non-buyer. The driver here sells at Orgrimmar ("org"); other places are not served.
 local T = ...
@@ -98,7 +98,7 @@ local GROUPS = {
 		{ "Summoning to org, whisper me", "ignore", "seller word: whisper" },
 		{ "LF summon to org /w me", "ignore", "advert phrase: w me" },
 		{ "WTS linen cloth", "ignore", "seller word: wts" }, { "LF guild", "ignore", "seller word: guild" },
-		{ "[Wuber] summons to Orgrimmar", "ignore", "wuber advert" },
+		{ "[Wappi] summons to Orgrimmar", "ignore", "wappi advert" },
 		{ "LF summon to org |cffffd000|Hitem:6948::::::::::|h[Hearthstone]|h|r", "ignore", "game link" },
 		{ "WTB |cffffd000|Hitem:6948::::::::::|h[Hearthstone]|h|r", "ignore", "game link" },
 		{ "LF summon |cff71d5ff|Hspell:698|h[Ritual of Summoning]|h|r", "ignore", "game link" },

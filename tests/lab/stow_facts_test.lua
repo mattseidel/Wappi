@@ -1,15 +1,15 @@
--- lab/WuberLab/StowFacts.lua: each Stowaways check records what it says on a fake client, with a stand-in for Wuber's Stow
+-- lab/WappiLab/StowFacts.lua: each Stowaways check records what it says on a fake client, with a stand-in for Wappi's Stow
 -- files and without them; nothing is sent; no OnUpdate is left running after the Auto check's screens.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
-if not H.exists(LAB_DIR .. "/WuberLab.toc") then
-	test("lab stow facts: WuberLab not found (skipped)", function() end)
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
+if not H.exists(LAB_DIR .. "/WappiLab.toc") then
+	test("lab stow facts: WappiLab not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local DAY_SECONDS = 86400
 
@@ -45,20 +45,20 @@ local function fakeStow(c)
 	return S
 end
 
--- withStow: the stand-in is put in as W.Stow; without: W.Stow is taken away (a Wuber that has it or not)
+-- withStow: the stand-in is put in as W.Stow; without: W.Stow is taken away (a Wappi that has it or not)
 local function setup(withStow)
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI })
+		addons = { "Wappi", "WappiLab" }, allowMissing = not T.HAVE_UI })
 	settle(w)
 	local S = withStow and fakeStow(c) or nil
 	c.W.Stow = S
 	w:advance(1) -- the Lab's half-second look finds it
-	return w, c, c.ns.WuberLab, S
+	return w, c, c.ns.WappiLab, S
 end
 
 local function saved(c, check)
-	local mine = (c.env.WuberLabDB.stow or {})["Anita Lift"] or {}
+	local mine = (c.env.WappiLabDB.stow or {})["Anita Lift"] or {}
 	return mine[check] or {}
 end
 
@@ -106,10 +106,10 @@ local function updates(c)
 end
 
 test("lab stow facts: source matcher ignores checkout folder names containing stow", function()
-	eq(isStowSource("@/tmp/wt-stow/lab/WuberLab/Init.lua"), false, "Init.lua in stow folder is not Stow")
-	eq(isStowSource("@/tmp/wt-stow/Wuber/Core/Base.lua"), false, "Base.lua in stow folder is not Stow")
-	eq(isStowSource("@/tmp/wt-stow/lab/WuberLab/StowFacts.lua"), true, "StowFacts.lua matches")
-	eq(isStowSource("@/tmp/wt-stow/Wuber/Stow/Core.lua"), true, "Wuber/Stow/Core.lua matches")
+	eq(isStowSource("@/tmp/wt-stow/lab/WappiLab/Init.lua"), false, "Init.lua in stow folder is not Stow")
+	eq(isStowSource("@/tmp/wt-stow/Wappi/Core/Base.lua"), false, "Base.lua in stow folder is not Stow")
+	eq(isStowSource("@/tmp/wt-stow/lab/WappiLab/StowFacts.lua"), true, "StowFacts.lua matches")
+	eq(isStowSource("@/tmp/wt-stow/Wappi/Stow/Core.lua"), true, "Wappi/Stow/Core.lua matches")
 	eq(isStowSource("@/tmp/wt-stow/tests/lab/stow_facts_test.lua"), true, "stow_facts_test.lua matches")
 end)
 
@@ -139,8 +139,8 @@ test("lab stow facts: with the Stow files each check records what it says, and n
 	w:advance(2)
 	eq(#saved(c, "here"), n, "the same place again is not a new record")
 
-	local frame = c.env.WuberFrame or c.env.CreateFrame("Frame", "WuberFrame")
-	c.env.WuberFrame = frame
+	local frame = c.env.WappiFrame or c.env.CreateFrame("Frame", "WappiFrame")
+	c.env.WappiFrame = frame
 	frame.IsVisible, frame.IsMouseOver = function() return true end, function() return true end
 	frame.GetRect = function() return 10, 20, 300, 400 end
 	c.env.GetCursorPosition = function() return 100, 200 end
@@ -192,8 +192,8 @@ test("lab stow facts: without the Stow files the stage is skipped, no cursor or 
 	w:advance(2)
 	local here = saved(c, "here")
 	ok(#here >= 1, "DestHere is still recorded") eq(here[#here].spots, nil)
-	local frame = c.env.WuberFrame or c.env.CreateFrame("Frame", "WuberFrame")
-	c.env.WuberFrame = frame
+	local frame = c.env.WappiFrame or c.env.CreateFrame("Frame", "WappiFrame")
+	c.env.WappiFrame = frame
 	frame.IsVisible, frame.IsMouseOver = function() return true end, function() return true end
 	w:advance(3)
 	eq(#saved(c, "cursor"), 0) eq(#saved(c, "hold"), 0) eq(#saved(c, "stage"), 0)

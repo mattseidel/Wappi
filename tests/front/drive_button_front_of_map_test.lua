@@ -14,7 +14,7 @@ local function setup()
 	W.Char().wizard = true
 	W.Driver.SetOnline(true)
 	w:advance(2)
-	return w, d, W, d.env.WuberDriveButton
+	return w, d, W, d.env.WappiDriveButton
 end
 
 local function openMap(d, strata, level)
@@ -118,7 +118,7 @@ local function runRequest(strata, level, tag)
 		w:advance(5)
 		T.openConfirm(r, d.W.myKey)
 		w:advance(1)
-		local over = r.env.WuberRequestButton
+		local over = r.env.WappiRequestButton
 		ok(over and over:IsShown(), "the Request overlay is up")
 		eq(r:topAt(over), over, "no map: the overlay is on top")
 		local map = openMap(r, strata, level)

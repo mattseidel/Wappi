@@ -132,43 +132,43 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.raid.open_words",
 		area = "Raid",
-		text = "In raid mode, typing /wuber drive open says raid summons are open and free, not a price and a whisper word; in selling mode it still names the price.",
+		text = "In raid mode, typing /wappi drive open says raid summons are open and free, not a price and a whisper word; in selling mode it still names the price.",
 		source = "AU24-15 (Drive commands: raid-mode on words); guard: selling words unchanged",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", group = "raid", phone = "closed" },
 		check = function(ctx)
 			local DR = ctx.W.Drive
 			if ctx.me.player.combat then ctx:na("in combat") end
-			ctx.me:slash("/wuber drive close")
+			ctx.me:slash("/wappi drive close")
 			ctx:advance(1)
-			local sell = said(ctx, "/wuber drive open")
+			local sell = said(ctx, "/wappi drive open")
 			if DR.IsOpen() and not sell:find("whisper", 1, true) then
-				ctx:fail("In selling mode /wuber drive open does not say what riders whisper: " .. sell)
+				ctx:fail("In selling mode /wappi drive open does not say what riders whisper: " .. sell)
 			end
-			ctx.me:slash("/wuber drive close")
+			ctx.me:slash("/wappi drive close")
 			ctx:advance(1)
-			said(ctx, "/wuber drive raid")
+			said(ctx, "/wappi drive raid")
 			if DR.Mode() ~= "raid" then ctx:cannot("could not switch to raid mode") end
-			local line = said(ctx, "/wuber drive open")
+			local line = said(ctx, "/wappi drive open")
 			if not DR.IsOpen() then ctx:cannot("raid summons would not open: " .. line) end
-			if not line:find("raid summons", 1, true) then ctx:fail("In raid mode you type /wuber drive open and Wuber says: " .. line) end
-			if line:find("whisper", 1, true) then ctx:fail("In raid mode /wuber drive open tells you riders whisper a word, but raiders type 123 in raid chat: " .. line) end
+			if not line:find("raid summons", 1, true) then ctx:fail("In raid mode you type /wappi drive open and Wappi says: " .. line) end
+			if line:find("whisper", 1, true) then ctx:fail("In raid mode /wappi drive open tells you riders whisper a word, but raiders type 123 in raid chat: " .. line) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "v241.raid.not_yet_one_stop",
 		area = "Raid",
-		text = "Typing /wuber drive raid when raid summons cannot run yet tells you why in one plain sentence, without a doubled full stop.",
+		text = "Typing /wappi drive raid when raid summons cannot run yet tells you why in one plain sentence, without a doubled full stop.",
 		source = "AU24-28 (one full stop in the raid answer)",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", group = "solo", phone = "closed" },
 		check = function(ctx)
 			if ctx.me.player.combat then ctx:na("in combat") end
-			local line = said(ctx, "/wuber drive raid")
+			local line = said(ctx, "/wappi drive raid")
 			if ctx.W.Drive.CanRunRaid() ~= false then ctx:na("raid summons can run here") end
-			if not line:find("Not yet", 1, true) then ctx:fail("You are alone, type /wuber drive raid and nothing says why it cannot run yet: " .. line) end
-			if line:find("[%.!?][%.!?]") or line:find("%. %.") then ctx:fail("/wuber drive raid answers with a doubled full stop: " .. line) end
+			if not line:find("Not yet", 1, true) then ctx:fail("You are alone, type /wappi drive raid and nothing says why it cannot run yet: " .. line) end
+			if line:find("[%.!?][%.!?]") or line:find("%. %.") then ctx:fail("/wappi drive raid answers with a doubled full stop: " .. line) end
 			if not line:find("Make or join a raid first.", 1, true) and not line:find("raid") then ctx:fail("The answer does not say what to do: " .. line) end
 		end,
 	}
@@ -176,21 +176,21 @@ return function(Hunt)
 	Hunt.promise{
 		id = "v241.raid.off_words",
 		area = "Raid",
-		text = "Typing /wuber drive raid off, or /wuber drive sell, takes you back to selling: it says Selling summons and the raid queue is cleared.",
+		text = "Typing /wappi drive raid off, or /wappi drive sell, takes you back to selling: it says Selling summons and the raid queue is cleared.",
 		source = "guard: unchanged path beside AU24-15, 22, 27, 28",
 		kind = "scenario",
 		needs = { role = "warlock", ride = "none", group = "raid", phone = "closed" },
 		check = function(ctx)
 			local DR = ctx.W.Drive
 			if ctx.me.player.combat then ctx:na("in combat") end
-			said(ctx, "/wuber drive raid")
+			said(ctx, "/wappi drive raid")
 			if DR.Mode() ~= "raid" then ctx:cannot("could not switch to raid mode") end
-			local a = said(ctx, "/wuber drive raid off")
-			if DR.Mode() ~= "sell" then ctx:fail("You type /wuber drive raid off and Wuber is still in raid mode: " .. a) end
-			if not a:find("Selling summons", 1, true) then ctx:fail("You type /wuber drive raid off and Wuber says: " .. a) end
-			said(ctx, "/wuber drive raid")
-			said(ctx, "/wuber drive sell")
-			if DR.Mode() ~= "sell" then ctx:fail("You type /wuber drive sell from raid mode and Wuber stays in raid mode.") end
+			local a = said(ctx, "/wappi drive raid off")
+			if DR.Mode() ~= "sell" then ctx:fail("You type /wappi drive raid off and Wappi is still in raid mode: " .. a) end
+			if not a:find("Selling summons", 1, true) then ctx:fail("You type /wappi drive raid off and Wappi says: " .. a) end
+			said(ctx, "/wappi drive raid")
+			said(ctx, "/wappi drive sell")
+			if DR.Mode() ~= "sell" then ctx:fail("You type /wappi drive sell from raid mode and Wappi stays in raid mode.") end
 		end,
 	}
 end

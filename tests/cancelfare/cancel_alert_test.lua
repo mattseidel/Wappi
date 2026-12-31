@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, RIDER, KEY = T.ANITA, "Dana Miller", "dana miller"
 local ONE, TWO, FAR = "Hayley Clicks", "Farra Clicks", "Perry Faraway"
-local SAYS = "cancelled their Wuber ride."
+local SAYS = "cancelled their Wappi ride."
 
 -- the driver with two clickers and one player far away in the group, the rider asked and joined (o.away: asked, not in the group yet)
 local function setup(o)
@@ -12,7 +12,7 @@ local function setup(o)
 	local w = T.newWorld()
 	local d = T.driver(w, ANITA, { spot = "Orgrimmar" })
 	local r = T.rider(w, RIDER, { spot = "Ratchet" })
-	r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wuber before 2.9.31; tests/v2931/cancel_test.lua has the others)
+	r.W.db.autoLeave = false -- (they stay in the group after the cancel, as with a Wappi before 2.9.31; tests/v2931/cancel_test.lua has the others)
 	w:addBot(ONE, { spot = "Orgrimmar" }) w:addBot(TWO, { spot = "Orgrimmar" }) w:addBot(FAR, { spot = "Ratchet" })
 	T.settle(w)
 	T.goOnline(d, { price = 20000 })

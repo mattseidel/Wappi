@@ -1,5 +1,5 @@
 -- Tests of the flight recorder's replay engine (tests/lib/rec_replay.lua): a session recorded in the
--- fake game with the recorder loaded, replayed with Wuber alone, shows what it showed when recorded;
+-- fake game with the recorder loaded, replayed with Wappi alone, shows what it showed when recorded;
 -- a changed expectation is caught; odd rows replay without a Lua error; every committed fixture
 -- replays (a "sim" one fully, a "game" one against tests/fixtures/rec/known-gaps.lua).
 -- Loaded by tests/run.lua with its helper table T.
@@ -12,10 +12,10 @@ if not RP.haveRecorder() then
 	return
 end
 
-local ROCKS = "Wuber Rocks"
+local ROCKS = "Wappi Rocks"
 local NODES = { { name = "Thunder Bluff, Mulgore", type = "CURRENT" }, { name = "Orgrimmar, Durotar", type = "REACHABLE", cost = 50 } }
 
--- The story (on the rider Wuber Rocks): login, /rec on, open Wuber, another tab and back, a driver
+-- The story (on the rider Wappi Rocks): login, /rec on, open Wappi, another tab and back, a driver
 -- comes online in Orgrimmar, the flight map opens at Thunder Bluff (the bird card shows: see
 -- tests/r26_f_bird_tb.lua), closes, /rec off.
 local function story(w, add)
@@ -23,7 +23,7 @@ local function story(w, add)
 	local r = add(ROCKS, { spot = "Thunder Bluff", class = "MAGE", money = 100000, screenW = 1365, screenH = 768 })
 	r:slash("/rec on")
 	w:advance(15)
-	r:slash("/wuber")
+	r:slash("/wappi")
 	w:advance(3)
 	ok(r.W.UI.SelectTab("Trips"), "the Trips tab")
 	w:advance(2)
@@ -54,10 +54,10 @@ local function report(rep)
 	return table.concat(RP.lines(rep), "\n")
 end
 
-local function wuberSnaps(fx)
+local function wappiSnaps(fx)
 	local out = {}
 	for _, s in ipairs(fx.snaps) do
-		if s.id == "wuber" then out[#out + 1] = s end
+		if s.id == "wappi" then out[#out + 1] = s end
 	end
 	return out
 end
@@ -76,7 +76,7 @@ test("rec: replay of a session recorded in the fake game matches every expectati
 	eq(fx.kind, "rec")
 	eq(fx.char, ROCKS)
 	local rep = RP.replay(T, fx, { name = "story" })
-	if os.getenv("WUBER_REC_DEBUG") then print(report(rep)) end
+	if os.getenv("WAPPI_REC_DEBUG") then print(report(rep)) end
 	ok(rep.total >= 100, "expectations: " .. rep.total)
 	ok(rep.ok, report(rep))
 	eq(#rep.errors, 0, "Lua errors")
@@ -113,7 +113,7 @@ test("rec: replay reports a changed expectation as a mismatch", function()
 	local fx = recording()
 	local open, close = taxiTimes(fx)
 	local changed
-	for _, s in ipairs(wuberSnaps(fx)) do
+	for _, s in ipairs(wappiSnaps(fx)) do
 		if not changed and s.t > open and s.t < close and s.d.cards and s.d.cards.bird then
 			s.d.cards.bird = nil -- "the card did not show"
 			changed = s
@@ -144,7 +144,7 @@ test("rec: replay of unknown events, secret and dropped arguments", function()
 		{ t = t, e = "CHAT_MSG_SYSTEM", n = 1, a = { { gs = "NO_SUCH_GAME_STRING", a = {} } } },
 		{ t = t, e = "UNIT_SPELLCAST_SUCCEEDED", n = 3, a = { "player", "<->", 698 } },
 		{ t = t, e = "GROUP_JOINED", n = 2, a = { 1, "<->" } },
-		{ t = t, e = "CHAT_MSG_ADDON", n = 9, a = { "WUBER", "Q~1", "WHISPER", "<secret>", ROCKS, 0, 0, "", 0 } },
+		{ t = t, e = "CHAT_MSG_ADDON", n = 9, a = { "WAPPI", "Q~1", "WHISPER", "<secret>", ROCKS, 0, 0, "", 0 } },
 	}
 	for _, r in ipairs(rows) do table.insert(fx.events, r) end
 	table.sort(fx.events, function(a, b) return a.t < b.t end)
@@ -177,7 +177,7 @@ test("rec: replay of the conformance scenes (login, reload, group, summon, trade
 	local kinds = {}
 	-- the events the corrected fake makes more of by itself (a trade's two TRADE_CLOSED, CANCEL_SUMMON on
 	-- leaving, a summon's zone-only or loading-screen arrival, the login's late channels and zone): each
-	-- recorded row reaches Wuber exactly once, and nothing the recording lacks
+	-- recorded row reaches Wappi exactly once, and nothing the recording lacks
 	local ONCE = { "TRADE_CLOSED", "CANCEL_SUMMON", "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD", "CHANNEL_UI_UPDATE",
 		"GROUP_LEFT", "GROUP_JOINED", "PLAYER_MONEY", "CHAT_MSG_SYSTEM", "CHAT_MSG_CHANNEL_NOTICE" }
 	for i, fx in ipairs(list) do
@@ -191,11 +191,11 @@ test("rec: replay of the conformance scenes (login, reload, group, summon, trade
 		end
 		ok(rep.channels.game == 5, "the game's five channels from the channels snapshot (" .. tostring(rep.channels.game) .. ")")
 		ok(rep.settings and #rep.settings.set == 0 and rep.settings.same > 0,
-			"the recorded settings are Wuber's own in the fake (nothing to change, " .. tostring(rep.settings and rep.settings.same) .. " the same)")
+			"the recorded settings are Wappi's own in the fake (nothing to change, " .. tostring(rep.settings and rep.settings.same) .. " the same)")
 		local recorded = {}
 		for _, e in ipairs(fx.events) do recorded[e.e] = (recorded[e.e] or 0) + 1 end
 		for _, e in ipairs(ONCE) do
-			eq(rep.delivered[e] or 0, recorded[e] or 0, "session " .. i .. " (" .. rep.kind .. "): " .. e .. " reached Wuber once per recorded row")
+			eq(rep.delivered[e] or 0, recorded[e] or 0, "session " .. i .. " (" .. rep.kind .. "): " .. e .. " reached Wappi once per recorded row")
 		end
 		if rep.boot then
 			boots = boots + 1
@@ -243,7 +243,7 @@ test("rec: replay of a real-game fixture: a mismatch not in known-gaps.lua fails
 	local fx = recording()
 	fx.source = "game"
 	local open, close = taxiTimes(fx)
-	for _, s in ipairs(wuberSnaps(fx)) do
+	for _, s in ipairs(wappiSnaps(fx)) do
 		if s.t > open and s.t < close and s.d.cards then s.d.cards.bird = nil end
 	end
 	local rep = RP.replay(T, fx, { name = "game-test" })

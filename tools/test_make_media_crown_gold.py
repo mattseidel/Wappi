@@ -1,4 +1,4 @@
-"""The gold crown sheets (a special rank) that tools/make_media.py --crown-gold packs: Wuber/Media/fx/crown_gold.tga on the
+"""The gold crown sheets (a special rank) that tools/make_media.py --crown-gold packs: Wappi/Media/fx/crown_gold.tga on the
 founder crown's grid (512 x 256, 8 x 4 cells of 64, 32 frames), and crown_gold_big.tga, the celebration's crown (1024 x 512,
 ten cells of 96 across). The gold one is the founder's crown again (the same outline, frame by frame), gold where the
 founder's is violet, with a glint that crosses it left to right once a loop and is gone at the rest frame.
@@ -9,7 +9,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-FX = os.path.join(ROOT, "Wuber", "Media", "fx")
+FX = os.path.join(ROOT, "Wappi", "Media", "fx")
 
 try:
     spec = importlib.util.spec_from_file_location("make_media", os.path.join(HERE, "make_media.py"))
@@ -130,7 +130,7 @@ class CrownGold(unittest.TestCase):
             fresh = np.asarray(MM.crown_gold_sheet(None, c))
             shipped = sheet(c["name"]).astype(np.uint8)
             self.assertEqual(fresh.shape, shipped.shape)
-            self.assertTrue((fresh == shipped).all(), "Wuber/Media/fx/%s.tga is not what make_media.py packs" % c["name"])
+            self.assertTrue((fresh == shipped).all(), "Wappi/Media/fx/%s.tga is not what make_media.py packs" % c["name"])
         if not ran:
             self.skipTest("no Blender frames here")
 

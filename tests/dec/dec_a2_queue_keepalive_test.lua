@@ -1,12 +1,12 @@
--- Decisions round, group A2 (follow-up to FAB-01): a rider in line who hears NO beacon of his driver (his Wuber is cut
--- off the hidden channel) hears only his queue place P. The driver's Wuber sends that place again when the last P to him
+-- Decisions round, group A2 (follow-up to FAB-01): a rider in line who hears NO beacon of his driver (his Wappi is cut
+-- off the hidden channel) hears only his queue place P. The driver's Wappi sends that place again when the last P to him
 -- is older than 60 s, so he keeps waiting; at most one P per rider per 60 s. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local Old = dofile(T.dir .. "/lib/old_ways.lua")
 local test, eq, ok = T.test, T.eq, T.ok
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Anita's group is full with one rider, Wuber; Bob is queued behind him; then Bob's Wuber is cut off the
+-- Anita's group is full with one rider, Wappi; Bob is queued behind him; then Bob's Wappi is cut off the
 -- channel (another copy of it: channel messages no longer reach him, whispers do).
 local function queuedDeaf()
 	local w = T.newWorld()
@@ -32,7 +32,7 @@ local function placesSent(w, from)
 	local at = {}
 	for i = from + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == T.ANITA and e.prefix == "WUBER" and e.chatType == "WHISPER" and key(tostring(e.target)) == key(T.BOB)
+		if e.from == T.ANITA and e.prefix == "WAPPI" and e.chatType == "WHISPER" and key(tostring(e.target)) == key(T.BOB)
 			and e.text:match("^P~") then
 			at[#at + 1] = e.at
 		end
@@ -48,7 +48,7 @@ test("dec a2: a rider in line who hears no beacon still waits after 5 minutes; h
 	ok(later == nil or later == beaconAt, "setup: no beacon of Anita reached Bob in those 5 minutes")
 	local cb = d.W.Drive.customers[key(T.BOB)]
 	eq(cb and cb.state, "queued", "Anita's list still has Bob queued")
-	eq(T.rideState(bob), "accepted", "after 5 minutes in line with no beacon heard Bob's own Wuber still waits")
+	eq(T.rideState(bob), "accepted", "after 5 minutes in line with no beacon heard Bob's own Wappi still waits")
 	local at = placesSent(w, from)
 	ok(#at >= 4 and #at <= 5, "Anita sent Bob his place again 4 or 5 times in 5 minutes (sent " .. #at .. ")")
 	for i = 2, #at do

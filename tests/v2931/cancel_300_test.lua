@@ -1,4 +1,4 @@
--- (3.0.0) A cancelled ride beside version 3's own rules: what may never be broken off, whose group is left alone, and each Wuber that can
+-- (3.0.0) A cancelled ride beside version 3's own rules: what may never be broken off, whose group is left alone, and each Wappi that can
 -- be on the other side. The rides themselves: cancel_test.lua. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -25,13 +25,13 @@ local function sent(w, from, kind, word)
 	end
 	return n
 end
--- o.dirs = { [name] = "2.9.31" }: that window runs a released Wuber; o.crew: Bob is a second Warlock; o.auto = false: invites wait for a click
+-- o.dirs = { [name] = "2.9.31" }: that window runs a released Wappi; o.crew: Bob is a second Warlock; o.auto = false: invites wait for a click
 local function scene(o)
 	o = o or {}
 	local w = H.NewWorld({})
 	local function own(name, opts)
 		local ver = o.dirs and o.dirs[name]
-		opts.addonDirs = ver and { Wuber = assert(release("v" .. ver)) } or nil
+		opts.addonDirs = ver and { Wappi = assert(release("v" .. ver)) } or nil
 		opts.allowMissing = ver and true or nil
 		opts.version = not ver and "3.0.0" or nil
 		local c = w:addClient(name, opts)
@@ -238,12 +238,12 @@ test("cancel 300: out of the group once, and never again after they come back by
 		local calls, real = 0, r.env.C_PartyInfo.LeaveParty
 		r.env.C_PartyInfo.LeaveParty = function(...) calls = calls + 1 return real(...) end
 		w:advance(90)
-		eq(calls, 0, how .. ": Wuber does not leave a second time")
+		eq(calls, 0, how .. ": Wappi does not leave a second time")
 		T.clean(w)
 	end
 end)
 
-test("cancel 300: out by hand and back again at once, faster than Wuber would leave: they stay", function()
+test("cancel 300: out by hand and back again at once, faster than Wappi would leave: they stay", function()
 	local w, d, r = joined()
 	r.W.db.autoAccept = false
 	cancel(r)
@@ -358,7 +358,7 @@ end)
 -- in the driver's group for a ride without a fare: given by the driver, or free for the guild
 for _, kind in ipairs({ "a gift", "a guild ride on the house" }) do
 	local function free()
-		local s = G.scene({ wuber = true, guild = kind == "a gift" and false or nil, set = kind ~= "a gift" })
+		local s = G.scene({ wappi = true, guild = kind == "a gift" and false or nil, set = kind ~= "a gift" })
 		local c = G.join(s)
 		if kind == "a gift" then s.DR.GiftRide(c, true) end
 		s.w:advance(12)

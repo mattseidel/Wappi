@@ -12,7 +12,7 @@ local function setup()
 	T.settle(w)
 	local RW, DW = rider.W, driver.W
 	local c = { name = TESTCHAR, key = DW.Key(TESTCHAR), state = "arrived", price = 5000, paid = 0, at = DW.Now(),
-		source = "wuber", wuberRide = "balRel" }
+		source = "wappi", wappiRide = "balRel" }
 	DW.Drive.customers[c.key] = c
 	RW.db.tipPct = 0
 	local wall = (rider.env.time and rider.env.time()) or RW.Now()

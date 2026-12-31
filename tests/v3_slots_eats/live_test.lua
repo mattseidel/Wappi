@@ -65,7 +65,7 @@ test("v3 slots eats live: a booking made meanwhile leaves the order in reach, on
 	R.put(S.w, S.b, "booking")
 	S.w:advance(1)
 	ok(find(S.b, "Cancel request"), "control: the page of the booking")
-	ok(not find(S.b, "Wuber Eats") and not find(S.b, "Waiting for Ana"), "no order: no line")
+	ok(not find(S.b, "Wappi Eats") and not find(S.b, "Waiting for Ana"), "no order: no line")
 	S.b.W.ride = nil
 	S.b.W.Booking.State = function() return nil end
 	S.b.W.Fire("RIDE")

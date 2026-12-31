@@ -35,8 +35,8 @@ end)
 test("tofu kind: a letter cut in two, and a Chinese character in the Korean font, are hits; whole text is not", function()
 	local inter, ariaLn, kr = LF.INTER.medium, "Fonts\\ARIALN.TTF", "Fonts\\2002.TTF"
 	local cut = ("\208\191\209\128"):sub(1, 1) .. "x"
-	local hits = Tofu.judge({ { text = cut .. "ривет", path = ariaLn, size = 14 }, { text = "Wuber", path = inter, size = 14 },
-		{ text = "|cff33e0ccWuber|r " .. LF.chr(0xD55C), path = kr, size = 14 }, { text = "ok " .. LF.chr(0x56FD), path = kr, size = 14 },
+	local hits = Tofu.judge({ { text = cut .. "ривет", path = ariaLn, size = 14 }, { text = "Wappi", path = inter, size = 14 },
+		{ text = "|cff33e0ccWappi|r " .. LF.chr(0xD55C), path = kr, size = 14 }, { text = "ok " .. LF.chr(0x56FD), path = kr, size = 14 },
 		{ text = "plain", path = nil, size = 14 } }, root)
 	eq(#hits, 2, "two hits")
 	eq(hits[1].kind, "tofu", "kind")
@@ -47,11 +47,11 @@ end)
 
 -- the known findings: { locales, screens, a text of the report line }
 local KNOWN = {
-	{ "ruRU", "settings_driving", "words: ", "budget 70", "the two quiet lines of what Wuber won't do stand on the driving page" },
+	{ "ruRU", "settings_driving", "words: ", "budget 70", "the two quiet lines of what Wappi won't do stand on the driving page" },
 }
 
 local function runCheck(locales, screens)
-	local LUA = os.getenv("WUBER_LUA") or os.getenv("LUA") or "lua5.1"
+	local LUA = os.getenv("WAPPI_LUA") or os.getenv("LUA") or "lua5.1"
 	local cmd = ('"%s" "%s/tools/layout-check.lua" --locales %s --screen %s --known 2>&1'):format(LUA, root, locales, screens)
 	if package.config:sub(1, 1) == "\\" then cmd = '"' .. cmd .. '"' end -- cmd.exe drops the outer quotes
 	local p = io.popen(cmd)
@@ -86,7 +86,7 @@ test("languages pass: an unknown language problem fails the run (languages= coun
 	-- reuse the deDE,ruRU,zhCN run when already run in this process; otherwise run deDE console_open alone
 	local out = cachedKnownOut or runCheck("deDE", "console_open")
 	ok(out:find("languages=0", 1, true), "known problems do not count as languages=: " .. out:sub(-200))
-	local LUA = os.getenv("WUBER_LUA") or os.getenv("LUA") or "lua5.1"
+	local LUA = os.getenv("WAPPI_LUA") or os.getenv("LUA") or "lua5.1"
 	local cmd = ('"%s" "%s/tools/layout-check.lua" --locales xx 2>&1'):format(LUA, root)
 	if package.config:sub(1, 1) == "\\" then cmd = '"' .. cmd .. '"' end
 	local p = io.popen(cmd)

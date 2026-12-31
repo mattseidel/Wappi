@@ -1,4 +1,4 @@
--- What a player sends as a report names nobody, also when Wuber holds the name only with its realm behind it.
+-- What a player sends as a report names nobody, also when Wappi holds the name only with its realm behind it.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

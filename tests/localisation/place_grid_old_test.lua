@@ -1,4 +1,4 @@
--- (3.0.0) The grid of place_grid_test.lua with older copies of Wuber, whole and unchanged (their release tags), on one side:
+-- (3.0.0) The grid of place_grid_test.lua with older copies of Wappi, whole and unchanged (their release tags), on one side:
 --   an older driver in every language at every place: a rider of today reads that place from the text, the map and the position;
 --   a driver of today: an older rider never reads anything worse than from a driver of the rider's own version at the same spot.
 -- And the words a driver sends in two languages at once, cut at 32 bytes (a French client's zone texts), and in one other language

@@ -81,7 +81,7 @@ test("v3 slots eats Target: the invisible button lies on the drawn one and nowhe
 	local S = X.scene()
 	X.accepted(S)
 	none(S)
-	local over = S.m.env.WuberEatsTargetButton
+	local over = S.m.env.WappiEatsTargetButton
 	X.point(S, S.m, "Target ")
 	S.w:advance(0.5)
 	ok(H.visible(over), "control: it is there")

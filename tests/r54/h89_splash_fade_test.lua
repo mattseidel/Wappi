@@ -35,8 +35,8 @@ test("#89: universal.layout reports nothing while the splash fades out, and stil
 	local function saved115(ctx)
 		local s = ctx.saved
 		if type(s) ~= "table" then s = {} ctx.saved = s end
-		local db = (type(s.Wuber) == "table" and s.Wuber) or ((s.chars ~= nil or s.rides ~= nil or s.fx ~= nil) and s) or nil
-		if not db then db = {} s.Wuber = db end
+		local db = (type(s.Wappi) == "table" and s.Wappi) or ((s.chars ~= nil or s.rides ~= nil or s.fx ~= nil) and s) or nil
+		if not db then db = {} s.Wappi = db end
 		db.scale, db.scaleV = 1.15, 2
 	end
 	-- keepCards: skip the 1.5 s quiet start so the build still ends inside the splash's 0.4 s fade
@@ -58,8 +58,8 @@ test("#89: universal.layout reports nothing while the splash fades out, and stil
 		local so = U.S[fs]
 		-- (the window's own texts: a card that stands over the window by itself covers what is under it, that is no overlap)
 		local top = fs:GetParent()
-		while top and top ~= c.env.WuberFrame do top = top:GetParent() end
-		if so and type(so.text) == "string" and so.text:match("%S") and U.isWuber(fs) and top then texts[#texts + 1] = fs end
+		while top and top ~= c.env.WappiFrame do top = top:GetParent() end
+		if so and type(so.text) == "string" and so.text:match("%S") and U.isWappi(fs) and top then texts[#texts + 1] = fs end
 	end
 	ok(#texts >= 2, "control: the page has texts to move")
 	local a, b = texts[5], texts[#texts] -- (the clock and three tabs come first, the fourth is a sign: the page begins at the fifth)

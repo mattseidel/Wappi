@@ -1,4 +1,4 @@
--- The Wuber Eats courier beacon (kind E) on the 2.6.5 channel (13 Dec 2026, Fable's sweep and job 5202's follow-up): the
+-- The Wappi Eats courier beacon (kind E) on the 2.6.5 channel (13 Dec 2026, Fable's sweep and job 5202's follow-up): the
 -- send gate let only D, X, H and W through, so a delivering Mage's beacon was dropped on a healthy channel and no rider
 -- saw her. Then every other kind that goes on the channel, so that none is held without somebody having decided it.
 -- Loaded by tests/run.lua with its helper table T.
@@ -72,14 +72,14 @@ test("eats beacon 265: a delivering Mage with the window closed for 5 minutes st
 		most = math.max(most, ourNames(m))
 	end
 	ok(#T.msgs(w, "E", MAGE, "CHANNEL") >= before + 2, "beacons still go out, one a minute")
-	ok(most >= 1 and most <= 2, "one or two Wuber channels, never more (" .. most .. ")")
+	ok(most >= 1 and most <= 2, "one or two Wappi channels, never more (" .. most .. ")")
 	eq(#b.W.Eats.Couriers(), 1, "and the rider's list still shows the courier")
 	-- the 2-minute tail after Delivering stops, then no name of ours is held
 	m.W.Eats.SetDelivering(false)
 	w:advance(100)
 	ok(ourNames(m) >= 1, "100 s after Delivering stopped the name is still held")
 	w:advance(40)
-	eq(ourNames(m), 0, "after the 2-minute tail no Wuber channel is held")
+	eq(ourNames(m), 0, "after the 2-minute tail no Wappi channel is held")
 	T.clean(w)
 end)
 
@@ -123,18 +123,18 @@ end)
 
 
 -- (the network merge, 14 Dec 2026) A Delivering Mage counts as a rider for the channel plan (her beacon needs a name of
--- ours), but with her window shut she is not looking for a ride: the rider's bridge to WuberNet and the one-slot swap
--- (both for a rider who lists no driver) are not hers. Else a courier with one free slot moved it to WuberNet, where no
--- 2.6.5 rider hears her beacon, and one with two joined WuberNet as a second name.
-local function inWuberNet(c)
+-- ours), but with her window shut she is not looking for a ride: the rider's bridge to WappiNet and the one-slot swap
+-- (both for a rider who lists no driver) are not hers. Else a courier with one free slot moved it to WappiNet, where no
+-- 2.6.5 rider hears her beacon, and one with two joined WappiNet as a second name.
+local function inWappiNet(c)
 	for _, ch in ipairs(c.player.channels) do
-		if ch.name:lower() == "wubernet" and not ch.pending then return true end
+		if ch.name:lower() == "wappinet" and not ch.pending then return true end
 	end
 	return false
 end
 
 for _, room in ipairs({ { label = "two free slots", channels = nil }, { label = "one free slot", channels = 19 } }) do
-	test("eats beacon 265: a delivering Mage with her window shut (" .. room.label .. ") never goes to WuberNet", function()
+	test("eats beacon 265: a delivering Mage with her window shut (" .. room.label .. ") never goes to WappiNet", function()
 		local w = slotWorld(4)
 		local m = E.mage(w, MAGE, { channels = room.channels })
 		T.settle(w, 30)
@@ -151,9 +151,9 @@ for _, room in ipairs({ { label = "two free slots", channels = nil }, { label = 
 		local before, everOld = #T.msgs(w, "E", MAGE, "CHANNEL"), false
 		for _ = 1, 240 do
 			w:advance(1)
-			if inWuberNet(m) then everOld = true end
+			if inWappiNet(m) then everOld = true end
 		end
-		ok(not everOld, "never in WuberNet with the window shut (" .. room.label .. ")")
+		ok(not everOld, "never in WappiNet with the window shut (" .. room.label .. ")")
 		ok(m.W.OnNetwork(), "still in her faction name")
 		ok(#T.msgs(w, "E", MAGE, "CHANNEL") >= before + 2, "her beacons still go out")
 		T.clean(w)

@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local function tipText(f)
-	local t = f and f.wuberTip
+	local t = f and f.wappiTip
 	if type(t) == "table" then
 		return (type(t.title) == "string" and t.title or "") .. " " .. (type(t.text) == "string" and t.text or "")
 	end

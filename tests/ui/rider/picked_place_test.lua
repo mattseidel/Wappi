@@ -3,7 +3,7 @@
 -- offers for any place without a driver (the bell). A tapped place stays until another is tapped, one that nobody tapped (since 3.0.0 only
 -- the player's usual place, or the only one with a driver: tests/v3_home/pick_a_place_test.lua) until the window is opened anew.
 -- The mouse is a player's: it moves to a point, goes down and comes up there, and the frame on top takes the click (outside of a
--- fight that is the invisible WuberRequestButton of UI/Secure.lua).
+-- fight that is the invisible WappiRequestButton of UI/Secure.lua).
 -- Loaded by tests/run.lua with its helper table T; lua5.1 tests/run.lua "picked place"
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -108,7 +108,7 @@ for _, how in ipairs({ "busy", "gone", "paused" }) do
 		c.set(ANA, "open")
 		c.w:advance(3)
 		ok(c.says():find(GO .. " to " .. PICK, 1, true), "the button asks for it again: " .. c.says())
-		eq(c.press(), c.r.env.WuberRequestButton, "the press lands on the secure button")
+		eq(c.press(), c.r.env.WappiRequestButton, "the press lands on the secure button")
 		c.w:advance(0.5)
 		eq(c.asked(), PICK, "and that driver is asked")
 		eq(#c.w.macros, 1, "with one whisper")
@@ -152,8 +152,8 @@ test("picked place: it stays while the window is shut and opened again, and goes
 	T.clean(c.w)
 end)
 
--- "the game locks first": the lockdown is on before Wuber hears of the fight, so the invisible button stays, with nothing in it
-for _, fight in ipairs({ { "Wuber hears of it first", function(c) c.w:enterCombat(c.r) end },
+-- "the game locks first": the lockdown is on before Wappi hears of the fight, so the invisible button stays, with nothing in it
+for _, fight in ipairs({ { "Wappi hears of it first", function(c) c.w:enterCombat(c.r) end },
 	{ "the game locks first", function(c) c.r.player.combat = true c.r:fire("PLAYER_REGEN_DISABLED") end } }) do
 	test("picked place: in a fight (" .. fight[1] .. ") the place tapped stays too, and nothing protected is touched", function()
 		local c = setup(FEW)
@@ -170,7 +170,7 @@ for _, fight in ipairs({ { "Wuber hears of it first", function(c) c.w:enterComba
 		c.w:leaveCombat(c.r)
 		c.w:advance(1)
 		c.nobody("after the fight")
-		eq(c.r.env.WuberRequestButton:IsShown(), false, "the invisible button is off the bell once it may move")
+		eq(c.r.env.WappiRequestButton:IsShown(), false, "the invisible button is off the bell once it may move")
 		eq(#c.w.violations, v, "nothing protected was touched")
 		T.clean(c.w)
 	end)
@@ -200,7 +200,7 @@ test("picked place: a place the button named without a tap stays too when its dr
 	c.W.UI.Toggle(true)
 	c.w:advance(1.5)
 	ok(c.says():find(GO .. " to " .. OTHER, 1, true), "opened anew: a place with a driver: " .. c.says())
-	eq(c.press(), c.r.env.WuberRequestButton, "the press lands on the secure button")
+	eq(c.press(), c.r.env.WappiRequestButton, "the press lands on the secure button")
 	c.w:advance(0.5)
 	eq(c.asked(), OTHER, "and asks for it")
 	T.clean(c.w)
@@ -234,7 +234,7 @@ local function wakes(c, place, why)
 	c.nobody(why)
 	for _, words in ipairs(c.toasts) do eq(words, LOOK, why .. ": what is said") end
 	c.w:advance(0.7)
-	eq(c.press() == c.r.env.WuberRequestButton, not c.r.player.combat, why .. ": the press lands on the secure button, but in a fight")
+	eq(c.press() == c.r.env.WappiRequestButton, not c.r.player.combat, why .. ": the press lands on the secure button, but in a fight")
 	c.w:advance(0.5)
 	eq(c.asked(), place, why .. ": the next click asks for the place on the button")
 end
@@ -273,7 +273,7 @@ test("picked place: a window opened, a tile tapped, or other drivers' news: the 
 		if how == "bell, then a tap" then c.tap(OTHER) c.w:advance(0.3) end
 		if how == "bell, then opened again" then c.W.UI.Toggle(false) c.w:advance(1) c.set(ANA, "open") c.w:advance(1) c.W.UI.Toggle(true) c.w:advance(0.55) end
 		eq(c.where.go.place, want, how .. ": setup: the place")
-		eq(c.press(), c.r.env.WuberRequestButton, how .. ": the press lands on the secure button")
+		eq(c.press(), c.r.env.WappiRequestButton, how .. ": the press lands on the secure button")
 		eq(#c.toasts, 0, how .. ": nothing is said: " .. table.concat(c.toasts, " | "))
 		c.w:advance(0.3)
 		eq(c.asked(), want, how .. ": the first press asks")

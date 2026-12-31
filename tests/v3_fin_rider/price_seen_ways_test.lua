@@ -1,5 +1,5 @@
 -- The cards and notes that open a driver's page say a fare, as a row of the driver list does: "Skip the bird" beside the flight map,
--- the note that a favourite drives, and a pin of the world map in Wuber's window. A fare that changed since is said
+-- the note that a favourite drives, and a pin of the world map in Wappi's window. A fare that changed since is said
 -- first, and no quick click on Request asks at it (UI.Rider.Cards, Acts.open). The map beside Ride home and Explore: price_seen_test.lua.
 -- Loaded by tests/run.lua.
 local T = ...
@@ -49,7 +49,7 @@ local WAYS = {
 		WM.Show("world", {})
 		S.w:advance(1)
 		for _, f in ipairs(S.r.widgets) do
-			local it = H.state[f].otype == "Button" and f.wuberShown
+			local it = H.state[f].otype == "Button" and f.wappiShown
 			if type(it) == "table" and it.key == KEY and it.offer and it.offer.act == "driver" and H.visible(f) then return f end
 		end
 	end,

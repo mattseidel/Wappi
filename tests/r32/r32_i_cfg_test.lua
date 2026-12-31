@@ -7,11 +7,11 @@ local function crewSaved(me, crewList, captain)
 end
 local function build()
 	local w = H.NewWorld({})
-	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(ANA, {
+	local ana = w:addClient(ANA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = crewSaved(ANA, {
 		{ name = BEA, role = "lock", app = true }, { name = CAL, role = "helper", app = true } }) } })
-	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = crewSaved(BEA, {
+	local bea = w:addClient(BEA, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = crewSaved(BEA, {
 		{ name = CAL, role = "helper", app = true } }, ANA) } })
-	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wuber = crewSaved(CAL, {
+	local cal = w:addClient(CAL, { spot = "Orgrimmar", class = "MAGE", saved = { Wappi = crewSaved(CAL, {
 		{ name = BEA, role = "lock", app = true } }, ANA) } })
 	w:group({ CAL, ANA, BEA }) -- the Mage helper leads, not the captain
 	w:advance(3)

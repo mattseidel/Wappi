@@ -8,7 +8,7 @@ local function setup(p, open) return p.Mod.Data({ view = "setup", open = open })
 test("v3 decide data: one page: five rows with their answers and pictures, and one button", function()
 	local p = C.driver()
 	local d = setup(p)
-	eq(d.intro, "Click what you want Wuber to do.")
+	eq(d.intro, "Click what you want Wappi to do.")
 	local said = {}
 	for i, r in ipairs(d.rows) do
 		eq(r.id, C.ROWS[i].id) eq(r.act, "answer", r.id)
@@ -78,7 +78,7 @@ test("v3 decide data: it only reads, a table filled again says the same, and it 
 end)
 
 test("v3 decide data: the halves of the file keep to themselves", function()
-	local f = assert(io.open(T.H.root .. "/Wuber/UI/Driver/Decide.lua", "rb"))
+	local f = assert(io.open(T.H.root .. "/Wappi/UI/Driver/Decide.lua", "rb"))
 	local src = f:read("*a"):gsub("\r\n", "\n")
 	f:close()
 	local data = src:match("\n%-%- %[data%]\n(.-)\n%-%- %[acts%]\n")

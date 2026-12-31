@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Theme/Widgets.lua.
+-- Mutation run guards for Wappi/Theme/Widgets.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -10,9 +10,9 @@ local function setupClient()
 	return w, c, c.W, c.W.Theme
 end
 
--- guards Wuber/Theme/Widgets.lua:73 (cmp ==->~=: pressedOf "line" falls through instead of shading line)
--- guards Wuber/Theme/Widgets.lua:75 (drop statement: pressedOf token lookup leaves string and returns raised)
--- guards Wuber/Theme/Widgets.lua:167 (drop statement: press release tween skips intermediate fill interpolation)
+-- guards Wappi/Theme/Widgets.lua:73 (cmp ==->~=: pressedOf "line" falls through instead of shading line)
+-- guards Wappi/Theme/Widgets.lua:75 (drop statement: pressedOf token lookup leaves string and returns raised)
+-- guards Wappi/Theme/Widgets.lua:167 (drop statement: press release tween skips intermediate fill interpolation)
 test("mutation b7 theme.widgets: T.Press shades line and token rests on click and eases back on release", function()
 	local w, c, _, Th = setupClient()
 	local function makePressedButton(restToken, yOff)
@@ -60,7 +60,7 @@ test("mutation b7 theme.widgets: T.Press shades line and token rests on click an
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Widgets.lua:557 (drop statement: ANCHOR_TOPRIGHT tip placement drops o.r - w)
+-- guards Wappi/Theme/Widgets.lua:557 (drop statement: ANCHOR_TOPRIGHT tip placement drops o.r - w)
 test("mutation b7 theme.widgets: ANCHOR_TOPRIGHT aligns tooltip right edge with owner right edge", function()
 	local w, c, _, Th = setupClient()
 	local owner = c.env.CreateFrame("Button", nil, c.env.UIParent)
@@ -68,7 +68,7 @@ test("mutation b7 theme.widgets: ANCHOR_TOPRIGHT aligns tooltip right edge with 
 	owner:SetSize(120, 30)
 	owner:Show()
 	Th.TipShow(owner, "Title", "Short tip", "ANCHOR_TOPRIGHT")
-	local card = c.env.WuberTip
+	local card = c.env.WappiTip
 	ok(card and H.visible(card), "tooltip card is shown")
 	local orr = H.rect(owner)
 	local crr = H.rect(card)
@@ -77,7 +77,7 @@ test("mutation b7 theme.widgets: ANCHOR_TOPRIGHT aligns tooltip right edge with 
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Widgets.lua:844 (return -> nil: litText returns nil on non-violet fill)
+-- guards Wappi/Theme/Widgets.lua:844 (return -> nil: litText returns nil on non-violet fill)
 test("mutation b7 theme.widgets: Segmented preserves custom onText colour on non-violet fill", function()
 	local w, c, _, Th = setupClient()
 	local parent = c.env.CreateFrame("Frame", nil, c.env.UIParent)
@@ -97,7 +97,7 @@ test("mutation b7 theme.widgets: Segmented preserves custom onText colour on non
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Widgets.lua:1173 (drop statement: T.FxFrame skips W.Error when FX helper throws)
+-- guards Wappi/Theme/Widgets.lua:1173 (drop statement: T.FxFrame skips W.Error when FX helper throws)
 test("mutation b7 theme.widgets: T.FxFrame reports W.Error and returns nil when FX helper errors", function()
 	local w, c, W, Th = setupClient()
 	local errs = {}
@@ -112,12 +112,12 @@ test("mutation b7 theme.widgets: T.FxFrame reports W.Error and returns nil when 
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Widgets.lua:1186 (drop statement: T.Crown fallback skips CreateFrame)
--- guards Wuber/Theme/Widgets.lua:1187 (drop statement: T.Crown fallback skips SetSize)
--- guards Wuber/Theme/Widgets.lua:1188 (drop statement: T.Crown fallback skips T.Icon)
--- guards Wuber/Theme/Widgets.lua:1189 (drop statement: T.Crown fallback skips SetPoint)
--- guards Wuber/Theme/Widgets.lua:1190 (drop statement: T.Crown fallback skips f.plain = true)
--- guards Wuber/Theme/Widgets.lua:1191 (return -> nil: T.Crown fallback returns nil)
+-- guards Wappi/Theme/Widgets.lua:1186 (drop statement: T.Crown fallback skips CreateFrame)
+-- guards Wappi/Theme/Widgets.lua:1187 (drop statement: T.Crown fallback skips SetSize)
+-- guards Wappi/Theme/Widgets.lua:1188 (drop statement: T.Crown fallback skips T.Icon)
+-- guards Wappi/Theme/Widgets.lua:1189 (drop statement: T.Crown fallback skips SetPoint)
+-- guards Wappi/Theme/Widgets.lua:1190 (drop statement: T.Crown fallback skips f.plain = true)
+-- guards Wappi/Theme/Widgets.lua:1191 (return -> nil: T.Crown fallback returns nil)
 test("mutation b7 theme.widgets: T.Crown builds plain gold crown frame when W.FX.Crown is unavailable", function()
 	local w, c, W, Th = setupClient()
 	local origFX = W.FX
@@ -134,14 +134,14 @@ test("mutation b7 theme.widgets: T.Crown builds plain gold crown frame when W.FX
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Widgets.lua:1222 (drop statement: T.DriverBadge fallback skips CreateFrame)
--- guards Wuber/Theme/Widgets.lua:1223 (drop statement: T.DriverBadge fallback skips SetSize)
--- guards Wuber/Theme/Widgets.lua:1224 (drop statement: T.DriverBadge fallback skips T.Circle)
--- guards Wuber/Theme/Widgets.lua:1225 (drop statement: T.DriverBadge fallback skips disc SetPoint)
--- guards Wuber/Theme/Widgets.lua:1226 (drop statement: T.DriverBadge fallback skips T.Icon)
--- guards Wuber/Theme/Widgets.lua:1227 (drop statement: T.DriverBadge fallback skips icon SetPoint)
--- guards Wuber/Theme/Widgets.lua:1228 (drop statement: T.DriverBadge fallback skips f.plain = true)
--- guards Wuber/Theme/Widgets.lua:1229 (return -> nil: T.DriverBadge fallback returns nil)
+-- guards Wappi/Theme/Widgets.lua:1222 (drop statement: T.DriverBadge fallback skips CreateFrame)
+-- guards Wappi/Theme/Widgets.lua:1223 (drop statement: T.DriverBadge fallback skips SetSize)
+-- guards Wappi/Theme/Widgets.lua:1224 (drop statement: T.DriverBadge fallback skips T.Circle)
+-- guards Wappi/Theme/Widgets.lua:1225 (drop statement: T.DriverBadge fallback skips disc SetPoint)
+-- guards Wappi/Theme/Widgets.lua:1226 (drop statement: T.DriverBadge fallback skips T.Icon)
+-- guards Wappi/Theme/Widgets.lua:1227 (drop statement: T.DriverBadge fallback skips icon SetPoint)
+-- guards Wappi/Theme/Widgets.lua:1228 (drop statement: T.DriverBadge fallback skips f.plain = true)
+-- guards Wappi/Theme/Widgets.lua:1229 (return -> nil: T.DriverBadge fallback returns nil)
 test("mutation b7 theme.widgets: T.DriverBadge builds plain star token for unknown badge id", function()
 	local w, c, W, Th = setupClient()
 	local origFX = W.FX
@@ -159,7 +159,7 @@ test("mutation b7 theme.widgets: T.DriverBadge builds plain star token for unkno
 	T.clean(w)
 end)
 
--- guards Wuber/Theme/Widgets.lua:1292 (drop statement: T.ShowPioneer skips b:SetKind when kind changes)
+-- guards Wappi/Theme/Widgets.lua:1292 (drop statement: T.ShowPioneer skips b:SetKind when kind changes)
 test("mutation b7 theme.widgets: T.ShowPioneer repaints existing badge when kind changes", function()
 	local w, c, _, Th = setupClient()
 	local owner = c.env.CreateFrame("Frame", nil, c.env.UIParent)

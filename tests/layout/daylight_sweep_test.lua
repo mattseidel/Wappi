@@ -1,7 +1,7 @@
 -- The Daylight sweep's overlap rule (tests/layout/daylight.lua D.overlapTop) and the fake pack's text banners
--- (tests/lib/fakes_daylight.lua M.banners) on a made-up screen: a Wuber card drawn over a shown Daylight banner is
+-- (tests/lib/fakes_daylight.lua M.banners) on a made-up screen: a Wappi card drawn over a shown Daylight banner is
 -- reported ("daylight" kind); the same card elsewhere, or over a banner that is hidden, is not.
--- Run by the suite (lua tests/run.lua "daylight sweep"). The sweep itself: WUBER_LAYOUT_DAYLIGHT=1 (or =banners) lua tools/layout-check.lua ...
+-- Run by the suite (lua tests/run.lua "daylight sweep"). The sweep itself: WAPPI_LAYOUT_DAYLIGHT=1 (or =banners) lua tools/layout-check.lua ...
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local S = H.state
@@ -16,16 +16,16 @@ local function screen()
 	return w, c
 end
 
--- a card the engine counts as Wuber's, hung from UIParent like a toast or a moment card
+-- a card the engine counts as Wappi's, hung from UIParent like a toast or a moment card
 local function card(c, point, x, y)
-	local f = H.createFrame(c, "Frame", "WuberTestCard", c.env.UIParent)
+	local f = H.createFrame(c, "Frame", "WappiTestCard", c.env.UIParent)
 	f:SetSize(300, 100)
 	f:SetPoint(point, c.env.UIParent, point, x, y)
-	S[f].lcTag = "Wuber"
+	S[f].lcTag = "Wappi"
 	return f
 end
 
-test("daylight sweep: a Wuber card over a shown Daylight banner is reported, elsewhere or over a hidden one it is not", function()
+test("daylight sweep: a Wappi card over a shown Daylight banner is reported, elsewhere or over a hidden one it is not", function()
 	local w, c = screen()
 	Daylight.banners(H, c, true)
 	local f = card(c, "TOP", 0, -140) -- the spot of the game's error line (-122, 512 wide) and of the zone title
@@ -34,7 +34,7 @@ test("daylight sweep: a Wuber card over a shown Daylight banner is reported, els
 	local names = {}
 	for _, h in ipairs(hits) do
 		eq(h.kind, "daylight", "the kind")
-		eq(h.what, "WuberTestCard", "the Wuber frame")
+		eq(h.what, "WappiTestCard", "the Wappi frame")
 		names[h.detail:match("over (%S+)$")] = true
 	end
 	ok(names.DaylightUIErrorText, "it names the error line")

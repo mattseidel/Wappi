@@ -45,7 +45,7 @@ X.same("a ride by the buttons only: Open, Pause, Resume, Accept invite, Accept s
 	P.clickWords(d, "Stop driving")
 	w:advance(3)
 	eq(d.W.Drive.IsOpen(), false, "closed by the button")
-end, "R, A, S:invited, S:arrived, S:paid, U, X, WUBERT.PAU 2, WUBERT.PAID", nil, {
+end, "R, A, S:invited, S:arrived, S:paid, U, X, WAPPIT.PAU 2, WAPPIT.PAID", nil, {
 	{ "Accept invite does nothing", "UI/Rider/Ride.lua", "local ok, line = call(W.AcceptInvite)", "local ok, line = true" },
 	{ "the stars the wrong way round", "UI/Rider/Done.lua", "local ok = call(W.Rate, i)", "local ok = call(W.Rate, 6 - i)" },
 	{ "BALLER MODE does nothing", "UI/Rider/Ride.lua", "local ok, on = UI.ToggleBaller()", "local ok, on = true, true" },

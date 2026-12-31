@@ -1,9 +1,9 @@
--- 3.0.0: a code typed with "/wuber vig" while nobody has told Wuber what type of server this is can't be checked. It used to be met with
+-- 3.0.0: a code typed with "/wappi vig" while nobody has told Wappi what type of server this is can't be checked. It used to be met with
 -- silence; now a note says what to do first and leads to that setting. A code that is wrong is still met with silence.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local SERVER = 7401 -- (in no table of Wuber's)
+local SERVER = 7401 -- (in no table of Wappi's)
 
 local function scene(simple)
 	local w = T.newWorld()

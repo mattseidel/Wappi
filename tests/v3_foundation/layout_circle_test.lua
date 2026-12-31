@@ -59,9 +59,9 @@ local function rows(c, Th, page, control)
 	local l = Th.List(page, { scroll = false, gap = "gap.small", fields = { "high" }, build = function(host)
 		local row = c.env.CreateFrame("Frame", nil, host)
 		function row.Fit(self, wide)
-			if control.stop and self.wuberShown.high == control.stop then error("script ran too long", 0) end
-			self:SetSize(wide, self.wuberShown.high)
-			return self.wuberShown.high
+			if control.stop and self.wappiShown.high == control.stop then error("script ran too long", 0) end
+			self:SetSize(wide, self.wappiShown.high)
+			return self.wappiShown.high
 		end
 		return row
 	end, paint = function() end })
@@ -80,7 +80,7 @@ test("v3 layout: a list that is asked to lay itself out while it takes in new it
 	local during
 	local l = Th.List(page, { scroll = false, gap = "gap.small", fields = { "high" }, build = function(host)
 		local row = c.env.CreateFrame("Frame", nil, host)
-		function row.Fit(self, wide) self:SetSize(wide, self.wuberShown.high) return self.wuberShown.high end
+		function row.Fit(self, wide) self:SetSize(wide, self.wappiShown.high) return self.wappiShown.high end
 		return row
 	end, paint = function(row) if during then during(row) end end })
 	l:SetPoint("TOPLEFT", page, "TOPLEFT", 0, 0)

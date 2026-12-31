@@ -1,9 +1,9 @@
 -- A player in a battleground (Discord #help, 20 Dec 2026: "Still no Allerts inside BG") saw "Interface action failed
--- because of an AddOn" and "Wuber: the game blocked one of Wuber's actions." right after joining the battleground's
+-- because of an AddOn" and "Wappi: the game blocked one of Wappi's actions." right after joining the battleground's
 -- group. Inside a battleground or arena match the game keeps an addon restriction active (PvPMatch,
 -- Blizzard_APIDocumentationGenerated/RestrictedActionsConstantsDocumentation.lua) out of combat too, and refuses every
 -- call marked HasRestrictions: SetPropagateMouseClicks (SimpleScriptRegionAPIDocumentation.lua) and
--- SetPropagateKeyboardInput (SimpleFrameAPIDocumentation.lua). Wuber met a cut label on the redraw the new raid roster
+-- SetPropagateKeyboardInput (SimpleFrameAPIDocumentation.lua). Wappi met a cut label on the redraw the new raid roster
 -- starts, and its whole-text hover (Theme.Forms) called SetPropagateMouseClicks, guarded for a fight only.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -50,7 +50,7 @@ for _, kind in ipairs({ { "pvp", "a battleground" }, { "arena", "an arena" } }) 
 		ok(fs:IsTruncated(), "setup: the label is cut")
 		eq(#w.violations, before, "nothing restricted was called: " .. tostring(w.violations[before + 1]))
 		eq(#W.blockedAt, blocked, "the game blocked nothing")
-		ok(fs.wuberWhole ~= nil, "the whole text can still be hovered")
+		ok(fs.wappiWhole ~= nil, "the whole text can still be hovered")
 		T.clean(w)
 	end)
 end
@@ -88,7 +88,7 @@ test("bg blocked: W.Restricted says when the game restricts addons", function()
 end)
 
 test("bg blocked: the setting's words promise only what can reach a battleground", function()
-	local f = assert(io.open(T.dir .. "/../Wuber/UI/Settings/Rows.lua", "rb"))
+	local f = assert(io.open(T.dir .. "/../Wappi/UI/Settings/Rows.lua", "rb"))
 	local src = f:read("*a")
 	f:close()
 	local s = src:find("local function bgAlertsRow", 1, true)

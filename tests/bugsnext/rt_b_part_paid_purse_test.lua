@@ -1,5 +1,5 @@
 -- Red team (trade and money): after part of the fare is paid, the pay action must judge the purse against what is LEFT to pay,
--- not against the whole fare. A rider who paid 70s of a 1g fare and holds 35s has enough for the 30s left; Wuber must not tell
+-- not against the whole fare. A rider who paid 70s of a 1g fare and holds 35s has enough for the 30s left; Wappi must not tell
 -- them "You need 1g."
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

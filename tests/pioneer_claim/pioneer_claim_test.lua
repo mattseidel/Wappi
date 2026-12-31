@@ -62,7 +62,7 @@ test("pioneer claim card: at the 420th confirmed summon the window says it once 
 	w:advance(1)
 	openCard(w, d)
 	ok(sheet(d), "the sheet")
-	shownTexts(d, "Pioneer Driver", "1. Press Ctrl+C", "2. Paste it at wuber.io/pioneer", "Done")
+	shownTexts(d, "Pioneer Driver", "1. Press Ctrl+C", "2. Paste it at github.com/mattseidel/Wappi", "Done")
 	local text = sheet(d).copy:Text()
 	for _, line in ipairs({ "Name: " .. d.W.Full(d.W.Me()), "Realm type: EU-PvE", "Confirmed summons: 420" }) do ok(text:find(line, 1, true), line .. " in " .. text) end
 	eq(d.W.Char().pioneerClaimSeen, true, "pioneerClaimSeen saved")

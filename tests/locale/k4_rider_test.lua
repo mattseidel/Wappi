@@ -1,4 +1,4 @@
--- Wave 4 of the localisation round, rider screens (Wuber/UI/Rider/*, Moments, Bird, InFlight, FlightPins):
+-- Wave 4 of the localisation round, rider screens (Wappi/UI/Rider/*, Moments, Bird, InFlight, FlightPins):
 --   1. place names in the client's language, display only: a German client reads the client's own map name of a city
 --      or zone on the booking card, the English client reads the same bytes as before, and what is sent and saved
 --      is still the English name;
@@ -28,7 +28,7 @@ local function client(w, opts)
 		o.languageOn = true
 		o.prepare = function(env) env.GetLocale = function() return loc end end
 		o.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end
 	end
@@ -63,7 +63,7 @@ test("locale k4 rider: Home's bell pill is as wide as the page, and its words fi
 		local hit = r:findText(word, false, true)
 		if #hit == 0 then error("no bell: " .. seen(r)) end
 		local b, lab = r:clickable(hit[1]), hit[1]
-		local need = r.W.Theme.MeasureText(word, lab.wuberBase, lab.wuberWeight)
+		local need = r.W.Theme.MeasureText(word, lab.wappiBase, lab.wappiWeight)
 		local wd, page = b:GetWidth(), r.W.UI.state.screens.home.content:GetWidth() - 36 -- (18 of air on both sides)
 		T.clean(w)
 		return wd, page, need, word

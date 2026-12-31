@@ -1,4 +1,4 @@
--- 20261219-024542-H-Wuber-Net-Beacons-lua
+-- 20261219-024542-H-Wappi-Net-Beacons-lua
 local T = ...
 local test, eq = T.test, T.eq
 

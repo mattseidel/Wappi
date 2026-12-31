@@ -9,7 +9,7 @@ local Made = {}
 local Rides = assert(loadfile("tests/v3_slots_riding/rides.lua"))()
 local ORG, UC = 1454, 1458
 Made.MAGES = {
-	-- 1: brings both; 2: an old Wuber, says no ranks; 3: a low Mage with food to conjure; 4: water only; 5-8: a long list
+	-- 1: brings both; 2: an old Wappi, says no ranks; 3: a low Mage with food to conjure; 4: water only; 5-8: a long list
 	{ key = "mia-demo", name = "Miarosalind", map = ORG, sameZone = true, water = 60, food = 40, fee = 5000, rank = 2, maxWater = 7, maxFood = 7, readyWater = 96, readyFood = 32, age = 2 },
 	{ key = "tal-demo", name = "Talvenorith", map = UC, sameZone = false, water = "r", food = "r", fee = 25000, rank = 3, age = 9 },
 	{ key = "low-demo", name = "Bramwell", map = ORG, sameZone = true, water = 0, food = 0, fee = 1000, rank = 1, maxWater = 4, maxFood = 3, readyWater = 0, readyFood = 0, age = 5 },
@@ -76,7 +76,7 @@ function Made.install(W, d, env)
 end
 
 -- after = press("More"): the player's own click on the button of the card with these words, in the client's language ("Target %s": any name)
--- Made.frame(g): the page of Wuber Eats when it is open, else its card on Ride home; for the line on a ride's page that page
+-- Made.frame(g): the page of Wappi Eats when it is open, else its card on Ride home; for the line on a ride's page that page
 function Made.frame(g)
 	if g.data and g.data.during then return g.UI.state.screens[g.data.during].frame or g.UI.state.screens[g.data.during] end
 	local page = g.W.Mod("UI.Eats.Card").page
@@ -154,7 +154,7 @@ Made.order = {
 		shows = { "Stronger", "Weaker", "Change Mage" } },
 	{ id = "six", title = "six stacks: the most", data = { mages = { 1 } }, after = sheet("+", "+", "+", "+", "+"), shows = { "Up to 6 stacks (one trade)", ORDER } },
 	{ id = "conjure", title = "a lower Mage who conjures to order", data = { mages = { 3 } }, after = sheet(), shows = { { "This Mage's best", part = true }, { "Made to order", part = true }, ORDER } },
-	{ id = "old", title = "a Mage with an old Wuber", data = { mages = { 2 } }, after = sheet(), shows = { "This Mage hasn't said what they can make.", ORDER } },
+	{ id = "old", title = "a Mage with an old Wappi", data = { mages = { 2 } }, after = sheet(), shows = { "This Mage hasn't said what they can make.", ORDER } },
 	{ id = "nolevel", title = "the game does not say the level", data = { mages = { 1 }, level = false }, after = sheet(), shows = { "Conjured water", "Conjured food", ORDER } },
 	{ id = "dear", title = "the dearest fee, water only", data = { mages = { 4 }, purse = 100000000 }, after = sheet(), shows = { ORDER } },
 	{ id = "long", title = "a long name and a dear fee, which has a line of its own", data = { mages = { 5 }, purse = 1000000 }, after = sheet(), shows = { ORDER } },
@@ -200,14 +200,14 @@ Made.mage = {
 	{ id = "nospell", title = "signed up, no spell to conjure", data = mage({ off = true, noSpell = true, bags = {} }), after = console, shows = { "Learn Conjure Water or Conjure Food to deliver.", "Delivering: off" } },
 	{ id = "away", title = "paused: Away", data = mage({ says = { PauseReason = "away" } }), shows = { "Delivering is paused while you are Away." } },
 	{ id = "refused", title = "delivering, refused by every channel name", data = mage({ says = { Unheard = function(W)
-		return W.L["The game won't let you into Wuber's channels. Log out to the character screen and back in."], "refused"
-	end } }), shows = { "The game won't let you into Wuber's channels. Log out to the character screen and back in.", "Delivering: on" } },
+		return W.L["The game won't let you into Wappi's channels. Log out to the character screen and back in."], "refused"
+	end } }), shows = { "The game won't let you into Wappi's channels. Log out to the character screen and back in.", "Delivering: on" } },
 	{ id = "ad_wait", title = "the advert waits", data = mage({ advert = "wait" }), shows = { "Advert %dm" } },
 	{ id = "ad_fight", title = "no advert in a fight", data = mage({ advert = "combat" }), shows = { "In combat" } },
 	{ id = "ad_channel", title = "no channel to advertise in", data = mage({ advert = "channel" }), shows = { "No channel" } },
 	{ id = "fight", title = "a click in a fight", data = mage(), after = function(g) g.w:enterCombat(g.c) g.wait(0.2) press("More")(g) end, shows = { "After combat" } },
 	{ id = "ask", title = "an order to answer", data = mage({ offers = { offer(1, "waiting") } }), shows = { "%s in %s \194\183 level %d", "Fee: %s", "Accept", "Decline" } },
-	{ id = "ask_byname", title = "an order from a buyer with an old Wuber", data = mage({ offers = { offer(1, "waiting", { level = false, rows = { { item = "w", stacks = 2 }, { item = "f", stacks = 1 } } }) } }),
+	{ id = "ask_byname", title = "an order from a buyer with an old Wappi", data = mage({ offers = { offer(1, "waiting", { level = false, rows = { { item = "w", stacks = 2 }, { item = "f", stacks = 1 } } }) } }),
 		shows = { "%s in %s", "Accept", "Decline" } },
 	{ id = "ask_conjure", title = "an order that needs conjuring", data = mage({ bags = { { id = 8079, kind = "water", count = 20 } }, offers = { offer(1, "waiting") } }),
 		shows = { { "conjure %d", part = true }, "Accept" } },
@@ -233,7 +233,7 @@ Made.handover = {
 	{ id = "target", title = "the buyer is not the target", data = going(), shows = { HOW, "Target %s" } },
 	{ id = "ticks", title = "the trade is open, one of two in", data = going({ trade = { ticks = { true, false } } }), after = look("Target %s"), shows = { HOW, "Target %s" } },
 	{ id = "fill", title = "the trade is open, and what is missing has its button", data = going({ trade = { ticks = { true, false } }, says = { CanFill = true } }), after = look("Fill the trade"), shows = { HOW, "Fill the trade" } },
-	{ id = "openable", title = "the game lets Wuber open the trade", data = going({ says = { TradeOpenable = true } }), after = look("Open trade"), shows = { "Open trade" } },
+	{ id = "openable", title = "the game lets Wappi open the trade", data = going({ says = { TradeOpenable = true } }), after = look("Open trade"), shows = { "Open trade" } },
 	{ id = "refused", title = "the game refused the trade", data = going({ says = { Refused = true } }), after = look("Cancel"), shows = { "The game refused the trade", "Try again", "Cancel" } },
 	{ id = "others", title = "two more buyers wait", data = mage({ offers = { offer(1, "accepted"), offer(2, "accepted"), offer(3, "accepted") } }), after = look(HOW), shows = { HOW, "Target %s" } },
 	{ id = "pay", title = "the buyer: what to type", data = { mages = { 1 }, mine = mine("accepted") }, after = look("I got it"), shows = { "Type %s", "I got it" } },

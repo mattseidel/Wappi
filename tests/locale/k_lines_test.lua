@@ -1,6 +1,6 @@
--- Localisation of the lines Wuber writes to other players for the driver (Wuber/Drive/Chat.lua, AutoReply.lua,
+-- Localisation of the lines Wappi writes to other players for the driver (Wappi/Drive/Chat.lua, AutoReply.lua,
 -- AutoLines.lua) and of the driver's own words in those files and in Drive/Cast.lua. The lines go out in the driver's
--- client language, with one saved switch "Write to other players in English" (opts.writeEnglish): Wuber's own wording
+-- client language, with one saved switch "Write to other players in English" (opts.writeEnglish): Wappi's own wording
 -- is translated when the line is made, a message the driver saved goes out as saved, nothing translated is saved, a
 -- translation that is broken or too long for a whisper gives the English line, and an English client writes every
 -- byte as before. A made-up German pack ("[de] ...") is added to Locales/deDE.lua as the client loads it (the harness
@@ -11,7 +11,7 @@ local ANITA = T.ANITA or "Anita Lift"
 
 -- English key -> the made-up German ({places} and %s kept, the request word "summon" kept)
 local PACK = {
-	-- Drive/Chat.lua: Wuber's own wording of the messages (the keys are the defaults of DR.TEMPLATES)
+	-- Drive/Chat.lua: Wappi's own wording of the messages (the keys are the defaults of DR.TEMPLATES)
 	["Sorry {name}, that invite was my mistake. Have a good one!"] = "[de] Entschuldige {name}, die Einladung war mein Fehler!",
 	["You're next, {name}. I'll invite you as soon as there is room."] = "[de] {name}, du bist dran, sobald Platz ist.",
 	["Summoning {name} - click the portal please"] = "[de] Beschwoere {name} - bitte das Portal anklicken",
@@ -50,7 +50,7 @@ local function driver(w, german, spot)
 		local extra = packSource()
 		o.locale, o.languageOn = "deDE", true
 		o.rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end
 	end
@@ -62,7 +62,7 @@ end
 
 local DAN = { name = "Dan Rider", key = "dan rider", price = 5000, paid = 5000 }
 
-test("locale k lines: Wuber's own messages go out in the driver's language, the English client's bytes unchanged", function()
+test("locale k lines: Wappi's own messages go out in the driver's language, the English client's bytes unchanged", function()
 	local w = T.newWorld()
 	local a, DR = driver(w, true)
 	eq(DR.WritesEnglish(), false, "a German client with the language on writes German")
@@ -72,7 +72,7 @@ test("locale k lines: Wuber's own messages go out in the driver's language, the 
 	eq(DR.Text("callsum", { name = "Dan Rider", summoner = "bea jones" }), "[de] Bea: bitte Dan beschwoeren", "callsum")
 	eq(DR.Text("raidsum", { name = "Dan Rider", caster = "bea jones" }), "[de] Beschwoerung von Bea - bitte annehmen", "raidsum")
 	-- a message without a translation stays English
-	eq(DR.Text("getapp", DAN), "Thanks for riding with me! You can also book me with the Wuber addon.", "no translation: English")
+	eq(DR.Text("getapp", DAN), "Thanks for riding with me! You can also book me with the Wappi addon.", "no translation: English")
 	-- nothing translated is saved, and the identity tables are the English
 	eq(DR.TEMPLATES.oops, "Sorry {name}, that invite was my mistake. Have a good one!", "the default stays the English")
 	eq(DR.Template("oops"), "Sorry {name}, that invite was my mistake. Have a good one!", "DR.Template gives the English default")
@@ -109,13 +109,13 @@ test("locale k lines: the switch Write to other players in English, read when th
 	T.clean(w)
 end)
 
-test("locale k lines: a message the driver saved goes out as saved; saving Wuber's own words saves nothing", function()
+test("locale k lines: a message the driver saved goes out as saved; saving Wappi's own words saves nothing", function()
 	local w = T.newWorld()
 	local a, DR = driver(w, true)
 	ok(DR.SetTemplate("oops", "My bad {name}, wrong invite."), "the driver's own words are saved")
 	eq(a.W.db.drive.templates.oops, "My bad {name}, wrong invite.", "saved as written")
 	eq(DR.Text("oops", DAN), "My bad Dan, wrong invite.", "sent as saved, not translated")
-	ok(DR.SetTemplate("oops", "Sorry {name}, that invite was my mistake. Have a good one!"), "Wuber's own English words saved again")
+	ok(DR.SetTemplate("oops", "Sorry {name}, that invite was my mistake. Have a good one!"), "Wappi's own English words saved again")
 	eq(a.W.db.drive.templates.oops, nil, "the default is not saved (and never its translation)")
 	eq(DR.Text("oops", DAN), "[de] Entschuldige Dan, die Einladung war mein Fehler!", "the default is translated when sent")
 	ok(DR.SetTemplate("oops", nil), "reset")
@@ -310,7 +310,7 @@ test("locale k lines: Settings, Driving has the row Write to other players in En
 	w:advance(0.5)
 	eq(t.on, true, "on after a click")
 	eq(DR.opts().writeEnglish, true, "the option is saved on")
-	eq(DR.WritesEnglish(), true, "Wuber writes English now")
+	eq(DR.WritesEnglish(), true, "Wappi writes English now")
 	eq(DR.Text("oops", DAN), "Sorry Dan, that invite was my mistake. Have a good one!", "on: the English client's bytes")
 	a:clickOn(t)
 	w:advance(0.5)

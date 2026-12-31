@@ -2,7 +2,7 @@
 -- not anymore. service is on"). Her courier beacon went by one hidden channel name only and nothing looked whether it
 -- arrived: alone on another name (a refused join, a password), in another copy of the channel, kicked from it or with no
 -- free channel slot, nobody listed her and her screen said "Delivering: on".
--- Now a buyer who opened Wuber Eats also asks by whisper the Mages she knows, and her guild and group; the Mage answers
+-- Now a buyer who opened Wappi Eats also asks by whisper the Mages she knows, and her guild and group; the Mage answers
 -- that buyer by whisper; and the Mage's console says it when her beacon reaches nobody on the channel.
 -- On the network the game runs since 2.6.5 (the channel walk and slots on). Loaded by tests/run.lua with its helper
 -- table T; lua tests/run.lua "mage listed"
@@ -11,8 +11,8 @@ local test, eq, ok = T.test, T.eq, T.ok
 local E = dofile(T.dir .. "/eats/lib.lua")(T)
 local MAGE, BUYER, BUYER2 = T.ANA, T.BEA, T.CAL
 
-local OFF = "Wuber isn't on its channel. It keeps trying; whispers still work."
-local FULL = "Too many chat channels for Wuber. Leave one: type /leave and its number."
+local OFF = "Wappi isn't on its channel. It keeps trying; whispers still work."
+local FULL = "Too many chat channels for Wappi. Leave one: type /leave and its number."
 local ACCOUNT = "This account can't send addon messages: listening only."
 
 local function until_(w, limit, fn)
@@ -32,7 +32,7 @@ local function scene(o)
 	o = o or {}
 	local w = T.newWorld({ seed = o.seed or 2 })
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
-	local m = o.oldMage and T.rider(w, MAGE, { class = "MAGE", addonDirs = { Wuber = o.oldMage } })
+	local m = o.oldMage and T.rider(w, MAGE, { class = "MAGE", addonDirs = { Wappi = o.oldMage } })
 		or E.mage(w, MAGE, { level = 60, channels = o.channels })
 	local b = { T.rider(w, BUYER, { class = "WARRIOR" }), T.rider(w, BUYER2, { class = "ROGUE" }) }
 	T.settle(w, 30)
@@ -64,7 +64,7 @@ local function open(b) for _, c in ipairs(b) do c.W.Eats.OpenOrder(nil) end end
 -- the Mage alone is refused on the faction's first name (a ban there): she sits on the second, her buyers on the first
 local function banned(w, m) w:disableChannel(first(m), function(c) return c == m end) end
 
--- most Wuber names a client holds during secs
+-- most Wappi names a client holds during secs
 local function mostNames(w, clients, secs)
 	local most = 0
 	for _ = 1, secs do
@@ -81,7 +81,7 @@ local WAYS = {
 	{ "the Mage alone refused on the first name (a ban)", { before = banned } },
 	{ "the Mage in a channel copy of her own", { before = function(w, m) w:splitChannel(m, "x") end } },
 	{ "the Mage with no free channel slot", { channels = 20 } },
-	{ "every Wuber channel name dead", { before = function(w) w.wuberNamesDead = true end } },
+	{ "every Wappi channel name dead", { before = function(w) w.wappiNamesDead = true end } },
 }
 for _, way in ipairs(WAYS) do
 	for _, by in ipairs({ "known", "guild" }) do
@@ -95,7 +95,7 @@ for _, way in ipairs(WAYS) do
 			open(b)
 			local t = until_(w, 20, bothList(b))
 			ok(t ~= nil, "both buyers list the Mage (" .. m.W.CHANNEL .. " / " .. b[1].W.CHANNEL .. ")")
-			ok(mostNames(w, w.clients, 60) <= 2, "never a third Wuber channel")
+			ok(mostNames(w, w.clients, 60) <= 2, "never a third Wappi channel")
 			ok(bothList(b)(), "and still list her a minute later")
 			T.clean(w)
 		end)
@@ -161,7 +161,7 @@ test("mage listed: on a healthy channel nothing is whispered and the console say
 		said = said or m.W.Eats.Unheard()
 	end
 	ok(bothList(b)(), "setup: listed over the channel")
-	eq(#w:messages("E", nil, "WHISPER"), 0, "no Wuber Eats ask or beacon by whisper")
+	eq(#w:messages("E", nil, "WHISPER"), 0, "no Wappi Eats ask or beacon by whisper")
 	eq(said, nil, "no line on the Mage's console")
 	T.clean(w)
 end)
@@ -233,7 +233,7 @@ test("mage listed: a Mage heard only through the community's channel is listed, 
 		start(w, m)
 		W.Eats.OpenOrder(nil)
 		ok(until_(w, 70, function() return lists(b[1]) == 1 end) ~= nil, "listed")
-		eq((W.db.eatsMages or {})[W.Key(MAGE)] ~= nil, not comm, comm and "not remembered" or "control: heard on Wuber's channel she is remembered")
+		eq((W.db.eatsMages or {})[W.Key(MAGE)] ~= nil, not comm, comm and "not remembered" or "control: heard on Wappi's channel she is remembered")
 		T.clean(w)
 	end
 end)
@@ -283,8 +283,8 @@ test("mage listed: the line goes once her beacon comes back", function()
 end)
 
 -- (3.0.0) The game keeps every name that refused her in its list until she logs out, so no further one is tried. Drivers and riders read what helps
--- (Net.Slots, tests/net/channel_stuck_300_test.lua); the Mage read that Wuber keeps trying.
-local REFUSED = "The game won't let you into Wuber's channels. Log out to the character screen and back in."
+-- (Net.Slots, tests/net/channel_stuck_300_test.lua); the Mage read that Wappi keeps trying.
+local REFUSED = "The game won't let you into Wappi's channels. Log out to the character screen and back in."
 local function refusedBy(names)
 	local w = T.newWorld({ seed = 1, frameStep = 0.5 })
 	w.channelCycle, w.channelSlots, w.channelLimit = true, true, 20
@@ -303,7 +303,7 @@ test("mage listed: a Mage whom every channel name refuses is told to log out, on
 	local w, m = refusedBy(12)
 	ok(says(w, m, REFUSED, 240) ~= nil, "the console says what helps")
 	eq(m.W.OnNetwork(), false, "the scene: in no name")
-	ok(not E.says(E.console(m), OFF), "and not that Wuber keeps trying")
+	ok(not E.says(E.console(m), OFF), "and not that Wappi keeps trying")
 	local line, why = m.W.Eats.Unheard()
 	eq(line, REFUSED, "the line")
 	eq(why, "refused", "the second value")
@@ -311,7 +311,7 @@ test("mage listed: a Mage whom every channel name refuses is told to log out, on
 	eq((m.W.ChannelNote()), line, "the same words as a driver and a rider read")
 	eq(m.W.Eats.Unheard(), line, "and the Mage still does")
 	local text = m.W.Mod("UI.BugText").text()
-	ok(text:find("this Mage delivers for Wuber Eats, but as far as Wuber can tell no buyer hears it on the channel: the game did not let this player into", 1, true) ~= nil,
+	ok(text:find("this Mage delivers for Wappi Eats, but as far as Wappi can tell no buyer hears it on the channel: the game did not let this player into", 1, true) ~= nil,
 		"the bug report's verdict")
 	ok(text:find("eats.riders-hear-me no-the-game-lets-me-into-no-channel", 1, true) ~= nil, "the bug report's log")
 	m.W.Eats.SetDelivering(false)
@@ -334,26 +334,26 @@ test("mage listed: a Mage whom some channel names refuse is on the next one, and
 	T.clean(w)
 end)
 
--- the whole Wuber folder of a release (git archive of the tag), as tests/eats/listen_ask_283_test.lua; nil and why
+-- the whole Wappi folder of a release (git archive of the tag), as tests/eats/listen_ask_283_test.lua; nil and why
 local function releaseDir(tag)
 	local repo = (T.dir .. "/.."):gsub("\\", "/")
-	local p = io.popen('git -C "' .. repo .. '" rev-parse --verify --quiet "' .. tag .. '^{commit}" 2>&1')
+	local p = io.popen('git -C "' .. repo .. '" rev-parse --verify --quiet "wappi/' .. tag .. '^{commit}" 2>&1')
 	local rev = p and p:read("*a") or ""
 	if p then p:close() end
 	rev = rev:match("^(%x%x%x%x%x%x%x+)%s*$")
 	if not rev then return nil, "no " .. tag .. " in this clone" end
-	local tmp = os.getenv("WUBER_RELEASE_CACHE") or os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
+	local tmp = os.getenv("WAPPI_RELEASE_CACHE") or os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
 	tmp = tmp:gsub("\\", "/"):gsub("/+$", "")
-	local dir = tmp .. "/wuber-full-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
+	local dir = tmp .. "/wappi-full-" .. tag:gsub("[^%w%.%-]", "_") .. "-" .. rev:sub(1, 10)
 	local function exists(f) local h = io.open(f, "rb") if h then h:close() return true end return false end
 	if not exists(dir .. "/complete") then
 		if package.config:sub(1, 1) == "\\" then os.execute('mkdir "' .. dir:gsub("/", "\\") .. '" 2>nul') else os.execute('mkdir -p "' .. dir .. '"') end
-		os.execute('git -C "' .. repo .. '" archive ' .. rev .. ' Wuber | tar -x -C "' .. dir .. '"')
-		if not exists(dir .. "/Wuber/Wuber.toc") then return nil, "could not extract " .. tag end
+		os.execute('git -C "' .. repo .. '" archive ' .. rev .. ' Wappi | tar -x -C "' .. dir .. '"')
+		if not exists(dir .. "/Wappi/Wappi.toc") then return nil, "could not extract " .. tag end
 		local h = io.open(dir .. "/complete", "wb")
 		if h then h:write(rev, "\n") h:close() end
 	end
-	return dir .. "/Wuber"
+	return dir .. "/Wappi"
 end
 
 test("mage listed: a 2.9.0 Mage and guild mate drop the direct asks without an error, and are listed over the channel as before", function()

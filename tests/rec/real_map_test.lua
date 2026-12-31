@@ -1,5 +1,5 @@
 -- Flight recorder, lane B1: C_Map answering nothing for a moment (fact selftest.login in
--- tests/fixtures/rec/lab-real-facts.lua). The one real case: "Wuber Rocks 20 Nov 12:46:27 '[login +60 s] 12 of 14
+-- tests/fixtures/rec/lab-real-facts.lua). The one real case: "Wappi Rocks 20 Nov 12:46:27 '[login +60 s] 12 of 14
 -- passed; failed: Your position on the map (C_Map.GetBestMapForUnit); Distances (time saved, map pins) (C_Map world
 -- positions)'". The lines around it show when: not right after the login but at a loading screen 60 s later
 -- (PLAYER_MONEY +2g 13 s before, PLAYER_ENTERING_WORLD(false, false) 0.2 s after the check, ZONE_CHANGED_NEW_AREA
@@ -39,8 +39,8 @@ test("rec: real: mapBlank: C_Map.GetBestMapForUnit and GetPlayerMapPosition give
 	T.clean(w2)
 end)
 
--- What Wuber shows then: its self-test fails the same two items as in the game, and passes again when C_Map answers.
-test("rec: real: while C_Map is blank Wuber's self-test fails the map and distances, as in the game, then passes (selftest.login)", function()
+-- What Wappi shows then: its self-test fails the same two items as in the game, and passes again when C_Map answers.
+test("rec: real: while C_Map is blank Wappi's self-test fails the map and distances, as in the game, then passes (selftest.login)", function()
 	local w = T.newWorld()
 	local r = make(w, 10)
 	w:advance(5)

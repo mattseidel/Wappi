@@ -4,9 +4,9 @@
 -- ===============
 -- What it models:
 --   * Three or more fake-game windows in one World (rider, driver/captain, crew
---     helper/summoner, plus spoofed w:inject senders) running the real Wuber addon.
+--     helper/summoner, plus spoofed w:inject senders) running the real Wappi addon.
 --   * An adversarial network shim wrapping w.sendAddon on the test's World instance:
---     every outgoing WUBER addon message (WHISPER, CHANNEL, PARTY/RAID) is intercepted
+--     every outgoing WAPPI addon message (WHISPER, CHANNEL, PARTY/RAID) is intercepted
 --     and subjected to seeded delays, reordering, duplication (2x-3x), or drops, while
 --     the manual clock advances (w:advance) and windows /reload (w:reload) or log out
 --     between messages.
@@ -14,7 +14,7 @@
 --     or decline (N), invite & group join, summon & stage progression (S: invited ->
 --     summoning -> portal -> arrived -> paid -> done), arrival (L), trade payment,
 --     finish, cancel (C), rating (T), and crew offers/sync.
---   * Normal run finishes well under 60s; set WUBER_NET_MODEL_SEEDS=<N> for a longer
+--   * Normal run finishes well under 60s; set WAPPI_NET_MODEL_SEEDS=<N> for a longer
 --     soak run over N seeds.
 --
 -- Invariants asserted:
@@ -70,7 +70,7 @@ end
 
 -- Wrap w.sendAddon with an adversarial network layer.
 -- opts: { rng, dropProb, dupProb, maxDelay, reorder, dropKinds, onSend }
--- Always enforces invariant (d): every WUBER addon message <= 250 bytes.
+-- Always enforces invariant (d): every WAPPI addon message <= 250 bytes.
 local function attachAdversarialNet(w, opts)
 	opts = opts or {}
 	local rng = opts.rng or makeRng(1)
@@ -105,7 +105,7 @@ local function attachAdversarialNet(w, opts)
 					to.client:secretArg("sender", from), to.name, 0, 0, "", 0)
 			end
 		elseif chatType == "CHANNEL" then
-			local cname = entry.channel or "WuberNet"
+			local cname = entry.channel or "WappiNet"
 			for _, c in ipairs(w:channelMembers(cname)) do
 				if c.alive and c.prefixes[prefix] and w:sameCopy(client, c, cname) then
 					local local_ = nil
@@ -127,7 +127,7 @@ local function attachAdversarialNet(w, opts)
 	end
 
 	w.sendAddon = function(self, client, prefix, text, chatType, target)
-		if prefix == "WUBER" and type(text) == "string" then
+		if prefix == "WAPPI" and type(text) == "string" then
 			local len = #text
 			stats.sent = stats.sent + 1
 			if len > stats.maxBytes then stats.maxBytes = len end
@@ -494,7 +494,7 @@ end)
 -- 7. Seeded random adversarial whole-ride scenarios (3 windows + faults)
 ---------------------------------------------------------------------------
 test("b18_network_model: seeded random 3-window adversarial rides satisfy all invariants", function()
-	local nSeeds = tonumber(os.getenv("WUBER_NET_MODEL_SEEDS")) or 4
+	local nSeeds = tonumber(os.getenv("WAPPI_NET_MODEL_SEEDS")) or 4
 	for seed = 1, nSeeds do
 		local rng = makeRng(1000 + seed * 37)
 		local w, d, crew, r = setupThreeWindows(seed)

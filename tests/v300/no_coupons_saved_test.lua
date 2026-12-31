@@ -1,14 +1,14 @@
--- 3.0.0: coupons and rainchecks are gone. What an older Wuber saved of them is taken out at the first login, without a word; a rider
+-- 3.0.0: coupons and rainchecks are gone. What an older Wappi saved of them is taken out at the first login, without a word; a rider
 -- whose ride one of them covered as the driver updated in the middle of it still owes nothing. And what lived in those files and is no
--- part of them works as before: "no summon here" from a rider's own Wuber (kind V), and the rides just paid by trade (DR.recentPaid).
+-- part of them works as before: "no summon here" from a rider's own Wappi (kind V), and the rides just paid by trade (DR.recentPaid).
 local T = ...
 local test, ok, eq = T.test, T.ok, T.eq
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local DAY = 86400
 
-test("v300 no coupons: the saved books of an older Wuber are gone after a login, the rest stays, and nothing is said", function()
+test("v300 no coupons: the saved books of an older Wappi are gone after a login, the rest stays, and nothing is said", function()
 	local w = T.newWorld()
-	local c = w:addClient(P.DRIVER, { spot = P.SPOT, class = "WARLOCK", shards = 5, saved = { Wuber = {
+	local c = w:addClient(P.DRIVER, { spot = P.SPOT, class = "WARLOCK", shards = 5, saved = { Wappi = {
 		coupons = { list = { ["dan miller"] = { state = "available", name = "Dan Miller" } } },
 		rainchecks = { abcd1234 = { state = "active", driverKey = "bob stone", cover = 10000, expires = 1 } },
 		rcFailed = { ABCDEF = { driverKey = "bob stone" } },
@@ -29,8 +29,8 @@ end)
 
 -- a row as 2.9 saved it: with a coupon, with a raincheck for the whole fare, and with one for half of it
 for _, x in ipairs({ { "a coupon", { coupon = "available", price = 0, fullFare = 10000 }, 0 },
-	{ "a raincheck for the whole fare", { voucher = "abcd1234", cover = 10000, fullFare = 10000, price = 0, wuberPrice = 0 }, 0 },
-	{ "a raincheck for half of it", { voucher = "abcd1234", cover = 5000, fullFare = 10000, price = 5000, wuberPrice = 5000 }, 5000 } }) do
+	{ "a raincheck for the whole fare", { voucher = "abcd1234", cover = 10000, fullFare = 10000, price = 0, wappiPrice = 0 }, 0 },
+	{ "a raincheck for half of it", { voucher = "abcd1234", cover = 5000, fullFare = 10000, price = 5000, wappiPrice = 5000 }, 5000 } }) do
 	test("v300 no coupons: the driver updates while a rider is in the group on " .. x[1] .. ": what they were told is due stays", function()
 		local w = T.newWorld()
 		local d, r = P.driver(w), P.rider(w)

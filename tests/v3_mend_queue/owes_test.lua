@@ -1,5 +1,5 @@
 -- With several riders owing, the button that waits for the gold names the first and counts the others, as it does while a summon runs
--- (Wuber/Drive/Plan.lua, idlePlan).
+-- (Wappi/Drive/Plan.lua, idlePlan).
 local T = ...
 local test, eq = T.test, T.eq
 local S = dofile(T.dir .. "/v3_mend_queue/setup.lua")(T)

@@ -52,7 +52,7 @@ test("r33 b6 (AUD-116): a grouped rider's Share pill sits on top of the 'isn't y
 	r.W.Fire("RIDE")
 	w:addBot("Sly Fox", { spot = "Orgrimmar" })
 	w:addBot("Mia Fox", { spot = "Orgrimmar" })
-	w:group({ "Wuber TestCharacter", "Mia Fox" })
+	w:group({ "Wappi TestCharacter", "Mia Fox" })
 	r.W.UI.Toggle(true)
 	w:advance(2)
 	r.W.UI.Show("found")

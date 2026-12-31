@@ -19,7 +19,7 @@ local D_221 = "D~1~Gadgetzan~1446~515~285~5000~Rides~busy~1~1~H~2.2.1"
 local function sent(w, from, pattern, target)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.from == from and e.prefix == "WUBER" and e.result == 0 and e.text:find(pattern)
+		if e.from == from and e.prefix == "WAPPI" and e.result == 0 and e.text:find(pattern)
 			and (not target or e.target == target) then
 			out[#out + 1] = e
 		end

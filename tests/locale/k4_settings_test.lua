@@ -1,4 +1,4 @@
--- Wave 4 tests of the Settings screen (Wuber/UI/Settings/Rows, Pages, Find, Panel): a longer language no longer cuts or
+-- Wave 4 tests of the Settings screen (Wappi/UI/Settings/Rows, Pages, Find, Panel): a longer language no longer cuts or
 -- overlaps its words: pills are as wide as their words need (the old width is the least), the words beside them keep to
 -- the room they leave, a row whose words need more lines beside a pill wraps and grows, segments ease their padding,
 -- the nav link and the search hint take a second line, a spaceless run (Chinese) counts its lines. An English client
@@ -28,7 +28,7 @@ local function germanClient(w)
 	local c = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = "deDE", languageOn = true,
 		allowMissing = not T.HAVE_UI,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. packSource() end
 			return nil
 		end })
 	T.settle(w)
@@ -59,7 +59,7 @@ local function snap(r, w)
 	local row = st.controls["drive.locked"].row
 	o.lockH, o.lockTitleW, o.lockLines = row:GetHeight(), row.title:GetWidth(), row.title.paraLines
 	o.lockCut = row.title:IsTruncated() or row.sub:IsTruncated()
-	r.env.WuberHelperData = {} -- (the Wuber Helper runs: Help has its row "Got an idea?")
+	r.env.WappiHelperData = {} -- (the Wappi Helper runs: Help has its row "Got an idea?")
 	r.W.UI.OpenHelp("settings")
 	w:advance(1)
 	local P = r.W.Mod("UI.Settings.Panel")
@@ -105,8 +105,8 @@ test("locale k4 settings: an English client keeps every width and position it ha
 	eq(o.noneClear, 96, "the search's Clear pill")
 	local R = o.R
 	eq(R.pillW("Set", 84, 28), 84, "pillW: a short word keeps the old width")
-	eq(R.pillW("Open Wuber settings", 180, 32), 180, "pillW: the longest English word keeps the old width")
-	local ch = { { label = "Always" }, { label = "When riders wait" }, { label = "Only in Wuber" } }
+	eq(R.pillW("Open Wappi settings", 180, 32), 180, "pillW: the longest English word keeps the old width")
+	local ch = { { label = "Always" }, { label = "When riders wait" }, { label = "Only in Wappi" } }
 	local opts, opts6 = { byLabel = true }, { byLabel = true, pad = 6 }
 	ok(R.segOpts(ch, 312, 30, opts) == opts, "segOpts: English segments keep their options")
 	ok(R.segOpts({ { label = "Button" }, { label = "Chat box" }, { label = "Off" } }, 300, 30, nil) == nil, "segOpts: equal segments keep theirs")
@@ -136,7 +136,7 @@ test("locale k4 settings: German pills and rows take the room their words need",
 	ok(math.abs(o.tipAir - 12) < 0.01, "the words beside Replay give up exactly that width")
 	ok(math.abs(o.ideaAir - 12) < 0.01, "the words beside Send feedback give up exactly that width")
 	local R = o.R
-	local ch = { { label = "Quand des passagers attendent" }, { label = "Toujours" }, { label = "Seulement dans Wuber" } }
+	local ch = { { label = "Quand des passagers attendent" }, { label = "Toujours" }, { label = "Seulement dans Wappi" } }
 	local eased = R.segOpts(ch, 312, 30, { byLabel = true })
 	ok(eased and eased.byLabel and eased.pad < 12, "long segments ease their padding")
 	local equal = R.segOpts(ch, 296, 30, nil)

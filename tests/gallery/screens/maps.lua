@@ -1,4 +1,4 @@
--- Wuber on the game's world map: the drivers' pins in every state, the card by the cursor, the two buttons in the corner, the dimming and
+-- Wappi on the game's world map: the drivers' pins in every state, the card by the cursor, the two buttons in the corner, the dimming and
 -- the way of a ride. The map itself is the game's (not drawn here), so what stands on it is shown over the gallery's own ground.
 local ORG, BARRENS = 1454, 1413 -- two of the game's maps: a city, a zone
 
@@ -21,7 +21,7 @@ end
 
 -- the drivers of a busy evening, one for each thing a pin can say
 local function crowd(g)
-	g.W.db.fxNoNative = true -- (the crown turned by Wuber itself: the gallery cannot draw the game's own turning of a sheet)
+	g.W.db.fxNoNative = true -- (the crown turned by Wappi itself: the gallery cannot draw the game's own turning of a sheet)
 	driver(g, "Lou Carter", 0.30, 0.30)
 	driver(g, "Mia Runner", 0.38, 0.30, { price = 9000, badge = "star" })
 	driver(g, "Bob Stone", 0.46, 0.30, { state = "busy" })
@@ -76,7 +76,7 @@ return {
 		{ kind = "boxes", state = "drivers,only", key = "^Pins%.lua:%d+%(Effects%.lua%) Frame over ", reason = "crown, medal and badge sit on the pin's edge" },
 	},
 	states = {
-		{ id = "drivers", title = "a busy evening", data = function(g) crowd(g) return { pin = "lou carter" } end, shows = { { "Wuber only", anywhere = true } } },
+		{ id = "drivers", title = "a busy evening", data = function(g) crowd(g) return { pin = "lou carter" } end, shows = { { "Wappi only", anywhere = true } } },
 		{ id = "open", title = "one open driver", data = alone("open") },
 		{ id = "busy", title = "one busy driver", data = alone("busy") },
 		{ id = "paused", title = "one paused driver", data = alone("paused") },
@@ -100,17 +100,17 @@ return {
 				-- (five: the number that takes the plain plural in every language, Russian too)
 				for i, name in ipairs({ "Bob Stone", "Ann Lee", "Kit Marsh" }) do driver(g, name, 0.8, 0.6 + i / 10, { dest = "Orgrimmar", price = 20000 }) end
 				return { map = ORG, tag = true }
-			end, shows = { "Orgrimmar", { "%d drivers", part = true }, { "Ride here: %s", anywhere = true }, { "Wuber only", anywhere = true } },
+			end, shows = { "Orgrimmar", { "%d drivers", part = true }, { "Ride here: %s", anywhere = true }, { "Wappi only", anywhere = true } },
 			after = function(g) hover(g, 0.5, 0.5) end },
 		{ id = "place_nobody", title = "a place nobody drives to", data = { map = ORG, tag = true }, shows = { "Orgrimmar", "no drivers yet", { "Ride here: %s", anywhere = true } },
 			after = function(g) hover(g, 0.5, 0.5) end },
 		{ id = "place_edge", title = "a place at the map's upper left corner", data = { map = ORG, tag = true }, shows = { "Orgrimmar" },
 			after = function(g) hover(g, 0.01, 0.01) end },
-		{ id = "ride_here", title = "the button in the corner", data = { map = ORG, ride = true }, shows = { "Ride here: %s", { "Wuber only", anywhere = true } },
+		{ id = "ride_here", title = "the button in the corner", data = { map = ORG, ride = true }, shows = { "Ride here: %s", { "Wappi only", anywhere = true } },
 			after = function(g) hover(g, 0.5, 0.5) end },
-		{ id = "only", title = "Wuber only: the rest is dimmed", data = function(g) crowd(g) g.W.db.mapOnly = true return { veil = true } end,
-			shows = { { "Wuber only", anywhere = true } } },
-		{ id = "only_off", title = "nobody on this map", data = {}, shows = { "Wuber only" } },
+		{ id = "only", title = "Wappi only: the rest is dimmed", data = function(g) crowd(g) g.W.db.mapOnly = true return { veil = true } end,
+			shows = { { "Wappi only", anywhere = true } } },
+		{ id = "only_off", title = "nobody on this map", data = {}, shows = { "Wappi only" } },
 		{ id = "route", title = "the way of your ride", data = function(g)
 				driver(g, "Lou Carter", 0.62, 0.38)
 				g.W.MyPosition = function() return BARRENS, 0.36, 0.60 end

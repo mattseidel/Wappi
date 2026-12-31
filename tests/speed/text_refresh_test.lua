@@ -7,7 +7,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local P = dofile(T.dir .. "/lib/screenprof.lua")(H)
 local Scenes = dofile(T.dir .. "/speed/scenes.lua")
 
--- every shown Wuber text: its words and where it is drawn
+-- every shown Wappi text: its words and where it is drawn
 local function snapshot(c)
 	local out = {}
 	for _, f in ipairs(c.widgets) do

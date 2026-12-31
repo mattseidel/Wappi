@@ -42,7 +42,7 @@ local function makeWorld(opts)
 		spot = SPOT,
 		class = class,
 		crewRule = true,
-		saved = { Wuber = { chars = chars } },
+		saved = { Wappi = { chars = chars } },
 	})
 	d.crewRule = true
 	w:addBot(C1, { spot = SPOT, class = "MAGE" })
@@ -81,7 +81,7 @@ test("wishes closed crews: no notice comes up, however many riders and places, w
 		pinWish(w, R8, "Ratchet")
 		w:advance(20)
 		eq(#notices, 0, "no notice: " .. tostring(notices[1]))
-		ok(d.env.WuberMinimapButton.wantedDot:IsShown(), "the minimap's gold dot shows")
+		ok(d.env.WappiMinimapButton.wantedDot:IsShown(), "the minimap's gold dot shows")
 		d.W.db.coach = true
 		T.openDrive(d)
 		d.W.UI.ShowDrive("console")
@@ -99,7 +99,7 @@ test("wishes closed crews: a notice's frame used again has the tooltip of the ne
 	local t1 = UI.Toast("The shift goes on", "news")
 	t1.tip = "Click to open your driver console."
 	S[t1].scripts.OnEnter(t1)
-	local card = d.env.WuberTip
+	local card = d.env.WappiTip
 	ok(card and card:IsShown(), "the tip shows")
 	eq(card.lines[1].words, "Click to open your driver console.", "its own words")
 	S[t1].scripts.OnLeave(t1)

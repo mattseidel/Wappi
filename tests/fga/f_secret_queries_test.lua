@@ -35,7 +35,7 @@ end)
 
 test("fga f secret queries: canaccessvalue is the opposite of issecretvalue for a secret, a plain value and nil", function()
 	local w = T.newWorld()
-	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wuber" } })
+	local c = w:addClient("Ana Smith", { spot = "Orgrimmar", class = "MAGE", addons = { "Wappi" } })
 	local env = c.env
 	for _, v in ipairs({ H.SECRET, "text", 5, true, false }) do
 		eq(env.canaccessvalue(v), not env.issecretvalue(v), "canaccessvalue vs issecretvalue for " .. type(v))

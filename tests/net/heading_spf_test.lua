@@ -24,13 +24,13 @@ end
 
 local function setLoadedAddons(c, loadedMap)
 	c.env.C_AddOns.IsAddOnLoaded = function(name)
-		if name == "Wuber" or loadedMap[name] then
+		if name == "Wappi" or loadedMap[name] then
 			return true, true
 		end
 		return false, false
 	end
 	c.env.IsAddOnLoaded = function(name)
-		if name == "Wuber" or loadedMap[name] then
+		if name == "Wappi" or loadedMap[name] then
 			return true, true
 		end
 		return false, false
@@ -238,12 +238,12 @@ test("net.heading.spf: missing API, version 3 rejected, versions 1 and 2 accepte
 end)
 
 local function reloadHeading(W, env)
-	local fn, err = loadfile("Wuber/Net/Heading.lua")
+	local fn, err = loadfile("Wappi/Net/Heading.lua")
 	if not fn then error("reloadHeading: " .. tostring(err), 0) end
 	setfenv(fn, env)
 	local savedMod = W.Module
 	W.Module = function() return {} end
-	local okLoad, rerr = pcall(fn, "Wuber", W)
+	local okLoad, rerr = pcall(fn, "Wappi", W)
 	W.Module = savedMod
 	if not okLoad then error(rerr, 0) end
 end

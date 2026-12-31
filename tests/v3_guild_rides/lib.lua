@@ -1,4 +1,4 @@
--- tests/v3_guild_rides/lib.lua: the scenes for the tests of this folder: Ana (a Warlock who drives), her guild member Dan (with Wuber or
+-- tests/v3_guild_rides/lib.lua: the scenes for the tests of this folder: Ana (a Warlock who drives), her guild member Dan (with Wappi or
 -- without), and Bea (the crew's second Warlock). The fare is an odd one, so that wherever it is named to Dan it is this ride's.
 return function(T)
 	local H, ok, eq = T.H, T.ok, T.eq
@@ -26,10 +26,10 @@ return function(T)
 		end
 	end
 
-	-- o.wuber: Dan runs Wuber (o.dirs: another Wuber's folder); o.guild: Dan's guild (default Ana's, false: none); o.set: the setting;
-	-- o.roster "late"; o.opts: more settings; o.driver: Ana's Wuber's folder; o.locale: Ana's language; o.version: what Ana's Wuber says
+	-- o.wappi: Dan runs Wappi (o.dirs: another Wappi's folder); o.guild: Dan's guild (default Ana's, false: none); o.set: the setting;
+	-- o.roster "late"; o.opts: more settings; o.driver: Ana's Wappi's folder; o.locale: Ana's language; o.version: what Ana's Wappi says
 	-- it is (default 3.0.0, from which on riders are promised a ride on the house; a released folder says its own); o.testBuild: Ana's
-	-- Wuber is a test install of that version
+	-- Wappi is a test install of that version
 	function G.scene(o)
 		o = o or {}
 		local w = H.NewWorld({})
@@ -39,7 +39,7 @@ return function(T)
 		d.W.Char().frontDoor = true
 		w:player(G.LOCK).guild = G.OURS
 		local r
-		if o.wuber then
+		if o.wappi then
 			r = w:addClient(G.DAN, { spot = G.FAR, class = o.class or "MAGE", money = 1000000, addonDirs = o.dirs, version = not o.dirs and G.VER or nil })
 			r.W.Char().frontDoor = true
 		else
@@ -59,7 +59,7 @@ return function(T)
 
 	function G.row(s, name) return s.DR.customers[key(name or G.DAN)] end
 
-	-- into Ana's group by a whisper, or by the request in Wuber
+	-- into Ana's group by a whisper, or by the request in Wappi
 	function G.join(s, text)
 		if s.r then
 			ok(s.r.W.RequestRide(key(G.LOCK)), "requested")

@@ -1,7 +1,7 @@
 # The text fit gate's coverage ratchet (tests/locale/fit_slots_test.lua): the number of keys of the language files that are not
 # drawn in the layout sweep, not in a slot and not only used by a self-sizing kind (tooltip, chat line, paragraph, row).
 # The test fails when the count rises. Lower it when it falls. "drawn" lines: the keys the English sweep drew (written by
-# WUBER_FIT_LABELS=<a layout-check --collect-labels file> lua5.1 tests/run.lua "text fit coverage"). 4290 keys in all.
+# WAPPI_FIT_LABELS=<a layout-check --collect-labels file> lua5.1 tests/run.lua "text fit coverage"). 4290 keys in all.
 count	1409
 drawn	 · away
 drawn	 · off
@@ -16,8 +16,8 @@ drawn	%d Mages delivering
 drawn	%d Stowaway out today
 drawn	%d Stowaways out today
 drawn	%d Warlock
-drawn	%d Wuber player checked for drivers
-drawn	%d Wuber players checked for drivers
+drawn	%d Wappi player checked for drivers
+drawn	%d Wappi players checked for drivers
 drawn	%d asked this hour
 drawn	%d asking
 drawn	%d click
@@ -41,7 +41,7 @@ drawn	%d in progress
 drawn	%d min
 drawn	%d min ago
 drawn	%d more
-drawn	%d more listings mention Wuber: open the Group Finder
+drawn	%d more listings mention Wappi: open the Group Finder
 drawn	%d more verified summons to %s
 drawn	%d more: search by name
 drawn	%d of %d
@@ -51,7 +51,7 @@ drawn	%d of them to %s
 drawn	%d open driver
 drawn	%d open drivers
 drawn	%d open · %d online
-drawn	%d passed, %d not working (Wuber works around them)
+drawn	%d passed, %d not working (Wappi works around them)
 drawn	%d player
 drawn	%d players
 drawn	%d portals clicked this shift
@@ -142,12 +142,12 @@ drawn	%s rides together
 drawn	%s rides with %s
 drawn	%s saved
 drawn	%s sec
-drawn	%s sells summons in chat and isn't on Wuber yet.
+drawn	%s sells summons in chat and isn't on Wappi yet.
 drawn	%s shards
 drawn	%s summon
 drawn	%s summons
 drawn	%s summons %s
-drawn	%s takes the gold, so Wuber uses its own words.
+drawn	%s takes the gold, so Wappi uses its own words.
 drawn	%s tip
 drawn	%s tipped in all
 drawn	%s tips
@@ -176,8 +176,8 @@ drawn	+ Name
 drawn	+ Place
 drawn	+ Price
 drawn	+%d more below
-drawn	+%d more in Wuber's Drive tab
-drawn	/wuber netreport: a network report to copy and share (counts only, no names)
+drawn	+%d more in Wappi's Drive tab
+drawn	/wappi netreport: a network report to copy and share (counts only, no names)
 drawn	0 drivers
 drawn	0 waiting
 drawn	0: never
@@ -201,20 +201,20 @@ drawn	A card after a summon from a seller you found in "Heard in chat".
 drawn	A card with your last week, on your first login each Monday.
 drawn	A character on another account.
 drawn	A customer's note, rides and last gift show here.
-drawn	A few quick questions about what Wuber does for you while you drive. Each answer is a setting you can change later.
+drawn	A few quick questions about what Wappi does for you while you drive. Each answer is a setting you can change later.
 drawn	A few seconds after your payment has gone through.
 drawn	A group invite is on its way in about %d min.
 drawn	A little movement.
 drawn	A note with a Ride button when a favourite starts driving.
 drawn	A price
 drawn	A rider asked you
-drawn	A rider takes your summon and leaves without paying. What should Wuber do?
+drawn	A rider takes your summon and leaves without paying. What should Wappi do?
 drawn	A short line riders read on your row. Empty: none.
-drawn	A short tip inside Wuber the next time you open it.
+drawn	A short tip inside Wappi the next time you open it.
 drawn	A sound for each new chat request.
 drawn	A summon that beats flying: beside the flight map, on it, and while you fly.
 drawn	A tab of Warlocks who need clickers.
-drawn	A tiny mark the Wuber Streamer Kit looks for.
+drawn	A tiny mark the Wappi Streamer Kit looks for.
 drawn	A whisper with one of these is a request.
 drawn	About %d yards southeast. About %d min (a guess).
 drawn	About %s min left. A summon takes about %s sec.
@@ -228,7 +228,7 @@ drawn	Accept the driver's invite for you
 drawn	Accept the invite of a seller I whispered
 drawn	Accepting your crew's invites
 drawn	Add
-drawn	Add 20% for your Warlock, rounded up to whole silver. Wuber remembers your choice.
+drawn	Add 20% for your Warlock, rounded up to whole silver. Wappi remembers your choice.
 drawn	Add a flat +5g tip to your trade and earn the Silver Badge and Gold Aviator Shades. Press again to undo before trading.
 drawn	Add anyway
 drawn	Add rider
@@ -246,11 +246,11 @@ drawn	Alert character
 drawn	Alerts in battlegrounds
 drawn	All
 drawn	All %2$d game checks passed. %1$d driver line needs a look: see your Drive tab.
-drawn	All %d checks passed. Your game runs Wuber fully.
+drawn	All %d checks passed. Your game runs Wappi fully.
 drawn	All time
 drawn	Almost there
 drawn	Already in a group
-drawn	Already uses Wuber
+drawn	Already uses Wappi
 drawn	Also answer portal requests
 drawn	Also called
 drawn	Always
@@ -311,8 +311,8 @@ drawn	Blocked drivers
 drawn	Book
 drawn	Book · %s
 drawn	Booked for a summon, not a scroll hop.
-drawn	Booked through Wuber
-drawn	Bramble shouts in Trade: 'LF summon to Booty Bay!' You summon there. Should Wuber whisper Bramble for you?
+drawn	Booked through Wappi
+drawn	Bramble shouts in Trade: 'LF summon to Booty Bay!' You summon there. Should Wappi whisper Bramble for you?
 drawn	Bring %d clicker
 drawn	Bring %d clickers
 drawn	Bring clickers
@@ -333,7 +333,7 @@ drawn	Can riders see you?
 drawn	Can't fly to %s? %s summons there · %s.
 drawn	Can't reach them
 drawn	Can't send
-drawn	Can't tell yet: no other Wuber heard for %d min
+drawn	Can't tell yet: no other Wappi heard for %d min
 drawn	Cancel
 drawn	Cancel request
 drawn	Cancel ride
@@ -370,7 +370,7 @@ drawn	Click portals for a Warlock. Agree on your share first.
 drawn	Click to add
 drawn	Click to see this driver.
 drawn	Click to see your month
-drawn	Click what you want Wuber to do.
+drawn	Click what you want Wappi to do.
 drawn	Clickers
 drawn	Clickers offline: %s
 drawn	Clickers offline: log in %s to summon riders.
@@ -387,8 +387,8 @@ drawn	Complete your first paid summon.
 drawn	Conjured food
 drawn	Conjured water
 drawn	Contrast
-drawn	Copy this (Select all, Ctrl+C) and paste it in the comments on Wuber's CurseForge page. Nothing is sent; players' names are left out.
-drawn	Copy this (Select all, Ctrl+C) to share examples. Nothing is sent by Wuber; player names are replaced by <name>.
+drawn	Copy this (Select all, Ctrl+C) and paste it in the comments on Wappi's GitHub page. Nothing is sent; players' names are left out.
+drawn	Copy this (Select all, Ctrl+C) to share examples. Nothing is sent by Wappi; player names are replaced by <name>.
 drawn	Count a smaller payment as paid
 drawn	Crew
 drawn	Crew messages: %d sent, %d refused, %d heard
@@ -410,7 +410,7 @@ drawn	Daylight
 drawn	Daylight Deluxe
 drawn	Decline
 drawn	Deliver as a Mage
-drawn	Deliver it with Wuber Eats: riders order from you, and you set your own fee.
+drawn	Deliver it with Wappi Eats: riders order from you, and you set your own fee.
 drawn	Delivering is paused while you are Away.
 drawn	Delivering: off
 drawn	Delivering: on
@@ -440,12 +440,12 @@ drawn	Drivers show up here the moment they go online.
 drawn	Drivers to %s
 drawn	Drivers wanted: %s. Nobody is open there.
 drawn	Drivers: %s
-drawn	Drivers: Wuber adds the [Wuber] tag to your advert for you. Other players' Wuber reads it.
+drawn	Drivers: Wappi adds the [Wappi] tag to your advert for you. Other players' Wappi reads it.
 drawn	Driving
 drawn	Driving window size
 drawn	Driving window: the console under your big button.
 drawn	Driving: %s · %s · %s today
-drawn	During WUBER HOUR Wuber posts its own line instead of yours.
+drawn	During WAPPI HOUR Wappi posts its own line instead of yours.
 drawn	EU
 drawn	Each Warlock summons to where they stand
 drawn	Each square is one hour of one weekday: the stronger, the more you earned per hour open. Outlined squares: riders asked while you were closed. Click a square for its numbers.
@@ -463,9 +463,9 @@ drawn	End ride
 drawn	Ends by itself in %d min
 drawn	Enemy players were seen near the summon spot.
 drawn	Equal
-drawn	Every Wuber user on your realm and faction sees this while you are open.
+drawn	Every Wappi user on your realm and faction sees this while you are open.
 drawn	Every day
-drawn	Every setting, and Wuber's extra tools.
+drawn	Every setting, and Wappi's extra tools.
 drawn	Everyone
 drawn	Explore
 drawn	Explorer
@@ -489,7 +489,7 @@ drawn	Find drivers faster
 drawn	Find this in the %s tab.
 drawn	Find two clickers
 drawn	Finish a paid summon during a shift.
-drawn	Finish this ride without paying through Wuber, e.g. if you already paid or the driver waived it.
+drawn	Finish this ride without paying through Wappi, e.g. if you already paid or the driver waived it.
 drawn	First Fare
 drawn	First Five Stars
 drawn	First Ride
@@ -523,7 +523,7 @@ drawn	Frost
 drawn	Full
 drawn	GLOW UP
 drawn	GLOWING
-drawn	Get Wuber Helper
+drawn	Get Wappi Helper
 drawn	Get summoned to %s
 drawn	Gift
 drawn	Gift ride
@@ -550,7 +550,7 @@ drawn	Group Finder (preview)
 drawn	Group size
 drawn	Guild rides on the house
 drawn	Guildie: on the house
-drawn	Guildies who book you with Wuber ride free. Everyone else pays your normal price.
+drawn	Guildies who book you with Wappi ride free. Everyone else pays your normal price.
 drawn	Hardcore
 drawn	Has had its thumb out since the very first summon. Not fussy where to.
 drawn	Heard by riders: %d asked in the last 10 minutes
@@ -558,19 +558,19 @@ drawn	Heard in chat
 drawn	Heard with the game's Sound Effects off.
 drawn	Help: finding drivers
 drawn	Here
-drawn	Hidden messages ask your guild and group which Wuber drivers they know. Nothing shows in chat.
+drawn	Hidden messages ask your guild and group which Wappi drivers they know. Nothing shows in chat.
 drawn	Hidden messages: at most 12 at once, then 2 a second. One whisper back to a public request (once an hour for each person, never in combat), and one thank-you whisper to your driver after you pay (change or switch off in Settings). Every other line waits for your click, unless you switched it on in Messages.
-drawn	Hide Wuber. Your ride carries on; type /wuber to open it again.
+drawn	Hide Wappi. Your ride carries on; type /wappi to open it again.
 drawn	High
 drawn	Hob and Fennel log off for dinner. A rider is waiting. What now?
-drawn	Hob and Fennel will click tonight. Add them under %s: they click Yes in their Wuber. No Wuber? %s works too. Your own other characters can click too.
+drawn	Hob and Fennel will click tonight. Add them under %s: they click Yes in their Wappi. No Wappi? %s works too. Your own other characters can click too.
 drawn	Hold the mouse button to raise the pad. Keep it under %s.
 drawn	Home · %s
 drawn	Home · %s · %s %s
 drawn	Hour Saver
-drawn	How Wuber finds drivers
-drawn	How Wuber's messages went this session, as counts only: no player names. Wuber never sends this anywhere. Copy it and paste it where you like, for example the Wuber Discord, to help make Wuber faster.
-drawn	How big should Wuber be?
+drawn	How Wappi finds drivers
+drawn	How Wappi's messages went this session, as counts only: no player names. Wappi never sends this anywhere. Copy it and paste it where you like, for example the Wappi Discord, to help make Wappi faster.
+drawn	How big should Wappi be?
 drawn	How it works
 drawn	How the shift's gold is split
 drawn	How whispers leave
@@ -600,14 +600,14 @@ drawn	Invite riders who whisper me
 drawn	Invite riders: %s
 drawn	Invite them
 drawn	Invite them to your group now
-drawn	Invite to Wuber
+drawn	Invite to Wappi
 drawn	Invited
 drawn	Invited %s
 drawn	Invites and groups
-drawn	Is your driver window in the way? Grab the grip and drag it anywhere. Wuber leaves it where you put it.
+drawn	Is your driver window in the way? Grab the grip and drag it anywhere. Wappi leaves it where you put it.
 drawn	It can take a while. That is normal.
 drawn	Join
-drawn	Join WUBER HOUR automatically (16:20-17:19 realm time, 67s cap).
+drawn	Join WAPPI HOUR automatically (16:20-17:19 realm time, 67s cap).
 drawn	Join the group to be summoned.
 drawn	Join today
 drawn	Joined
@@ -619,7 +619,7 @@ drawn	Just you
 drawn	Kalimdor
 drawn	Keep driving
 drawn	Keep driving with clickers offline
-drawn	Keep this window open to summon. The big button is set to show only in Wuber.
+drawn	Keep this window open to summon. The big button is set to show only in Wappi.
 drawn	Key for the big button
 drawn	Kick & Block
 drawn	Knows a quicker way. Always.
@@ -645,9 +645,9 @@ drawn	Let them yell
 drawn	Liquid Gold
 drawn	Liquid button fill
 drawn	List
-drawn	List me in Wuber's starter list
+drawn	List me in Wappi's starter list
 drawn	List me in the Group Finder
-drawn	List players who offer a summon in public chat. They are not Wuber drivers.
+drawn	List players who offer a summon in public chat. They are not Wappi drivers.
 drawn	Listed for riders
 drawn	Listing people who ask for a summon in public chat
 drawn	Live animated previews.
@@ -655,7 +655,7 @@ drawn	Lock the big button
 drawn	Log in your clickers to take new riders.
 drawn	Login tips
 drawn	Look and size
-drawn	Look of the Wuber window.
+drawn	Look of the Wappi window.
 drawn	Looking for clickers
 drawn	Looks good
 drawn	Low
@@ -722,9 +722,9 @@ drawn	No Soul Shards on this Warlock
 drawn	No Warlock in your crew yet. Go Back and add your Warlock friend (or your own Warlock), then tick them here.
 drawn	No Warlock is asking for clickers right now. Warlocks: press "I need clickers" above.
 drawn	No Warlocks in your raid yet. Invite them, then tick who summons here.
-drawn	No Wuber requests yet
+drawn	No Wappi requests yet
 drawn	No answer? Press %s.
-drawn	No busy places heard in the last hour. Leave Wuber open while you play and active spots will show here.
+drawn	No busy places heard in the last hour. Leave Wappi open while you play and active spots will show here.
 drawn	No channel
 drawn	No charge
 drawn	No charge for your raid
@@ -767,11 +767,11 @@ drawn	Nobody there? Click Ping drivers, or Tell me when a driver opens.
 drawn	Nobody this time. Thanks for staying.
 drawn	Nobody to wait for
 drawn	Nobody yet. Riders who pay you show here, the latest first, with your notes and gifts.
-drawn	Nobody yet. Wuber keeps asking.
+drawn	Nobody yet. Wappi keeps asking.
 drawn	None
 drawn	None set
 drawn	Normal
-drawn	Not Wuber drivers. Wuber can't check what they wrote in public chat.
+drawn	Not Wappi drivers. Wappi can't check what they wrote in public chat.
 drawn	Not a ride request: their same words stay hidden until you reload
 drawn	Not a rider (a clicker)
 drawn	Not here
@@ -802,7 +802,7 @@ drawn	Offered
 drawn	Offers below my price: %s
 drawn	On %s
 drawn	On 24 and 25 Dec.
-drawn	On Wuber's network with drivers online. Full bars.
+drawn	On Wappi's network with drivers online. Full bars.
 drawn	On a ride
 drawn	On the house
 drawn	On the house (guild)
@@ -821,8 +821,8 @@ drawn	One summon at no charge, up to %s, until %s.
 drawn	One summon at no charge, up to %s.
 drawn	One summon later at no charge from your crew, instead of a refund
 drawn	Only casting with a Soul Shard
-drawn	Only in Wuber
-drawn	Only the driver you booked, or the Mage bringing your Wuber Eats order; nobody else.
+drawn	Only in Wappi
+drawn	Only the driver you booked, or the Mage bringing your Wappi Eats order; nobody else.
 drawn	Only the player you just whispered from "Heard in chat", once, for 5 minutes.
 drawn	Only when I open it
 drawn	Only when a scroll cast is seen during a summon.
@@ -832,7 +832,7 @@ drawn	Oops, wrong invite
 drawn	Open
 drawn	Open - waiting for riders
 drawn	Open a few hours to find your best ones
-drawn	Open a flight map here once and Wuber can compare flying with a summon.
+drawn	Open a flight map here once and Wappi can compare flying with a summon.
 drawn	Open drivers in %s now (%d): lowest %s, middle %s, highest %s
 drawn	Open drivers now: lowest %s, middle %s, highest %s
 drawn	Open for 15 minutes
@@ -853,16 +853,16 @@ drawn	Order
 drawn	Order food
 drawn	Order water
 drawn	Orders aren't getting through on this client
-drawn	Other Wuber heard
+drawn	Other Wappi heard
 drawn	Other continent
 drawn	Other players here say %s. If that's right, change Realm type in Settings.
-drawn	Other players show as Rider 1 or Driver 2 in Wuber.
+drawn	Other players show as Rider 1 or Driver 2 in Wappi.
 drawn	Over your head and on your row, while open as a driver.
 drawn	Over your head, for you and others.
 drawn	Paid by trade · the summon failed before they arrived
 drawn	Paid too little
 drawn	Parchment
-drawn	Parsnip the Mage offers 1g for your 2g ride. Should Wuber skip offers like that?
+drawn	Parsnip the Mage offers 1g for your 2g ride. Should Wappi skip offers like that?
 drawn	Particle intensity
 drawn	Passenger list
 drawn	Passphrase: %s
@@ -887,10 +887,10 @@ drawn	People in your group now. Warlocks summon and click; anyone else clicks th
 drawn	Phone
 drawn	Pick a style and how much motion you like.
 drawn	Pick another driver when you're ready.
-drawn	Pick any tip from 0 to 100%, rounded up to whole silver. Wuber remembers your choice.
+drawn	Pick any tip from 0 to 100%, rounded up to whole silver. Wappi remembers your choice.
 drawn	Pick it up
 drawn	Pick summoners
-drawn	Pick which Warlocks in your raid summon, and in what order. Each one with Wuber gets a card to say yes.
+drawn	Pick which Warlocks in your raid summon, and in what order. Each one with Wappi gets a card to say yes.
 drawn	Pick your crew
 drawn	Pick your server type in Settings, or change it in the Helper.
 drawn	Picked up!
@@ -901,8 +901,8 @@ drawn	Pioneer Driver
 drawn	Pioneer Driver No. %d
 drawn	Places
 drawn	Places right now
-drawn	Play Wuber sounds on the Master channel
-drawn	Players Wuber won't invite or summon. Your crew shares this list.
+drawn	Play Wappi sounds on the Master channel
+drawn	Players Wappi won't invite or summon. Your crew shares this list.
 drawn	Portal
 drawn	Portal opening
 drawn	Portal requests: %s
@@ -910,7 +910,7 @@ drawn	Portals, sparkles and celebrations.
 drawn	Post an advert when I go online
 drawn	Post to party
 drawn	Posts a short line in party or raid chat when you start a summon.
-drawn	Posts one line in public chat, always starting [Wuber], so riders find you and get the addon.
+drawn	Posts one line in public chat, always starting [Wappi], so riders find you and get the addon.
 drawn	Press "I can click": Warlocks who need clickers see you and your zone for 30 minutes.
 drawn	Press Ctrl+C to copy.
 drawn	Press...
@@ -961,7 +961,7 @@ drawn	Reply
 drawn	Report a bug
 drawn	Request buttons
 drawn	Request words
-drawn	Requests Wuber was unsure about
+drawn	Requests Wappi was unsure about
 drawn	Reset
 drawn	Reset my earnings
 drawn	Reset place
@@ -1008,7 +1008,7 @@ drawn	Saved
 drawn	Saved to your trips
 drawn	Saves at least %s
 drawn	Say thanks
-drawn	Say thanks to drivers without Wuber
+drawn	Say thanks to drivers without Wappi
 drawn	Says sorry and removes them
 drawn	Scroll cast detected
 drawn	Scroll for %d more
@@ -1028,9 +1028,9 @@ drawn	See what your game supports.
 drawn	Seen earlier today
 drawn	Select all
 drawn	Sell summons
-drawn	Sell summons with Wuber
+drawn	Sell summons with Wappi
 drawn	Send
-drawn	Send "Get Wuber"
+drawn	Send "Get Wappi"
 drawn	Send You're next by itself
 drawn	Send feedback
 drawn	Send offers
@@ -1038,14 +1038,14 @@ drawn	Send offers again
 drawn	Send the greeting by itself
 drawn	Send the pay reminder by itself
 drawn	Sent %s.
-drawn	Sent next time the Wuber Helper runs.
+drawn	Sent next time the Wappi Helper runs.
 drawn	Serve it
 drawn	Server type
 drawn	Set
 drawn	Set goal
 drawn	Set it up
 drawn	Set up driving
-drawn	Set your Wuber earnings back to 0? Your settings, badges, titles and trip count stay.
+drawn	Set your Wappi earnings back to 0? Your settings, badges, titles and trip count stay.
 drawn	Shadow
 drawn	Share
 drawn	Share after combat
@@ -1071,7 +1071,7 @@ drawn	Show them above the drivers on Ride home.
 drawn	Show when Mages are delivering
 drawn	Showing what riders want
 drawn	Shown on the end-of-shift card.
-drawn	Shows places your Wuber heard right now and in the last hour. Prices are what other open drivers list — your price is always yours.
+drawn	Shows places your Wappi heard right now and in the last hour. Prices are what other open drivers list — your price is always yours.
 drawn	Size
 drawn	Skip
 drawn	Skip for now
@@ -1085,7 +1085,7 @@ drawn	Small, Medium, Large, or a size made for your screen.
 drawn	Some movement.
 drawn	Some pages open out to two panes.
 drawn	Someone asks for a Mage portal to a place you summon to. A summon gets them there too. Answer them as well?
-drawn	Someone in Trade chat asks for a summon to your place. Should Wuber whisper them for you?
+drawn	Someone in Trade chat asks for a summon to your place. Should Wappi whisper them for you?
 drawn	Someone in chat yells for a summon.
 drawn	Someone whispers you for a ride.
 drawn	Someone whispers you for a summon. Invite them for you?
@@ -1156,7 +1156,7 @@ drawn	Tell me when one opens
 drawn	Tell me when riders are waiting
 drawn	Tell the guild
 drawn	Tell them my price
-drawn	Tell us what would make Wuber better.
+drawn	Tell us what would make Wappi better.
 drawn	Ten Riders
 drawn	Test
 drawn	Thank you for riding with %s
@@ -1176,9 +1176,9 @@ drawn	The %s costs nothing, %s slower
 drawn	The %s costs nothing, about %s slower
 drawn	The Group Finder is not available
 drawn	The Mix
-drawn	The Wuber Helper finds open drivers on every layer in seconds.
-drawn	The Wuber Helper sends it after you log out or /reload. Only your words and your Wuber version are sent.
-drawn	The Wuber button by the minimap.
+drawn	The Wappi Helper finds open drivers on every layer in seconds.
+drawn	The Wappi Helper sends it after you log out or /reload. Only your words and your Wappi version are sent.
+drawn	The Wappi button by the minimap.
 drawn	The box is empty: click again to remove the note for %s
 drawn	The coloured words fill themselves in.
 drawn	The console under the big button.
@@ -1188,7 +1188,7 @@ drawn	The game refused the trade
 drawn	The island
 drawn	The lights over other drivers' heads.
 drawn	The network is unavailable
-drawn	The pop when you click something in Wuber.
+drawn	The pop when you click something in Wappi.
 drawn	The portal is up
 drawn	The short line a driver adds under their place.
 drawn	The summon is at %s: check your world map to see it.
@@ -1215,7 +1215,7 @@ drawn	Thirsty? A Mage can bring it.
 drawn	This Mage arrived without a summon (could be a flight or city portal).
 drawn	This Mage hasn't said what they can make.
 drawn	This driver went offline
-drawn	This is Wuber's own block list, not the game's ignore list. Every block shows Undo.
+drawn	This is Wappi's own block list, not the game's ignore list. Every block shows Undo.
 drawn	This is a suggested split, not a promise of payment.
 drawn	This is my alert window
 drawn	This is my own character
@@ -1230,17 +1230,17 @@ drawn	Time to pay
 drawn	Tips
 drawn	Tips %s · flight offers %s
 drawn	To %s
-drawn	To stop the note that says a newer Wuber is out, type /wuber updates off.
+drawn	To stop the note that says a newer Wappi is out, type /wappi updates off.
 drawn	Today
 drawn	Today's takings · %s
 drawn	Tonight's goal
 drawn	Tonight: %s
 drawn	Tonight: off
-drawn	Too many chat channels for Wuber. Leave one: type /leave and its number.
+drawn	Too many chat channels for Wappi. Leave one: type /leave and its number.
 drawn	Too many orders. Try again in a few minutes.
 drawn	Top window
 drawn	Trade %s %s
-drawn	Travel to %s first. Wuber summons riders to where you stand.
+drawn	Travel to %s first. Wappi summons riders to where you stand.
 drawn	Trophy shelf
 drawn	Try %s %s
 drawn	Try again a little later.
@@ -1256,13 +1256,13 @@ drawn	Two words you and the rider both see.
 drawn	Type %s
 drawn	Type %s, click Trade
 drawn	Type /reload to finish
-drawn	Type /wuber improve clear to empty this list.
+drawn	Type /wappi improve clear to empty this list.
 drawn	Type a name above and click Block. Riders who leave without paying are blocked by themselves.
 drawn	Type a name above and click Block. Riders who leave without paying are not blocked by themselves: that switch is off in Settings.
 drawn	Type it like 1g, 1g 50s or 2g
-drawn	Typed commands: /wuber drive help
-drawn	Typing your own adverts in Trade? Put Wuber in them: other Wuber players' addons hear it and add you, so riders find you.
-drawn	Typing your own adverts in Trade? Put Wuber in them: other Wuber players' addons hear it and add you.
+drawn	Typed commands: /wappi drive help
+drawn	Typing your own adverts in Trade? Put Wappi in them: other Wappi players' addons hear it and add you, so riders find you.
+drawn	Typing your own adverts in Trade? Put Wappi in them: other Wappi players' addons hear it and add you.
 drawn	US
 drawn	Unblock
 drawn	Unblock all
@@ -1273,8 +1273,8 @@ drawn	Usually %s
 drawn	Usually here %s
 drawn	VIG
 drawn	Very Important Geezer
-drawn	WUBER HOUR
-drawn	WUBER HOUR at 4:20
+drawn	WAPPI HOUR
+drawn	WAPPI HOUR at 4:20
 drawn	Wait for them
 drawn	Waiting
 drawn	Waiting for %s to accept
@@ -1296,7 +1296,7 @@ drawn	Warlocks who need clickers. Offer to click for one.
 drawn	Warlocks' part
 drawn	Warn me at this many shards
 drawn	Watch again
-drawn	Watch the 3-minute guide: wuber.io/mage
+drawn	Watch the 3-minute guide: github.com/mattseidel/Wappi
 drawn	Watch the runes, then click them in the same order.
 drawn	Water
 drawn	Water ready
@@ -1306,9 +1306,9 @@ drawn	Weaker
 drawn	Weekend Warrior
 drawn	Weekly recap
 drawn	Welcome to %s.
-drawn	Welcome! A few little stories show what Wuber does for you while you drive. Your answers are settings you can change later.
+drawn	Welcome! A few little stories show what Wappi does for you while you drive. Your answers are settings you can change later.
 drawn	Welcome, please pay
-drawn	What Wuber sends
+drawn	What Wappi sends
 drawn	What did you do, and what went wrong?
 drawn	What happened?
 drawn	What riders see about you
@@ -1319,11 +1319,11 @@ drawn	When riders wait
 drawn	When the summon window shows, accept it.
 drawn	Where I stand
 drawn	Where riders are waiting or asking
-drawn	Where to get Wuber
+drawn	Where to get Wappi
 drawn	Where to?
 drawn	Which server type are you on?
-drawn	While you are open as a driver, every Wuber user on your realm and faction can see: your character's name and service name, that you are online, the place you stand in and where on its map, your price, whether you are free, busy or paused, how many are waiting and whether your group is full, who summons for you when that is another character, your PvP danger warning while there is one, your badge, your average summon time and summon count, your note, which Wuber version you use, and, with List me on, your name in the next release's starter list. While you are closed, your Wuber sends nothing about you. Riders who heard you in the last 14 days remember your name and the place you were at, so they can ask you again. Their Wuber also passes your name to other Wuber users so those can ask whether you are open (they see you only if you answer): for 30 minutes after it last heard you and, unless you turn off "List me in Wuber's starter list", for 24 hours (a Wuber founder's for 30 days). That switch also keeps the place (never your name) out of "Seen in the last 48 hours" on their screen.
-drawn	While you are open with "Guild rides on the house" on, every Wuber user on your realm and faction can also see that guildies who book you with Wuber ride free.
+drawn	While you are open as a driver, every Wappi user on your realm and faction can see: your character's name and service name, that you are online, the place you stand in and where on its map, your price, whether you are free, busy or paused, how many are waiting and whether your group is full, who summons for you when that is another character, your PvP danger warning while there is one, your badge, your average summon time and summon count, your note, which Wappi version you use, and, with List me on, your name in the next release's starter list. While you are closed, your Wappi sends nothing about you. Riders who heard you in the last 14 days remember your name and the place you were at, so they can ask you again. Their Wappi also passes your name to other Wappi users so those can ask whether you are open (they see you only if you answer): for 30 minutes after it last heard you and, unless you turn off "List me in Wappi's starter list", for 24 hours (a Wappi founder's for 30 days). That switch also keeps the place (never your name) out of "Seen in the last 48 hours" on their screen.
+drawn	While you are open with "Guild rides on the house" on, every Wappi user on your realm and faction can also see that guildies who book you with Wappi ride free.
 drawn	Whisper
 drawn	Whisper %s
 drawn	Whisper about paying by mail
@@ -1334,7 +1334,7 @@ drawn	Whisper my driver a thank-you after I pay
 drawn	Whisper them
 drawn	Whisper to riders already in a group
 drawn	Whispering raiders when their summon starts
-drawn	Whispers and Wuber app requests.
+drawn	Whispers and Wappi app requests.
 drawn	Whispers are the backup, so a driver may show a few seconds late. A driver's price comes only from that driver's own character.
 drawn	Who casts?
 drawn	Who is told they can still pay by mail. What riders owe and the mail list stay as they are.
@@ -1350,38 +1350,38 @@ drawn	Window height
 drawn	World
 drawn	World Walker
 drawn	World map: best with the free OpenMap addon.
-drawn	Wuber %s · summons on demand · wuber.io /wuber opens this app.
-drawn	Wuber Eats: on/off
-drawn	Wuber Helper is a free Windows app that keeps the driver list fresh on every layer.
-drawn	Wuber Helper is installed, but no character is ticked in it.
-drawn	Wuber Helper is running, but its list is for %s, and Wuber doesn't know this character's server type yet.
-drawn	Wuber Helper is running, but its list is for %s; this character is %s.
-drawn	Wuber answers riders and thanks your driver for you. Settings can turn both off.
-drawn	Wuber can't send messages right now. It keeps trying; drivers' adverts in chat still show.
-drawn	Wuber channel (optional)
-drawn	Wuber driver
-drawn	Wuber is joining its channel. This takes about 30 s.
-drawn	Wuber is looking for drivers. Got a Warlock, or a friend with one?
-drawn	Wuber is rejoining %s: wait 30 s.
-drawn	Wuber is trying the next channel name: wait about 1 min.
-drawn	Wuber isn't on its channel. It keeps trying; whispers still work.
-drawn	Wuber joins %s when this fight ends.
-drawn	Wuber network
-drawn	Wuber only says yes when it has heard proof.
-drawn	Wuber picks the best open driver.
-drawn	Wuber stays quiet until you open it.
-drawn	Wuber summons to %s
-drawn	Wuber users only
-drawn	Wuber whispers it to your rider without your click, 25 seconds after they land, once per ride.
-drawn	Wuber whispers it to your rider without your click, when you start their summon.
-drawn	Wuber whispers it without your click to a rider without the app who is first in your line and has waited 10 seconds, once per ride.
-drawn	Wuber won't invite on an unclear whisper or for a place you don't summon to: those wait in your list. It never invites a blocked player.
-drawn	Wuber won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride.
-drawn	Wuber's channel is resting here for %d h
-drawn	Wuber's channel isn't answering
-drawn	Wuber's lowest fare is %s
-drawn	Wuber's lowest fare is %s, except during WUBER HOUR.
-drawn	Wuber's lowest fare is %s: it'll be %s
+drawn	Wappi %s · summons on demand /wappi opens this app.
+drawn	Wappi Eats: on/off
+drawn	Wappi Helper is a free Windows app that keeps the driver list fresh on every layer.
+drawn	Wappi Helper is installed, but no character is ticked in it.
+drawn	Wappi Helper is running, but its list is for %s, and Wappi doesn't know this character's server type yet.
+drawn	Wappi Helper is running, but its list is for %s; this character is %s.
+drawn	Wappi answers riders and thanks your driver for you. Settings can turn both off.
+drawn	Wappi can't send messages right now. It keeps trying; drivers' adverts in chat still show.
+drawn	Wappi channel (optional)
+drawn	Wappi driver
+drawn	Wappi is joining its channel. This takes about 30 s.
+drawn	Wappi is looking for drivers. Got a Warlock, or a friend with one?
+drawn	Wappi is rejoining %s: wait 30 s.
+drawn	Wappi is trying the next channel name: wait about 1 min.
+drawn	Wappi isn't on its channel. It keeps trying; whispers still work.
+drawn	Wappi joins %s when this fight ends.
+drawn	Wappi network
+drawn	Wappi only says yes when it has heard proof.
+drawn	Wappi picks the best open driver.
+drawn	Wappi stays quiet until you open it.
+drawn	Wappi summons to %s
+drawn	Wappi users only
+drawn	Wappi whispers it to your rider without your click, 25 seconds after they land, once per ride.
+drawn	Wappi whispers it to your rider without your click, when you start their summon.
+drawn	Wappi whispers it without your click to a rider without the app who is first in your line and has waited 10 seconds, once per ride.
+drawn	Wappi won't invite on an unclear whisper or for a place you don't summon to: those wait in your list. It never invites a blocked player.
+drawn	Wappi won't whisper the same person twice in an hour, and never in combat, in an instance or during a ride.
+drawn	Wappi's channel is resting here for %d h
+drawn	Wappi's channel isn't answering
+drawn	Wappi's lowest fare is %s
+drawn	Wappi's lowest fare is %s, except during WAPPI HOUR.
+drawn	Wappi's lowest fare is %s: it'll be %s
 drawn	YOU ARE OPEN in %s for %s
 drawn	YOU ARE OPEN · riders see you in %s for %s
 drawn	You
@@ -1412,7 +1412,7 @@ drawn	You need two others in your group to click.
 drawn	You only see drivers on your own server type.
 drawn	You saved %s of flying · saved to your trips
 drawn	You saved about %s of flying · saved to your trips
-drawn	You see every open driver on your realm who uses Wuber.
+drawn	You see every open driver on your realm who uses Wappi.
 drawn	You set your own price (1g or more)
 drawn	You're %s in line
 drawn	You're at an Inn: your Mage can reach you fast.
@@ -1438,12 +1438,12 @@ drawn	Your %s in Azeroth
 drawn	Your %s in short
 drawn	Your Mage comes to you. Your spot is shared with them until the order ends.
 drawn	Your Mage is on a flight and can come to you by scroll when they land. Wait at an Inn to be ready.
-drawn	Your Wuber Helper is out of date: wuber.io/helper
-drawn	Your Wuber Helper isn't updating. Is it running?
+drawn	Your Wappi Helper is out of date: github.com/mattseidel/Wappi
+drawn	Your Wappi Helper isn't updating. Is it running?
 drawn	Your badge
 drawn	Your buyer is at an Inn: Scroll of Liminal Passage gets you there fast.
 drawn	Your channel works. Quiet times are normal: riders who come online will see you.
-drawn	Your chat has too many channels. Leave one, and Wuber joins %s by itself.
+drawn	Your chat has too many channels. Leave one, and Wappi joins %s by itself.
 drawn	Your clickers log off for dinner.
 drawn	Your crew
 drawn	Your crew isn't complete. Invite your clickers to the group.
@@ -1454,24 +1454,24 @@ drawn	Your message
 drawn	Your messages aren't getting through
 drawn	Your messages come back
 drawn	Your name
-drawn	Your name ships in the next Wuber release so new riders can find you.
-drawn	Your next big-button click whispers how to get Wuber
+drawn	Your name ships in the next Wappi release so new riders can find you.
+drawn	Your next big-button click whispers how to get Wappi
 drawn	Your note
 drawn	Your note · %s
-drawn	Your old addon answers Wuber requests until you switch it off.
+drawn	Your old addon answers Wappi requests until you switch it off.
 drawn	Your old addon is driving
 drawn	Your old summoning addon is still on
 drawn	Your orders aren't getting through. Try again soon.
 drawn	Your other characters in this group. Each window shows a card: click Yes there once.
 drawn	Your portal to %s is coming.
 drawn	Your position on the map
-drawn	Your price, crew, messages, blocked list and earnings are copied into Wuber. Switch the old addon off and Wuber drives from now on.
+drawn	Your price, crew, messages, blocked list and earnings are copied into Wappi. Switch the old addon off and Wappi drives from now on.
 drawn	Your report
 drawn	Your ride · %s to %s
 drawn	Your summon is coming
 drawn	Your summon is under way
 drawn	Your summons: %s
-drawn	Your week on Wuber
+drawn	Your week on Wappi
 drawn	Zensunim ping
 drawn	Zeppelin
 drawn	a wish, not a payment
@@ -1519,7 +1519,7 @@ drawn	last %s
 drawn	left the group before the summon
 drawn	matches: %s
 drawn	never open at this hour
-drawn	no Wuber
+drawn	no Wappi
 drawn	no answer
 drawn	no clicks yet
 drawn	no driver yet

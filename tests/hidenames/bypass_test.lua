@@ -21,11 +21,11 @@ end
 local PATTERNS = { "W%.Short%(", "W%.Full%(", "ShortOf%(", "WhoIs%(" }
 
 test("hide names: no drawer takes a name apart outside W.ShowName (tests/hidenames/allowlist.lua says why for each exception)", function()
-	local files = walk(ROOT .. "/Wuber", "", {})
+	local files = walk(ROOT .. "/Wappi", "", {})
 	ok(#files > 100, "the addon files were found: " .. #files)
 	local used, bad = {}, {}
 	for _, rel in ipairs(files) do
-		local text = slurp(ROOT .. "/Wuber/" .. rel) or ""
+		local text = slurp(ROOT .. "/Wappi/" .. rel) or ""
 		local n = 0
 		for line in (text .. "\n"):gmatch("(.-)\n") do
 			n = n + 1

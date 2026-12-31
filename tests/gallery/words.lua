@@ -2,7 +2,7 @@
 --   local Words = assert(loadfile("tests/gallery/words.lua"))(E)
 --   Words.bad(entry)            -> what is wrong with how it is written, or nil
 --   Words.is(W, entry, text)    -> is this text the one named?      Words.say(W, entry) -> its words in the client's language
--- An entry is an English key ("New rider"): a text must be exactly that, no more and no less. What Wuber fills in counts as anything:
+-- An entry is an English key ("New rider"): a text must be exactly that, no more and no less. What Wappi fills in counts as anything:
 -- "%s more to %s" is "9 more to Bronze". { "Legend", part = true }: a text with these words in it. { "Trips", anywhere = true }
 -- (shows only): the text may stand outside the screen's own frame (a tab, the window's title).
 -- { "Winterspring", place = true }: the name of a place, as the client's own language has it (W.PlaceLabel).
@@ -41,7 +41,7 @@ function Words.is(W, entry, text)
 	end
 	local pat = table.concat(out):gsub("\1", "%%%%")
 	if not (type(entry) == "table" and entry.part) then pat = "^" .. pat .. "$" end
-	-- (a long line that Wuber breaks itself, UI.Rider.Pay's TwoLines: at a dot, which goes, or in Chinese between two letters, with no space)
+	-- (a long line that Wappi breaks itself, UI.Rider.Pay's TwoLines: at a dot, which goes, or in Chinese between two letters, with no space)
 	-- (words that begin with the dot, " · riders bring a clicker", stand at the start of the new line without it)
 	local function undot(s) return (s:gsub("^\194\183 ", ""):gsub(" \194\183 ", " ")) end
 	if tidy(text):find(pat) or tidy((text:gsub("\n", ""))):find(pat) then return true end

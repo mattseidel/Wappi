@@ -24,11 +24,11 @@ return {
 	{ id = "(no label) Secure.lua <Button> @Secure.lua", on = "console_open",
 		skip = "secure button: runs a game macro or secure action, never clicked" },
 	{ id = "Closed <Button> @Button.lua", on = "console_open",
-		skip = "secure button: WuberDriveButton runs a game macro or secure action, never clicked" },
+		skip = "secure button: WappiDriveButton runs a game macro or secure action, never clicked" },
 	{ id = "Open <Button> @Console.lua", on = "console_open",
-		skip = "covered by secure button WuberGoButton in this state, never clicked" },
-	{ id = "(no label) Console.lua <Frame> @Console.lua", srcName = "Console.lua slot", srcMatch = S.src("Wuber/UI/Driver/Console.lua", 'local slot = CreateFrame("Frame", nil, v)'), on = "console_open",
-		skip = "covered by secure button WuberDriveButton in this state, never clicked" },
+		skip = "covered by secure button WappiGoButton in this state, never clicked" },
+	{ id = "(no label) Console.lua <Frame> @Console.lua", srcName = "Console.lua slot", srcMatch = S.src("Wappi/UI/Driver/Console.lua", 'local slot = CreateFrame("Frame", nil, v)'), on = "console_open",
+		skip = "covered by secure button WappiDriveButton in this state, never clicked" },
 	{ id = "Closed <Frame> @Console.lua", on = "note",
 		skip = "covered by the Note sheet backdrop in this state" },
 
@@ -51,23 +51,23 @@ return {
 			ctx.W.UI.Fold.Apply(true)
 			ctx.w:advance(0.2)
 		end,
-		does = "Unfolds the Wuber window into wide view when room is available.",
+		does = "Unfolds the Wappi window into wide view when room is available.",
 		check = function(ctx)
 			return ctx.W.UI.Fold.IsUnfolded() == true, "expected Fold.IsUnfolded() == true"
 		end },
 	{ id = "(no label) Phone.lua <Button> @Phone.lua", on = "console_open",
-		does = "Hides the Wuber window from the phone home bar.",
+		does = "Hides the Wappi window from the phone home bar.",
 		check = function(ctx)
 			local ui = ctx.W.UI and ctx.W.UI.state
-			return ui and ui.win and not ui.win:IsShown(), "expected Wuber window to hide"
+			return ui and ui.win and not ui.win:IsShown(), "expected Wappi window to hide"
 		end },
-	{ id = "[circle] <Button> @Window.lua", srcName = "Window.lua close", srcMatch = S.src("Wuber/UI/Window.lua", 'local close = T.RoundButton(top, "close"'), on = "console_open",
-		does = "Closes the Wuber window via the header close button.",
+	{ id = "[circle] <Button> @Window.lua", srcName = "Window.lua close", srcMatch = S.src("Wappi/UI/Window.lua", 'local close = T.RoundButton(top, "close"'), on = "console_open",
+		does = "Closes the Wappi window via the header close button.",
 		check = function(ctx)
 			local ui = ctx.W.UI and ctx.W.UI.state
-			return ui and ui.win and not ui.win:IsShown(), "expected Wuber window to close"
+			return ui and ui.win and not ui.win:IsShown(), "expected Wappi window to close"
 		end },
-	{ id = "[circle] <Button> @Window.lua", srcName = "Window.lua gear", srcMatch = S.src("Wuber/UI/Window.lua", 'local gear = T.RoundButton(top, "gear"'), on = "console_open",
+	{ id = "[circle] <Button> @Window.lua", srcName = "Window.lua gear", srcMatch = S.src("Wappi/UI/Window.lua", 'local gear = T.RoundButton(top, "gear"'), on = "console_open",
 		does = "Opens Settings from the header gear button.",
 		check = function(ctx)
 			return ctx.W.UI.SettingsShown() == true, "expected SettingsShown() == true"
@@ -97,10 +97,10 @@ return {
 			return ctx.W.UI.state.tab == "Eats", "expected tab Eats, got " .. tostring(ctx.W.UI.state.tab)
 		end },
 	{ id = "[circle] <Button> @Minimap.lua", on = "console_open",
-		does = "Toggles the Wuber window closed from the minimap button.",
+		does = "Toggles the Wappi window closed from the minimap button.",
 		check = function(ctx)
 			local ui = ctx.W.UI and ctx.W.UI.state
-			return ui and ui.win and not ui.win:IsShown(), "expected Wuber window to hide"
+			return ui and ui.win and not ui.win:IsShown(), "expected Wappi window to hide"
 		end },
 
 	-- Driver console (probed on console_open)
@@ -124,7 +124,7 @@ return {
 			local sh = ctx.W.Driver.ui and ctx.W.Driver.ui.sheets and ctx.W.Driver.ui.sheets.sheet
 			return sh and sh.frame and sh.frame:IsShown() == true, "expected price/place sheet to be shown"
 		end },
-	{ id = "(no label) State.lua <Frame> @State.lua", srcName = "State.lua today", srcMatch = S.src("Wuber/UI/Driver/State.lua", 'local today = CreateFrame("Frame", nil, s)'), on = "console_open",
+	{ id = "(no label) State.lua <Frame> @State.lua", srcName = "State.lua today", srcMatch = S.src("Wappi/UI/Driver/State.lua", 'local today = CreateFrame("Frame", nil, s)'), on = "console_open",
 		does = "Opens the Earnings screen when clicking today's takings.",
 		check = function(ctx)
 			local scr = ctx.W.UI.drive and ctx.W.UI.drive.screens and ctx.W.UI.drive.screens.earnings
@@ -216,7 +216,7 @@ return {
 			local sh = ctx.W.Driver.ui and ctx.W.Driver.ui.sheets and ctx.W.Driver.ui.sheets.note
 			return sh and sh.field and sh.field.edit:HasFocus() == true, "expected Note EditBox to have focus"
 		end },
-	{ id = "(no label) Customers.lua <EditBox> @Customers.lua", srcName = "Customers.lua note field", srcMatch = S.src("Wuber/UI/Driver/Customers.lua", "v.field = T.Field(c.body, 320,"), on = "note",
+	{ id = "(no label) Customers.lua <EditBox> @Customers.lua", srcName = "Customers.lua note field", srcMatch = S.src("Wappi/UI/Driver/Customers.lua", "v.field = T.Field(c.body, 320,"), on = "note",
 		does = "Focuses the Note EditBox directly.",
 		check = function(ctx)
 			local sh = ctx.W.Driver.ui and ctx.W.Driver.ui.sheets and ctx.W.Driver.ui.sheets.note
@@ -255,7 +255,7 @@ return {
 			local scr = ctx.W.UI.drive and ctx.W.UI.drive.screens and ctx.W.UI.drive.screens.customers
 			return scr and scr.search and scr.search.edit:HasFocus() == true, "expected Customers search EditBox to have focus"
 		end },
-	{ id = "(no label) Customers.lua <EditBox> @Customers.lua", srcName = "Customers.lua search", srcMatch = S.src("Wuber/UI/Driver/Customers.lua", "box = T.Field(c.body, 320, FIND.h"), on = "customers",
+	{ id = "(no label) Customers.lua <EditBox> @Customers.lua", srcName = "Customers.lua search", srcMatch = S.src("Wappi/UI/Driver/Customers.lua", "box = T.Field(c.body, 320, FIND.h"), on = "customers",
 		does = "Focuses the Customers search EditBox directly.",
 		check = function(ctx)
 			local scr = ctx.W.UI.drive and ctx.W.UI.drive.screens and ctx.W.UI.drive.screens.customers
@@ -319,12 +319,12 @@ return {
 	{ id = "Find clickers <Button> @Crew.lua", on = "crew_find",
 		does = "Starts asking for clickers and opens the page that says so.",
 		check = function(ctx)
-			return ctx.W.Clickers.Asking() and ctx.W.Driver.CurrentScreen() == "find", "expected Wuber to ask, on the page Find clickers"
+			return ctx.W.Clickers.Asking() and ctx.W.Driver.CurrentScreen() == "find", "expected Wappi to ask, on the page Find clickers"
 		end },
 	{ id = "Find clickers <Button> @Wizard.lua", on = "wizard_find_clickers",
 		does = "Starts asking for clickers and opens the page that says so.",
 		check = function(ctx)
-			return ctx.W.Clickers.Asking() and ctx.W.Driver.CurrentScreen() == "find", "expected Wuber to ask, on the page Find clickers"
+			return ctx.W.Clickers.Asking() and ctx.W.Driver.CurrentScreen() == "find", "expected Wappi to ask, on the page Find clickers"
 		end },
 	{ id = "Invite <Button> @Wizard.lua", on = "find_clickers",
 		does = "Invites that one player, and says so on the row.",

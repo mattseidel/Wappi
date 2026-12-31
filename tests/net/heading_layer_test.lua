@@ -10,15 +10,15 @@ local function readFile(path)
 end
 
 local function loadBareHeading(W, env)
-	local src = readFile("Wuber/Net/Heading.lua")
+	local src = readFile("Wappi/Net/Heading.lua")
 	src = src:gsub("(%-%- %[reader:[^%]]+%])(.-)(%-%- %[/reader:[^%]]+%])", "%1\n%3")
-	local fn = assert(loadstring(src, "@Wuber/Net/Heading.lua"))
+	local fn = assert(loadstring(src, "@Wappi/Net/Heading.lua"))
 	if env then setfenv(fn, env) end
 	local savedMod = W.Module
 	if type(W.modules) == "table" and W.modules["Net.Heading"] then
 		W.Module = function() return W.Mod("Net.Heading") end
 	end
-	local okLoad, err = pcall(fn, "Wuber", W)
+	local okLoad, err = pcall(fn, "Wappi", W)
 	W.Module = savedMod
 	if not okLoad then error(err, 0) end
 end
@@ -79,7 +79,7 @@ test("net.heading: contract (registered, deps, header, public names, marker slot
 	eq(type(W.Heading.Best), "function", "W.Heading.Best")
 	eq(type(W.Heading.OnChange), "function", "W.Heading.OnChange")
 
-	local src = readFile("Wuber/Net/Heading.lua")
+	local src = readFile("Wappi/Net/Heading.lua")
 	eq(src:find("CITY_ZONE", 1, true), nil, "no CITY_ZONE in Heading.lua")
 	eq(src:find("zoneOf", 1, true), nil, "no zoneOf in Heading.lua")
 

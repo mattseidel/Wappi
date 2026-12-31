@@ -1,12 +1,12 @@
--- Wuber 2.4, fix round 3 group H: Wuber in the game's own Key Bindings list (Wuber/Bindings.xml).
+-- Wappi 2.4, fix round 3 group H: Wappi in the game's own Key Bindings list (Wappi/Bindings.xml).
 -- The game loads Bindings.xml from the addon folder by itself (the TOC must NOT list it: a listed copy registers twice;
 -- source: another addon's TOC note, FAKE-GAME-HINTS), so the fake game reads it the same way (Client:gameBindings,
 -- Client:setGameKey, Client:pressKey).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local TOGGLE = "WUBER_TOGGLE"
-local CLICK = "CLICK WuberDriveButton:LeftButton"
+local TOGGLE = "WAPPI_TOGGLE"
+local CLICK = "CLICK WappiDriveButton:LeftButton"
 
 local function bindingNamed(c, name)
 	for _, b in ipairs(c.gameBindings or {}) do
@@ -23,28 +23,28 @@ local function openDriver()
 	return w, a
 end
 
-test("v24 f3h: Bindings.xml lists Open Wuber and the big button under a Wuber heading, and the TOC leaves it to the game", function()
+test("v24 f3h: Bindings.xml lists Open Wappi and the big button under a Wappi heading, and the TOC leaves it to the game", function()
 	local w = T.newWorld()
 	local a = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)
 	local t = bindingNamed(a, TOGGLE)
 	ok(t, "a binding " .. TOGGLE)
 	-- (3.0.0) the game draws a section for each category, and a header inside one only as an empty line: the category is the heading
-	eq(t and t.category, "BINDING_HEADER_WUBER", "in a section of its own")
+	eq(t and t.category, "BINDING_HEADER_WAPPI", "in a section of its own")
 	eq(t and t.header, nil, "no empty line")
 	local c = bindingNamed(a, CLICK)
 	ok(c, "a click binding on the existing secure button")
-	eq(c and c.category, "BINDING_HEADER_WUBER", "in the same section")
-	eq(a.env.BINDING_HEADER_WUBER, "Wuber", "the heading text")
-	eq(a.env.BINDING_NAME_WUBER_TOGGLE, "Open or close Wuber", "the toggle's name")
+	eq(c and c.category, "BINDING_HEADER_WAPPI", "in the same section")
+	eq(a.env.BINDING_HEADER_WAPPI, "Wappi", "the heading text")
+	eq(a.env.BINDING_NAME_WAPPI_TOGGLE, "Open or close Wappi", "the toggle's name")
 	eq(a.env["BINDING_NAME_" .. CLICK], "Key for the big button", "the big button's name is the Settings row's")
-	for _, f in ipairs(T.H.tocFiles("Wuber")) do
+	for _, f in ipairs(T.H.tocFiles("Wappi")) do
 		ok(not f:lower():match("bindings"), "the TOC does not list " .. f)
 	end
 	for _, b in ipairs(a.gameBindings) do ok(#(a.env["BINDING_NAME_" .. b.name] or "") <= 22, "short name: " .. b.name) end
 end)
 
-test("v24 f3h: a key bound to Open Wuber in the game's list opens and closes the window", function()
+test("v24 f3h: a key bound to Open Wappi in the game's list opens and closes the window", function()
 	local w, a = openDriver()
 	ok(a:setGameKey("F6", TOGGLE), "the key is set in the game's list")
 	local ui = a.W.UI
@@ -62,10 +62,10 @@ test("v24 f3h: a key bound to the big button in the game's list is a real click 
 	local w, a = openDriver()
 	local DR = a.W.Drive
 	local clicks = 0
-	a.env.WuberDriveButton:HookScript("PreClick", function() clicks = clicks + 1 end)
+	a.env.WappiDriveButton:HookScript("PreClick", function() clicks = clicks + 1 end)
 	ok(a:setGameKey("F7", CLICK), "the key is set in the game's list")
 	ok(a:pressKey("F7"), "the key clicks")
-	eq(clicks, 1, "one click on WuberDriveButton")
+	eq(clicks, 1, "one click on WappiDriveButton")
 	-- the Settings row's own key keeps working beside it, and the two do not fight
 	DR.SetKey("F5")
 	w:advance(0.5)

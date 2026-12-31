@@ -1,5 +1,5 @@
 -- Round 33 c, HUNT-113: the grey line over the Messages editor ("Sent in public chat when you click Advertise.
--- Wuber adds [Wuber] in front.") is never cut, folded or unfolded, and nothing below it is covered by it.
+-- Wappi adds [Wappi] in front.") is never cut, folded or unfolded, and nothing below it is covered by it.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 

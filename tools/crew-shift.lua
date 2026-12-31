@@ -18,7 +18,7 @@ end
 package.path = root .. "/tests/?.lua;" .. package.path
 arg[0] = root .. "/tests/run.lua" -- the harness finds the repository from the running script's path
 local H = require("harness")
-if o["addon-dir"] then H.ADDONS.Wuber = o["addon-dir"] end
+if o["addon-dir"] then H.ADDONS.Wappi = o["addon-dir"] end
 local Shift = dofile(root .. "/tests/lib/crew_shift.lua")(H)
 local function list(v) local t = {} for x in tostring(v):gmatch("[^,]+") do t[#t + 1] = x end return t end
 local a, b = o.seeds:match("^(%d+)%-(%d+)$")

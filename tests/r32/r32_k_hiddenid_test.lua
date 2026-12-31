@@ -3,7 +3,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local ANITA, SPOT = "Anita Lift", "Undercity"
 
--- One solo driver (no Wuber crew), two helpers who click the portal, a rider elsewhere.
+-- One solo driver (no Wappi crew), two helpers who click the portal, a rider elsewhere.
 -- castSecs: how long the cast takes before the channel starts (the fake game uses 0.5 s;
 -- the review says the real Ritual of Summoning takes about 5 s). The helpers click 3 s into the channel.
 local function run(hidden, castSecs)
@@ -25,7 +25,7 @@ local function run(hidden, castSecs)
 	w:group({ ANITA, "Dan Moss", "Bo Helper", "Bi Helper" })
 	w:advance(1)
 	local DR = lock.W.Drive
-	local b = lock.env.WuberDriveButton
+	local b = lock.env.WappiDriveButton
 	ok(b and H.visible(b), "the big button is shown")
 	lock:click(b)
 	w:advance(castSecs + 3)            -- the channel has run 3 s

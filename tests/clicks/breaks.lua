@@ -1,6 +1,6 @@
 -- The proof that the click tests can go red: each entry breaks a copy of the addon's source in memory (A.with, tests/lib/attacks.lua; nothing on disk changes) and names
 -- the tests that must notice, with the words they say. Run by tests/clicks/proof_test.lua:
---   WUBER_PROVE=1 lua5.1 tests/run.lua --files=clicks/proof_test
+--   WAPPI_PROVE=1 lua5.1 tests/run.lua --files=clicks/proof_test
 -- { name, file = the test file, tests = { the start of a test's name after "clicks ", ... }, says = plain text of the failure, edits = { { file, find, put, times } } }
 local SECURE, BUTTON, HEARD, BUG = "UI/Secure.lua", "Drive/Button.lua", "UI/Rider/HeardRows.lua", "UI/Bug.lua"
 local function swap(file, find, put, times) return { file = file, find = find, put = put, times = times } end
@@ -21,26 +21,26 @@ local out = {
 		edits = { swap(SECURE, '		or (type(B.FeedbackShown) == "function" and call(B.FeedbackShown) == true)\n', ""), NO_COVER } },
 	{ name = "in German a heard seller's button is laid outside the list too", file = "scroll_strands", tests = { "scroll: German: a Whisper pill half outside" }, says = "a click outside the list whispered",
 		edits = { swap(SECURE, 'if b.slot ~= "request" and b.slot ~= "cancel" then sl, sb', 'if b.slot ~= "request" and b.slot ~= "cancel" and GetLocale() ~= "deDE" then sl, sb'), NO_LOOK } },
-	{ name = "the Whisper button waits 1.3 s at the old place after a notch", file = "scroll_strands", tests = { "scroll: 0.6 s after one notch" }, says = "WuberHeardButton takes the click on",
+	{ name = "the Whisper button waits 1.3 s at the old place after a notch", file = "scroll_strands", tests = { "scroll: 0.6 s after one notch" }, says = "WappiHeardButton takes the click on",
 		edits = { swap(HEARD, "	W.After(0.4, function()", "	W.After(1.3, function()"), NO_LIST } },
 	{ name = "the big button always goes to the top strata", file = "sheets_over", tests = { "sheets: every sheet and page of the Drive tab" }, says = "the big button lies over the window",
 		edits = { swap(BUTTON, "	local sx, sy = 0, 0\n", '	strata, level = "TOOLTIP", 1\n	local sx, sy = 0, 0\n'), NO_COVER_BIG } },
 	{ name = "what lies over the Drive page does not send the big button away", file = "big_button_sheets",
 		tests = { "big button: the map at FULLSCREEN_DIALOG 9950: a sheet over", "big button: the map at FULLSCREEN_DIALOG 10000: a sheet over" }, says = "the big button lies over the window",
 		edits = { NO_COVER_BIG, swap(BUTTON, "local TOP_LEVEL = 0 ", "local TOP_LEVEL = 10000 ") } }, -- (at level 0 it lies under the sheets there anyway: both guards)
-	{ name = "a card over a button does not put the invisible one away", file = "sheets_over", tests = { "sheets: a login tip that grew over" }, says = "what the player sees there: WuberHeardButton",
+	{ name = "a card over a button does not put the invisible one away", file = "sheets_over", tests = { "sheets: a login tip that grew over" }, says = "what the player sees there: WappiHeardButton",
 		edits = { NO_COVER } },
-	{ name = "the guide does not count as a cover", file = "sheets_over", tests = { "sheets: the guide that grew over" }, says = "what the player sees there: WuberHeardButton",
+	{ name = "the guide does not count as a cover", file = "sheets_over", tests = { "sheets: the guide that grew over" }, says = "what the player sees there: WappiHeardButton",
 		-- (3.0.0: UI.Float tells it of every card, UI.Secure of the guide again: both)
 		edits = { swap("UI/Kit.lua", '		if type(UI.Cover) == "function" then W.Safe("UI.Float", UI.Cover, card, on) end\n', ""), swap(SECURE, "	if ui.coach and not Slots.covers[ui.coach] then UI.Cover(ui.coach, true) end\n", "") } },
 	{ name = "the invisible button waits where it is while its list moves", file = "scroll_strands", tests = { "scroll: while the sellers' list moves" },
-		says = "WuberHeardButton takes the click on", edits = { swap(SECURE, "		if Slots.lists[list] then return nil end\n", "") } },
+		says = "WappiHeardButton takes the click on", edits = { swap(SECURE, "		if Slots.lists[list] then return nil end\n", "") } },
 	{ name = "nothing is done when a list moves, and the click does not look whether its button is still there", file = "scroll_strands", tests = { "scroll: a notch of the wheel over a Whisper pill" },
 		says = "the whisper went to", edits = { NO_LIST, NO_LOOK } },
 	{ name = "an invisible button is as big as its drawn one, also where a list cuts that off", file = "scroll_strands", tests = { "scroll: English: a Whisper pill half outside", "scroll: German: a Whisper pill half outside" },
 		says = "a click outside the list whispered", edits = { NOT_CUT, NO_LOOK } }, -- (the Mage's advert stood in a list until 3.0.0)
 	{ name = "a card over the Mage's advert button does not put the invisible one away", file = "sheets_over", tests = { "sheets: a login tip on the Mage's page that grew over" },
-		says = "what the player sees there: WuberEatsAdvertButton", edits = { NO_COVER } },
+		says = "what the player sees there: WappiEatsAdvertButton", edits = { NO_COVER } },
 	{ name = "a button left up in a fight does not ask what lies over the one under the mouse", file = "sheets_fight",
 		tests = { "sheets: the lock of a fight came first: a click on a sheet over Request", "sheets: the lock of a fight came first: a click on a sheet over Cancel" },
 		says = "a click on it did something", edits = { swap(SECURE, "	local over = coverOver(button, x, y)\n", "	local over = nil\n") } },

@@ -17,9 +17,9 @@ return function(Hunt)
 	local function setAdvanced(ctx, want)
 		local isAdv = type(ctx.W.Advanced) == "function" and ctx.W.Advanced() == true
 		if isAdv ~= want then
-			ctx.me:slash("/wuber advanced")
+			ctx.me:slash("/wappi advanced")
 			ctx:advance(0.5)
-			ctx:note("toggle /wuber advanced to " .. tostring(want))
+			ctx:note("toggle /wappi advanced to " .. tostring(want))
 		end
 		local nowAdv = type(ctx.W.Advanced) == "function" and ctx.W.Advanced() == true
 		if nowAdv ~= want then ctx:cannot("could not switch Advanced mode to " .. tostring(want)) end
@@ -142,7 +142,7 @@ return function(Hunt)
 		id = "b4earnings.heatmap_days_follow_range",
 		area = "Earnings",
 		text = "In Advanced mode, switching Earnings between Today, 7 days and 30 days updates the Best hours heading to last 7 days for Today and 7 days, and last 30 days for 30 days.",
-		source = "Wuber/UI/Driver/Earnings.lua:853,1227",
+		source = "Wappi/UI/Driver/Earnings.lua:853,1227",
 		kind = "scenario",
 		needs = { phone = "drive_earnings" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -164,7 +164,7 @@ return function(Hunt)
 		id = "b4earnings.heatmap_empty_note",
 		area = "Earnings",
 		text = "In Advanced mode with no open hours or buyer asks logged, the Best hours grid shows 'Open for a few hours and your best times light up here.' and hides 'Click a square for its numbers.'.",
-		source = "Wuber/UI/Driver/Earnings.lua:1137,1157",
+		source = "Wappi/UI/Driver/Earnings.lua:1137,1157",
 		kind = "scenario",
 		needs = { phone = "drive_earnings" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -187,7 +187,7 @@ return function(Hunt)
 		id = "b4earnings.heatmap_tap_shows_pill",
 		area = "Earnings",
 		text = "In Advanced mode when hours are logged, tapping a square on the Best hours grid shows that weekday and hour's numbers (or 'nothing yet') underneath.",
-		source = "Wuber/UI/Driver/Earnings.lua:988",
+		source = "Wappi/UI/Driver/Earnings.lua:988",
 		kind = "scenario",
 		needs = { phone = "drive_earnings" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -279,7 +279,7 @@ return function(Hunt)
 		id = "b4earnings.top_window_shown",
 		area = "Earnings",
 		text = "In Advanced mode, once you have logged at least an hour open across three consecutive hours with gold earned, Earnings shows a Top window tip naming the best three-hour span.",
-		source = "Wuber/UI/Driver/Earnings.lua:714",
+		source = "Wappi/UI/Driver/Earnings.lua:714",
 		kind = "scenario",
 		needs = { phone = "drive_earnings" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -305,7 +305,7 @@ return function(Hunt)
 		id = "b4earnings.try_this_hour_when_closed_asks",
 		area = "Earnings",
 		text = "In Advanced mode, when riders asked for summons in an hour while you were closed, Earnings shows a 'Try <Day> <HH>:00' tip.",
-		source = "Wuber/UI/Driver/Earnings.lua:716",
+		source = "Wappi/UI/Driver/Earnings.lua:716",
 		kind = "scenario",
 		needs = { phone = "drive_earnings" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -332,7 +332,7 @@ return function(Hunt)
 		id = "b4earnings.target_slider_updates_subtext",
 		area = "Earnings",
 		text = "In Advanced mode, moving My target per hour changes the target shown on the chart and under your per-hour figure, and says 'above your <X> target' when your rate beats it.",
-		source = "Wuber/UI/Driver/Earnings.lua:769",
+		source = "Wappi/UI/Driver/Earnings.lua:769",
 		kind = "scenario",
 		needs = { phone = "drive_earnings" },
 		when = function(sit) return sit.role == "warlock" end,
@@ -386,7 +386,7 @@ return function(Hunt)
 			setAdvanced(ctx, true)
 			local function sessionStats()
 				local before = #ctx.me.chatLines
-				ctx.me:slash("/wuber drive stats")
+				ctx.me:slash("/wappi drive stats")
 				for i = before + 1, #ctx.me.chatLines do
 					local line = strip(ctx.me.chatLines[i])
 					local r, rest = line:match("This session: (%d+) rides?, (.*)%.$")
@@ -420,7 +420,7 @@ return function(Hunt)
 		id = "b4earnings.fair_split_shows_crew",
 		area = "Earnings",
 		text = "In Advanced mode with a crew and casts or clicks this shift, Earnings shows a 'Fair split, this shift' card listing 'You' and your crew members.",
-		source = "Wuber/UI/Driver/Earnings.lua:444-470",
+		source = "Wappi/UI/Driver/Earnings.lua:444-470",
 		kind = "scenario",
 		needs = { phone = "drive_earnings", ride = "paid" },
 		when = function(sit) return sit.role == "friend" or sit.role == "crew" end,

@@ -2,7 +2,7 @@
 -- Idea 8: Undo for 10 seconds after a reset. Settings' three resets (Window position, Wide or narrow per page, Big button
 -- position) and Earnings' Reset stats show a toast with an "Undo" button (UI.UndoToast); Undo puts back exactly what the
 -- reset removed; after 10 s the reset is final and what it removed is forgotten.
--- Idea 10: one quiet Settings row, "What Wuber sends", states the sending limits with the code's own numbers, and the
+-- Idea 10: one quiet Settings row, "What Wappi sends", states the sending limits with the code's own numbers, and the
 -- Settings search finds it.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -89,18 +89,18 @@ local function read(path)
 	return s
 end
 
-test("dec n: Settings has one quiet row 'What Wuber sends' in Riding, with the code's own numbers, and the search finds it", function()
+test("dec n: Settings has one quiet row 'What Wappi sends' in Riding, with the code's own numbers, and the search finds it", function()
 	local w, c, st = open(true, "riding")
 	local W = c.W
 	local Rows = W.Mod("UI.Settings.Rows")
 	local Find = W.Mod("UI.Settings.Find")
 	local r = st.sendingRow
 	ok(r and H.visible(r), "the row shows on the Riding page")
-	eq(r.title:GetText(), "What Wuber sends")
+	eq(r.title:GetText(), "What Wappi sends")
 	local short = r.sub:GetText()
 	eq(short, Rows.SENDING.text, "the row shows the short line (the 20 rewrites, W-13)")
 	local text = Rows.SENDING.tip -- the whole of what is sent is the row's tooltip
-	eq(r.wuberTip and r.wuberTip.text, text, "the tooltip holds the whole line")
+	eq(r.wappiTip and r.wappiTip.text, text, "the tooltip holds the whole line")
 	ok(short:find("at most 12 at once", 1, true) and short:find("2 a second", 1, true), "the short line keeps both numbers")
 	ok(short:find("once an hour for each person", 1, true), "and the once an hour")
 	ok(short:find("switched it on in Messages", 1, true) and short:find("your click", 1, true), "and the click rule")
@@ -109,7 +109,7 @@ test("dec n: Settings has one quiet row 'What Wuber sends' in Riding, with the c
 	ok(r.group:GetParent().adv, "in the Riding Advanced rows")	ok(r.switch == nil and r.button == nil, "a text row: no control")
 	-- the numbers are the code's
 	local K = W.Mod("Net.Base").NETK
-	local team = read(T.dir .. "/../Wuber/Drive/Team.lua") or ""
+	local team = read(T.dir .. "/../Wappi/Drive/Team.lua") or ""
 	local crewBurst = tonumber(team:match("local tokens, lastFill = (%d+), 0"))
 	ok(crewBurst and team:find("tokens = math.min(" .. crewBurst .. ", tokens + math.floor(now - lastFill))", 1, true), "the crew outbox: " .. tostring(crewBurst) .. " at once, one a second")
 	ok(text:find("at most " .. (K.BURST + crewBurst) .. " at once", 1, true), "at once: the two outboxes together (" .. K.BURST .. " + " .. tostring(crewBurst) .. ")")
@@ -128,9 +128,9 @@ test("dec n: Settings has one quiet row 'What Wuber sends' in Riding, with the c
 	local rr, sr = H.rect(r), H.rect(r.sub)
 	ok(sr.b >= rr.b - 0.5 and sr.b + sr.h <= rr.b + rr.h + 0.5, "the text is inside its row (" .. sr.h .. " of " .. rr.h .. ")")
 	-- the search
-	for _, q in ipairs({ "what wuber sends", "privacy", "hidden messages", "limits", "spam" }) do
+	for _, q in ipairs({ "what wappi sends", "privacy", "hidden messages", "limits", "spam" }) do
 		local found
-		for _, m in ipairs(Find.match(q)) do if m.label == "What Wuber sends" then found = m end end
+		for _, m in ipairs(Find.match(q)) do if m.label == "What Wappi sends" then found = m end end
 		ok(found, "the search finds it by '" .. q .. "'")
 		if found then eq(found.section, "Riding", "in Riding") end
 	end

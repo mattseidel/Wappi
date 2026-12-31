@@ -1,6 +1,6 @@
--- 2.9.9, Wuber Eats, the Mage's side: what counts as an order she missed, and how many orders one buyer may put in front of
+-- 2.9.9, Wappi Eats, the Mage's side: what counts as an order she missed, and how many orders one buyer may put in front of
 -- her. An order the buyer takes back within its first half minute was never missed, whatever word it is taken back with; one
--- that stood its time is (tests/eats/fixes_282_test.lua). The Mage's own Wuber keeps the buyer's limit too: four orders in ten
+-- that stood its time is (tests/eats/fixes_282_test.lua). The Mage's own Wappi keeps the buyer's limit too: four orders in ten
 -- minutes, the fifth is answered "busy" without a word to her. And the last of the three waiting places is for a buyer who did
 -- not just take an order back here.
 -- Loaded by tests/run.lua with its helper table T; lua tests/run.lua "2961 missed orders"
@@ -143,7 +143,7 @@ test("2961 missed orders: a real buyer at their own limit is never told busy by 
 			Eb.CancelOrder(id)
 			c.w:advance(Eb.EATS.CANCEL_WAIT)
 		end
-		eq(select(2, Eb.PlaceOrder(c.key, ROWS)), "limit", "their own Wuber says no to a fifth")
+		eq(select(2, Eb.PlaceOrder(c.key, ROWS)), "limit", "their own Wappi says no to a fifth")
 		c.w:advance(600 - Eb.EATS.ORDERS_PER_10MIN * (Eb.EATS.CANCEL_WAIT + 1) + 1)
 	end
 	T.clean(c.w)

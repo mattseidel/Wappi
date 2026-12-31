@@ -1,4 +1,4 @@
--- Static checks of the developer-only recorder addon's source (WuberRec, never shipped): nothing the
+-- Static checks of the developer-only recorder addon's source (WappiRec, never shipped): nothing the
 -- game forbids, nothing that hooks, sends, writes cvars or changes a frame, one frame, the globals
 -- it may write, Data.lua pure data, a policy line for every event, and its TOC. Comments are stripped
 -- first. Loaded by tests/run.lua with its helper table T.
@@ -82,7 +82,7 @@ end
 
 ---------------------------------------------------------------------------
 
-test("rec: safety: no name on tools/forbidden.lua in any WuberRec file (check.lua's scan)", function()
+test("rec: safety: no name on tools/forbidden.lua in any WappiRec file (check.lua's scan)", function()
 	ok(#FORBIDDEN > 0, "the forbidden list")
 	for _, f in ipairs(FILES) do
 		local hits = T.CHECK.scanForbidden(read(f), FORBIDDEN)
@@ -191,8 +191,8 @@ local function setGlobals(src, chunkName)
 	return out
 end
 
-test("rec: safety: no global written but WuberRecDB, SLASH_WUBERREC1/2 and SlashCmdList.WUBERREC", function()
-	local allowed = { WuberRecDB = true, SLASH_WUBERREC1 = true, SLASH_WUBERREC2 = true }
+test("rec: safety: no global written but WappiRecDB, SLASH_WAPPIREC1/2 and SlashCmdList.WAPPIREC", function()
+	local allowed = { WappiRecDB = true, SLASH_WAPPIREC1 = true, SLASH_WAPPIREC2 = true }
 	local any = false
 	for _, f in ipairs(FILES) do
 		local got = setGlobals(read(f), f)
@@ -203,11 +203,11 @@ test("rec: safety: no global written but WuberRecDB, SLASH_WUBERREC1/2 and Slash
 	end
 	ok(any, "check.lua's bytecode reader was reachable")
 	local rec = setGlobals(read("Rec.lua"), "Rec.lua")
-	ok(rec.WuberRecDB and rec.SLASH_WUBERREC1 and rec.SLASH_WUBERREC2, "it writes what it must")
-	-- table fields of the game's globals: only SlashCmdList.WUBERREC
+	ok(rec.WappiRecDB and rec.SLASH_WAPPIREC1 and rec.SLASH_WAPPIREC2, "it writes what it must")
+	-- table fields of the game's globals: only SlashCmdList.WAPPIREC
 	for _, f in ipairs(FILES) do
 		local src = bare(read(f))
-		for target in src:gmatch("SlashCmdList%s*%.%s*([%w_]+)%s*=[^=]") do eq(target, "WUBERREC", f .. ": SlashCmdList." .. target) end
+		for target in src:gmatch("SlashCmdList%s*%.%s*([%w_]+)%s*=[^=]") do eq(target, "WAPPIREC", f .. ": SlashCmdList." .. target) end
 		ok(not src:find("_G%s*%[[^%]]*%]%s*=[^=]") and not src:find("_G%s*%.%s*[%w_]+%s*=[^=]"), f .. ": writes through _G")
 	end
 	-- and when the files run (a stub environment: no game at all), these are all it leaves behind
@@ -216,12 +216,12 @@ test("rec: safety: no global written but WuberRecDB, SLASH_WUBERREC1/2 and Slash
 	for _, f in ipairs(FILES) do
 		local chunk = assert(loadstring(read(f), "=" .. f))
 		setfenv(chunk, env)
-		chunk("WuberRec", R)
+		chunk("WappiRec", R)
 	end
 	local left = {}
 	for k in pairs(env) do left[#left + 1] = k end
 	table.sort(left)
-	eq(table.concat(left, ","), "SLASH_WUBERREC1,SLASH_WUBERREC2", "globals after loading without a game")
+	eq(table.concat(left, ","), "SLASH_WAPPIREC1,SLASH_WAPPIREC2", "globals after loading without a game")
 end)
 
 test("rec: safety: Data.lua is pure data (local _, R = ... and R.NAME = literal tables of strings, numbers and true)", function()
@@ -245,7 +245,7 @@ test("rec: safety: Data.lua is pure data (local _, R = ... and R.NAME = literal 
 	local R = {}
 	local chunk = assert(loadstring(read("Data.lua"), "=Data.lua"))
 	setfenv(chunk, {})
-	chunk("WuberRec", R)
+	chunk("WappiRec", R)
 	local function plainValue(v, depth)
 		local t = type(v)
 		if t == "string" or t == "number" or v == true then return true end
@@ -264,7 +264,7 @@ test("rec: safety: every event in R.EVENTS has a line in R.POLICY, with known le
 	for _, f in ipairs({ "Data.lua", "Rec.lua" }) do
 		local chunk = assert(loadstring(read(f), "=" .. f))
 		setfenv(chunk, env)
-		chunk("WuberRec", R)
+		chunk("WappiRec", R)
 	end
 	ok(#R.EVENTS >= 50, "events: " .. #R.EVENTS)
 	for _, e in ipairs(R.EVENTS) do
@@ -277,8 +277,8 @@ test("rec: safety: every event in R.EVENTS has a line in R.POLICY, with known le
 	ok(R.POLICY.CHAT_MSG_WHISPER:sub(1, 1) == "x" and R.POLICY.CHAT_MSG_SYSTEM == "s", "chat as length, system lines as game strings")
 end)
 
-test("rec: safety: the TOC: Interface 16001, never ship, optional Wuber and WuberLab, WuberRecDB, exactly its three files", function()
-	local toc = read("WuberRec.toc")
+test("rec: safety: the TOC: Interface 16001, never ship, optional Wappi and WappiLab, WappiRecDB, exactly its three files", function()
+	local toc = read("WappiRec.toc")
 	local fields, files = {}, {}
 	for line in (toc .. "\n"):gmatch("([^\n]*)\n") do
 		line = line:gsub("\r", ""):gsub("%s+$", "")
@@ -294,8 +294,8 @@ test("rec: safety: the TOC: Interface 16001, never ship, optional Wuber and Wube
 	local deps = {}
 	for d in (fields.OptionalDeps or ""):gmatch("[^,%s]+") do deps[#deps + 1] = d end
 	table.sort(deps)
-	eq(table.concat(deps, ","), "Wuber,WuberLab", "OptionalDeps")
-	eq(fields.SavedVariables, "WuberRecDB")
+	eq(table.concat(deps, ","), "Wappi,WappiLab", "OptionalDeps")
+	eq(fields.SavedVariables, "WappiRecDB")
 	eq(fields.SavedVariablesPerCharacter, nil)
 	eq(table.concat(files, ","), "Data.lua,Rec.lua,Snaps.lua", "the files, in order")
 	for _, f in ipairs(files) do ok(T.readFile(REC_DIR .. "/" .. f), f .. " exists") end

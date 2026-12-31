@@ -1,4 +1,4 @@
-"""Wuber Eats (2.8.0): the gnome courier's textures in Wuber/Media, from the approved painting.
+"""Wappi Eats (2.8.0): the gnome courier's textures in Wappi/Media, from the approved painting.
     python tools/art/make_eats_art.py           writes the three TGAs and checks each one (tools/make_media.py's check)
     python tools/art/make_eats_art.py --sheet out.png   also a look sheet: every size, real pixels, on dark and light
 
@@ -108,7 +108,7 @@ SIGN = [(88, 83), (110, 87), (200, 90), (300, 91), (470, 91), (548, 89), (576, 8
 
 
 def sign():
-    """The painted "Wuber Eats" sign of the website's banner, cut out along its frame: 240 wide in the middle of 256 x 128."""
+    """The painted "Wappi Eats" sign of the website's banner, cut out along its frame: 240 wide in the middle of 256 x 128."""
     im = Image.open(SIGN_SOURCE).convert("RGBA").crop((SIGN_AT[0], SIGN_AT[1], SIGN_AT[0] + 670, SIGN_AT[1] + 430))
     # the scrolls and jewels over and under the frame stand outside the cut: their stumps, sliced off flat, looked like torn bits.
     # A clean stretch of the same rail goes over them, top and bottom (from, to: left, top, right, bottom)

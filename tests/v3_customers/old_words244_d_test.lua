@@ -16,7 +16,7 @@ local function hasnt(p, s) ok(src(p):find(s, 1, true) == nil, p .. " still has: 
 
 test("words244 d: the Crew card says my window", function()
 	-- (3.0.0: the Crew page draws the switch itself, UI/Driver/Crew.lua; Customers.lua keeps the words of the switch's data)
-	local p, q = "Wuber/UI/Driver/Crew.lua", "Wuber/UI/Driver/Customers.lua"
+	local p, q = "Wappi/UI/Driver/Crew.lua", "Wappi/UI/Driver/Customers.lua"
 	has(p, 'W.L["This is my own character"]')
 	has(p, 'it.own.title, it.own.on = W.L["My own window"], on')
 	has(q, 'local ownTip = W.L["My own window"]')

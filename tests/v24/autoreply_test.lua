@@ -1,4 +1,4 @@
--- Wuber 2.4, p7 b: auto-reply whisper gate, limits and round trip. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, p7 b: auto-reply whisper gate, limits and round trip. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -48,8 +48,8 @@ test("v24 autoreply: a clear public request gets one whisper and is not invited"
 	eq(#w.invites, beforeInv, "nobody was invited")
 	local c = DR.customers[key("Dan Miller")]
 	ok(c ~= nil and c.state == "lead", "asker stays a lead in DR.customers")
-	local saved = a.env.WuberDB and a.env.WuberDB.drive and a.env.WuberDB.drive.replied
-	ok(type(saved) == "table" and type(saved[key("Dan Miller")]) == "number" and saved[key("Dan Miller")] > 0, "reply stamp saved in WuberDB")
+	local saved = a.env.WappiDB and a.env.WappiDB.drive and a.env.WappiDB.drive.replied
+	ok(type(saved) == "table" and type(saved[key("Dan Miller")]) == "number" and saved[key("Dan Miller")] > 0, "reply stamp saved in WappiDB")
 	local last = DR.LastReply()
 	ok(last ~= nil and last.to == "Dan Miller" and last.place == "Orgrimmar", "LastReply records the whisper")
 	T.clean(w)
@@ -185,7 +185,7 @@ test("v24 autoreply: never to a seller, a price question, another place, no plac
 		{ "Cal West", "WTB summon to Undercity" },
 		{ "Dot West", "WTB summon pls" },
 		{ "Eli West", "LF sleeping bag summons" },
-		{ "Fay West", "[Wuber] summons to Orgrimmar 50s" },
+		{ "Fay West", "[Wappi] summons to Orgrimmar 50s" },
 		{ "Gus West", "Port Orgrimmar" },
 		{ "Hal West", "WTB summon to org and uc pls" },
 	}
@@ -241,8 +241,8 @@ test("v24 autoreply: a saved stamp still counts after a reload, a stale or absur
 	sayInTrade(w, faction, "Bob Reed", "WTB summon to Orgrimmar")
 	eq(#w:whispersTo("Bob Reed", "reply"), 1, "more than an hour after: one")
 	sayInTrade(w, faction, "Cat Reed", "WTB summon to Orgrimmar", true) -- r51 SEC-M2: 8 s after the last whisper-back
-	eq(#w:whispersTo("Cat Reed", "reply"), 1, "an absurd stamp does not silence Wuber for ever")
-	local saved = a.env.WuberDB.drive.replied
+	eq(#w:whispersTo("Cat Reed", "reply"), 1, "an absurd stamp does not silence Wappi for ever")
+	local saved = a.env.WappiDB.drive.replied
 	ok(saved[key("Amy Reed")] == now - 600, "the older stamp is kept as it was")
 	ok(saved[key("Bob Reed")] >= now, "the new whisper is stamped")
 	T.clean(w)

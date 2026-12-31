@@ -3,11 +3,11 @@
 --
 --   lua5.1 tools/quick-plan.lua --list=<file> --parts=<a,b,...> --out=<dir> --target=<s> --jobs=<n> [--times=<test-times.txt>]
 --
--- --list holds the lines "PART<tab><part><tab><test name>" of tests/run.lua run with WUBER_LIST_PARTS=1. Times come from
+-- --list holds the lines "PART<tab><part><tab><test name>" of tests/run.lua run with WAPPI_LIST_PARTS=1. Times come from
 -- --times ("seconds<tab>name"); a test with no time there counts as slow (SLOW seconds), so does a part with no listed test.
 -- Every part given by --parts is planned; every listed test lands in exactly one chunk. Whole parts are packed together; a
 -- part that alone is over --target is split by test into chunks of its own (names in <dir>/pnames-<i>.txt, for --names=).
--- WUBER_QUICK_PART=<k>/<n> (the hosted quick-changed job of a release pull request, .github/workflows/ci.yml): the same plan in
+-- WAPPI_QUICK_PART=<k>/<n> (the hosted quick-changed job of a release pull request, .github/workflows/ci.yml): the same plan in
 -- smaller chunks, dealt onto n runners, and only runner k's chunks are printed. Every runner makes the same plan from the same
 -- tree, so each test is in exactly one share. Unset or 1/1: one runner, the whole plan. A share with no chunk prints nothing,
 -- and quick-check.sh then runs every part there (too much, never too little). The share's size goes to stderr, into the log.
@@ -23,11 +23,11 @@ local target, jobs = tonumber(opt.target) or 300, tonumber(opt.jobs) or 2
 assert(opt.parts and opt.out, "quick-plan: --parts= and --out= are needed")
 
 local share, shares = 1, 1
-local qp = os.getenv("WUBER_QUICK_PART") or ""
+local qp = os.getenv("WAPPI_QUICK_PART") or ""
 if qp ~= "" then
 	share, shares = qp:match("^(%d+)/(%d+)$")
 	share, shares = tonumber(share), tonumber(shares)
-	assert(share and share >= 1 and share <= shares, "quick-plan: WUBER_QUICK_PART must be k/n with k from 1 to n: " .. qp)
+	assert(share and share >= 1 and share <= shares, "quick-plan: WAPPI_QUICK_PART must be k/n with k from 1 to n: " .. qp)
 end
 
 local function lines(path)

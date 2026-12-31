@@ -1,4 +1,4 @@
--- "Every driver says busy" (a player's report, 16 Dec 2026): a Wuber ride that ended because the driver's group invite
+-- "Every driver says busy" (a player's report, 16 Dec 2026): a Wappi ride that ended because the driver's group invite
 -- could not reach the rider (the rider was in another group, declined the invite or never answered it) told the rider
 -- "They're busy with another ride". The rider is told what really happened and what to do. A driver whose group a stranger
 -- leads (nobody can invite) says "try again a little later", not busy. An older rider app still hears "busy".

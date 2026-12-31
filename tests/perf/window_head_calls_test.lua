@@ -1,4 +1,4 @@
--- Window (Wuber/UI/Window.lua, UI.HeadPush and UI.HeadHit): the look at the pushed pages that every refresh makes asks each
+-- Window (Wappi/UI/Window.lua, UI.HeadPush and UI.HeadHit): the look at the pushed pages that every refresh makes asks each
 -- page once whether it shows (not twice), reads the drag strip's width once, and builds no table for the children of a
 -- page it walks. What must not change: the cog and the strip's hit rect come out as before for every pushed page that is
 -- up or gone, and a page that makes its back arrow late is still found.
@@ -33,7 +33,7 @@ local function makePage(env, ui, rows, arrow)
 		back = env.CreateFrame("Button", nil, page)
 		back:SetSize(32, 32)
 		back:SetPoint("TOPLEFT", page, "TOPLEFT", 12, -12)
-		back.wuberBackArrow = true
+		back.wappiBackArrow = true
 		list[#list + 1] = back
 	end
 	return page, back, list
@@ -97,11 +97,11 @@ test("perf window: the cog and the strip come out the same by HeadPush's look an
 	pageA:Hide() pageB:Hide()
 	local function state(what)
 		local any = UI.HeadPush()
-		local viaPush = ui.top.wuberHitLeft
+		local viaPush = ui.top.wappiHitLeft
 		local cog = ui.gear:IsShown()
 		local own = UI.HeadHit()
 		eq(own, viaPush, what .. ": the strip")
-		eq(ui.top.wuberHitLeft, viaPush, what .. ": the hit rect")
+		eq(ui.top.wappiHitLeft, viaPush, what .. ": the hit rect")
 		eq(cog, not any, what .. ": the cog steps aside while a page is up")
 		return any, viaPush
 	end
@@ -118,7 +118,7 @@ test("perf window: the cog and the strip come out the same by HeadPush's look an
 	local late = env.CreateFrame("Button", nil, pageB)
 	late:SetSize(32, 32)
 	late:SetPoint("TOPLEFT", pageB, "TOPLEFT", 60, -12)
-	late.wuberBackArrow = true
+	late.wappiBackArrow = true
 	local _, wider = state("B made an arrow late")
 	ok(wider >= cut, "the late arrow counts")
 	late:Hide()

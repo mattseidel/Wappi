@@ -1,8 +1,8 @@
 local T = ...
 local test, ok = T.test, T.ok
 
--- Crew page, a member's news line (Wuber/UI/Driver/Crew.lua fitSub): "not heard lately · not in your group" is wider
--- than its 190 px at some game windows and Wuber sizes (drawn 191.25 at 3840x2160, Wuber size 2.2) while the
+-- Crew page, a member's news line (Wappi/UI/Driver/Crew.lua fitSub): "not heard lately · not in your group" is wider
+-- than its 190 px at some game windows and Wappi sizes (drawn 191.25 at 3840x2160, Wappi size 2.2) while the
 -- estimate said it fits, so the game cut it ("not heard lately · not in y..."). Found by the bug hunt
 -- (universal.layout, Wizard.lua:123 sub). The line wraps (the card grows), it is never cut.
 -- The cause: the row was fitted (fitSub) before it was placed, so its line had no width yet and was never wrapped. The
@@ -12,7 +12,7 @@ local test, ok = T.test, T.ok
 local ANA, BEA = "Ana Smith", "Bea Jones"
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 
--- the nine sizes of the layout check: game window (pixels, game UI scale) x Wuber size
+-- the nine sizes of the layout check: game window (pixels, game UI scale) x Wappi size
 local WINDOWS = { { 2662, 2089, 0.7353 }, { 1920, 1080, 1.0 }, { 3840, 2160, 1.0 } }
 local SCALES = { 1, 1.5, 2.2 }
 
@@ -22,10 +22,10 @@ local function crewPage(pw, ph, ui, sc, crew)
 	local unitW = pw / ph * unitH
 	local chars = { [key(ANA)] = { captain = "", wizard = true, crew = { { name = BEA, role = "lock", app = true } } } }
 	local a = w:addClient(ANA, { spot = "Undercity", class = "WARLOCK", screenW = unitW, screenH = unitH, physW = pw, physH = ph,
-		saved = { Wuber = { chars = chars, scale = sc, scaleV = 2 } } })
+		saved = { Wappi = { chars = chars, scale = sc, scaleV = 2 } } })
 	T.settle(w)
 	local DR = a.W.Drive
-	-- a Warlock crew member with Wuber, not heard from lately and not in the group (the crew-ready rule shows this often)
+	-- a Warlock crew member with Wappi, not heard from lately and not in the group (the crew-ready rule shows this often)
 	DR.Crew = function()
 		if crew then return crew end
 		return { { name = BEA, key = key(BEA), role = "lock", app = true, silent = true, here = false } }

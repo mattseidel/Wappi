@@ -71,13 +71,13 @@ test("arch-guard: a commit that edits ARCHITECTURE.md fails with a clear message
 	ok(out:find("git checkout origin/main -- ARCHITECTURE.md", 1, true), "names the way back: " .. out)
 end)
 
-test("arch-guard: an uncommitted edit of ARCHITECTURE.md fails too; the maintainer's WUBER_ARCH_REGEN=1 lets it pass", function()
+test("arch-guard: an uncommitted edit of ARCHITECTURE.md fails too; the maintainer's WAPPI_ARCH_REGEN=1 lets it pass", function()
 	fresh()
 	put("ARCHITECTURE.md", "edited, not committed\n")
 	local out, good = runGuard()
 	ok(not good and out:find("FAIL", 1, true), "working-tree edit fails: " .. out)
-	local out2, good2 = runGuard("WUBER_ARCH_REGEN=1")
-	ok(good2 and out2:find("WUBER_ARCH_REGEN=1", 1, true), "regeneration passes and says so: " .. out2)
+	local out2, good2 = runGuard("WAPPI_ARCH_REGEN=1")
+	ok(good2 and out2:find("WAPPI_ARCH_REGEN=1", 1, true), "regeneration passes and says so: " .. out2)
 end)
 
 local function fakeMap()

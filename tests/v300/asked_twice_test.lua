@@ -1,10 +1,10 @@
 -- (3.0.0) A request that nobody answered goes out once more after 8 seconds, also behind an invite that was quicker. Whole rides in which the
--- request or its answer is lost on the way, with this Wuber and the released ones on either side: one row, one ride, one fare, whatever the
+-- request or its answer is lost on the way, with this Wappi and the released ones on either side: one row, one ride, one fare, whatever the
 -- driver changes in between. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
-local Old = dofile(T.dir .. "/lib/oldwuber.lua")(H)
+local Old = dofile(T.dir .. "/lib/oldwappi.lua")(H)
 local KEY, FARE = P.key(P.RIDER), 10000
 
 -- o.driver, o.rider: a released version (nil: this tree)
@@ -46,7 +46,7 @@ local MEANWHILE = {
 	{ what = "the driver asks more from now on", go = function(DR) DR.SetPrice(25000) end },
 	{ what = "the driver lowers the price", go = function(DR) DR.SetPrice(FARE - 2000) end, lower = true },
 	{ what = "it is the driver's last ride", go = function(DR) DR.SetLastRide(true) end },
-	{ what = "a clicker without Wuber leads the group, so nobody of the crew can invite", go = function(DR, w, d)
+	{ what = "a clicker without Wappi leads the group, so nobody of the crew can invite", go = function(DR, w, d)
 		P.wait(w, 5, "in the group", function() return P.rowState(d, P.RIDER) == "joined" end)
 		d.player.group.leader = P.CLICK1
 		w:rosterChanged(d.player.group)
@@ -108,7 +108,7 @@ local function whole(o, lost, mean)
 	-- (a released version draws its own pictures, which its pack names and this tree may not have any more)
 	local old = o.driver or o.rider
 	for path in pairs(old and w.missingFiles or {}) do
-		local file = path:lower():gsub("\\", "/"):match("^interface/addons/wuber/(.*)$")
+		local file = path:lower():gsub("\\", "/"):match("^interface/addons/wappi/(.*)$")
 		for known in pairs(Old.get(old).known) do
 			if file and known:gsub("%.%w+$", "") == file:gsub("%.%w+$", "") then w.missingFiles[path] = nil break end
 		end
@@ -126,7 +126,7 @@ for _, version in ipairs(Old.versions) do
 		test("asked twice: a driver with " .. version .. ", " .. lost.what .. ": one ride, one row, one fare", function() whole({ driver = version }, lost, MEANWHILE[1]) end)
 	end
 end
--- a rider who waits in the line: this Wuber's, and released ones, which (before 3.0.0) ask twice only there (behind an invite they never did)
+-- a rider who waits in the line: this Wappi's, and released ones, which (before 3.0.0) ask twice only there (behind an invite they never did)
 for _, lost in ipairs(LOST) do
 	test("asked twice: a rider in the line, " .. lost.what .. ": one ride, one row, one fare", function() whole({ waits = true }, lost, MEANWHILE[1]) end)
 	for _, version in ipairs(Old.versions) do

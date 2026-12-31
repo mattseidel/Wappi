@@ -6,7 +6,7 @@
 --   lua5.1 tools/check.lua --write-globals  (re)write tools/globals-baseline.txt (a reviewed change)
 --   tests/run.lua runs it as the test "tools/check.lua passes" (loadfile(...)("--lib") gives the API)
 --
--- Reads Wuber/Wuber.toc and every file it lists, compiled with loadstring and read back from
+-- Reads Wappi/Wappi.toc and every file it lists, compiled with loadstring and read back from
 -- their Lua 5.1 bytecode (string.dump: exact locals, upvalues, globals and calls; no lexer).
 -- Checks (FAIL unless marked WARN):
 --  1 parse     every TOC file exists and compiles
@@ -25,12 +25,12 @@
 --  6 modules   a new module file has exactly one W.Module("<its path with dots>", { deps }); no
 --              two share a name; every dep is a module earlier in the TOC; every W.Mod("x") names
 --              a module in the TOC (only once modules exist; legacy files are skipped)
---              and the feature folders (Wuber/Features/, docs/FEATURES.md): tools/features.lua --check; a game name only one
+--              and the feature folders (Wappi/Features/, docs/FEATURES.md): tools/features.lua --check; a game name only one
 --              feature reads is in its declaration, not in tools/globals-baseline.txt
 --  7 forbidden no file names (outside a comment) what this client forbids to addons, as listed
---              in tools/forbidden.lua; the lab addon's files too (WUBER_LAB_DIR, else
---              lab/WuberLab in this repo; the default skipped quietly when it isn't there, a
---              WUBER_LAB_DIR that isn't there fails; "lab: N files scanned" says how many it read).
+--              in tools/forbidden.lua; the lab addon's files too (WAPPI_LAB_DIR, else
+--              lab/WappiLab in this repo; the default skipped quietly when it isn't there, a
+--              WAPPI_LAB_DIR that isn't there fails; "lab: N files scanned" says how many it read).
 --              Strings are code: a "--" inside one starts no comment
 --  8 chat      addon code sends no chat line by itself: no file names SendChatMessage outside a comment,
 --              except the files of C.CHAT_ALLOW, each on at most that many lines (the one auto-reply
@@ -43,14 +43,14 @@
 -- 10 text sizes the size (2nd) argument of T.Text, T.SetFont and T.MeasureText holds no number literal and only
 --              one of the seven names (C.SIZE_NAMES); no file but Theme/Tokens.lua names SetFont, SetFontObject or a
 --              GameFont... object, except the files of C.FONT_ALLOW (each on at most that many lines, a reason beside it)
--- 11 tooltip   Wuber's tips are drawn on its own card (the frame WuberTip: T.Tip, T.TipShow in Theme/Widgets.lua): no
+-- 11 tooltip   Wappi's tips are drawn on its own card (the frame WappiTip: T.Tip, T.TipShow in Theme/Widgets.lua): no
 --              file names GameTooltip outside a comment, except the files of C.TIP_ALLOW (each that many times at
 --              most, a reason beside it)
 -- 14 and/or     no 'x and false or y' (it always gives y), and no 'local a, b = c and f()' ('and' keeps one value of f,
 --              so b is always nil)
 -- 15 undefined  no call to a DR./W./UI./D. function no file defines (DR, D, UI: the namespaces a file's own
 --              'local D = W.Driver' lines name; a head with no such line is somebody else's table and is not judged)
--- 12 text fit  two ratchets of the text fit rule (2.6.0, group 6), counted in the TOC's files outside Wuber/Theme/ and
+-- 12 text fit  two ratchets of the text fit rule (2.6.0, group 6), counted in the TOC's files outside Wappi/Theme/ and
 --              held in tools/fit-ratchet.txt; each may only fall (a count above its line FAILS; below it FAILS too, with
 --              the number to write, so the line follows every fall):
 --              handbuilt    a CreateFrame("Button" with translated words (W.L[, W.Lf(, W.LC(, W.Plural() in its next 15
@@ -77,7 +77,7 @@ C.ALLOW_LOAD = {
 	-- found when Places.lua was cut (step 2): Core.Flights' FLY.SIDE table, built at load, spells
 	-- each town with W.NormPlace (Core.Places, its dependency, loads just before it)
 	{ old = "Places", call = "W.NormPlace" },
-	-- PST-01 part B: /wuber and /ride are registered at load only while the Gamepad UI is off (W.GamepadUI reads the style once)
+	-- PST-01 part B: /wappi and /ride are registered at load only while the Gamepad UI is off (W.GamepadUI reads the style once)
 	{ old = "Commands", call = "W.GamepadUI" },
 }
 
@@ -325,7 +325,7 @@ end
 
 -- local T = W.Theme / local D = W.Driver or {} / local UI = {} ... W.UI = UI  ->  T = "W.Theme"
 local function aliases(src)
-	local al = { W = "W", Wuber = "W" }
+	local al = { W = "W", Wappi = "W" }
 	local function canon(path)
 		local head, rest = path:match("^([%a_][%w_]*)(.*)$")
 		if head and al[head] then return al[head] .. rest end
@@ -464,7 +464,7 @@ function C.scanChat(file, src, allow)
 end
 
 -- Opening the world map (check 9). The game's Lua openers, run from addon code, can leave the map tainted (it then
--- refuses to open in a fight, or loses quest pins, until a reload). Wuber opens it in ONE function, W.Map.Open
+-- refuses to open in a fight, or loses quest pins, until a reload). Wappi opens it in ONE function, W.Map.Open
 -- (UI/Map/Map.lua), through the game's safe opener; these names may stand only there, each on at most that many lines.
 C.MAP_NAMES = { { name = "ShowUIPanel" }, { name = "ToggleWorldMap" }, { name = "OpenWorldMap" }, { name = "SetMapID" },
 	{ name = "WorldMapFrame:Show" } }
@@ -483,16 +483,16 @@ function C.scanMapOpen(file, src, allow)
 	return nil
 end
 
--- The game's tooltip (check 11, design round 4). Every Wuber tip is drawn on Wuber's own card, the frame WuberTip
+-- The game's tooltip (check 11, design round 4). Every Wappi tip is drawn on Wappi's own card, the frame WappiTip
 -- (T.Tip, T.TipShow, T.TipHide in Theme/Widgets.lua): the game's shared tooltip, its fonts and its frame are not used
 -- and not changed. GameTooltip may be named only in these files, each at most that many times. Never add a file to
--- show a tip of Wuber's: call T.TipShow.
+-- show a tip of Wappi's: call T.TipShow.
 C.TIP_NAMES = { { name = "GameTooltip" } }
 C.TIP_ALLOW = {
-	-- the game's own unit tooltip (the mouse over a player in the world) gets one line from Wuber: the hook on the
+	-- the game's own unit tooltip (the mouse over a player in the world) gets one line from Wappi: the hook on the
 	-- game's tooltip and the check that it is that tooltip. The tooltip stays the game's.
 	["FX/Nameplates.lua"] = 4,
-	-- another addon's button in place of Wuber's minimap button: that addon's own tip is hidden, Wuber's card is shown there
+	-- another addon's button in place of Wappi's minimap button: that addon's own tip is hidden, Wappi's card is shown there
 	["UI/Minimap.lua"] = 1,
 }
 -- nil when `file` (a TOC path) may hold what `src` holds; else the line of the first name too many, how many
@@ -631,18 +631,18 @@ end
 
 local function forbiddenWhat(name) return "names " .. name .. ", which this client forbids to addons (tools/forbidden.lua)" end
 
--- The lab addon's folder: WUBER_LAB_DIR (then true: set explicitly), else the usual place.
+-- The lab addon's folder: WAPPI_LAB_DIR (then true: set explicitly), else the usual place.
 function C.labDir(getenv)
-	local d = (getenv or os.getenv)("WUBER_LAB_DIR")
+	local d = (getenv or os.getenv)("WAPPI_LAB_DIR")
 	if d and d ~= "" then return (d:gsub("\\", "/"):gsub("/+$", "")), true end
-	return "lab/WuberLab", false
+	return "lab/WappiLab", false
 end
 
 -- Scans the Lua files the lab addon's TOC lists. Returns FAIL lines and how many files it read
 -- (none when the folder or its TOC isn't there).
 function C.checkLab(dir, list, read)
 	read = read or readAll
-	local toc = read(dir .. "/WuberLab.toc")
+	local toc = read(dir .. "/WappiLab.toc")
 	if not toc then return {}, 0, false end
 	local fails, n = {}, 0
 	for _, l in ipairs(lines(toc)) do
@@ -659,12 +659,12 @@ function C.checkLab(dir, list, read)
 end
 
 -- The lab check as check.lua runs it: FAIL lines and how many files it read. A folder named by
--- WUBER_LAB_DIR that isn't there fails; the default one missing is skipped quietly.
+-- WAPPI_LAB_DIR that isn't there fails; the default one missing is skipped quietly.
 function C.scanLab(list, getenv, read)
 	local dir, explicit = C.labDir(getenv)
 	local fails, n, found = C.checkLab(dir, list, read)
 	if explicit and not found then
-		fails[#fails + 1] = "FAIL lab " .. dir .. ":0 WUBER_LAB_DIR is set, but there is no WuberLab.toc there"
+		fails[#fails + 1] = "FAIL lab " .. dir .. ":0 WAPPI_LAB_DIR is set, but there is no WappiLab.toc there"
 	end
 	return fails, n
 end
@@ -741,7 +741,7 @@ local function luaFilesUnder(dir)
 end
 
 function C.tocFiles(root)
-	local toc = readAll(root .. "/Wuber/Wuber.toc")
+	local toc = readAll(root .. "/Wappi/Wappi.toc")
 	if not toc then return nil end
 	local out = {}
 	for _, l in ipairs(lines(toc)) do out[#out + 1] = (l:gsub("\\", "/")) end
@@ -934,10 +934,10 @@ function C.check(opts)
 	local function warn(file, line, what) warns[#warns + 1] = "WARN " .. file .. ":" .. (line or 0) .. " " .. what end
 	local files = opts.files or C.tocFiles(root)
 	if not files then
-		fail("Wuber/Wuber.toc", 0, "no TOC")
+		fail("Wappi/Wappi.toc", 0, "no TOC")
 		return { fails = fails, warns = warns, info = {} }
 	end
-	local read = opts.read or function(p) return readAll(root .. "/Wuber/" .. p) end
+	local read = opts.read or function(p) return readAll(root .. "/Wappi/" .. p) end
 	local legacy = opts.legacy or {}
 	local owner = opts.owner or oldOwners(root)
 	local allow = opts.allow or C.ALLOW_LOAD
@@ -999,12 +999,12 @@ function C.check(opts)
 		end
 	end
 
-	-- 11 the game's tooltip: Wuber's tips are its own card
+	-- 11 the game's tooltip: Wappi's tips are its own card
 	for _, P in ipairs(parsed) do
 		local line, n, max = C.scanGameTip(P.file, P.src, opts.tipAllow)
 		if line then
-			fail(P.file, line, "names GameTooltip " .. n .. " time(s) (allowed in this file: " .. max .. "): a Wuber tip is drawn on"
-				.. " Wuber's own card (T.Tip, T.TipShow, T.TipHide in Theme/Widgets.lua), never on the game's tooltip")
+			fail(P.file, line, "names GameTooltip " .. n .. " time(s) (allowed in this file: " .. max .. "): a Wappi tip is drawn on"
+				.. " Wappi's own card (T.Tip, T.TipShow, T.TipHide in Theme/Widgets.lua), never on the game's tooltip")
 		end
 	end
 
@@ -1222,13 +1222,13 @@ function C.scanFitRatchet(src)
 	end
 	return hand, typed, where
 end
--- the counts over the TOC's files outside Wuber/Theme/: { handbuilt = n, typedwidths = n }, and where (file:line kind)
+-- the counts over the TOC's files outside Wappi/Theme/: { handbuilt = n, typedwidths = n }, and where (file:line kind)
 function C.fitRatchetCounts(root, read)
 	read = read or readAll
 	local out, where = { handbuilt = 0, typedwidths = 0 }, {}
 	for _, p in ipairs(C.tocFiles(root) or {}) do
 		if p:find("%.lua$") and not p:find("^Theme/") and not p:find("^Locales/") then
-			local src = read(root .. "/Wuber/" .. p)
+			local src = read(root .. "/Wappi/" .. p)
 			if src then
 				local h, t, w = C.scanFitRatchet(src)
 				out.handbuilt, out.typedwidths = out.handbuilt + h, out.typedwidths + t
@@ -1312,7 +1312,7 @@ end
 function C.writeGlobals(root)
 	local FE = C.features(root)
 	local res = C.check({ root = root, legacy = C.readLegacy(root .. "/tools/check-legacy.txt"), featureGlobals = FE.globals(FE.scan(root)) })
-	local out = { "# Globals Wuber's files read and write (tools/check.lua check 3). Made with",
+	local out = { "# Globals Wappi's files read and write (tools/check.lua check 3). Made with",
 		"# `lua5.1 tools/check.lua --write-globals`; adding a name is a reviewed change." }
 	for _, kind in ipairs({ "read", "write" }) do
 		local names = {}

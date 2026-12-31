@@ -15,7 +15,7 @@ end
 
 local function setup(group, open)
 	local w = T.newWorld()
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wuber = { coach = true, chars = { ["ana smith"] = {
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", crewRule = true, saved = { Wappi = { coach = true, chars = { ["ana smith"] = {
 		captain = "", wizard = true, price = 10000, dest = SPOT,
 		crew = { { name = BEA, role = "helper", app = false }, { name = CAL, role = "helper", app = false } },
 	} } } } })

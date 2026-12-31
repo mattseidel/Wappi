@@ -103,7 +103,7 @@ test("v300 settings: OpenMap is a line of the tip, not of the row", function()
 	local w, c = open(true, "map")
 	eq(#c:findText("OpenMap"), 0, "nothing on the page")
 	local r = row(c, "map", "mapPins")
-	local tip = r.wuberTip.text
+	local tip = r.wappiTip.text
 	if type(tip) == "function" then tip = tip(r) end
 	ok(tip:find("Best with OpenMap: not installed", 1, true), tip)
 	T.clean(w)

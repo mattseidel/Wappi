@@ -17,10 +17,10 @@ local function crew(o)
 	o = o or {}
 	local class = o.class or "WARLOCK"
 	local w = H.NewWorld({})
-	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = {
+	local a = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(ANA)] = {
 		crew = { { name = BEA, role = class == "WARLOCK" and "lock" or "helper", app = true } }, captain = "", wizard = true,
 		bookOwn = o.own and { [key(BEA)] = true } or nil } } } } })
-	local b = w:addClient(BEA, { spot = SPOT, class = class, shards = 10, saved = { Wuber = { chars = { [key(BEA)] = {
+	local b = w:addClient(BEA, { spot = SPOT, class = class, shards = 10, saved = { Wappi = { chars = { [key(BEA)] = {
 		crew = { { name = ANA, role = "lock", app = true } }, captain = ANA, wizard = true } } } } })
 	for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = "Orgrimmar", class = "WARRIOR", acceptsInvites = false }) end
 	if o.lead then w:group(o.lead) end
@@ -370,7 +370,7 @@ test("own windows 296: a crew member's role follows the class the game shows", f
 	eq(A.peers[key(BEA)].role, "H", "the window heard")
 	A.char().crew = {}
 	A.offers[key(BEA)] = { name = BEA, at = a.env.GetTime(), state = "waiting" }
-	b.env.C_ChatInfo.SendAddonMessage("WUBERT", "TY~1~L", "WHISPER", ANA)
+	b.env.C_ChatInfo.SendAddonMessage("WAPPIT", "TY~1~L", "WHISPER", ANA)
 	w:advance(2)
 	eq(A.CrewEntry(key(BEA)) and A.CrewEntry(key(BEA)).role, "helper", "an offer they said yes to")
 	T.clean(w)

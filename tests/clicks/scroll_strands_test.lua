@@ -16,7 +16,7 @@ local function heard(opts)
 	return w, c, s
 end
 
--- the same with six of them: only then does the list's edge cut a pill at some notches (3.0.0: the page has no "Drive with Wuber" button any more, so the list
+-- the same with six of them: only then does the list's edge cut a pill at some notches (3.0.0: the page has no "Drive with Wappi" button any more, so the list
 -- has more room, and with four every notch leaves whole pills)
 local function six(lang)
 	local o = lang[2] and C.language(lang[2]) or {}
@@ -54,7 +54,7 @@ local function opts() return lang[2] and C.language(lang[2]) or {} end
 test("clicks scroll: " .. lang[1] .. ": every notch of the sellers' list, once it rests: no invisible button is left behind, and each pill wholly in view whispers its own seller", function()
 	local w, c, s = six(lang)
 	local ui = c.W.UI.state
-	local b = c.env.WuberHeardButton
+	local b = c.env.WappiHeardButton
 	local seen, last, way, cut = {}, nil, -1, 0
 	c:wheelOn(s.clip, 1) c:wheelOn(s.clip, 1)
 	for _ = 1, 24 do
@@ -110,7 +110,7 @@ end)
 
 test("clicks scroll: " .. lang[1] .. ": the Mage's advert pill wholly in the list: the invisible button lies on it at every notch", function()
 	local w, m, pill, clip = mage(opts())
-	local b = m.env.WuberEatsAdvertButton
+	local b = m.env.WappiEatsAdvertButton
 	local whole = 0
 	for _ = 1, 10 do
 		w:advance(1.5)
@@ -182,7 +182,7 @@ test("clicks scroll: " .. lang[1] .. ": a Whisper pill half outside the sellers'
 	ok(cut, "control: the list's edge cuts a pill")
 	c:moveMouse(x, on) -- (the invisible button comes to the pill under the mouse)
 	w:advance(0.5)
-	eq(c:frameAt(x, on), c.env.WuberHeardButton, "the part in the list is the button")
+	eq(c:frameAt(x, on), c.env.WappiHeardButton, "the part in the list is the button")
 	c:clickAt(x, y)
 	w:advance(0.5)
 	eq(#w.whispers, 0, "a click outside the list whispered to a seller; whispers")
@@ -206,7 +206,7 @@ test("clicks scroll: while the sellers' list moves no click is taken by an invis
 	T.clean(w)
 end)
 
--- (3.0.0) The advert is pinned at the foot of the page of Wuber Eats. Until then it stood in Ride home's list, whose edge could cut it in half.
+-- (3.0.0) The advert is pinned at the foot of the page of Wappi Eats. Until then it stood in Ride home's list, whose edge could cut it in half.
 test("clicks scroll: the Mage's advert pill never moves with the page that scrolls, and a click beside it posts no advert", function()
 	local w, m, pill, page = mage({})
 	-- an order to answer, and More open: more than the page can show at once
@@ -219,7 +219,7 @@ test("clicks scroll: the Mage's advert pill never moves with the page that scrol
 	end
 	ok(b.W.Eats.PlaceOrder(b.W.Key(T.ANA), { { item = "w", stacks = 1 } }), "control: an order")
 	w:advance(2)
-	m:clickOn(page.conHolder.wuberEatsConsole.more)
+	m:clickOn(page.conHolder.wappiEatsConsole.more)
 	w:advance(1)
 	local at, before, moved = H.rect(pill), posts(w), false
 	for _, way in ipairs({ -1, -1, -1, 1, 1 }) do

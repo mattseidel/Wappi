@@ -6,7 +6,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 
 local KEY = "F6"
-local function plain(fs) return fs.wuberText or fs:GetText() end
+local function plain(fs) return fs.wappiText or fs:GetText() end
 
 -- a rider has landed and owes 1g; the driver is closed or paused, the card in the Drive tab or floating with the phone shut
 local function landed(how, place)
@@ -31,11 +31,11 @@ local function landed(how, place)
 	end
 	w:advance(2)
 	eq(DR.Button.Docked() == true, place == "docked", "control: the card is " .. place)
-	local b = d.env.WuberDriveButton
+	local b = d.env.WappiDriveButton
 	local function still(what)
 		if how == "closed" then eq(DR.IsOpen(), false, what .. ": not opened") else eq(DR.IsPaused(), true, what .. ": not resumed") end
 	end
-	if not r.player.trade then ok(w:openTrade(r, d), "control: the trade window opens") end -- (Wuber may have opened it itself)
+	if not r.player.trade then ok(w:openTrade(r, d), "control: the trade window opens") end -- (Wappi may have opened it itself)
 	w:advance(1)
 	return w, d, r, b, still
 end

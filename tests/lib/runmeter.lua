@@ -1,4 +1,4 @@
--- tests/lib/runmeter.lua: what ONE script run of Wuber costs in the fake game.
+-- tests/lib/runmeter.lua: what ONE script run of Wappi costs in the fake game.
 -- The game stops a script that runs too long in one go ("script ran too long"): one event handler, one timer, one
 -- OnUpdate call or one click, with everything it calls. This meter counts the work of each such run, with counters
 -- only (no clock), so the numbers are the same on every machine and a test can hold a run to a written budget.
@@ -11,7 +11,7 @@
 --   sess.deep = true                       -- each run also lists the addon functions it spent its instructions in (r.hot)
 --   sess:peek()                            -- inside a run: its ops, api, new so far (to split one long run into its parts)
 -- One run:
---   ops   VM instructions executed in the addon's own Lua files (Wuber/, never the Lab), sampled every M.STEP
+--   ops   VM instructions executed in the addon's own Lua files (Wappi/, never the Lab), sampled every M.STEP
 --         instructions; the fake game's own work is not counted, and neither is the text measuring the fake game
 --         borrows from the addon (in the real game that work is the client's)
 --   api   calls of widget methods (SetText, SetPoint, Show, GetStringWidth ... every method of every widget class)
@@ -29,8 +29,8 @@ function M.cost(r) return r.ops / 1000 + r.api + 10 * r.new end
 
 local function addonPath(src)
 	src = tostring(src or ""):gsub("\\", "/")
-	if src:find("WuberLab", 1, true) then return nil end
-	return src:match("(Wuber/.*)$")
+	if src:find("WappiLab", 1, true) then return nil end
+	return src:match("(Wappi/.*)$")
 end
 
 local kinds = setmetatable({}, { __mode = "k" })
@@ -68,7 +68,7 @@ local function finish(sess, r)
 	r.w0, r.client = nil, nil
 	r.cost = M.cost(r)
 	if r.hot then
-		-- (sess.deep) the addon functions the run spent its instructions in: { { where = "Wuber/..:line", ops = n } }, most first
+		-- (sess.deep) the addon functions the run spent its instructions in: { { where = "Wappi/..:line", ops = n } }, most first
 		local list = {}
 		for f, n in pairs(r.hot) do
 			local i = debug.getinfo(f, "S")

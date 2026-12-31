@@ -31,7 +31,7 @@ test("multibox cooldown: the auto-reply hour is in the saved variables and stays
 	w:advance(20)
 	rc.W.Drive.SetOpen(true)
 	w:advance(3)
-	local r = rc.env.WuberDB.drive.replied
+	local r = rc.env.WappiDB.drive.replied
 	ok(type(r) == "table" and type(r[M.key("Dan Miller")]) == "number", "the stamp survived the relog")
 	M.ask(w, "Dan Miller")
 	eq(M.replies(w, "Dan Miller"), 1, "no second whisper after the relog")
@@ -57,12 +57,12 @@ test("multibox cooldown: two reloads in a row never whisper the same stranger tw
 	T.clean(w)
 end)
 
-test("multibox cooldown: Wuber has no auto-emote: no DoEmote anywhere in the addon", function()
+test("multibox cooldown: Wappi has no auto-emote: no DoEmote anywhere in the addon", function()
 	local found, n = {}, 0
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc") or ""
+	local toc = T.readFile(T.dir .. "/../Wappi/Wappi.toc") or ""
 	for line in toc:gmatch("[^\r\n]+") do
 		if line:match("%.lua%s*$") then
-			local src = T.readFile(T.dir .. "/../Wuber/" .. line:gsub("\\", "/"):gsub("%s+$", ""))
+			local src = T.readFile(T.dir .. "/../Wappi/" .. line:gsub("\\", "/"):gsub("%s+$", ""))
 			if src then
 				n = n + 1
 				if src:find("DoEmote", 1, true) or src:find("\"EMOTE\"", 1, true) then found[#found + 1] = line end

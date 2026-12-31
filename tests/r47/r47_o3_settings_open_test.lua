@@ -43,7 +43,7 @@ end
 
 test("r47 o3: Settings opened while Help is up is not left hidden behind Help", function()
   local w = T.newWorld()
-  local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = false } } })
+  local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = false } } })
   w:advance(2)
   local W = c.W
   local UI = W.UI

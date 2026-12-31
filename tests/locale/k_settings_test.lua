@@ -1,4 +1,4 @@
--- Tests of the Settings screen (Wuber/UI/Settings/*.lua) in another language: its labels, tips and the sentences with
+-- Tests of the Settings screen (Wappi/UI/Settings/*.lua) in another language: its labels, tips and the sentences with
 -- numbers go through the localisation framework (Core/Locale.lua), so a client whose language has a translation reads it on
 -- screen, the search finds a row by the words of that language, and an English client reads the English byte for byte.
 -- A made-up German pack marks each translated key with "[de] ", so the test sees which words came through W.L / W.Lf /
@@ -12,8 +12,8 @@ local test, eq, ok = T.test, T.eq, T.ok
 local KEYS = {
 	"on", "off", "auto", "none", "full",
 	-- Rows
-	"Wuber %s · summons on demand · wuber.io\n/wuber opens this app.",
-	"All %d checks passed. Your game runs Wuber fully.", "%d passed, %d not working (Wuber works around them)",
+	"Wappi %s · summons on demand\n/wappi opens this app.",
+	"All %d checks passed. Your game runs Wappi fully.", "%d passed, %d not working (Wappi works around them)",
 	"%d setting reset.", "%d settings reset.",
 	"Show sellers heard in chat", "Settings", "Riding",
 	-- Find
@@ -41,7 +41,7 @@ local function germanRider(w)
 	local r = w:addClient(T.TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 100000, locale = "deDE", languageOn = true,
 		allowMissing = not T.HAVE_UI,
 		rewrite = function(addon, file, text)
-			if addon == "Wuber" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
+			if addon == "Wappi" and file:gsub("\\", "/") == "Locales/deDE.lua" then return text .. extra end
 			return nil
 		end })
 	T.settle(w)
@@ -70,7 +70,7 @@ test("locale k settings: the home's lines and the footer read the client's langu
 	eq(Find.summary("map"), "[de] Map pins [de] on · minimap [de] on", "Map pins and minimap, with the on/off words")
 	local pct = Find.summary("window"):match("^%[de%] Size (%d+)%%")
 	ok(pct ~= nil, "the window line reads [de] Size N% (" .. Find.summary("window") .. ")")
-	eq(Rows.aboutText(), "[de] Wuber " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/wuber opens this app.",
+	eq(Rows.aboutText(), "[de] Wappi " .. tostring(r.W.VERSION or "") .. " · summons on demand\n/wappi opens this app.",
 		"the footer is one sentence with the version filled in")
 	T.clean(w)
 end)
@@ -101,7 +101,7 @@ test("locale k settings: Check my game's result line reads the client's language
 	local st, Rows = openSettings(r, w)
 	Rows.runCheck()
 	local head = st.results.head:GetText()
-	ok(head:find("^%[de%] All %d+ checks passed%. Your game runs Wuber fully%.$") or head:find("^%[de%] %d+ passed, %d+ not working %(Wuber works around them%)$")
+	ok(head:find("^%[de%] All %d+ checks passed%. Your game runs Wappi fully%.$") or head:find("^%[de%] %d+ passed, %d+ not working %(Wappi works around them%)$")
 		or head:find("^%[de%] All %d+ game checks passed"), "the result line is a translated key (" .. head .. ")")
 	T.clean(w)
 end)
@@ -125,7 +125,7 @@ test("locale k settings: an English client reads the same English words on the s
 	ok(shows(r, "Settings") and shows(r, "Riding"), "title and section")
 	eq(Find.summary("map"), "Map pins on · minimap on", "Map pins and minimap")
 	ok(Find.summary("window"):find("^Size %d+%%$") or Find.summary("window"):find("^Size %d+%% · wide pages "), "the window line")
-	eq(Rows.aboutText(), "Wuber " .. tostring(r.W.VERSION or "") .. " · summons on demand · wuber.io\n/wuber opens this app.", "the footer")
+	eq(Rows.aboutText(), "Wappi " .. tostring(r.W.VERSION or "") .. " · summons on demand\n/wappi opens this app.", "the footer")
 	Rows.resetDone(2, function() end, "same")
 	Rows.resetDone(1, function() end, "same")
 	w:advance(1)
@@ -143,7 +143,7 @@ test("locale k settings: an English client reads the same English words on the s
 	ok(#Find.match("sellers") >= 1, "an English word still finds the row")
 	Rows.runCheck()
 	local head = st.results.head:GetText()
-	ok(head:find("^All %d+ checks passed%. Your game runs Wuber fully%.$") or head:find("^%d+ passed, %d+ not working %(Wuber works around them%)$")
+	ok(head:find("^All %d+ checks passed%. Your game runs Wappi fully%.$") or head:find("^%d+ passed, %d+ not working %(Wappi works around them%)$")
 		or head:find("^All %d+ game checks passed"), "the result line (" .. head .. ")")
 	T.clean(w)
 end)

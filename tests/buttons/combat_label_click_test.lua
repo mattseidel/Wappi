@@ -1,5 +1,5 @@
 -- T243-2 (#99) In combat the big button's "Paused during combat" label stayed over Settings and Ride, was left behind when the
--- window moved, and its area ate clicks. Promise: in a fight, a click on a Wuber control reaches that control even where the
+-- window moved, and its area ate clicks. Promise: in a fight, a click on a Wappi control reaches that control even where the
 -- paused button was left behind (the topmost frame there is not the secure button), and a label that is drawn lies on the
 -- button (anchored to it) and on the Drive slot it belongs to. The fix may not show, hide, move or change a secure frame in combat.
 local T = ...
@@ -16,7 +16,7 @@ local function setup()
 	w:advance(2)
 	W.UI.Toggle(true) w:advance(1)
 	W.UI.SelectTab("Drive") w:advance(1.2)
-	return w, d, W, d.env.WuberDriveButton
+	return w, d, W, d.env.WappiDriveButton
 end
 
 local function centre(f) return f:GetLeft() + f:GetWidth() / 2, f:GetBottom() + f:GetHeight() / 2 end
@@ -30,8 +30,8 @@ test("T243-2 combat: the window moves over the paused button, a click on Setting
 	-- the player drags the window so the Settings cog lands where the paused button was left
 	local bx, by = centre(b)
 	local gx, gy = centre(ui.gear)
-	-- (the window is a plain Wuber frame: it moves in a fight, the secure button does not)
-	local win = d.env.WuberFrame
+	-- (the window is a plain Wappi frame: it moves in a fight, the secure button does not)
+	local win = d.env.WappiFrame
 	local p, rel, rp, px, py = win:GetPoint(1)
 	win:ClearAllPoints()
 	win:SetPoint(p, rel, rp, px + (bx - gx), py + (by - gy)) w:advance(1.5)
@@ -57,7 +57,7 @@ test("T243-2 combat: Settings opened in the fight, a click on a Settings control
 	eq(W.UI.SettingsShown(), true, "Settings shows")
 	local bx, by = centre(b)
 	local f = d:frameAt(bx, by)
-	ok(f ~= b, "the topmost frame at the paused button's centre is a Wuber control or page, not the secure button")
+	ok(f ~= b, "the topmost frame at the paused button's centre is a Wappi control or page, not the secure button")
 	eq(#w.violations, 0, "no protected call in combat: " .. table.concat(w.violations, "; "))
 	w:leaveCombat(d) w:advance(1.5)
 	T.clean(w)

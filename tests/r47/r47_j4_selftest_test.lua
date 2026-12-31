@@ -22,7 +22,7 @@ test("r47 j4: Check my game reuses its secure button and animation group", funct
 	local s1, g1 = secure, groups
 	r.W.SelfTest() r.W.SelfTest()
 	eq(s1, 0, "control: the first run makes no secure button, the login one is reused (" .. s1 .. ")")
-	ok(secure == s1, "two more /wuber test runs made " .. (secure - s1) .. " more secure buttons that the game never frees (and secure frames are for login only)")
+	ok(secure == s1, "two more /wappi test runs made " .. (secure - s1) .. " more secure buttons that the game never frees (and secure frames are for login only)")
 	ok(groups == g1, "and " .. (groups - g1) .. " more animation groups")
 	T.clean(w)
 end)

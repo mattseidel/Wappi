@@ -15,9 +15,9 @@ test("r47 f5: AUD-227 provider view with the retire card up and 6 requests: no c
 	local n = 0 for _ in pairs(c.W.incoming) do n = n + 1 end
 	c.W.Driver.Toggle() w:advance(3)
 	ok(#c:findText("Your old summoning addon is still on") > 0, "the retire card is up: " .. T.list(c:visibleTexts()):sub(1, 200))
-	ok(n >= 6, "control: Wuber riders' requests listed on the provider view, " .. n)
+	ok(n >= 6, "control: Wappi riders' requests listed on the provider view, " .. n)
 	local frame = _G and nil
-	local win = c.env.WuberFrame
+	local win = c.env.WappiFrame
 	local wb = H.rect(win)
 	local drawn = {}
 	for _, fs in ipairs(c:findText("^Rider%a", true)) do

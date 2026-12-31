@@ -5,8 +5,8 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local function has(text, part) return type(text) == "string" and text:find(part, 1, true) ~= nil end
 
--- guards Wuber/UI/Rider/Done.lua:319 (negate if: unpaid removed ride shows Removed from the group)
--- guards Wuber/UI/Rider/Done.lua:352 (cmp ==->~=: savedHow own omits about prefix while estimated includes it)
+-- guards Wappi/UI/Rider/Done.lua:319 (negate if: unpaid removed ride shows Removed from the group)
+-- guards Wappi/UI/Rider/Done.lua:352 (cmp ==->~=: savedHow own omits about prefix while estimated includes it)
 test("mutation b15 done screen formats unpaid removed state and exact vs estimated time saved", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
@@ -43,8 +43,8 @@ test("mutation b15 done screen formats unpaid removed state and exact vs estimat
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Done.lua:388 (cmp ~=->==: nextBest skips declining driver and paused drivers)
--- guards Wuber/UI/Rider/Done.lua:467 (negate if: cancelled Sorry screen omits Nothing to pay when it was paid)
+-- guards Wappi/UI/Rider/Done.lua:388 (cmp ~=->==: nextBest skips declining driver and paused drivers)
+-- guards Wappi/UI/Rider/Done.lua:467 (negate if: cancelled Sorry screen omits Nothing to pay when it was paid)
 test("mutation b15 done Sorry screen picks nextBest driver and adjusts cancelled subtitle for a paid ride", function()
 	local w = T.newWorld()
 	local r = T.rider(w)

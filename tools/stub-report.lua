@@ -1,4 +1,4 @@
--- tools/stub-report.lua: WARNING ONLY. Counts the places where a test replaces one of Wuber's own functions.
+-- tools/stub-report.lua: WARNING ONLY. Counts the places where a test replaces one of Wappi's own functions.
 --
 --   lua5.1 tools/stub-report.lua [--base REF]     from the repository root; REF defaults to origin/main
 --
@@ -141,7 +141,7 @@ function S.report(files, read, added)
 	local per = {}
 	for _, dir in ipairs(order) do per[#per + 1] = dir .. " " .. folders[dir] end
 	local out = {
-		("stub report (warning only, never fails a check): test stubs of Wuber's own functions: %d without a '-- stub:' comment, %d with one; game API assignments: %d"):format(bare, said, env),
+		("stub report (warning only, never fails a check): test stubs of Wappi's own functions: %d without a '-- stub:' comment, %d with one; game API assignments: %d"):format(bare, said, env),
 		"stub report: without a comment, per folder: " .. (per[1] and table.concat(per, ", ") or "none"),
 	}
 	if added then

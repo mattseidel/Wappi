@@ -3,7 +3,7 @@
 --   local G = dofile(T.dir .. "/lib/place_grid.lua")(T)
 --   G.with(fn)            the real zone maps' bounds (tests/lib/place_eyes.lua) and the maps that lacks, while fn runs
 --   G.world(langs, o)     a world with one Horde and one Alliance client for each language: { w, H = { [lang] = client }, A = ... };
---                         o.dir: an older Wuber folder for them; o.side: only that faction
+--                         o.dir: an older Wappi folder for them; o.side: only that faction
 --   G.spots(W)            the list of { want, bare, how, side, mapID, x, y, zone, sub, blank, inside }
 --   G.stand(c, s)         puts a client there; G.drive(c, s) also gives what it says: name, wire fields f
 --   G.read(c, f, bare)    what that client's rider side reads of the fields (bare: a table or list of others, without the map)
@@ -44,7 +44,7 @@ function G.world(langs, o)
 		for _, side in ipairs({ "H", "A" }) do
 			if not o.side or o.side == side then
 				local c = T.rider(g.w, NAMES[i] .. (side == "H" and " Hollow" or " Abbey"), { faction = side == "H" and "Horde" or "Alliance",
-					addonDirs = o.dir and { Wuber = o.dir } or nil, spot = side == "H" and "Orgrimmar" or "Stormwind" })
+					addonDirs = o.dir and { Wappi = o.dir } or nil, spot = side == "H" and "Orgrimmar" or "Stormwind" })
 				g[side][lang], g.all[#g.all + 1] = c, c
 			end
 		end
@@ -123,7 +123,7 @@ G.DOORS = {
 	{ "Zul'Gurub", 1434, 0.539, 0.176, "Stranglethorn Vale", "the client's own table" },
 }
 
-function G.spots(W, old) -- old: an older Wuber, which does not know every door's place
+function G.spots(W, old) -- old: an older Wappi, which does not know every door's place
 	local out = {}
 	local function add(p, how, s)
 		s.place, s.want, s.how, s.side = p, p.name, how, p.side == "A" and "A" or "H"

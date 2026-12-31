@@ -77,7 +77,7 @@ test("run1 e pins: the map opened by OnShow alone (no TAXIMAP_OPENED) gets its p
 	ok(tag and H.visible(tag), "the price tag shows")
 	ok(tag and tag:IsMouseEnabled(), "the tag takes clicks")
 	ok(#r:findText("^50s$") > 0, "the player sees 50s")
-	local holder = r.env.WuberFlightPins
+	local holder = r.env.WappiFlightPins
 	ok(STRATA[holder:GetFrameStrata()] > STRATA[map:GetFrameStrata()], "the tags sit in a strata above the map's")
 	ok(inside(H.rect(tag), H.rect(map)), "the tag is on the map")
 	map:Hide()
@@ -91,7 +91,7 @@ test("run1 e pins: Daylight resizes the map and moves its buttons after the open
 	local env = r.env
 	local nodes = H.realTaxi("Kalimdor", "Thunder Bluff", { known = { "Orgrimmar" } })
 	w:openTaxiMap(r, nodes)
-	w:advance(0.3) -- after Wuber's own refreshes at the open
+	w:advance(0.3) -- after Wappi's own refreshes at the open
 	local map = env.TaxiFrame
 	map:SetSize(880, 950) -- Daylight's taxiLayout: a bigger window, the map inset 12 px in under a header
 	local slot = slotOf(nodes, "Orgrimmar")

@@ -120,7 +120,7 @@ local LH = "Lig Housea"
 local function sentTexts(w, from)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		if e.from == from and e.prefix == "WUBER" then out[#out + 1] = { kind = tostring(e.text):match("^([^~]*)"), text = tostring(e.text), to = e.target, chat = e.chatType } end
+		if e.from == from and e.prefix == "WAPPI" then out[#out + 1] = { kind = tostring(e.text):match("^([^~]*)"), text = tostring(e.text), to = e.target, chat = e.chatType } end
 	end
 	return out
 end
@@ -687,7 +687,7 @@ test("rings list rider: the API for other addons does not give out a told row", 
 	w:advance(3)
 	ok(listed(r, "Bea Told").told, "told")
 	local names = {}
-	for _, d in ipairs(r.env.WuberAPI.Drivers()) do names[d.name] = true end
+	for _, d in ipairs(r.env.WappiAPI.Drivers()) do names[d.name] = true end
 	ok(names[LH], "the driver who spoke is given out")
 	ok(not names["Bea Told"], "the told one is not")
 	T.clean(w)
@@ -842,7 +842,7 @@ test("rings list rider: a driver's own advert heard in chat replaces the told ro
 	w:advance(3)
 	ok(listed(r, "Bea Told") and listed(r, "Bea Told").told, "told")
 	local before = #qsFrom(w, TESTCHAR)
-	r.W.HeardChatLine("[Wuber] Ratchet 60s", "Bea Told", "Trade - City", "Trade")
+	r.W.HeardChatLine("[Wappi] Ratchet 60s", "Bea Told", "Trade - City", "Trade")
 	ok(not listed(r, "Bea Told"), "the hearsay row is gone")
 	w:advance(8)
 	local asked = false

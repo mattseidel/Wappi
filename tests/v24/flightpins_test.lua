@@ -1,4 +1,4 @@
--- Wuber 2.4, part 4: flight map summon price tags on TaxiFrame. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, part 4: flight map summon price tags on TaxiFrame. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
@@ -22,7 +22,7 @@ local function shown(r, pattern)
 	local out = {}
 	for _, fs in ipairs(r:findText(pattern)) do
 		local p = fs
-		while p and p ~= rawget(r.env, "WuberBirdCard") do p = p:GetParent() end
+		while p and p ~= rawget(r.env, "WappiBirdCard") do p = p:GetParent() end
 		if not p then out[#out + 1] = fs end
 	end
 	return out
@@ -74,7 +74,7 @@ test("v24 pins: open drivers on the map get a price tag; closed or off-map drive
 	addDriver(r, "cal north", { name = "Cal North", dest = "Undercity", price = 3000, state = "open" })
 
 	local Mod = r.W.Mod("UI.FlightPins")
-	eq(rawget(r.env, "WuberFlightPins"), nil, "no holder built at load")
+	eq(rawget(r.env, "WappiFlightPins"), nil, "no holder built at load")
 	w:openTaxiMap(r, H.realTaxi("Kalimdor", "Thunder Bluff", { known = { "Orgrimmar" } }))
 	w:advance(0.5)
 
@@ -161,7 +161,7 @@ test("v24 pins: two open drivers to one place show one tag with the cheaper pric
 	T.clean(w)
 end)
 
-test("v24 pins: clicking the tag opens Wuber on that driver and keeps the flight map open", function()
+test("v24 pins: clicking the tag opens Wappi on that driver and keeps the flight map open", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)
@@ -175,7 +175,7 @@ test("v24 pins: clicking the tag opens Wuber on that driver and keeps the flight
 	w:advance(0.5)
 
 	eq(r.W.UI.state.confirmKey, "mia runner", "Confirm opened on the cheaper driver")
-	ok(r.W.UI.state.win and H.visible(r.W.UI.state.win), "Wuber window opened")
+	ok(r.W.UI.state.win and H.visible(r.W.UI.state.win), "Wappi window opened")
 	ok(#r:findText("^Summon me") > 0, "the button that asks (Summon me) is visible on Confirm")
 	ok(r.env.TaxiFrame:IsShown(), "flight map stays open")
 	T.clean(w)
@@ -195,8 +195,8 @@ test("v24 pins: geometry keeps tags clear of every flight button and mouse off h
 	w:openTaxiMap(r, H.realTaxi("Kalimdor", "Orgrimmar", { known = { "Crossroads", "Ratchet", "Camp Taurajo" } }))
 	w:advance(0.5)
 
-	local holder = r.env.WuberFlightPins
-	ok(holder and H.visible(holder), "holder frame WuberFlightPins is visible")
+	local holder = r.env.WappiFlightPins
+	ok(holder and H.visible(holder), "holder frame WappiFlightPins is visible")
 	ok(not holder:IsMouseEnabled(), "holder has mouse off")
 	-- run1 e: the holder sits one strata above the map, so a skin (Daylight UI) cannot cover the tags
 	local above = { BACKGROUND = "LOW", LOW = "MEDIUM", MEDIUM = "HIGH", HIGH = "DIALOG", DIALOG = "FULLSCREEN", FULLSCREEN = "FULLSCREEN_DIALOG" }
@@ -250,7 +250,7 @@ test("v24 pins: TAXIMAP_CLOSED hides pins and reopening reuses the same frames",
 	w:openTaxiMap(r, nodes)
 	w:advance(0.5)
 
-	local holder1 = r.env.WuberFlightPins
+	local holder1 = r.env.WappiFlightPins
 	local pins1 = Mod.Pins()
 	eq(#pins1, 2, "two pins shown on first open")
 	local m1, t1 = pins1[1].marker, pins1[1].tag
@@ -267,7 +267,7 @@ test("v24 pins: TAXIMAP_CLOSED hides pins and reopening reuses the same frames",
 	w:advance(0.5)
 	local pins2 = Mod.Pins()
 	eq(#pins2, 2, "two pins shown on second open")
-	eq(r.env.WuberFlightPins, holder1, "holder reused")
+	eq(r.env.WappiFlightPins, holder1, "holder reused")
 	eq(pins2[1].marker, m1, "first marker reused")
 	eq(pins2[1].tag, t1, "first tag reused")
 	eq(pins2[2].marker, m2, "second marker reused")
@@ -410,7 +410,7 @@ test("v24 pins: the tag never takes a click meant for a flight point", function(
 	T.clean(w)
 end)
 
-test("v24 pins: e3b-07 tags step aside from Wuber's window on open, move, fold, and close", function()
+test("v24 pins: e3b-07 tags step aside from Wappi's window on open, move, fold, and close", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Thunder Bluff", screenW = 1365, screenH = 768 })
 	T.settle(w)
@@ -425,7 +425,7 @@ test("v24 pins: e3b-07 tags step aside from Wuber's window on open, move, fold, 
 	ok(pins1[1].tag and H.visible(pins1[1].tag), "tag initially visible")
 	local tr1 = H.rect(pins1[1].tag)
 
-	-- Open Wuber right over the tag's initial position (leaving left/above/below clear).
+	-- Open Wappi right over the tag's initial position (leaving left/above/below clear).
 	r.W.UI.Toggle(true)
 	w:advance(0.5)
 	local win = r.W.UI.state.win
@@ -438,31 +438,31 @@ test("v24 pins: e3b-07 tags step aside from Wuber's window on open, move, fold, 
 	ok(pins2[1].tag and H.visible(pins2[1].tag), "tag still visible on a clear side")
 	local tr2 = H.rect(pins2[1].tag)
 	local pr2 = H.rect(ph)
-	ok(not overlaps(tr2, pr2), "tag stepped clear of Wuber's window")
+	ok(not overlaps(tr2, pr2), "tag stepped clear of Wappi's window")
 
-	-- Fold/unfold Wuber while open: tag stays clear of Wuber's window.
+	-- Fold/unfold Wappi while open: tag stays clear of Wappi's window.
 	if r.W.UI.Fold and r.W.UI.Fold.Toggle then
 		r.W.UI.Fold.Toggle()
 		w:advance(0.6)
 		local pinsFold = Mod.Pins()
 		if pinsFold[1].tag and H.visible(pinsFold[1].tag) then
-			ok(not overlaps(H.rect(pinsFold[1].tag), H.rect(ph)), "tag stays clear of Wuber's window after fold toggle")
+			ok(not overlaps(H.rect(pinsFold[1].tag), H.rect(ph)), "tag stays clear of Wappi's window after fold toggle")
 		end
 	end
 
-	-- Move Wuber to cover all 4 sides of the flight point: tag hides instead of overlapping.
+	-- Move Wappi to cover all 4 sides of the flight point: tag hides instead of overlapping.
 	local mr = H.rect(pins2[1].marker)
 	local mcx, mcy = mr.l + mr.w / 2, mr.b + mr.h / 2
 	win:ClearAllPoints()
 	win:SetPoint("CENTER", r.env.UIParent, "BOTTOMLEFT", mcx, mcy)
 	w:advance(1.1)
 	local pins3 = Mod.Pins()
-	ok(not pins3[1].tag or not H.visible(pins3[1].tag), "tag hides when all 4 sides overlap Wuber's window")
+	ok(not pins3[1].tag or not H.visible(pins3[1].tag), "tag hides when all 4 sides overlap Wappi's window")
 
-	-- Close Wuber: tag returns.
+	-- Close Wappi: tag returns.
 	r.W.UI.Toggle(false)
 	w:advance(0.5)
 	local pins4 = Mod.Pins()
-	ok(pins4[1].tag and H.visible(pins4[1].tag), "tag returns when Wuber closes")
+	ok(pins4[1].tag and H.visible(pins4[1].tag), "tag returns when Wappi closes")
 	T.clean(w)
 end)

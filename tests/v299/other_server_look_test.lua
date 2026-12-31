@@ -62,7 +62,7 @@ for reason in pairs(REASONS) do
 			for _, ours in ipairs({ "WHISPER", "CHANNEL" }) do
 				for _, theirs in ipairs({ "WHISPER", "CHANNEL" }) do
 					local without, with = seconds(reason, elsewhere, ours, theirs, false), seconds(reason, elsewhere, ours, theirs, true)
-					if os.getenv("WUBER_FIT_INFO") == "1" then print(("INFO %s, %s: ours by %s, theirs by %s: %d s without the rule, %d s with it"):format(reason, elsewhere, ours, theirs, without, with)) end
+					if os.getenv("WAPPI_FIT_INFO") == "1" then print(("INFO %s, %s: ours by %s, theirs by %s: %d s without the rule, %d s with it"):format(reason, elsewhere, ours, theirs, without, with)) end
 					if with < without then wrong[#wrong + 1] = ("ours by %s, theirs by %s: %d s, without the rule %d s"):format(ours, theirs, with, without) end
 				end
 			end

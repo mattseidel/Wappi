@@ -69,7 +69,7 @@ local NEW_265 = { ["Net/Channels.lua"] = true, ["Net/HelperChannels.lua"] = true
 	["Net/ChannelSlots.lua"] = true, ["Net/ChannelScale.lua"] = true, ["Net/ChannelSpread.lua"] = true } -- (the last: 2.9.9)
 local function oldFileList(addon, file, text)
 	text = R.onAll(addon, file, text)
-	if addon == "Wuber" and NEW_265[(file:gsub("\\", "/"))] then return "" end
+	if addon == "Wappi" and NEW_265[(file:gsub("\\", "/"))] then return "" end
 	return text
 end
 
@@ -243,7 +243,7 @@ test("gemini 12: a driver's second D to the same rider within 10 s, with its ord
 	local sent = {}
 	for i = from + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.prefix == "WUBER" and e.chatType == "WHISPER" and e.target == "Lon Rider" and tostring(e.text):find("^D~") then sent[#sent + 1] = e.text end
+		if e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.target == "Lon Rider" and tostring(e.text):find("^D~") then sent[#sent + 1] = e.text end
 	end
 	eq(#sent, 2, "two D went")
 	for i, text in ipairs(sent) do ok(#text <= 250, "D " .. i .. " is " .. #text .. " bytes") end

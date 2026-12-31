@@ -1,14 +1,14 @@
 -- The real flight maps of a Horde character on WoW Forever 1.60.1 (the flight recorder, lane B2; facts
 -- taxi.numnodes, taxi.reachable, taxi.positions, taxi.nodeids in lab-real-facts.lua). Verbatim sources:
 --   * how many nodes: the test addon's probe lines "flight map: N of M nodes reachable" (20 opens):
---       Wuber Rocks at Thunder Bluff 21 Nov 00:05:56 "0 of 22", 00:08:28 to 00:10:51 "1 of 22" (11 opens),
---       Anita Lift at Orgrimmar 21 Nov 00:02:36 "3 of 22", Wuber Rocks at Undercity 19 Nov 21:27:31 "0 of 14"
---   * positions: WuberDB.mapCal[1].pts (Kalimdor, 21 nodes, written 21 Nov 00:12) and mapCal[0].pts
+--       Wappi Rocks at Thunder Bluff 21 Nov 00:05:56 "0 of 22", 00:08:28 to 00:10:51 "1 of 22" (11 opens),
+--       Anita Lift at Orgrimmar 21 Nov 00:02:36 "3 of 22", Wappi Rocks at Undercity 19 Nov 21:27:31 "0 of 14"
+--   * positions: WappiDB.mapCal[1].pts (Kalimdor, 21 nodes, written 21 Nov 00:12) and mapCal[0].pts
 --       (Eastern Kingdoms, 13 nodes), TaxiNodePosition rounded to 5 places, keyed by node id
---   * node ids: WuberDB.flightNodes.H (27 ids, from C_TaxiMap on the real client) and the mapCal keys
+--   * node ids: WappiDB.flightNodes.H (27 ids, from C_TaxiMap on the real client) and the mapCal keys
 --   * names: as the game spells them, from the client's own TaxiNodes table (ref/flightdata/TaxiNodes.csv,
---       Name_lang; the recording keeps only Wuber's lower-case place keys, e.g. 69 -> "nighthaven")
---   * costs: WuberDB.flights (copper, own: read with TaxiNodeCost at a flight master on that account):
+--       Name_lang; the recording keeps only Wappi's lower-case place keys, e.g. 69 -> "nighthaven")
+--   * costs: WappiDB.flights (copper, own: read with TaxiNodeCost at a flight master on that account):
 --       H|thunder bluff|orgrimmar 50, H|orgrimmar|crossroads 99, H|orgrimmar|ratchet 0,
 --       H|orgrimmar|camp taurajo 0, H|camp taurajo|crossroads 110, H|camp taurajo|ratchet 0,
 --       H|camp taurajo|orgrimmar 0
@@ -70,11 +70,11 @@ return {
 	},
 	-- what the probe lines saw (who, where, reachable, nodes)
 	seen = {
-		{ who = "Wuber Rocks", at = "21 Nov 00:05:56", here = "Thunder Bluff", reach = 0, nodes = 22 },
-		{ who = "Wuber Rocks", at = "21 Nov 00:08:28", here = "Thunder Bluff", reach = 1, nodes = 22, known = { "Orgrimmar" } },
+		{ who = "Wappi Rocks", at = "21 Nov 00:05:56", here = "Thunder Bluff", reach = 0, nodes = 22 },
+		{ who = "Wappi Rocks", at = "21 Nov 00:08:28", here = "Thunder Bluff", reach = 1, nodes = 22, known = { "Orgrimmar" } },
 		-- (which 3: inferred from the three own costs read at Orgrimmar, above)
 		{ who = "Anita Lift", at = "21 Nov 00:02:36", here = "Orgrimmar", reach = 3, nodes = 22, known = { "Crossroads", "Ratchet", "Camp Taurajo" } },
-		{ who = "Wuber Rocks", at = "19 Nov 21:27:31", here = "Undercity", reach = 0, nodes = 14 },
+		{ who = "Wappi Rocks", at = "19 Nov 21:27:31", here = "Undercity", reach = 0, nodes = 14 },
 	},
 	-- the frame (fact taxi.frame and SHOT-FACTS.md): TaxiFrame showed (Anita Lift 20 Nov "bird: the flight map
 	-- is TaxiFrame"); measured on two screenshots of 21 Nov at about 603 x 638 UI units, top left 16, -118 of

@@ -1,5 +1,5 @@
 -- Real-click probes (via Client:clickOn) for Rider Wrapped, InFlight, and HomeMap.
--- Note: Wuber/UI/Commands.lua has no visible clickable controls of its own (only a hidden SecureActionButtonTemplate probe for W.SelfTest).
+-- Note: Wappi/UI/Commands.lua has no visible clickable controls of its own (only a hidden SecureActionButtonTemplate probe for W.SelfTest).
 local T = ...
 local H, test, ok, eq = T.H, T.test, T.ok, T.eq
 local Lib = assert(loadfile(T.dir .. "/buttons/lib.lua"))(T)
@@ -9,7 +9,7 @@ local function isVisible(f)
 end
 
 ---------------------------------------------------------------------------
--- 1. Wuber/UI/Rider/Wrapped.lua
+-- 1. Wappi/UI/Rider/Wrapped.lua
 ---------------------------------------------------------------------------
 
 local function seedWrappedRides(ctx, monthsBack)

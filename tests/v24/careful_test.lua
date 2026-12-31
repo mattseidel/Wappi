@@ -1,4 +1,4 @@
--- Wuber 2.4, p2: careful auto-invite gate and Drive.Queue wiring. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, p2: careful auto-invite gate and Drive.Queue wiring. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -73,10 +73,10 @@ test("v24 careful: the verdict table", function()
 		{ "summon pls earlier", "whisper", "lead" },
 		{ "summon for guild pls", "whisper", "lead" },
 		{ "brauche summon nach org", "whisper", "lead" },
-		-- long line, [Wuber] advert, price question
+		-- long line, [Wappi] advert, price question
 		{ "can i get a summon to orgrimmar please please please please please please please please", "whisper", "lead" },
-		{ "[Wuber] Summons to Orgrimmar 50s", "whisper", "lead" },
-		{ "[Wuber] Summons to Orgrimmar 50s", "public", "ignore" },
+		{ "[Wappi] Summons to Orgrimmar 50s", "whisper", "lead" },
+		{ "[Wappi] Summons to Orgrimmar 50s", "public", "ignore" },
 		{ "how much for a summon to org?", "whisper", "lead" },
 		{ "what is the price for a summon", "whisper", "lead" },
 		-- public chat verdicts
@@ -127,12 +127,12 @@ test("v24 careful: end to end", function()
 	eq(made and made.auto, nil, "clicked lead is not marked auto")
 	eq(made and made.autoMsg, nil, "clicked lead has no autoMsg")
 
-	-- Wuber app whisper line: invited, NOT marked auto
+	-- Wappi app whisper line: invited, NOT marked auto
 	w:botWhisper("Fay Wood", a, "WTB summon to Orgrimmar for 1g")
 	w:advance(3)
-	eq(invitesTo(w, "Fay Wood"), 1, "Wuber app line invited")
+	eq(invitesTo(w, "Fay Wood"), 1, "Wappi app line invited")
 	local fay = DR.customers[key("Fay Wood")]
-	eq(fay and fay.auto, nil, "Wuber app line is not marked auto")
+	eq(fay and fay.auto, nil, "Wappi app line is not marked auto")
 
 	-- "Port Orgrimmar" in Trade with watchPublic and autoPublic on: ignored completely
 	DR.PublicLine("Port Orgrimmar", "Gil Moss", true)
@@ -175,7 +175,7 @@ test("v24 careful: a seller word never invites, whatever the options", function(
 		"selling summons to org 2g pst",
 		"cheap summon service to org, w me",
 		"summon available to org 3g dm me",
-		"[Wuber] Summons to Orgrimmar 50s",
+		"[Wappi] Summons to Orgrimmar 50s",
 	}
 	for i, line in ipairs(sellers) do
 		local wName = "Sel W" .. string.char(64 + i)

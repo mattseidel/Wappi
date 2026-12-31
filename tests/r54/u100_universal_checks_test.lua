@@ -1,5 +1,5 @@
 -- #100 (three bad hunt promises in tests/promises/universal.lua, not addon bugs): each promise below said "fail" for a game that is fine.
---   1. universal.button_does_something: "Close Wuber" zooms the window out over 0.18 s; the check looked after 0.2 s and saw nothing.
+--   1. universal.button_does_something: "Close Wappi" zooms the window out over 0.18 s; the check looked after 0.2 s and saw nothing.
 --   2. universal.reload_same: in combat the big button's words are out-of-combat only, so the words before and after a /reload differ.
 --   3. universal.no_unclicked_send: messages a click queued in a boss fight are sent when it ends, over 60 s after the click.
 -- Each fixed check must still catch the real fault it is for: a button that does nothing, a text that changes in a /reload, a
@@ -21,12 +21,12 @@ end
 
 test("a button that closes the window with a zoom-out counts as doing something (#100)", function()
 	local status, line, out = probe("close_window")
-	ok(status == "pass", "universal.button_does_something passes for Close Wuber on trips (it said: " .. tostring(line or out:sub(-400)) .. ")")
+	ok(status == "pass", "universal.button_does_something passes for Close Wappi on trips (it said: " .. tostring(line or out:sub(-400)) .. ")")
 end)
 
 test("a button that does nothing still fails universal.button_does_something (#100)", function()
 	local status, line, out = probe("dead_close_window")
-	ok(status == "fail" and tostring(line):find("nothing happens", 1, true) ~= nil, "a dead Close Wuber is caught (it said: " .. tostring(status) .. " " .. tostring(line or out:sub(-400)) .. ")")
+	ok(status == "fail" and tostring(line):find("nothing happens", 1, true) ~= nil, "a dead Close Wappi is caught (it said: " .. tostring(status) .. " " .. tostring(line or out:sub(-400)) .. ")")
 end)
 
 test("universal.reload_same does not compare the big button's words read in combat (#100)", function()

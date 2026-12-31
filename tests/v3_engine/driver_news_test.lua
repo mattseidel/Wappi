@@ -14,7 +14,7 @@ local function driver(n, opts)
 	return w, d, d.W, d.W.Drive
 end
 
--- the driver's Wuber without the cards: their three functions do nothing, so whatever is remembered is the engine's
+-- the driver's Wappi without the cards: their three functions do nothing, so whatever is remembered is the engine's
 local function noCards(W)
 	for _, name in ipairs({ "RankCard", "FirstFareCard", "PioneerClaimCard" }) do W.UI[name] = function() end end
 end
@@ -130,7 +130,7 @@ test("v3 engine: the Pioneer Driver claim is the engine's count", function()
 end)
 
 test("v3 engine: UI/Moments.lua keeps none of it: no saved mark of the driver's news is read or written there", function()
-	local _, root = T.H.tocFiles("Wuber")
+	local _, root = T.H.tocFiles("Wappi")
 	local f = assert(io.open(root .. "/UI/Moments.lua", "rb"))
 	local text = f:read("*a"):gsub("%-%-[^\n]*", "")
 	f:close()

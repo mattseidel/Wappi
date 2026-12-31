@@ -1,5 +1,5 @@
--- A driver who stands in a zone is listed under that zone's name in every client language (Wuber/Core/Places.lua: W.DestHere), also in the zones
--- that came with this version of the game; and a rider reads the zone from the map of a driver whose own Wuber still sends "Unknown".
+-- A driver who stands in a zone is listed under that zone's name in every client language (Wappi/Core/Places.lua: W.DestHere), also in the zones
+-- that came with this version of the game; and a rider reads the zone from the map of a driver whose own Wappi still sends "Unknown".
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 

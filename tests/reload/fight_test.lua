@@ -1,4 +1,4 @@
--- The /reload proof: the player types /reload in a fight. No secure button can be made there, so Wuber has to make the big button and
+-- The /reload proof: the player types /reload in a fight. No secure button can be made there, so Wappi has to make the big button and
 -- the invisible Request and Cancel buttons when the fight ends; a player who clicks while it goes on still asks or cancels, only
 -- without the whisper (tests/lib/reload_ride.lua, docs/RELOAD-PROOF.md).
 local T = ...

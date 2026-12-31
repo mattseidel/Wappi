@@ -6,7 +6,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 -- a Simple player in Orgrimmar on "Where to?" with three drivers, who tapped the first town. o.mages: how many deliver nearby; o.locale; o.noDriver
 local METRICS = dofile("tools/preview/textlayout.lua") -- (the shipped fonts' own widths: words wrap as in the game; done puts it back)
 local MAGE = { name = "Ida Frost", map = 1454, sameZone = true, water = 20, food = 20, fee = 1500, rank = 12, maxWater = 7, maxFood = 7, readyWater = 64, readyFood = 20, age = 2 }
--- (24 Dec: Ride home has a row of Wuber Eats only for an order on its way, so n Mages come with an order from the first)
+-- (24 Dec: Ride home has a row of Wappi Eats only for an order on its way, so n Mages come with an order from the first)
 local function mages(W, n)
 	local list = {}
 	local order = n > 0 and { id = "o", role = "buyer", state = "accepted", mage = "mage1", mageName = "Ida Frost", rows = {}, fee = 1500, at = 0, acceptedAt = 0 } or nil
@@ -23,7 +23,7 @@ local function open(o)
 	H.textMetrics = METRICS
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "PRIEST", screenW = 1365, screenH = 768, locale = o.locale, languageOn = o.locale ~= nil,
-		saved = { Wuber = { coach = true, sizeAsked = true, advanced = false, groupFinder = false, heardSellers = false, tipsOn = false, flightMapCard = false, stowOff = true } } })
+		saved = { Wappi = { coach = true, sizeAsked = true, advanced = false, groupFinder = false, heardSellers = false, tipsOn = false, flightMapCard = false, stowOff = true } } })
 	T.settle(w)
 	w:advance(20)
 	local W = r.W
@@ -118,7 +118,7 @@ end)
 
 test("v3 home where: the safe button lies on the gold one, and in a fight both stay where they are while the page changes", function()
 	local w, r, W, s = open({ mages = 1 })
-	local go, safe = s.where.go, r.env.WuberRequestButton
+	local go, safe = s.where.go, r.env.WappiRequestButton
 	local function same(why)
 		ok(safe and safe:IsShown(), why .. ": the safe button is there")
 		local a, b = H.rect(go), H.rect(safe)

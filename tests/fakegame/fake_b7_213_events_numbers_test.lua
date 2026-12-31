@@ -1,8 +1,8 @@
 -- Issue 213 (fake game audit, events and numbers), closed with a new file only:
--- 1. Every game event Wuber's source asks for is either fired by a helper of the fake (its name is in tests/harness.lua or
+-- 1. Every game event Wappi's source asks for is either fired by a helper of the fake (its name is in tests/harness.lua or
 --    tests/lib/*.lua outside the H.KNOWN_EVENTS list, or it is a CHAT_MSG_ kind World:chatFrom builds as "CHAT_MSG_" .. kind)
 --    or is on NEVER_FIRED below: accepted by the fake (RegisterEvent works) but fired only by a test's own c:fire. The list is
---    exact both ways: a new event Wuber asks for that no helper fires fails here until it is fired or listed, and a helper
+--    exact both ways: a new event Wappi asks for that no helper fires fails here until it is fired or listed, and a helper
 --    that starts firing a listed event fails here until its line is taken off. Making the fake fire one is a harness change
 --    (tests/fakegame/FAKE-B7-GAPS.md).
 -- 2. joinDelay, a number of the fake that now carries a real-game note: the note is on its line and the default is inside it.
@@ -16,7 +16,7 @@ local DYNAMIC = { "CAN_LOCAL_WHISPER_TARGET_RESPONSE", "CLUB_ADDED", "CLUB_REMOV
 	"CLUB_INVITATION_REMOVED_FOR_SELF", "CHAT_MSG_RAID", "CHAT_MSG_RAID_LEADER", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER",
 	"PLAYER_ALIVE", "PLAYER_UNGHOST" }
 
--- Known to the fake, asked for by Wuber, fired by no helper of the fake (only by a test's own c:fire). Each line: why.
+-- Known to the fake, asked for by Wappi, fired by no helper of the fake (only by a test's own c:fire). Each line: why.
 local NEVER_FIRED = {
 	ZONE_CHANGED_INDOORS = "the fake's moves fire ZONE_CHANGED and ZONE_CHANGED_NEW_AREA only; it has no indoor/outdoor state",
 	TRADE_UPDATE = "not seen in the one recorded trade (fga f notes); the fake's trade helpers do not fire it",
@@ -44,8 +44,8 @@ local function readAll(path)
 	return text
 end
 
-local function wuberEventNames()
-	local files, dir = H.tocFiles("Wuber")
+local function wappiEventNames()
+	local files, dir = H.tocFiles("Wappi")
 	local seen, out = {}, {}
 	local function add(name) if not seen[name] then seen[name] = true out[#out + 1] = name end end
 	for _, file in ipairs(files) do
@@ -91,8 +91,8 @@ end
 
 local function keys(t) local out = {} for k in pairs(t) do out[#out + 1] = k end table.sort(out) return out end
 
-test("fake b7 213 events: every event Wuber asks for is fired by a fake helper, or is on the exact never-fired list", function()
-	local names = wuberEventNames()
+test("fake b7 213 events: every event Wappi asks for is fired by a fake helper, or is on the exact never-fired list", function()
+	local names = wappiEventNames()
 	ok(#names > 50, "control: the scan found " .. #names .. " event names")
 	local src = fakeSource()
 	ok(src:find('"CHAT_MSG_" ..', 1, true), "control: World:chatFrom builds CHAT_MSG_ .. kind")
@@ -106,7 +106,7 @@ test("fake b7 213 events: every event Wuber asks for is fired by a fake helper, 
 	local unlisted, stale = {}, {}
 	for _, name in ipairs(keys(never)) do if not NEVER_FIRED[name] then unlisted[#unlisted + 1] = name end end
 	for _, name in ipairs(keys(NEVER_FIRED)) do if not never[name] then stale[#stale + 1] = name end end
-	eq(table.concat(unlisted, ", "), "", "asked for by Wuber, fired by no fake helper and not on NEVER_FIRED (fire it from a helper, or list it with why)")
+	eq(table.concat(unlisted, ", "), "", "asked for by Wappi, fired by no fake helper and not on NEVER_FIRED (fire it from a helper, or list it with why)")
 	eq(table.concat(stale, ", "), "", "on NEVER_FIRED but now fired by a fake helper, or no longer asked for (take its line off)")
 	for name, why in pairs(NEVER_FIRED) do
 		ok(H.KNOWN_EVENTS[name], name .. ": accepted by the fake (RegisterEvent works)")
@@ -114,7 +114,7 @@ test("fake b7 213 events: every event Wuber asks for is fired by a fake helper, 
 	end
 end)
 
-test("fake b7 213 events: a never-fired event still reaches Wuber's handler when a test fires it by hand", function()
+test("fake b7 213 events: a never-fired event still reaches Wappi's handler when a test fires it by hand", function()
 	local w = T.newWorld()
 	local c = T.driver(w, T.ANITA, { spot = "Orgrimmar" })
 	T.settle(w)

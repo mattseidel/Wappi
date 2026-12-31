@@ -1,5 +1,5 @@
--- A fight and a sheet over a button. Wuber puts its invisible buttons away at PLAYER_REGEN_DISABLED. When the lock came first (the code's own note in UI/Secure.lua)
--- they stay up, can no longer be hidden, and their click still runs Wuber's own code: Request's still books, whatever lies over the card.
+-- A fight and a sheet over a button. Wappi puts its invisible buttons away at PLAYER_REGEN_DISABLED. When the lock came first (the code's own note in UI/Secure.lua)
+-- they stay up, can no longer be hidden, and their click still runs Wappi's own code: Request's still books, whatever lies over the card.
 local T = ...
 local H, eq, ok, test = T.H, T.eq, T.ok, T.test
 local O = dofile(T.dir .. "/lib/overlays.lua")
@@ -7,7 +7,7 @@ local C = assert(loadfile(T.dir .. "/lib/click_scenes.lua"))(T)
 
 for _, name in ipairs(O.NAMES) do
 	for _, scene in ipairs(C.BUTTONS[name] or {}) do
-		-- The lock of a fight comes before Wuber can put its buttons away: the invisible button stays up, with no line in it, and sheets can still open over it.
+		-- The lock of a fight comes before Wappi can put its buttons away: the invisible button stays up, with no line in it, and sheets can still open over it.
 		local stuck = "clicks sheets: the lock of a fight came first: a click on a sheet over " .. scene[1] .. " does nothing"
 		local function body()
 			local S = scene[2]({})
@@ -32,7 +32,7 @@ for _, name in ipairs(O.NAMES) do
 	end
 end
 
-local function card() return C.BUTTONS.WuberRequestButton[1][2]({}) end
+local function card() return C.BUTTONS.WappiRequestButton[1][2]({}) end
 local function lockedFirst()
 	local S = card()
 	local w, c, b, pill = S.w, S.c, S.b, S.pill

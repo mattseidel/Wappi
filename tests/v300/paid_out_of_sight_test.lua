@@ -1,4 +1,4 @@
--- 3.0.0: a rider without Wuber has landed and pays the Warlock beside them, while the captain's window does not see them there (round the
+-- 3.0.0: a rider without Wappi has landed and pays the Warlock beside them, while the captain's window does not see them there (round the
 -- corner in the same town, or at the crew's other place). That ride is over in both windows: they are not offered for a second summon.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -70,7 +70,7 @@ test("v300 paid out of the captain's sight: the ride is over in both windows, an
 	T.clean(w)
 end)
 
-test("v300 paid out of the captain's sight, to a clicker with Wuber at the Warlock's place: the ride is over there, too", function()
+test("v300 paid out of the captain's sight, to a clicker with Wappi at the Warlock's place: the ride is over there, too", function()
 	local w = T.newWorld()
 	local cs = P.crew(w, { CAP, LOCK }, { P.CLICK1 }, {})
 	local cap, lock, helper = cs[1], cs[2], cs[3]

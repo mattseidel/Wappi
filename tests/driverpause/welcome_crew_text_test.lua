@@ -17,7 +17,7 @@ local function welcome()
 end
 
 local function tipText(b)
-	local tip = b and b.wuberTip
+	local tip = b and b.wappiTip
 	if not tip then return nil end
 	if type(tip.text) == "function" then return tip.text(b) end
 	return tip.text

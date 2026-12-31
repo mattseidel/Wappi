@@ -1,7 +1,7 @@
 -- Tests of the test-build marker (Net.Update): a test install is marked by one toc line that the published
 -- zip never has. A marked build keeps W.VERSION (Leylines and every version gate read it), but what it SENDS says
--- "a.b.c-dev", which an older Wuber's strict parse ignores, so the founder's test build never makes other players
--- think a newer Wuber is out. A marked build also does not take the founder's word alone. Loaded by tests/run.lua.
+-- "a.b.c-dev", which an older Wappi's strict parse ignores, so the founder's test build never makes other players
+-- think a newer Wappi is out. A marked build also does not take the founder's word alone. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local ANITA, TESTCHAR, BOB = T.ANITA, T.TESTCHAR, T.BOB
@@ -29,7 +29,7 @@ test("test build: a marked founder says a.b.c-dev on the wire, W.VERSION stays 2
 	local D = T.msgs(w, "D", ANITA, "CHANNEL")
 	ok(#D > 0, "the founder's beacon went out")
 	eq(T.fields(D[#D])[13], "2.6.4-dev", "the beacon's version field")
-	eq(r.W.NewerVersion(), nil, "the 2.6.3 client was not told a newer Wuber is out")
+	eq(r.W.NewerVersion(), nil, "the 2.6.3 client was not told a newer Wappi is out")
 	eq(r.W.Mod("Net.Update").count(), 0, "nobody was counted either")
 	ok(r.W.drivers["anita lift"], "the beacon itself was still heard")
 	T.clean(w)
@@ -71,7 +71,7 @@ test("test build: a ride request from a marked founder says a.b.c-dev too", func
 	local R = T.msgs(w, "R", ANITA)
 	ok(#R > 0, "the request went out")
 	eq(T.fields(R[1])[8], "2.6.4-dev", "R field 6")
-	eq(d.W.NewerVersion(), nil, "the 2.6.3 driver is not told a newer Wuber is out")
+	eq(d.W.NewerVersion(), nil, "the 2.6.3 driver is not told a newer Wappi is out")
 	T.clean(w)
 end)
 
@@ -96,7 +96,7 @@ test("test build: a marked client does not take the founder's word alone (two di
 end)
 
 test("test build: the source toc (what the published zip is built from) carries no marker", function()
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
-	ok(type(toc) == "string" and #toc > 0, "Wuber.toc readable")
-	ok(not toc:find("X-Wuber-Test-Build", 1, true), "no test-build marker in the source toc")
+	local toc = T.readFile(T.dir .. "/../Wappi/Wappi.toc")
+	ok(type(toc) == "string" and #toc > 0, "Wappi.toc readable")
+	ok(not toc:find("X-Wappi-Test-Build", 1, true), "no test-build marker in the source toc")
 end)

@@ -144,7 +144,7 @@ test("breakit Drive.Log: logging in cleans unusable saved log entries (2 cases)"
 	    local w = T.newWorld()
 	    local r = T.rider(w, T.TESTCHAR)
 	    T.settle(w)
-	    local db = r.env.WuberDB
+	    local db = r.env.WappiDB
 	    db.drive = db.drive or {}
 	    db.drive.log = db.drive.log or {}
 	    local lg = db.drive.log
@@ -173,10 +173,10 @@ test("breakit Drive.Log: a buyer seen in chat creates and saves the earnings log
 	    local w = T.newWorld()
 	    local r = T.rider(w, T.TESTCHAR)
 	    T.settle(w)
-	    r.env.WuberDB.drive = r.env.WuberDB.drive or {}
-	    r.env.WuberDB.drive.log = nil
-	    r.W.Drive.LogAsk("match", "Wuber", "m", "Ratchet", "lf summon")
-	    local l = r.env.WuberDB.drive and r.env.WuberDB.drive.log
+	    r.env.WappiDB.drive = r.env.WappiDB.drive or {}
+	    r.env.WappiDB.drive.log = nil
+	    r.W.Drive.LogAsk("match", "Wappi", "m", "Ratchet", "lf summon")
+	    local l = r.env.WappiDB.drive and r.env.WappiDB.drive.log
 	    ok(l ~= nil, "the earnings log is saved")
 	    eq(l and l.v, 1, "the earnings log is versioned")
 	    T.clean(w)
@@ -201,7 +201,7 @@ test("breakit Drive.Log: the log report shows the driver's chosen destination (2
 	    T.settle(w)
 	    r.W.Drive.Dest = function() return C[1] end
 	    r.W.DestHere = function() end -- (3.0.0: the report opens in the window, whose page asks for the place too)
-	    r:slash("/wuber drive log")
+	    r:slash("/wappi drive log")
 	    w:advance(0.1)
 	    ok(r:said(C[2]), C[3])
 	    T.clean(w)
@@ -226,7 +226,7 @@ test("breakit Drive.Log: the log report names the place the game knows (2 cases)
 	    T.settle(w)
 	    r.W.Drive.Dest = nil
 	    r.W.DestHere = function() return "Ratchet" end
-	    r:slash("/wuber drive log")
+	    r:slash("/wappi drive log")
 	    w:advance(0.1)
 	    ok(r:said("for Ratchet"), "the report names Ratchet")
 	    T.clean(w)
@@ -254,7 +254,7 @@ test("breakit Drive.Log: driver stats are saved when drive data is rebuilt (2 ca
 			r.W.db.drive = { v = 1, initCalled = true }
 		end
 		r.W.Drive.Stats()
-		local d = r.env.WuberDB.drive
+		local d = r.env.WappiDB.drive
 		ok(type(d) == 'table' and d.initCalled == true, C[1])
 		ok(type(d) == 'table' and type(d.stats) == 'table' and d.stats.rides == 0, 'the stats were saved')
 		T.clean(w)

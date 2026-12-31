@@ -18,7 +18,7 @@ test("r32 k4: waiting for the driver to accept, in another group: the screen say
 	r.W.RequestRide("anita lift")
 	w:advance(0.5)
 	ok(r.W.ride, "a ride")
-	w:group({ "Wuber TestCharacter", "Sly Fox" })
+	w:group({ "Wappi TestCharacter", "Sly Fox" })
 	w:advance(0.5)
 	r.W.ride.state = "requesting"
 	r.W.UI.Toggle(true)

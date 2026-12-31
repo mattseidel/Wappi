@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/Core/Flights.lua and Wuber/Core/FlightTimes.lua.
+-- Mutation run guards for Wappi/Core/Flights.lua and Wappi/Core/FlightTimes.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -11,11 +11,11 @@ local function setupClient()
 end
 
 ---------------------------------------------------------------------------
--- Wuber/Core/Flights.lua guards
+-- Wappi/Core/Flights.lua guards
 ---------------------------------------------------------------------------
 
--- guards Wuber/Core/Flights.lua:165 (drop statement: FlightPrune does not decrement count while pruning)
--- guards Wuber/Core/Flights.lua:168 (return -> nil: FlightPrune returns nil instead of count)
+-- guards Wappi/Core/Flights.lua:165 (drop statement: FlightPrune does not decrement count while pruning)
+-- guards Wappi/Core/Flights.lua:168 (return -> nil: FlightPrune returns nil instead of count)
 test("mutation b5 core flights: FlightPrune evicts oldest shared entries down to FLY.MAX and returns count", function()
 	local w, c, W = setupClient()
 	local FLY = W.FLY
@@ -33,12 +33,12 @@ test("mutation b5 core flights: FlightPrune evicts oldest shared entries down to
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Flights.lua:205 (local value -> nil: FlightMerge returns nil instead of false on unchanged merge)
--- guards Wuber/Core/Flights.lua:208 (drop statement: FlightMerge returns false when new peer vouches for same value)
--- guards Wuber/Core/Flights.lua:211 (drop statement: FlightMerge does not update e.at when newer timestamp arrives)
--- guards Wuber/Core/Flights.lua:212 (drop statement: FlightMerge returns false when timestamp updated)
--- guards Wuber/Core/Flights.lua:214 (return -> nil: FlightMerge returns nil instead of boolean on same-value merge)
--- guards Wuber/Core/Flights.lua:220 (return -> nil: FlightMerge returns nil instead of false when conflicting value loses)
+-- guards Wappi/Core/Flights.lua:205 (local value -> nil: FlightMerge returns nil instead of false on unchanged merge)
+-- guards Wappi/Core/Flights.lua:208 (drop statement: FlightMerge returns false when new peer vouches for same value)
+-- guards Wappi/Core/Flights.lua:211 (drop statement: FlightMerge does not update e.at when newer timestamp arrives)
+-- guards Wappi/Core/Flights.lua:212 (drop statement: FlightMerge returns false when timestamp updated)
+-- guards Wappi/Core/Flights.lua:214 (return -> nil: FlightMerge returns nil instead of boolean on same-value merge)
+-- guards Wappi/Core/Flights.lua:220 (return -> nil: FlightMerge returns nil instead of false when conflicting value loses)
 test("mutation b5 core flights: FlightMerge handles same-value vouch/timestamp updates and conflicting value rejection", function()
 	local w, c, W = setupClient()
 	W.db.flights = {}
@@ -58,7 +58,7 @@ test("mutation b5 core flights: FlightMerge handles same-value vouch/timestamp u
 	T.clean(w)
 end)
 
--- guards Wuber/Core/Flights.lua:259 (if cond negated: FlightShareList includes wrong-faction or non-table entries)
+-- guards Wappi/Core/Flights.lua:259 (if cond negated: FlightShareList includes wrong-faction or non-table entries)
 test("mutation b5 core flights: FlightShareList skips opposite-faction and non-table entries", function()
 	local w, c, W = setupClient()
 	local org = W.NormPlace("Orgrimmar")
@@ -77,9 +77,9 @@ test("mutation b5 core flights: FlightShareList skips opposite-faction and non-t
 	T.clean(w)
 end)
 
--- Skipped: Wuber/Core/Flights.lua:395 (return -> nil: linked() is only used in boolean check at line 403, so false vs nil is unobservable)
+-- Skipped: Wappi/Core/Flights.lua:395 (return -> nil: linked() is only used in boolean check at line 403, so false vs nil is unobservable)
 
--- guards Wuber/Core/Flights.lua:606 (drop statement: Migrate does not bump FLY.ver so FlightShareList cache stays stale)
+-- guards Wappi/Core/Flights.lua:606 (drop statement: Migrate does not bump FLY.ver so FlightShareList cache stays stale)
 test("mutation b5 core flights: Migrate bumps FLY.ver so FlightShareList refreshes", function()
 	local w, c, W = setupClient()
 	local org = W.NormPlace("Orgrimmar")
@@ -100,13 +100,13 @@ test("mutation b5 core flights: Migrate bumps FLY.ver so FlightShareList refresh
 end)
 
 ---------------------------------------------------------------------------
--- Wuber/Core/FlightTimes.lua guards
+-- Wappi/Core/FlightTimes.lua guards
 ---------------------------------------------------------------------------
 
--- Skipped: Wuber/Core/FlightTimes.lua:103 (return -> nil: isBoat() is only used in elseif check at line 119, so false vs nil is unobservable)
+-- Skipped: Wappi/Core/FlightTimes.lua:103 (return -> nil: isBoat() is only used in elseif check at line 119, so false vs nil is unobservable)
 
--- guards Wuber/Core/FlightTimes.lua:133 (drop statement: median does not sort samples before picking middle)
--- guards Wuber/Core/FlightTimes.lua:137 (return -> nil: median returns nil for even-length sample list)
+-- guards Wappi/Core/FlightTimes.lua:133 (drop statement: median does not sort samples before picking middle)
+-- guards Wappi/Core/FlightTimes.lua:137 (return -> nil: median returns nil for even-length sample list)
 test("mutation b5 core flights: FlightTimes calibration computes sorted median for even sample counts", function()
 	local w, c, W = setupClient()
 	local FT = W.Mod("Core.FlightTimes")
@@ -143,7 +143,7 @@ test("mutation b5 core flights: FlightTimes calibration computes sorted median f
 	T.clean(w)
 end)
 
--- guards Wuber/Core/FlightTimes.lua:254 (drop statement: takenOff does not drop pending flight after START_WAIT)
+-- guards Wappi/Core/FlightTimes.lua:254 (drop statement: takenOff does not drop pending flight after START_WAIT)
 test("mutation b5 core flights: FlightTimes drops pending flight if never on taxi past START_WAIT", function()
 	local w, c, W = setupClient()
 	local FT = W.Mod("Core.FlightTimes")
@@ -163,8 +163,8 @@ test("mutation b5 core flights: FlightTimes drops pending flight if never on tax
 	T.clean(w)
 end)
 
--- guards Wuber/Core/FlightTimes.lua:309 (swap and->or: RIDE listener crashes or misreads W.ride when event arg is nil)
--- guards Wuber/Core/FlightTimes.lua:310 (cmp ==->~=: RIDE portal/arrived does not drop pending flight)
+-- guards Wappi/Core/FlightTimes.lua:309 (swap and->or: RIDE listener crashes or misreads W.ride when event arg is nil)
+-- guards Wappi/Core/FlightTimes.lua:310 (cmp ==->~=: RIDE portal/arrived does not drop pending flight)
 test("mutation b5 core flights: FlightTimes drops pending flight on RIDE portal or arrived", function()
 	local w, c, W = setupClient()
 	local FT = W.Mod("Core.FlightTimes")
@@ -192,8 +192,8 @@ test("mutation b5 core flights: FlightTimes drops pending flight on RIDE portal 
 	T.clean(w)
 end)
 
--- guards Wuber/Core/FlightTimes.lua:348 (drop statement: resume does not wire PLAYER_CONTROL_GAINED)
--- guards Wuber/Core/FlightTimes.lua:352 (drop statement: resume does not start tick timer)
+-- guards Wappi/Core/FlightTimes.lua:348 (drop statement: resume does not wire PLAYER_CONTROL_GAINED)
+-- guards Wappi/Core/FlightTimes.lua:352 (drop statement: resume does not start tick timer)
 test("mutation b5 core flights: FlightTimes resume wires events and starts landing ticker", function()
 	local w, c, W = setupClient()
 	local FT = W.Mod("Core.FlightTimes")
@@ -237,7 +237,7 @@ test("mutation b5 core flights: FlightTimes resume wires events and starts landi
 	T.clean(w)
 end)
 
--- guards Wuber/Core/FlightTimes.lua:395 (swap and->or: MapCal accepts missing c.a when remaining coefficients are present)
+-- guards Wappi/Core/FlightTimes.lua:395 (swap and->or: MapCal accepts missing c.a when remaining coefficients are present)
 test("mutation b5 core flights: MapCal returns nil when any affine coefficient is missing", function()
 	local w, c, W = setupClient()
 	local FT = W.Mod("Core.FlightTimes")

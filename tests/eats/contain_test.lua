@@ -1,10 +1,10 @@
--- Wuber Eats E1, containment (design "Answer 1" D). Eats cannot break rides or driving:
---   1. every Eats file made to throw at load: Wuber loads, each error goes to the game's own error handler (the fake's
---      w.errors: a file that fails to load is never Wuber's to catch), and this named set of ride and driver checks stays
+-- Wappi Eats E1, containment (design "Answer 1" D). Eats cannot break rides or driving:
+--   1. every Eats file made to throw at load: Wappi loads, each error goes to the game's own error handler (the fake's
+--      w.errors: a file that fails to load is never Wappi's to catch), and this named set of ride and driver checks stays
 --      green on the same clients: a rider requests, the Warlock driver takes the request (the invite is accepted), the
 --      summon (cast, summon, accept), the pay (a trade with the fare) and the driver console (the Drive tab opens).
---   2. the error budget: Eats.Safe(where, fn) runs fn through W.Safe (the error goes to W.errorLog as every Wuber error);
---      after 3 errors inside Eats in one session Eats is off for the session: "Wuber Eats is unavailable on this client (it
+--   2. the error budget: Eats.Safe(where, fn) runs fn through W.Safe (the error goes to W.errorLog as every Wappi error);
+--      after 3 errors inside Eats in one session Eats is off for the session: "Wappi Eats is unavailable on this client (it
 --      hit an error)", EATS "off" fired. Nothing is saved as off: the next login starts on again. Errors outside Eats
 --      do not count.
 -- lua tests/run.lua "eats contain"
@@ -40,11 +40,11 @@ local function rideAndConsole(w, d, r)
 	ok(v and v.open and H.visible(v.open), "driver console: the Open pill shows")
 end
 
-test("eats contain: every Eats file throws at load: Wuber loads, the errors reach the game's handler, rides and the console work", function()
+test("eats contain: every Eats file throws at load: Wappi loads, the errors reach the game's handler, rides and the console work", function()
 	local w = T.newWorld()
 	local thrown = 0
 	local function rewrite(addon, file, text)
-		if addon == "Wuber" and E.isEats(file) then
+		if addon == "Wappi" and E.isEats(file) then
 			thrown = thrown + 1
 			return "error(\"eats test: thrown at load\")\n" .. text
 		end
@@ -55,7 +55,7 @@ test("eats contain: every Eats file throws at load: Wuber loads, the errors reac
 	eq(thrown, 2 * #E.FILES, "every Eats file of both clients threw")
 	local took = E.takeEatsErrors(w)
 	eq(#took, 2 * #E.FILES, "each load error reached the game's error handler")
-	ok(type(d.W.UI) == "table" and type(d.W.UI.Show) == "function", "Wuber's window loaded")
+	ok(type(d.W.UI) == "table" and type(d.W.UI.Show) == "function", "Wappi's window loaded")
 	ok(type(d.W.Drive) == "table", "driving loaded")
 	eq(d.W.Eats, nil, "no W.Eats (nothing half-made is published)")
 	rideAndConsole(w, d, r)
@@ -86,7 +86,7 @@ test("eats contain: three Eats errors switch Eats off for the session with the e
 	eq(select(2, E.fired(c, "EATS")), "off", "EATS off fired")
 	local logged = 0
 	for _, e in ipairs(W.errorLog) do if tostring(e.text):find("eats boom", 1, true) then logged = logged + 1 end end
-	eq(logged, 3, "each error is in Wuber's error log")
+	eq(logged, 3, "each error is in Wappi's error log")
 	-- off for the session: a handler no longer runs
 	ran = 0
 	Eats.Safe("test", function() ran = ran + 1 end)
@@ -101,7 +101,7 @@ test("eats contain: three Eats errors switch Eats off for the session with the e
 	T.clean(w)
 	-- the next login
 	local w2 = T.newWorld()
-	local c2 = E.mage(w2, TESTCHAR, { saved = { Wuber = W.db } })
+	local c2 = E.mage(w2, TESTCHAR, { saved = { Wappi = W.db } })
 	T.settle(w2)
 	ok(type(c2.W.Eats) == "table" and c2.W.Eats.IsOn(), "the next login starts on again")
 	T.clean(w2)

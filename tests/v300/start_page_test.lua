@@ -10,17 +10,17 @@ local MORE = { "Dee White", "Eve Stone", "Fay Green", "Gil Brown", "Hal Black", 
 local SPOT = "Undercity"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- opts: wuber (Bob and Cam have Wuber), group (who stands in Ana's group; default Bob and Cam), class (Ana's), advanced
+-- opts: wappi (Bob and Cam have Wappi), group (who stands in Ana's group; default Bob and Cam), class (Ana's), advanced
 local function setup(opts)
 	opts = opts or {}
 	local w = H.NewWorld({})
 	w.helperEvents = false
 	-- (crewRule, youDecide: the real rules, which most tests of this suite switch off)
 	local a = w:addClient(ANA, { spot = SPOT, class = opts.class or "WARLOCK", shards = 10, simple = true, youDecide = true, crewRule = true,
-		saved = opts.class and { Wuber = { chars = { [key(ANA)] = { driveTab = true } } } } or nil })
+		saved = opts.class and { Wappi = { chars = { [key(ANA)] = { driveTab = true } } } } or nil })
 	local friends = {}
 	for i, n in ipairs({ BOB, CAM }) do
-		if opts.wuber then friends[i] = w:addClient(n, { spot = SPOT, class = i == 1 and opts.bobClass or "MAGE", simple = true, shards = 5 })
+		if opts.wappi then friends[i] = w:addClient(n, { spot = SPOT, class = i == 1 and opts.bobClass or "MAGE", simple = true, shards = 5 })
 		else w:addBot(n, { spot = SPOT, class = i == 1 and opts.bob or "MAGE" }) end
 	end
 	for _, n in ipairs(MORE) do w:addBot(n, { spot = SPOT, class = "ROGUE" }) end
@@ -51,14 +51,14 @@ local function row(a, name)
 end
 local function crew(DR)
 	local out = {}
-	for i, m in ipairs(DR.char().crew) do out[i] = m.name .. (m.app and " (Wuber)" or "") end
+	for i, m in ipairs(DR.char().crew) do out[i] = m.name .. (m.app and " (Wappi)" or "") end
 	table.sort(out)
 	return table.concat(out, ", ")
 end
 
-for _, wuber in ipairs({ false, true }) do
-	test("start page: two friends " .. (wuber and "with" or "without") .. " Wuber in the group: the Drive tab and Start, and Ana is open", function()
-		local w, a, DR, friends = setup({ wuber = wuber })
+for _, wappi in ipairs({ false, true }) do
+	test("start page: two friends " .. (wappi and "with" or "without") .. " Wappi in the group: the Drive tab and Start, and Ana is open", function()
+		local w, a, DR, friends = setup({ wappi = wappi })
 		local W = a.W
 		W.UI.Toggle(true)
 		w:advance(3)
@@ -70,7 +70,7 @@ for _, wuber in ipairs({ false, true }) do
 		eq(gold(a), "Start", "one button")
 		ok(page(a).second == nil or not page(a).second:IsShown(), "and no second one beside it")
 		ok(not page(a).back:IsShown(), "nor a way back to nowhere")
-		eq(#a:findText("Wuber invites and whispers riders for you.", false, true), 1, "it says what opening does")
+		eq(#a:findText("Wappi invites and whispers riders for you.", false, true), 1, "it says what opening does")
 		click(page(a).main)
 		eq(clicks, 2, "two clicks from the window to open")
 		eq(DR.IsOpen(), true, "open")
@@ -78,14 +78,14 @@ for _, wuber in ipairs({ false, true }) do
 		eq(W.Driver.SetupShown(), false, "no question came up")
 		eq(W.Driver.Mode(), "console", "the console is there")
 		eq(DR.CrewHere(), 3, "three can click")
-		if wuber then
+		if wappi then
 			w:advance(5)
 			for _, f in ipairs(friends) do
-				eq(f.W.Drive.pendingOffers[key(ANA)] ~= nil, true, "a friend with Wuber has the one card")
+				eq(f.W.Drive.pendingOffers[key(ANA)] ~= nil, true, "a friend with Wappi has the one card")
 				f.W.Drive.AnswerOffer(ANA, true)
 			end
 			w:advance(3)
-			eq(crew(DR), "Bob Helper (Wuber), Cam Helper (Wuber)", "one Yes each, and they are crew with their Wuber")
+			eq(crew(DR), "Bob Helper (Wappi), Cam Helper (Wappi)", "one Yes each, and they are crew with their Wappi")
 			eq(DR.IsOpen(), true, "still open")
 		else
 			eq(crew(DR), "Bob Helper, Cam Helper", "both are helpers, at once")
@@ -146,7 +146,7 @@ local function buttons(a)
 end
 
 test("start page: whom the big button takes along has no button beside it; only who may be a rider, or said no, has one", function()
-	local w, a, DR, friends = setup({ wuber = true, group = { BOB, CAM, MORE[1] } })
+	local w, a, DR, friends = setup({ wappi = true, group = { BOB, CAM, MORE[1] } })
 	drive(w, a)
 	eq(buttons(a), "", "three friends: nothing to press but Start")
 	eq(table.concat(page(a).data.main.arg, ", "), key(BOB) .. ", " .. key(CAM) .. ", " .. key(MORE[1]), "and Start takes all three")
@@ -220,10 +220,10 @@ test("start page: the whisper is remembered over a /reload, and for an hour", fu
 	T.clean(w)
 end)
 
-test("start page: Cam asked in public, in Wuber, or rides with another driver: a rider, not a helper", function()
+test("start page: Cam asked in public, in Wappi, or rides with another driver: a rider, not a helper", function()
 	for what, ask in pairs({
 		public = function(w) w:chatFrom(CAM, "LF summon to org, paying 1g", "SAY") end,
-		wuber = function(_, a) a.W.Mod("Net.Requests").heardRequest(CAM, CAM, key(CAM), { "abcdef", "Orgrimmar", "10000", "0", "3", "2.9.12" }) end,
+		wappi = function(_, a) a.W.Mod("Net.Requests").heardRequest(CAM, CAM, key(CAM), { "abcdef", "Orgrimmar", "10000", "0", "3", "2.9.12" }) end,
 		booked = function(_, a) a.W.Fire("RIDER_ASKED", key(CAM)) end,
 	}) do
 		local w, a, DR = setup({ before = function(w, a) ask(w, a) w:advance(5) end })
@@ -312,7 +312,7 @@ test("start page: a list full of old helpers does not stop Start: whoever has be
 	eq(DR.IsOpen(), true, "one click, and open")
 	ok(DR.CrewEntry(key(BOB)) and DR.CrewEntry(key(CAM)), "both count")
 	eq(#DR.char().crew, DR.CREW_MAX)
-	eq(DR.CrewEntry("old gxy"), nil, "the two without Wuber went") eq(DR.CrewEntry("old hxy"), nil)
+	eq(DR.CrewEntry("old gxy"), nil, "the two without Wappi went") eq(DR.CrewEntry("old hxy"), nil)
 	ok(DR.CrewEntry("old axy"), "friends who said Yes stay as long as there is somebody else")
 	T.clean(w)
 end)
@@ -447,8 +447,8 @@ test("start page: a Warrior whose Warlock friend and another friend are here: St
 end)
 
 test("start page: a Warrior with the Warlock friend alone: one clicker is missing, and with them it is Start", function()
-	for _, wuber in ipairs({ false, true }) do
-		local w, a, DR = setup({ class = "WARRIOR", bob = "WARLOCK", bobClass = "WARLOCK", group = { BOB }, wuber = wuber })
+	for _, wappi in ipairs({ false, true }) do
+		local w, a, DR = setup({ class = "WARRIOR", bob = "WARLOCK", bobClass = "WARLOCK", group = { BOB }, wappi = wappi })
 		drive(w, a)
 		eq(gold(a), "Invite a friend")
 		eq(#a:findText("You need 1 clicker", false, true), 1)
@@ -472,7 +472,7 @@ test("start page: a Warlock too low for the summoning spell is no Warlock to dri
 	T.clean(w)
 end)
 
-test("start page: any other class who types /wuber open without a crew lands on the page, not on a line that goes away", function()
+test("start page: any other class who types /wappi open without a crew lands on the page, not on a line that goes away", function()
 	local w, a, DR = setup({ class = "WARRIOR", group = {} })
 	a.W.UI.Toggle(true)
 	w:advance(3)

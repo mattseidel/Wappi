@@ -33,7 +33,7 @@ local function scene(list, o)
 		return out[1]
 	end
 	function S.says() return S.wh.go.title:GetText() end
-	function S.safe() W.UI.state.animUntil = 0 W.UI.SyncSecure() w:advance(0.5) local b = r.env.WuberRequestButton return b ~= nil and b:IsVisible() == true end
+	function S.safe() W.UI.state.animUntil = 0 W.UI.SyncSecure() w:advance(0.5) local b = r.env.WappiRequestButton return b ~= nil and b:IsVisible() == true end
 	function S.done() eq(#w.errors, 0, table.concat(w.errors, "\n")) T.clean(w) end
 	for _, d in ipairs(list) do drives(w, r, d[1], d[2], d[3]) end
 	w:advance(1)
@@ -143,7 +143,7 @@ test("v3 pick a place: a town the player tapped stays, also in the next opening 
 	S.done()
 end)
 
-test("v3 pick a place: a dear driver is one like any other: the tile and the button say the fare, whatever an older Wuber saved", function()
+test("v3 pick a place: a dear driver is one like any other: the tile and the button say the fare, whatever an older Wappi saved", function()
 	local S = scene({ { "Ann Bay", "Booty Bay", 120000 }, { "Bea Rat", "Ratchet", 150000 } })
 	S.W.db.bookMaxGold = 1
 	S.r.player.money = 5000000
@@ -188,7 +188,7 @@ test("v3 pick a place: once the player is in the tapped town it is no choice any
 	S.done()
 end)
 
-test("v3 pick a place: while Wuber cannot send, no Summon me: the page says why, and the button opens the list", function()
+test("v3 pick a place: while Wappi cannot send, no Summon me: the page says why, and the button opens the list", function()
 	for _, tapped in ipairs({ false, true }) do
 		local S = scene({ { "Ann Bay", "Booty Bay" }, { "Bea Rat", "Ratchet" } })
 		if tapped then S.tap("Ratchet") end

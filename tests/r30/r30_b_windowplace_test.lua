@@ -26,7 +26,7 @@ end
 local function same(a, b) return math.abs(a.l - b.l) <= 1 and math.abs(a.t - b.t) <= 1 end
 local function say(s) return ("left %.0f top %.0f width %.0f"):format(s.l, s.t, s.w) end
 
-test("r30 b window place: dragged two panes wide, Wuber opens where it was left after close/open and /reload", function()
+test("r30 b window place: dragged two panes wide, Wappi opens where it was left after close/open and /reload", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w)
@@ -50,7 +50,7 @@ test("r30 b window place: dragged two panes wide, Wuber opens where it was left 
 	T.clean(w)
 end)
 
-test("r30 b window place: dragged one pane wide (Always narrow), Wuber opens where it was left, and again once wide pages are back on", function()
+test("r30 b window place: dragged one pane wide (Always narrow), Wappi opens where it was left, and again once wide pages are back on", function()
 	local w = T.newWorld()
 	local r = T.rider(w)
 	T.settle(w)

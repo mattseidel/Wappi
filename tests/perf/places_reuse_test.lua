@@ -1,4 +1,4 @@
--- From the garage's search (2.7.0): chat place checks (Wuber/Drive/Places.lua) keep the destination's names until the
+-- From the garage's search (2.7.0): chat place checks (Wappi/Drive/Places.lua) keep the destination's names until the
 -- destination or the "Also called" words change, read a public line with the same two tables, count open stations
 -- without listing them, and ask where a crew member stands only when the answer is used. The answers must not change.
 local T = ...

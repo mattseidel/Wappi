@@ -6,7 +6,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local MIA = "mia runner"
 
 local function login(w, saved)
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wappi = { coach = true } } })
 	w:advance(15)
 	local W = c.W
 	W.drivers = W.drivers or {}

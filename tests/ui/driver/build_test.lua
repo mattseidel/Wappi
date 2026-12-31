@@ -83,15 +83,15 @@ test("ui.driver.build: I17 raid controls - the summoner picker's label fits its 
 		local what = wide and "unfolded" or "folded"
 		ok(v.pick:IsVisible(), what .. ": the picker shows")
 		local l = v.pick.label
-		local text = l.wuberText or ""
+		local text = l.wappiText or ""
 		local room = v.pick:GetWidth() - v.pick:GetHeight()
-		local need = T2.MeasureText(text, l.wuberBase or l.wuberPx, l.wuberWeight)
+		local need = T2.MeasureText(text, l.wappiBase or l.wappiPx, l.wappiWeight)
 		ok(need <= room, what .. ": '" .. text .. "' needs " .. need .. " of " .. room)
-		eq(l.wuberPx, l.wuberBase, what .. ": not shrunk")
+		eq(l.wappiPx, l.wappiBase, what .. ": not shrunk")
 		ok(not text:find("...", 1, true), what .. ": no ...")
 		for _, p in ipairs({ v.open, v.pause }) do
-			local need2 = T2.MeasureText(p.label.wuberText or "", p.label.wuberBase or p.label.wuberPx, p.label.wuberWeight)
-			ok(need2 <= p:GetWidth() - p:GetHeight(), what .. ": '" .. tostring(p.label.wuberText) .. "' fits")
+			local need2 = T2.MeasureText(p.label.wappiText or "", p.label.wappiBase or p.label.wappiPx, p.label.wappiWeight)
+			ok(need2 <= p:GetWidth() - p:GetHeight(), what .. ": '" .. tostring(p.label.wappiText) .. "' fits")
 		end
 		T.clean(w)
 	end
@@ -149,13 +149,13 @@ test("ui.driver.build: E3b-03 Close tooltip does not promise riders their summon
 	end
 	ok(DR.IsOpen(), "driver is open")
 	local v = W.Driver.ui.console
-	local tip = v.open.wuberTip
+	local tip = v.open.wappiTip
 	ok(tip, "Open/Close button has a tooltip")
 	local title = type(tip.title) == "function" and tip.title(v.open) or tip.title -- (3.0.0: a button's tooltip is asked with the button)
 	local body = type(tip.text) == "function" and tip.text(v.open) or tip.text
 	eq(title, "Stop driving", "the tooltip starts with the button's word")
 	ok(body:find("Nobody new can join.", 1, true), "says that nobody new can join: " .. tostring(body)) -- (3.0.3: was "Stop taking riders.")
-	ok(not body:find("asks", 1, true), "Wuber does not ask first: " .. tostring(body))
+	ok(not body:find("asks", 1, true), "Wappi does not ask first: " .. tostring(body))
 	ok(body:lower():find("you vanish from the map.", 1, true), "keeps 'you vanish from the map.': " .. tostring(body))
 	ok(not body:find("still get their summon", 1, true), "no false summon promise: " .. tostring(body))
 	v.open:GetScript("OnEnter")(v.open)
@@ -175,7 +175,7 @@ test("ui.driver.build 2.8.2: the German hold-a-name tip wraps whole onto two lin
 	local H = T.H
 	local w = T.newWorld()
 	local c = w:addClient(T.ANITA, { spot = "Undercity", class = "WARLOCK", money = 100000, shards = 12,
-		saved = { Wuber = { coach = true } }, locale = "deDE", languageOn = true })
+		saved = { Wappi = { coach = true } }, locale = "deDE", languageOn = true })
 	T.settle(w)
 	local W, DR = c.W, c.W.Drive
 	local dan = { name = "Dan Rider", key = "dan rider", state = "lead", source = "whisper", at = 0, price = 5000, paid = 0 }
@@ -195,11 +195,11 @@ test("ui.driver.build 2.8.2: the German hold-a-name tip wraps whole onto two lin
 	local v = W.Driver.ui.console
 	local tip = v.coach
 	local german = "Tipp: Halte einen Namen gedrückt (oder klicke auf seinen Knopf Optionen) für mehr."
-	eq(tip.wuberText, german, "the German tip")
+	eq(tip.wappiText, german, "the German tip")
 	ok(tip:IsVisible(), "the tip shows (db.holdTip unset)")
-	local need = W.Theme.MeasureText(german, tip.wuberPx, tip.wuberWeight)
+	local need = W.Theme.MeasureText(german, tip.wappiPx, tip.wappiWeight)
 	ok(need > tip:GetWidth(), "the German tip is longer than one line of its slot: " .. need .. " vs " .. tip:GetWidth())
-	ok(tip.wuberWrapped, "the tip wraps rather than shrinking to the floor and being cut (px " .. tostring(tip.wuberPx) .. ")")
+	ok(tip.wappiWrapped, "the tip wraps rather than shrinking to the floor and being cut (px " .. tostring(tip.wappiPx) .. ")")
 	ok(not H.truncation(tip), "the whole tip fits its two lines")
 	ok(not tip:IsTruncated(), "the game does not cut the tip")
 	local row = v.rows[1]

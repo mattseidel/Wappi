@@ -8,9 +8,9 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local E = assert(loadfile(H.root .. "/tests/layout/engine.lua"))(H)
 
 local function scene(sw, sh, view, narrow)
-	local untag = E.tag({ Wuber = H.ADDONS.Wuber })
+	local untag = E.tag({ Wappi = H.ADDONS.Wappi })
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { screenW = sw, screenH = sh, saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { screenW = sw, screenH = sh, saved = { Wappi = { coach = true } } })
 	c.wide = true -- the harness says "no room" unless the test opts in (tests/ui/fold_test.lua)
 	w:advance(15)
 	local W, UI = c.W, c.W.UI

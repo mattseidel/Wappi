@@ -26,7 +26,7 @@ test("11a: fresh install then second login still shows no coach tip", function()
 	local w1 = T.newWorld()
 	local r1 = T.rider(w1, T.TESTCHAR, { simple = true })
 	openAndWait(w1, r1)
-	local saved = { Wuber = r1.env.WuberDB, WuberChar = r1.env.WuberCharDB }
+	local saved = { Wappi = r1.env.WappiDB, WappiChar = r1.env.WappiCharDB }
 	T.clean(w1)
 
 	local w2 = T.newWorld()
@@ -38,10 +38,10 @@ test("11a: fresh install then second login still shows no coach tip", function()
 	T.clean(w2)
 end)
 
-test("11a: the guide an older Wuber had not finished (coach = false) does not come by itself either; the saved value stays", function()
+test("11a: the guide an older Wappi had not finished (coach = false) does not come by itself either; the saved value stays", function()
 	for _, coach in ipairs({ "false", "true" }) do
 		local w = T.newWorld()
-		local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = coach == "true" } } })
+		local r = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = coach == "true" } } })
 		openAndWait(w, r)
 		w:advance(20)
 		eq(tostring(r.W.db.coach), coach, "the saved value is kept")
@@ -51,7 +51,7 @@ test("11a: the guide an older Wuber had not finished (coach = false) does not co
 	end
 end)
 
-test("11a: Help's Replay plays tip 1 and /wuber tips reaches tips", function()
+test("11a: Help's Replay plays tip 1 and /wappi tips reaches tips", function()
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { simple = true })
 	openAndWait(w, r)
@@ -71,10 +71,10 @@ test("11a: Help's Replay plays tip 1 and /wuber tips reaches tips", function()
 	r.W.UI.EndCoach()
 	w:advance(0.5)
 
-	-- /wuber tips (3.0.0: Help has no row for it any more)
-	r.env.SlashCmdList.WUBER("tips")
+	-- /wappi tips (3.0.0: Help has no row for it any more)
+	r.env.SlashCmdList.WAPPI("tips")
 	w:advance(0.5)
 	local card = r.W.Mod("UI.Tips").Card()
-	ok(card and H.visible(card), "/wuber tips opens the tip card")
+	ok(card and H.visible(card), "/wappi tips opens the tip card")
 	T.clean(w)
 end)

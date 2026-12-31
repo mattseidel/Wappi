@@ -10,7 +10,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function shownBooks(c)
 	local out = {}
 	for _, f in ipairs(c.frames or {}) do
-		if type(f) == "table" and rawget(f, "wuberFX") and f:IsVisible() then out[#out + 1] = f end
+		if type(f) == "table" and rawget(f, "wappiFX") and f:IsVisible() then out[#out + 1] = f end
 	end
 	return out
 end

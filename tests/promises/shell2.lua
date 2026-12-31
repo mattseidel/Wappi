@@ -1,11 +1,11 @@
 -- Promises of the second wave (shell2): CHECK MY GAME, the first-open coach marks step by step, the minimap button's
--- clicks, the share pills, the toast queue, the "A newer Wuber is out" note, the founders' looks, and the Help page.
+-- clicks, the share pills, the toast queue, the "A newer Wappi is out" note, the founders' looks, and the Help page.
 -- Written from what the player was told: Settings > This window > Check my game ("See what your game supports."),
 -- the coach card's own words (TIP n OF 5, Next, Skip tips, Got it, "Settings > Replay tips shows them again"), the
 -- minimap tooltip ("Left-click: open or close. Right-click: your driver console. Shift-right-click: pause or resume
--- driving. Drag: move."), the Update switch's tooltip, "How Wuber finds drivers" (Help) and its footer.
+-- driving. Drag: move."), the Update switch's tooltip, "How Wappi finds drivers" (Help) and its footer.
 -- A stand-in used here: a released build's version number for the update note (this build says "-dev", for which the note
--- is off by design): the check hands its window a plain version at login, as a CurseForge build has.
+-- is off by design): the check hands its window a plain version at login, as a GitHub build has.
 return function(Hunt)
 	local function is(sit, dial, want)
 		local v = sit[dial]
@@ -65,7 +65,7 @@ return function(Hunt)
 					changed = true
 				end
 			end
-			local tc = rawget(env, "WuberTipCard")
+			local tc = rawget(env, "WappiTipCard")
 			if type(tc) == "table" and type(tc.IsShown) == "function" and tc:IsShown() == true then
 				if U.Tips and type(U.Tips.Hide) == "function" then U.Tips.Hide() else tc:Hide() end
 				ctx:advance(0.5)
@@ -117,7 +117,7 @@ return function(Hunt)
 		return nil
 	end
 
-	-- the player opens Wuber (the minimap button's toggle)
+	-- the player opens Wappi (the minimap button's toggle)
 	local function openPhone(ctx)
 		if not shown(ctx) then
 			ctx.W.UI.Toggle(true)
@@ -139,15 +139,15 @@ return function(Hunt)
 	Hunt.promise{
 		id = "check.skipped_not_passed",
 		area = "Check my game",
-		text = "In combat Wuber does not try its request button: /wuber test counts only the checks it ran (one fewer than out of combat) and no check in the list says the request button was tried.",
+		text = "In combat Wappi does not try its request button: /wappi test counts only the checks it ran (one fewer than out of combat) and no check in the list says the request button was tried.",
 		source = "Settings > This window > Check my game (\"See what your game supports.\"); Commands.lua (SelfTest)",
 		kind = "scenario",
 		when = function(sit) return sit.combat == "before" or sit.combat == "after" end,
 		check = function(ctx)
 			if not inCombat(ctx) then ctx:na("not in combat") end
 			local n0 = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber test")
-			ctx:note("type /wuber test in combat")
+			ctx.me:slash("/wappi test")
+			ctx:note("type /wappi test in combat")
 			ctx:advance(0.5)
 			if type(ctx.W.SelfTest) ~= "function" then ctx:cannot("no W.SelfTest") end
 			local okL, list = pcall(ctx.W.SelfTest)
@@ -159,9 +159,9 @@ return function(Hunt)
 			end
 			local l = lastChat(ctx, n0, "checks? ")
 			local said = l and tostring(l):match("(%d+) checks? passed") or (l and tostring(l):match("%d+ of (%d+) checks failed"))
-			if not said then ctx:cannot("/wuber test said no count: " .. tostring(l)) end
+			if not said then ctx:cannot("/wappi test said no count: " .. tostring(l)) end
 			if tonumber(said) ~= #list then
-				ctx:fail("You are in combat, type /wuber test, and the count it says is not the number of checks it ran.", tostring(l) .. " (list has " .. #list .. ")")
+				ctx:fail("You are in combat, type /wappi test, and the count it says is not the number of checks it ran.", tostring(l) .. " (list has " .. #list .. ")")
 			end
 		end,
 	}
@@ -205,7 +205,7 @@ return function(Hunt)
 		id = "check.head_agrees_with_lines",
 		area = "Check my game",
 		text = "Check my game's heading agrees with the list under it: it says everything passed only when no line under it has a cross, and it counts every cross.",
-		source = "Settings > This window > Check my game (heading 'All N checks passed. Your game runs Wuber fully.')",
+		source = "Settings > This window > Check my game (heading 'All N checks passed. Your game runs Wappi fully.')",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
@@ -228,7 +228,7 @@ return function(Hunt)
 					ctx:fail(("Check my game says %d lines need a look and %d lines under it have a cross (%s)."):format(k, crosses, table.concat(names, ", ")), head)
 				end
 			elseif n and crosses > 0 then
-				ctx:fail(("Check my game says \"All %s checks passed. Your game runs Wuber fully.\" and a line under it has a cross (%s)."):format(n, table.concat(names, ", ")), head)
+				ctx:fail(("Check my game says \"All %s checks passed. Your game runs Wappi fully.\" and a line under it has a cross (%s)."):format(n, table.concat(names, ", ")), head)
 			end
 			local p, f = head:match("^(%d+) passed, (%d+) not working")
 			if p and tonumber(f) < crosses then
@@ -241,19 +241,19 @@ return function(Hunt)
 	Hunt.promise{
 		id = "check.test_command_agrees_with_panel",
 		area = "Check my game",
-		text = "/wuber test and Settings' Check my game tell the same story: what the command says failed is what the panel shows with a cross.",
-		source = "Commands.lua header (W.SelfTest feeds Settings' panel and /wuber test)",
+		text = "/wappi test and Settings' Check my game tell the same story: what the command says failed is what the panel shows with a cross.",
+		source = "Commands.lua header (W.SelfTest feeds Settings' panel and /wappi test)",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
 			ctx:advance(10) -- the network channel is joined a few seconds after login: let the game settle first
 			local n0 = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber test")
-			ctx:note("type /wuber test")
+			ctx.me:slash("/wappi test")
+			ctx:note("type /wappi test")
 			ctx:advance(0.5)
 			local say = lastChat(ctx, n0, "checks? ")
-			if not say then ctx:fail("You type /wuber test and nothing is said in chat.") end
+			if not say then ctx:fail("You type /wappi test and nothing is said in chat.") end
 			local st, res = settingsCheck(ctx)
 			-- only the lines W.SelfTest gives (the panel adds the driver's own readiness lines after them)
 			local list = ctx.W.SelfTest()
@@ -265,9 +265,9 @@ return function(Hunt)
 			-- with a crossed driver line the heading reads "All N game checks passed. 1 driver line needs a look"; only the game checks count here
 			local panelAll = (head:find("^All %d+ game checks passed") or head:find("^All %d+ checks passed")) ~= nil
 			if cmdAll ~= panelAll then
-				ctx:fail("/wuber test and the Check my game panel disagree: one says everything passed and the other does not.", tostring(say) .. " / " .. head)
+				ctx:fail("/wappi test and the Check my game panel disagree: one says everything passed and the other does not.", tostring(say) .. " / " .. head)
 			end
-			if cmdN and cmdN ~= fails then ctx:fail("/wuber test says a different number of checks failed than the panel shows.", tostring(say) .. " / " .. head) end
+			if cmdN and cmdN ~= fails then ctx:fail("/wappi test says a different number of checks failed than the panel shows.", tostring(say) .. " / " .. head) end
 		end,
 	}
 
@@ -276,7 +276,7 @@ return function(Hunt)
 	---------------------------------------------------------------------------------------------------------------
 	-- The first-open coach marks, step by step
 	---------------------------------------------------------------------------------------------------------------
-	-- the player opens Wuber for the first time, on Home, with the coach marks not finished, no ride, not in combat
+	-- the player opens Wappi for the first time, on Home, with the coach marks not finished, no ride, not in combat
 	local COACH_WHEN = function(sit)
 		return is(sit, "coach", "not_done") and is(sit, "combat", "no") and is(sit, "ride", "none")
 			and is(sit, "phone", { closed = true, splash = true, home = true })
@@ -320,7 +320,7 @@ return function(Hunt)
 			end
 		end
 		if not b then
-			ctx:fail("You open Wuber for the first time (the first-open tips were never finished) and no tip card with a gold ring shows.",
+			ctx:fail("You open Wappi for the first time (the first-open tips were never finished) and no tip card with a gold ring shows.",
 				"tab " .. tostring(ui(ctx).tab) .. ", screen " .. tostring(ui(ctx).screen) .. "; " .. onScreen(ctx))
 		end
 		return b
@@ -383,7 +383,7 @@ return function(Hunt)
 			end
 			if lastN < 3 then ctx:fail(("The tips stop after TIP %d: the first-open tour is cut short."):format(lastN), table.concat(seen, ",")) end
 			if coachCard(ctx) then ctx:fail("You keep clicking Next and the tips never finish.", table.concat(seen, ",")) end
-			if ctx.W.db.coach ~= true then ctx:fail("You click through every tip to Got it and Wuber does not remember it: the tips are not marked as done.") end
+			if ctx.W.db.coach ~= true then ctx:fail("You click through every tip to Got it and Wappi does not remember it: the tips are not marked as done.") end
 		end,
 	}
 
@@ -410,11 +410,11 @@ return function(Hunt)
 		wasDoneThen(ctx, how)
 		local W = ctx.W
 		-- close and open again
-		if shown(ctx) then W.UI.Toggle(false) ctx:advance(1) ctx:note("close Wuber") end
+		if shown(ctx) then W.UI.Toggle(false) ctx:advance(1) ctx:note("close Wappi") end
 		W.UI.Toggle(true)
 		ctx:advance(5)
-		ctx:note("open Wuber again")
-		if coachCard(ctx) then ctx:fail("You finished the first-open tips, closed Wuber and opened it again, and the tips are back.", onScreen(ctx)) end
+		ctx:note("open Wappi again")
+		if coachCard(ctx) then ctx:fail("You finished the first-open tips, closed Wappi and opened it again, and the tips are back.", onScreen(ctx)) end
 		-- a /reload, then a real logout and login
 		for _, how2 in ipairs({ "reload", "relog" }) do
 			if how2 == "reload" then ctx:reload() else ctx:relog() end
@@ -423,7 +423,7 @@ return function(Hunt)
 			if not shown(ctx) then ctx.W.UI.Toggle(true) end
 			ctx:advance(6)
 			if coachCard(ctx) then
-				ctx:fail(("You finished the first-open tips, did a %s and opened Wuber, and the tips start again."):format(how2 == "reload" and "/reload" or "logout and login"), onScreen(ctx))
+				ctx:fail(("You finished the first-open tips, did a %s and opened Wappi, and the tips start again."):format(how2 == "reload" and "/reload" or "logout and login"), onScreen(ctx))
 			end
 		end
 	end
@@ -431,7 +431,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "coachsteps.skip_is_final",
 		area = "Coach marks",
-		text = "Skip tips ends the first-open tips for good: not when you open Wuber again, not after a /reload, not after you log in again.",
+		text = "Skip tips ends the first-open tips for good: not when you open Wappi again, not after a /reload, not after you log in again.",
 		source = "Coach.lua (done only on Got it or Skip tips); tooltip (Skip tips: Hide these tips. Settings > Replay tips shows them again)",
 		kind = "scenario",
 		when = function(sit) return COACH_WHEN(sit) and sit.session ~= "first" end,
@@ -441,7 +441,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "coachsteps.got_it_is_final",
 		area = "Coach marks",
-		text = "Clicking through to Got it ends the first-open tips for good: not when you open Wuber again, not after a /reload, not after you log in again.",
+		text = "Clicking through to Got it ends the first-open tips for good: not when you open Wappi again, not after a /reload, not after you log in again.",
 		source = "Coach.lua (done only on Got it or Skip tips); Settings > Replay tips again",
 		kind = "scenario",
 		when = function(sit) return COACH_WHEN(sit) and sit.session ~= "first" end,
@@ -451,7 +451,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "coachsteps.closing_is_not_skipping",
 		area = "Coach marks",
-		text = "Closing Wuber half way through the first-open tips does not end them: you only skip them with Skip tips or Got it, so they are there when you open it again.",
+		text = "Closing Wappi half way through the first-open tips does not end them: you only skip them with Skip tips or Got it, so they are there when you open it again.",
 		source = "Coach.lua (a closed window is hidden for now, never done: only Got it / Skip tips finish; review #22)",
 		kind = "scenario",
 		when = COACH_WHEN,
@@ -462,14 +462,14 @@ return function(Hunt)
 			ctx:note("click Next")
 			ctx.me:pressEscape()
 			ctx:advance(1)
-			ctx:note("press Escape (close Wuber)")
+			ctx:note("press Escape (close Wappi)")
 			if shown(ctx) then ctx:na("Escape did not close the phone") end
-			if ctx.W.db.coach == true then ctx:fail("You close Wuber in the middle of the first-open tips and Wuber counts them as finished.") end
+			if ctx.W.db.coach == true then ctx:fail("You close Wappi in the middle of the first-open tips and Wappi counts them as finished.") end
 			ctx.W.UI.Toggle(true)
-			ctx:note("open Wuber again")
+			ctx:note("open Wappi again")
 			local b2
 			waitFor(ctx, function() b2 = coachCard(ctx) return b2 ~= nil end, 8, 0.5)
-			if not b2 then ctx:fail("You close Wuber in the middle of the first-open tips and when you open it again there are no tips.", onScreen(ctx)) end
+			if not b2 then ctx:fail("You close Wappi in the middle of the first-open tips and when you open it again there are no tips.", onScreen(ctx)) end
 		end,
 	}
 
@@ -477,7 +477,7 @@ return function(Hunt)
 	-- The minimap button
 	---------------------------------------------------------------------------------------------------------------
 	local function mmButton(ctx)
-		local b = ctx.me.env.WuberMinimapButton
+		local b = ctx.me.env.WappiMinimapButton
 		if not b then ctx:cannot("no minimap button in this game") end
 		return b
 	end
@@ -487,7 +487,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "minimap.right_click_driver_console",
 		area = "Minimap button",
-		text = "Right-clicking the Wuber button by the minimap opens your driver console, or tells you driving is not available here.",
+		text = "Right-clicking the Wappi button by the minimap opens your driver console, or tells you driving is not available here.",
 		source = "tooltip (Right-click: your driver console.)",
 		kind = "scenario",
 		when = MM_WHEN,
@@ -500,9 +500,9 @@ return function(Hunt)
 			ctx:note("right-click the minimap button")
 			local toast = visibleText(ctx, "Driving isn't available")
 			if toast then return end
-			if not shown(ctx) then ctx:fail("You right-click the Wuber button by the minimap and nothing happens.", onScreen(ctx)) end
+			if not shown(ctx) then ctx:fail("You right-click the Wappi button by the minimap and nothing happens.", onScreen(ctx)) end
 			if ui(ctx).tab ~= "Drive" then
-				ctx:fail("You right-click the Wuber button by the minimap (it says: your driver console) and Wuber opens on the " .. tostring(ui(ctx).tab) .. " tab.", onScreen(ctx))
+				ctx:fail("You right-click the Wappi button by the minimap (it says: your driver console) and Wappi opens on the " .. tostring(ui(ctx).tab) .. " tab.", onScreen(ctx))
 			end
 		end,
 	}
@@ -510,7 +510,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "minimap.shift_right_click_pauses",
 		area = "Minimap button",
-		text = "While you are open as a driver, Shift-right-clicking the Wuber button by the minimap pauses your driving, and doing it again resumes it, each with a note saying so.",
+		text = "While you are open as a driver, Shift-right-clicking the Wappi button by the minimap pauses your driving, and doing it again resumes it, each with a note saying so.",
 		source = "tooltip (Shift-right-click: pause or resume driving.); Minimap.lua toasts 'Paused: no new invites' / 'Resumed: inviting riders again'",
 		kind = "scenario",
 		needs = { role = "warlock" },
@@ -529,23 +529,23 @@ return function(Hunt)
 			ctx:advance(0.8)
 			ctx:note("Shift-right-click the minimap button")
 			if not DR.IsPaused() then
-				ctx:fail("You are open as a driver, Shift-right-click the Wuber button by the minimap (it says: pause or resume driving) and you are not paused.", onScreen(ctx))
+				ctx:fail("You are open as a driver, Shift-right-click the Wappi button by the minimap (it says: pause or resume driving) and you are not paused.", onScreen(ctx))
 			end
-			if not visibleText(ctx, "Paused") then ctx:fail("You Shift-right-click the Wuber button to pause and no note says you are paused.", onScreen(ctx)) end
+			if not visibleText(ctx, "Paused") then ctx:fail("You Shift-right-click the Wappi button to pause and no note says you are paused.", onScreen(ctx)) end
 			ctx:advance(5)
 			ctx.me.mods.shift = true
 			okc, err = pcall(ctx.me.clickOn, ctx.me, b, "RightButton")
 			ctx.me.mods.shift = false
 			ctx:advance(0.8)
 			ctx:note("Shift-right-click the minimap button again")
-			if DR.IsPaused() then ctx:fail("You are paused, Shift-right-click the Wuber button by the minimap again (pause or resume) and you are still paused.", onScreen(ctx)) end
+			if DR.IsPaused() then ctx:fail("You are paused, Shift-right-click the Wappi button by the minimap again (pause or resume) and you are still paused.", onScreen(ctx)) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "minimap.drag_is_remembered",
 		area = "Minimap button",
-		text = "You can drag the Wuber button round the minimap's edge, and it is still where you left it after a /reload.",
+		text = "You can drag the Wappi button round the minimap's edge, and it is still where you left it after a /reload.",
 		source = "tooltip (Drag: move.)",
 		kind = "scenario",
 		when = function(sit) return MM_WHEN(sit) and sit.session ~= "first" end,
@@ -566,62 +566,62 @@ return function(Hunt)
 			dp(b)
 			ctx:note("drag the minimap button to the left of the minimap")
 			local bx = b:GetCenter()
-			if not (bx and bx < mx - 20) then ctx:fail("You drag the Wuber button to the left side of the minimap and it does not follow the mouse.", ("button x %s, minimap x %s"):format(tostring(bx), tostring(mx))) end
+			if not (bx and bx < mx - 20) then ctx:fail("You drag the Wappi button to the left side of the minimap and it does not follow the mouse.", ("button x %s, minimap x %s"):format(tostring(bx), tostring(mx))) end
 			ctx:reload()
 			ctx:advance(2)
 			ctx:note("/reload")
-			local b2 = ctx.me.env.WuberMinimapButton
+			local b2 = ctx.me.env.WappiMinimapButton
 			local MM2 = ctx.me.env.Minimap
 			local mx2 = MM2:GetCenter()
 			local bx2 = b2 and b2:GetCenter()
-			if not (bx2 and bx2 < mx2 - 20) then ctx:fail("You drag the Wuber button to the left side of the minimap, /reload, and it is back where it was.", ("button x %s, minimap x %s"):format(tostring(bx2), tostring(mx2))) end
+			if not (bx2 and bx2 < mx2 - 20) then ctx:fail("You drag the Wappi button to the left side of the minimap, /reload, and it is back where it was.", ("button x %s, minimap x %s"):format(tostring(bx2), tostring(mx2))) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "minimap.visible_follows_switch",
 		area = "Minimap button",
-		text = "The Wuber button by the minimap is there unless you turned the Minimap button switch off, and it is still hidden or shown that way after a /reload or a new login.",
-		source = "Settings > Map > Minimap button (\"Shows the Wuber button by the minimap\"); /wuber minimap",
+		text = "The Wappi button by the minimap is there unless you turned the Minimap button switch off, and it is still hidden or shown that way after a /reload or a new login.",
+		source = "Settings > Map > Minimap button (\"Shows the Wappi button by the minimap\"); /wappi minimap",
 		kind = "always",
 		check = function(ctx)
-			local b = ctx.me.env.WuberMinimapButton
+			local b = ctx.me.env.WappiMinimapButton
 			if not b then return end
 			local db = ctx.W.db
 			if type(db) ~= "table" then return end
 			local hidden = db.minimapHidden == true
 			local up = ctx:visible(b)
-			if hidden and up then ctx:fail("The Minimap button switch is off and the Wuber button is still by the minimap.") end
-			if not hidden and not up then ctx:fail("The Minimap button switch is on and there is no Wuber button by the minimap.") end
+			if hidden and up then ctx:fail("The Minimap button switch is off and the Wappi button is still by the minimap.") end
+			if not hidden and not up then ctx:fail("The Minimap button switch is on and there is no Wappi button by the minimap.") end
 		end,
 	}
 
 
 	---------------------------------------------------------------------------------------------------------------
-	-- "A newer Wuber is out"
+	-- "A newer Wappi is out"
 	---------------------------------------------------------------------------------------------------------------
 	local FOUNDER = "Anita Lift"
-	local NOTE_PAT = "is out%. Get it on CurseForge"
+	local NOTE_PAT = "is out%. Get it on GitHub"
 
 	-- a released build (a plain number: the dev build the author tests with is silent by design)
-	local REL = Hunt.version() -- this Wuber's own version (not a number written here), so a release never makes these stale
-	local NEWV = Hunt.newerThan(REL) -- what another player's newer Wuber says
+	local REL = Hunt.version() -- this Wappi's own version (not a number written here), so a release never makes these stale
+	local NEWV = Hunt.newerThan(REL) -- what another player's newer Wappi says
 	local function released(ctx) ctx.clientOpts.version = REL end
 
 	local UPD_WHEN = function(sit)
 		return sit.session ~= "first" and is(sit, "combat", "no") and is(sit, "ride", "none") and is(sit, "role", "rider")
 	end
 
-	-- another player's Wuber, on the network, says its version (what a driver's beacon carries)
+	-- another player's Wappi, on the network, says its version (what a driver's beacon carries)
 	local function heard(ctx, from, ver)
 		ctx.w:inject(from, "D~1~Ratchet~1413~500~500~5000~~open~1~0~~" .. ver, "CHANNEL")
-		ctx:note(from .. "'s Wuber says it is version " .. ver)
+		ctx:note(from .. "'s Wappi says it is version " .. ver)
 		ctx:advance(0.5)
 	end
 
 	-- (2.9.19) the note is a line in the own chat window: the first one not read yet (each window has its own chat). A pop-up is none.
 	local function noteUp(ctx)
-		if visibleText(ctx, NOTE_PAT) then ctx:fail("The note that a newer Wuber is out pops up on the screen.", onScreen(ctx)) end
+		if visibleText(ctx, NOTE_PAT) then ctx:fail("The note that a newer Wappi is out pops up on the screen.", onScreen(ctx)) end
 		local me = ctx.me
 		for i = (me.notesRead or 0) + 1, #(me.chatLines or {}) do
 			if me.chatLines[i]:find(NOTE_PAT) then return me.chatLines[i], i end
@@ -647,7 +647,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "update.founders_word_shows_note",
 		area = "Update note",
-		text = "When the founder's Wuber says a newer version is out, a line in your own chat tells you so, with where to get it, within a minute or so of you being idle.",
+		text = "When the founder's Wappi says a newer version is out, a line in your own chat tells you so, with where to get it, within a minute or so of you being idle.",
 		source = "BRIEF11 (the founder's word is enough); Settings > This window > Tell me about updates",
 		kind = "scenario",
 		pre = released,
@@ -659,7 +659,7 @@ return function(Hunt)
 			settled(ctx)
 			heard(ctx, FOUNDER, NEWV)
 			if not waitNote(ctx, 60) then
-				ctx:fail("The founder's Wuber says version " .. NEWV .. " is out, you are idle and have the update note on, and a minute later no note has told you.", onScreen(ctx))
+				ctx:fail("The founder's Wappi says version " .. NEWV .. " is out, you are idle and have the update note on, and a minute later no note has told you.", onScreen(ctx))
 			end
 			if not ctx.lastNote:find(NEWV, 1, true) then ctx:fail("The update note does not name the new version.", tostring(ctx.lastNote)) end
 		end,
@@ -668,7 +668,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "update.one_stranger_is_not_enough",
 		area = "Update note",
-		text = "One ordinary player saying a newer Wuber is out does not make a note, but two different players saying it do.",
+		text = "One ordinary player saying a newer Wappi is out does not make a note, but two different players saying it do.",
 		source = "BRIEF11; Settings > Tell me about updates tooltip (\"the founder's word, or two players'\")",
 		kind = "scenario",
 		pre = released,
@@ -678,7 +678,7 @@ return function(Hunt)
 			if ctx.W.VERSION ~= REL then ctx:cannot("could not give the window a released version number") end
 			settled(ctx)
 			heard(ctx, "Bea Jones", NEWV)
-			if waitNote(ctx, 40) then ctx:fail("One ordinary player says a newer Wuber is out and you are already told.", tostring(ctx.lastNote)) end
+			if waitNote(ctx, 40) then ctx:fail("One ordinary player says a newer Wappi is out and you are already told.", tostring(ctx.lastNote)) end
 			heard(ctx, "Cal Brown", NEWV)
 			if not waitNote(ctx, 60) then
 				ctx:fail("Two different players say version " .. NEWV .. " is out, you are idle with the note on, and a minute later no note has told you.", onScreen(ctx))
@@ -689,7 +689,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "update.switch_off_is_silent",
 		area = "Update note",
-		text = "With Tell me about updates switched off you are never told a newer Wuber is out, even when the founder says so.",
+		text = "With Tell me about updates switched off you are never told a newer Wappi is out, even when the founder says so.",
 		source = "Settings > This window > Tell me about updates",
 		kind = "scenario",
 		pre = released,
@@ -701,7 +701,7 @@ return function(Hunt)
 			if ctx.W.db.updateNotes ~= false then ctx:na("the switch is not off") end
 			settled(ctx)
 			heard(ctx, FOUNDER, NEWV)
-			if waitNote(ctx, 60) then ctx:fail("You switched Tell me about updates off and the founder says a newer Wuber is out: a note tells you anyway.", tostring(ctx.lastNote)) end
+			if waitNote(ctx, 60) then ctx:fail("You switched Tell me about updates off and the founder says a newer Wappi is out: a note tells you anyway.", tostring(ctx.lastNote)) end
 		end,
 	}
 
@@ -723,11 +723,11 @@ return function(Hunt)
 			-- r51 (HUNT F005): off the founders' ruleset one player's word is not trusted (Net/Update.lua NEED = 2),
 			-- so a second player is heard too; on the founders' realm the founder alone was already enough.
 			heard(ctx, "Bea Jones", NEWV)
-			if waitNote(ctx, 40) then ctx:fail("You are in a fight and the note that a newer Wuber is out comes in the middle of it.", tostring(ctx.lastNote)) end
+			if waitNote(ctx, 40) then ctx:fail("You are in a fight and the note that a newer Wappi is out comes in the middle of it.", tostring(ctx.lastNote)) end
 			ctx.w:leaveCombat(ctx.me)
 			ctx:note("the fight ends")
 			if not waitNote(ctx, 60) then
-				ctx:fail("A newer Wuber was announced during a fight; the fight is over for a minute and you were never told.", onScreen(ctx))
+				ctx:fail("A newer Wappi was announced during a fight; the fight is over for a minute and you were never told.", onScreen(ctx))
 			end
 		end,
 	}
@@ -750,19 +750,19 @@ return function(Hunt)
 			heard(ctx, FOUNDER, NEWV)
 			heard(ctx, "Bea Jones", NEWV)
 			heard(ctx, "Cal Brown", NEWV)
-			if waitNote(ctx, 90) then ctx:fail("The note that a newer Wuber is out has shown, and it comes up again in the same session.", tostring(ctx.lastNote)) end
+			if waitNote(ctx, 90) then ctx:fail("The note that a newer Wappi is out has shown, and it comes up again in the same session.", tostring(ctx.lastNote)) end
 			ctx:relog()
 			ctx:note("log out and in again the same day, still on the old version")
 			settled(ctx, 3)
-			if waitNote(ctx, 60) then ctx:fail("You were told of the newer Wuber today and are told again after logging in.", tostring(ctx.lastNote)) end
+			if waitNote(ctx, 60) then ctx:fail("You were told of the newer Wappi today and are told again after logging in.", tostring(ctx.lastNote)) end
 			local n = ctx.W.db.newer
-			if not (n and n.told and n.told.at) then ctx:fail("Wuber did not write down that it told you today.", onScreen(ctx)) end
+			if not (n and n.told and n.told.at) then ctx:fail("Wappi did not write down that it told you today.", onScreen(ctx)) end
 			n.told.at = n.told.at - 86400
 			ctx:relog()
 			ctx:note("log in again a day later")
 			settled(ctx, 3)
 			if not waitNote(ctx, 90) then
-				ctx:fail("You still have the old Wuber after logging in again and no note tells you a newer one is out.", onScreen(ctx))
+				ctx:fail("You still have the old Wappi after logging in again and no note tells you a newer one is out.", onScreen(ctx))
 			end
 		end,
 	}
@@ -770,7 +770,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "update.click_shows_the_address",
 		area = "Update note",
-		text = "The newer-version line names CurseForge, and Help shows the address there and how to turn the line off.",
+		text = "The newer-version line names GitHub, and Help shows the address there and how to turn the line off.",
 		source = "Net.Update (the line's words); UI.Settings.Panel (Help, the address box and its note)",
 		kind = "scenario",
 		pre = released,
@@ -787,15 +787,15 @@ return function(Hunt)
 			ctx:advance(2)
 			ctx:note("open Help at the address")
 			if not shown(ctx) or not ui(ctx).settingsOpen then
-				ctx:fail("You open Help at \"Where to get Wuber\" and it does not open.", onScreen(ctx))
+				ctx:fail("You open Help at \"Where to get Wappi\" and it does not open.", onScreen(ctx))
 			end
 			local addr = false
 			for _, t in ipairs(ctx.me:findText("curseforge", true, true)) do addr = true end
 			if not addr then
 				for _, t in ipairs(ctx:texts()) do if t:find("curseforge", 1, true) then addr = true end end
 			end
-			if not addr then ctx:fail("Help at \"Where to get Wuber\" shows no CurseForge address.", onScreen(ctx)) end
-			if #ctx.me:findText("/wuber updates off", false, true) == 0 then ctx:fail("Help does not say how to turn the line about newer versions off.", onScreen(ctx)) end
+			if not addr then ctx:fail("Help at \"Where to get Wappi\" shows no GitHub address.", onScreen(ctx)) end
+			if #ctx.me:findText("/wappi updates off", false, true) == 0 then ctx:fail("Help does not say how to turn the line about newer versions off.", onScreen(ctx)) end
 		end,
 	}
 
@@ -831,23 +831,23 @@ return function(Hunt)
 				if toastTexts(ctx, text) == 0 then ctx:fail(("A note of kind %s is sent and it never shows."):format(kind), onScreen(ctx)) end
 				ctx:advance(11.5)
 				if toastTexts(ctx, text) > 0 then ctx:fail(("A note of kind %s is still on screen 12 seconds after it came."):format(kind), onScreen(ctx)) end
-				if UI.ToastShowing() then ctx:fail(("A note of kind %s is gone from the screen and Wuber still counts a note as showing."):format(kind)) end
+				if UI.ToastShowing() then ctx:fail(("A note of kind %s is gone from the screen and Wappi still counts a note as showing."):format(kind)) end
 			end
 		end,
 	}
 
 
 	Hunt.promise{
-		id = "toastq.click_opens_wuber",
+		id = "toastq.click_opens_wappi",
 		area = "Toasts",
-		text = "Clicking a pop-up note takes it off the screen and opens Wuber (its tooltip says: Click to open Wuber).",
-		source = "Toasts.lua tooltip (Click to open Wuber.)",
+		text = "Clicking a pop-up note takes it off the screen and opens Wappi (its tooltip says: Click to open Wappi).",
+		source = "Toasts.lua tooltip (Click to open Wappi.)",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = TOAST_WHEN,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			if shown(ctx) then ctx:na("Wuber is already open") end
+			if shown(ctx) then ctx:na("Wappi is already open") end
 			local UI = ctx.W.UI
 			ctx:advance(10)
 			closeCardsInTheWay(ctx)
@@ -859,7 +859,7 @@ return function(Hunt)
 			ctx:advance(1)
 			ctx:note("click the note")
 			if toastTexts(ctx, "Zed says hello.") > 0 then ctx:fail("You click a note and it stays on screen.", onScreen(ctx)) end
-			if not shown(ctx) then ctx:fail("You click a note (its tooltip says: Click to open Wuber) and Wuber does not open.", onScreen(ctx)) end
+			if not shown(ctx) then ctx:fail("You click a note (its tooltip says: Click to open Wappi) and Wappi does not open.", onScreen(ctx)) end
 		end,
 	}
 
@@ -893,7 +893,7 @@ return function(Hunt)
 	---------------------------------------------------------------------------------------------------------------
 	local function sharePill(ctx)
 		local S = ctx.W.UI and ctx.W.UI.Share
-		if not (S and type(S.Target) == "function") then ctx:cannot("this Wuber has no share pills") end
+		if not (S and type(S.Target) == "function") then ctx:cannot("this Wappi has no share pills") end
 		return S, S.Target()
 	end
 
@@ -1090,7 +1090,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "founder.pioneers_dormant_when_empty",
 		area = "Founders",
-		text = "While nobody is named a Pioneer, no Pioneer words, emblems switches or thank-you credits show in Wuber's Settings.",
+		text = "While nobody is named a Pioneer, no Pioneer words, emblems switches or thank-you credits show in Wappi's Settings.",
 		source = "Base.lua (empty lists: nothing shows anywhere); Settings > Map (Pioneer switches only when a Pioneer list names someone)",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") and sit.session ~= "first" end,
@@ -1122,9 +1122,9 @@ return function(Hunt)
 
 
 	---------------------------------------------------------------------------------------------------------------
-	-- The Help page: How Wuber finds drivers
+	-- The Help page: How Wappi finds drivers
 	---------------------------------------------------------------------------------------------------------------
-	local HELP_TITLE = "How Wuber finds drivers"
+	local HELP_TITLE = "How Wappi finds drivers"
 
 	local function helpUp(ctx)
 		local U = ctx.W.UI
@@ -1148,8 +1148,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "help.signal_bars_open_it",
 		area = "Help",
-		text = "Tapping the signal bars at the top of the phone opens How Wuber finds drivers (its tooltip says: Few drivers? Click to see how Wuber finds them).",
-		source = "tooltip (Network: Few drivers? Click to see how Wuber finds them); Phone.lua",
+		text = "Tapping the signal bars at the top of the phone opens How Wappi finds drivers (its tooltip says: Few drivers? Click to see how Wappi finds them).",
+		source = "tooltip (Network: Few drivers? Click to see how Wappi finds them); Phone.lua",
 		kind = "scenario",
 		when = HELP_WHEN,
 		check = function(ctx)
@@ -1160,15 +1160,15 @@ return function(Hunt)
 			ctx.me:clickOn(bars)
 			ctx:advance(1)
 			ctx:note("tap the signal bars")
-			if not helpUp(ctx) then ctx:fail("You tap the signal bars at the top of the phone (Few drivers? Click to see how Wuber finds them) and the help page does not open.", onScreen(ctx)) end
+			if not helpUp(ctx) then ctx:fail("You tap the signal bars at the top of the phone (Few drivers? Click to see how Wappi finds them) and the help page does not open.", onScreen(ctx)) end
 		end,
 	}
 
 	Hunt.promise{
 		id = "help.why_cant_i_see_anyone",
 		area = "Help",
-		text = "With nobody online, Home's Why? link opens How Wuber finds drivers.",
-		source = "Home empty state (f.why.label: \"Why?\"; opens How Wuber finds drivers)",
+		text = "With nobody online, Home's Why? link opens How Wappi finds drivers.",
+		source = "Home empty state (f.why.label: \"Why?\"; opens How Wappi finds drivers)",
 		kind = "scenario",
 		needs = { net = "none", role = "rider" },
 		when = function(sit) return HELP_WHEN(sit) and is(sit, "coach", "done") end,
@@ -1267,7 +1267,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "help.empty_help_not_hidden_by_tip",
 		area = "Help",
-		text = "With nobody online, a tip the player asked for (/wuber tips) does not hide what to do about it: No drivers online, Ping drivers and Why? are on Home once it is closed.",
+		text = "With nobody online, a tip the player asked for (/wappi tips) does not hide what to do about it: No drivers online, Ping drivers and Why? are on Home once it is closed.",
 		source = "Help: If you see nobody (tap Ping drivers); Home empty state (Why?); inferred",
 		kind = "scenario",
 		keepCards = true, -- about the tip card on Home (3.0.0: it comes only when it is asked for)
@@ -1333,36 +1333,36 @@ return function(Hunt)
 	Hunt.promise{
 		id = "switch.minimap_command_both_ways",
 		area = "Switches",
-		text = "Typing /wuber minimap takes the Wuber button off the minimap and says so, and typing it again puts it back and says so.",
-		source = "Settings > Map > Minimap button; /wuber minimap (prints the new state)",
+		text = "Typing /wappi minimap takes the Wappi button off the minimap and says so, and typing it again puts it back and says so.",
+		source = "Settings > Map > Minimap button; /wappi minimap (prints the new state)",
 		kind = "scenario",
 		when = function(sit) return is(sit, "combat", "no") and sit.session ~= "first" end,
 		check = function(ctx)
 			if inCombat(ctx) then ctx:na("in combat") end
-			local b = ctx.me.env.WuberMinimapButton
+			local b = ctx.me.env.WappiMinimapButton
 			if not b then ctx:cannot("no minimap button in this game") end
 			local was = ctx:visible(b)
 			local n0 = #(ctx.me.chatLines or {})
-			ctx.me:slash("/wuber minimap")
+			ctx.me:slash("/wappi minimap")
 			ctx:advance(0.5)
-			ctx:note("type /wuber minimap")
-			if ctx:visible(b) == was then ctx:fail("You type /wuber minimap and the Wuber button by the minimap stays " .. (was and "there" or "hidden") .. ".") end
+			ctx:note("type /wappi minimap")
+			if ctx:visible(b) == was then ctx:fail("You type /wappi minimap and the Wappi button by the minimap stays " .. (was and "there" or "hidden") .. ".") end
 			local say = lastChat(ctx, n0, "Minimap button")
-			if not say then ctx:fail("You type /wuber minimap and chat does not say what happened.") end
+			if not say then ctx:fail("You type /wappi minimap and chat does not say what happened.") end
 			if say:find(was and ": on" or ": off", 1, true) then
-				ctx:fail("You type /wuber minimap, the button " .. (was and "goes" or "comes back") .. " and chat says it is " .. (was and "on" or "off") .. ".", say)
+				ctx:fail("You type /wappi minimap, the button " .. (was and "goes" or "comes back") .. " and chat says it is " .. (was and "on" or "off") .. ".", say)
 			end
-			ctx.me:slash("/wuber minimap")
+			ctx.me:slash("/wappi minimap")
 			ctx:advance(0.5)
-			ctx:note("type /wuber minimap again")
-			if ctx:visible(b) ~= was then ctx:fail("You type /wuber minimap twice and the button is not back as it was.") end
+			ctx:note("type /wappi minimap again")
+			if ctx:visible(b) ~= was then ctx:fail("You type /wappi minimap twice and the button is not back as it was.") end
 		end,
 	}
 
 	Hunt.promise{
 		id = "switch.updates_back_on_brings_the_note",
 		area = "Switches",
-		text = "If you turned Tell me about updates off and a newer Wuber is announced, switching it back on lets the note come.",
+		text = "If you turned Tell me about updates off and a newer Wappi is announced, switching it back on lets the note come.",
 		source = "Net.Update (the setting turned back on: the toast may still come this session)",
 		kind = "scenario",
 		pre = released,
@@ -1380,7 +1380,7 @@ return function(Hunt)
 			clickSwitch(ctx, st, "updateNotes")
 			if ctx.W.db.updateNotes == false then ctx:cannot("the click did not turn the switch on") end
 			if not waitNote(ctx, 60) then
-				ctx:fail("A newer Wuber was announced while Tell me about updates was off; you switch it on and a minute later no note comes.", onScreen(ctx))
+				ctx:fail("A newer Wappi was announced while Tell me about updates was off; you switch it on and a minute later no note comes.", onScreen(ctx))
 			end
 		end,
 	}

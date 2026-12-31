@@ -1,10 +1,10 @@
--- Helpers shared by the Wuber Eats tests (tests/eats/*_test.lua): a Mage client, the Eats files by name, the card.
+-- Helpers shared by the Wappi Eats tests (tests/eats/*_test.lua): a Mage client, the Eats files by name, the card.
 -- Not a test file itself (the folder sweep in tests/run.lua loads only *_test.lua); each test does dofile on it.
 return function(T)
 	local E = {}
 	local H = T.H
 
-	-- every Eats file of Wuber.toc (they load last, Eats first, then its screens), as the TOC spells them
+	-- every Eats file of Wappi.toc (they load last, Eats first, then its screens), as the TOC spells them
 	E.FILES = { "Eats\\Core.lua", "Eats\\Switch.lua", "Eats\\Probe.lua", "Eats\\Items.lua", "Eats\\Net.lua",
 		"Eats\\Mage.lua", "Eats\\Order.lua", "Eats\\Handover.lua", "Eats\\Track.lua", "Eats\\Titles.lua",
 		"Eats\\Advert.lua", "UI\\Eats\\Card.lua", "UI\\Eats\\Console.lua", "UI\\Eats\\Shop.lua",
@@ -39,13 +39,13 @@ return function(T)
 		return card
 	end
 
-	-- (3.0.0) where a player sees Wuber Eats in the window: its tab when that is chosen (the order screen, the Mage's console), else the
+	-- (3.0.0) where a player sees Wappi Eats in the window: its tab when that is chosen (the order screen, the Mage's console), else the
 	-- row on Ride home, or nil
 	function E.home(c)
 		local page = c.W.Mod("UI.Eats.Card").page
 		if page and page.frame:IsVisible() then return page.frame end
 		for _, f in ipairs(c.frames) do
-			if type(rawget(f, "wuberEatsCard")) == "table" and f.wuberEatsCard.onHome then return f.wuberEatsCard end
+			if type(rawget(f, "wappiEatsCard")) == "table" and f.wappiEatsCard.onHome then return f.wappiEatsCard end
 		end
 		return nil
 	end
@@ -58,7 +58,7 @@ return function(T)
 	-- the words of a font string ("" when none), colour codes taken out
 	-- all that a Mage's row in the list says: the name, where they are and what they bring, the fee
 	function E.row(r)
-		local d = r.wuberShown or {}
+		local d = r.wappiShown or {}
 		return (table.concat({ tostring(d.title), tostring(d.sub), tostring(d.price) }, " \194\183 "):gsub("\n", " \194\183 "))
 	end
 	function E.text(fs)
@@ -75,7 +75,7 @@ return function(T)
 		return n, last
 	end
 
-	-- every key of WuberDB (all depths) as "a.b.c"
+	-- every key of WappiDB (all depths) as "a.b.c"
 	function E.keys(db)
 		local out, seen = {}, {}
 		local function walk(t, path)
@@ -97,7 +97,7 @@ return function(T)
 		local keep, took = {}, {}
 		for _, e in ipairs(w.errors) do
 			local s = tostring(e):gsub("\\", "/") -- (the loader names the file as the TOC spells it)
-			if s:find("Wuber/Eats/", 1, true) or s:find("Wuber/UI/Eats/", 1, true) then took[#took + 1] = e else keep[#keep + 1] = e end
+			if s:find("Wappi/Eats/", 1, true) or s:find("Wappi/UI/Eats/", 1, true) then took[#took + 1] = e else keep[#keep + 1] = e end
 		end
 		w.errors = keep
 		return took

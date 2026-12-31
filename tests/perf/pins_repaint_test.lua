@@ -1,4 +1,4 @@
--- World map pins (Wuber/UI/Map/Pins.lua, Paint): a pin painted again with the same look leaves its rim, glow ring, crown,
+-- World map pins (Wappi/UI/Map/Pins.lua, Paint): a pin painted again with the same look leaves its rim, glow ring, crown,
 -- badge, heart and price tag alone, with fewer game calls. What must not change: a pin painted through many states looks
 -- exactly like a pin painted once with the last of them (shown, size, anchors, text, colours), and a pin that was hidden
 -- and shown again turns its ring again. What must change: the calls a steady repaint of 20 pins makes. Daylight UI is on.

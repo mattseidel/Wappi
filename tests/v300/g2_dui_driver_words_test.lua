@@ -114,9 +114,9 @@ test("driver words: a crew member's class in the report is a class word or \"?\"
 	e.app = true
 	DR.peers["dan pike"] = { name = "Dan Pike", version = "3.0.0", class = "Hal Reed owes", shards = 3, at = 0 }
 	local text = W.UI.Bug.Report()
-	ok(text:find("Wuber 3.0.0, ?, 3 shards", 1, true), "said as ?")
+	ok(text:find("Wappi 3.0.0, ?, 3 shards", 1, true), "said as ?")
 	ok(not text:find("owes", 1, true))
 	DR.peers["dan pike"].class = "MAGE"
-	ok(W.UI.Bug.Report():find("Wuber 3.0.0, MAGE, 3 shards", 1, true), "a class as it is")
+	ok(W.UI.Bug.Report():find("Wappi 3.0.0, MAGE, 3 shards", 1, true), "a class as it is")
 	T.clean(w)
 end)

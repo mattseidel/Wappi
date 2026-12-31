@@ -67,7 +67,7 @@ return {
 		{ id = "place", words = { folded = 90 }, title = "a place: every line of time is gold", data = { page = true, walk = { "Thunder Bluff", 7 * MIN, 11 * MIN }, place = "Gadgetzan", gold = true, driver = { price = 20000 } },
 			shows = { "Saves at least %s" } },
 		{ id = "unread", title = "a place on a continent whose flight map was never opened", data = { page = true, place = "Gadgetzan", gold = true, unread = true },
-			shows = { "Open a flight map here once and Wuber can compare flying with a summon." } },
+			shows = { "Open a flight map here once and Wappi can compare flying with a summon." } },
 		{ id = "plain", title = "nothing known about flying: no comparison", data = {}, shows = { "Orgrimmar", "Ratchet" } },
 	},
 }

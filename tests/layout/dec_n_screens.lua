@@ -1,6 +1,6 @@
 -- Layout scenes of the decisions round, group N. Installed by tests/layout/extra_screens.lua at its end (X.install calls
 -- this file's install), so they work alone (--screen settings_sending) and inside a whole sweep.
---   settings_sending    Settings > Riding scrolled to the quiet row "What Wuber sends" (the search's match opened: the
+--   settings_sending    Settings > Riding scrolled to the quiet row "What Wappi sends" (the search's match opened: the
 --                       whole line, wrapped, in its row)
 --   settings_undo       Settings > This window with the toast of a reset up: the longest line "12 settings reset." and
 --                       its Undo button (UI.UndoToast)
@@ -46,14 +46,14 @@ function X.install(L, W)
 	if not (base and type(base.run) == "function" and okr and type(Rows) == "table") then return added end
 	if type(Rows.sendingRow) == "function" then
 		L.PHOTO_SCREENS[#L.PHOTO_SCREENS + 1] = { id = "settings_sending", side = "settings", unfold = true,
-			title = "Settings: Riding, the row \"What Wuber sends\" (found by the search, opened)",
+			title = "Settings: Riding, the row \"What Wappi sends\" (found by the search, opened)",
 			run = function(w)
 				stage(w)
 				local r = base.run(w)
 				if r ~= true then return r end
 				local Find, Panel = w.Mod("UI.Settings.Find"), w.Mod("UI.Settings.Panel")
 				local hit
-				for _, m in ipairs(Find.match(w.L["What Wuber sends"]:lower())) do if m.label == w.L["What Wuber sends"] then hit = m end end
+				for _, m in ipairs(Find.match(w.L["What Wappi sends"]:lower())) do if m.label == w.L["What Wappi sends"] then hit = m end end
 				if not hit then return "the search does not find the row" end
 				Panel.openResult(hit)
 				local st = w.UI.settings
@@ -111,7 +111,7 @@ function X.install(L, W)
 					-- the tour applies the fold after this run: now, so the card is placed beside the phone as it will stand
 					local F = w.UI.Fold
 					if type(F) == "table" and type(F.Apply) == "function" then pcall(F.Apply, true) end
-					-- (with no room beside Wuber's windows the card rightly waits: the shot is then the toast alone)
+					-- (with no room beside Wappi's windows the card rightly waits: the shot is then the toast alone)
 					M.Show("last", WEEK, false)
 					if not undoToast(w) then return "the Undo toast did not show" end
 					return true

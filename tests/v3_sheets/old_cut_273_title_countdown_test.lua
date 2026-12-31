@@ -40,7 +40,7 @@ test("05b: shift card counts down to the next title for 0, 49, 50 and hides at t
 	W.Char().rank = { n = 0, seen = {} }
 	s.update()
 	ok(s.rank:IsShown(), "count 0 shows countdown")
-	eq(plain(s.rank.wuberText), "10 more verified summons to Cabbie", "count 0 text")
+	eq(plain(s.rank.wappiText), "10 more verified summons to Cabbie", "count 0 text")
 	-- (2.9.5) with the slimmer big button the sheet is already taller, to cover the Drive row: it only has to hold the line
 	ok(s.frame.sheetH > topH or topH > 352, "the sheet grows by one line, or was already tall enough: " .. tostring(topH) .. " to " .. tostring(s.frame.sheetH))
 	ok(s.frame.sheetH >= topH, "and never shrinks")
@@ -51,13 +51,13 @@ test("05b: shift card counts down to the next title for 0, 49, 50 and hides at t
 	W.Char().rank = { n = 49, seen = {} }
 	s.update()
 	ok(s.rank:IsShown(), "count 49 shows countdown")
-	eq(plain(s.rank.wuberText), "1 more verified summon to Black Cab", "count 49 singular text")
+	eq(plain(s.rank.wappiText), "1 more verified summon to Black Cab", "count 49 singular text")
 
 	-- Count 50 -> 200 more verified summons to Chauffeur
 	W.Char().rank = { n = 50, seen = {} }
 	s.update()
 	ok(s.rank:IsShown(), "count 50 shows countdown")
-	eq(plain(s.rank.wuberText), "200 more verified summons to Chauffeur", "count 50 text")
+	eq(plain(s.rank.wappiText), "200 more verified summons to Chauffeur", "count 50 text")
 
 	T.clean(w)
 end)
@@ -78,7 +78,7 @@ test("05b: shift card countdown clears tiles and Nice in simple mode and clears 
 	W.Char().rank = { n = 43, seen = {} }
 	s.update()
 	ok(s.rank:IsShown(), "simple mode count 43 shows countdown")
-	eq(plain(s.rank.wuberText), "7 more verified summons to Black Cab", "simple mode count 43 text")
+	eq(plain(s.rank.wappiText), "7 more verified summons to Black Cab", "simple mode count 43 text")
 	ok(s.frame.sheetH >= 302, "simple mode sheet is at least 302 (" .. tostring(s.frame.sheetH) .. ")")
 	ok(s.rank:GetTop() <= s.tiles[1]:GetBottom() - 2, "simple mode countdown sits under row 1 tiles")
 	ok(s.rank:GetBottom() >= s.done:GetTop() + 2, "simple mode countdown clears Nice")

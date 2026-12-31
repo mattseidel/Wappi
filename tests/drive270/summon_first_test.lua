@@ -1,5 +1,5 @@
 -- One Warlock and two clickers: a summon that can go right now goes before the trade of a rider who landed and before any whisper that
--- does not fit beside it, so the queue does not stand still, whatever an older Wuber saved about the next rider (3.0.0). The
+-- does not fit beside it, so the queue does not stand still, whatever an older Wappi saved about the next rider (3.0.0). The
 -- money stays in sight and has its turn while the portal is up. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
@@ -10,11 +10,11 @@ local SPOT, FAR = "Undercity", "Orgrimmar"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Ana drives alone with two clickers; Dan and Eve are in the group and far away. saved: what an older Wuber saved about the next rider.
+-- Ana drives alone with two clickers; Dan and Eve are in the group and far away. saved: what an older Wappi saved about the next rider.
 local function setup(saved)
 	local w = H.NewWorld({})
 	w.helperEvents = false -- (recorded in the game: a click on a portal sends no spell event to anybody)
-	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { chars = { [key(ANA)] = {
+	local ana = w:addClient(ANA, { spot = SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { chars = { [key(ANA)] = {
 		crew = { { name = BOB, role = "helper", app = false }, { name = CAM, role = "helper", app = false } }, captain = "", wizard = true } } } } })
 	for _, n in ipairs({ BOB, CAM }) do w:addBot(n, { spot = SPOT, class = "MAGE" }) end
 	for _, n in ipairs({ DAN, EVE }) do w:addBot(n, { spot = FAR, class = "ROGUE", money = 500000 }) end
@@ -30,7 +30,7 @@ end
 
 local function press(c)
 	c.W.Drive.Button.Refresh()
-	return c:clickOn(c.env.WuberDriveButton)
+	return c:clickOn(c.env.WappiDriveButton)
 end
 
 local function clicks(w)
@@ -51,18 +51,18 @@ local function landDan(w, ana, DR)
 	return c
 end
 
--- The trade Wuber opens by itself, with Dan's fare in it (his side accepted or not)
+-- The trade Wappi opens by itself, with Dan's fare in it (his side accepted or not)
 local function danPays(w, ana, DR, accept)
 	local dan = w:player(DAN)
 	for _ = 1, 40 do if dan.trade then break end w:advance(0.25) end
-	ok(dan.trade, "Wuber opened the trade")
+	ok(dan.trade, "Wappi opened the trade")
 	w:typeTradeMoney(dan, 1, 0, 0)
 	if accept then w:tradeAccept(dan) end
 	w:advance(0.1)
 	ok(DR.trade and DR.trade.ready, "the fare is in the window")
 end
 
-test("summon first: a rider landed and has the fare in the window Wuber opened: the next summon is offered first, then their trade", function()
+test("summon first: a rider landed and has the fare in the window Wappi opened: the next summon is offered first, then their trade", function()
 	local w, ana, DR = setup()
 	local c = landDan(w, ana, DR)
 	danPays(w, ana, DR, true)
@@ -81,7 +81,7 @@ test("summon first: a rider landed and has the fare in the window Wuber opened: 
 	press(ana)
 	w:advance(1)
 	eq(c.state, "paid") eq(c.paid, 10000, "paid once, the whole fare")
-	ok(w:player(DAN).group, "Wuber took nobody out of the group")
+	ok(w:player(DAN).group, "Wappi took nobody out of the group")
 	w:advance(1)
 	clicks(w)
 	w:advance(1)

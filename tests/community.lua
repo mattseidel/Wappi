@@ -1,11 +1,11 @@
--- The Wuber community (WoW Communities) as a second transport, the founder's invites,
+-- The Wappi community (WoW Communities) as a second transport, the founder's invites,
 -- no word of it to a player (2.9.22); and the rider's way out of a ride stuck after arriving (W.EndRide,
 -- auto-end, the 2-hour restore rule, no booking to where you already stand).
 -- Loaded by run.lua with its helpers.
 --
 -- The harness gives C_Club to every client of a world made with { clubs = true }
 -- (World:addClub); a community stream's channel crosses the internal realms' channel
--- copies, WuberNet doesn't.
+-- copies, WappiNet doesn't.
 
 local T = ...
 local H, test, eq, ok, list = T.H, T.test, T.eq, T.ok, T.list
@@ -13,7 +13,7 @@ local newWorld, settle, clean, goOnline, msgs, fields = T.newWorld, T.settle, T.
 local openDrive, rideState, openConfirm = T.openDrive, T.rideState, T.openConfirm
 local HAVE_UI = T.HAVE_UI
 
-local ANITA, TESTCHAR, BOB, CAL, ANA = "Anita Lift", "Wuber TestCharacter", "Bob Stone", "Cal Brown", "Ana Smith"
+local ANITA, TESTCHAR, BOB, CAL, ANA = "Anita Lift", "Wappi TestCharacter", "Bob Stone", "Cal Brown", "Ana Smith"
 
 local function client(w, name, o)
 	o = o or {}
@@ -25,17 +25,17 @@ end
 local CLUB = 77
 local COMM = "Community:77:1"
 
--- the author's community: owner Anita Lift, a moderator-only "Wuber" stream listed first, then General
-local function wuberClub(w, members)
+-- the author's community: owner Anita Lift, a moderator-only "Wappi" stream listed first, then General
+local function wappiClub(w, members)
 	local m = { [ANITA] = 1 }
 	for n, role in pairs(members or {}) do m[n] = role end
-	return w:addClub({ id = CLUB, name = "Wuber", members = m, streams = {
-		{ streamId = 2, name = "Wuber", streamType = 3, leadersAndModeratorsOnly = true },
+	return w:addClub({ id = CLUB, name = "Wappi", members = m, streams = {
+		{ streamId = 2, name = "Wappi", streamType = 3, leadersAndModeratorsOnly = true },
 		{ streamId = 1, name = "General", streamType = 0 },
 	} })
 end
 
--- addon messages of a kind sent on the community channel (or on WuberNet)
+-- addon messages of a kind sent on the community channel (or on WappiNet)
 local function onChannel(w, kind, from, cname)
 	local out = {}
 	for _, e in ipairs(msgs(w, kind, from, "CHANNEL")) do
@@ -60,7 +60,7 @@ local function debugLines(c, part)
 	return out
 end
 
--- (2.9.22) the word for it in each language Wuber speaks, lower case where the script has one
+-- (2.9.22) the word for it in each language Wappi speaks, lower case where the script has one
 local WORDS = { enUS = { "communit" }, deDE = { "communit", "gemeinschaft" }, frFR = { "communaut" }, esES = { "comunidad" }, esMX = { "comunidad" },
 	ptBR = { "comunidade" }, ruRU = { "\208\190\208\177\209\137\208\181\209\129\209\130\208\178" }, koKR = { "\236\187\164\235\174\164\235\139\136\237\139\176" },
 	zhCN = { "\231\164\190\229\140\186", "\231\164\190\231\190\164" }, zhTW = { "\231\164\190\231\190\164", "\231\164\190\229\141\128" } }
@@ -81,7 +81,7 @@ local function silent(c, what, lang)
 	for _, f in ipairs(c.widgets) do
 		if type(f) == "table" then
 			if type(f.GetText) == "function" then none(f:GetText() or "", "a text of the window") end
-			local tip = rawget(f, "wuberTip")
+			local tip = rawget(f, "wappiTip")
 			for _, v in pairs(type(tip) == "table" and tip or { tip }) do
 				if type(v) == "string" then none(v, "a tip") end
 			end
@@ -104,18 +104,18 @@ end
 ---------------------------------------------------------------------------
 
 -- SPEC5 community (review #7): the community's stream channel carried no addon messages on
--- Forever (sent, never heard) and cost one of the game's 10 chat channels, so Wuber adds no
+-- Forever (sent, never heard) and cost one of the game's 10 chat channels, so Wappi adds no
 -- channel and sends nothing there; the community's online members are whisper seeds instead
 -- (round6_engine "community (#7)"). The 2.0 transport tests ("over the community channel",
--- "WuberNet isolated -> the community", "failed sends switch it off") were removed with it.
+-- "WappiNet isolated -> the community", "failed sends switch it off") were removed with it.
 test("community: rider and driver on different realm copies find each other through the community's roster", function()
 	local w = newWorld({ clubs = true })
-	wuberClub(w, { [BOB] = 4, [TESTCHAR] = 4 })
+	wappiClub(w, { [BOB] = 4, [TESTCHAR] = 4 })
 	local d = client(w, BOB, { warlock = true, realm = "CAMWOW EU4 Realm 7 PvE" })
 	local r = client(w, TESTCHAR, { copy = "realm5", realm = "CAMWOW EU5 Realm 5 PvE" })
 	settle(w, 25)
 	for _, c in ipairs({ d, r }) do
-		ok(c.W.OnNetwork(), c.player.name .. " on WuberNet")
+		ok(c.W.OnNetwork(), c.player.name .. " on WappiNet")
 		eq(c.W.community.state, "member", c.player.name .. " is in the community")
 		eq(c.W.CommunityIndex(), nil, "no community channel (SPEC5)")
 		eq(c.clubChannelAdds, nil, "no channel added")
@@ -146,16 +146,16 @@ test("community: none in this game, not a member, or no channel number -> no err
 	w:advance(40)
 	eq(r.W.community.state, "none")
 	silent(r, "no clubs in this game")
-	ok(r.W.drivers["bob stone"], "WuberNet as before")
+	ok(r.W.drivers["bob stone"], "WappiNet as before")
 	eq(#d.chatLines + #r.chatLines, 0, "nothing in chat: " .. list(d.chatLines, " / ") .. list(r.chatLines, " / "))
 	if HAVE_UI then
 		openDrive(d)
 		silent(d, "the driver's page")
 	end
 	clean(w)
-	-- communities, but not in Wuber's
+	-- communities, but not in Wappi's
 	w = newWorld({ clubs = true })
-	wuberClub(w)
+	wappiClub(w)
 	w:addClub({ id = 5, name = "Goldshire Fishing", members = { [TESTCHAR] = 1 } })
 	d = client(w, BOB, { warlock = true })
 	r = client(w, TESTCHAR)
@@ -167,7 +167,7 @@ test("community: none in this game, not a member, or no channel number -> no err
 	clean(w)
 	-- a member, but this client gives community streams no channel number
 	w = newWorld({ clubs = true })
-	wuberClub(w, { [BOB] = 4 })
+	wappiClub(w, { [BOB] = 4 })
 	w.noClubChannels = true
 	d = client(w, BOB, { warlock = true })
 	settle(w, 25)
@@ -181,7 +181,7 @@ test("community: none in this game, not a member, or no channel number -> no err
 	clean(w)
 	-- an old client: GetSubscribedClubs raises
 	w = newWorld({ clubs = true })
-	wuberClub(w, { [BOB] = 4 })
+	wappiClub(w, { [BOB] = 4 })
 	d = client(w, BOB, { warlock = true })
 	d.env.C_Club.GetSubscribedClubs = function() error("not in this client") end
 	settle(w, 40)
@@ -191,10 +191,10 @@ end)
 
 test("community: old peers are unaffected (round-one rider and driver, with or without communities)", function()
 	local w = newWorld({ clubs = true })
-	wuberClub(w, { [BOB] = 4, [TESTCHAR] = 4, [ANA] = 4 })
+	wappiClub(w, { [BOB] = 4, [TESTCHAR] = 4, [ANA] = 4 })
 	local d = client(w, BOB, { warlock = true })
-	local old = client(w, TESTCHAR, { addonDirs = { Wuber = H.ADDONS.Wuber1 }, roundOne = true })
-	local oldD = client(w, ANA, { warlock = true, spot = "Crossroads", addonDirs = { Wuber = H.ADDONS.Wuber1 }, roundOne = true })
+	local old = client(w, TESTCHAR, { addonDirs = { Wappi = H.ADDONS.Wappi1 }, roundOne = true })
+	local oldD = client(w, ANA, { warlock = true, spot = "Crossroads", addonDirs = { Wappi = H.ADDONS.Wappi1 }, roundOne = true })
 	local r = client(w, CAL)
 	settle(w, 25)
 	goOnline(d)
@@ -215,7 +215,7 @@ end)
 -- The founder's invites
 ---------------------------------------------------------------------------
 
--- a driver's beacon (as a bot would send it) over WuberNet
+-- a driver's beacon (as a bot would send it) over WappiNet
 local function injectD(w, c, name, faction)
 	local text = c.W.Encode("D", "Ratchet", 1413, 627, 370, 5000, "", "open", 1, 4, faction or "H", "1.2.0")
 	w:inject(name, text, "CHANNEL")
@@ -225,7 +225,7 @@ end
 -- to the Blizzard UI" popup), so the founder's automatic invites are gone. Joining stays.
 test("community: the founder never sends community invites (forbidden in this client), even as owner", function()
 	local w = newWorld({ clubs = true, frameStep = 0.5 })
-	wuberClub(w)
+	wappiClub(w)
 	local f = client(w, ANITA, { warlock = true })
 	settle(w, 25)
 	eq(f.W.community.role, 1, "Anita owns the community")
@@ -246,16 +246,16 @@ end)
 ---------------------------------------------------------------------------
 
 test("community: nothing of it is drawn or printed, invited or not, a member or not, in every language", function()
-	if not HAVE_UI then error("Wuber's UI files are missing") end
+	if not HAVE_UI then error("Wappi's UI files are missing") end
 	for _, lang in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }) do
 		local w = newWorld({ clubs = true, realm = T.H.FOUNDER_REALM })
-		local club = wuberClub(w, { [CAL] = 4 })
+		local club = wappiClub(w, { [CAL] = 4 })
 		local function warlock(name)
 			return w:addClient(name, { spot = "Ratchet", class = "WARLOCK", money = 100000, locale = lang, languageOn = lang ~= "enUS" or nil })
 		end
 		local d, member = warlock(BOB), warlock(CAL)
 		settle(w, 25)
-		eq(d.W.Locale.Active(), lang ~= "enUS", "Wuber speaks " .. lang)
+		eq(d.W.Locale.Active(), lang ~= "enUS", "Wappi speaks " .. lang)
 		eq(member.W.community.state, "member", lang .. ": still found, without a word")
 		for _, c in ipairs({ d, member }) do
 			c.W.Char().wizard = true
@@ -278,7 +278,7 @@ test("community: nothing of it is drawn or printed, invited or not, a member or 
 		w:advance(1)
 		silent(d, lang .. ", invited, Simple", lang)
 		w:advance(60)
-		eq(d.acceptInvitationCalls, nil, lang .. ": the invitation is never taken by Wuber")
+		eq(d.acceptInvitationCalls, nil, lang .. ": the invitation is never taken by Wappi")
 		for k, v in pairs(lang ~= "enUS" and d.W.L or {}) do
 			ok(not wordIn(k, lang) and not wordIn(v, lang), lang .. ": no such text in the language: " .. tostring(k))
 		end
@@ -317,7 +317,7 @@ local function sent(w, kind, from)
 end
 
 test("end ride: the Found screen's End ride finishes an arrived ride, kept as an unpaid trip, nothing to the driver", function()
-	if not HAVE_UI then error("Wuber's UI files are missing") end
+	if not HAVE_UI then error("Wappi's UI files are missing") end
 	local w = newWorld()
 	local d = client(w, ANITA, { warlock = true })
 	local r = client(w, TESTCHAR)
@@ -327,7 +327,7 @@ test("end ride: the Found screen's End ride finishes an arrived ride, kept as an
 	w:advance(2.5)
 	ok(hasText(r, "Pay Anita 1g") or hasText(r, "Go to Anita to pay"), "stuck waiting: " .. list(r:visibleTexts(), "; "))
 	ok(hasText(r, "End ride"), "End ride is offered")
-	ok(r:findText("End ride")[1]:GetParent().wuberTip, "with its tooltip")
+	ok(r:findText("End ride")[1]:GetParent().wappiTip, "with its tooltip")
 	local cs, trips = sent(w, "C", TESTCHAR), #r.W.db.rides
 	r:clickText("End ride")
 	w:advance(1)
@@ -336,7 +336,7 @@ test("end ride: the Found screen's End ride finishes an arrived ride, kept as an
 	w:advance(1)
 	eq(rideState(r), "done", "done")
 	eq(r.W.ride.endedBy, "rider")
-	eq(r.W.ride.unpaid, true, "never paid through Wuber")
+	eq(r.W.ride.unpaid, true, "never paid through Wappi")
 	eq(#r.W.db.rides, trips + 1, "kept as a trip")
 	eq(r.W.db.rides[#r.W.db.rides].unpaid, true, "an unpaid trip")
 	eq(r.W.Stats().spent, 0, "an unpaid trip spends nothing")
@@ -439,7 +439,7 @@ test("end ride: a ride that times out in paying or arrived (no fare seen) is unp
 	w:advance(305)
 	eq(rideState(r), "done", "the paying clock ran out")
 	eq(r.W.ride.doneByTimeout, true, "ended by its clock")
-	eq(r.W.ride.unpaid, true, "never paid through Wuber")
+	eq(r.W.ride.unpaid, true, "never paid through Wappi")
 	eq(#r.W.db.rides, trips + 1, "kept as a trip")
 	eq(r.W.db.rides[#r.W.db.rides].unpaid, true, "an unpaid trip")
 	eq(r.W.Stats().spent, 0, "an unpaid trip spends nothing")

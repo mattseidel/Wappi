@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 for _, how in ipairs({ "Escape", "its icon" }) do
 	test("v300 escape confirm: a window shut with " .. how .. " opens on Home, and the find log hears it once", function()
 		local w = T.newWorld()
-		T.driver(w, T.ANITA, { spot = "Undercity" }):slash("/wuber drive")
+		T.driver(w, T.ANITA, { spot = "Undercity" }):slash("/wappi drive")
 		local c = T.rider(w, "Pat Rider", { screenW = 1920, screenH = 1080 })
 		w:advance(15)
 		local UI, W = c.W.UI, c.W

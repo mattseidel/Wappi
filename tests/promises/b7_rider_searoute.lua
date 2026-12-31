@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Rider.SeaRoute (Wuber/UI/Rider/SeaRoute.lua).
+-- Bug hunt wave 4 promises for UI.Rider.SeaRoute (Wappi/UI/Rider/SeaRoute.lua).
 -- Prefix: b7searoute.
 return function(Hunt)
 	local function sr(ctx)
@@ -11,7 +11,7 @@ return function(Hunt)
 		id = "b7searoute.split_separates_boat_crossing",
 		area = "SeaRoute",
 		text = "SeaRoute.Split separates legs before, at, and after a cross-continent boat leg.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:24-43",
+		source = "Wappi/UI/Rider/SeaRoute.lua:24-43",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)
@@ -31,7 +31,7 @@ return function(Hunt)
 		id = "b7searoute.split_recognizes_zeppelin",
 		area = "SeaRoute",
 		text = "SeaRoute.Split labels a cross-continent zeppelin leg with word 'zeppelin'.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:30-34",
+		source = "Wappi/UI/Rider/SeaRoute.lua:30-34",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)
@@ -49,7 +49,7 @@ return function(Hunt)
 		id = "b7searoute.split_ignores_same_continent_boat",
 		area = "SeaRoute",
 		text = "SeaRoute.Split does not treat a same-continent boat leg as a crossing.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:30",
+		source = "Wappi/UI/Rider/SeaRoute.lua:30",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)
@@ -67,7 +67,7 @@ return function(Hunt)
 		id = "b7searoute.split_handles_nil_or_empty",
 		area = "SeaRoute",
 		text = "SeaRoute.Split safely returns empty mine/other and nil cross for nil or empty legs.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:24-26",
+		source = "Wappi/UI/Rider/SeaRoute.lua:24-26",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)
@@ -82,7 +82,7 @@ return function(Hunt)
 		id = "b7searoute.arrow_builds_label_and_direction",
 		area = "SeaRoute",
 		text = "SeaRoute.Arrow builds a spec with label 'continues by <kind>' pointing toward the cut edge.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:56-71",
+		source = "Wappi/UI/Rider/SeaRoute.lua:56-71",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)
@@ -101,7 +101,7 @@ return function(Hunt)
 		id = "b7searoute.arrow_enforces_min_gap",
 		area = "SeaRoute",
 		text = "When the cut edge is closer than SeaRoute.GAP, Arrow extends the arrow to at least GAP pixels.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:20,67",
+		source = "Wappi/UI/Rider/SeaRoute.lua:20,67",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)
@@ -119,7 +119,7 @@ return function(Hunt)
 		id = "b7searoute.arrow_returns_nil_without_crossing",
 		area = "SeaRoute",
 		text = "SeaRoute.Arrow returns nil when there is no crossing or the edge is invalid.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:57-59",
+		source = "Wappi/UI/Rider/SeaRoute.lua:57-59",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)
@@ -138,7 +138,7 @@ return function(Hunt)
 		id = "b7searoute.draw_creates_visible_pieces",
 		area = "SeaRoute",
 		text = "SeaRoute.Draw creates and shows the line, arrowheads, and label on the parent frame.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:94-135",
+		source = "Wappi/UI/Rider/SeaRoute.lua:94-135",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)
@@ -159,7 +159,7 @@ return function(Hunt)
 		id = "b7searoute.hide_hides_drawn_pieces",
 		area = "SeaRoute",
 		text = "SeaRoute.Hide hides the home frame, line, arrowheads, and label of a drawn arrow.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:87-92",
+		source = "Wappi/UI/Rider/SeaRoute.lua:87-92",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)
@@ -180,7 +180,7 @@ return function(Hunt)
 		id = "b7searoute.draw_reuses_existing_table",
 		area = "SeaRoute",
 		text = "Passing an earlier Draw result as reuse updates it in place instead of creating a new home frame.",
-		source = "Wuber/UI/Rider/SeaRoute.lua:86,94-105",
+		source = "Wappi/UI/Rider/SeaRoute.lua:86,94-105",
 		kind = "scenario",
 		check = function(ctx)
 			local SR = sr(ctx)

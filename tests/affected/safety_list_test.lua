@@ -4,13 +4,13 @@ local T = ...
 local test, ok, eq, H = T.test, T.ok, T.eq, T.H
 local ROOT = T.dir .. "/.."
 local Sel = dofile(ROOT .. "/tools/affected/select.lua")
-local LUA = os.getenv("WUBER_LUA") or "lua5.1"
+local LUA = os.getenv("WAPPI_LUA") or "lua5.1"
 local WINDOWS = package.config:sub(1, 1) == "\\"
 
 -- the listing of some test files: { part = tests }, { names of pending tests }
 local function listing(parts, root)
 	local cmd = ('"%s" "%s/tests/run.lua" --files=%s'):format(LUA, root or ROOT, table.concat(parts, ","))
-	cmd = WINDOWS and ('"set WUBER_LIST_PARTS=1&&' .. cmd .. ' 2>&1"') or ("WUBER_LIST_PARTS=1 " .. cmd .. " 2>&1")
+	cmd = WINDOWS and ('"set WAPPI_LIST_PARTS=1&&' .. cmd .. ' 2>&1"') or ("WAPPI_LIST_PARTS=1 " .. cmd .. " 2>&1")
 	local p = assert(io.popen(cmd, "r"))
 	local text = p:read("*a")
 	p:close()

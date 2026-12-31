@@ -11,7 +11,7 @@ local function open(loc)
 	H.textMetrics = METRICS
 	local w = T.newWorld()
 	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", class = "PRIEST", screenW = 1365, screenH = 768, locale = loc, languageOn = loc ~= nil,
-		saved = { Wuber = { coach = true, sizeAsked = true, advanced = true, groupFinder = false, heardSellers = false, tipsOn = false } } })
+		saved = { Wappi = { coach = true, sizeAsked = true, advanced = true, groupFinder = false, heardSellers = false, tipsOn = false } } })
 	T.settle(w)
 	w:advance(20)
 	local W = r.W

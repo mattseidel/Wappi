@@ -1,4 +1,4 @@
--- Version 3, UI.Bug: the sheets of Bug report (/wuber bug, improve, netreport) and Send feedback. Mod.Data for every state (the
+-- Version 3, UI.Bug: the sheets of Bug report (/wappi bug, improve, netreport) and Send feedback. Mod.Data for every state (the
 -- window is never built), Mod.Acts, and what the one drawing makes of them. Loaded by tests/run.lua.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -30,7 +30,7 @@ end
 test("v3 sheets data: the bug report: two steps, the text; a tick once it was copied; the Mac has its own key", function()
 	local w, c, _, UI, Mod = start()
 	local d = Mod.Data({ mode = "bug", report = "the text" })
-	eq(d.title, "Bug report") eq(d.step1, "1. Press Ctrl+C") eq(d.step2, "2. Paste it at wuber.io/bug")
+	eq(d.title, "Bug report") eq(d.step1, "1. Press Ctrl+C") eq(d.step2, "2. Paste it at github.com/mattseidel/Wappi/issues")
 	eq(d.report, "the text") eq(d.copied, false)
 	for _, k in ipairs({ "other", "ask", "askTitle", "askTip", "under", "sent", "main" }) do eq(d[k], nil, "nothing else is said: " .. k) end
 	d = Mod.Data({ mode = "bug", report = "the text", copied = true }, d)
@@ -67,15 +67,15 @@ end)
 test("v3 sheets data: Send feedback: off with a reason until something is typed, and the line after it was kept", function()
 	local w, _, _, _, Mod = start()
 	local d = Mod.Data({ mode = "feedback", note = "" })
-	eq(d.title, "Send feedback") eq(d.ask, "What would make Wuber better?") eq(d.step1, nil) eq(d.step2, nil) eq(d.other, nil) eq(d.report, nil) eq(d.sent, nil)
-	has(d.under, "The Wuber Helper sends it after you log out or /reload.")
+	eq(d.title, "Send feedback") eq(d.ask, "What would make Wappi better?") eq(d.step1, nil) eq(d.step2, nil) eq(d.other, nil) eq(d.report, nil) eq(d.sent, nil)
+	has(d.under, "The Wappi Helper sends it after you log out or /reload.")
 	eq(d.main.label, "Send") eq(d.main.off, "Type something first.")
 	d = Mod.Data({ mode = "feedback", note = " \n\t " }, d)
 	ok(d.main.off, "spaces are nothing typed")
 	d = Mod.Data({ mode = "feedback", note = "More maps" }, d)
 	eq(d.main.off, nil) eq(d.main.act, "send") eq(d.main.arg, "More maps")
 	d = Mod.Data({ mode = "feedback", note = "", sent = true }, d)
-	eq(d.sent, "Sent next time the Wuber Helper runs.") ok(d.main.off, "and off again")
+	eq(d.sent, "Sent next time the Wappi Helper runs.") ok(d.main.off, "and off again")
 	d = Mod.Data({ mode = "bug", note = "" }, d)
 	eq(d.ask, nil, "nothing of the other sheet is left") eq(d.sent, nil) eq(d.under, nil)
 	T.clean(w)
@@ -84,13 +84,13 @@ end)
 test("v3 sheets data: the same answer twice, nothing changed and nothing sent", function()
 	local w, c, W, UI, Mod = start(true)
 	W.NetCount("s", "D")
-	local before, db, net = sent(w), dump(c.env.WuberDB), dump(W.net)
+	local before, db, net = sent(w), dump(c.env.WappiDB), dump(W.net)
 	for _, mode in ipairs({ "bug", "feedback" }) do
 		local one = dump(Mod.Data({ mode = mode, note = "x", report = "y" }))
 		eq(dump(Mod.Data({ mode = mode, note = "x", report = "y" })), one, mode .. ": the same again")
 	end
 	eq(UI.Bug.Report(), UI.Bug.Report(), "the text: the same again")
-	eq(sent(w), before, "nothing sent") eq(dump(c.env.WuberDB), db, "nothing saved") eq(dump(W.net), net, "the figures are as they were")
+	eq(sent(w), before, "nothing sent") eq(dump(c.env.WappiDB), db, "nothing saved") eq(dump(W.net), net, "the figures are as they were")
 	T.clean(w)
 end)
 
@@ -101,9 +101,9 @@ end)
 test("v3 sheets acts: send keeps the words, says no to none; the network report counts the drivers heard until now", function()
 	local w, c, W, UI, Mod = start()
 	local yes, why = UI.Act(Mod, "send", "  ")
-	eq(yes, false) eq(why, "empty") eq(#(c.env.WuberDB.feedback or {}), 0)
+	eq(yes, false) eq(why, "empty") eq(#(c.env.WappiDB.feedback or {}), 0)
 	eq(UI.Act(Mod, "send", " More maps "), true)
-	eq(c.env.WuberDB.feedback[1].text, "More maps")
+	eq(c.env.WappiDB.feedback[1].text, "More maps")
 	local n, real = 0, W.NetSample
 	W.NetSample = function() n = n + 1 return real() end
 	UI.Bug.OpenFeedback() eq(n, 0)
@@ -127,11 +127,11 @@ test("v3 sheets: every field of the data is drawn, and drawn again when it chang
 	local function read(f)
 		if f.copy then
 			return { title = f.title:GetText(), step1 = f.step1:GetText(), step2 = f.step2:GetText(), report = f.copy:Text(),
-				copied = f.tick:IsShown() and "Another copied" or "none", reportTitle = f.copy.edit.wuberTip.title(), reportTip = f.copy.edit.wuberTip.text() }
+				copied = f.tick:IsShown() and "Another copied" or "none", reportTitle = f.copy.edit.wappiTip.title(), reportTip = f.copy.edit.wappiTip.text() }
 		end
 		return {
-			title = f.title:GetText(), ask = f.noteLbl:GetText(), askTitle = f.note.edit.wuberTip.title(), under = f.info:GetText(),
-			sent = f.status:GetText(), label = f.main.label:GetText(), askTip = f.note.edit.wuberTip.text(),
+			title = f.title:GetText(), ask = f.noteLbl:GetText(), askTitle = f.note.edit.wappiTip.title(), under = f.info:GetText(),
+			sent = f.status:GetText(), label = f.main.label:GetText(), askTip = f.note.edit.wappiTip.text(),
 		}
 	end
 	local function check(open, frame, fields)
@@ -315,7 +315,7 @@ test("v3 sheets: feedback: Send is off and says why, on once typed, and after it
 	ok(not f.send.inactive, "typed: on")
 	w:advance(1)
 	c:clickOn(f.send)
-	eq(#c.env.WuberDB.feedback, 1, "kept once") eq(f.note:Text(), "") ok(H.visible(f.status), "the line shows")
+	eq(#c.env.WappiDB.feedback, 1, "kept once") eq(f.note:Text(), "") ok(H.visible(f.status), "the line shows")
 	eq(#toasts, 0, "and no toast: " .. tostring(toasts[1]))
 	ok(f.send.inactive, "off again")
 	ok(H.rect(f.card).h > low.h, "the sheet made room for the line")

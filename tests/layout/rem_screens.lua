@@ -12,7 +12,7 @@
 --   settings_merged, settings_merged_big   Advanced, Settings > Driving scrolled to the merged rows (Group size and Chat
 --              channels; then Big button on screen and Alert character)
 --   settings_whispers   Advanced, Settings > Driving scrolled to the two whisper choices (already in a group; paying by
---              mail), each Everyone / Wuber users only / Nobody (2.8.2)
+--              mail), each Everyone / Wappi users only / Nobody (2.8.2)
 -- Every change a scene makes (the mode, the saved rank, the guild answer, the New title card) is put back by a wrapper of
 -- L.PhotoReset, which the tour calls before every screen and at its end (it never calls a scene's hide).
 -- Returns install(L, W): adds the screens, returns the ids it added.

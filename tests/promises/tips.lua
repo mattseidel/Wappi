@@ -1,5 +1,5 @@
 -- Promises about the login tips (owner CORE: the starter set that proves the hunt on the bugs the author hit).
--- Written from what the player was told (Settings > Riding > Login tips: "On: when you open Wuber after logging in,
+-- Written from what the player was told (Settings > Riding > Login tips: "On: when you open Wappi after logging in,
 -- a small tip card shows inside the phone, one tip at a time, each only once", round 26 item 1).
 -- A tip card here is the card showing a tip (its Show me button is up), not the "Tips are off" line.
 return function(Hunt)
@@ -20,7 +20,7 @@ return function(Hunt)
 
 	local function tipsMod(ctx)
 		local m = ctx:mod("UI.Tips")
-		if not (m and type(m.Card) == "function") then ctx:cannot("this Wuber has no login tips (UI.Tips)") end
+		if not (m and type(m.Card) == "function") then ctx:cannot("this Wappi has no login tips (UI.Tips)") end
 		return m
 	end
 
@@ -58,7 +58,7 @@ return function(Hunt)
 		return false
 	end
 
-	-- the player opens Wuber (the minimap button's toggle)
+	-- the player opens Wappi (the minimap button's toggle)
 	local function open(ctx)
 		ctx.W.UI.Toggle(true)
 		ctx:note("open the phone")
@@ -94,7 +94,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "tips.first_open",
 		area = "Tips",
-		text = "The first time you open Wuber after logging in, no tip card comes up, whatever tab the phone opens on; opened directly on Drive (/wuber drive or minimap Drive click) it stays on Drive (HR-1). A tip comes when you ask for one (Help, Show a tip).",
+		text = "The first time you open Wappi after logging in, no tip card comes up, whatever tab the phone opens on; opened directly on Drive (/wappi drive or minimap Drive click) it stays on Drive (HR-1). A tip comes when you ask for one (Help, Show a tip).",
 		source = "3.0.0: no pop-ups; HR-1 (UI/Tips.lua)",
 		kind = "scenario",
 		when = function(sit) return base(sit) and is(sit, "phone", OPENS) end,
@@ -107,10 +107,10 @@ return function(Hunt)
 				local tab = ui(ctx).tab
 				ctx:advance(1)
 				if direct and time == 1 and ui(ctx).tab ~= "Drive" then
-					ctx:fail("You opened Wuber directly on Drive and it did not stay on the Drive tab.", "now on tab " .. tostring(ui(ctx).tab) .. "; " .. onScreen(ctx))
+					ctx:fail("You opened Wappi directly on Drive and it did not stay on the Drive tab.", "now on tab " .. tostring(ui(ctx).tab) .. "; " .. onScreen(ctx))
 				end
 				if waitTip(ctx, Tips, 8) then
-					ctx:fail(("You open Wuber (on %s) and a tip card comes up that you did not ask for."):format(TAB[tab] or tostring(tab)), onScreen(ctx))
+					ctx:fail(("You open Wappi (on %s) and a tip card comes up that you did not ask for."):format(TAB[tab] or tostring(tab)), onScreen(ctx))
 				end
 				ctx.W.UI.Toggle(false)
 				ctx:note("close the phone")
@@ -122,7 +122,7 @@ return function(Hunt)
 	-- Settings > Riding > Login tips: the switch, clicked where it is drawn; true when it now says on
 	local function flip(ctx, want)
 		local UI = ctx.W.UI
-		if type(UI.OpenSettings) ~= "function" then ctx:cannot("no Settings in this Wuber") end
+		if type(UI.OpenSettings) ~= "function" then ctx:cannot("no Settings in this Wappi") end
 		if not ctx.W.UI.settingsOpen and not (ui(ctx).settingsOpen) then UI.OpenSettings("riding") ctx:advance(1) end
 		local st = UI.settings
 		local t = st and st.controls and st.controls.tips
@@ -142,7 +142,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "tips.off_on",
 		area = "Tips",
-		text = "Turning Login tips off and then on again shows a tip the next time you open Wuber.",
+		text = "Turning Login tips off and then on again shows a tip the next time you open Wappi.",
 		source = "round 26 item 1",
 		kind = "scenario",
 		needs = { phone = "closed" },
@@ -166,7 +166,7 @@ return function(Hunt)
 				local function up(f) return type(f) == "table" and type(f.IsShown) == "function" and f:IsShown() == true end
 				local Bird = ctx:mod("UI.Bird")
 				local bird = Bird and type(Bird.Card) == "function" and Bird.Card() or nil
-				if up(ctx.me.env.WuberInFlight) then ctx:na("the mid-flight offer is up first; the tip waits for it (UI.MayOpen)") end
+				if up(ctx.me.env.WappiInFlight) then ctx:na("the mid-flight offer is up first; the tip waits for it (UI.MayOpen)") end
 				if up(bird) then
 					local b = bird.x
 					if not (b and ctx:visible(b)) then ctx:cannot("the Skip the bird card is up and has no x to tap") end
@@ -176,7 +176,7 @@ return function(Hunt)
 					if waitTip(ctx, Tips, 8) then return end
 				end
 			end
-			ctx:fail(("You turn Login tips off and on again in Settings, close Wuber, open it again (on %s) and no tip card shows."):format(
+			ctx:fail(("You turn Login tips off and on again in Settings, close Wappi, open it again (on %s) and no tip card shows."):format(
 				TAB[tab] or tostring(tab)), "now on tab " .. tostring(ui(ctx).tab) .. ", screen " .. tostring(ui(ctx).screen) .. "; " .. onScreen(ctx))
 		end,
 	}
@@ -218,8 +218,8 @@ return function(Hunt)
 			if not phoneShown(ctx) then open(ctx) end
 			local card = waitTip(ctx, Tips, 8)
 			if not card then
-				ctx.me:slash("/wuber tips")
-				ctx:note("/wuber tips")
+				ctx.me:slash("/wappi tips")
+				ctx:note("/wappi tips")
 				card = waitTip(ctx, Tips, 3)
 			end
 			if not card then ctx:cannot("no tip card came up to press Show me on (tips.first_open covers the login tip)") end
@@ -240,7 +240,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "tips.off_none",
 		area = "Tips",
-		text = "With Login tips off, no tip card shows when you open Wuber after logging in.",
+		text = "With Login tips off, no tip card shows when you open Wappi after logging in.",
 		source = "Settings > Riding > Login tips (Off: no tips)",
 		kind = "scenario",
 		needs = { tipsOn = "off" },
@@ -248,18 +248,18 @@ return function(Hunt)
 		check = function(ctx)
 			local Tips = tipsMod(ctx)
 			conditions(ctx, false)
-			if ctx.W.db.tipsOn ~= false then ctx:cannot("the saved tipsOn = false did not reach Wuber") end
+			if ctx.W.db.tipsOn ~= false then ctx:cannot("the saved tipsOn = false did not reach Wappi") end
 			if not phoneShown(ctx) then open(ctx) end
 			for _ = 1, 6 do
 				ctx:advance(1)
 				if tipUp(ctx, Tips) then
-					ctx:fail("Login tips are off, you open Wuber after logging in and a tip card shows.", onScreen(ctx))
+					ctx:fail("Login tips are off, you open Wappi after logging in and a tip card shows.", onScreen(ctx))
 				end
 			end
 		end,
 	}
 	---------------------------------------------------------------------------
-	-- SHELL additions: the coach marks, /wuber tips, Show me targets, never in a ride or a fight,
+	-- SHELL additions: the coach marks, /wappi tips, Show me targets, never in a ride or a fight,
 	-- each tip once.
 	---------------------------------------------------------------------------
 	local function pressAt(ctx, obj)
@@ -273,7 +273,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "tips.coach_marks_first",
 		area = "Tips",
-		text = "The first time you ever open Wuber, short first-open tips (Where to? ...) show inside it, and the login tips wait for them.",
+		text = "The first time you ever open Wappi, short first-open tips (Where to? ...) show inside it, and the login tips wait for them.",
 		source = "Settings > This window > Tips (\"The first-open tips: finding, paying, driving\"); Tips.lua header (never while the coach marks show)",
 		kind = "scenario",
 		needs = { coach = "not_done" },
@@ -309,10 +309,10 @@ return function(Hunt)
 				end
 			end
 			if not coachSeen then
-				ctx:fail("You open Wuber for the very first time and the first-open tips (Where to?) do not show.", onScreen(ctx))
+				ctx:fail("You open Wappi for the very first time and the first-open tips (Where to?) do not show.", onScreen(ctx))
 			end
 			if tipUp(ctx, Tips) then
-				ctx:fail("You open Wuber for the very first time and a login tip shows together with the first-open tips.", onScreen(ctx))
+				ctx:fail("You open Wappi for the very first time and a login tip shows together with the first-open tips.", onScreen(ctx))
 			end
 		end,
 	}
@@ -320,22 +320,22 @@ return function(Hunt)
 	Hunt.promise{
 		id = "tips.help_show_a_tip",
 		area = "Tips",
-		text = "/wuber tips shows a tip card on the Ride tab.",
-		source = "round 26 (Help's Show a tip; 3.0.0: /wuber tips only)", kind = "scenario",
+		text = "/wappi tips shows a tip card on the Ride tab.",
+		source = "round 26 (Help's Show a tip; 3.0.0: /wappi tips only)", kind = "scenario",
 		when = function(sit) return base(sit) end,
 		check = function(ctx)
 			local Tips = tipsMod(ctx)
 			conditions(ctx, false)
-			ctx.me:slash("/wuber tips")
-			ctx:note("/wuber tips")
+			ctx.me:slash("/wappi tips")
+			ctx:note("/wappi tips")
 			local card = waitTip(ctx, Tips, 4)
 			if not card then
 				local okn, nextTip = pcall(Tips.Next)
 				if okn and nextTip == nil and not (ctx.W.db.tipsSeen == nil) then ctx:na("every tip has been seen") end
-				ctx:fail("You type /wuber tips and no tip card shows.", "tab " .. tostring(ui(ctx).tab) .. "; " .. onScreen(ctx))
+				ctx:fail("You type /wappi tips and no tip card shows.", "tab " .. tostring(ui(ctx).tab) .. "; " .. onScreen(ctx))
 			end
 			if ui(ctx).tab ~= "Ride" then
-				ctx:fail("You type /wuber tips and the tip does not show on the Ride tab.", "tab " .. tostring(ui(ctx).tab))
+				ctx:fail("You type /wappi tips and the tip does not show on the Ride tab.", "tab " .. tostring(ui(ctx).tab))
 			end
 		end,
 	}
@@ -343,30 +343,30 @@ return function(Hunt)
 	Hunt.promise{
 		id = "tips.slash_tips",
 		area = "Tips",
-		text = "/wuber tips turns login tips on and shows a tip now; /wuber tips off turns them off and says how to get them back.",
-		source = "Commands.lua header; Settings > Login tips tooltip (\"type /wuber tips to see one now, or /wuber tips off\")", kind = "scenario",
+		text = "/wappi tips turns login tips on and shows a tip now; /wappi tips off turns them off and says how to get them back.",
+		source = "Commands.lua header; Settings > Login tips tooltip (\"type /wappi tips to see one now, or /wappi tips off\")", kind = "scenario",
 		when = function(sit) return base(sit) end,
 		check = function(ctx)
 			local Tips = tipsMod(ctx)
 			conditions(ctx, false)
-			ctx.me:slash("/wuber tips")
+			ctx.me:slash("/wappi tips")
 			ctx:advance(0.5)
-			ctx:note("/wuber tips")
-			if ctx.W.db.tipsOn == false then ctx:fail("You type /wuber tips and login tips stay off.") end
+			ctx:note("/wappi tips")
+			if ctx.W.db.tipsOn == false then ctx:fail("You type /wappi tips and login tips stay off.") end
 			local card = waitTip(ctx, Tips, 4)
 			if not card then
 				local okn, nextTip = pcall(Tips.Next)
 				if okn and nextTip == nil then ctx:na("every tip has been seen") end
-				ctx:fail("You type /wuber tips (nothing else going on) and no tip shows.", onScreen(ctx))
+				ctx:fail("You type /wappi tips (nothing else going on) and no tip shows.", onScreen(ctx))
 			end
 			local n = #ctx.me.chatLines
-			ctx.me:slash("/wuber tips off")
+			ctx.me:slash("/wappi tips off")
 			ctx:advance(0.5)
-			ctx:note("/wuber tips off")
-			if ctx.W.db.tipsOn ~= false then ctx:fail("You type /wuber tips off and login tips stay on.") end
-			if #ctx.me.chatLines == n then ctx:fail("You type /wuber tips off and Wuber says nothing about how to turn them back on.") end
-			if not (ctx.me:said("/wuber tips") or ctx.me:said("Login tips")) then
-				ctx:fail("You type /wuber tips off and the answer does not say how to turn them back on.", tostring(ctx.me.chatLines[#ctx.me.chatLines]))
+			ctx:note("/wappi tips off")
+			if ctx.W.db.tipsOn ~= false then ctx:fail("You type /wappi tips off and login tips stay on.") end
+			if #ctx.me.chatLines == n then ctx:fail("You type /wappi tips off and Wappi says nothing about how to turn them back on.") end
+			if not (ctx.me:said("/wappi tips") or ctx.me:said("Login tips")) then
+				ctx:fail("You type /wappi tips off and the answer does not say how to turn them back on.", tostring(ctx.me.chatLines[#ctx.me.chatLines]))
 			end
 		end,
 	}
@@ -423,7 +423,7 @@ return function(Hunt)
 			for _ = 1, 6 do
 				ctx:advance(1)
 				if tipUp(ctx, Tips) then
-					ctx:fail(ctx.me.player.combat and "You are in a fight, open Wuber, and a tip card shows." or "You have a ride going, open Wuber, and a tip card shows.", onScreen(ctx))
+					ctx:fail(ctx.me.player.combat and "You are in a fight, open Wappi, and a tip card shows." or "You have a ride going, open Wappi, and a tip card shows.", onScreen(ctx))
 				end
 			end
 		end,

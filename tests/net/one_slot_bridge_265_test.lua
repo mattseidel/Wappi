@@ -1,11 +1,11 @@
 -- 2.6.5, the one-slot swap (14 Dec 2026; the rider-bridge grid: 7 of the 10 cells still worse than 2.6.4 were riders with
--- one free channel slot and old or mixed drivers). A rider with room for one Wuber name only, who lists no open driver
+-- one free channel slot and old or mixed drivers). A rider with room for one Wappi name only, who lists no open driver
 -- 15 s after her faction name was joined while a 2.6.4 client was heard on her world in the last 7 days (or she never
--- looked), swaps that one slot to WuberNet. Back to her faction name when no 2.6.4 client was heard for 30 minutes and
--- the 2-minute tail, or she listed nobody on WuberNet for 60 s; then 10 minutes on her faction name before she tries
--- WuberNet again. Never two Wuber names in one slot's room.
+-- looked), swaps that one slot to WappiNet. Back to her faction name when no 2.6.4 client was heard for 30 minutes and
+-- the 2-minute tail, or she listed nobody on WappiNet for 60 s; then 10 minutes on her faction name before she tries
+-- WappiNet again. Never two Wappi names in one slot's room.
 -- 2.9.20, a new rule (the maintainer, 25 Dec 2026): 2.6.4 and older are not looked after any more, so no rider joins
--- WuberNet, for no reason. Until 2.9.19 these tests asked for the opposite. Same scenes: she stays in her faction names, finds
+-- WappiNet, for no reason. Until 2.9.19 these tests asked for the opposite. Same scenes: she stays in her faction names, finds
 -- every driver from 2.6.5 on, and a driver on 2.6.4 only by a whisper to a name she knows.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -49,10 +49,10 @@ local function diag(r)
 	for i = math.max(1, #log - 14), #log do tail[#tail + 1] = log[i] end
 	return string.format(" [role %s, room %s, plan %s, rb %d, looks %d, oldq %d, whispers %d, coldasks %d, usable %s; log: %s]",
 		tostring(st.role), tostring(st.room), table.concat(plan, " "), x.riderBridges or -1, x.oldLooks or -1, x.riderOldQ or -1,
-		x.coldWhispers or -1, x.coldAsks or -1, tostring(chan(r).usable("WuberNet")), table.concat(tail, " | "))
+		x.coldWhispers or -1, x.coldAsks or -1, tostring(chan(r).usable("WappiNet")), table.concat(tail, " | "))
 end
 
--- A 2.6.4 driver: no walk, no slots, WuberNet as her one name (as released), driving with Net's plain beacon.
+-- A 2.6.4 driver: no walk, no slots, WappiNet as her one name (as released), driving with Net's plain beacon.
 local function oldDriver(w, name)
 	local c = w:addClient(name, { spot = "Ratchet", class = "WARLOCK", channelCycle = false, channelSlots = false,
 		version = "2.6.4", lockEngine = true })
@@ -61,15 +61,15 @@ local function oldDriver(w, name)
 	return c
 end
 
--- Watches one rider: the most Wuber names at once, whether WuberNet was ever her LIVE or her place flag.
+-- Watches one rider: the most Wappi names at once, whether WappiNet was ever her LIVE or her place flag.
 local function watch(r)
 	local o = { most = 0, mostNames = "", oldLive = false, oldPlace = false }
 	function o.look()
 		local n, names = ours(r)
 		if n > o.most then o.most, o.mostNames = n, names end
-		if type(r.W.CHANNEL) == "string" and r.W.CHANNEL:lower() == "wubernet" then o.oldLive = true end
-		if slots(r).placeOf("WuberNet") ~= nil then o.oldPlace = true end
-		if inName(r, "WuberNet") then o.onOld = true end
+		if type(r.W.CHANNEL) == "string" and r.W.CHANNEL:lower() == "wappinet" then o.oldLive = true end
+		if slots(r).placeOf("WappiNet") ~= nil then o.oldPlace = true end
+		if inName(r, "WappiNet") then o.onOld = true end
 	end
 	return o
 end
@@ -96,16 +96,16 @@ test("one-slot swap: every driver on 2.6.4: a one-slot rider keeps her slot for 
 	d1.W.SetDriving(true)
 	d2.W.SetDriving(true)
 	w:advance(90)
-	ok(inName(d1, "WuberNet"), "the 2.6.4 driver sits on WuberNet")
+	ok(inName(d1, "WappiNet"), "the 2.6.4 driver sits on WappiNet")
 	local o = watch(r)
 	r.W.UI.Show("home")
 	for _ = 1, 120 do w:advance(0.5) o.look() end
-	ok(not o.onOld, "never on WuberNet (" .. select(2, ours(r)) .. ")" .. diag(r))
+	ok(not o.onOld, "never on WappiNet (" .. select(2, ours(r)) .. ")" .. diag(r))
 	d.W.SetDriving(true)
 	w:advance(10)
 	ok(lists(r, ANITA), "a driver who opens is listed within 10 s" .. diag(r))
-	ok(o.most <= 1, "never two Wuber names in one slot's room (" .. o.most .. ": " .. o.mostNames .. ")")
-	ok(not o.oldPlace, "WuberNet never a place")
+	ok(o.most <= 1, "never two Wappi names in one slot's room (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(not o.oldPlace, "WappiNet never a place")
 	eq(slots(r).status().stats.oneSlotSwaps or 0, 0, "no swap")
 	T.clean(w)
 end)
@@ -126,12 +126,12 @@ test("one-slot swap: only 2.6.5 drivers: a one-slot rider never leaves her facti
 	while w.time - t0 <= 600 do
 		w:advance(1)
 		o.look()
-		if inName(r, "WuberNet") then everOld = true end
+		if inName(r, "WappiNet") then everOld = true end
 		if not firstAt and (lists(r, ANITA) or lists(r, BOB)) then firstAt = w.time - t0 end
 		if r.W.UI.IsShown and not r.W.UI.IsShown() then r.W.UI.Show("home") end
 	end
 	ok(firstAt ~= nil and firstAt <= 15, "she lists a 2.6.5 driver within 15 s (" .. tostring(firstAt) .. ")" .. diag(r))
-	ok(not everOld, "never on WuberNet" .. diag(r))
+	ok(not everOld, "never on WappiNet" .. diag(r))
 	ok(inName(r, r.W.CHANNEL) and chan(r).isName(r.W.CHANNEL), "still in her faction name (" .. select(2, ours(r)) .. ")")
 	eq(slots(r).status().stats.oneSlotSwaps or 0, 0, "no swap")
 	T.clean(w)
@@ -152,15 +152,15 @@ test("one-slot swap: a one-slot rider who lists nobody and heard 2.6.4 lately: n
 		if r.W.UI.IsShown and not r.W.UI.IsShown() then r.W.UI.Show("home") end
 		if not (r.W.CHANNEL and inName(r, r.W.CHANNEL)) then out = out + 1 end
 	end
-	ok(not o.onOld, "never on WuberNet" .. diag(r))
+	ok(not o.onOld, "never on WappiNet" .. diag(r))
 	ok(out <= 15, "in her faction name all the time but for the moment of a walk (" .. out .. " s out)" .. diag(r))
-	ok(o.most <= 1, "never two Wuber names (" .. o.most .. ": " .. o.mostNames .. ")")
-	ok(not o.oldLive, "WuberNet never her LIVE")
+	ok(o.most <= 1, "never two Wappi names (" .. o.most .. ": " .. o.mostNames .. ")")
+	ok(not o.oldLive, "WappiNet never her LIVE")
 	eq(slots(r).status().stats.oneSlotSwaps or 0, 0, "no swap")
 	T.clean(w)
 end)
 
-test("one-slot swap: no 2.6.4 client heard and none anywhere: no try at WuberNet, nor in her next session", function()
+test("one-slot swap: no 2.6.4 client heard and none anywhere: no try at WappiNet, nor in her next session", function()
 	local w = slotsWorld(37)
 	local r = oneSlotRider(w, TESTCHAR)
 	T.settle(w, 40)

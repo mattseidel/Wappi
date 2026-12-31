@@ -6,7 +6,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local ANA, BEA, CAL, DAN, EVE = "Ana Smith", "Bea Jones", "Cal Brown", "Dan Miller", "Eve Moss"
 local LOCKS = { ANA, BEA, CAL }
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
-local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WuberDriveButton) end
+local function press(c) c.W.Drive.Button.Refresh() return c:clickOn(c.env.WappiDriveButton) end
 local function portals(w) local n = 0 for _ in pairs(w.rituals or {}) do n = n + 1 end return n end
 
 -- bots: that many more clickers of the crew at the stone
@@ -16,7 +16,7 @@ local function setup(bots)
 	for _, me in ipairs(LOCKS) do
 		local crew = {}
 		for i, n in ipairs(names) do if n ~= me then crew[#crew + 1] = { name = n, role = i <= 3 and "lock" or "helper", app = i <= 3 } end end
-		cs[#cs + 1] = w:addClient(me, { spot = "Ratchet", class = "WARLOCK", shards = 20, saved = { Wuber = { chars = { [key(me)] = {
+		cs[#cs + 1] = w:addClient(me, { spot = "Ratchet", class = "WARLOCK", shards = 20, saved = { Wappi = { chars = { [key(me)] = {
 			captain = me == ANA and "" or ANA, wizard = true, price = 10000, crew = crew, caster = me == ANA and "-" or nil } } } } })
 	end
 	for i = 4, #names do w:addBot(names[i], { spot = "Ratchet", class = "MAGE" }) end

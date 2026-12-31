@@ -140,7 +140,7 @@ test("957: sellers, priced adverts without buyer word, and non-requests are neve
 		"LF MAGE portal",
 		"Port Undercity",
 		"where can i train portal to uc?",
-		"[Wuber] portal to UC",
+		"[Wappi] portal to UC",
 	}
 	for _, line in ipairs(reject) do
 		eq(DR.PortalAsk(line), nil, "PortalAsk rejects: " .. line)

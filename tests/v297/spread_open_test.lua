@@ -46,7 +46,7 @@ end
 local function firstDriver(w, ds, seed, refused, limit, dir)
 	local name = "Rid" .. string.char(96 + seed) .. " Er"
 	for i = 1, refused do w:disableChannel(chan(ds[1]).Name(i), function(c) return c.player.name == name end) end
-	local r = Swarm.addClient(w, name, { light = true, addonDirs = dir and { Wuber = dir } or nil })
+	local r = Swarm.addClient(w, name, { light = true, addonDirs = dir and { Wappi = dir } or nil })
 	w:advance(40)
 	eq(lists(r), false, "setup: she knows nobody")
 	Swarm.setWindow(r, true)
@@ -68,7 +68,7 @@ local function found(count, soon, dir)
 	for seed = 1, count do
 		local w, ds = crowd(seed, 20)
 		local s, r = firstDriver(w, ds, seed, 3, 60, dir)
-		if dir then ok(r.W.VERSION ~= ds[1].W.VERSION, "setup: the rider's Wuber is an older one: " .. r.W.VERSION) end
+		if dir then ok(r.W.VERSION ~= ds[1].W.VERSION, "setup: the rider's Wappi is an older one: " .. r.W.VERSION) end
 		said[#said + 1] = s and ("%.1f"):format(s) or "never"
 		if not s then never = never + 1 elseif s <= 15 then n = n + 1 end
 		done(w)
@@ -83,7 +83,7 @@ test("297 spread open: the first three names do not let a new rider in: twenty d
 end)
 
 test("297 spread open: a rider with 2.9.30 finds them there too", function()
-	found(6, 4, dofile(T.dir .. "/lib/baseline.lua")(T, { sha = "da365835cc75feee388088e0f3b72cd37177ddc9" }).dir()) -- (the tag v2.9.30)
+	found(6, 4, dofile(T.dir .. "/lib/baseline.lua")(T, { sha = "9a5cd547aff4312ff56c610b094b3e04c046a181" }).dir()) -- (the tag v2.9.30)
 end)
 
 test("297 spread open: one name does not let her in: a driver within ten seconds, no later than without the stops", function()

@@ -3,7 +3,7 @@
 -- once and makes every client added AFTER it play that language: GetLocale, the game's own chat channels
 -- ("Allgemein - Orgrimmar", "Handel - Stadt", "SucheNachGruppe"), the zone and subzone texts and map names
 -- (by uiMapID, which no language changes), flight node names, UnitClass / UnitRace names (male and female),
--- LOCALIZED_CLASS_NAMES_*, the money words (GOLD_AMOUNT ...), the GlobalStrings Wuber reads (ERR_*, JOINED_PARTY
+-- LOCALIZED_CLASS_NAMES_*, the money words (GOLD_AMOUNT ...), the GlobalStrings Wappi reads (ERR_*, JOINED_PARTY
 -- ...), the system lines the fake prints (CHAT_MSG_SYSTEM, UI_INFO_MESSAGE) and the Ritual of Summoning's name.
 -- Realm names are not translated (the game does not). A world with no setLocale is the old English fake.
 --
@@ -92,7 +92,7 @@ return function(H)
 
 	-- the game's channels: English base key -> the zoneChannelID the game gives it (warcraft.wiki.gg
 	-- CHAT_MSG_CHANNEL: 1 General, 2 Trade, 22 LocalDefense; LookingForGroup UNCONFIRMED: 26 as LFG-Bulletin-Board
-	-- reads it, 24 in the wago.tools ChatChannels rows the zhCN data cites). Wuber reads none of them today.
+	-- reads it, 24 in the wago.tools ChatChannels rows the zhCN data cites). Wappi reads none of them today.
 	L.ZONE_CHANNEL_ID = { general = 1, trade = 2, localdefense = 22, lookingforgroup = 26 }
 	local BASE_OF = { General = "general", Trade = "trade", LocalDefense = "localdefense", LookingForGroup = "lookingforgroup",
 		WorldDefense = "worlddefense", Services = "services" }
@@ -288,7 +288,7 @@ return function(H)
 		return w
 	end
 
-	-- the names this run could not translate (a gap in the data, not a Wuber bug)
+	-- the names this run could not translate (a gap in the data, not a Wappi bug)
 	function L.report()
 		local out = {}
 		for loc, set in pairs(L.missing) do

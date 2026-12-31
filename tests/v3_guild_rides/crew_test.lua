@@ -10,17 +10,17 @@ local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 local release = dofile(T.dir .. "/lib/release_dir.lua")(T)
 local DAN, LOCK, BEA, HOME = G.DAN, G.LOCK, G.BEA, G.HOME
 
--- o.ticks: whose setting is on (default Ana's); o.guild: Bea's guild (default none); o.dir: Bea's Wuber; o.own: the two are one player's
+-- o.ticks: whose setting is on (default Ana's); o.guild: Bea's guild (default none); o.dir: Bea's Wappi; o.own: the two are one player's
 -- windows; o.roster "late": Ana's game names nobody yet; o.lead: Bea leads the group
 local function crew(o)
 	o = o or {}
 	local w = H.NewWorld({})
 	local function saved(me, other)
-		return { Wuber = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, bookOwn = o.own and { [G.key(other)] = true } or nil,
+		return { Wappi = { chars = { [G.key(me)] = { crew = { { name = other, role = "lock", app = true } }, bookOwn = o.own and { [G.key(other)] = true } or nil,
 			captain = me == LOCK and "" or LOCK, wizard = true, frontDoor = true, price = G.FARE } } } }
 	end
 	local a = w:addClient(LOCK, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(LOCK, BEA), version = G.VER })
-	local b = w:addClient(BEA, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(BEA, LOCK), addonDirs = o.dir and { Wuber = o.dir } or nil, version = not o.dir and G.VER or nil })
+	local b = w:addClient(BEA, { spot = HOME, class = "WARLOCK", shards = 10, saved = saved(BEA, LOCK), addonDirs = o.dir and { Wappi = o.dir } or nil, version = not o.dir and G.VER or nil })
 	local r
 	if o.whisper then
 		w:addBot(DAN, { spot = G.FAR, class = "MAGE", acceptsInvites = true, money = 1000000 })
@@ -40,7 +40,7 @@ local function crew(o)
 	return s
 end
 
--- Dan books with Ana in Wuber (o.whisper: he whispers her)
+-- Dan books with Ana in Wappi (o.whisper: he whispers her)
 local function comes(s)
 	if s.r then
 		s.w:advance(6)
@@ -135,7 +135,7 @@ for _, own in ipairs({ true, false }) do
 			ride(s)
 			eq(due(s.a), G.FARE, "the fare, in Ana's window")
 			eq(due(s.b), G.FARE, "and in Bea's")
-			eq(s.DR.GuildHouseHint(s.DR.customers[G.key(DAN)]), roster == "loaded" and "Guildie: free with Wuber" or nil, "Ana's row")
+			eq(s.DR.GuildHouseHint(s.DR.customers[G.key(DAN)]), roster == "loaded" and "Guildie: free with Wappi" or nil, "Ana's row")
 			G.leave(s, DAN, 11)
 			eq(s.BD.BlockEntry(G.key(DAN)), nil, "Bea's window does not block")
 			eq(#s.BD.LeftUnpaidList(), 1, "it has the row")
@@ -249,7 +249,7 @@ for _, tag in ipairs({ "v2.9.14", "v2.9.15" }) do for _, own in ipairs({ true, f
 end end
 
 ---------------------------------------------------------------------------
--- A block by the driver's own click stays, whichever Wuber the other window runs
+-- A block by the driver's own click stays, whichever Wappi the other window runs
 ---------------------------------------------------------------------------
 
 for _, tag in ipairs({ "v2.9.14", "v2.9.15" }) do

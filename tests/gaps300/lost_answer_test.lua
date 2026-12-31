@@ -1,5 +1,5 @@
 -- A driver on 2.6.4 whose list reached the rider without her own row (that whisper was lost) is asked once more, by herself, 30 seconds
--- later (Wuber/Net/RingTurn.lua, askOldAgain). Without it the rider waits for the next round, up to a minute, and no other test notices:
+-- later (Wappi/Net/RingTurn.lua, askOldAgain). Without it the rider waits for the next round, up to a minute, and no other test notices:
 -- they allow the full minute, which the round just makes.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

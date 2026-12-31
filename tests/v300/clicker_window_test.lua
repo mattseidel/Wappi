@@ -5,7 +5,7 @@ local test, eq, ok = T.test, T.eq, T.ok
 
 local LOCK, AXE, OAK = "New Lock", "Annika Axe", "Borisa Oak"
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
--- a driver, and two of the crew: Annika with Wuber (a Warrior, or class), Borisa without
+-- a driver, and two of the crew: Annika with Wappi (a Warrior, or class), Borisa without
 local function crew(o)
 	local w = T.newWorld()
 	local function saved(me)
@@ -13,7 +13,7 @@ local function crew(o)
 		for _, c in ipairs({ { LOCK, "lock" }, { AXE, o.class == "WARLOCK" and "lock" or "helper" }, { OAK, "helper" } }) do
 			if c[1] ~= me then list[#list + 1] = { name = c[1], role = c[2], app = c[1] ~= OAK } end
 		end
-		return { Wuber = { chars = { [key(me)] = { crew = list, captain = me ~= LOCK and LOCK or "", wizard = true, welcomed = true } } } }
+		return { Wappi = { chars = { [key(me)] = { crew = list, captain = me ~= LOCK and LOCK or "", wizard = true, welcomed = true } } } }
 	end
 	local d = w:addClient(LOCK, { spot = "Ratchet", class = "WARLOCK", shards = 5, simple = true, saved = saved(LOCK) })
 	local a = w:addClient(AXE, { spot = "Ratchet", class = o.class or "WARRIOR", simple = o.simple ~= false, saved = saved(AXE) })
@@ -27,10 +27,10 @@ local function crew(o)
 	return w, d, a, a.W.Drive
 end
 local function words(a)
-	local b, m = a.env.WuberDriveButton, a.env.WuberDriveMini
+	local b, m = a.env.WappiDriveButton, a.env.WappiDriveMini
 	ok(b and b:IsVisible(), "control: the big button shows")
 	ok(m and m:IsVisible(), "control: with its small window")
-	return b.title.wuberText, b.sub.wuberText, m
+	return b.title.wappiText, b.sub.wappiText, m
 end
 local function shown(m)
 	local out = {}
@@ -45,7 +45,7 @@ test("v300 clicker: the window of somebody who said Yes says wait here, with Sto
 	eq(title, "Wait here")
 	eq(sub, "click the portal when it opens")
 	eq(shown(m), "stop main")
-	eq(m.stop.label.wuberText, "Stop helping")
+	eq(m.stop.label.wappiText, "Stop helping")
 	ok(not m.fuel:IsVisible() and not m.openHeader:IsVisible(), "no shards and no YOU ARE OPEN")
 	-- a rider comes and goes through a whole summon
 	w:addBot("Dan Rider", { spot = "Orgrimmar" })
@@ -54,7 +54,7 @@ test("v300 clicker: the window of somebody who said Yes says wait here, with Sto
 	title = words(a)
 	eq(title, "New Lock summons Dan", "who is summoned")
 	eq(m.rows[1]:IsVisible(), false, "no rider's row to mind in Simple")
-	d:clickOn(d.env.WuberDriveButton)
+	d:clickOn(d.env.WappiDriveButton)
 	w:advance(1)
 	eq(words(a), "CLICK THE PORTAL", "the one thing to do")
 	eq(#w.violations, 0, T.list(w.violations))
@@ -74,7 +74,7 @@ test("v300 clicker: Stop helping asks once more, then leaves the crew; a driver 
 	a:clickOn(m.stop)
 	w:advance(1)
 	eq(DR.IsCaptain(), false, "one click only asks")
-	eq(m.stop.label.wuberText, "Click again to leave")
+	eq(m.stop.label.wappiText, "Click again to leave")
 	a:clickOn(m.stop)
 	w:advance(1)
 	eq(DR.OnlyClicks(), false, "out of the crew")

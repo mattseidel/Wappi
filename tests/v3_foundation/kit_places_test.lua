@@ -8,7 +8,7 @@ local function rider()
 	local w = T.newWorld()
 	local d = T.driver(w, "Mia Runner", { spot = "Ratchet", netOnly = true })
 	T.goOnline(d, { price = 5000 })
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	T.settle(w)
 	return w, c, c.W.UI
 end

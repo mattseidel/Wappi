@@ -1,4 +1,4 @@
--- Promises for maps, pins and routes (Wuber/UI/Map/*.lua, Wuber/UI/Rider/HomeMap.lua, WorldMap.lua, SeaRoute.lua).
+-- Promises for maps, pins and routes (Wappi/UI/Map/*.lua, Wappi/UI/Rider/HomeMap.lua, WorldMap.lua, SeaRoute.lua).
 -- Prefix: b4maps.
 return function(Hunt)
 
@@ -63,7 +63,7 @@ return function(Hunt)
 	end
 
 	local function dismissPopups(ctx)
-		local card = rawget(ctx.me.env, "WuberTipCard")
+		local card = rawget(ctx.me.env, "WappiTipCard")
 		if card and ctx:visible(card) then
 			local dont = card.never or ctx.me:button("Don't show again")
 			if dont and ctx:visible(dont) then
@@ -77,10 +77,10 @@ return function(Hunt)
 	local function atHome(ctx)
 		if not shown(ctx) then
 			if ctx.me.player.combat then ctx:na("in combat: the phone does not open") end
-			ctx.me:slash("/wuber")
-			ctx:note("/wuber")
+			ctx.me:slash("/wappi")
+			ctx:note("/wappi")
 			ctx:advance(0.3)
-			if not shown(ctx) then ctx:cannot("the phone did not open on /wuber") end
+			if not shown(ctx) then ctx:cannot("the phone did not open on /wappi") end
 			ctx:advance(2.2)
 		elseif ui(ctx).splash and ctx:visible(ui(ctx).splash) then
 			ctx:advance(2.2)
@@ -96,7 +96,7 @@ return function(Hunt)
 	end
 
 	local function tipOf(frame)
-		local wt = frame and frame.wuberTip
+		local wt = frame and frame.wappiTip
 		if type(wt) == "table" then return tostring(wt.title or ""), tostring(wt.text or "") end
 		return "", ""
 	end
@@ -108,7 +108,7 @@ return function(Hunt)
 
 	local function worldMod(ctx)
 		local m = ctx:mod("UI.Rider.WorldMap")
-		if not (m and m.cache and m.cache.maps) then ctx:cannot("this Wuber has no World view (UI.Rider.WorldMap)") end
+		if not (m and m.cache and m.cache.maps) then ctx:cannot("this Wappi has no World view (UI.Rider.WorldMap)") end
 		return m
 	end
 
@@ -183,7 +183,7 @@ return function(Hunt)
 		id = "b4maps.world_paused_driver_tooltip",
 		area = "Maps",
 		text = "In the World view, a paused driver still has a pin whose tooltip says paused and 'Click to see this driver.'.",
-		source = "Wuber/UI/Rider/WorldMap.lua:930-997",
+		source = "Wappi/UI/Rider/WorldMap.lua:930-997",
 		kind = "scenario",
 		needs = { fold = "unfolded" },
 		when = function(sit) return WIDE_OK(sit) and sit.net ~= "none" end,
@@ -214,7 +214,7 @@ return function(Hunt)
 		id = "b4maps.world_busy_driver_tooltip",
 		area = "Maps",
 		text = "In the World view, a busy driver has a pin whose tooltip says busy and 'Click to see this driver.'.",
-		source = "Wuber/UI/Rider/WorldMap.lua:930-997",
+		source = "Wappi/UI/Rider/WorldMap.lua:930-997",
 		kind = "scenario",
 		needs = { fold = "unfolded" },
 		when = function(sit) return WIDE_OK(sit) and sit.net ~= "none" end,
@@ -245,7 +245,7 @@ return function(Hunt)
 		id = "b4maps.world_creator_crown_and_gold",
 		area = "Maps",
 		text = "In the World view, a creator driver's pin wears a crown and is tinted gold.",
-		source = "Wuber/UI/Rider/WorldMap.lua:989-1007",
+		source = "Wappi/UI/Rider/WorldMap.lua:989-1007",
 		kind = "scenario",
 		needs = { fold = "unfolded" },
 		when = function(sit) return WIDE_OK(sit) and sit.net ~= "none" end,
@@ -278,7 +278,7 @@ return function(Hunt)
 		id = "b4maps.world_bounty_coin_and_tip",
 		area = "Maps",
 		text = "When you pin a bounty for a place, the World view shows a coin there with a tooltip saying 'Your bounty.' and 'Nothing is paid now.'.",
-		source = "Wuber/UI/Rider/WorldMap.lua:1109-1149",
+		source = "Wappi/UI/Rider/WorldMap.lua:1109-1149",
 		kind = "scenario",
 		needs = { fold = "unfolded" },
 		when = function(sit) return WIDE_OK(sit) and sit.session ~= "first" end,
@@ -321,7 +321,7 @@ return function(Hunt)
 		id = "b4maps.world_bounty_watch_off_hides_demand",
 		area = "Maps",
 		text = "With 'Show what riders want' switched off, other riders' bounties do not appear as coins on the World view.",
-		source = "Wuber/UI/Rider/WorldMap.lua:740-744,1113-1120",
+		source = "Wappi/UI/Rider/WorldMap.lua:740-744,1113-1120",
 		kind = "scenario",
 		needs = { opt_watchBounty = "off", fold = "unfolded" },
 		when = function(sit) return WIDE_OK(sit) and sit.session ~= "first" end,
@@ -349,7 +349,7 @@ return function(Hunt)
 		id = "b4maps.world_flight_master_pins_and_tip",
 		area = "Maps",
 		text = "In the World view, flight masters appear as pins with a tooltip saying 'A flight master.'.",
-		source = "Wuber/UI/Rider/WorldMap.lua:711-724",
+		source = "Wappi/UI/Rider/WorldMap.lua:711-724",
 		kind = "scenario",
 		needs = { fold = "unfolded" },
 		when = function(sit) return WIDE_OK(sit) end,
@@ -378,7 +378,7 @@ return function(Hunt)
 		id = "b4maps.world_group_count_on_pin",
 		area = "Maps",
 		text = "When two open drivers are in the same place, the World view shows one pin there with '2' on it and both drivers in its tooltip.",
-		source = "Wuber/UI/Rider/WorldMap.lua:984-996",
+		source = "Wappi/UI/Rider/WorldMap.lua:984-996",
 		kind = "scenario",
 		needs = { fold = "unfolded", role = "rider" },
 		when = function(sit) return WIDE_OK(sit) and sit.net == "none" end,
@@ -413,7 +413,7 @@ return function(Hunt)
 		id = "b4maps.here_you_pin_opens_drive",
 		area = "Maps",
 		text = "While you are open as a driver in the zone you stand in, Home's map shows your own You pin, and clicking it opens the Drive tab.",
-		source = "Wuber/UI/Rider/HomeMap.lua:209-243",
+		source = "Wappi/UI/Rider/HomeMap.lua:209-243",
 		kind = "scenario",
 		needs = { role = "warlock" },
 		when = function(sit) return WIDE_OK(sit) and sit.session ~= "first" end,
@@ -442,7 +442,7 @@ return function(Hunt)
 		id = "b4maps.here_ride_pill_returns_to_ride",
 		area = "Maps",
 		text = "While a ride is under way and you look at Home, Home's map shows a 'Your ride' pill, and clicking it takes you back to your ride.",
-		source = "Wuber/UI/Rider/HomeMap.lua:119-128,415-425",
+		source = "Wappi/UI/Rider/HomeMap.lua:119-128,415-425",
 		kind = "scenario",
 		when = function(sit)
 			return is(sit, "combat", "no") and is(sit, "session", { login = true, reload = true })
@@ -470,8 +470,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "b4maps.here_offline_chip_shows",
 		area = "Maps",
-		text = "When Wuber cannot send, Home's map shows the 'Can't send' chip.",
-		source = "Wuber/UI/Rider/HomeMap.lua:106-108,431",
+		text = "When Wappi cannot send, Home's map shows the 'Can't send' chip.",
+		source = "Wappi/UI/Rider/HomeMap.lua:106-108,431",
 		kind = "scenario",
 		needs = { net = "none" },
 		when = function(sit) return is(sit, "combat", "no") and is(sit, "ride", "none") end,
@@ -481,17 +481,17 @@ return function(Hunt)
 			local K = ctx:mod("UI.Kit")
 			if K and type(K.onNetwork) == "function" and K.onNetwork() then ctx:na("already on the network") end
 			if not (m.net and ctx:visible(m.net)) then
-				ctx:fail("Wuber is offline from its network, and Home's map does not show the 'Can't send' chip.", onScreen(ctx))
+				ctx:fail("Wappi is offline from its network, and Home's map does not show the 'Can't send' chip.", onScreen(ctx))
 			end
 		end,
 	}
 
-	-- 11. Game's world map: Wuber only pill toggles veil and persists
+	-- 11. Game's world map: Wappi only pill toggles veil and persists
 	Hunt.promise{
-		id = "b4maps.game_map_wuber_only_dims_and_persists",
+		id = "b4maps.game_map_wappi_only_dims_and_persists",
 		area = "Maps",
-		text = "On the game's world map, clicking 'Wuber only' toggles dimming the map so Wuber's pins stand out, and keeps that choice.",
-		source = "Wuber/UI/Map/Map.lua:540-606",
+		text = "On the game's world map, clicking 'Wappi only' toggles dimming the map so Wappi's pins stand out, and keeps that choice.",
+		source = "Wappi/UI/Map/Map.lua:540-606",
 		kind = "scenario",
 		needs = { role = "rider" },
 		when = function(sit) return sit.mapPins ~= "off" and sit.net ~= "none" and is(sit, "combat", "no") and is(sit, "ride", "none") end,
@@ -508,22 +508,22 @@ return function(Hunt)
 			local M = ctx.W.Map
 			local pill = M and M.OnlyPill and M.OnlyPill()
 			if not (pill and ctx:visible(pill)) then
-				ctx:fail("On the game's world map with pins on, the 'Wuber only' pill is not shown.", onScreen(ctx))
+				ctx:fail("On the game's world map with pins on, the 'Wappi only' pill is not shown.", onScreen(ctx))
 			end
 			local before = ctx.W.db and ctx.W.db.mapOnly == true
 			ctx.me:clickOn(pill)
-			ctx:note("click Wuber only")
+			ctx:note("click Wappi only")
 			ctx:advance(0.5)
 			local after = ctx.W.db and ctx.W.db.mapOnly == true
 			if after == before then
-				ctx:fail("Clicking 'Wuber only' on the game's world map did not toggle dimming.", "mapOnly=" .. tostring(after))
+				ctx:fail("Clicking 'Wappi only' on the game's world map did not toggle dimming.", "mapOnly=" .. tostring(after))
 			end
 			local veil = M.Veil and M.Veil()
 			if after and not (veil and ctx:visible(veil)) then
-				ctx:fail("'Wuber only' is on, but the map veil is not visible.", "")
+				ctx:fail("'Wappi only' is on, but the map veil is not visible.", "")
 			end
 			if not after and veil and ctx:visible(veil) then
-				ctx:fail("'Wuber only' is off, but the map veil is still visible.", "")
+				ctx:fail("'Wappi only' is off, but the map veil is still visible.", "")
 			end
 		end,
 	}
@@ -533,7 +533,7 @@ return function(Hunt)
 		id = "b4maps.game_map_pin_tooltip_shows_who_where_price",
 		area = "Maps",
 		text = "On the game's world map, hovering a driver's pin shows who they are, where they go, and their price.",
-		source = "Wuber/UI/Map/Pins.lua:220-271",
+		source = "Wappi/UI/Map/Pins.lua:220-271",
 		kind = "scenario",
 		needs = { role = "rider" },
 		when = function(sit) return sit.mapPins ~= "off" and sit.net ~= "none" and is(sit, "combat", "no") and is(sit, "ride", "none") end,
@@ -559,8 +559,8 @@ return function(Hunt)
 			local Th = ctx.W.Theme
 			local owner = Th and Th.TipOwner and Th.TipOwner()
 			if owner ~= pin then
-				-- Wuber's custom tip card may still have populated texts, or TipOwner might be nil if not shown
-				local tc = rawget(env, "WuberTipPopup")
+				-- Wappi's custom tip card may still have populated texts, or TipOwner might be nil if not shown
+				local tc = rawget(env, "WappiTipPopup")
 				if not (tc and ctx:visible(tc)) then
 					ctx:fail("Hovering a driver's pin on the game's world map showed no tooltip.", tipText)
 				end

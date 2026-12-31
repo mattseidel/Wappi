@@ -177,7 +177,7 @@ test("core.flighttimes: 2.2's Enhanced Flight Map times become own once (flights
 	local at = H.EPOCH + 900
 	local r = T.rider(w, nil, { spot = "Undercity", prepare = function(env)
 		env.EnhancedFlightMapDB = { flightTimes = { n11 = 1 } }
-	end, saved = { Wuber = { flights = {
+	end, saved = { Wappi = { flights = {
 		["H|undercity|tarren mill"] = { t = 140, tat = at, tsrc = "efm" },
 		["H|orgrimmar|crossroads"] = { t = 90, tat = at, tsrc = "shared", tn = 2 },
 	} } } })
@@ -189,12 +189,12 @@ test("core.flighttimes: 2.2's Enhanced Flight Map times become own once (flights
 	eq(select(2, stored(r, "orgrimmar", "crossroads")), "shared", "shared stays shared")
 	eq(W.ReadEFM, nil, "no reader")
 	-- every file of the addon: no EnhancedFlightMapDB; the TOC names no EnhancedFlightMap
-	local toc = T.readFile(T.dir .. "/../Wuber/Wuber.toc")
+	local toc = T.readFile(T.dir .. "/../Wappi/Wappi.toc")
 	ok(toc and not toc:find("EnhancedFlightMap", 1, true), "TOC")
 	local files = 0
 	for line in toc:gmatch("[^\r\n]+") do
 		if line:match("%.lua%s*$") and not line:match("^#") then
-			local src = T.readFile(T.dir .. "/../Wuber/" .. line:gsub("\\", "/"):gsub("%s+$", ""))
+			local src = T.readFile(T.dir .. "/../Wappi/" .. line:gsub("\\", "/"):gsub("%s+$", ""))
 			if src then
 				files = files + 1
 				ok(not src:find("EnhancedFlightMapDB", 1, true), line .. " reads EnhancedFlightMapDB")

@@ -180,7 +180,7 @@ test("gold on its way: a /reload straight after paying: the fare counts", functi
 	local w, cs, r = landed(10000)
 	paysCal(w, cs, r, 1)
 	w:advance(0.5)
-	eq(r.W.ride.paid, nil, "control: Wuber has not seen it go")
+	eq(r.W.ride.paid, nil, "control: Wappi has not seen it go")
 	r = w:reload(r)
 	w:advance(4)
 	eq(r.W.ride and r.W.ride.paid, 10000, "the fare is paid")

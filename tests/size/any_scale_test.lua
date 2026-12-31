@@ -33,7 +33,7 @@ local function client(w, name, class, loc, scale, more)
 	local saved = { coach = true, sizeAsked = true, tipsOn = false, scale = scale, scaleV = 2 }
 	for k, v in pairs(more or {}) do saved[k] = v end
 	local opts = { spot = "Orgrimmar", class = class, money = 100000, shards = 20, allowMissing = not T.HAVE_UI,
-		saved = { Wuber = saved }, screenW = 1920 / 1080 * 1082, screenH = 1082, physW = 1920, physH = 1080 }
+		saved = { Wappi = saved }, screenW = 1920 / 1080 * 1082, screenH = 1082, physW = 1920, physH = 1080 }
 	if loc then
 		w:setLocale(loc)
 		opts.locale = loc
@@ -69,19 +69,19 @@ local function setupProbeOn(w, d, scale, step, wide)
 	local wz = W.Driver.ui.subs.wizard
 	ok(wz and H.visible(wz.frame), "the setup shows")
 	local ui = W.Mod("UI.Kit").ui
-	local out = { hits = {}, text = plain(wz.title:GetText()), winScale = d.env.WuberFrame:GetScale() }
+	local out = { hits = {}, text = plain(wz.title:GetText()), winScale = d.env.WappiFrame:GetScale() }
 	local title = box(wz.title)
 	-- the words' own box: the title's left edge and the width the game draws them at (in the label's units, so times its
 	-- effective scale for screen pixels); two lines: the label's own width
 	local e = wz.title:GetEffectiveScale()
-	local drawn = math.max(W.Theme.MeasureText(wz.title:GetText(), wz.title.wuberPx or 17, wz.title.wuberWeight), wz.title:GetStringWidth() or 0)
-	if wz.title.wuberWrapped then drawn = wz.title:GetWidth() end
+	local drawn = math.max(W.Theme.MeasureText(wz.title:GetText(), wz.title.wappiPx or 17, wz.title.wappiWeight), wz.title:GetStringWidth() or 0)
+	if wz.title.wappiWrapped then drawn = wz.title:GetWidth() end
 	local words = { l = title.l, r = title.l + math.min(drawn, wz.title:GetWidth() + 0.01) * e, b = title.b, t = title.t }
 	-- cut: the layout check's own rule (tests/layout/engine.lua): the game says the string is cut short, or it was laid out
 	-- before its font loaded
 	local okT, isT = pcall(wz.title.IsTruncated, wz.title)
 	local tr = H.truncation(wz.title)
-	if (tr and tr.stale) or (okT and isT and not rawget(wz.title, "wuberEllipsis")) then out.hits[#out.hits + 1] = "the title is cut" end
+	if (tr and tr.stale) or (okT and isT and not rawget(wz.title, "wappiEllipsis")) then out.hits[#out.hits + 1] = "the title is cut" end
 	-- (3.0.0: one page, so no step dots: what stands beside the title is the way back and the window's own buttons)
 	local frame, beside = box(wz.frame), 0
 	for name, b in pairs({ x = ui.close, cog = ui.gear, fold = ui.phone and ui.phone.fold, back = wz.back }) do
@@ -144,7 +144,7 @@ local function labelAt(scale, size)
 	local W = r.W
 	W.UI.Toggle(true)
 	w:advance(3)
-	local win = r.env.WuberFrame
+	local win = r.env.WappiFrame
 	ok(math.abs(win:GetScale() - scale) < 0.001, "the window is drawn at " .. scale)
 	local fs = W.Theme.Text(win, size, "white", "LEFT", "bold")
 	fs:SetPoint("TOPLEFT", win, "TOPLEFT", 20, -80)
@@ -163,7 +163,7 @@ test("any size: T.FitWidth is the game's width at the window's own size, not the
 				r.W.db.scale = scale
 				r.W.Fire("SETTINGS", "scale")
 				w:advance(0.5)
-				ok(math.abs(r.env.WuberFrame:GetScale() - scale) < 0.001, "the window is drawn at " .. scale)
+				ok(math.abs(r.env.WappiFrame:GetScale() - scale) < 0.001, "the window is drawn at " .. scale)
 			end
 			for _, words in ipairs(WORDS) do
 				fs:SetWidth(400)
@@ -172,7 +172,7 @@ test("any size: T.FitWidth is the game's width at the window's own size, not the
 				ok(game > 0, "the game measures '" .. words .. "'")
 				-- for the label itself, for words measured before any label has them (`at`: a frame of the window), and for words
 				-- measured with no frame named at all (the phone's window is the size they are for)
-				for how, got in pairs({ label = Th.FitWidth(fs, words), at = Th.FitWidth(nil, words, "caption", "bold", r.env.WuberFrame), window = Th.FitWidth(nil, words, "caption", "bold") }) do
+				for how, got in pairs({ label = Th.FitWidth(fs, words), at = Th.FitWidth(nil, words, "caption", "bold", r.env.WappiFrame), window = Th.FitWidth(nil, words, "caption", "bold") }) do
 					ok(got >= game - 0.01, ("at %s the width given for '%s' (%s) holds what the game draws there: %.2f of %.2f"):format(scale, words, how, got, game))
 				end
 				ok(Th.GameWidth(fs, words) >= game - 0.01, "T.GameWidth says what the game draws at " .. scale .. ": '" .. words .. "'")
@@ -224,7 +224,7 @@ for _, case in ipairs({ { 1.0, 0.8, "Small picked in the size card", "small" }, 
 			local W = r.W
 			fs:SetWidth(tight.room)
 			fs:SetText(tight.words)
-			eq(fs.wuberPx, fs.wuberBase, "at " .. case[1] .. " the words fit their room at full size")
+			eq(fs.wappiPx, fs.wappiBase, "at " .. case[1] .. " the words fit their room at full size")
 			ok(not fs:IsTruncated(), "and the game shows them whole")
 			if case[4] then
 				ok(W.UI.SetSize(case[4]), "the size card's pick") -- (UI.Coach's choice calls this)
@@ -233,14 +233,14 @@ for _, case in ipairs({ { 1.0, 0.8, "Small picked in the size card", "small" }, 
 				W.Fire("SETTINGS", "scale")
 			end
 			w:advance(1)
-			ok(math.abs(r.env.WuberFrame:GetScale() - case[2]) < 0.001, "the window is drawn at " .. case[2])
-			ok(not fs:IsTruncated(), ("'%s' is whole at %s (room %s, the game needs %.1f at full size): fitted again, size %s of %s"):format(tight.words, case[2], tight.room, tight.there, tostring(fs.wuberPx), tostring(fs.wuberBase)))
-			ok(fs.wuberPx < fs.wuberBase, "by a smaller size, as a label fitted at that size from the start")
+			ok(math.abs(r.env.WappiFrame:GetScale() - case[2]) < 0.001, "the window is drawn at " .. case[2])
+			ok(not fs:IsTruncated(), ("'%s' is whole at %s (room %s, the game needs %.1f at full size): fitted again, size %s of %s"):format(tight.words, case[2], tight.room, tight.there, tostring(fs.wappiPx), tostring(fs.wappiBase)))
+			ok(fs.wappiPx < fs.wappiBase, "by a smaller size, as a label fitted at that size from the start")
 			-- and back: the room holds the words at full size again
 			W.db.scale = case[1]
 			W.Fire("SETTINGS", "scale")
 			w:advance(1)
-			eq(fs.wuberPx, fs.wuberBase, "back at " .. case[1] .. " the words are at full size again")
+			eq(fs.wappiPx, fs.wappiBase, "back at " .. case[1] .. " the words are at full size again")
 			T.clean(w)
 		end)
 		undo()
@@ -266,7 +266,7 @@ test("any size: the game's own UI scale changing fits every label again (UI_SCAL
 		w:advance(1)
 		ok(fired >= 1, "the pages were told to measure again")
 		ok(fired <= 2, "once for the run of events (the window's own fit may add one): " .. fired)
-		ok(not fs:IsTruncated(), "'" .. tight.words .. "' is whole at the new UI scale: size " .. tostring(fs.wuberPx) .. " of " .. tostring(fs.wuberBase))
+		ok(not fs:IsTruncated(), "'" .. tight.words .. "' is whole at the new UI scale: size " .. tostring(fs.wappiPx) .. " of " .. tostring(fs.wappiBase))
 		T.clean(w)
 	end)
 	undo()
@@ -283,8 +283,8 @@ end)
 -- driving window's own size (1.25: Large)
 local function shoot(locale, scale, screens, stretch, drive)
 	local keep = { H.textMetrics, H.TEXT_PIXELS, H.ALPHA_HOLD }
-	local lab, untag = H.ADDONS.WuberLab, nil
-	H.ADDONS.WuberLab = H.root .. "/lab/WuberLab" -- (as tools/layout-check.lua sets it: the tour takes the shots)
+	local lab, untag = H.ADDONS.WappiLab, nil
+	H.ADDONS.WappiLab = H.root .. "/lab/WappiLab" -- (as tools/layout-check.lua sets it: the tour takes the shots)
 	local good, res = pcall(function()
 		local E = assert(loadfile(H.root .. "/tests/layout/engine.lua"))(H)
 		local tag = E.tag
@@ -293,7 +293,7 @@ local function shoot(locale, scale, screens, stretch, drive)
 		-- 1920x1080 at the game's UI scale 0.71, as the sweep: every size fits the screen there
 		return Run.config({ w = 1920, h = 1080, ui = 0.71, scale = scale, drive = drive }, { screens = screens, scenes = false, locale = locale, stretch = stretch, sizeLang = locale ~= nil and not stretch })
 	end)
-	H.ADDONS.WuberLab = lab
+	H.ADDONS.WappiLab = lab
 	if type(untag) == "function" then untag() end
 	H.textMetrics, H.TEXT_PIXELS, H.ALPHA_HOLD = keep[1], keep[2], keep[3] -- (the layout run turns its own measure on)
 	if not good then error(res, 0) end

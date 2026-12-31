@@ -78,7 +78,7 @@ test("d2 td: Done's long headline keeps every word and ends before the header's 
 	ok(next(headButtons(ui)) ~= nil, "the header's buttons show")
 	clearOfButtons(ui, scr.title, "the headline")
 	clearOfButtons(ui, scr.hero.portal, "the portal")
-	local wr, tr, pr = H.rect(r.env.WuberFrame), H.rect(scr.title.row), H.rect(scr.hero.portal)
+	local wr, tr, pr = H.rect(r.env.WappiFrame), H.rect(scr.title.row), H.rect(scr.hero.portal)
 	ok(tr.b + tr.h <= pr.b + 0.5, "the headline stands under the portal")
 	-- a much longer one: still whole, still clear
 	withRide(r, w, "done", { dest = "Stranglethorn Vale", paid = 1236000, payto = "Wintergreen", saved = 840, savedHow = "own" })
@@ -93,7 +93,7 @@ test("d2 td: Done's long headline keeps every word and ends before the header's 
 	UI.Show("done") w:advance(3)
 	eq(scr.title:GetText(), "Ride ended", "the short headline")
 	local t2 = H.rect(scr.title)
-	local sc = wr.w / r.env.WuberFrame:GetWidth() -- H.rect is in screen units; the window has its own scale
+	local sc = wr.w / r.env.WappiFrame:GetWidth() -- H.rect is in screen units; the window has its own scale
 	local mid = t2.l + t2.w / 2
 	ok(math.abs(mid - (wr.l + 180 * sc)) < 1.5, "the short line is centred: " .. (mid - wr.l) / sc)
 	T.clean(w)
@@ -133,7 +133,7 @@ end)
 
 -- (3.0.0) the cards of the first days stand beside the window: over no part of it, whole on the screen
 local function besideWindow(H, r, card)
-	local a, b, s = H.rect(card), H.rect(r.env.WuberFrame), H.rect(r.env.UIParent)
+	local a, b, s = H.rect(card), H.rect(r.env.WappiFrame), H.rect(r.env.UIParent)
 	return (a.l >= b.l + b.w - 0.5 or a.l + a.w <= b.l + 0.5) and a.l >= s.l - 0.5 and a.l + a.w <= s.l + s.w + 0.5 and a.b >= s.b - 0.5 and a.b + a.h <= s.b + s.h + 0.5
 end
 
@@ -167,7 +167,7 @@ test("d2 td: every coach mark points at a thing that shows, and its card stands 
 		end
 	end
 	local drive, cog = H.rect(wantTarget[4]()), H.rect(ui.gear)
-	local wr, bar = H.rect(r.env.WuberFrame), H.rect(ui.tabbar)
+	local wr, bar = H.rect(r.env.WappiFrame), H.rect(ui.tabbar)
 	ok(drive.b >= bar.b - 0.5 and drive.b + drive.h <= bar.b + bar.h + 0.5, "the Drive tab is in the bar at the bottom")
 	ok(cog.b > wr.b + wr.h / 2 and cog.l > wr.l + wr.w / 2, "the cog is at the top right")
 	T.clean(w)
@@ -197,7 +197,7 @@ local function bands(c, panel)
 end
 
 -- (the lead turned this into a test once Screens.lua got its small lift) The band across every Settings picture is the soft bottom edge and the
--- scroll bar of the driver's pushed screen underneath (Wuber/UI/Driver/Screens.lua:163, T.Scroll(f) with the default
+-- scroll bar of the driver's pushed screen underneath (Wappi/UI/Driver/Screens.lua:163, T.Scroll(f) with the default
 -- lift of 40: its holder is 23 to 28 levels ABOVE the Settings panel). Nothing in Settings/* draws it, and Driver/*
 -- is not this group's. When that scroll has a lift that keeps its holder under the Settings panel (the window's
 -- level + 40), turn T.pending into test: it fails on today's code ("holder level 64 over panel 41").

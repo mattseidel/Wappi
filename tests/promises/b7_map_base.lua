@@ -1,4 +1,4 @@
--- Bug hunt wave 4 promises for UI.Map.Base (Wuber/UI/Map/Base.lua).
+-- Bug hunt wave 4 promises for UI.Map.Base (Wappi/UI/Map/Base.lua).
 -- Prefix: b7mapbase.
 return function(Hunt)
 	local function inCombat(ctx) return ctx.me.player.combat and true or false end
@@ -8,7 +8,7 @@ return function(Hunt)
 		id = "b7mapbase.setshown_updates_db_mappins",
 		area = "MapBase",
 		text = "Calling W.Map.SetShown(false) and W.Map.SetShown(true) updates W.db.mapPins.",
-		source = "Wuber/UI/Map/Base.lua:28",
+		source = "Wappi/UI/Map/Base.lua:28",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -28,7 +28,7 @@ return function(Hunt)
 		id = "b7mapbase.open_blocked_in_combat",
 		area = "MapBase",
 		text = "W.Map.Open never opens the world map while the player is in combat.",
-		source = "Wuber/UI/Map/Base.lua:27",
+		source = "Wappi/UI/Map/Base.lua:27",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -48,7 +48,7 @@ return function(Hunt)
 		id = "b7mapbase.open_shows_world_map_out_of_combat",
 		area = "MapBase",
 		text = "Out of combat, W.Map.Open opens the world map.",
-		source = "Wuber/UI/Map/Base.lua:27",
+		source = "Wappi/UI/Map/Base.lua:27",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "before" end,
 		check = function(ctx)
@@ -68,7 +68,7 @@ return function(Hunt)
 		id = "b7mapbase.show_driver_opens_map_and_sets_focus",
 		area = "MapBase",
 		text = "W.Map.ShowDriver opens the world map and focuses that driver.",
-		source = "Wuber/UI/Map/Base.lua:26,95,446-451",
+		source = "Wappi/UI/Map/Base.lua:26,95,446-451",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "before" and sit.net ~= "none" end,
 		check = function(ctx)
@@ -91,10 +91,10 @@ return function(Hunt)
 	}
 
 	Hunt.promise{
-		id = "b7mapbase.book_place_opens_wuber_with_place",
+		id = "b7mapbase.book_place_opens_wappi_with_place",
 		area = "MapBase",
-		text = "W.Map.BookPlace opens Wuber to book a ride to the given place.",
-		source = "Wuber/UI/Map/Base.lua:37",
+		text = "W.Map.BookPlace opens Wappi to book a ride to the given place.",
+		source = "Wappi/UI/Map/Base.lua:37",
 		kind = "scenario",
 		needs = { phone = "closed" },
 		when = function(sit) return sit.combat ~= "before" end,
@@ -105,7 +105,7 @@ return function(Hunt)
 			M.BookPlace("Orgrimmar")
 			ctx:advance(1.5)
 			if not ctx.W.UI.IsShown() then
-				ctx:fail("W.Map.BookPlace did not open Wuber.", onScreen(ctx))
+				ctx:fail("W.Map.BookPlace did not open Wappi.", onScreen(ctx))
 			end
 		end,
 	}
@@ -114,7 +114,7 @@ return function(Hunt)
 		id = "b7mapbase.refresh_safe_when_map_closed",
 		area = "MapBase",
 		text = "Calling W.Map.Refresh when the world map is closed does not open the map or error.",
-		source = "Wuber/UI/Map/Base.lua:25",
+		source = "Wappi/UI/Map/Base.lua:25",
 		kind = "scenario",
 		check = function(ctx)
 			local M = ctx.W.Map
@@ -132,7 +132,7 @@ return function(Hunt)
 		id = "b7mapbase.driver_lookup_returns_table_or_nil",
 		area = "MapBase",
 		text = "Map.Base Driver lookup returns a driver table for a known key and nil for an unknown key.",
-		source = "Wuber/UI/Map/Base.lua:439-444",
+		source = "Wappi/UI/Map/Base.lua:439-444",
 		kind = "scenario",
 		check = function(ctx)
 			local Base = ctx:mod("UI.Map.Base")
@@ -151,7 +151,7 @@ return function(Hunt)
 		id = "b7mapbase.chosen_matches_active_ride_driver",
 		area = "MapBase",
 		text = "During an active ride, Map.Base Chosen returns the active ride's driverKey.",
-		source = "Wuber/UI/Map/Base.lua:446-451",
+		source = "Wappi/UI/Map/Base.lua:446-451",
 		kind = "scenario",
 		when = function(sit) return sit.ride == "requested" or sit.ride == "summoning" or sit.ride == "arrived" end,
 		check = function(ctx)
@@ -169,7 +169,7 @@ return function(Hunt)
 		id = "b7mapbase.prominence_creator_highest",
 		area = "MapBase",
 		text = "Map.Base Prominence marks an open creator driver with glow 1 and creator=true.",
-		source = "Wuber/UI/Map/Base.lua:400-411",
+		source = "Wappi/UI/Map/Base.lua:400-411",
 		kind = "scenario",
 		check = function(ctx)
 			local Base = ctx:mod("UI.Map.Base")
@@ -188,7 +188,7 @@ return function(Hunt)
 		id = "b7mapbase.badge_info_formats_media_path",
 		area = "MapBase",
 		text = "Map.Base BadgeInfo returns nil for unknown badge ids and expands bare texture names to Media paths.",
-		source = "Wuber/UI/Map/Base.lua:422-437",
+		source = "Wappi/UI/Map/Base.lua:422-437",
 		kind = "scenario",
 		check = function(ctx)
 			local Base = ctx:mod("UI.Map.Base")

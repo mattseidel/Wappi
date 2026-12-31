@@ -1,4 +1,4 @@
--- The scene of this folder: Ana Smith drives in Undercity with two clickers beside her, riders without Wuber come from Orgrimmar.
+-- The scene of this folder: Ana Smith drives in Undercity with two clickers beside her, riders without Wappi come from Orgrimmar.
 return function(T)
 	local H, eq, ok = T.H, T.eq, T.ok
 	local S = { ANA = "Ana Smith", BOB = "Bob Helper", CAM = "Cam Helper", DAN = "Dan Miller", EVE = "Eve Moss", FAY = "Fay Reed", SPOT = "Undercity", FAR = "Orgrimmar" }
@@ -9,7 +9,7 @@ return function(T)
 		local w = H.NewWorld({})
 		w.helperEvents = false
 		if o.loc then w:setLocale(o.loc) end
-		local d = w:addClient(S.ANA, { spot = S.SPOT, class = "WARLOCK", shards = 10, saved = { Wuber = { drive = o.opts and { opts = o.opts } or nil, chars = { [S.key(S.ANA)] = { captain = "", wizard = true, crew = {
+		local d = w:addClient(S.ANA, { spot = S.SPOT, class = "WARLOCK", shards = 10, saved = { Wappi = { drive = o.opts and { opts = o.opts } or nil, chars = { [S.key(S.ANA)] = { captain = "", wizard = true, crew = {
 			{ name = S.BOB, role = "helper", app = false }, { name = S.CAM, role = "helper", app = false } } } } } } })
 		for _, n in ipairs({ S.BOB, S.CAM }) do w:addBot(n, { spot = S.SPOT, class = "MAGE" }) end
 		for _, n in ipairs(o.riders or { S.DAN, S.EVE }) do
@@ -26,7 +26,7 @@ return function(T)
 	end
 	function S.row(d, name) return d.W.Drive.customers[S.key(name)] end
 	function S.state(d, name) local c = S.row(d, name) return c and c.state end
-	function S.button(d) return d.env.WuberDriveButton end
+	function S.button(d) return d.env.WappiDriveButton end
 	-- what the big button says: title, line under it
 	function S.says(d)
 		d.W.Drive.Button.Refresh()

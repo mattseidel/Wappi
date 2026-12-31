@@ -2,7 +2,7 @@
 --   local V = dofile(T.dir .. "/lib/vig.lua")
 --   V.use(W, ...)              these clients check proofs with the test key
 --   V.proof("Anita Lift")      a proof for that character (V.proof(name, 500): another number)
---   V.unlock(W)                the character W plays gets the mark: "/wuber vig <proof>"
+--   V.unlock(W)                the character W plays gets the mark: "/wappi vig <proof>"
 --   V.give(W), V.take(W)       ... has it as if from an earlier session, without the party; has it no more
 --   V.mark(W, "Bob Stone")     W has heard this player's claim and a proof that checked out (any name)
 --   V.online(w, "Bob Stone")   that name plays without a client: a whisper to it arrives and is never answered. (Without it the

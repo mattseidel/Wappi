@@ -1,5 +1,5 @@
 -- Fix round 2.4, group m1: HUNT-127 (the Skip the bird card stays above
--- the Wuber window). Loaded by tests/run.lua with its helper table T.
+-- the Wappi window). Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, ok = T.H, T.test, T.ok
 

@@ -1,5 +1,5 @@
 -- tests/lib/low_fares.lua: the older tests whose drivers ask under 1g (50s was the lowest fare until 3.0.0).
--- 3.0.1 offers such a driver to nobody but in WUBER HOUR (Net.Beacons Mod.tooLow; tests/v301/lowest_fare_test.lua holds that). What
+-- 3.0.1 offers such a driver to nobody but in WAPPI HOUR (Net.Beacons Mod.tooLow; tests/v301/lowest_fare_test.lua holds that). What
 -- these tests check has nothing to do with it, so for the names below the fake game leaves that rule out (tests/harness.lua) and
 -- they check all they did. No new test belongs here: give its drivers a fare of 1g or more.
 local on = {}
@@ -8,7 +8,7 @@ for name in ([==[
 10a empty ride: block shows with no driver open, greyed, no price or Book, bell works, gone when driver opens
 10a empty ride: minimap hover at zero drivers names place seen earlier, or stays as today without one
 10c empty home: visibility in three cases (empty, filter misses while driver open elsewhere, driver listed)
-10c fix-r1: WuberShareButton lies on Tell a Warlock while it shows, at every size of the list, and goes with it
+10c fix-r1: WappiShareButton lies on Tell a Warlock while it shows, at every size of the list, and goes with it
 10c fix-r1: the first refresh into an empty list shows Tell a Warlock whole, with the secure button's place free
 2.8.1 ride home: Sort and Open now are off by default; W.db.listButtons brings them back
 2.8.1 ride home: the narrow list has the whole page, and the first two driver rows show in full
@@ -34,12 +34,12 @@ for name in ([==[
 2961 server type: with a driver listed the guess is enough and nobody is asked
 297 places: City of Dalaran: a 2.9.9 rider with a 2.9.6 driver, the whole ride
 297 places: Ragefire Chasm: a 2.9.9 rider with a 2.9.6 driver, the whole ride
-298 close fares: a WUBER HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last
+298 close fares: a WAPPI HOUR driver goes first and never sets the fare for the others, nor does a VIG under the lowest fare, who is last
 298 close fares: a price lowered for a moment brings nobody in and pushes nobody out
 298 close fares: only open drivers heard first-hand: a cheap one named by others does not set the fare
 298 close fares: the edge to the copper: 1 gold above the cheapest's step, and never more than half as much again
 298 server type: three players who say another type put the pick in doubt: kept, saved, told to nobody, leaves nobody out
-298 vig first: WUBER HOUR: the hour's drivers come first, a VIG goes by the price
+298 vig first: WAPPI HOUR: the hour's drivers come first, a VIG goes by the price
 299 fit guard: a D that is no driver for me at all says nothing about the driver of that name here
 299 fit guard: a D that is no driver for me at all says nothing about the driver of that name here (names no version)
 299 fit guard: a D whose texts were all cut to nothing
@@ -56,7 +56,7 @@ for name in ([==[
 299 fit guard: names none and has no number: the same text is a repeat for a minute, on the channel and by whisper
 299 fit guard: names none, and nothing in it is from 2.6.5 or later: perhaps a copy older than any known
 299 fit guard: names none: one that fits in between, or that leaves a doubt, starts the count anew
-299 fit guard: no other field is judged: WUBER HOUR beside 2.9.0 was sent by real copies
+299 fit guard: no other field is judged: WAPPI HOUR beside 2.9.0 was sent by real copies
 299 fit guard: one is not enough, however long ago and however often the same one is heard
 299 fit guard: one is not enough, however long ago and however often the same one is heard (names no version)
 299 fit guard: one that fits in between, or that leaves a doubt, starts the count anew
@@ -90,7 +90,7 @@ for name in ([==[
 299 releases: the whole window of each release, driven as a player does: nobody is left out
 AU24-25: typing a driver's whole name finds that driver even when the name starts a place's name
 D carries badge (12) and queue (13); the rider reads them; unknown badges show nothing
-H24-04: dragging Wuber by the phone's status bar or pill over a price tag leaves the tag under the window until the next 1 s check
+H24-04: dragging Wappi by the phone's status bar or pill over a price tag leaves the tag under the window until the next 1 s check
 a driver who moved: a busy one whom a table calls open elsewhere is not shown open before they say so
 a driver who moved: a table that names the new place gets them asked, and their own answer moves the row
 all for one: 'gone' in a table never removes a driver the rider heard herself; a row only one driver told, whose owner never answers, goes after 150 s and is not taken from her again
@@ -236,14 +236,14 @@ glow up: the one shared driver: OnUpdate only while something moves, off when al
 glow up: the parts of each tier (v4): self keeps full body/floor layers; other players show halo + stars/mega only
 glow up: the paying rider sees the driver's head go up at once from RIDE_GLOW
 glow up: the stack: glow above shades above mark, small stars with both, the backdrop under every mark, sparkle rests
-h24 bk d: Wuber changing page moves a tag the window now covers
-h24 bk d: Wuber folding or unfolding moves a tag the window now covers
-h24 bk d: Wuber's window shown over a tag moves the tag at once
+h24 bk d: Wappi changing page moves a tag the window now covers
+h24 bk d: Wappi folding or unfolding moves a tag the window now covers
+h24 bk d: Wappi's window shown over a tag moves the tag at once
 h24 bk d: a window that appears after the map opened is hooked by the next refresh
 h24 bk d: a window that appears after the map opened is hooked by the one-second check
 h24 bk d: a window that grows over a tag moves it within a moment, each time it grows
-h24 bk d: dropping Wuber by its header over a price tag clears the tag at once
-h24 bk d: the phone's bezel counts as Wuber's window, not only the screen inside it
+h24 bk d: dropping Wappi by its header over a price tag clears the tag at once
+h24 bk d: the phone's bezel counts as Wappi's window, not only the screen inside it
 h24 bk g5: Skip the bird goes at once when the flight map closes, not a second later
 h24 bk g6: Skip the bird shows at a 90 s flight and not at 89 s (the summon takes 30 s, at least a minute back)
 hide names: on, the rider's Home list and the driver page draw Rider and Driver numbers, never the names
@@ -265,7 +265,7 @@ issue 158: with the Skip the bird card up the topmost frame at the milestone's l
 issue 82 bird: no spot is clear of the weekly recap card, the Skip the bird card rises above it and a click opens the booking screen
 issue 82 bird: the weekly recap card is up, you click the Skip the bird card and the booking screen opens
 lab 263 tidy: 263-03b dispatches PARTY_INVITE_REQUEST via W.frame and proves lateInvite rejection
-lab 263 tidy: a_263_rider, a_263_driver, and a_263_settings pass in Auto check without sending or mutating WuberDB
+lab 263 tidy: a_263_rider, a_263_driver, and a_263_settings pass in Auto check without sending or mutating WappiDB
 lab auto coverage: a real Auto check over the ported rows ends, shoots every one in its views, with no Lua error and no error string (part 2 of 4)
 lab auto coverage: a real Auto check over the ported rows ends, shoots every one in its views, with no Lua error and no error string (part 3 of 4)
 lab gated: /lab tour bird with FlightMapFrame open: Mia summons to the longest flight a summon beats, the card is in the shot
@@ -273,7 +273,7 @@ lab gated: the bird with TaxiFrame; a flight master whose flights are all short 
 lab gated: the full video tour at a flight master: the bird first, the flight map closed after it, every other shot taken
 lab language round: a German client answers every question, then switches to English and back over two reloads
 lab photo: a rider's window (not a Warlock) tours every screen too (including the gated bird shot when the flight map is open)
-lab photo: the tour shoots every screen, folded and unfolded (720 wide), nothing sent, WuberDB byte-identical, the shot list logged
+lab photo: the tour shoots every screen, folded and unfolded (720 wide), nothing sent, WappiDB byte-identical, the shot list logged
 lab: fake drivers stay inside the rider's window and answer locally
 language round offline: deDE answers the 13 questions (a failing one is a known failure, a passing one stays passing)
 language round offline: esES answers the 13 questions (a failing one is a known failure, a passing one stays passing)
@@ -312,13 +312,13 @@ minimap hover: count badge for usual or watched open drivers, hidden at 0 and wh
 minimum fare 50s: a 1c cheater is invisible, a listed driver's fare never shows below it, low R refused
 minute 2921: K.OWN_ROOM table questions in 70 s go when plain questions have used the room up, and no more
 minute 2921: a driver answers with the D alone: while no table has come the next is asked at once, K.ALONE_MAX times at most
-minute 2921: a driver heard on WuberNet is not preferred in the first K.FAR_ASK s, and is after them
+minute 2921: a driver heard on WappiNet is not preferred in the first K.FAR_ASK s, and is after them
 minute 2921: a lone driver who answers with the D alone is asked again only K.SAME_GAP s later
-minute 2921: a rider with one place and few drivers visits WuberNet too: one stray row does not keep her from the drivers there
+minute 2921: a rider with one place and few drivers visits WappiNet too: one stray row does not keep her from the drivers there
 minute 2921: after two minutes a D alone brings no extra question, whether tables come or not
 minute 2921: when several drivers asked stay silent at once, each of them is seen to in the same second, and one other is asked
 money 265: a delayed earlier stage does not put the old cashier back as the one to pay
-mutation b14 flight FlightPins hides ring when pins are too close or under Wuber window
+mutation b14 flight FlightPins hides ring when pins are too close or under Wappi window
 mutation b14 flight FlightPins ignores zero positions and deduplicates same place
 mutation b14 flight FlightPins picks cheapest open driver and skips closed or own beacon
 mutation b16 bird Pick skips drivers when summon saves under 60 seconds
@@ -370,7 +370,7 @@ order ahead: after a closing numbered far ahead of the clock the driver's next w
 order ahead: an opening numbered far ahead of the clock holds no later word back
 order ahead: messages without a number are read as they come, also among numbers far ahead
 out of reach 2914: right after the login the opening round's questions leave room for the ones that check a driver
-own word 296 hour: a WUBER HOUR mark counts in the hour by the realm's clock, a minute at both ends, and at 67s or less
+own word 296 hour: a WAPPI HOUR mark counts in the hour by the realm's clock, a minute at both ends, and at 67s or less
 own word 296 hour: the marks go when the hour is over, with no word from the driver
 own word 296 order: a told fare names no price while an open driver heard first-hand goes there
 own word 296 order: the dungeon card names a driver heard first-hand before a nearer told one
@@ -393,7 +393,7 @@ perf home: drivers come and go, pause and open, a place is searched and cleared:
 pitrickle PriceRange excludes hidden drivers
 player outcomes: ring-told driver appears under Open now without Group full and Request button is active
 price floor: a version 3 rider books a 2.9 driver at 50s and pays 50s
-price floor: an older Wuber's 50s driver and 50s offer are heard as they are, less is not
+price floor: an older Wappi's 50s driver and 50s offer are heard as they are, less is not
 price offer: a place request asks a very low driver after the others, and always when fewer than three others are open
 probes2 b20 ListBar: Open now chip hides non-free drivers and Show button restores them
 probes2 b20 ListBar: Open now with only a busy driver shows 1 busy driver hidden and toggles back
@@ -409,8 +409,8 @@ quiet price: a very low fare neither sets the fare that others are close to nor 
 quiet price: asking for every row makes no garbage
 quiet price: every page's list of drivers follows the rider's sort: last under Best, in price order under Price
 quiet price: from 1g on a cheap driver is picked like anyone else, however much the others ask; under 1g they are not
-quiet price: in WUBER HOUR its drivers at 67s are first, before a cheap one, and an older Wuber's 50s stays last
-quiet price: never a favourite, WUBER HOUR, or a guild ride on the house
+quiet price: in WAPPI HOUR its drivers at 67s are first, before a cheap one, and an older Wappi's 50s stays last
+quiet price: never a favourite, WAPPI HOUR, or a guild ride on the house
 quiet price: no strong glow, and none taken from the others
 quiet price: not in For you, and not the driver a toast names
 quiet price: under 1g is quiet when somebody else drives there, whatever they ask
@@ -424,13 +424,13 @@ r25 d: M1 - bigger pins; price tags never overlap a pin, another tag or a contin
 r26b bird: TAXIMAP_CLOSED, a hidden map without the event, and a taken flight hide it; a reopen shows it
 r26b bird: still shown 11 s, 60 s and 10 minutes after the map opened
 r26b bird: x hides it, and the offers stay on (no Don't show again link)
-r28 REC-01: /wuber why says why Your usual is not on Home, rule by rule, and nothing while it shows
-r28 REC-01: /wuber why says why no bounty is offered on Home, rule by rule, and nothing while one shows
+r28 REC-01: /wappi why says why Your usual is not on Home, rule by rule, and nothing while it shows
+r28 REC-01: /wappi why says why no bounty is offered on Home, rule by rule, and nothing while one shows
 r28 REC-01: Skip the bird shows and Why says nothing; closed, already shown for this flight map
 r28 REC-01: Skip the bird with no open driver, an unknown flight, a short flight: no card, Why names each
 r28 REC-01: Skip the bird with no room beside the map: no card, Why says no room
 r3 d2 guard: well-spaced pins keep their full ring
-r30 d: the Skip the bird card is above the Wuber window when no spot is clear of it
+r30 d: the Skip the bird card is above the Wappi window when no spot is clear of it
 r31.i: World view pins at Ratchet and the Crossroads do not overlap; each click books its own driver
 r31.i: the spread pins are stable (the same drivers give the same picture on every redraw)
 r31.o: with Ratchet in focus its pin stays on the place under the ring; the Crossroads pin moves clear
@@ -451,19 +451,19 @@ r46 o: HUNT-51: Home zone map pin of a paused driver says Click to see this driv
 r46 o: HUNT-51: World view calls a paused driver paused and a busy one busy
 r47 k: a long driver list draws ONE scroll bar on its right edge, not two
 r49 d: after a window move the marker and tag are clear at 1 s and at 5 s steps
-r49 d: marker rings and tags step aside from Wuber's window at every offset over the flight point
-r49 d: pins step aside from the drive mini card and every other shown Wuber frame, at 1 s and 5 s steps
-r49 d: with Wuber closed the marker sits on the flight point and the tag shows beside it
+r49 d: marker rings and tags step aside from Wappi's window at every offset over the flight point
+r49 d: pins step aside from the drive mini card and every other shown Wappi frame, at 1 s and 5 s steps
+r49 d: with Wappi closed the marker sits on the flight point and the tag shows beside it
 r49-f: F033, F037-F042 the layout promise passes where the hunt found the splash and the radar-corner boxes
 r5 ui: scenario 7: the driver card on Home says who summons (the beacon's summoner)
 r50 E H24-04 G13: with the status bar missing, a drag by the pill still re-checks the tags
 r50 E H24-04 guard: a drag by the header still re-checks the tags
-r50 E H24-04: a drag by the pill leaves no price tag under Wuber
-r50 E H24-04: a drag by the status bar leaves no price tag under Wuber
+r50 E H24-04: a drag by the pill leaves no price tag under Wappi
+r50 E H24-04: a drag by the status bar leaves no price tag under Wappi
 r51 P F006 guard: a lone pin's tag sits on the right of its flight point
 r52 c: with no route map, the marker sits in the map art (InsetBg), not the outer frame
 r52 c: with the route map there but hidden (the real client always has it), the marker sits in the map art
-r52 r: a price tag steps aside within 0.5 s of a Wuber frame moving over it (guard for F012)
+r52 r: a price tag steps aside within 0.5 s of a Wappi frame moving over it (guard for F012)
 r6 engine: redraws (#10): 20 beacons at once fire DRIVERS once, not 20
 r6 flights: a rider with prices passes them to a busy 2.2.1 driver it hears; never to an older client
 r7 ui: home (01 v2) - the destination chips filter the rows; All brings them back
@@ -491,7 +491,7 @@ rest 2.6.5 T1: once she lists a driver, a round asks at most 2 starter names, th
 rest 2.6.5 T2: the cold round's starter names not sent yet when a driver answers stay unasked
 riders looking (12 Dec places): BusyZones + Bounty merged busiest first, deduplicated per rider, open driver's place left out, and N more at 5 in the hover
 rings 2.6.5 ring64: a home who hid three open drivers at her own place that the second holds first-hand is still marked
-rings 2.6.5 ring64: a home who hid three open drivers at her own place that the second holds first-hand is still marked, also while Wuber still asks whether a whisper gets to them (2.9.15)
+rings 2.6.5 ring64: a home who hid three open drivers at her own place that the second holds first-hand is still marked, also while Wappi still asks whether a whisper gets to them (2.9.15)
 rings 2.6.5 ring64: a lying home whose invented rows the second driver (at another place) cannot judge is still marked and left within two minutes
 rings 2.6.5 ring64: a rider of every place asks her second opinion within 5 s of the home's first list, from a driver at another place than the home's
 rings 2.6.5 ring64: a rider of one place keeps the second opinion as before: a driver of her place, 20 to 30 s after the first list
@@ -668,10 +668,10 @@ told 2915: a player who cannot whisper at all, or stops being able to, sees them
 told 2915: a told driver listed unasked who is hidden and shown again at once is back at once, asked, and holds up nobody
 told 2915: a word that fails when it is taken holds up nobody else, and that driver can be listed by the next one
 told 2915: after a /reload whoever was out of reach stays out, and whoever can be reached is there within 6 s
-told 2915: an empty list says that Wuber is searching, never that nobody is there, until the questions are through
+told 2915: an empty list says that Wappi is searching, never that nobody is there, until the questions are through
 told 2915: nobody stays off the list for want of a question: listed after half a minute below the others, asked when there is room
 told 2915: once whispers got to three of them and nobody bounced, the next ones stand there at once, below the checked ones, and are asked all the same
-told 2915: whoever a whisper gets to is listed within 5 s at 15, 40 and 60 (as many as Wuber keeps), whatever their Wuber answers, with one question each
+told 2915: whoever a whisper gets to is listed within 5 s at 15, 40 and 60 (as many as Wappi keeps), whatever their Wappi answers, with one question each
 told 2915: whoever is heard first-hand is asked as if there were no told ones
 told 2918: a question that waits in the outbox counts once, and who speaks up on the channel meanwhile is not asked
 told 2921: such a question goes ahead of nobody but drivers of other days: not of a favourite, or anybody I heard
@@ -684,17 +684,17 @@ ui.bird: not with the setting off, in combat, during a ride, with no match; left
 ui.bird: once per open beside the map, still there after 10 s, gone on close; the click opens Confirm
 ui.rider.done: Next best driver is the cheapest other open or busy driver to the same place, and a click books them
 ui.rider.homemap: docked by the real ride and confirm pages, the map's dot, zone pill and pins sit above its art; undocked too
-ui.rider.scroll_hop_card: Home scroll re-syncs WuberScrollHopButton and hides when scrolled out of view
+ui.rider.scroll_hop_card: Home scroll re-syncs WappiScrollHopButton and hides when scrolled out of view
 ui.rider.worldmap: 2.3.2 - a price tag stays inside its continent; the ring centres on the coin; your own 'You' pin
 ui.rider.worldmap: inside the real Fold: ride and confirm unfold with the map drawn and routes shown; folding undocks cleanly
 ui.rider.worldmap: pins for the drivers the rider list shows (busy and paused muted since round 13, hidden none); the rider's own bounty coin
 v24 aura: flight map marker of an open driver wears the ring with mouse off and TAXIMAP_CLOSED stops it
-v24 flightwire: /wuber why prints Flight map prices only in its three cases and is quiet when nothing is hidden
+v24 flightwire: /wappi why prints Flight map prices only in its three cases and is quiet when nothing is hidden
 v24 flightwire: Settings Flight offers row toggles flightOffers, and hides pins on refresh
 v24 inflightmap: in the air no pin is chosen by itself; Show on map chooses one
 v24 pins: TAXIMAP_CLOSED hides pins and reopening reuses the same frames
-v24 pins: clicking the tag opens Wuber on that driver and keeps the flight map open
-v24 pins: e3b-07 tags step aside from Wuber's window on open, move, fold, and close
+v24 pins: clicking the tag opens Wappi on that driver and keeps the flight map open
+v24 pins: e3b-07 tags step aside from Wappi's window on open, move, fold, and close
 v24 pins: geometry keeps tags clear of every flight button and mouse off holder and markers
 v24 pins: none for my own beacon; none when flightOffers is false and Why mentions Settings
 v24 pins: north is up: the marker of a northern flight point is drawn above a southern one's
@@ -709,11 +709,11 @@ v292 pi FlightPins windowRects skips ui.top when ui.phone is nil
 v292 top ranks: rider row and Confirm card gold boundary (4999 white/muted vs 5000/99999 gold) and founder precedence
 v3 bird: Book and the card itself open that driver's page, say so first, and ask nobody
 v3 bird: a card that can't be built says why once; the look a second later adds no error of its own
-v3 bird: a flight map that goes without a word takes the card along, and it never jumps first, also when Wuber opens or turns a page then
+v3 bird: a flight map that goes without a word takes the card along, and it never jumps first, also when Wappi opens or turns a page then
 v3 bird: the flight map closed with the interface hidden: the next flight map has its card
 v3 bird: the x puts the card away for that flight map; the next one has its card
 v3 bird: who and where on one line while it fits; else a line each, without the dot
-v3 bird: with Wuber's window open the card is clear of it and of the flight map, also in the gap between the two
+v3 bird: with Wappi's window open the card is clear of it and of the flight map, also in the gap between the two
 v3 done data: a very low fare is offered as the next one only when there is no other
 v3 drivers click: the same for the heart, for the right button's menu and for a place chip
 v3 drivers data: a VIG in the list goes by the rules for everybody: who is open, who was heard first-hand, who did not let this player down, the price
@@ -800,7 +800,7 @@ vig false: somebody else's proof is worth nothing to who sends it, whatever name
 vig honest: a name that can be read in more than one way: never left out, and gold only from the proof of its own key
 vig honest: a proof cut short, garbled or in a newer format says nothing against its sender
 vig honest: a table or a K from a third person neither gives nor takes a mark
-vig honest: an older Wuber's mark or one of an unknown version: no gold, by its price, never asked, never left out
+vig honest: an older Wappi's mark or one of an unknown version: no gold, by its price, never asked, never left out
 vig honest: somebody of the same name in another world, over the community channel, is not held against ours
 vig only a look: a question for a proof goes behind the others, vouches for nobody, and its answer makes no newer row
 vig only a look: a question to a told driver goes ahead of one to a proven driver of another day as of any other
@@ -825,6 +825,6 @@ weak guess 296: the answer counts at once: VIG gold, the channel's memory, the H
 weak guess 296: two wrong picks put right: every driver is heard again at once, and what was saved counts
 weak guess 296: with only the Helper's one list to go by the question is asked, also with drivers listed
 where to drive now: a driver heard open or busy there, or going open myself, takes it away
-wuberhour: beacon field 33 emitted only when active, list ranking never puts paused above open
+wappihour: beacon field 33 emitted only when active, list ranking never puts paused above open
 ]==]):gmatch("[^\r\n]+") do on[name] = true end
 return on

@@ -23,7 +23,7 @@ end
 
 test("r33 d6: the dots on a mini console row open the window on Drive with the menu (Drive never opened)", function()
 	local w, d = setup()
-	local m = d.env.WuberDriveMini
+	local m = d.env.WappiDriveMini
 	ok(m and m:IsVisible(), "control: the floating console shows")
 	local row = m.rows[1]
 	ok(row and H.visible(row), "control: its first row shows a rider")
@@ -39,7 +39,7 @@ test("r33 d6: after Drive was opened once and the window shut, the dots show the
 	d.W.UI.Toggle(true) w:advance(2.5)
 	d:clickText("Drive") w:advance(1.5)
 	d.W.UI.Toggle(false) w:advance(2)
-	local m = d.env.WuberDriveMini
+	local m = d.env.WappiDriveMini
 	ok(m and m:IsVisible(), "control: mini console shows once the window is shut")
 	d:clickOn(m.rows[1].more) w:advance(1)
 	ok(d.W.UI.IsShown(), "the window opened")

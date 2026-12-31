@@ -16,7 +16,7 @@ function C.driver(o)
 	local chr = { captain = o.captain or "", crew = crew }
 	for k, v in pairs(o.chr or {}) do chr[k] = v end
 	local a = w:addClient(T.ANITA, { spot = "Orgrimmar", class = o.class or "WARLOCK", shards = o.shards or 5,
-		level = o.level, knowsRitual = o.knowsRitual, saved = { Wuber = { chars = { [T.ANITA:lower()] = chr } } } })
+		level = o.level, knowsRitual = o.knowsRitual, saved = { Wappi = { chars = { [T.ANITA:lower()] = chr } } } })
 	a.W.Char().frontDoor = true
 	local group = { T.ANITA }
 	for _, n in ipairs(o.group or {}) do

@@ -1,11 +1,11 @@
 -- Round 13 (a reviewer's in-game screenshot findings, ITEMS13), agent C (rider and map): I8, I12, I14,
 -- I15, I16, I21, I22, I23, I25. Test names start "r13 c:". Loaded by run.lua with the module tests'
 -- helpers (as round12_c.lua).
---   I8   no "ritual" in anything a player can see (every string literal in Wuber, the TOC, the
+--   I8   no "ritual" in anything a player can see (every string literal in Wappi, the TOC, the
 --        rider's ride screens); the spell's own name still reaches the game.
 --   I12  Trips: one ride count on the whole page; a milestone whose rule holds shows earned.
 --   I14  Confirm by zeppelin or boat: compared against that (free), never "Fly ... 23s".
---   I15  Earnings: the bars, the summary and the heatmap come from one log and agree (Wuber code;
+--   I15  Earnings: the bars, the summary and the heatmap come from one log and agree (Wappi code;
 --        the tour's numbers are the lab's).
 --   I16  Found: the route and the level chip on a dark bar above the portal; "Orgrimmar" whole.
 --   I21  World map: every listed driver has a pin (above the bounty coins); the legend names
@@ -158,11 +158,11 @@ local function allowed(file, lit, srcLine)
 end
 
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
-local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
+local function said(time, cost) return cost:IsShown() and time.wappiText .. " · " .. cost.wappiText or time.wappiText end
 
-test("r13 c: I8 - no string a player can see says ritual (every literal in Wuber's files and the TOC)", function()
-	local root = T.dir .. "/../Wuber/"
-	local toc = assert(T.readFile(root .. "Wuber.toc"), "the TOC")
+test("r13 c: I8 - no string a player can see says ritual (every literal in Wappi's files and the TOC)", function()
+	local root = T.dir .. "/../Wappi/"
+	local toc = assert(T.readFile(root .. "Wappi.toc"), "the TOC")
 	for l in toc:gmatch("[^\r\n]+") do
 		if not l:match("^##%s*SavedVariables") then ok(not l:lower():find("ritual", 1, true), "the TOC: " .. l) end
 	end
@@ -200,7 +200,7 @@ test("r13 c: I8 - the rider's ride screens never say ritual; the summoning step 
 			ok(not tostring(t):lower():find("ritual", 1, true), st .. ": " .. tostring(t))
 		end
 		if st == "summoning" then
-			eq((s.title.wuberText:gsub("\n", " ")), "Your summon is under way", "the summoning title")
+			eq((s.title.wappiText:gsub("\n", " ")), "Your summon is under way", "the summoning title")
 			ok(has(r, "^Summon on its way$"), "the button adds to it, not the same words: " .. texts(r))
 		end
 		if st == "ingroup" then
@@ -218,7 +218,7 @@ test("r13 c: I8 - the spell's own name still reaches the game (the button's /cas
 	eq(DR.RITUAL_NAME, "Ritual of Summoning", "the English name handed to the game")
 	local spell = DR.Ritual()
 	eq(spell, "Ritual of Summoning", "the lookup /cast uses")
-	ok(DR.COMMANDS.spell and DR.COMMANDS.spell == DR.COMMANDS.ritual, "/wuber drive spell (the help's word) and ritual (the old one) are one command")
+	ok(DR.COMMANDS.spell and DR.COMMANDS.spell == DR.COMMANDS.ritual, "/wappi drive spell (the help's word) and ritual (the old one) are one command")
 	-- the reasons a crew member can't summon read "summoning spell" / "summon on cooldown"
 	local _, why = DR.CanCast("nobody here")
 	ok(not tostring(why):lower():find("ritual", 1, true), "why: " .. tostring(why))
@@ -236,24 +236,24 @@ test("r13 c: I14 - Orgrimmar to Undercity by zeppelin: Confirm compares against 
 	local s = show(w, r, "confirm", "mia runner")
 	local dial = s.dial
 	ok(H.visible(dial), "the dial: " .. texts(r))
-	eq(dial.flyHead.wuberText, "Zeppelin", "the left side is the zeppelin")
+	eq(dial.flyHead.wappiText, "Zeppelin", "the left side is the zeppelin")
 	eq(said(dial.flyText, dial.flyCost), "about 5 min · free", "its time, and free")
 	ok(not said(dial.summonText, dial.sumCost):find("net", 1, true), "no net against a free trip: " .. said(dial.summonText, dial.sumCost))
-	ok(not dial.verdict.wuberText:find("Flying", 1, true), "the verdict: " .. dial.verdict.wuberText)
+	ok(not dial.verdict.wappiText:find("Flying", 1, true), "the verdict: " .. dial.verdict.wappiText)
 	ok(not has(r, "vs flying", true), "nothing says vs flying: " .. texts(r))
 	ok(not has(r, "^Fly$"), "no Fly head: " .. texts(r))
 	-- flights to the port and then the zeppelin (a priced route with the crossing on it)
 	r.W.FlightCost = function() return 2300, 1, "table", "boat" end
 	r.W.UI.Refresh(true)
 	w:advance(1)
-	eq(dial.flyHead.wuberText, "Fly + zeppelin", "flights and the zeppelin")
+	eq(dial.flyHead.wappiText, "Fly + zeppelin", "flights and the zeppelin")
 	ok(said(dial.flyText, dial.flyCost):find("23", 1, true), "the flights' price: " .. said(dial.flyText, dial.flyCost))
 	-- a flight on one continent: as before
 	r.W.TravelSaved = function() return 300 end
 	r.W.FlightCost = function() return 2300, 1 end
 	r.W.UI.Refresh(true)
 	w:advance(1)
-	eq(dial.flyHead.wuberText, "Fly", "a plain flight")
+	eq(dial.flyHead.wappiText, "Fly", "a plain flight")
 	clean(w)
 end)
 
@@ -273,7 +273,7 @@ test("r13 c: I16 - the portal screen's route and level chip sit on a dark bar ab
 	-- (3.0.0) no bar any more: the route stands in the page's header row, the chip has a row of its own under the clickers
 	ok(H.visible(s.head), "the header row")
 	ok(H.visible(s.route), "the route: " .. texts(r))
-	eq(s.route.from.wuberText, "Orgrimmar", "the start whole, not Or...")
+	eq(s.route.from.wappiText, "Orgrimmar", "the start whole, not Or...")
 	ok(not H.visible(s.route.via), "no crossing beside a summon: \"zeppelin\" would read as what the player gets (r47/r47_l3_zeppelin_test.lua)")
 	ok(inside(R(s.route), R(s.head), 1), "the route in the header row")
 	if H.visible(s.tier) then
@@ -306,7 +306,7 @@ end)
 local function chipLabels(s)
 	local out = {}
 	for _, c in ipairs(s.chips.list) do
-		if H.visible(c) then out[#out + 1] = c.tag.label.wuberText end
+		if H.visible(c) then out[#out + 1] = c.tag.label.wappiText end
 	end
 	return table.concat(out, ", ")
 end
@@ -323,7 +323,7 @@ test("r13 c: I22 - Home's chips: every place a driver goes, most drivers first (
 	local s = show(w, r, "home")
 	eq(chipLabels(s), "All, Undercity, Booty Bay, Ratchet", "every place, Undercity (two drivers) first")
 	for _, c in ipairs(s.chips.list) do
-		if H.visible(c) then ok(inside(R(c), R(s.frame), 1), "chip inside the page: " .. c.tag.label.wuberText) end
+		if H.visible(c) then ok(inside(R(c), R(s.frame), 1), "chip inside the page: " .. c.tag.label.wappiText) end
 	end
 	clean(w)
 end)

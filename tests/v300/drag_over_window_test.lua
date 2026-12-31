@@ -1,4 +1,4 @@
--- 3.0.0: the floating big button stays in the player's hand while they drag it, also over the Wuber window; let go, it is placed again.
+-- 3.0.0: the floating big button stays in the player's hand while they drag it, also over the Wappi window; let go, it is placed again.
 local T = ...
 local test, eq, ok, S = T.test, T.eq, T.ok, T.S
 
@@ -7,7 +7,7 @@ test("v300 drag: nothing places the big button while it is dragged, also when th
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	T.settle(w)
 	T.goOnline(d, { price = 20000 })
-	local W, B, b = d.W, d.W.Drive.Button, d.env.WuberDriveButton
+	local W, B, b = d.W, d.W.Drive.Button, d.env.WappiDriveButton
 	if W.UI.IsShown() then W.UI.Toggle(false) end
 	w:advance(2)
 	ok(b:IsShown() and not B.Docked(), "control: the button floats")
@@ -33,7 +33,7 @@ test("v300 drag: a button switched off during the drag is gone once it is let go
 	local d = T.driver(w, T.ANITA, { spot = "Undercity" })
 	T.settle(w)
 	T.goOnline(d, { price = 20000 })
-	local W, B, b = d.W, d.W.Drive.Button, d.env.WuberDriveButton
+	local W, B, b = d.W, d.W.Drive.Button, d.env.WappiDriveButton
 	if W.UI.IsShown() then W.UI.Toggle(false) end
 	w:advance(2)
 	eq(B.StartDrag(), true, "control: the drag starts")

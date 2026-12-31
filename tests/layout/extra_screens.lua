@@ -1,12 +1,12 @@
 -- Extra tour screens for the layout sweep (tools/layout-check.lua), added to the lab's L.PHOTO_SCREENS at run time so
--- the lab (a separate repo) need not change. This file only finds and runs them: each part of Wuber lists its own shots in
+-- the lab (a separate repo) need not change. This file only finds and runs them: each part of Wappi lists its own shots in
 -- tests/v3_<part>/tour.lua, which returns a list of entries:
 --   { at = 260, install = function(L, W, X, added) ... end }     shots written in that file: append each to L.PHOTO_SCREENS and
 --                                                                its id to `added` (X.mod, X.homeWith, X.shot, X.shotStub help)
 --   { at = 1040, file = "weekly_screens.lua" }                   shots in tests/layout/weekly_screens.lua (its install(L, W))
---   only = "WUBER_LAYOUT_TAXI260"                                added only when that is set (as a global or in the environment)
+--   only = "WAPPI_LAYOUT_TAXI260"                                added only when that is set (as a global or in the environment)
 -- They run in the order of `at`, over all parts: a shot finds the game as the shot before it left it, so the order is part
--- of the result. A new shot takes a number no other entry has. Add a shot only when the Wuber module it shows is present.
+-- of the result. A new shot takes a number no other entry has. Add a shot only when the Wappi module it shows is present.
 -- X.install(L, W) adds the screens and returns the ids it added; X.errors names every entry that could not run.
 local X = {}
 

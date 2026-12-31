@@ -11,8 +11,8 @@ end
 states[#states + 1] = { id = "gift", title = "two places, and riders to give a ride", shows = { { "Light's Hope Chapel", part = true } }, data = {
 	engine = { stations = true },
 	riders = {
-		{ source = "wuber", glows = 12, rides = 12, station = "Undercity" },
-		{ source = "wuber", glows = 12, rides = 12, station = "Light's Hope Chapel" },
+		{ source = "wappi", glows = 12, rides = 12, station = "Undercity" },
+		{ source = "wappi", glows = 12, rides = 12, station = "Light's Hope Chapel" },
 		{ state = "arrived", price = 125000, station = "Light's Hope Chapel" },
 		{ state = "arrived", gifted = true, giftHeld = {}, price = 125000, station = "Undercity" },
 	},
@@ -37,6 +37,6 @@ return {
 		g.W.Driver.SyncMini()
 		g.wait(2)
 	end,
-	frame = function(g) return g.env.WuberDriveMini end,
+	frame = function(g) return g.env.WappiDriveMini end,
 	states = states,
 }

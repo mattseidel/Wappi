@@ -118,7 +118,7 @@ local function cast(w, cl)
 	for _, n in ipairs({ DAN, EVE }) do ana.W.Drive.Do("ADD", n) w:advance(0.5) end
 	w:advance(10)
 	ana.W.Drive.Button.Refresh()
-	ana:clickOn(ana.env.WuberDriveButton)
+	ana:clickOn(ana.env.WappiDriveButton)
 	w:advance(2)
 	eq(title(ana), "Summoning Dan", "Ana casts")
 end
@@ -282,7 +282,7 @@ test("crew like the player: no setup, Soul Shards not asked for: the level 1 War
 	T.clean(w)
 end)
 
-test("crew like the player: an older Wuber on the level 1 Warlock says nothing of the spell: the level tells", function()
+test("crew like the player: an older Wappi on the level 1 Warlock says nothing of the spell: the level tells", function()
 	local w, cl = crewOf()
 	local D = cl[ANA].W.Drive
 	D.peers[key(CAL)].ritual = nil -- (what a 2.7.5 hello leaves)
@@ -318,7 +318,7 @@ test("crew like the player: a Warlock below level 20 who knows the spell all the
 	T.clean(w)
 end)
 
-test("crew like the player: the trial clicker is a level 1 Warlock too, added without Wuber: a clicker, never called to summon", function()
+test("crew like the player: the trial clicker is a level 1 Warlock too, added without Wappi: a clicker, never called to summon", function()
 	local w, cl = world({ dot = "WARLOCK" })
 	setup(w, cl, { ANA, BEA })
 	eq(saved(cl[ANA]), ANA .. "," .. BEA)
@@ -360,7 +360,7 @@ test("crew like the player: the party becomes a raid group under an open portal:
 	ana.W.Drive.Do("ADD", DAN)
 	w:advance(8)
 	ana.W.Drive.Button.Refresh()
-	ana:clickOn(ana.env.WuberDriveButton)
+	ana:clickOn(ana.env.WappiDriveButton)
 	w:advance(2)
 	eq(title(ana), "Summoning Dan")
 	eq(ana.env.IsInRaid(), false)
@@ -383,14 +383,14 @@ test("crew like the player: the party becomes a raid group under an open portal:
 	eq(bea.W.Drive.GroupChannel(), "RAID")
 	eq(title(bea), "Summon Eve")
 	bea.W.Drive.Button.Refresh()
-	bea:clickOn(bea.env.WuberDriveButton)
+	bea:clickOn(bea.env.WappiDriveButton)
 	w:advance(2)
 	eq(w.rituals[BEA].target.name, EVE)
 	for _, n in ipairs({ ANA, BEA }) do eq(cl[n].W.Drive.customers[key(EVE)].caster, key(BEA), n .. " knows who casts") end
 	T.clean(w)
 end)
 
--- /wuber debug's counts ---------------------------------------------------------------------------------------------------------
+-- /wappi debug's counts ---------------------------------------------------------------------------------------------------------
 
 test("crew like the player: the leader's own next cast within 3 s is counted, by the button or by hand, and no second portal is", function()
 	for _, hand in ipairs({ false, true }) do
@@ -404,7 +404,7 @@ test("crew like the player: the leader's own next cast within 3 s is counted, by
 		ana:fire("BAG_UPDATE_DELAYED")
 		w:advance(0.8)
 		eq(title(ana), "Summon Eve")
-		if hand then ana:setTarget(w:player(EVE)) w:cast(ana, w.ritualName) else ana.W.Drive.Button.Refresh() ana:clickOn(ana.env.WuberDriveButton) end
+		if hand then ana:setTarget(w:player(EVE)) w:cast(ana, w.ritualName) else ana.W.Drive.Button.Refresh() ana:clickOn(ana.env.WappiDriveButton) end
 		w:advance(2)
 		eq(w.casts, 2)
 		local f = ana.W.Drive.PortalFacts()

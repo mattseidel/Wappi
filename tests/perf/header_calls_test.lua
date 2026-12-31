@@ -82,14 +82,14 @@ test("perf header: the drag strip is cut for a visible back arrow as before, and
 	local back = env.CreateFrame("Button", nil, page)
 	back:SetSize(32, 32)
 	back:SetPoint("TOPLEFT", page, "TOPLEFT", 12, -12)
-	back.wuberBackArrow = true
+	back.wappiBackArrow = true
 	local walks, children = 0, page.GetChildren
 	page.GetChildren = function(...) walks = walks + 1 return children(...) end
 	local plain = UI.HeadHit()
 	UI.HeadPush(page)
 	local cut = back:GetRight() - ui.win:GetLeft() + 8
 	eq(UI.HeadHit(), cut, "the strip starts past the arrow")
-	eq(ui.top.wuberHitLeft, cut, "and the strip's hit rect says so")
+	eq(ui.top.wappiHitLeft, cut, "and the strip's hit rect says so")
 	ok(walks > 0, "a visible page is walked")
 	page:Hide()
 	walks = 0

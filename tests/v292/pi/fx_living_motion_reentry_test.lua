@@ -41,7 +41,7 @@ test("v292 pi FX.Living.Motion: onUpdate keeps sibling animation when onDone cal
 	w:advance(1.0)
 	ok(h2Done, "sibling animation still finishes after h1:Stop() runs inside h1.onDone")
 	ok(not h2.active, "sibling animation is no longer stuck active")
-	ok(f2.wuberSpring == nil, "sibling animation cleaned up wuberSpring")
+	ok(f2.wappiSpring == nil, "sibling animation cleaned up wappiSpring")
 
 	T.clean(w)
 end)

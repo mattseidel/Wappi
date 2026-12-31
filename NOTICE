@@ -1,3 +1,10 @@
+Wappi
+A modified version (fork) of Wuber by Anita Lift, changed by Matthew Seidel from 31 December 2026: renamed to Wappi,
+new logo and sounds (tools/pixel_logo.py, tools/chip_sounds.py, GPL-3.0-only), original site, streamer kit, release
+history and logo removed. Wappi is not made or endorsed by the author of Wuber. The notice of the original follows.
+
+----
+
 Wuber
 Copyright (c) 2026 Anita Lift. Licensed under the GNU General Public License, version 3 only (SPDX: GPL-3.0-only).
 The full text is in LICENSE; the release zip carries a copy as Wuber/LICENSE.

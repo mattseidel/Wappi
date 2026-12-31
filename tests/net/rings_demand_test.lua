@@ -14,7 +14,7 @@ local function seenName(i)
 	return "Seen Driver" .. string.char(97 + (i - 1) % 26) .. string.char(97 + math.floor((i - 1) / 26))
 end
 
-local function kindOf(e) return e.prefix == "WUBER" and tostring(e.text):match("^([^~]*)") or nil end
+local function kindOf(e) return e.prefix == "WAPPI" and tostring(e.text):match("^([^~]*)") or nil end
 
 -- a rider with 30 seen drivers (silent bots), one of them a favourite and one last seen at a watched place; her window stays closed
 local function closedScene(rewrite)
@@ -161,7 +161,7 @@ test("rings closure: a new driver who knows one ring member and the drivers that
 	T.clean(w)
 end)
 
-test("rings demand: with the switches on a closed window still asks the sender of a [Wuber] advert it just saw, once", function()
+test("rings demand: with the switches on a closed window still asks the sender of a [Wappi] advert it just saw, once", function()
 	local w = T.newWorld()
 	local r = R.rider(w, TESTCHAR, { rewrite = R.onLists })
 	T.settle(w)
@@ -176,7 +176,7 @@ test("rings demand: with the switches on a closed window still asks the sender o
 	end
 	w:advance(30)
 	eq(asked(), 0, "nobody asks a name never heard of")
-	w:chatFrom(name, "[Wuber] Summons to Ratchet 50s - I'm a Wuber driver", "CHANNEL", "Trade")
+	w:chatFrom(name, "[Wappi] Summons to Ratchet 50s - I'm a Wappi driver", "CHANNEL", "Trade")
 	w:advance(10)
 	eq(asked(), 1, "the advertiser is asked with the window closed")
 	w:advance(100)

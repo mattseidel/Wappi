@@ -1,4 +1,4 @@
--- Localised clients: Wuber on a German, French, Spanish (esES, esMX), Portuguese (ptBR), Russian, Korean and
+-- Localised clients: Wappi on a German, French, Spanish (esES, esMX), Portuguese (ptBR), Russian, Korean and
 -- Chinese (zhCN, zhTW) client, in the fake game's locale layer (w:setLocale, tests/lib/locales.lua; the names
 -- in tests/lib/locales/<locale>.lua). Every check runs once per locale, enUS first (the same shape in English:
 -- a check that passes in enUS and fails elsewhere fails because of the language).
@@ -182,7 +182,7 @@ end)
 -- Flight masters (node names are localised: "Unterstadt, Tirisfal")
 ---------------------------------------------------------------------------
 
-check("flights-learn", "a flight master's prices are learned under Wuber's place keys", function(ctx, loc)
+check("flights-learn", "a flight master's prices are learned under Wappi's place keys", function(ctx, loc)
 	local w = world(loc)
 	ctx.w = w
 	local r = T.rider(w, T.TESTCHAR, { spot = "Undercity" })

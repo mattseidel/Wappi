@@ -1,11 +1,11 @@
-# Wuber 2.7.0 Translations Check (L1)
+# Wappi 2.7.0 Translations Check (L1)
 
-Pre-built translations for Wuber 2.7.0 across all 9 non-English locales (`deDE`, `frFR`, `esES`, `esMX`, `ruRU`, `koKR`, `zhCN`, `zhTW`, `ptBR`), ready to merge into `Wuber/Locales/*.lua` once feature branches land.
+Pre-built translations for Wappi 2.7.0 across all 9 non-English locales (`deDE`, `frFR`, `esES`, `esMX`, `ruRU`, `koKR`, `zhCN`, `zhTW`, `ptBR`), ready to merge into `Wappi/Locales/*.lua` once feature branches land.
 
 ## Key Coverage
 
 - **Source 1:** `origin/claude/270-google-inputs:docs/inputs-270/WORDS-270.md` (all 115 rows accounted for):
-  - **106** unique UI keys from the `My line` column (rows 1–103 and 105–108; row 52 shares the same key as row 19). Includes the 5 existing keys copied verbatim from `Wuber/Locales/*.lua` (`Pin a bounty`, `My time is worth`, `Not in combat.`, `Nice one!`, `Exit the game completely and start it again once: this update adds new files.`).
+  - **106** unique UI keys from the `My line` column (rows 1–103 and 105–108; row 52 shares the same key as row 19). Includes the 5 existing keys copied verbatim from `Wappi/Locales/*.lua` (`Pin a bounty`, `My time is worth`, `Not in combat.`, `Nice one!`, `Exit the game completely and start it again once: this update adds new files.`).
   - **3** builder-note twin/singular keys: `Fly to %s: %s` (#25 timed flight twin), `Flight map %d of %d · 1 Stowaway out today` (#8 singular), `1 Stowaway out today` (#50 singular).
   - **2** Russian `plural few:` (2–4) keys in `ruRU.lua`: `plural few: Flight map %d of %d · %d Stowaways out today` and `plural few: %d Stowaways out today`.
   - **13** approved-14-Dec fallback keys for the 15 suggested-change rows (so whichever wording the maintainer picks is already translated).
@@ -16,9 +16,9 @@ Pre-built translations for Wuber 2.7.0 across all 9 non-English locales (`deDE`,
 
 ## Terminology & Notes
 
-- Followed existing `Wuber/Locales/*.lua` terminology and `origin/google/270-locales:docs/reviews/TRANSLATION-REVIEW-265.md` findings (no verbatim English, consistent `ё` in `ruRU`, masculine `o Wuber` in `ptBR`, `傳送` in `zhTW`).
+- Followed existing `Wappi/Locales/*.lua` terminology and `origin/google/270-locales:docs/reviews/TRANSLATION-REVIEW-265.md` findings (no verbatim English, consistent `ё` in `ruRU`, masculine `o Wappi` in `ptBR`, `傳送` in `zhTW`).
 - **Stowaway / Stowaways terms:** `deDE` Blinder Passagier / Blinde Passagiere, `frFR` Passager clandestin / Passagers clandestins, `esES`/`esMX` Polizón / Polizones, `ptBR` Clandestino / Clandestinos, `ruRU` Безбилетник / Безбилетники, `koKR` 밀항자, `zhCN` 偷渡客, `zhTW` 偷渡客.
-- **Official game names / Blizzard UI source:** Checked Blizzard UI source (`_blizzard-ui-1.60.1.71037`, enUS UI source). The 8 Stowaway creature names stay in English per `WORDS-270.md`, and slash commands / town examples (`/wuber tanaris`, `/ride booty bay` in #103) stay in English per `WORDS-270.md` #104 (marked in comments in every locale file).
+- **Official game names / Blizzard UI source:** Checked Blizzard UI source (`_blizzard-ui-1.60.1.71037`, enUS UI source). The 8 Stowaway creature names stay in English per `WORDS-270.md`, and slash commands / town examples (`/wappi tanaris`, `/ride booty bay` in #103) stay in English per `WORDS-270.md` #104 (marked in comments in every locale file).
 
 ## Command & Output
 

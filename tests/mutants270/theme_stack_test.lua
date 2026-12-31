@@ -1,4 +1,4 @@
--- Mutant-killing tests for Wuber/Theme/Stack.lua (Wuber 2.7.0, L2).
+-- Mutant-killing tests for Wappi/Theme/Stack.lua (Wappi 2.7.0, L2).
 -- Loaded automatically by tests/run.lua with helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -25,14 +25,14 @@ test("m270 theme.stack: TextHeight guards non-table, wrapped fallback, paraN >=,
 	local oneH = Th.TextHeight(fs, 1)
 	ok(oneH > 0, "valid fontstring has positive 1-line height")
 
-	-- L38: wuberWrapped with wuberLines = nil defaults to 2 lines
-	local wrapped = { wuberBase = "body", wuberWrapped = true, wuberLines = nil, GetNumLines = function() return 1 end }
+	-- L38: wappiWrapped with wappiLines = nil defaults to 2 lines
+	local wrapped = { wappiBase = "body", wappiWrapped = true, wappiLines = nil, GetNumLines = function() return 1 end }
 	local twoH = Th.TextHeight(wrapped)
-	ok(twoH > oneH, "wuberWrapped without wuberLines uses at least 2 lines")
-	eq(twoH, Th.TextHeight(fs, 2), "wuberWrapped defaults to 2 lines")
+	ok(twoH > oneH, "wappiWrapped without wappiLines uses at least 2 lines")
+	eq(twoH, Th.TextHeight(fs, 2), "wappiWrapped defaults to 2 lines")
 
 	-- L43: paraH with paraN and lines >= paraN adds (lines - paraN) * lineStep
-	local para = { wuberBase = "body", paraLines = 2, paraH = 40 }
+	local para = { wappiBase = "body", paraLines = 2, paraH = 40 }
 	eq(Th.TextHeight(para, 2), 40, "lines == paraN returns paraH")
 	local step = Th.DrawnSize("body") + Th.Spacing("body")
 	eq(Th.TextHeight(para, 3), 40 + step, "lines > paraN adds lineStep to paraH")

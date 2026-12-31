@@ -20,8 +20,8 @@ T.test("buttons probe: a click in the bug report's box selects all of it", funct
 		local ctx = Lib.newWorld()
 		local s = findScreen(ctx, sid)
 		T.ok(s and Lib.show(ctx, s), sid .. " screen shown")
-		local bugFrame = ctx.c.env.WuberBug
-		T.ok(bugFrame ~= nil, "WuberBug exists on " .. sid)
+		local bugFrame = ctx.c.env.WappiBug
+		T.ok(bugFrame ~= nil, "WappiBug exists on " .. sid)
 		local copyEdit
 		local function walk(f)
 			if copyEdit then return end

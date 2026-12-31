@@ -42,23 +42,23 @@ return {
 	{
 		id = "(no label) Phone.lua <Button> @Phone.lua",
 		on = "home",
-		does = "Clicking the phone home indicator bar hides the Wuber window.",
+		does = "Clicking the phone home indicator bar hides the Wappi window.",
 		check = function(ctx)
 			eq(ctx.W.UI.IsShown(), false, "window hidden by home bar")
 		end,
 	},
 	{
 		id = "[circle] <Button> @Window.lua",
-		srcName = "Window.lua close", srcMatch = S.src("Wuber/UI/Window.lua", 'local close = T.RoundButton(top, "close"'),
+		srcName = "Window.lua close", srcMatch = S.src("Wappi/UI/Window.lua", 'local close = T.RoundButton(top, "close"'),
 		on = "home",
-		does = "Clicking the window close button hides the Wuber window.",
+		does = "Clicking the window close button hides the Wappi window.",
 		check = function(ctx)
 			eq(ctx.W.UI.IsShown(), false, "window hidden by close button")
 		end,
 	},
 	{
 		id = "[circle] <Button> @Window.lua",
-		srcName = "Window.lua gear", srcMatch = S.src("Wuber/UI/Window.lua", 'local gear = T.RoundButton(top, "gear"'),
+		srcName = "Window.lua gear", srcMatch = S.src("Wappi/UI/Window.lua", 'local gear = T.RoundButton(top, "gear"'),
 		on = "home",
 		does = "Clicking the settings gear button opens the Settings overlay.",
 		check = function(ctx)
@@ -121,7 +121,7 @@ return {
 	{
 		id = "Eats <Button> @Window.lua",
 		on = "home",
-		does = "Clicking the Eats tab (3.0.0) switches to Wuber Eats.",
+		does = "Clicking the Eats tab (3.0.0) switches to Wappi Eats.",
 		check = function(ctx)
 			eq(ctx.W.UI.state.tab, "Eats", "switched to Eats tab")
 		end,
@@ -129,7 +129,7 @@ return {
 	{
 		id = "[circle] <Button> @Minimap.lua",
 		on = "home",
-		does = "Clicking the minimap button toggles the Wuber window closed.",
+		does = "Clicking the minimap button toggles the Wappi window closed.",
 		check = function(ctx)
 			eq(ctx.W.UI.IsShown(), false, "window toggled closed by minimap button")
 		end,

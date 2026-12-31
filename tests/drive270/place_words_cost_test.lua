@@ -9,7 +9,7 @@
 -- plain count. The fourth test holds the garbage: hearing words makes no new strings or tables per name, and a burst
 -- of lines makes less than the plain count did: 160 lines of new words, 284 KB before this change's letter pass
 -- and its reuse of the tables a line is read with, 1,444 KB with the string-built pattern, 177 KB now; the guard run
--- (WUBER_SURFACE=1) wraps calls and makes about 370, so the limit sits between that and the pattern's.)
+-- (WAPPI_SURFACE=1) wraps calls and makes about 370, so the limit sits between that and the pattern's.)
 -- The second test holds the answer of nearWord to the plain rule: a word is near a name when the edit distance
 -- between them is within the name's typo allowance. The third holds the edit distance itself (Core.Places'
 -- EditDistance, which the cost went out of) to 2.6.5's answers for 20,000 made-up pairs.
@@ -18,7 +18,7 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local M = dofile(T.dir .. "/lib/runmeter.lua")(H)
 local Scenes = dofile(T.dir .. "/speed/scenes.lua")
 
--- what the same two runs cost on the 2.6.5 addon (lua5.1 tools/script-runs.lua --addon <the v2.6.5 Wuber folder>)
+-- what the same two runs cost on the 2.6.5 addon (lua5.1 tools/script-runs.lua --addon <the v2.6.5 Wappi folder>)
 local OLD_WHISPER, OLD_CHAT = 279400, 258800
 
 local function name2(prefix, i) return prefix .. string.char(96 + (i % 26) + 1) .. string.char(96 + math.floor(i / 26) + 1) end

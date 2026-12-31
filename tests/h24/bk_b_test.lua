@@ -5,7 +5,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local function near(a, b) return math.abs(a - b) <= 0.6 end
 -- (3.0.0) the cards of the first days stand beside the window: over no part of it, whole on the screen
 local function besideWindow(H, r, card)
-	local a, b, s = H.rect(card), H.rect(r.env.WuberFrame), H.rect(r.env.UIParent)
+	local a, b, s = H.rect(card), H.rect(r.env.WappiFrame), H.rect(r.env.UIParent)
 	return (a.l >= b.l + b.w - 0.5 or a.l + a.w <= b.l + 0.5) and a.l >= s.l - 0.5 and a.l + a.w <= s.l + s.w + 0.5 and a.b >= s.b - 0.5 and a.b + a.h <= s.b + s.h + 0.5
 end
 

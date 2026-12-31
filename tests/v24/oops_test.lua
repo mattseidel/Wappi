@@ -1,4 +1,4 @@
--- Wuber 2.4, p3: oops undo engine, big button step, message template and learning. Loaded by tests/run.lua with its helper table T.
+-- Wappi 2.4, p3: oops undo engine, big button step, message template and learning. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
@@ -22,7 +22,7 @@ local function countMap(tbl)
 end
 
 local function press(c)
-	local b = c.env.WuberDriveButton
+	local b = c.env.WappiDriveButton
 	ok(b and H.visible(b), c.player.name .. ": the big button")
 	c.W.Drive.Button.Refresh() -- (its words first: a click does only what they say)
 	return c:click(b)
@@ -75,11 +75,11 @@ test("v24 oops: CanOops is true for auto-invited rows and false for manual adds,
 	eq(DR.CanOops(eve), false, "CanOops false for a lead clicked by the driver")
 	eq(DR.Oops(eve), false, "Oops returns false for clicked lead")
 
-	-- Wuber app request line -> not marked auto -> CanOops is false
+	-- Wappi app request line -> not marked auto -> CanOops is false
 	w:botWhisper(GIL, a, "WTB summon to Orgrimmar for 1g")
 	w:advance(3)
 	local gil = DR.customers[key(GIL)]
-	eq(DR.CanOops(gil), false, "CanOops false for Wuber app request line")
+	eq(DR.CanOops(gil), false, "CanOops false for Wappi app request line")
 
 	-- paid and done auto rows -> CanOops is false
 	local paidRow = { key = "x y", name = "X Y", state = "paid", auto = "whisper", autoMsg = "summon pls" }
@@ -231,7 +231,7 @@ test("v24 oops: learning turns the same player and the same words into leads, le
 	eq(v4, "invite", "unlearned player and words -> invite")
 
 	local vApp = DR.Careful("WTB summon to Orgrimmar for 50s", "whisper", DAN)
-	eq(vApp, "invite", "Wuber app request line is never affected")
+	eq(vApp, "invite", "Wappi app request line is never affected")
 
 	-- end to end: Dan whispers again -> lead, not invited
 	w:botWhisper(DAN, a, "summ pls")
@@ -262,11 +262,11 @@ test("v24 oops: learning turns the same player and the same words into leads, le
 	w:advance(3)
 	ok(madeDan and madeDan.state ~= "lead", "clicked learned lead (Dan) becomes a rider")
 
-	-- Wuber app whisper from a learned player still invites end to end
+	-- Wappi app whisper from a learned player still invites end to end
 	eq(DR.Oops({ key = key(GIL), name = GIL, state = "queued", auto = "whisper", autoMsg = "inv pls" }), true, "learn Gil")
 	w:botWhisper(GIL, a, "WTB summon to Orgrimmar for 1g")
 	w:advance(3)
-	eq(invitesTo(w, GIL), 1, "Wuber app whisper line still invites a learned player")
+	eq(invitesTo(w, GIL), 1, "Wappi app whisper line still invites a learned player")
 	T.clean(w)
 end)
 

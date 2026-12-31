@@ -1,23 +1,23 @@
--- The Lab's check of the "time is gold" lines (2.7.0): lab/WuberLab/Auto270.lua, screen a270_time_gold. It reads Wuber's
+-- The Lab's check of the "time is gold" lines (2.7.0): lab/WappiLab/Auto270.lua, screen a270_time_gold. It reads Wappi's
 -- own place page and booking screen with the flight paths the character really has (or made-up ones, put back), a made-up
--- driver (put back) and three saved numbers of the old "My time is worth", which change nothing. Nothing is sent. A part this Wuber lacks is "skip".
+-- driver (put back) and three saved numbers of the old "My time is worth", which change nothing. Nothing is sent. A part this Wappi lacks is "skip".
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 
-local LAB_DIR = os.getenv("WUBER_LAB_DIR") or (H.root .. "/lab/WuberLab")
+local LAB_DIR = os.getenv("WAPPI_LAB_DIR") or (H.root .. "/lab/WappiLab")
 if not H.exists(LAB_DIR .. "/Auto270.lua") then
 	test("lab timegold270: Auto270.lua not found (skipped)", function() end)
 	return
 end
-H.ADDONS.WuberLab = LAB_DIR
+H.ADDONS.WappiLab = LAB_DIR
 
 local ID = "a270_time_gold"
 
 local function setup(read, spot)
 	local w = newWorld({})
 	local c = w:addClient("Anita Lift", { spot = spot or "Orgrimmar", class = "WARLOCK", level = 60, money = 100000, faction = "Horde",
-		addons = { "Wuber", "WuberLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
+		addons = { "Wappi", "WappiLab" }, allowMissing = not T.HAVE_UI, screenW = 1920, screenH = 1080 })
 	settle(w)
 	c.env.Screenshot = function() c.env.C_Timer.After(0.2, function() c:fire("SCREENSHOT_SUCCEEDED") end) end
 	if read then
@@ -30,7 +30,7 @@ local function setup(read, spot)
 	c.W.Booking.ON = true
 	c.W.UI.Toggle(true)
 	w:advance(2)
-	return w, c, c.ns.WuberLab
+	return w, c, c.ns.WappiLab
 end
 
 local function finish(w, L, limit)
@@ -46,7 +46,7 @@ local function runIt(w, L)
 	finish(w, L)
 end
 
-local function look(c) return (c.env.WuberLabDB.look270 or {})["Anita Lift"] or {} end
+local function look(c) return (c.env.WappiLabDB.look270 or {})["Anita Lift"] or {} end
 
 local LINES = { "time_gold_own_way", "time_gold_place_page", "time_gold_rates", "time_gold_unread", "time_gold_known", "time_gold_booking" }
 
@@ -115,7 +115,7 @@ test("lab timegold270: a character who has read no flight map is checked with ma
 	clean(w)
 end)
 
-test("lab timegold270: a Wuber that flies to a path the character lacks fails the check", function()
+test("lab timegold270: a Wappi that flies to a path the character lacks fails the check", function()
 	local w, c, L = setup(true)
 	local W = c.W
 	local real = W.OwnWay
@@ -138,7 +138,7 @@ test("lab timegold270: a Wuber that flies to a path the character lacks fails th
 	clean(w)
 end)
 
-test("lab timegold270: a card that changes with what an older Wuber saved as the worth of time fails the check", function()
+test("lab timegold270: a card that changes with what an older Wappi saved as the worth of time fails the check", function()
 	local w, c, L = setup(true)
 	local W = c.W
 	local Booking = W.Mod("UI.Rider.Booking")
@@ -155,7 +155,7 @@ test("lab timegold270: a card that changes with what an older Wuber saved as the
 	clean(w)
 end)
 
-test("lab timegold270: switched off in the code, or not in this Wuber: skip, nothing drawn, nothing failed", function()
+test("lab timegold270: switched off in the code, or not in this Wappi: skip, nothing drawn, nothing failed", function()
 	local w, c, L = setup(true)
 	c.W.TIMEGOLD_ON = false
 	runIt(w, L)

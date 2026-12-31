@@ -19,7 +19,7 @@ local function crewPage(locale)
 end
 
 local function tip(b, field)
-	local v = b.wuberTip and b.wuberTip[field]
+	local v = b.wappiTip and b.wappiTip[field]
 	if type(v) == "function" then return v(b) end
 	return v
 end

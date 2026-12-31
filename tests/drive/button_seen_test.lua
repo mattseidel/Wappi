@@ -9,7 +9,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 -- why the button cannot be seen now (nil: it can)
 local function unseen(d)
 	local env = d.env
-	local b = env.WuberDriveButton
+	local b = env.WappiDriveButton
 	if not b then return "no button" end
 	if not b:IsVisible() then return "not shown" end
 	if b:GetEffectiveAlpha() < 0.05 then return "faded" end
@@ -18,7 +18,7 @@ local function unseen(d)
 	if r.l < -1 or r.b < -1 or r.l + r.w > u.w + 1 or r.b + r.h > u.h + 1 then
 		return ("off the screen (%.0f,%.0f %.0fx%.0f on %.0fx%.0f)"):format(r.l, r.b, r.w, r.h, u.w, u.h)
 	end
-	local win = env.WuberFrame
+	local win = env.WappiFrame
 	local wr = win and win:IsVisible() and H.rect(win)
 	if wr and r.l < wr.l + wr.w and r.l + r.w > wr.l and r.b < wr.b + wr.h and r.b + r.h > wr.b then
 		local bs, ws = H.STRATA_RANK(b:GetFrameStrata()), H.STRATA_RANK(win:GetFrameStrata())
@@ -51,7 +51,7 @@ local function setup(opts)
 	if opts.scale then W.Drive.SetScale(opts.scale) end
 	W.Driver.SetOnline(true)
 	w:advance(2)
-	return w, d, W, d.env.WuberDriveButton
+	return w, d, W, d.env.WappiDriveButton
 end
 
 local function noViolations(w)
@@ -118,7 +118,7 @@ test("Drive.Button BRIEF18: no room beside the phone (small screen, big button):
 	W.UI.Toggle(true)
 	w:advance(1)
 	seen(d, "window open (unfolded)")
-	local mini = d.env.WuberDriveMini
+	local mini = d.env.WappiDriveMini
 	ok(mini and mini:IsShown(), "its console shows")
 	eq(mini:GetFrameStrata(), b:GetFrameStrata(), "the console in the button's layer")
 	W.UI.Fold.Toggle()

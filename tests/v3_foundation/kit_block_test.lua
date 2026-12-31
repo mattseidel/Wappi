@@ -5,7 +5,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 local function page()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	w:advance(1)
 	local function frame(parent) return c.env.CreateFrame("Frame", nil, parent or c.env.UIParent) end
 	return w, c, c.W.UI, frame, frame(), frame()

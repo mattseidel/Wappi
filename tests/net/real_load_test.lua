@@ -12,12 +12,12 @@
 --      Not pinned: the "No player named" figures (the scene gives the driver and the closed characters fewer than real life
 --      did, and the looking character's depend on how long the scene runs) and the figures the recording does not hold.
 -- Test 2 needs the release tags (v2.6.4, v2.6.3, v2.6.1, v2.5.3) in the clone: a shallow checkout without them prints SKIP.
--- WUBER_LIST_SEED=n runs the file with another seed (a sweep before a push: the hosted runners draw other numbers).
+-- WAPPI_LIST_SEED=n runs the file with another seed (a sweep before a push: the hosted runners draw other numbers).
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local H = T.H
-local SEED = tonumber(os.getenv("WUBER_LIST_SEED")) or 1
+local SEED = tonumber(os.getenv("WAPPI_LIST_SEED")) or 1
 
 local function libs()
 	local Swarm = dofile(T.dir .. "/lib/swarm.lua")(H)
@@ -30,7 +30,7 @@ test("real load: every real figure has a simulated one, and a small scene on thi
 	for _, e in ipairs(RL.KNOBS.mix) do share = share + e[2] end
 	ok(math.abs(share - 1) < 1e-9, "the version mix adds up to 1 (" .. share .. ")")
 	-- everybody on this checkout's code (no release folder needed), a tenth of the realm, 5 minutes
-	local here = H.ADDONS.Wuber
+	local here = H.ADDONS.Wappi
 	local M = RL.run({ seed = SEED, minutes = 5, warm = 2, clients = 30, gonePool = 30, churnEvery = 60,
 		oldDirs = { ["2.6.3"] = here, ["2.6.1"] = here, ["2.5.3"] = here } })
 	eq(M.errors, 0, "no Lua error (" .. tostring(M.firstErrors[1]) .. ")")

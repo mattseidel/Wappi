@@ -11,7 +11,7 @@ local ASK, PORT = "WTB summon to Undercity", "WTB portal to Undercity"
 
 local function key(name) return (name:lower():gsub("[%s%-]+", " ")) end
 
--- Ana drives and leads; Cal, a Mage, and Kim (o.kim: her class) are her crew and run Wuber; Lee runs Wuber too, stands in the
+-- Ana drives and leads; Cal, a Mage, and Kim (o.kim: her class) are her crew and run Wappi; Lee runs Wappi too, stands in the
 -- group and is nobody's crew. o.own: Ana marked Cal and Kim as her own windows. o.auto: "invite people from public chat" is on.
 local function crew(o)
 	o = o or {}
@@ -22,7 +22,7 @@ local function crew(o)
 		for _, n in ipairs({ ANA, CAL, KIM }) do
 			if n ~= me then list[#list + 1] = { name = n, role = class[n] == "WARLOCK" and "lock" or "helper", app = true } end
 		end
-		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { Wuber = { chars = { [key(me)] = {
+		c[me] = w:addClient(me, { spot = SPOT, class = class[me], shards = 10, saved = { Wappi = { chars = { [key(me)] = {
 			crew = list, captain = me == ANA and "" or ANA, wizard = true, price = PRICE,
 			bookOwn = o.own and me == ANA and { [key(CAL)] = true, [key(KIM)] = true } or nil } } } } })
 	end
@@ -345,13 +345,13 @@ end)
 
 test("298 clicker asks: somebody in the group who is not in the crew gets nobody invited, nor does a crew member who left the group", function()
 	local w, A, c = crew()
-	c[LEE].env.C_ChatInfo.SendAddonMessage("WUBERT", table.concat({ "ASK", "1", DAN, "public", SPOT, tostring(PRICE), SPOT }, "~"), "PARTY")
-	c[LEE].env.C_ChatInfo.SendAddonMessage("WUBERT", table.concat({ "ASK", "1", EVE, "", SPOT, tostring(PRICE) }, "~"), "PARTY")
+	c[LEE].env.C_ChatInfo.SendAddonMessage("WAPPIT", table.concat({ "ASK", "1", DAN, "public", SPOT, tostring(PRICE), SPOT }, "~"), "PARTY")
+	c[LEE].env.C_ChatInfo.SendAddonMessage("WAPPIT", table.concat({ "ASK", "1", EVE, "", SPOT, tostring(PRICE) }, "~"), "PARTY")
 	w:advance(5)
 	eq(state(A, DAN), "gone", "a public ask: not listed")
 	eq(state(A, EVE), "gone", "a whisper: not listed")
 	-- (the same words from a clicker of the crew count: the message above is a well-made one)
-	c[CAL].env.C_ChatInfo.SendAddonMessage("WUBERT", table.concat({ "ASK", "1", DAN, "public", SPOT, tostring(PRICE), SPOT }, "~"), "PARTY")
+	c[CAL].env.C_ChatInfo.SendAddonMessage("WAPPIT", table.concat({ "ASK", "1", DAN, "public", SPOT, tostring(PRICE), SPOT }, "~"), "PARTY")
 	w:advance(4)
 	eq(invited(w, DAN), 1, "control: from the crew")
 	w:leave(KIM)

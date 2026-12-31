@@ -26,7 +26,7 @@ end
 local function top(d)
 	local best
 	for _, f in ipairs(d.widgets) do
-		if f.wuberShown and f.wuberShown.does and H.visible(f) and type(f.Fit) == "function" and f.more then
+		if f.wappiShown and f.wappiShown.does and H.visible(f) and type(f.Fit) == "function" and f.more then
 			if not best or H.rect(f).b > H.rect(best).b then best = f end
 		end
 	end
@@ -45,10 +45,10 @@ for _, shut in ipairs({ false, true }) do
 	test("v3 queue rows: the first rider leaves just before the click, " .. where .. ": the next one is not invited", function()
 		local w, d, _, DR = world(shut)
 		local row, x, y = top(d)
-		eq(row.wuberShown.name, "Dan Miller", "control: Dan is first")
+		eq(row.wappiShown.name, "Dan Miller", "control: Dan is first")
 		d:moveMouse(x, y)
 		DR.Do("DROP", "Dan Miller") w:advance(0.15)
-		eq(row.wuberShown.name, "Eve Long", "control: Eve stands there now")
+		eq(row.wappiShown.name, "Eve Long", "control: Eve stands there now")
 		d:clickAt(x, y) w:advance(0.1)
 		eq(states(DR), "Eve Long lead, Fay Moss lead", "nobody was invited")
 		w:advance(0.5)

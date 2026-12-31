@@ -1,4 +1,4 @@
--- Twelve invites a minute for everybody (Wuber/Drive/Core.lua, inviteCap; Drive/Queue.lua, inviteRoom), and the button does not blame the
+-- Twelve invites a minute for everybody (Wappi/Drive/Core.lua, inviteCap; Drive/Queue.lua, inviteRoom), and the button does not blame the
 -- room in the group when the minute's invites are what a rider waits for (Drive/Plan.lua).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok

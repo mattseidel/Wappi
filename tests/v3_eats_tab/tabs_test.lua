@@ -1,4 +1,4 @@
--- The window's bottom row in version 3 (24 Dec): Ride, Trips, Drive, Eats. Where Clickers was, Wuber Eats is: one press, no message for a
+-- The window's bottom row in version 3 (24 Dec): Ride, Trips, Drive, Eats. Where Clickers was, Wappi Eats is: one press, no message for a
 -- summon to wait for, and nothing of it built before it is wanted. Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -29,7 +29,7 @@ for _, loc in ipairs({ "enUS", "deDE", "frFR", "esES", "esMX", "ptBR", "ruRU", "
 	test("v3 eats tab: the four tabs stand in one row, each word whole, dark and light (" .. loc .. ")", function()
 		H.textMetrics = METRICS
 		local w = T.newWorld()
-		local c = T.rider(w, T.TESTCHAR, { locale = loc, languageOn = loc ~= "enUS" or nil, screenW = 1920, screenH = 1080, saved = { Wuber = { coach = true } } })
+		local c = T.rider(w, T.TESTCHAR, { locale = loc, languageOn = loc ~= "enUS" or nil, screenW = 1920, screenH = 1080, saved = { Wappi = { coach = true } } })
 		T.settle(w)
 		c.W.UI.Toggle(true)
 		w:advance(3)
@@ -69,7 +69,7 @@ test("v3 eats tab: a saved file of 2.9 with the Clickers tab open or its board s
 		{ eatsCard = false } }) do
 		saved.coach = true
 		local w = T.newWorld()
-		local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = saved } })
+		local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = saved } })
 		T.settle(w)
 		c.W.UI.Toggle(true)
 		w:advance(3)
@@ -90,7 +90,7 @@ end)
 test("v3 eats tab: one press on Eats, and an order works from start to end: chosen, ordered, accepted, the row on Ride home, handed over", function()
 	local w = T.newWorld({ tradeOrder = "real" })
 	local m = E.mage(w, MAGE)
-	local b = T.rider(w, BUYER, { class = "WARRIOR", saved = { Wuber = { coach = true } } })
+	local b = T.rider(w, BUYER, { class = "WARRIOR", saved = { Wappi = { coach = true } } })
 	T.settle(w)
 	m:setBag(5350, 40)
 	m.W.Eats.SignUp()
@@ -99,7 +99,7 @@ test("v3 eats tab: one press on Eats, and an order works from start to end: chos
 	b.W.UI.Toggle(true)
 	w:advance(3)
 	eq(b.W.UI.state.tab, "Ride", "the window opens on Ride")
-	eq(#b:findText("Order water", false, true) + #b:findText("Wuber Eats", false, true), 0, "nothing of Wuber Eats there")
+	eq(#b:findText("Order water", false, true) + #b:findText("Wappi Eats", false, true), 0, "nothing of Wappi Eats there")
 	b:clickOn(E.tab(b))
 	w:advance(1)
 	b:clickText("Ana Smith")
@@ -129,7 +129,7 @@ test("v3 eats tab: a summon has the way to itself: the portal is up, and the win
 	local R = dofile(T.dir .. "/v3_slots_riding/setup.lua")(T)
 	ok(type(R.put) == "function", "control")
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wuber = { coach = true } } })
+	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wappi = { coach = true } } })
 	T.settle(w)
 	r.W.UI.Toggle(true)
 	w:advance(2)
@@ -147,7 +147,7 @@ end)
 
 test("v3 eats tab: nothing of the tab is made at login or with the window's first picture, and the other tabs send nothing for it", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local r = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	T.settle(w)
 	local card = r.W.Mod("UI.Eats.Card")
 	eq(card.page, nil, "at login")
@@ -159,7 +159,7 @@ test("v3 eats tab: nothing of the tab is made at login or with the window's firs
 		w:advance(15)
 	end
 	eq(card.page, nil, "nor by the other tabs")
-	eq(#T.msgs(w, "E", T.TESTCHAR), 0, "and no message of Wuber Eats goes from them")
+	eq(#T.msgs(w, "E", T.TESTCHAR), 0, "and no message of Wappi Eats goes from them")
 	r.W.UI.SelectTab("Eats")
 	w:advance(1)
 	ok(card.page and card.page.frame:IsVisible(), "the press makes it")
@@ -168,7 +168,7 @@ end)
 
 test("v3 eats tab: a driver without clickers: the setup says that two are needed and has one gold way on; Find clickers beside it is quiet, and no list of strangers shows", function()
 	local w = T.newWorld()
-	local d = w:addClient(MAGE, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wuber = { coach = true } } })
+	local d = w:addClient(MAGE, { spot = "Orgrimmar", class = "WARLOCK", saved = { Wappi = { coach = true } } })
 	d.crewRule = true
 	T.settle(w)
 	d.W.UI.Toggle(true)
@@ -190,7 +190,7 @@ test("v3 eats tab: a driver without clickers: the setup says that two are needed
 end)
 
 test("v3 eats tab: a Mage who never delivered reads over the button what it does; once they have signed up the line is gone", function()
-	local LINE = "Deliver it with Wuber Eats: riders order from you, and you set your own fee."
+	local LINE = "Deliver it with Wappi Eats: riders order from you, and you set your own fee."
 	local w = T.newWorld()
 	local m = T.rider(w, MAGE, { class = "MAGE" })
 	T.settle(w)

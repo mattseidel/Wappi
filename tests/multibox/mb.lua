@@ -25,7 +25,7 @@ return function(T)
 		return w, cs
 	end
 
-	-- a stranger's clear request in Trade chat (8 s after the last whisper-back: Wuber's own gap)
+	-- a stranger's clear request in Trade chat (8 s after the last whisper-back: Wappi's own gap)
 	function M.ask(w, name, text)
 		w:advance(9)
 		if not w:player(name) then w:addBot(name, { spot = "Ratchet", acceptsInvites = false, faction = "Horde" }) end

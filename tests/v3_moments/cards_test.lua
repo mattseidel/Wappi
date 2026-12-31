@@ -7,7 +7,7 @@ local S = H.state
 
 local function settled()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true, newsSeen = "99.0.0" } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true, newsSeen = "99.0.0" } } })
 	w:advance(15)
 	return w, c, c.W, c.W.UI
 end
@@ -49,7 +49,7 @@ test("v3 moments cards: what was earned waits, saved, for the window: nothing ov
 	titleDue(c)
 	w:advance(30)
 	eq(line(c), nil, "nothing with the window shut")
-	ok(not up(rawget(c.env, "WuberTitleCard")), "no card either")
+	ok(not up(rawget(c.env, "WappiTitleCard")), "no card either")
 	w:enterCombat(c)
 	w:advance(5)
 	w:leaveCombat(c)
@@ -150,7 +150,7 @@ test("v3 moments cards: the milestone's line is one button to the Trips page; it
 	w:advance(1)
 	c:clickOn(line(c))
 	w:advance(1)
-	ok(UI.IsShown() and UI.state.tab == "Trips", "Wuber on Trips")
+	ok(UI.IsShown() and UI.state.tab == "Trips", "Wappi on Trips")
 	eq(line(c), nil, "the line went")
 	UI.SelectTab("Ride")
 	W.Fire("MILESTONE", "loyal", { "loyal" })

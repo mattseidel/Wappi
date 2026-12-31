@@ -81,16 +81,16 @@ test("r49 b: sheet closed (before and after): the header buttons stay in the win
 	for _, e in ipairs(headButtons(UI)) do
 		eq(e[2]:GetFrameStrata(), want, "after: the " .. e[1] .. " is back in the window's strata")
 	end
-	-- and a click on the x with no sheet still hides Wuber
+	-- and a click on the x with no sheet still hides Wappi
 	ui.close:Click()
 	w:advance(1)
 	ok(not ui.win:IsShown(), "the x closes the window")
 	T.clean(w)
 end)
 
--- the buttons stay clickable with the sheet up: the x hides Wuber, the sheet with it
--- guard: the x already closed Wuber with the sheet up (the dim's header strip took no mouse); it must still, now that the x is lifted over the dim
-test("r49 b: the x pressed with the bug sheet up closes Wuber and the sheet", function()
+-- the buttons stay clickable with the sheet up: the x hides Wappi, the sheet with it
+-- guard: the x already closed Wappi with the sheet up (the dim's header strip took no mouse); it must still, now that the x is lifted over the dim
+test("r49 b: the x pressed with the bug sheet up closes Wappi and the sheet", function()
 	local w, c, W, UI = setup(false)
 	UI.Bug.Open()
 	w:advance(1)
@@ -150,7 +150,7 @@ end
 test("r49 b: a secure overlay over its pill takes no click while the bug sheet is up", function()
 	local w, c, W, UI = setup(false)
 	local win = UI.state.win
-	for _, name in ipairs({ "WuberRequestButton", "WuberShareButton" }) do
+	for _, name in ipairs({ "WappiRequestButton", "WappiShareButton" }) do
 		local b = c.env[name] or (c.env._G and c.env._G[name])
 		ok(b, name .. " exists")
 		if b then

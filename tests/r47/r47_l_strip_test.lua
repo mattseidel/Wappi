@@ -21,7 +21,7 @@ local function sample(w, v, n)
   local seen = {}
   for i = 1, n do
     w:advance(1) -- the console's own 1 s refresh
-    seen[#seen + 1] = ("gold %spt, fare %s line(s)"):format(tostring(v.status.gold.wuberPx), tostring(v.fare.text.wuberLines or 1))
+    seen[#seen + 1] = ("gold %spt, fare %s line(s)"):format(tostring(v.status.gold.wappiPx), tostring(v.fare.text.wappiLines or 1))
   end
   return seen
 end
@@ -45,7 +45,7 @@ end)
 test("r47 l: C53r-2: control: a driver (fare shown) with a big take shrinks the take to make room for the fare", function()
   local w, W, v = strip("Thunder Bluff", { 16, 46055 }, true)
   ok(v.fare:IsShown(), "control: the driver sees the fare pill")
-  ok((v.status.gold.wuberPx or 16) < 16, "control: take shrunk for the fare, px " .. tostring(v.status.gold.wuberPx))
+  ok((v.status.gold.wappiPx or 16) < 16, "control: take shrunk for the fare, px " .. tostring(v.status.gold.wappiPx))
   T.clean(w)
 end)
 
@@ -59,8 +59,8 @@ test("r47 l: C53r-2: a crew helper (no fare pill shown) still gets the take shru
   -- (3.0.0) "Your captain's crew" stands whole now: beside it a take this long has no room for "today", with or without a fare
   local m = v.statusMeasures
   ok(m.fare == nil, "no room is measured for a fare that is not there")
-  ok((gold.wuberPx or full) == full and (rides == "today (16)" or rides == "(16)" and m.room - m.fuel < m.take.full[1]),
-    "the fare pill is hidden, yet the strip made room for it: take drawn at " .. tostring(gold.wuberPx) .. "pt (" .. full .. " wanted), ride count reads '" .. tostring(rides) .. "' (wanted 'today (16)')")
+  ok((gold.wappiPx or full) == full and (rides == "today (16)" or rides == "(16)" and m.room - m.fuel < m.take.full[1]),
+    "the fare pill is hidden, yet the strip made room for it: take drawn at " .. tostring(gold.wappiPx) .. "pt (" .. full .. " wanted), ride count reads '" .. tostring(rides) .. "' (wanted 'today (16)')")
   T.clean(w)
   w, W, v = strip("Thunder Bluff", { 16, 30000 }, true, true)
   eq(v.status.rides:GetText(), "today (16)", "a shorter take has it")

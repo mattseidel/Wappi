@@ -33,7 +33,7 @@ local function fireItemTooltip(r, itemId, useGetItem)
 	return gt
 end
 
-local function hasWuberLine(gt, expected)
+local function hasWappiLine(gt, expected)
 	local lines = gt:GetLines()
 	local hits = 0
 	for _, line in ipairs(lines) do
@@ -52,20 +52,20 @@ test("fx.hearthstone_tip: adds driver line on cooldown, once per build, skips no
 	r:setItemCooldown(6948, t0, 1800, 1)
 	addDriver(r, "mia", "Mia", "Orgrimmar", 8000, "open")
 
-	local expected = "Wuber: Mia summons to Orgrimmar \194\183 80s"
+	local expected = "Wappi: Mia summons to Orgrimmar \194\183 80s"
 	local gt = fireItemTooltip(r, 6948)
-	local hits, lines = hasWuberLine(gt, expected)
+	local hits, lines = hasWappiLine(gt, expected)
 	eq(hits, 1, "adds Hearthstone tooltip line: " .. tostring(lines[#lines]))
 
 	-- Firing the post-call a second time on the same tooltip build adds nothing extra.
 	for _, fn in ipairs(r.tipPostCalls[r.env.Enum.TooltipDataType.Item] or {}) do
 		fn(gt, { type = r.env.Enum.TooltipDataType.Item, id = 6948 })
 	end
-	eq(select(1, hasWuberLine(gt, expected)), 1, "once per tooltip build")
+	eq(select(1, hasWappiLine(gt, expected)), 1, "once per tooltip build")
 
 	-- GetItem link fallback when data.id is absent.
 	gt = fireItemTooltip(r, 6948, true)
-	eq(select(1, hasWuberLine(gt, expected)), 1, "GetItem link fallback works")
+	eq(select(1, hasWappiLine(gt, expected)), 1, "GetItem link fallback works")
 
 	-- Non-Hearthstone item gets nothing.
 	gt = fireItemTooltip(r, 117)

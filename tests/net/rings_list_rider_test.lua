@@ -599,7 +599,7 @@ local RIDE_KINDS = { R = true, A = true, N = true, C = true, S = true, T = true,
 local function rideLog(w)
 	local out = {}
 	for _, e in ipairs(w.addonLog) do
-		local kind = e.prefix == "WUBER" and tostring(e.text):match("^([^~]*)") or nil
+		local kind = e.prefix == "WAPPI" and tostring(e.text):match("^([^~]*)") or nil
 		if kind and RIDE_KINDS[kind] and e.chatType == "WHISPER" and e.result == 0 then
 			out[#out + 1] = kind .. " " .. tostring(e.from) .. " > " .. tostring(e.target)
 		end
@@ -631,7 +631,7 @@ local function bookScene(told)
 		-- (she is cut off from the channel: the driver's own D reaches her by whisper, as it would if she had asked)
 		local dText
 		for _, e in ipairs(w.addonLog) do
-			if e.from == T.ANITA and e.prefix == "WUBER" and tostring(e.text):match("^D~") then dText = e.text end
+			if e.from == T.ANITA and e.prefix == "WAPPI" and tostring(e.text):match("^D~") then dText = e.text end
 		end
 		ok(dText, "the driver has sent a D")
 		w:inject(T.ANITA, dText, "WHISPER", r)
@@ -661,7 +661,7 @@ local function bookScene(told)
 	local mine = {}
 	for i = before + 1, #log do mine[#mine + 1] = log[i] end
 	T.clean(w)
-	return mine, states, #(r.env.WuberDB.rides or {})
+	return mine, states, #(r.env.WappiDB.rides or {})
 end
 
 test("rings list rider: she books a driver she only knows as a told row, with full clients, and the ride sends exactly today's ride messages", function()

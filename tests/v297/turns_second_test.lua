@@ -97,7 +97,7 @@ test("turns: everybody has a ride on the way: nobody whispers, the asker stays a
 	T.clean(w)
 end)
 
-test("turns: nobody stands in for a driver on an older Wuber, and an older one stands in for nobody", function()
+test("turns: nobody stands in for a driver on an older Wappi, and an older one stands in for nobody", function()
 	-- (every window here runs this build: "older" is the version its beacon names, which is all the others know)
 	for _, old in ipairs({ "2.9.8", "2.9.7", "2.9.6", "2.9.5" }) do
 		local w, cs = drivers({ ANITA, BOB }, { old, NEW })

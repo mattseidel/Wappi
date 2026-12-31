@@ -1,4 +1,4 @@
--- fga f2: a real click (GLOBAL_MOUSE_DOWN on the press, OnClick on the release, as the client does) against Wuber's two
+-- fga f2: a real click (GLOBAL_MOUSE_DOWN on the press, OnClick on the release, as the client does) against Wappi's two
 -- mouse-down handlers: the splash ends at any click (UI/Window.lua) and the card menu closes at a press outside it
 -- (UI/Rider/Cards.lua). Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -50,13 +50,13 @@ end)
 test("fga f2: no guide comes after a click ends the splash; asked for, it stands there", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
-	local r = T.rider(w, T.TESTCHAR, { simple = true, spot = "Orgrimmar", saved = { Wuber = { coach = false } } })
+	local r = T.rider(w, T.TESTCHAR, { simple = true, spot = "Orgrimmar", saved = { Wappi = { coach = false } } })
 	T.settle(w)
 	T.goOnline(d, { price = 5000 })
 	w:advance(2)
 	r.W.UI.Toggle(true)
 	w:advance(1)
-	r:click(r.env.WuberFrame)
+	r:click(r.env.WappiFrame)
 	w:advance(3)
 	eq(#r:findText("Tip 1 of", false, true), 0, "no guide by itself (3.0.0): Home takes the clicks at once")
 	r.W.UI.ReplayCoach()
@@ -84,7 +84,7 @@ test("fga f2: the card menu: a press on its own button keeps it for the click; a
 	w:advance(0.6)
 	local hide = r:findText("Block driver", false, true)[1]
 	ok(hide and H.visible(hide), "a right click opens the card menu (the press came before the menu was up)")
-	r:click(r.W.UI.state.top or r.env.WuberFrame)
+	r:click(r.W.UI.state.top or r.env.WappiFrame)
 	ok(not H.visible(hide), "a press outside the menu closes it")
 	r:click(card, "RightButton")
 	w:advance(0.6)

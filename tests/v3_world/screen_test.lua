@@ -297,9 +297,9 @@ test("v3 world: every flight master with no pin over it has its tooltip", functi
 			seen = seen + 1
 			local f, taken = s.r:topAt(b), false
 			for i = 1, s.wm.pinCount do taken = taken or f == s.wm.pins[i] end
-			if f ~= b and not taken then bad[#bad + 1] = b.wuberTip.title end
+			if f ~= b and not taken then bad[#bad + 1] = b.wappiTip.title end
 			-- (one that a pin touches at its side is smaller by that much: no part of it is a pin's)
-			for i = 1, s.wm.pinCount do ok(taken or apart(rect(b), rect(s.wm.pins[i])), b.wuberTip.title .. " lies beside the pin, not under it") end
+			for i = 1, s.wm.pinCount do ok(taken or apart(rect(b), rect(s.wm.pins[i])), b.wappiTip.title .. " lies beside the pin, not under it") end
 		end
 	end
 	ok(seen > 10, "control: the flight masters are there: " .. seen)
@@ -328,7 +328,7 @@ test("v3 world: your own pin covers no wish's number, wherever you drive to", fu
 		for i = 1, s.wm.coinCount do
 			local n = rect(s.wm.coins[i].count)
 			local w, h = math.min(p[3], n[3]) - math.max(p[1], n[1]), math.min(p[4], n[4]) - math.max(p[2], n[2])
-			if w > 0 and h > 0 and w * h > 20 then bad[#bad + 1] = at .. " on " .. s.wm.coins[i].wuberTip.title end
+			if w > 0 and h > 0 and w * h > 20 then bad[#bad + 1] = at .. " on " .. s.wm.coins[i].wappiTip.title end
 		end
 	end
 	eq(table.concat(bad, "; "), "")

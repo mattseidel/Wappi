@@ -72,7 +72,7 @@ test("d2 m: a push starts a full width to the right, is between half-way, and en
 	ok(p[2]:IsShown() and p[1]:IsShown(), "both pages show during the move")
 	ok(near(xOf(p[2]), 300) and near(xOf(p[2], 2), 300), "the new page starts a full width right (both points)")
 	ok(near(xOf(p[1]), 0), "the old page starts in its place")
-	local cover = clip.wuberPageCover
+	local cover = clip.wappiPageCover
 	ok(cover and cover:IsShown(), "the cover shows")
 	eq(cover:GetAlpha(), 0, "the cover starts clear")
 	local peak, lastX = 0, 300
@@ -118,7 +118,7 @@ test("d2 m: PopPage is the way back: the top page leaves to the right, the one u
 	w:advance(0.5)
 	local done = 0
 	eq(A.PopPage(p[2], p[1], { clip = clip, onDone = function() done = done + 1 end }), true, "it moves")
-	local cover = clip.wuberPageCover
+	local cover = clip.wappiPageCover
 	ok(p[1]:IsShown() and p[2]:IsShown(), "both show")
 	ok(near(xOf(p[1]), -90), "the page under starts 30% left")
 	ok(near(xOf(p[2]), 0), "the top page starts in place")
@@ -154,7 +154,7 @@ test("d2 m: a call during a move makes the running move jump to its end first, a
 	ok(p[3]:IsShown() and not p[2]:IsShown(), "final state at once")
 	inPlace(p[3], "third page")
 	inPlace(p[2], "second page")
-	ok(not clip.wuberPageCover:IsShown(), "no cover left")
+	ok(not clip.wappiPageCover:IsShown(), "no cover left")
 	A.StopPage(clip)
 	w:advance(1)
 	eq(done1 .. "/" .. done2, "1/1", "nothing is called twice")
@@ -193,7 +193,7 @@ test("d2 m: with Reduce motion a page fades in in place over 0.12 s and no point
 		eq(p[i].calls.SetPoint + p[i].calls.ClearAllPoints, 0, "page " .. i .. ": no point changed")
 		inPlace(p[i], "page " .. i)
 	end
-	ok(not (clip.wuberPageCover and clip.wuberPageCover:IsShown()), "no cover")
+	ok(not (clip.wappiPageCover and clip.wappiPageCover:IsShown()), "no cover")
 end)
 
 test("d2 m: in combat a page with a secure button swaps at once: no move, no fade, and a protected frame is not touched", function()
@@ -224,7 +224,7 @@ test("d2 m: in combat a page with a secure button swaps at once: no move, no fad
 	eq(#w.violations, violations, "the game blocked nothing")
 	w:advance(1)
 	eq(done, 3, "nothing later")
-	ok(not (clip.wuberPageCover and clip.wuberPageCover:IsShown()), "no cover in combat")
+	ok(not (clip.wappiPageCover and clip.wappiPageCover:IsShown()), "no cover in combat")
 	-- with Reduce motion too: still at once
 	c.W.db.reduceMotion = true
 	A.PopPage(p[2], p[1], { clip = clip, secure = true })
@@ -260,7 +260,7 @@ test("d2 m: opts.place and opts.width are used, and no Scale, Translation or any
 	A.Push(p[2], p[1], { clip = clip })
 	w:advance(0.5)
 	local kinds = {}
-	for _, f in ipairs({ clip, p[1], p[2], clip.wuberPageCover, clip.wuberPageCover.tex }) do
+	for _, f in ipairs({ clip, p[1], p[2], clip.wappiPageCover, clip.wappiPageCover.tex }) do
 		for _, g in ipairs({ f:GetAnimationGroups() }) do
 			kinds[#kinds + 1] = "group"
 			for _, a in ipairs({ g:GetAnimations() }) do kinds[#kinds + 1] = a:GetObjectType() end
@@ -283,9 +283,9 @@ test("d2 m: opts.single: one page on screen; the other is hidden at the start an
 	eq(A.Push(p[2], p[1], { clip = clip, single = true, onDone = function() done = done + 1 end }), true, "it moves")
 	ok(p[2]:IsShown() and not p[1]:IsShown(), "the old page is hidden when the move starts")
 	ok(near(xOf(p[2]), 300), "the new page starts a full width right")
-	local b = clip.wuberPageBacking
+	local b = clip.wappiPageBacking
 	ok(b and b:IsShown() and b:GetParent() == clip and b:GetObjectType() == "Texture", "the fill is a texture of the clip frame")
-	ok(not (clip.wuberPageCover and clip.wuberPageCover:IsShown()), "no cover")
+	ok(not (clip.wappiPageCover and clip.wappiPageCover:IsShown()), "no cover")
 	w:advance(0.08)
 	ok(xOf(p[2]) > 0 and xOf(p[2]) < 300, "on its way: " .. xOf(p[2]))
 	eq(p[1].calls.SetPoint, 0, "the page that left never moves")

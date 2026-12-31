@@ -30,9 +30,9 @@ test("r32 f: AUD-30 a second R (new id) declined busy while a summon is under wa
 	local w, r, d, ride = setup()
 	local oldId = ride.id
 	local DR = d.W.Drive
-	local key = d.W.Key("Wuber TestCharacter")
+	local key = d.W.Key("Wappi TestCharacter")
 	local c = DR.customers[key]
-	ok(c, "setup: the driver has Wuber's row")
+	ok(c, "setup: the driver has Wappi's row")
 	DR.SetState(c, "summoning")
 	w:advance(1)
 	local before = incomingIds(d)
@@ -50,7 +50,7 @@ test("r32 f: AUD-30 a second R (new id) declined busy while a summon is under wa
 	local busy = false
 	for _, e in ipairs(ns) do local g = T.fields(e) if g[3] == newId and g[4] == "busy" then busy = true end end
 	ok(busy, "control: the second request is answered N busy (the first ride stays on the driver's board)")
-	ok(DR.customers[key] and DR.customers[key].state == "summoning", "control: the driver's row for Wuber is still summoning")
+	ok(DR.customers[key] and DR.customers[key].state == "summoning", "control: the driver's row for Wappi is still summoning")
 	local after = incomingIds(d)
 	ok(after:find(oldId, 1, true), "the live ride " .. oldId .. " is gone from the driver's request list after the declined second request (list now: '" .. after .. "'), so its cancel/paid/rating are ignored")
 	T.clean(w)

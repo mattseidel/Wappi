@@ -11,7 +11,7 @@ return function(Hunt)
 local U = dofile("tests/hunt/lib/universal_util.lua")
 local H, S = U.H, U.S
 
--- THIS STANDS IN FOR THE GAME'S CLAMP. Wuber sets SetClampedToScreen(true) on WuberFrame (UI/Window.lua:415) with the handset's
+-- THIS STANDS IN FOR THE GAME'S CLAMP. Wappi sets SetClampedToScreen(true) on WappiFrame (UI/Window.lua:415) with the handset's
 -- clamp insets (UI/Phone.lua:334: bezel 8, status bar 26 + bezel on top, home strip 15 + bezel below), so the real client never
 -- leaves the window hanging off the screen after a scale or a fold. The fake game only stores the flag (tests/harness.lua:1692),
 -- so after every action the window is moved to the nearest place where the whole handset is on screen (top left wins when the
@@ -20,7 +20,7 @@ local CLAMP_L, CLAMP_R, CLAMP_T, CLAMP_B = 8, 8, 34, 23
 local function clampWindow(ctx)
 	pcall(function()
 		local c = ctx.me
-		local wf = c and c.alive and rawget(c.env, "WuberFrame")
+		local wf = c and c.alive and rawget(c.env, "WappiFrame")
 		local ui = c and c.env.UIParent
 		if not (wf and ui and S[wf] and S[wf].shown) then return end
 		if wf:GetNumPoints() ~= 1 then return end
@@ -111,10 +111,10 @@ A{ id = "phone", weight = 8,
 		local c = client(ctx)
 		if not c then return "phone: no window" end
 		if a.how == "minimap" then
-			local b = c.env.WuberMinimapButton
-			if b and H.visible(b) then quietClick(c, b) else pcall(c.slash, c, "/wuber") end
+			local b = c.env.WappiMinimapButton
+			if b and H.visible(b) then quietClick(c, b) else pcall(c.slash, c, "/wappi") end
 		elseif a.how == "ride" then pcall(c.slash, c, "/ride")
-		else pcall(c.slash, c, "/wuber") end
+		else pcall(c.slash, c, "/wappi") end
 		ctx:advance(0.5)
 		return "phone via " .. a.how
 	end }
@@ -162,7 +162,7 @@ local function scrollers(c)
 	local out = {}
 	for _, f in ipairs(c.frames) do
 		local s = S[f]
-		if s.shown and s.scripts and s.scripts.OnMouseWheel and U.isWuber(f) and H.visible(f) then out[#out + 1] = f end
+		if s.shown and s.scripts and s.scripts.OnMouseWheel and U.isWappi(f) and H.visible(f) then out[#out + 1] = f end
 	end
 	return out
 end
@@ -186,7 +186,7 @@ A{ id = "scroll", weight = 4,
 
 local SAMPLES = {
 	"", "Undercity", "ratchet", "50", "1g 20s", "0", "-5", "99999999", "a note", "   ", "Thunder Bluff please",
-	string.rep("x", 300), string.rep("Long words ", 40), "%s %d %1", "|cffff0000red|r", "<b>tag</b>", "Zul'Gurub", "\195\169\195\177 odd", "[Wuber] hi", "/run print(1)",
+	string.rep("x", 300), string.rep("Long words ", 40), "%s %d %1", "|cffff0000red|r", "<b>tag</b>", "Zul'Gurub", "\195\169\195\177 odd", "[Wappi] hi", "/run print(1)",
 }
 local function edits(c)
 	local out = {}
@@ -210,9 +210,9 @@ A{ id = "type", weight = 6,
 		return "type #" .. a.sample .. (a.enter and " + Enter" or "") .. (ok and "" or " (not possible)")
 	end }
 
-local SLASH = { "/wuber", "/ride", "/wuber drive", "/wuber drive on", "/wuber drive off", "/wuber drive price 60", "/wuber drive price 1g",
-	"/wuber drive dest Undercity", "/wuber drive dest auto", "/wuber price 75", "/wuber ping", "/wuber map", "/wuber minimap", "/wuber status",
-	"/wuber test", "/wuber tips", "/wuber tips off", "/wuber bug", "/wuber help", "/wuber settings", "/wuber nonsense", "/wuber emblem" }
+local SLASH = { "/wappi", "/ride", "/wappi drive", "/wappi drive on", "/wappi drive off", "/wappi drive price 60", "/wappi drive price 1g",
+	"/wappi drive dest Undercity", "/wappi drive dest auto", "/wappi price 75", "/wappi ping", "/wappi map", "/wappi minimap", "/wappi status",
+	"/wappi test", "/wappi tips", "/wappi tips off", "/wappi bug", "/wappi help", "/wappi settings", "/wappi nonsense", "/wappi emblem" }
 A{ id = "slash", weight = 5,
 	pick = function(ctx, rng) if not client(ctx) then return nil end return { n = rng:int(#SLASH) } end,
 	run = function(ctx, a)
@@ -319,7 +319,7 @@ A{ id = "driver_online", weight = 3,
 	run = function(ctx, a)
 		local p = peer(ctx, "driver")
 		if not p then return "driver: gone" end
-		pcall(p.slash, p, a.on and "/wuber drive on" or "/wuber drive off")
+		pcall(p.slash, p, a.on and "/wappi drive on" or "/wappi drive off")
 		ctx:advance(3)
 		return a.on and "a driver goes online" or "a driver goes offline"
 	end }
@@ -329,7 +329,7 @@ A{ id = "driver_price", weight = 2,
 	run = function(ctx, a)
 		local p = peer(ctx, "driver")
 		if not p then return "driver: gone" end
-		pcall(p.slash, p, "/wuber drive price " .. a.price .. "s")
+		pcall(p.slash, p, "/wappi drive price " .. a.price .. "s")
 		ctx:advance(8)
 		return "driver changes price to " .. a.price .. "s"
 	end }

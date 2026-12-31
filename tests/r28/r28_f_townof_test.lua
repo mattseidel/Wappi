@@ -3,11 +3,11 @@ local test, eq, ok = T.test, T.eq, T.ok
 local function key(n) return (n:lower():gsub("[%s%-]+", " ")) end
 local ANA, BEA = "Ana Smith", "Bea Jones"
 
--- Ana (Wuber, Warlock, runner) at Ratchet; Bea a plain Warlock (no Wuber) at beaSpot.
+-- Ana (Wappi, Warlock, runner) at Ratchet; Bea a plain Warlock (no Wappi) at beaSpot.
 local function world(beaSpot)
 	local w = T.newWorld()
 	local ana = w:addClient(ANA, { spot = "Ratchet", class = "WARLOCK",
-		saved = { Wuber = { chars = { [key(ANA)] = { wizard = true, captain = "", summoners = { ANA, BEA },
+		saved = { Wappi = { chars = { [key(ANA)] = { wizard = true, captain = "", summoners = { ANA, BEA },
 			crew = { { name = BEA, role = "lock", app = false } } } } } } })
 	w:addBot(BEA, { spot = beaSpot })
 	w:group({ ANA, BEA })
@@ -49,7 +49,7 @@ test("r28 AUD-45: a summoner's own reported place still wins, and no map positio
 	local w, ana, DR = world("Ratchet")
 	DR.apps[key(BEA)] = { place = "Crossroads", map = 1413 }
 	local place, map = DR.PlaceOf(key(BEA))
-	eq(place, "Crossroads", "a Wuber summoner's own reported place is used as it is")
+	eq(place, "Crossroads", "a Wappi summoner's own reported place is used as it is")
 	eq(map, 1413, "with its own reported map")
 	DR.apps[key(BEA)] = nil
 	ana.env.C_Map.GetPlayerMapPosition = function() return nil end

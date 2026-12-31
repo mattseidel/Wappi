@@ -2,12 +2,12 @@
 -- over the main ones). The layout check judges texts, buttons and filled boxes at rest; this one walks EVERY drawn piece, pictures, rings,
 -- lights and lines too, and also looks while things move and after a page was left.
 --   local Stray = assert(loadfile("tests/layout/stray.lua"))(H, E)      (H: the fake game, E: tests/layout/engine.lua; load it before the game)
---   Stray.drawn(c)        -> every drawn piece of Wuber's: { obj, name, rect, vis (what its scroll views leave of it), root, clip }
+--   Stray.drawn(c)        -> every drawn piece of Wappi's: { obj, name, rect, vis (what its scroll views leave of it), root, clip }
 --   Stray.judge(c[, seen]) -> hits now, { kind, what, detail, key }:
 --       edge    a piece past the edge of the window it belongs to
 --       loose   a piece that hangs on something in a scroll view without lying in that view itself, and shows where the view cuts that off
 --       orphan  a piece that hangs on something of another part which is no longer shown
---       layer   a window of Wuber's (or a part of one) in a higher layer than Wuber's window: it lies on top wherever the two meet
+--       layer   a window of Wappi's (or a part of one) in a higher layer than Wappi's window: it lies on top wherever the two meet
 --   Stray.walk(w, c, steps, say) -> a walk there and back, { { "name", go, back } ... }
 --   Stray.marks(c)        -> what is drawn and where, to compare two moments with;  Stray.left(before, after) -> hits of kind "left"
 --   Stray.way(c, step, n) -> hits of kind "way": pieces that left the straight way between their first and their last place, and every
@@ -49,7 +49,7 @@ function Stray.drawn(c)
 	for _, obj in ipairs(c.widgets) do
 		local s = S[obj]
 		local ot = s.otype
-		if (ot == "Texture" or ot == "FontString") and s.shown and s.parent and s.layer ~= "HIGHLIGHT" and H.visible(obj) and E.tagOf(obj) == "Wuber" then
+		if (ot == "Texture" or ot == "FontString") and s.shown and s.parent and s.layer ~= "HIGHLIGHT" and H.visible(obj) and E.tagOf(obj) == "Wappi" then
 			local a = s.ignoreParentAlpha and (s.alpha or 1) or (s.alpha or 1) * alphaOf(s.parent)
 			local there
 			if ot == "Texture" then a = a * E.texAlpha(s) there = s.texture or s.color or s.atlas
@@ -144,7 +144,7 @@ function Stray.judge(c, drawn)
 		-- past its window
 		local r = rects[d.root]
 		if r == nil then
-			-- (Wuber's window ends where its handset ends: the status line and the home strip stand outside WuberFrame itself)
+			-- (Wappi's window ends where its handset ends: the status line and the home strip stand outside WappiFrame itself)
 			r = H.rect(d.root == ui.win and ui.phone or d.root)
 			r = r and r.w > 1 and r.h > 1 and E.box(r) or false
 			rects[d.root] = r
@@ -198,7 +198,7 @@ function Stray.judge(c, drawn)
 	local function sheetOf(f)
 		if sheets[f] == nil then
 			local o = f
-			while o and not tostring(S[o].name or ""):find("^WuberSheet") do o = S[o].parent end
+			while o and not tostring(S[o].name or ""):find("^WappiSheet") do o = S[o].parent end
 			sheets[f] = o or false
 		end
 		return sheets[f]
@@ -237,7 +237,7 @@ function Stray.judge(c, drawn)
 			while S[f].parent and S[f].parent ~= c.env.UIParent and rank(S[f].parent) == rank(f) do f = S[f].parent end
 			if not seen[f] then
 				seen[f] = true
-				hit("layer", { obj = f, name = E.nameOf(f) }, ("in the layer %s, above Wuber's window"):format(f:GetFrameStrata()))
+				hit("layer", { obj = f, name = E.nameOf(f) }, ("in the layer %s, above Wappi's window"):format(f:GetFrameStrata()))
 			end
 		end
 	end

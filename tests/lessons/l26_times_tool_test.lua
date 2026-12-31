@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local TMP = (os.getenv("TEMP") or os.getenv("TMPDIR") or "/tmp"):gsub("\\", "/")
-local LUA = os.getenv("WUBER_LUA") or os.getenv("LUA") or "lua5.1"
+local LUA = os.getenv("WAPPI_LUA") or os.getenv("LUA") or "lua5.1"
 local TOOL = T.dir .. "/../tools/refresh-test-times.lua"
 
 local function run(...)
@@ -34,7 +34,7 @@ end
 
 -- guard: infra, failed before because tools/refresh-test-times.lua did not exist
 test("refresh-test-times: writes the run's times in run order, drops junk and repeats, and prints the total", function()
-	local i, o = TMP .. "/wuber-l26-in.txt", TMP .. "/wuber-l26-out.txt"
+	local i, o = TMP .. "/wappi-l26-in.txt", TMP .. "/wappi-l26-out.txt"
 	put(i, "0.500\talpha test\n2.25\tbeta: test\n\nnot a line\n1.000\talpha test\n0.250\tgamma\r\n")
 	os.remove(o)
 	local out = run(i, o)
@@ -46,7 +46,7 @@ end)
 
 -- guard: infra, failed before because the tool wrote a short (filtered) run over a larger fixture
 test("refresh-test-times: refuses a run under 90 percent of the fixture, leaves the fixture alone, --force overrides", function()
-	local i, o = TMP .. "/wuber-l26g-in.txt", TMP .. "/wuber-l26g-fix.txt"
+	local i, o = TMP .. "/wappi-l26g-in.txt", TMP .. "/wappi-l26g-fix.txt"
 	local fixture = {}
 	for n = 1, 10 do fixture[n] = "1.000\told test " .. n end
 	local before = table.concat(fixture, "\n") .. "\n"

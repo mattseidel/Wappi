@@ -1,4 +1,4 @@
--- 20261220-074804-H-Wuber-Net-FindLog-lua
+-- 20261220-074804-H-Wappi-Net-FindLog-lua
 local T = ...
 local test, eq = T.test, T.eq
 

@@ -26,7 +26,7 @@ spec.loader.exec_module(V)
 WORLD = "EU-PvE"  # the world of the names below
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
 # the fake game's own characters, so that other tests have proofs for them (serial = place in this list)
-CAST = ["Anita Lift", "Wuber TestCharacter", "Bob Stone", "Wuber Rocks", "Dan Miller", "Ana Smith", "Rita Rider", "Nora Frost",
+CAST = ["Anita Lift", "Wappi TestCharacter", "Bob Stone", "Wappi Rocks", "Dan Miller", "Ana Smith", "Rita Rider", "Nora Frost",
         "Vig Lock", "Pop Lock", "Mia Runner", "Dan Driver", "Cal Driver", "Abe Cross", "Sela Stranger", "Gold Rider", "Bob",
         "Testchar", "Observer", "Locko", "Bob Rider"]
 SPELLINGS = ["ANA SMITH", "ana smith", "Ana-Smith", " Ana   Smith ", "Ana Smith-CAMWOW EU4 Realm 7", "Dan-CAMWOWEU4Realm7PvE",

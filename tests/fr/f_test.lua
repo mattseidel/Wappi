@@ -25,14 +25,14 @@ test("fr f: ING-07 the empty Home's bold line wraps to two lines, whole, never c
 	local t = parts(r.env)(s).title
 	eq(t:GetText(), "Ask for a summon · " .. PLACE, "the whole sentence")
 	eq(T.H.truncation(t), nil, "never cut")
-	ok(t:CanWordWrap() and (tonumber(t.wuberMaxLines) or 2) ~= 1, "the line may take two lines")
-	ok(t.wuberPx == t.wuberBase, "wrapped at full size")
+	ok(t:CanWordWrap() and (tonumber(t.wappiMaxLines) or 2) ~= 1, "the line may take two lines")
+	ok(t.wappiPx == t.wappiBase, "wrapped at full size")
 	T.clean(w)
 end)
 
 test("fr f: HUNT-136 the Network offline chip stays clear of the header buttons (narrow Ride screen)", function()
 	local w = T.newWorld()
-	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wuber = { coach = true, advanced = true, tipsOn = false, mapView = "here" } } })
+	local r = T.rider(w, T.TESTCHAR, { spot = "Orgrimmar", saved = { Wappi = { coach = true, advanced = true, tipsOn = false, mapView = "here" } } })
 	r.wide = true -- (3.0.0: the map with that chip stands beside the list, in the wide window; the narrow page says it in its own words)
 	r.W.net.cantSend = true -- (2.6.5: off the channel alone is no longer offline; the chip is for a client that can't whisper either)
 	r.W.UI.Toggle(true) w:advance(2.5)

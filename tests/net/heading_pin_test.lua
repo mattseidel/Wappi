@@ -62,7 +62,7 @@ test("net.heading.pin: missing GetUserWaypoint is silent; no pin gives none; far
 	r.userWaypoint = nil
 	eq(#r.W.Heading.Targets(), 0, "no pin returns empty")
 
-	-- 3. Pin on a far town Wuber lists in another zone (Gadgetzan on Tanaris 1446)
+	-- 3. Pin on a far town Wappi lists in another zone (Gadgetzan on Tanaris 1446)
 	w:advance(11)
 	r.userWaypoint = { uiMapID = 1446, position = { x = 0.515, y = 0.285 } }
 	local targets = r.W.Heading.Targets()

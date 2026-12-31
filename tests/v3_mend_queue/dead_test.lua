@@ -1,4 +1,4 @@
--- The dead and the flying (Wuber/Drive/Queue.lua: the four minutes a rider waits; Drive/Cast.lua: DR.SummonTrouble).
+-- The dead and the flying (Wappi/Drive/Queue.lua: the four minutes a rider waits; Drive/Cast.lua: DR.SummonTrouble).
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local S = dofile(T.dir .. "/v3_mend_queue/setup.lua")(T)

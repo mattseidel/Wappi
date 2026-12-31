@@ -1,4 +1,4 @@
--- From the efficiency search (2.8.2): the driver console's refresh (Wuber/UI/Driver/Rows.lua PaintRow, State.lua drawStatus, Draw.lua
+-- From the efficiency search (2.8.2): the driver console's refresh (Wappi/UI/Driver/Rows.lua PaintRow, State.lua drawStatus, Draw.lua
 -- drawQueue and DrawConsoleSide) writes again only what changed: a row that was not touched says its height to the list,
 -- the Riders heading, the status strip's words and colours, the "more" and tip lines, and the side pane's cards keep what they were
 -- given. What must not change: after any change of the list, the window width, open / paused / closed, raid mode, the rank,
@@ -119,7 +119,7 @@ local function same(a, b, what, noSide)
 	a, b = a:gsub("\n$", ""), b:gsub("\n$", "")
 	-- (3.0.0: a small button that has come to mean something else rests for 0.6 s under a frame of its own, and so does the part of the page
 	-- that has just moved (still); a console painted once has neither)
-	local function calm(s) return (("\n" .. s .. "\n"):gsub("\n[^\n]*%.wuberRest [^\n]*", ""):gsub("\nconsoleroot%.still Frame [^\n]*", "")) end
+	local function calm(s) return (("\n" .. s .. "\n"):gsub("\n[^\n]*%.wappiRest [^\n]*", ""):gsub("\nconsoleroot%.still Frame [^\n]*", "")) end
 	a, b = calm(a), calm(b)
 	if a == b then return end
 	local inA, inB, out = {}, {}, {}

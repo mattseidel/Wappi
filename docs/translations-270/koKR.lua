@@ -1,8 +1,8 @@
--- Wuber 2.7.0 translations ahead: koKR
+-- Wappi 2.7.0 translations ahead: koKR
 -- Terms: 기사, 승객, 소환, 차원문, 크루, 근무, 요금, 팁,
 --        비행 지도, 비행 경로, 비행 조련사, 현상금, 설정, 전투, 밀항자, 승객 명단.
 -- Creature names (Fizzle, Hitch, Shortcut, Backseat, Roundabout, Detour, Layover, Jetlag) stay in English.
--- Towns/commands in /wuber tanaris and /ride booty bay stay in English per WORDS-270.md #104.
+-- Towns/commands in /wappi tanaris and /ride booty bay stay in English per WORDS-270.md #104.
 
 return {
   -- A. Ride page: the Explore card (WORDS-270 #1-#9)
@@ -15,7 +15,7 @@ return {
   ["All %d flight paths. Nice one!"] = "비행 경로 %d개 모두 완료. 잘했어요!",
   ["Flight map %d of %d · %d Stowaways out today"] = "비행 지도 %d / %d · 오늘 밀항자 %d마리",
   ["Flight map %d of %d · 1 Stowaway out today"] = "비행 지도 %d / %d · 오늘 밀항자 1마리",
-  ["Open any flight map and Wuber starts counting"] = "아무 비행 지도나 열면 Wuber가 집계를 시작합니다",
+  ["Open any flight map and Wappi starts counting"] = "아무 비행 지도나 열면 Wappi가 집계를 시작합니다",
 
   -- B. Explore page: the flight map (WORDS-270 #10-#23)
   ["Explore"] = "탐험",
@@ -29,7 +29,7 @@ return {
   ["Nobody summons there right now"] = "지금 그곳으로 소환하는 기사가 없습니다",
   ["Get me there"] = "거기로 가기",
   ["Pin a bounty"] = "현상금 걸기",
-  ["Wuber counts your flight paths when you open a flight map. Nothing is sent."] = "비행 지도를 열면 Wuber가 비행 경로를 집계합니다. 아무것도 전송되지 않습니다.",
+  ["Wappi counts your flight paths when you open a flight map. Nothing is sent."] = "비행 지도를 열면 Wappi가 비행 경로를 집계합니다. 아무것도 전송되지 않습니다.",
   ["Got one of these already? Open the flight map there and it's ticked off."] = "이미 배운 경로가 있나요? 그곳에서 비행 지도를 열면 완료로 표시됩니다.",
   ["%s: a flight path and %s, %s. One trip, two wins."] = "%s: 비행 경로와 %s, %s. 한 번 이동으로 일석이조.",
 
@@ -55,7 +55,7 @@ return {
 
   -- D. Settings (WORDS-270 #41-#48)
   ["My time is worth"] = "내 시간의 가치",
-  ["What an hour of your time is worth, in gold. Wuber uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "내 시간 1시간의 골드 가치입니다. Wuber가 예약 전에 요금이 합리적인지 알려 주는 데 씁니다. 원하는 대로 설정하세요.",
+  ["What an hour of your time is worth, in gold. Wappi uses it to tell you if a fare is worth it, before you book. It's your number: set it how you like."] = "내 시간 1시간의 골드 가치입니다. Wappi가 예약 전에 요금이 합리적인지 알려 주는 데 씁니다. 원하는 대로 설정하세요.",
   ["Flight map card"] = "비행 지도 카드",
   ["Shows the flight paths you're missing and who can summon you there. Nothing is sent."] = "아직 없는 비행 경로와 그곳으로 소환해 줄 기사를 보여 줍니다. 아무것도 전송되지 않습니다.",
   ["Stowaways"] = "밀항자",
@@ -123,10 +123,10 @@ return {
   ["\"Five more minutes.\""] = "\"5분만 더요.\"",
   ["\"What day is it?\""] = "\"오늘이 무슨 요일이죠?\"",
 
-  -- H & I. /wuber <place> & What's new card (WORDS-270 #103, #105-#108)
-  -- Slash commands and town names (/wuber tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
-  ["Know where you're going? Type /wuber tanaris or /ride booty bay."] = "어디로 갈지 아시나요? /wuber tanaris 또는 /ride booty bay를 입력하세요.",
-  ["What's new in Wuber 2.7"] = "Wuber 2.7의 새로운 점",
+  -- H & I. /wappi <place> & What's new card (WORDS-270 #103, #105-#108)
+  -- Slash commands and town names (/wappi tanaris, /ride booty bay) stay in English per WORDS-270.md #104.
+  ["Know where you're going? Type /wappi tanaris or /ride booty bay."] = "어디로 갈지 아시나요? /wappi tanaris 또는 /ride booty bay를 입력하세요.",
+  ["What's new in Wappi 2.7"] = "Wappi 2.7의 새로운 점",
   ["Explore: see the flight paths you're missing, who can summon you there, and whether the fare is worth your time."] = "탐험: 없는 비행 경로, 소환해 줄 기사, 요금이 시간 가치에 맞는지 한눈에 확인하세요.",
   ["Stowaways: little portal creatures turn up around the world each day. Find one, win its game, add it to your Passenger list."] = "밀항자: 매일 세계 곳곳에 작은 차원문 생물이 나타납니다. 찾아서 게임을 이기고 승객 명단에 추가하세요.",
   ["Exit the game completely and start it again once: this update adds new files."] = "게임을 완전히 종료한 뒤 한 번 다시 시작하세요: 이 업데이트는 새 파일을 추가합니다.",

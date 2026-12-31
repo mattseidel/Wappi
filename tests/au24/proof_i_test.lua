@@ -5,7 +5,7 @@ local ok, H = T.ok, T.H
 -- r50 (job 2609): these bugs are fixed in 2.4.1; their proofs now run as normal tests
 local FIXED = { ["AU24-01"] = true, ["AU24-02"] = true, ["AU24-03"] = true, ["AU24-06"] = true, ["AU24-09"] = true, ["AU24-10"] = true, ["AU24-12"] = true, ["AU24-13"] = true, ["AU24-15"] = true, ["AU24-17"] = true, ["AU24-18"] = true, ["AU24-19"] = true, ["AU24-20"] = true, ["AU24-21"] = true, ["AU24-22"] = true, ["AU24-26"] = true, ["AU24-27"] = true, ["AU24-28"] = true, ["AU24-29"] = true, ["AU24-31"] = true, ["AU24-33"] = true, ["AU24-34"] = true, ["AU24-35"] = true }
 local function proof(id, name, fn)
-	if os.getenv("WUBER_AU24_PROOF") or FIXED[id] then
+	if os.getenv("WAPPI_AU24_PROOF") or FIXED[id] then
 		test(id .. ": " .. name, fn)
 	else
 		test(id .. " (expected fail until fixed): " .. name, function()
@@ -33,7 +33,7 @@ test("AU24-08: a trade opened a moment before the arrival is noticed still gets 
 	r.W.ride.state = "arrived"
 	r.W.Fire("RIDE")
 	w:advance(3)
-	local strip = r:findText("Wuber: ")
+	local strip = r:findText("Wappi: ")
 	ok(#strip > 0, "the trade is open and the ride has arrived: the strip says what to type. Visible: " .. T.list(r:visibleTexts()):sub(1, 300))
 	T.clean(w)
 end)
@@ -78,7 +78,7 @@ proof("AU24-18", "a flight time that is only worked out is 'about' wherever the 
 		if t:find(" faster", 1, true) then line = t end
 	end
 	for _, f in ipairs(r.frames) do -- (3.0.0: the page leaves the line out when the verdict says the same; its tooltip has it)
-		local t = f.wuberTip
+		local t = f.wappiTip
 		local title = type(t) == "table" and (type(t.title) == "function" and t.title(f) or t.title)
 		if not line and title == "Fly or summon?" and T.H.visible(f) then
 			line = tostring(type(t.text) == "function" and t.text(f) or t.text):match("^[^\n]* faster[^\n]*")
@@ -103,7 +103,7 @@ proof("AU24-17", "the Cancel ride tip does not say nothing is owed on a ride the
 	w:advance(3)
 	local cancel = r.W.UI.state.screens.found.cancel
 	ok(cancel:IsShown(), "control: the player can still cancel before the summon. Visible: " .. T.list(r:visibleTexts()):sub(1, 300))
-	local tip = cancel.wuberTip
+	local tip = cancel.wappiTip
 	local words = type(tip.text) == "function" and tip.text(cancel) or tip.text
 	ok(not tostring(words):find("Nothing to pay", 1, true), "paid in full, yet the tip says: " .. tostring(words))
 	T.clean(w)

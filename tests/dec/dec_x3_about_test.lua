@@ -8,7 +8,7 @@ local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 
 -- (3.0.0) a side's time and its price are two labels now: read together, "9 min · costing 23s"
-local function said(time, cost) return cost:IsShown() and time.wuberText .. " · " .. cost.wuberText or time.wuberText end
+local function said(time, cost) return cost:IsShown() and time.wappiText .. " · " .. cost.wappiText or time.wappiText end
 
 -- what "About this driver" says reaches the player: in its card, or, when the page has no room for that, in the tooltip of the driver's card
 -- (3.0.0: it is there whole or not at all, never without its last line)
@@ -16,7 +16,7 @@ local function aboutReaches(r, s, key, how)
 	local want = r.W.Mod("UI.Rider.Confirm").aboutLines(r.W.UI.Driver(key))
 	eq(want[#want], "Bring clickers", how .. ": control: its last line")
 	local said
-	if H.visible(s.about) then said = s.about.sub:GetText() else said = s.card.wuberTip.text(s.card) end
+	if H.visible(s.about) then said = s.about.sub:GetText() else said = s.card.wappiTip.text(s.card) end
 	for _, line in ipairs(want) do ok(said:find(line, 1, true), how .. ": \"" .. line .. "\" is lost: " .. said) end
 	-- and nothing of the page stands under what is pinned to its foot
 	local foot = H.rect(s.request)

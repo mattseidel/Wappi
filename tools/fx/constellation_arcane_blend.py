@@ -1,4 +1,4 @@
-"""Wuber constellation ring (ADD): twelve stars on a tilted orbit, joined by faint lines with a fainter
+"""Wappi constellation ring (ADD): twelve stars on a tilted orbit, joined by faint lines with a fainter
 hexagram inside, twinkling in a wave round the ring. Round 2: each star is a small rune-glyph (a star
 mark with its own rune strokes round it, two designs alternating), a faint violet-and-teal nebula
 glows behind the ring and breathes, and three shooting stars streak past during the loop. The ring

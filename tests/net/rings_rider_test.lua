@@ -358,7 +358,7 @@ end)
 -- row does not keep it.)
 -- (2.6.5, Net/Discovery.lua W.DirectoryNames: a founder's client passes on the name of a driver it still lists. It is a send: a told
 -- row does not count.)
--- (2.6.5, /wuber netreport: Net/Base.lua's once-a-second sample and UI/Bug.lua's "rings: told=" count only count the rows
+-- (2.6.5, /wappi netreport: Net/Base.lua's once-a-second sample and UI/Bug.lua's "rings: told=" count only count the rows
 -- listed, told ones among them, for a report the player copies: nothing is sent, saved, picked or booked.)
 -- (2.6.5 channel power: Net/ChannelSlots.lua's voice check skips told rows; Net/Inbox.lua's order check only asks whether
 -- a row is held, to keep its number longer: neither toasts, saves, sends, counts, auto-picks or books)
@@ -375,7 +375,7 @@ end)
 -- A told row's version only changes those words: never a toast, save, send, count or booking.)
 -- (2.8, UI/Moments.lua still: a held "driver online" note asks whether that driver still drives before it shows. It can lead to a
 -- toast, so a told row does not count: the note is dropped. Test: tests/quiet/quiet_rules_test.lua.)
--- (2.7.x, UI/Driver/Reach.lua: whether another Wuber was heard on the riders' channel lately, for the driver's own "Can riders
+-- (2.7.x, UI/Driver/Reach.lua: whether another Wappi was heard on the riders' channel lately, for the driver's own "Can riders
 -- see you?" row. A told row is skipped: hearsay is no proof. Shown only: no toast, save, send, count, auto-pick or booking.)
 -- (Net/Heard.lua "Say thanks": a seller or summoner listed as a driver gets no thank-you card. A told row counts: it only means no card,
 -- never a toast, save, send, count or booking.)
@@ -406,11 +406,11 @@ end
 
 -- (2.9.6, Net/Vig.lua: the question for a VIG proof is a send: it skips told rows. Its other line only moves a row between the
 -- listed and the hidden ones, where W.IsHidden says. Net/Beacons.lua W.HeardDriver, one line for what five files asked by
--- themselves, "is this another Wuber driver": as before a told row counts, which only means no automatic answer, no lead, no
+-- themselves, "is this another Wappi driver": as before a told row counts, which only means no automatic answer, no lead, no
 -- place in my queue, no "busy" mark and no thank-you card: never a toast, save, send, count, auto-pick or booking.)
 -- (W.VigOther, the third line: whether a row belongs to the same sender as the proof. It compares and answers yes or no, a told
 -- row included: nothing is sent, saved, counted, picked or booked by it.)
--- (Net/Beacons.lua hourLook: takes the WUBER HOUR mark off every row when the hour is over; a told row never has one: nothing is
+-- (Net/Beacons.lua hourLook: takes the WAPPI HOUR mark off every row when the hour is over; a told row never has one: nothing is
 -- sent, saved, counted, picked or booked.)
 READERS["Net/Vig.lua"] = 3
 -- (2.9.15, Net/Vig.lua TransportMod.proofWanted, one line: whether a question that goes to this driver anyway also asks for their VIG
@@ -434,7 +434,7 @@ READERS["Net/ChannelSlots.lua"] = READERS["Net/ChannelSlots.lua"] + 1
 -- booking.)
 READERS["Net/ChannelSlots.lua"] = READERS["Net/ChannelSlots.lua"] + 1
 
--- (2.9.6, Net/Rides.lua Mod.watchGroup: whether the driver who has accepted my own ride has a Wuber that understands "I sit in another
+-- (2.9.6, Net/Rides.lua Mod.watchGroup: whether the driver who has accepted my own ride has a Wappi that understands "I sit in another
 -- group". The message goes to that driver's address, taken from the ride; a told row's version can only leave it out, and the ride then
 -- goes on as with an older driver: no toast, save, count, auto-pick or booking.)
 READERS["Net/Rides.lua"] = READERS["Net/Rides.lua"] + 1
@@ -474,7 +474,7 @@ READERS["Net/Beacons.lua"] = READERS["Net/Beacons.lua"] + 1
 READERS["Net/Beacons.lua"] = READERS["Net/Beacons.lua"] + 1
 
 -- (3.0.1, Net/Beacons.lua, three lines: a fare under the lowest one is offered to nobody. cheap reads the one row it is asked about, a
--- told row as well: it is left out like any other, and never warned of, sent or saved. hourLook, two lines, lays the rows that WUBER
+-- told row as well: it is left out like any other, and never warned of, sent or saved. hourLook, two lines, lays the rows that WAPPI
 -- HOUR alone let ask less aside when the hour is over; a told row never has that mark, and one with such a fare is dropped there.)
 READERS["Net/Beacons.lua"] = READERS["Net/Beacons.lua"] + 3
 
@@ -483,7 +483,7 @@ READERS["Net/Beacons.lua"] = READERS["Net/Beacons.lua"] + 3
 READERS["Net/Discovery.lua"] = READERS["Net/Discovery.lua"] + 1
 
 test("rings rider: the readers of the driver table are the ones decided on: a new reader must be judged against a told row", function()
-	local files, root = R.wuberFiles()
+	local files, root = R.wappiFiles()
 	local found = {}
 	for _, rel in ipairs(files) do
 		if not R.isRingFile(rel) then

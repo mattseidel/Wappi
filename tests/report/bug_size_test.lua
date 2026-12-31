@@ -4,7 +4,7 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
--- what the page that takes a report allows (wuber.io/bug); characters the way a web page's box counts them: per character, a
+-- what the page that takes a report allows (github.com/mattseidel/Wappi/issues); characters the way a web page's box counts them: per character, a
 -- line break as two
 local CAP = 150000
 local function chars(s)
@@ -93,7 +93,7 @@ test("bug report size: 40 errors, 80 addons, 30 settings and a full log fit the 
 	local text = W.UI.Bug.Report()
 	ok(chars(text) <= CAP and #text <= Mod.TEXT_MAX + 200, "within the cap: " .. chars(text))
 	local function stays(t, what)
-		for _, part in ipairs({ "Wuber bug report\nWuber " .. W.VERSION .. "\nVerdict:\n- ", "\nGame: ", "UI scale ", "Wuber closed and folded", "\nRole: ", "\nMe: ", "\nError ",
+		for _, part in ipairs({ "Wappi bug report\nWappi " .. W.VERSION .. "\nVerdict:\n- ", "\nGame: ", "UI scale ", "Wappi closed and folded", "\nRole: ", "\nMe: ", "\nError ",
 			"error number 40", "error number 39", "error number 38", "\nSettings that differ: ", "\nOther addons: 80 loaded", "\nNetwork figures:\n", "SomeOtherAddonName80", "SIZE_EVENT_25" }) do
 			ok(has(t, part), what .. ": stays: " .. part .. "\n" .. t:sub(1, 4000))
 		end

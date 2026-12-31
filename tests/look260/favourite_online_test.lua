@@ -1,8 +1,8 @@
 -- (2.6.0) Favourite driver online: when a driver on the rider's favourites list is heard starting to drive (open), one
--- quiet toast with their name and a Ride button (the toast style Wuber already uses; the Ride button opens that driver to
+-- quiet toast with their name and a Ride button (the toast style Wappi already uses; the Ride button opens that driver to
 -- book). At most once per driver every 2 hours (W.db.toastAt, so a /reload does not repeat it), never in combat (held
 -- until the fight ends) and never inside an instance (dropped there). A setting, on by default, in Settings > Riding
--- beside the other ride notices, found by search. Built only from the beacons Wuber already hears: nothing new is sent.
+-- beside the other ride notices, found by search. Built only from the beacons Wappi already hears: nothing new is sent.
 -- Before this change: test 1 failed (no Ride button, a sound), 2 failed (a second toast after 10 minutes), 3 failed
 -- (a toast inside an instance), 5 and 6 failed (no setting); 4 and 7 are guards.
 -- Loaded by tests/run.lua with its helper table T (tests/look260/ is found by the folder sweep).
@@ -61,7 +61,7 @@ test("favourite online 1: one quiet toast with the driver's name and a Ride butt
 		r:clickOn(ride)
 		w:advance(1)
 		local ui = r.W.UI.state
-		ok(ui.win and ui.win:IsShown(), "the Ride click opened Wuber")
+		ok(ui.win and ui.win:IsShown(), "the Ride click opened Wappi")
 		eq(ui.confirmKey, KEY, "on that driver, to book")
 		eq(r:findText("Anita.-online")[1], nil, "the toast went away")
 	end

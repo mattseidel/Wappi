@@ -133,8 +133,8 @@ end)
 
 -- guard: coverage, fable-2411 draft adopted in r52
 test("ui.rider.confirm: you cannot book yourself", function()
-	local w, r = setup(nil, { name = "Wuber TestCharacter", key = "wuber testcharacter", service = "Wuber's Rides" })
-	open(w, r, "wuber testcharacter")
+	local w, r = setup(nil, { name = "Wappi TestCharacter", key = "wappi testcharacter", service = "Wappi's Rides" })
+	open(w, r, "wappi testcharacter")
 	ok(has(r, "That's you!"), "the pill says so (" .. T.list(r:visibleTexts()):sub(1, 400) .. ")") -- Secure.lua:54
 	press(r)
 	w:advance(1)
@@ -218,7 +218,7 @@ test("ui.rider.confirm: a plain click on the pill (secure button not over it) as
 	local w, r = setup()
 	open(w, r)
 	local said = toasts(r)
-	r.env.WuberRequestButton:Hide() -- as the name says: not over the pill (a covered pill's script cannot be reached)
+	r.env.WappiRequestButton:Hide() -- as the name says: not over the pill (a covered pill's script cannot be reached)
 	press(r)
 	ok(toasted(said, "One moment - click again"), "the toast (" .. table.concat(said, " | ") .. ")") -- Confirm.lua:386
 	eq(#T.msgs(w, "R", T.TESTCHAR), 0, "a click that did not land on the secure button sends nothing")

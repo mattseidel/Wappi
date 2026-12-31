@@ -5,7 +5,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
 local SELLER, MATE, OTHER = "Dan Seller", "Moe Clicker", "Bea Seller"
-local THANKS = "Thanks for the summon! I found you with the Wuber addon."
+local THANKS = "Thanks for the summon! I found you with the Wappi addon."
 local SAY = "Say thanks"
 local RATCHET = { mapID = 1413, x = 0.63, y = 0.37, zone = "The Barrens", sub = "Ratchet" }
 
@@ -15,7 +15,7 @@ local function has(r, words)
 end
 local function said(r) return table.concat(r:visibleTexts(), " | ") end
 
--- A rider in Orgrimmar with nobody open on Wuber, and sellers (bots) who stand in Ratchet.
+-- A rider in Orgrimmar with nobody open on Wappi, and sellers (bots) who stand in Ratchet.
 local function world(opts)
 	local w = T.newWorld(opts)
 	local r = T.rider(w, T.TESTCHAR)
@@ -74,7 +74,7 @@ local function card(r) return has(r, SAY) end
 test("say thanks: the seller the rider whispered summons them: the card shows, with the approved words", function()
 	local w, r = ready()
 	ok(card(r), "the button: " .. said(r))
-	for _, words in ipairs({ "Ratchet", "You're here", "Good summon from Dan?", "Dan sells summons in chat and isn't on Wuber yet.",
+	for _, words in ipairs({ "Ratchet", "You're here", "Good summon from Dan?", "Dan sells summons in chat and isn't on Wappi yet.",
 		"Puts a message in your chat box. You press Enter.", "You found Dan in \"Heard in chat\"", "Done" }) do
 		ok(has(r, words), words .. ": " .. said(r))
 	end
@@ -200,7 +200,7 @@ test("say thanks: two sellers whispered, one summons: the card names the one who
 	end
 end)
 
-test("say thanks: a Wuber driver's ride never shows it, also with a seller whispered before", function()
+test("say thanks: a Wappi driver's ride never shows it, also with a seller whispered before", function()
 	local w, r, W = world()
 	whisper(w, r)
 	local d = T.driver(w, T.ANITA)
@@ -224,7 +224,7 @@ test("say thanks: a Wuber driver's ride never shows it, also with a seller whisp
 	T.clean(w)
 end)
 
-test("say thanks: a Wuber ride asked for while the card is up takes the window and the card is gone for good", function()
+test("say thanks: a Wappi ride asked for while the card is up takes the window and the card is gone for good", function()
 	local w, r, W = ready()
 	ok(card(r), "up first")
 	W.ride = { id = "t2", driver = "Mia Runner", driverKey = "mia runner", dest = "Orgrimmar", price = 5000, state = "requesting",
@@ -238,7 +238,7 @@ test("say thanks: a Wuber ride asked for while the card is up takes the window a
 	T.clean(w)
 end)
 
-test("say thanks: a seller Wuber knows as a user gets no card, whoever of their group casts", function()
+test("say thanks: a seller Wappi knows as a user gets no card, whoever of their group casts", function()
 	for _, by in ipairs({ SELLER, MATE }) do
 		local w, r, W = world()
 		whisper(w, r) groupWith(w, r, SELLER)
@@ -252,7 +252,7 @@ test("say thanks: a seller Wuber knows as a user gets no card, whoever of their 
 	end
 end)
 
-test("say thanks: a Wuber driver casts with no ride on, the whispered seller in the same group: no card", function()
+test("say thanks: a Wappi driver casts with no ride on, the whispered seller in the same group: no card", function()
 	local w, r, W = world()
 	whisper(w, r)
 	local d = T.driver(w, T.ANITA)
@@ -260,7 +260,7 @@ test("say thanks: a Wuber driver casts with no ride on, the whispered seller in 
 	T.settle(w)
 	d.W.Drive.SetOpen(true)
 	w:advance(10)
-	ok(W.drivers[W.Key(d.player.name)], "the rider's Wuber knows the driver")
+	ok(W.drivers[W.Key(d.player.name)], "the rider's Wappi knows the driver")
 	w:join(d.player, r.player)
 	w:join(d.player, w:player(SELLER))
 	w:advance(1)
@@ -404,7 +404,7 @@ test("say thanks: with names hidden for a stream the card shows the alias, never
 	T.clean(w)
 end)
 
-test("say thanks: a seller who runs Wuber after all does not take the thank you for a new request", function()
+test("say thanks: a seller who runs Wappi after all does not take the thank you for a new request", function()
 	local w = T.newWorld()
 	local d = T.driver(w, T.ANITA)
 	T.settle(w)

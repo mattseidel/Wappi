@@ -96,7 +96,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c051_reset_changes_earnings",
 		area = "Earnings",
-		text = "Reset stats (clicked twice) clears the /wuber drive stats and session counters; the Earnings totals come from the hour-by-hour log and stay. (job 146: was 'sets the Earnings counters to zero'; Earnings.lua:653 tooltip, HUNT-15.)",
+		text = "Reset stats (clicked twice) clears the /wappi drive stats and session counters; the Earnings totals come from the hour-by-hour log and stay. (job 146: was 'sets the Earnings counters to zero'; Earnings.lua:653 tooltip, HUNT-15.)",
 		source = "Google lead C051: UI/Driver/Earnings.lua:615-639 (tooltip) vs 653 (LogTotals) and Drive/Log.lua:386-392",
 		kind = "scenario",
 		needs = { phone = "drive_earnings" },
@@ -159,7 +159,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c020_bug_note_names_left_out",
 		area = "Bug report",
-		text = "The bug report leaves out other players' names, also one Wuber does not know.",
+		text = "The bug report leaves out other players' names, also one Wappi does not know.",
 		source = "Google lead C020: UI/Bug.lua:365,371 (Other players' names are left out) vs 288 (the note only goes through anonymise, not anonymiseRealms)",
 		kind = "scenario",
 		check = function(ctx)
@@ -189,10 +189,10 @@ return function(Hunt)
 			local DR = W.Drive
 			if type(DR) ~= "table" then ctx:cannot("no driver engine") end
 			DR.units = DR.units or {}
-			DR.units["zed"] = { name = "Zed" } -- Wuber holds the bare name Zed (a group member, as UnitName gives it)
+			DR.units["zed"] = { name = "Zed" } -- Wappi holds the bare name Zed (a group member, as UnitName gives it)
 			W.errorLog = W.errorLog or {}
 			table.insert(W.errorLog, { at = 0, where = "request", text = "no reply from Zed-Argent", n = 1 })
-			ctx:note("an error line names Zed-Argent while Wuber holds Zed")
+			ctx:note("an error line names Zed-Argent while Wappi holds Zed")
 			local text = Bug.Report("")
 			if text:find("Argent") then
 				ctx:fail("A bug report's error line says " .. (text:match("[^\n]*Argent[^\n]*") or "?") .. ": the player became player N but the realm stayed in.")
@@ -203,16 +203,16 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c022_bug_escape_closes",
 		area = "Bug report",
-		text = "Pressing Escape once closes the bug report window you just opened with /wuber bug.",
+		text = "Pressing Escape once closes the bug report window you just opened with /wappi bug.",
 		source = "Google lead C022: UI/Bug.lua:348-353,403 (UISpecialFrames, auto-focus) vs Theme/Forms.lua:139-143 (Escape in a focused box only lets go)",
 		kind = "scenario",
 		check = function(ctx)
 			local Bug = ctx.W.UI and ctx.W.UI.Bug
 			if not (Bug and type(Bug.Open) == "function") then ctx:cannot("no UI.Bug") end
-			ctx.me:slash("/wuber bug")
+			ctx.me:slash("/wappi bug")
 			ctx:advance(0.5)
-			if not Bug.Shown() then ctx:cannot("/wuber bug did not open the window") end
-			ctx:note("/wuber bug")
+			if not Bug.Shown() then ctx:cannot("/wappi bug did not open the window") end
+			ctx:note("/wappi bug")
 			-- the real client gives Escape to a focused edit box first (its OnEscapePressed), and only otherwise closes special windows
 			local box = Bug.frame and Bug.frame.copy and Bug.frame.copy.edit
 			if box and box:HasFocus() then
@@ -225,7 +225,7 @@ return function(Hunt)
 			end
 			ctx:advance(0.3)
 			if Bug.Shown() then
-				ctx:fail("You type /wuber bug and press Escape once: the report window stays open (the first Escape only lets go of the keyboard).")
+				ctx:fail("You type /wappi bug and press Escape once: the report window stays open (the first Escape only lets go of the keyboard).")
 			end
 		end,
 	}
@@ -233,17 +233,17 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c024_price_command_cap",
 		area = "Driver",
-		text = "/wuber price keeps your price within what Wuber can show drivers (99,999,999 copper at most).",
+		text = "/wappi price keeps your price within what Wappi can show drivers (99,999,999 copper at most).",
 		source = "Google lead C024: UI/Commands.lua:153-154 (DR.SetPrice caps, then c.price is overwritten with the uncapped number)",
 		kind = "scenario",
 		when = function(sit) return sit.role == "warlock" end,
 		check = function(ctx)
 			local W = ctx.W
-			ctx.me:slash("/wuber price 50000g")
+			ctx.me:slash("/wappi price 50000g")
 			ctx:advance(0.5)
 			local price = W.Char and W.Char().price
 			if type(price) == "number" and price > 99999999 then
-				ctx:fail("You type /wuber price 50000g and your price is saved as " .. price .. " copper, above the 99,999,999 the driver engine and the network allow.")
+				ctx:fail("You type /wappi price 50000g and your price is saved as " .. price .. " copper, above the 99,999,999 the driver engine and the network allow.")
 			end
 		end,
 	}
@@ -251,7 +251,7 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c026_missing_parts_notice",
 		area = "Start up",
-		text = "After a /reload that leaves a newer part of Wuber unloaded, login says to restart the game.",
+		text = "After a /reload that leaves a newer part of Wappi unloaded, login says to restart the game.",
 		source = "Google lead C026: UI/Commands.lua:558-571 (W.MissingParts checks only the 12 old Drive parts and UI.ShowDrive)",
 		kind = "scenario",
 		check = function(ctx)
@@ -330,8 +330,8 @@ return function(Hunt)
 	Hunt.promise{
 		id = "leads.c003_long_advert_not_cut",
 		area = "Adverts",
-		text = "A driver's own advert line of 200 bytes (the Messages editor's limit) is posted whole, after the [Wuber] tag.",
-		source = "Google lead C003: UI/Driver/Messages.lua:72,342 (limit 200, Wuber adds [Wuber] in front) vs Net/Outreach.lua:172 (tag plus text cut to 200)",
+		text = "A driver's own advert line of 200 bytes (the Messages editor's limit) is posted whole, after the [Wappi] tag.",
+		source = "Google lead C003: UI/Driver/Messages.lua:72,342 (limit 200, Wappi adds [Wappi] in front) vs Net/Outreach.lua:172 (tag plus text cut to 200)",
 		kind = "scenario",
 		when = function(sit) return sit.role == "warlock" end,
 		check = function(ctx)
@@ -347,7 +347,7 @@ return function(Hunt)
 			local line = W.AdvertOwnText(DR.Template("advert"))
 			if not line then ctx:cannot("no advert line made") end
 			if line:sub(-#text) ~= text then
-				ctx:fail("You save a 200 byte advert (the editor said 200 / 200 and that Wuber adds [Wuber] in front) and the posted line loses its last " .. (#text + #W.ADVERT_TAG + 1 - #line) .. " bytes (" .. #line .. " bytes posted).")
+				ctx:fail("You save a 200 byte advert (the editor said 200 / 200 and that Wappi adds [Wappi] in front) and the posted line loses its last " .. (#text + #W.ADVERT_TAG + 1 - #line) .. " bytes (" .. #line .. " bytes posted).")
 			end
 		end,
 	}

@@ -5,13 +5,13 @@ local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
 -- one scene for each card: what is saved, the frame's name, seen(c): is it done with?, answer(card): the button that ends it
 local CARDS = {
-	{ "the guide", { coach = false, sizeAsked = true, tipsOn = false }, frame = "WuberGuideCard",
+	{ "the guide", { coach = false, sizeAsked = true, tipsOn = false }, frame = "WappiGuideCard",
 		seen = function(c) return c.W.db.coach == true end, answer = function(card) return card.skip end },
-	{ "the front door", { coach = true, sizeAsked = true, tipsOn = false }, door = true, frame = "WuberFrontDoorCard",
+	{ "the front door", { coach = true, sizeAsked = true, tipsOn = false }, door = true, frame = "WappiFrontDoorCard",
 		seen = function(c) return c.W.Char().frontDoor == true end, answer = function(card) return card.skip end },
-	{ "the size card", { coach = true, tipsOn = false }, frame = "WuberSizeCard",
+	{ "the size card", { coach = true, tipsOn = false }, frame = "WappiSizeCard",
 		seen = function(c) return c.W.db.sizeAsked == true end, answer = function(card) return card.done end },
-	{ "the tip", { coach = true, sizeAsked = true }, frame = "WuberTipCard",
+	{ "the tip", { coach = true, sizeAsked = true }, frame = "WappiTipCard",
 		seen = function(c) return next(c.W.db.tipsSeen or {}) ~= nil end, stays = true, answer = function(card) return card.x end },
 }
 
@@ -24,7 +24,7 @@ end
 local function login(it, opts)
 	local w = T.newWorld()
 	opts = opts or {}
-	opts.saved = { Wuber = copy(it[2]) }
+	opts.saved = { Wappi = copy(it[2]) }
 	opts.frontDoor = not it.door
 	local c = T.rider(w, T.TESTCHAR, opts)
 	local W = c.W
@@ -58,7 +58,7 @@ end
 
 test("v3 cards: none of the four is built at login or with the window shut", function()
 	local w = T.newWorld()
-	local c = T.rider(w, T.TESTCHAR, { saved = { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = { Wappi = { coach = true } } })
 	w:advance(30)
 	for _, it in ipairs(CARDS) do eq(rawget(c.env, it.frame), nil, it[1]) end
 	T.clean(w)
@@ -87,9 +87,9 @@ test("v3 cards: the size card keeps beside the window at every size it is asked 
 		if card then
 			for _, size in ipairs({ "large", "small", "fit", "medium", "large" }) do
 				for _, b in ipairs(card.seg.buttons) do if b.value == size and card.open then c:clickOn(b) end end
-				ok(not card.open or apart(H.rect(card), H.rect(c.env.WuberFrame)), tag .. " " .. size .. ": at once")
+				ok(not card.open or apart(H.rect(card), H.rect(c.env.WappiFrame)), tag .. " " .. size .. ": at once")
 				w:advance(1)
-				ok(not card.open or apart(H.rect(card), H.rect(c.env.WuberFrame)), tag .. " " .. size .. ": a moment later")
+				ok(not card.open or apart(H.rect(card), H.rect(c.env.WappiFrame)), tag .. " " .. size .. ": a moment later")
 			end
 		end
 		T.clean(w)
@@ -102,8 +102,8 @@ test("v3 cards: the size card keeps beside the window at every size it is asked 
 	w:advance(1)
 	if not c.W.UI.Fold.IsUnfolded() then c.W.UI.Fold.Toggle() end
 	w:advance(20)
-	local win = H.rect(c.env.WuberFrame)
-	local card = rawget(c.env, "WuberSizeCard")
+	local win = H.rect(c.env.WappiFrame)
+	local card = rawget(c.env, "WappiSizeCard")
 	if card and card.open then ok(apart(H.rect(card), win), "beside the wide window") else eq(c.W.db.sizeAsked, nil, "still to be asked") end
 	T.clean(w)
 end)

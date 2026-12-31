@@ -1,4 +1,4 @@
--- Mutation run guards for Regulars (Wuber/Drive/Book.lua DR.Regulars, DR.SetRegulars, DR.SetRegularsPart,
+-- Mutation run guards for Regulars (Wappi/Drive/Book.lua DR.Regulars, DR.SetRegulars, DR.SetRegularsPart,
 -- DR.RegularPrice): who counts as a regular, how the rule is saved, its limits, the price the rider sees, and old
 -- saved data with no rule. Loaded by tests/run.lua with its helper table T.
 local T = ...
@@ -28,8 +28,8 @@ local function history(a, DR, name, n)
 	end
 end
 
--- guards Wuber/Drive/Book.lua:748 (old saved data: no rule, or a rule that is not a table, is off)
--- guards Wuber/Drive/Book.lua:789 (rule off: no regular price)
+-- guards Wappi/Drive/Book.lua:748 (old saved data: no rule, or a rule that is not a table, is off)
+-- guards Wappi/Drive/Book.lua:789 (rule off: no regular price)
 test("mutation b19 regulars old saved data with no rule or a broken rule stays off", function()
 	local w, a, DR = openDriver()
 	history(a, DR, "Pat Rider", 9)
@@ -44,9 +44,9 @@ test("mutation b19 regulars old saved data with no rule or a broken rule stays o
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:749 (saved numbers as text are read)
--- guards Wuber/Drive/Book.lua:750 (each number under 1 switches the rule off)
--- guards Wuber/Drive/Book.lua:751 (saved percent above 50 is read as 50; fractions are floored)
+-- guards Wappi/Drive/Book.lua:749 (saved numbers as text are read)
+-- guards Wappi/Drive/Book.lua:750 (each number under 1 switches the rule off)
+-- guards Wappi/Drive/Book.lua:751 (saved percent above 50 is read as 50; fractions are floored)
 test("mutation b19 regulars saved rule lines are read within limits", function()
 	local w, a, DR = openDriver()
 	DR.char().regulars = { after = "3", off = "10" }
@@ -68,8 +68,8 @@ test("mutation b19 regulars saved rule lines are read within limits", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:759 (each number under 1 clears the saved rule)
--- guards Wuber/Drive/Book.lua:762 (exact saved line; rides needed at most 99, percent at most 50, floored)
+-- guards Wappi/Drive/Book.lua:759 (each number under 1 clears the saved rule)
+-- guards Wappi/Drive/Book.lua:762 (exact saved line; rides needed at most 99, percent at most 50, floored)
 test("mutation b19 regulars SetRegulars saves exactly the two limited numbers", function()
 	local w, a, DR = openDriver()
 	DR.SetRegulars(500, 7.9)
@@ -89,10 +89,10 @@ test("mutation b19 regulars SetRegulars saves exactly the two limited numbers", 
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:772 (only "after" and "off" are numbers of the rule)
--- guards Wuber/Drive/Book.lua:775 (under 1 clears that number)
--- guards Wuber/Drive/Book.lua:778 (each number has its own limit)
--- guards Wuber/Drive/Book.lua:780 (one number alone is kept; none leaves nothing saved)
+-- guards Wappi/Drive/Book.lua:772 (only "after" and "off" are numbers of the rule)
+-- guards Wappi/Drive/Book.lua:775 (under 1 clears that number)
+-- guards Wappi/Drive/Book.lua:778 (each number has its own limit)
+-- guards Wappi/Drive/Book.lua:780 (one number alone is kept; none leaves nothing saved)
 test("mutation b19 regulars SetRegularsPart keeps half a rule, limits each number, ignores other names", function()
 	local w, a, DR = openDriver()
 	eq(DR.SetRegularsPart("price", 3), nil, "unknown part")
@@ -112,7 +112,7 @@ test("mutation b19 regulars SetRegularsPart keeps half a rule, limits each numbe
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:764 and 781 (a changed rule tells the screens)
+-- guards Wappi/Drive/Book.lua:764 and 781 (a changed rule tells the screens)
 test("mutation b19 regulars changing the rule calls DR.Changed", function()
 	local w, a, DR = openDriver()
 	local n, orig = 0, DR.Changed
@@ -125,9 +125,9 @@ test("mutation b19 regulars changing the rule calls DR.Changed", function()
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:790 (exactly the rides needed makes a regular; one fewer does not)
--- guards Wuber/Drive/Book.lua:792 (percent off the driver's price, floored, never under the lowest fare)
--- guards Wuber/Drive/Book.lua:793 (no price at or above the driver's own)
+-- guards Wappi/Drive/Book.lua:790 (exactly the rides needed makes a regular; one fewer does not)
+-- guards Wappi/Drive/Book.lua:792 (percent off the driver's price, floored, never under the lowest fare)
+-- guards Wappi/Drive/Book.lua:793 (no price at or above the driver's own)
 test("mutation b19 regulars who is a regular and the price they get", function()
 	local w, a, DR = openDriver()
 	DR.SetRegulars(5, 25)
@@ -147,13 +147,13 @@ test("mutation b19 regulars who is a regular and the price they get", function()
 	eq(DR.RegularPrice("Pat Rider", "Undercity"), 10000, "never under the lowest fare")
 	DR.char().price = 10001
 	eq(DR.RegularPrice("Pat Rider", "Undercity"), 10000, "one copper under the driver's own")
-	DR.char().captain, DR.char().price = "Bea Jones", 6000 -- (a captain with an older Wuber asks 60s)
+	DR.char().captain, DR.char().price = "Bea Jones", 6000 -- (a captain with an older Wappi asks 60s)
 	eq(DR.RegularPrice("Pat Rider", "Undercity"), nil, "their price is under 1g already")
 	DR.char().captain = ""
 	T.clean(w)
 end)
 
--- guards Wuber/Drive/Book.lua:790 and 792 (what the player sees: the regular price in the price whisper)
+-- guards Wappi/Drive/Book.lua:790 and 792 (what the player sees: the regular price in the price whisper)
 test("mutation b19 regulars the rider sees the regular price; a newcomer sees the normal one", function()
 	local w, a, DR, f = openDriver()
 	DR.SetPrice(20000)

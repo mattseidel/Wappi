@@ -3,7 +3,7 @@
 -- 24 + map width / 60 + map height; only InsetBg is re-anchored, TaxiButtonN hang from it), Engine.lua (OnShow: layout
 -- now and next frame), DaylightUI_QoL/Flight.lua (DaylightUIFlightTimer 320x74 at TOP 0,-88, mouse off).
 -- Simulates DaylightUI_Skins (TaxiFrame resize/re-layout after open, optional omitted TAXIMAP_OPENED),
--- DaylightUI_QoL (DaylightUIFlightTimer bar overlapping WuberInFlight's default spot),
+-- DaylightUI_QoL (DaylightUIFlightTimer bar overlapping WappiInFlight's default spot),
 -- and DaylightUI_UnitFrames (hiding Blizzard PartyFrame and showing DaylightUIPartyHeader).
 
 local M = {}

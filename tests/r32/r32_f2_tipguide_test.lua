@@ -1,4 +1,4 @@
--- Round 32 group F, wave 2 (f2): REV-r28-2 a tip that is asked for (/wuber tips; the row in Help went in 3.0.0) shows alone, never the guide with it; the guide (Help > Replay since
+-- Round 32 group F, wave 2 (f2): REV-r28-2 a tip that is asked for (/wappi tips; the row in Help went in 3.0.0) shows alone, never the guide with it; the guide (Help > Replay since
 -- 3.0.0) and the tip card never show together.
 local T = ...
 local test, eq, ok, H = T.test, T.eq, T.ok, T.H
@@ -6,7 +6,7 @@ local test, eq, ok, H = T.test, T.eq, T.ok, T.H
 local MIA = "mia runner"
 
 local function login(w, saved)
-	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wuber = { coach = true } } })
+	local c = T.rider(w, T.TESTCHAR, { saved = saved or { Wappi = { coach = true } } })
 	w:advance(15)
 	local W = c.W
 	W.drivers = W.drivers or {}
@@ -22,7 +22,7 @@ end
 
 test("r32 f2: REV-r28-2 a tip asked for by a player who never saw the guide: the tip alone; Replay asked for while it is up: the guide waits until it has gone", function()
 	local w = T.newWorld()
-	local _, W, Mod, ui = login(w, { Wuber = {} })
+	local _, W, Mod, ui = login(w, { Wappi = {} })
 	local shown, why = Mod.ShowNow()
 	w:advance(3)
 	eq(shown, true, "it says it showed")

@@ -71,7 +71,7 @@ return {
 		{ id = "none", title = "a search without a hit", data = { list = FEW }, after = typed("x"), shows = { "Customers", "Nobody by that name." } },
 		{ id = "found", title = "part of a name: one hit", data = { list = FEW }, after = typed("da"), shows = { "Customers", "Dan Reeve" } },
 		{ id = "queue", title = "wide: a rider in the queue", data = { list = { { name = "Dan Reeve", rides = 2, ago = 600, state = "lead" }, EVE, CAL } }, views = WIDE,
-			shows = beside("Save", "Invite to Wuber", "Block") },
+			shows = beside("Save", "Invite to Wappi", "Block") },
 		{ id = "ride", title = "wide: a ride that can be given away", data = { list = { { name = "Dan Reeve", rides = 2, ago = 600, state = "joined" }, EVE, CAL } }, views = WIDE,
 			shows = beside("Save", "Gift ride", "Block") },
 		{ id = "queued", title = "wide: the invite goes with the next click", data = { list = { { name = "Dan Reeve", rides = 2, ago = 600, state = "lead", getapp = true }, EVE, CAL } },

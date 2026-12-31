@@ -5,8 +5,8 @@
                                 [--scratch <dir>] [--timeout <secs>] [--keep]
 
 Added tests = test names (test("..", T.test("..", testOutside(, pending("..) found in the target's tests/ folder
-that are not found in BASE's tests/ folder. They are run in a scratch copy of the target tree whose Wuber/ is
-replaced by 'git archive <base> Wuber', so the target's tests and helpers run on the old addon.
+that are not found in BASE's tests/ folder. They are run in a scratch copy of the target tree whose Wappi/ is
+replaced by 'git archive <base> Wappi', so the target's tests and helpers run on the old addon.
   - passes on base       -> the gate FAILS, unless the test is a guard: a line "name<TAB>reason" in
                             tests/fixtures/guards.txt (reason required), or a comment line "-- guard: <reason>"
                             directly above its test( line.
@@ -17,7 +17,7 @@ replaced by 'git archive <base> Wuber', so the target's tests and helpers run on
 also run in a second scratch whose tools/ and tests/lib/ are the base's (tests/run.lua and the test files stay the
 target's). It must FAIL there ("infra test proved"); if it passes it is reported "infra guard passes on base
 tools" and the gate fails. Without the flag an infra guard counts as a guard, as before.
-tests/run.lua's WUBER_ONLY_TESTS / WUBER_BREAKIT_OUT hooks are used when it has them; when it has not
+tests/run.lua's WAPPI_ONLY_TESTS / WAPPI_BREAKIT_OUT hooks are used when it has them; when it has not
 (v2.4 before the break-it merge) the scratch copy's run.lua gets a tiny patch with the same effect.
 --base-fake auto|yes|no (round fga, job 2611): when tests/harness.lua or tests/lib/ changed since BASE (auto), the
 base run also uses the base's fake game, so a test of a fake-game fix must fail on the old fake. --base-tools now
@@ -26,7 +26,7 @@ Exit 0 pass, 1 fail, 2 could not run. Last line: GAUNTLET failing-first result=.
 """
 import argparse, os, re, shutil, subprocess, sys, tarfile, io, time
 
-LUA = os.environ.get("WUBER_LUA") or os.environ.get("LUA") or "lua5.1"
+LUA = os.environ.get("WAPPI_LUA") or os.environ.get("LUA") or "lua5.1"
 CALL = re.compile(r'''(?<![\w.])((?:T\.)?(?:test|testOutside|pending))\(\s*(?:"((?:[^"\\\n]|\\.)*)"|'((?:[^'\\\n]|\\.)*)')(?!\s*\.\.)''')
 GUARD = re.compile(r'^\s*--\s*guard:\s*(\S.*?)\s*$')
 
@@ -93,7 +93,7 @@ def load_guards(path):
 
 
 def parse_out(text):
-    """WUBER_BREAKIT_OUT lines -> {name: (ok, why)}"""
+    """WAPPI_BREAKIT_OUT lines -> {name: (ok, why)}"""
     res, last = {}, None
     for line in text.split("\n"):
         p = line.split("\t")
@@ -169,7 +169,7 @@ RUN_PATCH = [
 
 def patch_run(path):
     txt = open(path, encoding="utf-8", newline="").read()
-    if "WUBER_ONLY_TESTS" in txt:
+    if "WAPPI_ONLY_TESTS" in txt:
         return "env"
     nl = "\r\n" if "\r\n" in txt else "\n"
     for a, b in RUN_PATCH:
@@ -185,14 +185,14 @@ def make_scratch(target, repo, base, scratch, base_tools=False):
         rel = os.path.relpath(d, target).replace("\\", "/")
         skip = {".git", "node_modules"}
         if rel == ".":
-            skip |= {"Wuber", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
+            skip |= {"Wappi", "release", "failing-first-out"}  # the default --out sits in the target: never copy it into itself
         if rel == "tests":
             skip |= {"out"}
         return [n for n in names if n in skip]
     shutil.copytree(target, scratch, ignore=ign)
-    r = subprocess.run(["git", "-C", repo, "archive", base, "Wuber"], capture_output=True)
+    r = subprocess.run(["git", "-C", repo, "archive", base, "Wappi"], capture_output=True)
     if r.returncode != 0:
-        raise RuntimeError("git archive %s Wuber failed: %s" % (base, r.stderr.decode(errors="replace")[:300]))
+        raise RuntimeError("git archive %s Wappi failed: %s" % (base, r.stderr.decode(errors="replace")[:300]))
     with tarfile.open(fileobj=io.BytesIO(r.stdout)) as tf:
         tf.extractall(scratch)
     if base_tools:  # tools/ and tests/lib/ from the base; tests/run.lua and the test files stay the target's
@@ -223,7 +223,7 @@ def run_base(scratch, names, timeout, env_extra):
     env = dict(os.environ)
     env.update(env_extra)
     if mode == "env":
-        env.update(WUBER_ONLY_TESTS=lst, WUBER_BREAKIT_OUT=out)
+        env.update(WAPPI_ONLY_TESTS=lst, WAPPI_BREAKIT_OUT=out)
     else:
         env.update(WF_ONLY=lst, WF_OUT=out)
     log = open(os.path.join(scratch, "wf-run.log"), "w")
@@ -245,7 +245,7 @@ def main(argv=None):
     ap.add_argument("--scratch")
     ap.add_argument("--timeout", type=int, default=1500)
     ap.add_argument("--base-tools", action="store_true", help="also run '-- guard: infra' tests on the base's tools/ and tests/lib/")
-    ap.add_argument("--rec-dir", help="own copy of WuberRec (WUBER_REC_DIR)")
+    ap.add_argument("--rec-dir", help="own copy of WappiRec (WAPPI_REC_DIR)")
     ap.add_argument("--base-fake", choices=("auto", "yes", "no"), default="auto",
                     help="run the new tests on the base's fake game too (tests/harness.lua, tests/lib/); auto = when the target changed it")
     a = ap.parse_args(argv)
@@ -274,11 +274,11 @@ def main(argv=None):
             if fake:
                 print("failing-first: the fake game changed since the base: new tests run on the base's addon AND fake game")
             make_scratch(target, repo, a.base, scratch, ("tests/lib", "tests/harness.lua") if fake else False)
-            env = {"WUBER_LAB_DIR": os.environ.get("WUBER_LAB_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lab", "WuberLab")}
-            if os.environ.get("WUBER_RR141"):
-                env["WUBER_RR141"] = os.environ["WUBER_RR141"]
-            if a.rec_dir or os.environ.get("WUBER_REC_DIR"):
-                env["WUBER_REC_DIR"] = a.rec_dir or os.environ["WUBER_REC_DIR"]
+            env = {"WAPPI_LAB_DIR": os.environ.get("WAPPI_LAB_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lab", "WappiLab")}
+            if os.environ.get("WAPPI_RR141"):
+                env["WAPPI_RR141"] = os.environ["WAPPI_RR141"]
+            if a.rec_dir or os.environ.get("WAPPI_REC_DIR"):
+                env["WAPPI_REC_DIR"] = a.rec_dir or os.environ["WAPPI_REC_DIR"]
             results, code, mode = run_base(scratch, runnable, a.timeout, env)
             if code is None:
                 return fail2("the base run timed out after %ds" % a.timeout)

@@ -117,7 +117,7 @@ test("look260.flat cards: the Ride Home driver list and the heard block are flat
 	-- (3.0.0) the drivers' rows lie on the page itself: no card at all until the mouse is over one
 	local row = c.W.UI.state.cards.mia
 	ok(H.visible(row) and not (row.card and row.card:IsShown()), "a driver's row has no card at rest")
-	-- Heard in chat shows when no Wuber driver is open
+	-- Heard in chat shows when no Wappi driver is open
 	c.W.UI.Drivers = function() return {} end
 	c.W.UI.Refresh(true)
 	w:advance(1)

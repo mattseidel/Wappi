@@ -4,7 +4,7 @@ local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 local P = dofile(T.dir .. "/oldnew/lib.lua")(T)
 
-local function plain(fs) return fs.wuberText or fs:GetText() end
+local function plain(fs) return fs.wappiText or fs:GetText() end
 
 -- a rider has landed and 1g lies in the open trade; a smaller payment counts as paid
 local function landed()
@@ -25,8 +25,8 @@ local function landed()
 	w:advance(1)
 	w:typeTradeMoney(r.player, 1, 0, 0)
 	w:advance(0.5)
-	ok(plain(d.env.WuberDriveButton.title):find("^Accept 1g from "), "control: the card: " .. tostring(plain(d.env.WuberDriveButton.title)))
-	return w, d, r, d.env.WuberDriveButton
+	ok(plain(d.env.WappiDriveButton.title):find("^Accept 1g from "), "control: the card: " .. tostring(plain(d.env.WappiDriveButton.title)))
+	return w, d, r, d.env.WappiDriveButton
 end
 
 for _, late in ipairs({ 0, 0.1, 0.3 }) do

@@ -1,4 +1,4 @@
--- The guide (Help > Replay; UI/Coach.lua) and a tip (/wuber tips; UI/Tips.lua). They stand beside the window, so its own width
+-- The guide (Help > Replay; UI/Coach.lua) and a tip (/wappi tips; UI/Tips.lua). They stand beside the window, so its own width
 -- does not change them.
 
 local function data(g)

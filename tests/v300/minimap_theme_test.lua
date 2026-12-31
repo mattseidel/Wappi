@@ -16,7 +16,7 @@ test("v300 minimap theme: rim, ring and dots change with the theme, without a re
 	local w = T.newWorld()
 	local c = T.rider(w, "Pat Rider", {})
 	w:advance(5)
-	local b = c.env.WuberMinimapButton
+	local b = c.env.WappiMinimapButton
 	T.ok(b.portal, "control: the button is the small portal")
 	local Th = c.W.Theme
 	local changed = 0
@@ -35,7 +35,7 @@ end)
 
 test("v300 minimap theme: while it calls the player it keeps the calling colour", function()
 	local w, c = dofile(T.dir .. "/v3_slots_riding/setup.lua")(T).scene("portal", { shut = true })
-	local b = c.env.WuberMinimapButton
+	local b = c.env.WappiMinimapButton
 	T.ok(b.pulse.running, "control: the summon is up and the window is shut: it calls")
 	c.W.Theme.SetTheme("daylight")
 	eq(colour(b.face), token(c, "magenta"))

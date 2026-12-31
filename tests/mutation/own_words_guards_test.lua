@@ -1,4 +1,4 @@
--- The guards of DR.TakeTemplate (Wuber/Drive/Chat.lua): whose words a message holds, by who sent them and when they were written.
+-- The guards of DR.TakeTemplate (Wappi/Drive/Chat.lua): whose words a message holds, by who sent them and when they were written.
 local T = ...
 local test, eq = T.test, T.eq
 local S = dofile(T.dir .. "/v3_mend_queue/setup.lua")(T)

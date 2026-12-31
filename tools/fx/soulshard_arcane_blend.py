@@ -1,4 +1,4 @@
-"""Wuber soul-shard crystal (BLEND), round 2: a six-sided crystal of violet-tinted dispersive glass with
+"""Wappi soul-shard crystal (BLEND), round 2: a six-sided crystal of violet-tinted dispersive glass with
 depth: a swirling nebula inside lit by a hot core, light shafts that fan out from the core, an inner
 crystal turned 30 degrees whose facets catch the light, teal and violet rim lights behind it, a faint
 glow pooled on the floor beneath it, and three thin rings orbiting at different tilts with beads running

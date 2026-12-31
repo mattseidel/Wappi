@@ -25,7 +25,7 @@ test("v3 request uncovered: a card over Request opens another driver's page: the
 		book:SetFrameLevel(card:GetFrameLevel() + 50)
 		book:SetScript("OnClick", function() card:Close(true) S.UI.Picked("request") S.UI.Show("confirm", S.bkey) end)
 		S.w:advance(1)
-		ok(S.UI.Covered(X.button(S) or S.env.WuberRequestButton) and S.r:frameAt(x, y) == book, "control: the card lies over Request")
+		ok(S.UI.Covered(X.button(S) or S.env.WappiRequestButton) and S.r:frameAt(x, y) == book, "control: the card lies over Request")
 		C.mark(S)
 		S.r:moveMouse(x, y)
 		S.r:clickAt(x, y)

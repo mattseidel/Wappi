@@ -44,7 +44,7 @@ return {
 		return g.UI.state.pop
 	end,
 	allow = {
-		{ kind = "outside", state = "milestone,several,level,gold,title,fare,claim,mage", key = "outside WuberFrame$", reason = "the line stands over the phone's status line, which is on the phone's body round the window (Phone.lua's own is allowed too)" },
+		{ kind = "outside", state = "milestone,several,level,gold,title,fare,claim,mage", key = "outside WappiFrame$", reason = "the line stands over the phone's status line, which is on the phone's body round the window (Phone.lua's own is allowed too)" },
 	},
 	words = { folded = 85, unfolded = 110 }, -- (Ride home under it)
 	states = {

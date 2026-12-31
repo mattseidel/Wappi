@@ -2,7 +2,7 @@
 -- update about 50 ms later. Whether the group still counts at that instant is not recorded, so both orders are held.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
-local RIDER = "Wuber Rocks"
+local RIDER = "Wappi Rocks"
 
 local function boxUp()
 	local w = T.newWorld()

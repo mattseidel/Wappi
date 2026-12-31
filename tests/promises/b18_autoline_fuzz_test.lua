@@ -2,7 +2,7 @@
 --
 -- What it models:
 --   A fixed-seed PRNG grammar generator producing tens of thousands of synthetic
---   chat lines (default 20,000 lines in <60s; scalable via WUBER_FUZZ_N env var)
+--   chat lines (default 20,000 lines in <60s; scalable via WAPPI_FUZZ_N env var)
 --   spanning: summon/portal wording, zone/city names & abbreviations, prices in
 --   g/s/c/gold/silver/copper with typos & decimals, free/tip/wtb/lf/wts/advert
 --   phrases, other languages' words, class/level talk, WoW item/spell links &
@@ -39,9 +39,9 @@
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
 
-local FUZZ_N = tonumber(os.getenv("WUBER_FUZZ_N")) or 20000
-local PARITY_N = tonumber(os.getenv("WUBER_FUZZ_PARITY_N")) or 600
-local BASE_SEED = tonumber(os.getenv("WUBER_FUZZ_SEED")) or 20260317
+local FUZZ_N = tonumber(os.getenv("WAPPI_FUZZ_N")) or 20000
+local PARITY_N = tonumber(os.getenv("WAPPI_FUZZ_PARITY_N")) or 600
+local BASE_SEED = tonumber(os.getenv("WAPPI_FUZZ_SEED")) or 20260317
 
 -- Deterministic LCG PRNG (Lua 5.1 safe, 31-bit modulus)
 local function makeRng(seed)
@@ -92,7 +92,7 @@ local PRICES = {
 }
 local EXTRAS = {
 	"", "pls", "plz", "please", "ty", "thx", "thanks", "asap", "fast", "quick",
-	"?", "???", "pst", "whisper me", "dm me", "ready", "[Wuber]",
+	"?", "???", "pst", "whisper me", "dm me", "ready", "[Wappi]",
 	"lvl 60 warlock", "lvl 25 mage", "rogue", "priest", "tank",
 	"bonjour besoin summon", "hola necesito port", "bitte beschwoerung",
 	"im at crossroads", "in the inn", "for u", "can summon u", "how much",
@@ -124,7 +124,7 @@ local function genLine(rng)
 			.. " " .. rng:pick({
 				"|cffffffff|Hitem:6948:0:0:0|h[Hearthstone]|h|r",
 				"|cff71d5ff|Hspell:698:0|h[Ritual of Summoning]|h|r",
-				"[Wuber] " .. rng:pick(PLACES),
+				"[Wappi] " .. rng:pick(PLACES),
 			})
 	elseif kind <= 18 then
 		-- Non-ASCII / other languages / control chars

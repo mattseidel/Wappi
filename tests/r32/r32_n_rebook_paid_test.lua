@@ -1,7 +1,7 @@
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
 
-local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wuber TestCharacter"
+local ANA, BEA, CAL, TESTCHAR = "Ana Smith", "Bea Jones", "Cal Brown", "Wappi TestCharacter"
 local SPOT = "Undercity"
 local FARE = 10000
 
@@ -20,7 +20,7 @@ local function scene()
 	local names = { ANA, BEA, CAL }
 	local cs = {}
 	for i, name in ipairs(names) do
-		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wuber = crewSaved(name, names, ANA) } })
+		cs[i] = w:addClient(name, { spot = SPOT, class = "WARLOCK", saved = { Wappi = crewSaved(name, names, ANA) } })
 	end
 	local r = w:addClient(TESTCHAR, { spot = "Orgrimmar", class = "MAGE", money = 1000000 })
 	w:group(names)
@@ -43,30 +43,30 @@ local function book_ride(s)
 	ok(s.r.W.RequestRide(key(ANA)), "requested")
 	s.w:advance(9)
 	local c = s.DR.customers[key(TESTCHAR)]
-	ok(c and c.wuberRide, "Ana took the Wuber ride")
+	ok(c and c.wappiRide, "Ana took the Wappi ride")
 	return c
 end
 
-test("r32 n: a rider who just paid for a whisper ride books a Wuber ride and is not ended as done at once", function()
+test("r32 n: a rider who just paid for a whisper ride books a Wappi ride and is not ended as done at once", function()
 	local s = scene()
 	local w, DR = s.w, s.DR
-	-- Wuber asked by whisper, was invited, summoned, and paid by trade: his row waits in "paid" for thanks
+	-- Wappi asked by whisper, was invited, summoned, and paid by trade: his row waits in "paid" for thanks
 	local c = DR.Request(TESTCHAR, "whisper", "WTB summon to Undercity")
-	ok(c, "control: Ana took Wuber's whisper request")
+	ok(c, "control: Ana took Wappi's whisper request")
 	w:advance(3)
 	DR.Do("PAID", TESTCHAR, FARE, "t")
 	w:advance(1)
 	eq(DR.customers[key(TESTCHAR)].state, "paid", "control: the whisper ride is paid and still listed")
-	ok(DR.customers[key(TESTCHAR)].wuberRide == nil, "control: it was no Wuber ride")
-	-- a minute later Wuber books another summon in the app
+	ok(DR.customers[key(TESTCHAR)].wappiRide == nil, "control: it was no Wappi ride")
+	-- a minute later Wappi books another summon in the app
 	w:advance(30)
 	s.r.W.ride = nil
-	ok(s.r.W.RequestRide(key(ANA)), "Wuber books Ana in the app")
+	ok(s.r.W.RequestRide(key(ANA)), "Wappi books Ana in the app")
 	w:advance(9)
 	local ride = s.r.W.ride
 	local st = ride and ride.state
 	ok(st ~= "done" and st ~= "paid",
-		"Wuber asked for a NEW ride but his app shows it as '" .. tostring(st) .. "' at once (Ana never invited or summoned him; row: "
+		"Wappi asked for a NEW ride but his app shows it as '" .. tostring(st) .. "' at once (Ana never invited or summoned him; row: "
 		.. tostring(DR.customers[key(TESTCHAR)] and DR.customers[key(TESTCHAR)].state) .. ")")
 	T.clean(s.w)
 end)

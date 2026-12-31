@@ -3,7 +3,7 @@
 --   * new API names (names the file did not use at <base>), each with its apisurface flags when tests/surface/apisurface.lua exists
 --     (hr = hardware click, sr = secret return, so = secure only, csa = secret accessor, combat, sa = secret arguments);
 --     the section says so when the file is absent (it lands with PR #253)
---   * new uses of names in tools/forbidden.lua (Wuber/ and lab/ files; a name in a comment does not count)
+--   * new uses of names in tools/forbidden.lua (Wappi/ and lab/ files; a name in a comment does not count)
 --   * new direct test clicks (GetScript("OnClick")(...), :Click(, :click( : see tools/click-ratchet.lua), a line with
 --     "-- direct-click: <reason>" is not one
 -- Usage: lua5.1 tools/pr-summary.lua <base> <head> [--diff <file>] [--root <dir>] [--surface <file>] [--strict] [--gate] [--help]
@@ -15,14 +15,14 @@
 --   --strict        exit 1 when a forbidden name or a new direct click shows (default: always 0, it informs)
 --   --gate          exit 1 when the gate fails (P, measured-blocked, peephole; see FULL FORM)
 --   --tree <dir>    with --diff: the files of the head tree live under <dir> (the static pass and the test names read them there)
---   --guard-log <f> a WUBER_SURFACE_LOG file (kind TAB name TAB where per line); repeatable
---   --hits <f>      a WUBER_RULE_LOG hits file (rule TAB test TAB count); repeatable
---   --ledger-run    run the changed tests once (tests/run.lua --names=...) with WUBER_RULE_LOG and read the hits (live mode only)
+--   --guard-log <f> a WAPPI_SURFACE_LOG file (kind TAB name TAB where per line); repeatable
+--   --hits <f>      a WAPPI_RULE_LOG hits file (rule TAB test TAB count); repeatable
+--   --ledger-run    run the changed tests once (tests/run.lua --names=...) with WAPPI_RULE_LOG and read the hits (live mode only)
 --   --no-static / --no-staleness   leave that part out
 -- FULL FORM (job 2895, Fable item 7): the block also carries, all on CHANGED lines only:
 --   * the static pass (tools/surface/static-surface.lua): P and B4 (peephole) gate; B4c, U, G, H, C are information
---   * the guard log (WUBER_SURFACE=1 quick-check writes WUBER_SURFACE_LOG; give it with --guard-log, repeatable): kind P gates, K counts as a peephole, others inform
---   * the evidence ledger (tests/fixtures/client/rules.lua): the rules the changed tests lean on (--hits <file> from WUBER_RULE_LOG, or --ledger-run to run
+--   * the guard log (WAPPI_SURFACE=1 quick-check writes WAPPI_SURFACE_LOG; give it with --guard-log, repeatable): kind P gates, K counts as a peephole, others inform
+--   * the evidence ledger (tests/fixtures/client/rules.lua): the rules the changed tests lean on (--hits <file> from WAPPI_RULE_LOG, or --ledger-run to run
 --     just those tests once) and the rules whose "names" a changed addon line uses (GetTexture -> tex.file-id), each with its evidence level
 --   * the client-facts staleness line (tools/evidence-report.lua --check-build)
 --   GATE: only P, a measured-blocked name (tools/forbidden.lua: the real client blocked it) and a peephole hit (B4, guard K) fail it.
@@ -154,7 +154,7 @@ function P.static(opts, changed)
 		-- fixture mode: only the changed addon files are read (cross-file definitions are not known: U is noisy here, so U is not listed)
 		local list = {}
 		for path in pairs(changed) do
-			if path:find("^Wuber/") or path:find("^lab/") then
+			if path:find("^Wappi/") or path:find("^lab/") then
 				local t = opts.sources(path)
 				if t then list[#list + 1] = { name = path, text = t } end
 			end
@@ -251,7 +251,7 @@ function P.ledger(files, changed, opts)
 	end
 	-- (a) a changed addon line that names something a rule is about (rule field "names")
 	for _, f in ipairs(files) do
-		if f.path:find("^Wuber/") or f.path:find("^lab/") then
+		if f.path:find("^Wappi/") or f.path:find("^lab/") then
 			for _, l in ipairs(f.lines) do
 				local c = R.code(l.text)
 				for _, r in ipairs(rules) do
@@ -338,7 +338,7 @@ function P.analyse(diff, opts)
 	for _, f in ipairs(parsed) do
 		res.files = res.files + 1
 		local isTest = f.path:find("^tests/") ~= nil
-		local isAddon = f.path:find("^Wuber/") or f.path:find("^lab/")
+		local isAddon = f.path:find("^Wappi/") or f.path:find("^lab/")
 		if isTest then res.tests = res.tests + 1 elseif isAddon then res.addon = res.addon + 1 end
 		local baseText = (isAddon and not opts.noBase) and gitShow(opts.root, opts.base, f.path) or nil
 		local defined = {}
@@ -396,9 +396,9 @@ local function md(res, opts)
 	o[#o + 1] = ""
 	-- the guard log
 	if not res.guardRan then
-		o[#o + 1] = "**Guard log on changed lines:** no log given (run tools/quick-check.sh with WUBER_SURFACE=1 and pass WUBER_SURFACE_LOG to --guard-log)"
+		o[#o + 1] = "**Guard log on changed lines:** no log given (run tools/quick-check.sh with WAPPI_SURFACE=1 and pass WAPPI_SURFACE_LOG to --guard-log)"
 	else
-		o[#o + 1] = "**Guard log on changed lines (WUBER_SURFACE=1):** " .. (#res.guard == 0 and "no hit" or (#res.guard .. " hit" .. (#res.guard > 1 and "s" or "")))
+		o[#o + 1] = "**Guard log on changed lines (WAPPI_SURFACE=1):** " .. (#res.guard == 0 and "no hit" or (#res.guard .. " hit" .. (#res.guard > 1 and "s" or "")))
 		for _, x in ipairs(res.guard) do
 			o[#o + 1] = "- " .. x.kind .. " " .. x.path .. ":" .. x.n .. " " .. x.name .. ((x.kind == "P" or x.kind == "K") and " (gates)" or " (information)")
 		end
@@ -416,7 +416,7 @@ local function md(res, opts)
 		local flagged = {}
 		for _, x in ipairs(res.names) do if x.flags and x.flags ~= "none" then flagged[#flagged + 1] = x end end
 		o[#o + 1] = "**New API names with flags (apisurface build " .. tostring(opts.surface.meta and opts.surface.meta.build or "?") .. "):** "
-			.. (#flagged == 0 and "none flagged" or "") .. " (" .. #res.names .. " documented new names, " .. res.unknown .. " not in the API docs: Wuber's own helpers or a lead for the guard)"
+			.. (#flagged == 0 and "none flagged" or "") .. " (" .. #res.names .. " documented new names, " .. res.unknown .. " not in the API docs: Wappi's own helpers or a lead for the guard)"
 		for _, x in ipairs(flagged) do o[#o + 1] = "- " .. x.path .. ":" .. x.n .. " " .. x.name .. " [" .. x.flags .. "]" end
 	else
 		o[#o + 1] = "**New API names:** apisurface not available (tests/surface/apisurface.lua lands with PR #253): names only, no flags."
@@ -463,7 +463,7 @@ local function main(argv)
 			io.write([[
 tools/pr-summary.lua <base> <head>: a markdown block for a PR body, from the Lua lines added between two git refs:
   new API names (with their apisurface flags when tests/surface/apisurface.lua exists), new uses of the names in
-  tools/forbidden.lua (Wuber/ and lab/), new direct test clicks (see tools/click-ratchet.lua), the static pass findings on changed lines,
+  tools/forbidden.lua (Wappi/ and lab/), new direct test clicks (see tools/click-ratchet.lua), the static pass findings on changed lines,
   the guard log on changed lines, the evidence ledger rules the changed lines lean on and the client-facts staleness line.
   lua5.1 tools/pr-summary.lua <base> <head> [--diff <file>] [--tree <dir>] [--root <dir>] [--surface <file>] [--strict] [--gate]
        [--guard-log <file>] [--hits <file>] [--ledger-run] [--no-static] [--no-staleness]
@@ -528,7 +528,7 @@ tools/pr-summary.lua <base> <head>: a markdown block for a PR body, from the Lua
 				if tmph:sub(1, 1) == "\\" then tmph = t .. tmph end
 			end
 			local nf = assert(io.open(tmpn, "wb")) nf:write(table.concat(list, "\n"), "\n") nf:close()
-			local cmd = (WIN and 'set "WUBER_RULE_LOG=' .. tmph .. '"&& ' or ('WUBER_RULE_LOG="' .. tmph .. '" ')) .. '"' .. luaExe() .. '" tests/run.lua --names="' .. tmpn .. '" 2>&1'
+			local cmd = (WIN and 'set "WAPPI_RULE_LOG=' .. tmph .. '"&& ' or ('WAPPI_RULE_LOG="' .. tmph .. '" ')) .. '"' .. luaExe() .. '" tests/run.lua --names="' .. tmpn .. '" 2>&1'
 			popen('cd "' .. root .. '" && ' .. cmd)
 			hitFiles[#hitFiles + 1] = tmph
 		end

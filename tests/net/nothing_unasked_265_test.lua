@@ -10,7 +10,7 @@ local function whispered(w, from, kind, to, since)
 	local out = {}
 	for i = (since or 0) + 1, #w.addonLog do
 		local e = w.addonLog[i]
-		if e.from == from and e.prefix == "WUBER" and e.chatType == "WHISPER" and e.target == to and e.text
+		if e.from == from and e.prefix == "WAPPI" and e.chatType == "WHISPER" and e.target == to and e.text
 			and e.text:find("^" .. kind .. "~") then
 			out[#out + 1] = e
 		end

@@ -3,8 +3,8 @@
 return function(card)
 	local words = {}
 	for _, fs in ipairs({ card.text, card.against, card.sub }) do
-		local text = fs:IsShown() and (fs.wuberText or fs:GetText()) or ""
+		local text = fs:IsShown() and (fs.wappiText or fs:GetText()) or ""
 		if text ~= "" then words[#words + 1] = text end
 	end
-	return table.concat(words, " ") .. " · " .. (card.fare.wuberText or card.fare:GetText())
+	return table.concat(words, " ") .. " · " .. (card.fare.wappiText or card.fare:GetText())
 end

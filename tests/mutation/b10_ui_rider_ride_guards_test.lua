@@ -1,4 +1,4 @@
--- Mutation run guards for Wuber/UI/Rider/Ride.lua.
+-- Mutation run guards for Wappi/UI/Rider/Ride.lua.
 -- Loaded by tests/run.lua with its helper table T.
 local T = ...
 local test, eq, ok = T.test, T.eq, T.ok
@@ -10,12 +10,12 @@ local function setupRider()
 	return w, c, c.W, c.W.UI
 end
 
--- guards Wuber/UI/Rider/Ride.lua:174 (cmp ~=->==: RitualText returns nil without ritual table)
--- guards Wuber/UI/Rider/Ride.lua:178 (cmp ==->~=: RitualText phase q formats position)
--- guards Wuber/UI/Rider/Ride.lua:181 (cmp ==->~=: RitualText phase t formats caster)
--- guards Wuber/UI/Rider/Ride.lua:185 (cmp ==->~=: RitualText phase h formats tapped/need)
--- guards Wuber/UI/Rider/Ride.lua:187 (cmp ==->~=: RitualText phase s returns Summon sent)
--- guards Wuber/UI/Rider/Ride.lua:189 (cmp ==->~=: RitualText phase f returns rift closed)
+-- guards Wappi/UI/Rider/Ride.lua:174 (cmp ~=->==: RitualText returns nil without ritual table)
+-- guards Wappi/UI/Rider/Ride.lua:178 (cmp ==->~=: RitualText phase q formats position)
+-- guards Wappi/UI/Rider/Ride.lua:181 (cmp ==->~=: RitualText phase t formats caster)
+-- guards Wappi/UI/Rider/Ride.lua:185 (cmp ==->~=: RitualText phase h formats tapped/need)
+-- guards Wappi/UI/Rider/Ride.lua:187 (cmp ==->~=: RitualText phase s returns Summon sent)
+-- guards Wappi/UI/Rider/Ride.lua:189 (cmp ==->~=: RitualText phase f returns rift closed)
 test("mutation b10 ui ride: RitualText formats all six ritual phases and returns nil when absent", function()
 	local w, c, W, UI = setupRider()
 	eq(UI.RitualText(nil), nil, "nil rv returns nil")
@@ -49,16 +49,16 @@ test("mutation b10 ui ride: RitualText formats all six ritual phases and returns
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Ride.lua:277 (swap or->and: FlexText returns nil without dest)
--- guards Wuber/UI/Rider/Ride.lua:281 (swap and->or: FlexText appends saved time only when >= 60s)
--- guards Wuber/UI/Rider/Ride.lua:283 (swap or->and: FlexText omits about for own/shared savedHow)
--- guards Wuber/UI/Rider/Ride.lua:287 (swap and->or: FlexText suppresses line when SentenceSpam is true)
+-- guards Wappi/UI/Rider/Ride.lua:277 (swap or->and: FlexText returns nil without dest)
+-- guards Wappi/UI/Rider/Ride.lua:281 (swap and->or: FlexText appends saved time only when >= 60s)
+-- guards Wappi/UI/Rider/Ride.lua:283 (swap or->and: FlexText omits about for own/shared savedHow)
+-- guards Wappi/UI/Rider/Ride.lua:287 (swap and->or: FlexText suppresses line when SentenceSpam is true)
 test("mutation b10 ui ride: FlexText formats saved duration, about qualifier, and SentenceSpam filter", function()
 	local w, c, W, UI = setupRider()
 	eq(UI.FlexText({}), nil, "missing dest returns nil")
 
 	local shortLine = UI.FlexText({ dest = "Orgrimmar", short = "Ana", saved = 30 })
-	eq(shortLine, "Summoned to Orgrimmar by Ana with Wuber.", "saved < 60s omits saved duration")
+	eq(shortLine, "Summoned to Orgrimmar by Ana with Wappi.", "saved < 60s omits saved duration")
 
 	local exactLine = UI.FlexText({ dest = "Orgrimmar", summoner = "Ana", saved = 180, raw = { savedHow = "own" } })
 	ok(exactLine:find("about ", 1, true) == nil and exactLine:find("saved.", 1, true) ~= nil, "own savedHow omits about")
@@ -74,9 +74,9 @@ test("mutation b10 ui ride: FlexText formats saved duration, about qualifier, an
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Rider/Ride.lua:1213 (if cond negated: DoAction pay blocks in combat)
--- guards Wuber/UI/Rider/Ride.lua:1218 (DoAction pay uses PayTotal and FareSteps)
--- guards Wuber/UI/Rider/Ride.lua:1244 (if cond negated: DoAction summon blocks in combat)
+-- guards Wappi/UI/Rider/Ride.lua:1213 (if cond negated: DoAction pay blocks in combat)
+-- guards Wappi/UI/Rider/Ride.lua:1218 (DoAction pay uses PayTotal and FareSteps)
+-- guards Wappi/UI/Rider/Ride.lua:1244 (if cond negated: DoAction summon blocks in combat)
 test("mutation b10 ui ride: DoAction blocks pay and summon in combat and formats pay toast", function()
 	local w, c, W, UI = setupRider()
 	local toasts = {}

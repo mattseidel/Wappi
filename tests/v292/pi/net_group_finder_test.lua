@@ -1,7 +1,7 @@
 local T = ...
 local gfOn = dofile(T.dir .. "/lib/group_finder_on.lua")
 
--- 20261220-082011-H-Wuber-Net-GroupFinder-lua
+-- 20261220-082011-H-Wappi-Net-GroupFinder-lua
 do
 local test, eq, ok = T.test, T.eq, T.ok
 
@@ -43,7 +43,7 @@ test("pitrickle disabling groupFinder clears pending search and stops its timeou
 end)
 end
 
--- 20261219-053154-H-Wuber-Net-GroupFinder-lua
+-- 20261219-053154-H-Wappi-Net-GroupFinder-lua
 do
 local test = T.test
 

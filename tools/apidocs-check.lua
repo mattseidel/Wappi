@@ -5,7 +5,7 @@
 --   local M = loadfile("tools/apidocs-check.lua")("--lib")      (the pure functions, for tests/r49/zz_fgp_05_test.lua)
 --
 -- <docs folder>: Interface/AddOns/Blizzard_APIDocumentationGenerated of a Blizzard UI source checkout (or the checkout's root);
--- without the argument the environment variable WUBER_UISRC names the checkout. The Blizzard files stay OUTSIDE the repo.
+-- without the argument the environment variable WAPPI_UISRC names the checkout. The Blizzard files stay OUTSIDE the repo.
 -- SAFETY: each documentation file is a Lua table literal wrapped in "local X = { ... }; APIDocumentation:AddDocumentationTable(X);".
 -- It is run with loadstring + setfenv in an environment that holds ONLY an APIDocumentation table with a collector (no os, io,
 -- _G, require, print) plus two harmless stand-ins, Enum and Constants, and an instruction limit; the tables it hands over are
@@ -459,9 +459,9 @@ function M.main(args)
 		else opt.docs = a end
 		i = i + 1
 	end
-	opt.docs = opt.docs or os.getenv("WUBER_UISRC")
+	opt.docs = opt.docs or os.getenv("WAPPI_UISRC")
 	local function die(msg) print("apidocs-check: " .. msg) print("GAUNTLET apidocs result=error findings=0 known=0 stale=0") os.exit(2) end
-	if not opt.docs then die("give the documentation folder or set WUBER_UISRC") end
+	if not opt.docs then die("give the documentation folder or set WAPPI_UISRC") end
 	local model, errors, files = M.loadDir(opt.docs)
 	if files == 0 then die("no *Documentation.lua in " .. opt.docs) end
 	for _, e in ipairs(errors) do print("  not loaded: " .. e) end
@@ -475,7 +475,7 @@ function M.main(args)
 			elseif not name:find(".", 1, true) then walk(dir .. "/" .. name, fn) end
 		end
 	end
-	walk(root .. "/Wuber", function(t) M.scanCalls(t, calls) M.scanRegistered(t, registered) end)
+	walk(root .. "/Wappi", function(t) M.scanCalls(t, calls) M.scanRegistered(t, registered) end)
 	-- the fake, as text
 	local fires = {}
 	local harness = readFile(root .. "/tests/harness.lua") or ""

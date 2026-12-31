@@ -1,7 +1,7 @@
-diff --git a/lab/WuberLab/AutoKeys.lua b/lab/WuberLab/AutoKeys.lua
+diff --git a/lab/WappiLab/AutoKeys.lua b/lab/WappiLab/AutoKeys.lua
 new file mode 100644
 --- /dev/null
-+++ b/lab/WuberLab/AutoKeys.lua
++++ b/lab/WappiLab/AutoKeys.lua
 @@ -0,0 +105,7 @@
 +		for _, c in ipairs({ callm(f, "GetChildren") }) do
 +			if type(c) == "table" and not seen[c] then
@@ -9,4 +9,4 @@ new file mode 100644
 +				if callm(c, "IsEventRegistered", "GLOBAL_MOUSE_DOWN") == true then
 +					local ok, h = pcall(c.GetScript, c, "OnEvent")
 +					local nm = str(callm(c, "GetName"))
-+					if ok and type(h) == "function" and not (nm and nm:find("^WuberLab")) then pcall(h, c, "GLOBAL_MOUSE_DOWN", "LeftButton") end
++					if ok and type(h) == "function" and not (nm and nm:find("^WappiLab")) then pcall(h, c, "GLOBAL_MOUSE_DOWN", "LeftButton") end

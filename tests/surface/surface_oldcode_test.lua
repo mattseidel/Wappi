@@ -1,12 +1,12 @@
 -- Surface guard: the OLD code shapes the real game refused (B4 AutoKeys.lua:108, B5 ReloadUI from a timer / rawget+pcall) must be caught.
--- With WUBER_SURFACE=1 the guard turns each into a violation, so the clean(w) a normal test ends with FAILS: that is "caught".
+-- With WAPPI_SURFACE=1 the guard turns each into a violation, so the clean(w) a normal test ends with FAILS: that is "caught".
 -- Without the guard the same code passes silently (the fake game as it was), so the tests are skipped.
 local T = ...
 local H, test, eq, ok = T.H, T.test, T.eq, T.ok
-H.ADDONS.WuberFxOld = H.root .. "/tests/fixtures/surface/WuberFxOld"
+H.ADDONS.WappiFxOld = H.root .. "/tests/fixtures/surface/WappiFxOld"
 local function mk()
 	local w = T.newWorld()
-	local c = w:addClient("Test Pilot", { spot = "Orgrimmar", class = "WARLOCK", addons = { "WuberFxOld" }, allowMissing = true })
+	local c = w:addClient("Test Pilot", { spot = "Orgrimmar", class = "WARLOCK", addons = { "WappiFxOld" }, allowMissing = true })
 	T.settle(w)
 	return w, c
 end
@@ -21,17 +21,17 @@ local function caught(w, text)
 end
 need("surface old B4: AutoKeys.lua:108 comparing IsEventRegistered of a Blizzard frame is caught", function()
 	local w, c = mk()
-	c.env.WuberFxOld.B4old(c.env.UIParent)
+	c.env.WappiFxOld.B4old(c.env.UIParent)
 	caught(w, "IsEventRegistered")
 end)
-need("surface old B5: ReloadUI from a C_Timer callback (WuberLabBar shape) is caught", function()
+need("surface old B5: ReloadUI from a C_Timer callback (WappiLabBar shape) is caught", function()
 	local w, c = mk()
-	c.env.WuberFxOld.B5timer()
+	c.env.WappiFxOld.B5timer()
 	w:advance(1)
 	caught(w, "ReloadUI")
 end)
 need("surface old B5: ReloadUI by rawget + pcall (GameFacts2 shape) is caught", function()
 	local w, c = mk()
-	c.env.WuberFxOld.B5gamefacts()
+	c.env.WappiFxOld.B5gamefacts()
 	caught(w, "ReloadUI")
 end)

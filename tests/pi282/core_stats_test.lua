@@ -7,13 +7,13 @@ test("pi282 Core.Stats: AddTrip preserves pre-2.6.0 bestStreak from saved rides"
 	T.settle(w)
 	local base = 1700049600
 	local day5 = r.W.DayInfo(base + 5 * 86400)
-	r.env.WuberDB.rides = {
+	r.env.WappiDB.rides = {
 		{ at = base, driver = "Anita Lift", driverKey = "anita lift", dest = "Ratchet", price = 500 },
 		{ at = base + 86400, driver = "Anita Lift", driverKey = "anita lift", dest = "Ratchet", price = 500 },
 		{ at = base + 2 * 86400, driver = "Anita Lift", driverKey = "anita lift", dest = "Ratchet", price = 500 },
 		{ at = base + 5 * 86400, driver = "Anita Lift", driverKey = "anita lift", dest = "Ratchet", price = 500 },
 	}
-	r.env.WuberDB.totals = {
+	r.env.WappiDB.totals = {
 		paidOnly = true, rides = 4, spent = 2000, saved = 0, savedValue = 0,
 		places = { ratchet = true }, placeCount = 1, drivers = {},
 		lastDay = day5, streak = 1,

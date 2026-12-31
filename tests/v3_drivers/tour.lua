@@ -6,6 +6,6 @@ local TOUR = {}
 TOUR[#TOUR + 1] = { at = 450, file = "gf_b2_screens.lua" }
 
 -- (driver list, Build B) the list bar, the notes, the quiet driver and the recent places
-TOUR[#TOUR + 1] = { at = 460, file = "driverlist_b_screens.lua", only = "WUBER_LAYOUT_DRIVERLIST" }
+TOUR[#TOUR + 1] = { at = 460, file = "driverlist_b_screens.lua", only = "WAPPI_LAYOUT_DRIVERLIST" }
 
 return TOUR

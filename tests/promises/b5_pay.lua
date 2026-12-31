@@ -1,5 +1,5 @@
 -- Bug hunt wave 4 promises for Pay, Cards, Wrapped, and Share
--- (Wuber/UI/Rider/Pay.lua, Cards.lua, Wrapped.lua, Wuber/UI/Share.lua).
+-- (Wappi/UI/Rider/Pay.lua, Cards.lua, Wrapped.lua, Wappi/UI/Share.lua).
 -- Prefix: b5pay.
 return function(Hunt)
 	local FOLDABLE = {
@@ -39,7 +39,7 @@ return function(Hunt)
 
 	local function stripText(ctx)
 		for _, t in ipairs(ctx:texts()) do
-			if t:find("^Wuber: ") then return t end
+			if t:find("^Wappi: ") then return t end
 		end
 		return nil
 	end
@@ -96,12 +96,12 @@ return function(Hunt)
 		if K and type(K.rideActive) == "function" and K.rideActive() then ctx:na("ride is active") end
 		local UI = ctx.W.UI
 		if not UI.IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/wappi")
 			ctx:advance(2.0)
 		end
 		clearOverlays(ctx)
 		if not UI.IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/wappi")
 			ctx:advance(2.0)
 		end
 		local ui = kit(ctx)
@@ -138,12 +138,12 @@ return function(Hunt)
 		if type(db) ~= "table" or db.coach ~= true then ctx:na("coach marks not done") end
 		local UI = ctx.W.UI
 		if not UI.IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/wappi")
 			ctx:advance(2.0)
 		end
 		clearOverlays(ctx)
 		if not UI.IsShown() then
-			ctx.me:slash("/wuber")
+			ctx.me:slash("/wappi")
 			ctx:advance(2.0)
 		end
 		local ui = kit(ctx)
@@ -165,7 +165,7 @@ return function(Hunt)
 		id = "b5pay.tip_remembered_reload",
 		area = "Pay",
 		text = "Picking a tip percentage updates what you are told to type in the trade strip and is remembered across a /reload.",
-		source = "Wuber/UI/Rider/Pay.lua:34-57,161-167",
+		source = "Wappi/UI/Rider/Pay.lua:34-57,161-167",
 		kind = "scenario",
 		needs = { ride = "arrived" },
 		when = function(sit) return asRider(sit) and sit.session ~= "first" end,
@@ -201,8 +201,8 @@ return function(Hunt)
 	promise{
 		id = "b5pay.pay_open_after_combat",
 		area = "Pay",
-		text = "If you arrive with a fare due while in combat and the phone is closed, Wuber waits until combat ends and then opens on the Ride pay screen.",
-		source = "Wuber/UI/Rider/Pay.lua:191-243",
+		text = "If you arrive with a fare due while in combat and the phone is closed, Wappi waits until combat ends and then opens on the Ride pay screen.",
+		source = "Wappi/UI/Rider/Pay.lua:191-243",
 		kind = "scenario",
 		needs = { ride = "arrived", phone = "closed" },
 		when = function(sit) return asRider(sit) and sit.combat ~= "in" end,
@@ -222,12 +222,12 @@ return function(Hunt)
 			tradeFrame(ctx, true)
 			ctx:advance(0.8)
 			if UI.IsShown() then
-				ctx:fail("Wuber opened the pay screen while you were still in combat.", seen(ctx))
+				ctx:fail("Wappi opened the pay screen while you were still in combat.", seen(ctx))
 			end
 			ctx.w:leaveCombat(ctx.me)
 			ctx:advance(1.0)
 			if not UI.IsShown() or kit(ctx).tab ~= "Ride" then
-				ctx:fail("Combat ended with a fare due and trade open, but Wuber did not open on the Ride pay screen.", seen(ctx))
+				ctx:fail("Combat ended with a fare due and trade open, but Wappi did not open on the Ride pay screen.", seen(ctx))
 			end
 		end,
 	}
@@ -237,7 +237,7 @@ return function(Hunt)
 		id = "b5pay.card_fav_heart",
 		area = "Cards",
 		text = "Clicking the heart on a driver card toggles their favourite state, updates the heart icon, and shows a confirmation toast.",
-		source = "Wuber/UI/Rider/Cards.lua:51-67,85-113",
+		source = "Wappi/UI/Rider/Cards.lua:51-67,85-113",
 		kind = "scenario",
 		when = function(sit) return isRider(sit) and sit.coach ~= "not_done" end,
 		check = function(ctx)
@@ -265,7 +265,7 @@ return function(Hunt)
 		id = "b5pay.card_right_click_menu",
 		area = "Cards",
 		text = "Right-clicking a driver card opens the Favourite / Block driver menu, in Simple mode too.",
-		source = "Wuber/UI/Rider/Cards.lua:117-169,265-270",
+		source = "Wappi/UI/Rider/Cards.lua:117-169,265-270",
 		kind = "scenario",
 		when = function(sit) return isRider(sit) and sit.coach ~= "not_done" end,
 		check = function(ctx)
@@ -286,7 +286,7 @@ return function(Hunt)
 		id = "b5pay.card_hide_driver",
 		area = "Cards",
 		text = "Clicking 'Block driver' in a driver card's menu removes that driver from the Home list and offers Undo.",
-		source = "Wuber/UI/Rider/Cards.lua:70-82,135-138",
+		source = "Wappi/UI/Rider/Cards.lua:70-82,135-138",
 		kind = "scenario",
 		needs = { advanced = "on" },
 		when = function(sit) return isRider(sit) and sit.coach ~= "not_done" end,
@@ -318,7 +318,7 @@ return function(Hunt)
 		id = "b5pay.card_paused_toast",
 		area = "Cards",
 		text = "Clicking a paused driver card does not open booking and tells you they have paused for now.",
-		source = "Wuber/UI/Rider/Cards.lua:271-275",
+		source = "Wappi/UI/Rider/Cards.lua:271-275",
 		kind = "scenario",
 		when = function(sit) return isRider(sit) and sit.coach ~= "not_done" end,
 		check = function(ctx)
@@ -344,7 +344,7 @@ return function(Hunt)
 		id = "b5pay.card_search_clear",
 		area = "Cards",
 		text = "Typing a place in the Home search box filters the driver list, and clicking the clear button restores all drivers.",
-		source = "Wuber/UI/Rider/Cards.lua:598-683",
+		source = "Wappi/UI/Rider/Cards.lua:598-683",
 		kind = "scenario",
 		when = function(sit) return isRider(sit) and sit.coach ~= "not_done" end,
 		check = function(ctx)
@@ -376,7 +376,7 @@ return function(Hunt)
 		id = "b5pay.card_danger_shield",
 		area = "Cards",
 		text = "A driver card with Danger at the landing spot spot shows a red shield icon, while a safe driver card does not.",
-		source = "Wuber/UI/Rider/Cards.lua:449-498,568-570",
+		source = "Wappi/UI/Rider/Cards.lua:449-498,568-570",
 		kind = "scenario",
 		when = function(sit) return isRider(sit) and sit.coach ~= "not_done" end,
 		check = function(ctx)
@@ -413,7 +413,7 @@ return function(Hunt)
 		id = "b5pay.wrapped_open_and_close",
 		area = "Wrapped",
 		text = "Opening a month's Azeroth Wrapped story hides the Trips list underneath and closing it brings the Trips list back.",
-		source = "Wuber/UI/Rider/Wrapped.lua:53-64,436-495",
+		source = "Wappi/UI/Rider/Wrapped.lua:53-64,436-495",
 		kind = "scenario",
 		needs = { day = "next_month", saved = "acct3_rider" },
 		when = function(sit) return isRider(sit) and sit.coach ~= "not_done" end,
@@ -444,7 +444,7 @@ return function(Hunt)
 		id = "b5pay.wrapped_driver_only_no_share",
 		area = "Wrapped",
 		text = "A Wrapped month where you only drove (0 rider summons) does not show the Share button on the summary slide.",
-		source = "Wuber/UI/Rider/Wrapped.lua:341-345",
+		source = "Wappi/UI/Rider/Wrapped.lua:341-345",
 		kind = "scenario",
 		needs = { group = "party" },
 		when = function(sit) return sit.coach ~= "not_done" end,
@@ -496,7 +496,7 @@ return function(Hunt)
 		id = "b5pay.wrapped_no_share_on_first_slide",
 		area = "Wrapped",
 		text = "On the first slide of Azeroth Wrapped, the Share button is hidden even when you are in a group.",
-		source = "Wuber/UI/Rider/Wrapped.lua:341-345",
+		source = "Wappi/UI/Rider/Wrapped.lua:341-345",
 		kind = "scenario",
 		needs = { day = "next_month", group = "party", saved = "acct3_rider" },
 		when = function(sit) return isRider(sit) and sit.coach ~= "not_done" end,
@@ -523,7 +523,7 @@ return function(Hunt)
 		id = "b5pay.share_solo_and_combat",
 		area = "Share",
 		text = "A registered Share pill is hidden while solo, shows 'Share after combat' in combat while grouped, and returns to its normal label when combat ends.",
-		source = "Wuber/UI/Share.lua:105-141",
+		source = "Wappi/UI/Share.lua:105-141",
 		kind = "scenario",
 		when = function(sit) return sit.combat ~= "in" end,
 		check = function(ctx)
@@ -578,7 +578,7 @@ return function(Hunt)
 		id = "b5pay.share_macro_filter",
 		area = "Share",
 		text = "Share refuses lines containing the standalone word 'gold' or web links, while allowing place names like 'Goldshire', and formats /p or /ra for party vs raid.",
-		source = "Wuber/UI/Share.lua:94-103,152-167",
+		source = "Wappi/UI/Share.lua:94-103,152-167",
 		kind = "scenario",
 		needs = { group = "party" },
 		when = function(sit) return sit.combat ~= "in" end,

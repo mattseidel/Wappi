@@ -43,12 +43,12 @@ return function(Hunt)
 		end
 	end
 
-	-- the mouse wheel on every visible scroll view of Wuber's (what a player does with the page)
+	-- the mouse wheel on every visible scroll view of Wappi's (what a player does with the page)
 	local function wheel(ctx, delta)
 		local c = ctx.me
 		for _, f in ipairs(c.frames) do
 			local st = U.S[f]
-			if st.shown and st.scripts and st.scripts.OnMouseWheel and U.isWuber(f) and U.H.visible(f) then
+			if st.shown and st.scripts and st.scripts.OnMouseWheel and U.isWappi(f) and U.H.visible(f) then
 				c.world.hardware = nil
 				pcall(U.H.runScript, f, "OnMouseWheel", delta)
 			end

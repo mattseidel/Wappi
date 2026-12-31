@@ -31,7 +31,7 @@ local function oneInvite(w)
 	end
 end
 local function scene(o)
-	local s = G.scene(o or { wuber = true })
+	local s = G.scene(o or { wappi = true })
 	oneInvite(s.w)
 	return s
 end
@@ -332,7 +332,7 @@ test("fare as read 300: \"the same driver once more\" after a free ride, switche
 end)
 
 test("fare as read 300: a rider of another guild has no such limit, and the ride goes as before", function()
-	local s = scene({ wuber = true, guild = G.OTHER }) bea(s, MOST)
+	local s = scene({ wappi = true, guild = G.OTHER }) bea(s, MOST)
 	click(s)
 	eq(s.r.W.ride.fareToCome, nil, "none")
 	go(s, 6, MOST)

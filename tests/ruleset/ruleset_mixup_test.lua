@@ -8,11 +8,11 @@ local newWorld, settle, clean = T.newWorld, T.settle, T.clean
 local PVP_REALM = "CAMWOW EU4 Realm 7 PvP"
 local PVE_REALM = "CAMWOW EU1 Realm 1 PvE"
 
--- A client on server id `server`; realm = false: the game names none. saved: the account's WuberDB.
+-- A client on server id `server`; realm = false: the game names none. saved: the account's WappiDB.
 local function add(w, name, server, realm, db, opts)
 	opts = opts or {}
 	local c = w:addClient(name, { spot = opts.spot or "Orgrimmar", class = opts.driver and "WARLOCK" or "MAGE",
-		money = 100000, realm = realm, saved = db and { Wuber = db } or nil })
+		money = 100000, realm = realm, saved = db and { Wappi = db } or nil })
 	local old = c.env.UnitGUID
 	c.env.UnitGUID = function(unit)
 		if unit == "player" then return "Player-" .. server .. "-0A1B2C3D" end
@@ -91,7 +91,7 @@ test("ruleset mix-up: with no realm named, Settings always offers Change, and th
 	c.W.UI.OpenSettings("window")
 	w:advance(0.5)
 	local st = c.W.UI.settings
-	ok(st.controls.realmTypeBtn:IsShown(), "Change is offered for a realm type Wuber worked out itself")
+	ok(st.controls.realmTypeBtn:IsShown(), "Change is offered for a realm type Wappi worked out itself")
 	eq(c.W.SetRuleset("EU-RP"), true)
 	eq(c.W.Ruleset(), "EU-RP")
 	clean(w)
@@ -217,7 +217,7 @@ test("ruleset mix-up: choosing PvE puts a wrong remembered PvP right: list, row,
 	c.W.UI.OpenSettings("window")
 	w:advance(0.5)
 	local row = c.W.UI.settings.realmTypeRow
-	ok((row.sub:GetText() or ""):find("EU PvP", 1, true), "the row says what Wuber believes")
+	ok((row.sub:GetText() or ""):find("EU PvP", 1, true), "the row says what Wappi believes")
 	eq(c.W.SetRuleset("EU-PvE"), true)
 	-- (2.9.6: the tag was this player's own type, not the driver's word, so the new type goes on it at once)
 	eq(c.W.db.seenDrivers[key].ruleset, "EU-PvE", "saved under PvP with no word of the driver's: the new type at once")

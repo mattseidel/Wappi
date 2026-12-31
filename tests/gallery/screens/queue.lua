@@ -24,11 +24,11 @@ local function setup(g)
 	DR.SyncRoster = function() end -- (nobody of them is in a real group: they would be dropped, and nobody gives a dropped rider a ride)
 	DR.LeftEarlyList = function() return {} end
 	W.Driver.ReachFacts = function() return { open = false } end
-	DR.GetAppState = function(c) return c.wuberAsk or "none" end
+	DR.GetAppState = function(c) return c.wappiAsk or "none" end
 	DR.ManualReplyState = function(c) return c.replyIs, c.replyIs == "grey" and "You wrote to them already." or nil end
 	DR.ReplyStatus = function(c) return c.told and "sent" or nil end
 	DR.RideCount = function(name) return of(name).rides or 0 end
-	DR.GuildHouseHint = function(c) return c.mate and W.L["Guildie: free with Wuber"] or nil end
+	DR.GuildHouseHint = function(c) return c.mate and W.L["Guildie: free with Wappi"] or nil end
 	DR.SummonSeen = function(c) return c.seen, c.seen and t - 8 or nil end
 	DR.BookEntry = function(name) return of(name).book end
 	DR.GiftDue = function(c) if c.glows and not c.gifted then return c.glows, false end end
@@ -59,36 +59,36 @@ return {
 	frame = function(g) return g.W.Driver.ui.console end,
 	states = {
 		{ id = "asking", title = "riders who ask", shows = { { "Options", part = true } }, data = queue({
-			{ state = "lead", msg = "any summons to loch modan?", source = "public", askedFor = "Loch Modan", replyIs = "live", wuberAsk = "ok" },
-			{ state = "lead", wantsPrice = true, wuberAsk = "queued" },
+			{ state = "lead", msg = "any summons to loch modan?", source = "public", askedFor = "Loch Modan", replyIs = "live", wappiAsk = "ok" },
+			{ state = "lead", wantsPrice = true, wappiAsk = "queued" },
 			{ state = "lead", msg = "summon please", source = "whisper", told = true, replyIs = "grey" },
 			{ state = "lead", busy = true },
 		}) },
 		{ id = "coming", title = "queued, invited, ready", shows = { { "invited", part = true }, { "Light's Hope Chapel", part = true } }, data = queue({
 			{ state = "queued" },
-			{ state = "invited", source = "wuber" },
-			{ source = "wuber", station = "Light's Hope Chapel", rides = 2 },
+			{ state = "invited", source = "wappi" },
+			{ source = "wappi", station = "Light's Hope Chapel", rides = 2 },
 			{ summonFailed = true, rides = 11 },
 		}, { stations = true }) },
 		{ id = "summon", title = "the summon itself", shows = { { "has the summon window", part = true } }, data = queue({
-			{ state = "summoning", caster = "me", source = "wuber" },
+			{ state = "summoning", caster = "me", source = "wappi" },
 			{ state = "waiting", since = 5 },
 			{ state = "waiting", seen = "accepted" },
 			{ state = "waiting", seen = "declined" },
 		}) },
 		{ id = "called_off", title = "called off with the summon box up, beside one who has it", shows = { { "Ride cancelled", part = true } }, data = queue({
-			{ state = "waiting", since = 5, source = "wuber", cancelled = "app" },
+			{ state = "waiting", since = 5, source = "wappi", cancelled = "app" },
 			{ state = "waiting", since = 5 },
 			{ state = "joined" },
 		}) },
 		{ id = "gift", title = "one worth a gift, two just given, one like any other", shows = { { "ready to summon", part = true } }, data = queue({
-			{ source = "wuber", glows = 12, rides = 12, station = "Light's Hope Chapel" },
+			{ source = "wappi", glows = 12, rides = 12, station = "Light's Hope Chapel" },
 			{ gifted = true, giftHeld = {}, price = 30000 },
 			{ state = "arrived", gifted = true, giftHeld = {}, price = 125000 },
 			{ state = "arrived", price = 25000 },
 		}, { stations = true }) },
 		{ id = "gift_simple", title = "the same in Simple mode", views = { "folded" }, shows = { { "ready to summon", part = true } }, data = queue({
-			{ source = "wuber", glows = 12, rides = 12 },
+			{ source = "wappi", glows = 12, rides = 12 },
 			{ gifted = true, giftHeld = {}, price = 30000 },
 			{ state = "arrived", gifted = true, giftHeld = {}, price = 125000 },
 			{ state = "arrived", price = 25000 },
@@ -113,19 +113,19 @@ return {
 			{ state = "lead", msg = "LF summon to Winterspring, can pay", source = "public", heardVia = "mia runner", replyIs = "live" },
 			{ heardVia = "nia walker" },
 		}, { to = 1 }) },
-		{ id = "again", title = "seen before and no Wuber: the row grows by a line, and the next one starts under it", shows = { { "Options", part = true } }, data = queue({
-			{ rides = 1, wuberAsk = "ok", price = 125000 },
-			{ rides = 11, wuberAsk = "ok", station = "Light's Hope Chapel" },
-			{ state = "lead", msg = "any summons to loch modan?", askedFor = "Loch Modan", rides = 2, wuberAsk = "ok", replyIs = "live" },
+		{ id = "again", title = "seen before and no Wappi: the row grows by a line, and the next one starts under it", shows = { { "Options", part = true } }, data = queue({
+			{ rides = 1, wappiAsk = "ok", price = 125000 },
+			{ rides = 11, wappiAsk = "ok", station = "Light's Hope Chapel" },
+			{ state = "lead", msg = "any summons to loch modan?", askedFor = "Loch Modan", rides = 2, wappiAsk = "ok", replyIs = "live" },
 			{ rides = 3 },
 		}, { stations = true, to = 2 }) },
 		{ id = "simple", title = "Simple: no rides, no invite", views = { "folded" }, shows = { { "Options", part = true } }, data = queue({
-			{ state = "lead", msg = "summon to Ratchet?", source = "public", wuberAsk = "ok", replyIs = "live", rides = 3 },
+			{ state = "lead", msg = "summon to Ratchet?", source = "public", wappiAsk = "ok", replyIs = "live", rides = 3 },
 			{ rides = 3 },
 		}, { simple = true }) },
 		{ id = "long", title = "long names", shows = { { "Options", part = true } }, data = queue({
 			{ name = "Wolfeschlegelst Hausen", state = "arrived", baller = true, price = 1255500 },
-			{ name = "Éléonoregrande Ruiz", state = "lead", msg = "can somebody please summon me and my two friends to the Eastern Plaguelands, we pay well", source = "public", askedFor = "Eastern Plaguelands", replyIs = "live", wuberAsk = "ok", rides = 21 },
+			{ name = "Éléonoregrande Ruiz", state = "lead", msg = "can somebody please summon me and my two friends to the Eastern Plaguelands, we pay well", source = "public", askedFor = "Eastern Plaguelands", replyIs = "live", wappiAsk = "ok", rides = 21 },
 		}) },
 	},
 }

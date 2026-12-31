@@ -16,7 +16,7 @@ local function setupClient(opts)
 	return w, c, c.W, c.W.Drive, c.W.UI
 end
 
--- guards Wuber/UI/Bug.lua:223 (cmp <->>=: ago formats under 60s as seconds and >= 60s as minutes)
+-- guards Wappi/UI/Bug.lua:223 (cmp <->>=: ago formats under 60s as seconds and >= 60s as minutes)
 test("mutation b17 bug formats recent error age in seconds and older in minutes", function()
 	local w, c, W, _, UI = setupClient()
 	local now = c.env.GetTime()
@@ -30,7 +30,7 @@ test("mutation b17 bug formats recent error age in seconds and older in minutes"
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bug.lua:224 (cmp <->>=: ago formats >= 3600s as hours)
+-- guards Wappi/UI/Bug.lua:224 (cmp <->>=: ago formats >= 3600s as hours)
 test("mutation b17 bug formats hour-old error age in hours", function()
 	local w, c, W, _, UI = setupClient()
 	w:advance(7200)
@@ -41,7 +41,7 @@ test("mutation b17 bug formats hour-old error age in hours", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bug.lua:231 (cmp >-><=: long error line over 200 chars is truncated with ellipsis)
+-- guards Wappi/UI/Bug.lua:231 (cmp >-><=: long error line over 200 chars is truncated with ellipsis)
 test("mutation b17 bug truncates error lines longer than 200 characters", function()
 	local w, c, W, _, UI = setupClient()
 	local now = c.env.GetTime()
@@ -52,7 +52,7 @@ test("mutation b17 bug truncates error lines longer than 200 characters", functi
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bug.lua:239 (if cond negated: event named RITUAL is shown as SUMMON PORTAL)
+-- guards Wappi/UI/Bug.lua:239 (if cond negated: event named RITUAL is shown as SUMMON PORTAL)
 test("mutation b17 bug rewrites RITUAL event name as SUMMON PORTAL", function()
 	local w, c, W, _, UI = setupClient()
 	local now = c.env.GetTime()
@@ -62,7 +62,7 @@ test("mutation b17 bug rewrites RITUAL event name as SUMMON PORTAL", function()
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bug.lua:280 (swap and->or: service reports not driving for rider and open for open driver)
+-- guards Wappi/UI/Bug.lua:280 (swap and->or: service reports not driving for rider and open for open driver)
 test("mutation b17 bug reports Service not driving for rider and open for open driver", function()
 	local w, c, W, DR, UI = setupClient({ class = "MAGE" })
 	local rep1 = UI.Bug.Report("")
@@ -79,11 +79,11 @@ test("mutation b17 bug reports Service not driving for rider and open for open d
 	T.clean(w)
 end)
 
--- guards Wuber/UI/Bug.lua:342 (cmp ~=->==: addonNames excludes Wuber and Blizzard_* and includes third-party addons)
-test("mutation b17 bug lists loaded third-party addons and excludes Wuber and Blizzard addons", function()
+-- guards Wappi/UI/Bug.lua:342 (cmp ~=->==: addonNames excludes Wappi and Blizzard_* and includes third-party addons)
+test("mutation b17 bug lists loaded third-party addons and excludes Wappi and Blizzard addons", function()
 	local w, c, W, _, UI = setupClient()
 	local origC = c.env.C_AddOns
-	local addons = { "Wuber", "Blizzard_CombatLog", "Bagnon" }
+	local addons = { "Wappi", "Blizzard_CombatLog", "Bagnon" }
 	c.env.C_AddOns = {
 		GetNumAddOns = function() return #addons end,
 		GetAddOnInfo = function(i) return addons[i] end,
